@@ -1,7 +1,7 @@
 # 127 — Revisão do contrato de negociação
 
-- **ID** — T-118 · **Data** — 2026-11-29 · **Status** — revisão entregue, aguardando acordo do frontend.
-- **Referências** — SPEC-BACKEND v1.19 (REQ-192 a REQ-195), CONTRATO v1.23, ROADMAP v1.13.
+- **ID** — T-118 · **Data** — 2026-11-29 · **Status** — concluída, contrato acordado.
+- **Referências** — SPEC-BACKEND v1.20 (REQ-192 a REQ-195), CONTRATO v1.24, ROADMAP v1.14.
 - **Horas** — a preencher pelo autor.
 
 ## Objetivo e decisões
@@ -18,8 +18,12 @@ As projeções especificam o estado da cópia e a leitura de saves e recibos ant
 
 ## Ponte com o frontend
 
-Levar as cópias integrais de CONTRATO v1.23 e ROADMAP v1.13 para confirmar o acordo. A FEAT-23 segue como `proposto (BE)`. T-119 é a próxima tarefa após o acordo e a autorização do autor.
+O frontend confirmou os cinco ajustes do CONTRATO v1.23 e a referência no ROADMAP v1.13. A confirmação encerrou a T-118 na SPEC-BACKEND e passou a FEAT-23 para `acordado`. Levar as cópias integrais de CONTRATO v1.24 e ROADMAP v1.14 para sincronização. T-119 aguarda autorização do autor.
 
 ## Commit sugerido
 
 `docs/revise feat-23 trade contract (t-118)`
+
+## Registro do acordo
+
+A atualização de status foi conferida nos documentos compartilhados, na SPEC-BACKEND e no índice do devlog. A verificação de formatação passou com `git diff --check`.

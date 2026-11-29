@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.19 · **Data:** 2026-11-29
+> **Versão da spec:** 1.20 · **Data:** 2026-11-29
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -502,7 +502,7 @@ Base: CONTRATO v1.19, seção FEAT-22 `acordado`, README §§3.2, 11.3, 19.1, 19
 
 ### FEAT-23 — Negociação
 
-Planejamento aprovado pelo autor em 2026-11-29. Base: README §§11.3–11.4, 23, 28.1 e II.7, ROADMAP v1.12 e proposta do CONTRATO v1.22. A implementação depende do acordo do frontend.
+Planejamento aprovado pelo autor em 2026-11-29. Base: README §§11.3–11.4, 23, 28.1 e II.7, ROADMAP v1.14 e CONTRATO v1.24, acordado após confirmação do frontend na T-118.
 
 - **REQ-192 — Oferta e elegibilidade.** Dada uma sessão com um humano e ajudantes, quando o membro da vez oferecer uma troca a outro membro na mesma zona, então permitir convite gratuito, inclusive com zero PA, se o efeito da zona permitir, não houver combate nem outra decisão pendente e a oferta tiver ao menos uma transferência válida. Ao convidado cabe aceitar ou recusar fora da vez. Ao iniciador cabe cancelar uma oferta pendente. Uma nova composição exige uma nova oferta do membro da vez.
 - **REQ-193 — Transferência atômica.** Dada uma oferta aceita, quando confirmar posse, restrições e capacidade nos dois lados, então remover as saídas e aplicar as entradas de uma vez. Preservar identidade e estado das cópias, usar primeiro os espaços do personagem e depois os da montaria e alocar itens de conclusão na área própria. Excesso de ouro ou falta de espaço impede qualquer transferência. Recusa e cancelamento liberam a vez sem transferência ou custo.
@@ -913,7 +913,7 @@ Contrato necessário (seção FEAT-11, a propor pelo backend com `/contrato FEAT
 
 ### FEAT-23 — Negociação
 
-- [ ] **T-118 — Acordo de contrato (REQ-192 a REQ-195).** Revisar a proposta com o frontend e registrar o acordo antes de implementar.
+- [x] **T-118 — Acordo de contrato (REQ-192 a REQ-195).** Revisar a proposta com o frontend e registrar o acordo antes de implementar.
 - [ ] **T-119 — Oferta e transferência (REQ-192, REQ-193).** Implementar elegibilidade, efeito de zona, validação e transferência no domínio. Cobrir capacidades, categorias de bens e preservação do estado das cópias.
 - [ ] **T-120 — Política da IA, HTTP e retomada (REQ-192, REQ-194, REQ-195).** Integrar ações, projeções, persistência, eventos e avanço automático. Verificar determinismo, concorrência e reenvio.
 - [ ] **T-121 — Campanhas e validação integrada (REQ-192 a REQ-195).** Executar os cenários no backend e entregar ao frontend revisão, URL, saves, sementes e resultados esperados. Registrar a implementação após verificar o backend e fechar a FEAT após confirmação integrada.
@@ -1045,3 +1045,4 @@ Contrato necessário (seção FEAT-11, a propor pelo backend com `/contrato FEAT
 | 1.17 | 2026-11-27 | Pausa obrigatória antes do Momento 3 conforme ROADMAP v1.07. |
 | 1.18 | 2026-11-27 | FEAT-22 encerrada após o retorno final da T-112, com T-113 a T-117 concluídas conforme os devlogs 120 a 124. |
 | 1.19 | 2026-11-29 | Planejamento aprovado da FEAT-23, com REQ-192 a REQ-195 e T-118 a T-121. CONTRATO v1.22 proposto pelo backend. |
+| 1.20 | 2026-11-29 | T-118 concluída com o acordo da FEAT-23 no CONTRATO v1.24. T-119 é a próxima tarefa de implementação. |
