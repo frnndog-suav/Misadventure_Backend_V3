@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.21 · **Data:** 2026-11-27
+> **Versão do contrato:** 1.22 · **Data:** 2026-11-29
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -4115,6 +4115,48 @@ Propor transições públicas `combatInviteOpened`, `combatInviteAnswered`, `com
 
 Preparar URL, IDs de saves, catálogo, sementes, estado inicial e resultados por participante. T-109 começa após o acordo. T-112 usa API real, MSW desligado e os cenários acima.
 
+### FEAT-23 — Negociação — `proposto (BE)`
+
+Base: README §§11.3–11.4, 23, 28.1 e II.7, ROADMAP v1.12 e SPEC-BACKEND v1.19. O escopo é a campanha com um humano e ajudantes de IA.
+
+#### Intenções e projeção
+
+Reutilizar `POST /parties/:partyId/actions` e os recibos das FEATs 20 e 21. O servidor identifica o humano pela sessão, o iniciador pela vez e o destinatário pelo ID do membro. A oferta contém o lote completo dos dois lados.
+
+```ts
+type TradeItem =
+  | { space: 'inventory' | 'mountInventory'; slotIndex: number; cardId: string; copies: number }
+  | { space: 'tcgFolder' | 'mountTcgFolder' | 'completionItems'; cardId: string; copies: number }
+
+type TradeSide = { gold: number; items: TradeItem[] }
+
+type TradeAction =
+  | { type: 'negotiate'; inviteeMemberId: string; expectedRevision: number; offered: TradeSide; requested: TradeSide }
+  | { type: 'respondToTrade'; tradeId: string; accept: boolean }
+  | { type: 'cancelTrade'; tradeId: string }
+```
+
+- Ouro é inteiro seguro não negativo, cópias são inteiros seguros positivos, índices são de base zero e cada origem (espaço e índice ou espaço e carta) aparece no máximo uma vez por lado. Exigir pelo menos uma transferência. A revisão vincula os índices ao estado consultado. O backend usa o estado real da cópia, inclusive refino, encantamentos, reparos e quebra.
+- `Party.tradeOptions` é `null` quando o humano não pode abrir uma oferta. Caso contrário, contém `initiator: TradeMemberOptions` para o humano e `targets: TradeMemberOptions[]` para os destinatários elegíveis na mesma zona. Cada entrada tem `memberId`, `gold` e `items: TradeItem[]` com os máximos disponíveis. As entradas com índice podem incluir `equipmentState` conforme a FEAT-17. Disponibilidade final depende da composição inteira da oferta e é validada pelo servidor.
+- `Party.pendingTrade` vale `null` ou contém `id`, `initiatorMemberId`, `inviteeMemberId`, `offered`, `requested`, `decisionDeadlineAt: null` e `availableActions: ('respondToTrade' | 'cancelTrade')[]`. Os itens com índice também podem conter `equipmentState` conforme a FEAT-17. As projeções novas podem estar ausentes em recibos históricos. Durante uma oferta pendente, só o humano convidado pode responder e só o humano iniciador pode cancelar. Ações normais de jogo ficam bloqueadas durante a escolha. `negotiate` aparece em `availableActions` quando há destinatário elegível, inclusive com 0 PA.
+- A IA decide ofertas dirigidas a ela. Quando convida o humano, o avanço automático pausa e o GET ou a reabertura recupera a mesma oferta. A resposta usa nova chave de idempotência, resolve a oferta e retoma a mesma vez automática. Se ambos são IA, o avanço resolve o convite sem intervenção humana.
+- Uma negociação aceita aplica as duas saídas e depois as duas entradas na mesma transação. Entradas seguem a ordem dos itens na oferta e preenchem primeiro os espaços do personagem, depois os da montaria. Ouro deve caber nas bolsas pelo saldo final. Itens de conclusão ficam na área própria. Uma recusa ou cancelamento encerra a oferta sem transferência nem gasto de PA.
+
+#### Recusas e acontecimentos
+
+- Seguir as verificações comuns de acesso, forma e sessão. Forma inválida retorna 400 `ACTION_INVALID`. Na abertura, combate ativo retorna 409 `ACTION_NOT_ALLOWED` com `combatInProgress`, escolha já aberta retorna `choicePending`, revisão divergente retorna `staleTradeRevision`, zona proibida retorna `zoneActionUnavailable` e destinatário inelegível retorna `tradeTargetUnavailable`. Oferta sem posse ou espaço retorna `tradeOfferUnavailable` com `memberId` e `cause` entre `assetUnavailable`, `inventoryFull`, `tcgFolderFull` e `purseFull`. Ao responder ou cancelar, ID ausente do estado ou divergente retorna `staleTrade` e ator incompatível retorna `choicePending`. Ao aceitar, validar novamente as condições da troca. Erros preservam revisão, save, PA e RNG.
+- Acrescentar aos `domainEvents` das vezes automáticas `tradeOpened` e `tradeResolved`, com `tradeId`, `initiatorMemberId`, `inviteeMemberId` e, na resolução, `outcome: 'accepted' | 'declined' | 'cancelled'`. Manter o dono da vez em `DomainEvent.memberId` e os IDs e a ordem dos acontecimentos no reenvio. O lote, as opções e a oferta incluem apenas bens negociáveis, preservando a projeção de dados ocultos da FEAT-20.
+
+#### Cenários para acordo e validação integrada
+
+| Cenário | Resultado esperado |
+|---|---|
+| Humano → IA com 0 PA | Ação disponível na mesma zona. Oferta aceita transfere os bens e mantém os PA. Oferta recusada mantém os bens. |
+| IA → humano e retomada | GET e reabertura devolvem a mesma oferta. Aceite ou recusa retoma a vez original. Reenvio com mesma chave recupera o recibo original; outro envio para a oferta resolvida retorna `staleTrade` quando não houver outra precondição anterior aplicável. |
+| IA → IA | Uma transferência que completa o requisito de um dos ajudantes é resolvida na vez automática, com abertura antes da resolução e cada acontecimento emitido uma vez. |
+| Capacidade | Troca bilateral funciona com inventários cheios quando as saídas liberam espaço. Equipamento conserva seu estado, pasta extra pode receber cartas e bolsa acima da capacidade invalida o lote inteiro. |
+| Restrições | Zona diferente, efeito de zona proibitivo, combate, falta de posse e origem antiga impedem a transferência. Cancelamento preserva os bens. |
+
 ## 4. Códigos de erro
 
 | Código | Quando acontece | FEAT |
@@ -4269,3 +4311,4 @@ Preparar URL, IDs de saves, catálogo, sementes, estado inicial e resultados por
 | 1.19 | 2026-11-27 | BE | FEAT-22 `acordado` após confirmação do FE sobre elenco solo, Reflexão, precedência HTTP e reenvio. |
 | 1.20 | 2026-11-27 | BE | FEAT-22 `implementado (BE)` após a verificação dos sete cenários e a entrega dos saves da T-112. Os campos, ações e resultados esperados seguem os da v1.19. |
 | 1.21 | 2026-11-27 | BE | FEAT-22 `validado` após a confirmação dos sete cenários da T-112 com API real e MSW desligado. Evidências nos devlogs 151 (FE) e 124 (BE). |
+| 1.22 | 2026-11-29 | BE | FEAT-23 proposta para revisão do frontend. Define ofertas, capacidade bilateral, pausas da IA, retomada e cenários de negociação. |

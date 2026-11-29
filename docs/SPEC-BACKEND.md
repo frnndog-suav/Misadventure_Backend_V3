@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.18 · **Data:** 2026-11-27
+> **Versão da spec:** 1.19 · **Data:** 2026-11-29
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -500,6 +500,15 @@ Base: CONTRATO v1.19, seção FEAT-22 `acordado`, README §§3.2, 11.3, 19.1, 19
 - **REQ-190 — Respawn e chefe final (cenários 3 e 6).** Dado o resultado coletivo, quando terminar a última entrega do combate, então aplicar os respawns e a perda da próxima vez conforme a FEAT-14, depois retomar a exploração ou concluir a dimensão. Na vitória contra o chefe final, inclusive por Reflexão sem sobreviventes, concluir uma vez e conceder separadamente Pico de conclusão e prêmio máximo a todos. Preparar a dimensão sucessora ou congelar, mantendo escolhas de prêmio máximo conforme a FEAT-19. Sem vitória, preservar os itens de conclusão e manter a dimensão aberta. Projetar as condições e os efeitos por participante conforme o contrato.
 - **REQ-191 — Pausas, eventos e recibos (cenários 2 e 7).** Dada uma vez em andamento, quando atingir uma decisão humana, então persistir a decisão, a continuação, o RNG, a revisão e o recibo em uma transação e retornar o lote já resolvido. GET e abertura de sessão projetam a pausa gravada. A resposta usa nova chave e consome a decisão serializadamente, retomando a mesma vez até nova pausa ou conclusão. Em interrupções, recuperar conforme as FEATs 20 e 21. Reenviar o corpo original devolve o recibo completo original mesmo após outra pausa. Preservar IDs, ordenação de eventos, posições em `combatUpdates` e dono da vez automática. Emitir as transições de elenco, convite, nocaute, ressurreição e entrega conforme o contrato, com um único resultado coletivo.
 
+### FEAT-23 — Negociação
+
+Planejamento aprovado pelo autor em 2026-11-29. Base: README §§11.3–11.4, 23, 28.1 e II.7, ROADMAP v1.12 e proposta do CONTRATO v1.22. A implementação depende do acordo do frontend.
+
+- **REQ-192 — Oferta e elegibilidade.** Dada uma sessão com um humano e ajudantes, quando o membro da vez oferecer uma troca a outro membro na mesma zona, então permitir convite gratuito, inclusive com zero PA, se o efeito da zona permitir, não houver combate nem outra decisão pendente e a oferta tiver ao menos uma transferência válida. Ao convidado cabe aceitar ou recusar fora da vez. Ao iniciador cabe cancelar uma oferta pendente. Uma nova composição exige uma nova oferta do membro da vez.
+- **REQ-193 — Transferência atômica.** Dada uma oferta aceita, quando confirmar posse, restrições e capacidade nos dois lados, então remover as saídas e aplicar as entradas de uma vez. Preservar identidade e estado das cópias, usar primeiro os espaços do personagem e depois os da montaria e alocar itens de conclusão na área própria. Excesso de ouro ou falta de espaço impede qualquer transferência. Recusa e cancelamento liberam a vez sem transferência ou custo.
+- **REQ-194 — Negociação da IA.** Dado um ajudante elegível, quando avaliar uma oferta ou puder iniciar na sua vez, então aplicar as prioridades de II.7 em ordem. Vetar perda de recursos necessários à sobrevivência. Priorizar uma troca que permita a um dos participantes completar integralmente o requisito de itens onde nenhum dos dois o cumpria. Nos demais casos exigir ganho próprio em progresso de missão, Pico ou ouro, avaliados nessa ordem. Avaliar com o estado simulado após a troca e reutilizar as avaliações de jogo disponíveis. Para iniciar, priorizar candidatos que reúnam os itens faltantes, pedir apenas o necessário e desempatar pela ordem de membros do grupo e pelo ID da carta. Sem uma oferta válida e vantajosa, seguir a política normal. Após uma tentativa autônoma na vez, seguir o restante do avanço, inclusive após recusa. Uma mesma entrada e semente devem gerar a mesma decisão.
+- **REQ-195 — Pausa recuperável.** Dada uma oferta da IA ao humano, quando alcançar a escolha, então persistir a oferta e a continuação com o mesmo mecanismo das FEATs 20 a 22. A resposta válida consome a decisão uma vez, retoma o avanço e preserva a semântica de revisão e dos recibos. Entre ajudantes, resolver automaticamente e manter a ordem dos acontecimentos. Saves anteriores sem oferta continuam carregáveis.
+
 ## Decisões
 
 - **D-111 — Persistência da FEAT-15.** Salvar quadro, deck de origem, missões e etapas, vínculo de tentativa, concessões e entrega pendente pelas portas existentes. Usar IDs e RNG pelas portas, com transições atômicas e ordem estável. Recusas preservam save, decks e RNG. GET e reabertura não reaplicam progresso e preservam a retomada do nocaute da FEAT-14.
@@ -902,6 +911,13 @@ Contrato necessário (seção FEAT-11, a propor pelo backend com `/contrato FEAT
 - [x] **T-116 — Decisões HTTP, retomada e projeções (REQ-187, REQ-191).** Integrar as pausas ao avanço e aos recibos existentes, verificar a precedência HTTP e os eventos, e cobrir os cenários 2 e 7 em E2E. Reexecutar os cenários afetados das etapas anteriores pela API.
 - [x] **T-117 — Campanhas e entrega para a T-112 (REQ-186 a REQ-191).** Verificar os sete cenários e suas variações no backend, preparar saves independentes para percursos incompatíveis e entregar revisão da API, URL, IDs dos saves, catálogo, sementes, estados iniciais e resultados esperados por participante. Registrar `implementado (BE)` após os testes e `validado` após o retorno da T-112.
 
+### FEAT-23 — Negociação
+
+- [ ] **T-118 — Acordo de contrato (REQ-192 a REQ-195).** Revisar a proposta com o frontend e registrar o acordo antes de implementar.
+- [ ] **T-119 — Oferta e transferência (REQ-192, REQ-193).** Implementar elegibilidade, efeito de zona, validação e transferência no domínio. Cobrir capacidades, categorias de bens e preservação do estado das cópias.
+- [ ] **T-120 — Política da IA, HTTP e retomada (REQ-192, REQ-194, REQ-195).** Integrar ações, projeções, persistência, eventos e avanço automático. Verificar determinismo, concorrência e reenvio.
+- [ ] **T-121 — Campanhas e validação integrada (REQ-192 a REQ-195).** Executar os cenários no backend e entregar ao frontend revisão, URL, saves, sementes e resultados esperados. Registrar a implementação após verificar o backend e fechar a FEAT após confirmação integrada.
+
 ## 8. Histórico
 
 | Versão | Data | Mudança |
@@ -1028,3 +1044,4 @@ Contrato necessário (seção FEAT-11, a propor pelo backend com `/contrato FEAT
 | 1.16 | 2026-11-27 | Planejamento da FEAT-22 conforme CONTRATO v1.19, com REQ-186 a REQ-191 e T-113 a T-117. Próxima etapa T-113. |
 | 1.17 | 2026-11-27 | Pausa obrigatória antes do Momento 3 conforme ROADMAP v1.07. |
 | 1.18 | 2026-11-27 | FEAT-22 encerrada após o retorno final da T-112, com T-113 a T-117 concluídas conforme os devlogs 120 a 124. |
+| 1.19 | 2026-11-29 | Planejamento aprovado da FEAT-23, com REQ-192 a REQ-195 e T-118 a T-121. CONTRATO v1.22 proposto pelo backend. |
