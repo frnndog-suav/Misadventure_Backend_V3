@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.22 · **Data:** 2026-11-29
+> **Versão do contrato:** 1.23 · **Data:** 2026-11-29
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -4117,45 +4117,92 @@ Preparar URL, IDs de saves, catálogo, sementes, estado inicial e resultados por
 
 ### FEAT-23 — Negociação — `proposto (BE)`
 
-Base: README §§11.3–11.4, 23, 28.1 e II.7, ROADMAP v1.12 e SPEC-BACKEND v1.19. O escopo é a campanha com um humano e ajudantes de IA.
+Base: README §§11.3–11.4, 23, 28.1 e II.7, ROADMAP v1.13 e SPEC-BACKEND v1.19 (REQ-192 a REQ-195, T-118). O escopo é a campanha com um humano e ajudantes de IA.
 
 #### Intenções e projeção
 
 Reutilizar `POST /parties/:partyId/actions` e os recibos das FEATs 20 e 21. O servidor identifica o humano pela sessão, o iniciador pela vez e o destinatário pelo ID do membro. A oferta contém o lote completo dos dois lados.
 
 ```ts
-type TradeItem =
-  | { space: 'inventory' | 'mountInventory'; slotIndex: number; cardId: string; copies: number }
-  | { space: 'tcgFolder' | 'mountTcgFolder' | 'completionItems'; cardId: string; copies: number }
+type IndexedTradeItem = {
+  space: 'inventory' | 'mountInventory'
+  slotIndex: number
+  cardId: string
+  copies: number
+}
 
+type UnindexedTradeItem = {
+  space: 'tcgFolder' | 'mountTcgFolder' | 'completionItems'
+  cardId: string
+  copies: number
+}
+
+type TradeItem = IndexedTradeItem | UnindexedTradeItem
 type TradeSide = { gold: number; items: TradeItem[] }
 
 type TradeAction =
   | { type: 'negotiate'; inviteeMemberId: string; expectedRevision: number; offered: TradeSide; requested: TradeSide }
   | { type: 'respondToTrade'; tradeId: string; accept: boolean }
   | { type: 'cancelTrade'; tradeId: string }
+
+type TradeItemView =
+  | (IndexedTradeItem & { equipmentState?: EquipmentState })
+  | UnindexedTradeItem
+
+type TradeSideView = { gold: number; items: TradeItemView[] }
+type TradeMemberOptions = TradeSideView & { memberId: string }
+type TradeOptions = { initiator: TradeMemberOptions; targets: TradeMemberOptions[] }
+type TradeReference = { tradeId: string; initiatorMemberId: string; inviteeMemberId: string }
+type TradeResolution = TradeReference & { outcome: 'accepted' | 'declined' | 'cancelled' }
+
+type PendingTrade = {
+  id: string
+  initiatorMemberId: string
+  inviteeMemberId: string
+  offered: TradeSideView
+  requested: TradeSideView
+  decisionDeadlineAt: null
+  availableActions: ('respondToTrade' | 'cancelTrade')[]
+}
 ```
 
-- Ouro é inteiro seguro não negativo, cópias são inteiros seguros positivos, índices são de base zero e cada origem (espaço e índice ou espaço e carta) aparece no máximo uma vez por lado. Exigir pelo menos uma transferência. A revisão vincula os índices ao estado consultado. O backend usa o estado real da cópia, inclusive refino, encantamentos, reparos e quebra.
-- `Party.tradeOptions` é `null` quando o humano não pode abrir uma oferta. Caso contrário, contém `initiator: TradeMemberOptions` para o humano e `targets: TradeMemberOptions[]` para os destinatários elegíveis na mesma zona. Cada entrada tem `memberId`, `gold` e `items: TradeItem[]` com os máximos disponíveis. As entradas com índice podem incluir `equipmentState` conforme a FEAT-17. Disponibilidade final depende da composição inteira da oferta e é validada pelo servidor.
-- `Party.pendingTrade` vale `null` ou contém `id`, `initiatorMemberId`, `inviteeMemberId`, `offered`, `requested`, `decisionDeadlineAt: null` e `availableActions: ('respondToTrade' | 'cancelTrade')[]`. Os itens com índice também podem conter `equipmentState` conforme a FEAT-17. As projeções novas podem estar ausentes em recibos históricos. Durante uma oferta pendente, só o humano convidado pode responder e só o humano iniciador pode cancelar. Ações normais de jogo ficam bloqueadas durante a escolha. `negotiate` aparece em `availableActions` quando há destinatário elegível, inclusive com 0 PA.
-- A IA decide ofertas dirigidas a ela. Quando convida o humano, o avanço automático pausa e o GET ou a reabertura recupera a mesma oferta. A resposta usa nova chave de idempotência, resolve a oferta e retoma a mesma vez automática. Se ambos são IA, o avanço resolve o convite sem intervenção humana.
+- Ouro é inteiro seguro não negativo, cópias são inteiros seguros positivos, índices são de base zero e cada origem (espaço e índice ou espaço e carta) aparece no máximo uma vez por lado. Exigir pelo menos uma transferência. A revisão vincula os índices ao estado consultado. O backend lê o estado real da cópia a partir da origem validada. `equipmentState` é um campo exclusivo da projeção, presente em todo equipamento com índice (inclusive no estado padrão da FEAT-17) e omitido nos demais itens. As opções mostram os máximos disponíveis. A oferta mostra os valores e cópias selecionados por cada lado, com o estado das cópias na abertura.
+- Nas projeções atuais de `Party`, publicar sempre `tradeOptions: TradeOptions | null` e `pendingTrade: PendingTrade | null`. Publicar `tradeOptions` com o humano iniciador e os destinatários elegíveis na mesma zona quando `negotiate` estiver em `Party.availableActions`, inclusive com 0 PA. Em combate, escolha pendente, vez da IA, zona proibitiva ou sem destinatário elegível, publicar `tradeOptions: null` e omitir `negotiate` das ações disponíveis. Publicar `pendingTrade: null` quando não houver oferta aguardando resposta. Aceitar saves anteriores sem esses campos, interpretando a ausência de oferta como nenhuma oferta e calculando as opções para a projeção atual. Recibos históricos podem omitir ambos os campos e são devolvidos como gravados.
+- A IA responde dentro do próprio `negotiate` humano. O `200 PartyActionResponse` inclui `tradeResult: TradeResolution` com `accepted` ou `declined`, e `pendingTrade: null`. O mesmo campo `tradeResult` é obrigatório no 200 das intenções `respondToTrade` e `cancelTrade` bem-sucedidas e identifica a oferta que a intenção resolveu, inclusive se o avanço abrir outra oferta no mesmo recibo. O campo é omitido nas demais respostas de ação atuais, em GET e em respostas de sessão. Recibos anteriores podem omiti-lo. O reenvio mantém o resultado original.
+- Durante uma oferta pendente, só o humano convidado pode responder e só o humano iniciador pode cancelar, com as ações normais bloqueadas. No escopo atual, a única oferta pendente exposta é da IA ao humano. Ela tem `pendingTrade.availableActions: ['respondToTrade']`. A ação `cancelTrade` fica prevista para oferta pendente do próprio iniciador, sem percurso HTTP bem-sucedido para o humano neste escopo.
 - Uma negociação aceita aplica as duas saídas e depois as duas entradas na mesma transação. Entradas seguem a ordem dos itens na oferta e preenchem primeiro os espaços do personagem, depois os da montaria. Ouro deve caber nas bolsas pelo saldo final. Itens de conclusão ficam na área própria. Uma recusa ou cancelamento encerra a oferta sem transferência nem gasto de PA.
 
-#### Recusas e acontecimentos
+#### Pausa, retomada e acontecimentos
 
-- Seguir as verificações comuns de acesso, forma e sessão. Forma inválida retorna 400 `ACTION_INVALID`. Na abertura, combate ativo retorna 409 `ACTION_NOT_ALLOWED` com `combatInProgress`, escolha já aberta retorna `choicePending`, revisão divergente retorna `staleTradeRevision`, zona proibida retorna `zoneActionUnavailable` e destinatário inelegível retorna `tradeTargetUnavailable`. Oferta sem posse ou espaço retorna `tradeOfferUnavailable` com `memberId` e `cause` entre `assetUnavailable`, `inventoryFull`, `tcgFolderFull` e `purseFull`. Ao responder ou cancelar, ID ausente do estado ou divergente retorna `staleTrade` e ator incompatível retorna `choicePending`. Ao aceitar, validar novamente as condições da troca. Erros preservam revisão, save, PA e RNG.
-- Acrescentar aos `domainEvents` das vezes automáticas `tradeOpened` e `tradeResolved`, com `tradeId`, `initiatorMemberId`, `inviteeMemberId` e, na resolução, `outcome: 'accepted' | 'declined' | 'cancelled'`. Manter o dono da vez em `DomainEvent.memberId` e os IDs e a ordem dos acontecimentos no reenvio. O lote, as opções e a oferta incluem apenas bens negociáveis, preservando a projeção de dados ocultos da FEAT-20.
+- Como na FEAT-22, a oferta da IA ao humano conclui a requisição corrente. Gravar `pendingTrade`, continuação, RNG, revisão e recibo na mesma transação. A ação ou abertura de sessão devolve 200 com a oferta e os acontecimentos já produzidos. GET e reabertura com chave nova projetam a mesma oferta, com `decisionDeadlineAt: null`, sem avançar a vez. Reabrir pela chave de uma sessão já concluída devolve seu recibo original.
+- Uma resposta válida com chave nova consome a oferta uma vez sob a trava do save, grava a intenção e seu checkpoint e retoma o ator e a rodada originais a partir da continuação gravada. Caso encontre outra escolha humana, grava a nova pausa e conclui o recibo da requisição de resposta. Reenviar a chave e o corpo validados originais de uma requisição concluída devolve seu próprio 200 completo, inclusive após outra pausa ou mudança de revisão. Durante recuperação de uma operação incompleta, a chave original e o POST de sessão seguem as FEATs 20 e 21.
+- Acrescentar aos `domainEvents` das vezes automáticas as variantes `{ type: 'tradeOpened'; payload: TradeReference }` e `{ type: 'tradeResolved'; payload: TradeResolution }`, com o cabeçalho da FEAT-21. `DomainEvent.memberId` é o dono da vez, inclusive quando o humano responde a uma IA. `tradeOpened` entra no lote que chega à pausa e `tradeResolved` no lote da resposta que retoma a vez. Entre duas IAs a decisão é síncrona e a abertura precede a resolução no lote da mesma vez. O reenvio conserva IDs, ordem e conteúdo. O lote, as opções e a oferta expõem somente bens negociáveis, conforme a projeção da FEAT-20.
+
+#### Recusas HTTP e precedência
+
+Após verificar acesso ao save e sessão, aplicar a ordem abaixo.
+
+1. Forma inválida da intenção ou da chave obrigatória recebe `400 ACTION_INVALID`, conforme a FEAT-20. Inclui tipos, quantidades, origens duplicadas e oferta vazia dos dois lados.
+2. Para uma chave conhecida, corpo validado diferente recebe `409 ACTION_IDEMPOTENCY_CONFLICT`. Corpo igual recupera a operação incompleta ou devolve o recibo concluído antes das verificações do estado corrente.
+3. Chave nova durante avanço incompleto gravado recebe `409 ACTION_ADVANCE_PENDING`, inclusive se o avanço já consumiu o ID informado. Quando o estado gravado está aguardando resposta humana, a intenção correspondente pode seguir.
+4. As recusas de regra recebem `409 ACTION_NOT_ALLOWED` com `error.details.reason`. Em `negotiate`, verificar combate (`combatInProgress`), escolha pendente (`choicePending`), titularidade da vez (`notYourTurn`), revisão (`staleTradeRevision`), proibição da zona (`zoneActionUnavailable`), destinatário elegível (`tradeTargetUnavailable`) e, por fim, posse e capacidade de ambos (`tradeOfferUnavailable`). Em `respondToTrade` e `cancelTrade`, verificar primeiro o ID corrente (`staleTrade` se ausente, consumido ou divergente) e depois o ator autorizado para a intenção (`choicePending`). No aceite autorizado, revalidar combate, permissão da zona, elegibilidade, posse e capacidade, nessa ordem e com os motivos da abertura. A resposta referencia a oferta pelo ID.
+
+Para `tradeOfferUnavailable`, usar o envelope do §1.4 com `error.code: 'ACTION_NOT_ALLOWED'` e `error.details: { reason: 'tradeOfferUnavailable', memberId: string, cause: 'assetUnavailable' | 'inventoryFull' | 'tcgFolderFull' | 'purseFull' }`. `memberId` identifica o membro sem o bem de saída ou sem capacidade para receber. Conferir posse dos dois lados antes da capacidade final. Dentro de cada conferência, avaliar iniciador antes do destinatário. Para cada membro, verificar inventário, pasta e bolsa nessa ordem na validação de capacidade. Devolver a primeira falha.
+
+Duas chaves concorrentes podem consumir a oferta uma única vez. A segunda recebe `ACTION_ADVANCE_PENDING` se encontrar o checkpoint incompleto, ou `staleTrade` depois que o avanço completar, inclusive se houver uma nova pausa. Uma recusa HTTP deixa intacto o estado que encontrou. Se a revalidação do aceite falhar, a própria oferta continua pendente, com os mesmos bens, PA, revisão e RNG.
 
 #### Cenários para acordo e validação integrada
 
 | Cenário | Resultado esperado |
 |---|---|
-| Humano → IA com 0 PA | Ação disponível na mesma zona. Oferta aceita transfere os bens e mantém os PA. Oferta recusada mantém os bens. |
-| IA → humano e retomada | GET e reabertura devolvem a mesma oferta. Aceite ou recusa retoma a vez original. Reenvio com mesma chave recupera o recibo original; outro envio para a oferta resolvida retorna `staleTrade` quando não houver outra precondição anterior aplicável. |
-| IA → IA | Uma transferência que completa o requisito de um dos ajudantes é resolvida na vez automática, com abertura antes da resolução e cada acontecimento emitido uma vez. |
-| Capacidade | Troca bilateral funciona com inventários cheios quando as saídas liberam espaço. Equipamento conserva seu estado, pasta extra pode receber cartas e bolsa acima da capacidade invalida o lote inteiro. |
-| Restrições | Zona diferente, efeito de zona proibitivo, combate, falta de posse e origem antiga impedem a transferência. Cancelamento preserva os bens. |
+| Humano → IA com 0 PA | Na mesma zona, `negotiate` está disponível. Exercitar aceite e recusa em estados preparados. Os dois POSTs devolvem 200 com `tradeResult` explícito e `pendingTrade: null`. Conferir bens transferidos apenas no aceite, PA preservados e reenvio com o resultado original. |
+| Projeções | Consultar os inventários normal e extra com um equipamento de estado padrão e outro modificado e comparar `equipmentState` das opções e da oferta com a cópia de origem. Conferir a omissão nos demais itens. Em combate, escolha pendente, vez da IA, zona proibitiva e sem alvo elegível, verificar `tradeOptions: null` e ausência de `negotiate`. Carregar save legado e reenviar recibo histórico sem os dois campos. |
+| IA → humano e retomada | Capturar 200, oferta, revisão e lote inicial. GET e nova sessão devolvem a mesma oferta e prazo nulo, com `respondToTrade` como única ação. Em execuções distintas, aceitar e recusar com chave nova, conferir `tradeResult` e retomar o ator e a rodada gravados. Se o avanço chegar a outra escolha humana, a resposta deve registrar a nova pausa em seu próprio recibo. Reenviar cada chave com o corpo original e comparar cada recibo integralmente. |
+| Concorrência e recuperação | Enviar duas chaves para a mesma oferta. Injetar interrupção após gravar o consumo para verificar `ACTION_ADVANCE_PENDING` enquanto o avanço está incompleto. Retomar pela chave original ou pela sessão e exigir `staleTrade` da concorrente após a conclusão, inclusive diante de outra escolha gravada. Corpo validado diferente com a chave vencedora retorna `ACTION_IDEMPOTENCY_CONFLICT`. Conferir consumo e transferência únicos. |
+| IA → IA (REQ-194) | Usar dimensão de teste cujo requisito de itens seja uma cópia de A e de B. Na vez da IA 1, ela tem só A e a IA 2 só B, na mesma zona. Sem veto de sobrevivência, preparar uma oferta de ouro por B que deixe a IA 1 com A e B e a IA 2 com o ouro acordado. Confirmar que nenhuma IA completava o requisito antes da troca. Para a recusa, preparar uma oferta legal que dê ganho de ouro ao iniciador e perda líquida de ouro à convidada, sem conclusão para nenhum lado, sem ganho dela em missão ou Pico e sem mudança de sobrevivência. Os bens da oferta ficam intactos e a vez continua. Em ambos os casos, conferir `tradeOpened` antes de `tradeResolved` no lote automático e o desfecho correspondente. Reenviar a chave e o corpo originais e comparar IDs e ordem, sem reaplicar a transferência. |
+| Capacidade bilateral | Encher os inventários dos dois lados e trocar itens que liberem, pelas saídas, o espaço exato para as entradas. Conferir que o equipamento chega com refino, encantamentos, reparos e quebra preservados. Completar a pasta principal do destinatário e verificar a entrada de uma carta na pasta extra com espaço. Testar bolsa no limite após o saldo bilateral e repetir em outro estado com o saldo final uma unidade acima da capacidade. O segundo lote recebe `tradeOfferUnavailable` com `purseFull`, sem transferência de nenhum bem. |
+| Restrições e revalidação | Cobrir corpo inválido, combate, escolha pendente, revisão antiga, zona proibida, alvo inelegível, bem ausente e espaço insuficiente. Comparar motivo e, em `tradeOfferUnavailable`, membro e causa. Revalidar em teste controlado um aceite com posse ou capacidade alterada e comparar a oferta, bens, PA, revisão e RNG antes e depois da recusa HTTP. |
+| Cancelamento | Exercitar no domínio uma oferta pendente cancelada pelo iniciador, com liberação da escolha, bens e PA preservados. Na API deste escopo, tentar cancelar a oferta da IA como humano convidado e esperar `choicePending`. Usar um ID superado e esperar `staleTrade`, mesmo com ator incompatível. Na interface, conferir que a oferta da IA permite responder e que a oferta humana recebe resultado síncrono. |
 
 ## 4. Códigos de erro
 
@@ -4312,3 +4359,4 @@ type TradeAction =
 | 1.20 | 2026-11-27 | BE | FEAT-22 `implementado (BE)` após a verificação dos sete cenários e a entrega dos saves da T-112. Os campos, ações e resultados esperados seguem os da v1.19. |
 | 1.21 | 2026-11-27 | BE | FEAT-22 `validado` após a confirmação dos sete cenários da T-112 com API real e MSW desligado. Evidências nos devlogs 151 (FE) e 124 (BE). |
 | 1.22 | 2026-11-29 | BE | FEAT-23 proposta para revisão do frontend. Define ofertas, capacidade bilateral, pausas da IA, retomada e cenários de negociação. |
+| 1.23 | 2026-11-29 | BE | FEAT-23 revisada na T-118 após retorno do FE. Define resultado síncrono, projeções, recibos, precedência das recusas e cenários. Aguarda acordo do FE. |
