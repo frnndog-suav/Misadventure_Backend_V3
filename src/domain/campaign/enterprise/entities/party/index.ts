@@ -105,6 +105,16 @@ import {
   type TMountLimboSink,
 } from '../../mount'
 import {
+  simulateTrade,
+  validTradeOffer,
+  type TPendingTrade,
+  type TTradeContext,
+  type TTradeOffer,
+  type TTradeOutcome,
+  type TTradeRefusal,
+  type TTradeResolution,
+} from '../../trade'
+import {
   applyBlacksmithOperations,
   artificerActive,
   describeBlacksmith,
@@ -568,6 +578,7 @@ export interface TPartyProps {
   pendingTriggeredEffects?: PendingTriggeredEffects | null
   triggeredEffectSequence?: number
   pendingReward?: TPendingReward | null
+  pendingTrade?: TPendingTrade | null
   grandPrizeRewards?: readonly TPendingReward[]
   lastDimensionCompletion?: TDimensionCompletionResult | null
   questRewardDelivery?: QuestRewardDelivery
@@ -689,6 +700,142 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     return this.props.pendingReward
       ? [this.props.pendingReward]
       : (this.props.grandPrizeRewards ?? [])
+  }
+
+  get pendingTrade(): TPendingTrade | null {
+    return this.props.pendingTrade ?? null
+  }
+
+  openTrade(
+    actorId: UniqueEntityID,
+    inviteeId: UniqueEntityID,
+    tradeId: string,
+    expectedRevision: number,
+    offer: TTradeOffer,
+    context: TTradeContext,
+    at: Date
+  ): Either<TTradeRefusal, TPendingTrade> {
+    if (!validTradeOffer(offer)) return left('invalidTradeOffer')
+    if (this.status !== 'inSession') return left('sessionNotActive')
+    if (this.tradeCombatInProgress()) return left('combatInProgress')
+    if (
+      this.pendingTrade ||
+      this.triggeredEffectChoice ||
+      this.pendingRewards.length ||
+      this.eventEncounter ||
+      this.questRewardDelivery
+    )
+      return left('choicePending')
+    if (!actorId.equals(this.props.turn.memberId)) return left('notYourTurn')
+    if (expectedRevision !== this.revision) return left('staleTradeRevision')
+
+    const initiatorMemberId = actorId.toString()
+    const inviteeMemberId = inviteeId.toString()
+    const transfer = this.validateTrade(
+      initiatorMemberId,
+      inviteeMemberId,
+      offer,
+      context
+    )
+    if (transfer.isLeft()) return left(transfer.value)
+    const pending = {
+      id: tradeId,
+      initiatorMemberId,
+      inviteeMemberId,
+      ...transfer.value.offer,
+    }
+    this.props.pendingTrade = pending
+    this.props.savedAt = at
+    return right(pending)
+  }
+
+  resolveTrade(
+    actorId: UniqueEntityID,
+    tradeId: string,
+    outcome: TTradeOutcome,
+    context: TTradeContext,
+    at: Date
+  ): Either<TTradeRefusal, TTradeResolution> {
+    const trade = this.pendingTrade
+    if (trade?.id !== tradeId) return left('staleTrade')
+    const { initiatorMemberId, inviteeMemberId } = trade
+    const authorized =
+      outcome === 'cancelled' ? initiatorMemberId : inviteeMemberId
+    if (actorId.toString() !== authorized) return left('choicePending')
+    if (this.status !== 'inSession') return left('sessionNotActive')
+
+    if (outcome === 'accepted') {
+      if (this.tradeCombatInProgress()) return left('combatInProgress')
+      const transfer = this.validateTrade(
+        initiatorMemberId,
+        inviteeMemberId,
+        trade,
+        context
+      )
+      if (transfer.isLeft()) return left(transfer.value)
+      this.props.members = this.props.members.map((member) => {
+        const memberId = member.id.toString()
+        const player =
+          memberId === initiatorMemberId
+            ? transfer.value.initiator
+            : memberId === inviteeMemberId
+              ? transfer.value.invitee
+              : null
+        return player
+          ? PartyMember.create(
+              {
+                player,
+                characterName: member.characterName,
+                kind: member.kind,
+              },
+              member.id
+            )
+          : member
+      })
+    }
+    this.props.pendingTrade = null
+    this.props.savedAt = at
+    return right({ tradeId, initiatorMemberId, inviteeMemberId, outcome })
+  }
+
+  private tradeCombatInProgress(): boolean {
+    return Boolean(
+      this.props.combat ||
+      this.props.combatRecruitment ||
+      this.props.pendingTriggeredEffects?.continuation?.type === 'combatEntry'
+    )
+  }
+
+  private validateTrade(
+    initiatorMemberId: string,
+    inviteeMemberId: string,
+    offer: TTradeOffer,
+    context: TTradeContext
+  ) {
+    const initiator = this.props.members.find(
+      ({ id }) => id.toString() === initiatorMemberId
+    )?.player
+    if (initiator && !context.zoneAllowsTrade(initiator.zoneId))
+      return left<'zoneActionUnavailable', never>('zoneActionUnavailable')
+    const invitee = this.props.members.find(
+      ({ id }) => id.toString() === inviteeMemberId
+    )?.player
+    if (
+      !initiator ||
+      !invitee ||
+      initiatorMemberId === inviteeMemberId ||
+      initiator.down ||
+      invitee.down ||
+      initiator.zoneId !== invitee.zoneId
+    )
+      return left<'tradeTargetUnavailable', never>('tradeTargetUnavailable')
+    return simulateTrade(
+      { memberId: initiatorMemberId, player: initiator },
+      { memberId: inviteeMemberId, player: invitee },
+      offer,
+      this.props.config,
+      context.cards
+    )
   }
 
   get lastDimensionCompletion(): TDimensionCompletionResult | null {
@@ -1331,6 +1478,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
   eventActionBlock(
     action: TPartyAction
   ): TEventRefusal | TCombatRefusal | null {
+    if (this.pendingTrade) return 'choicePending'
     if (this.props.combatRecruitment?.decision) return 'combatDecisionPending'
     if (this.props.combatRecruitment?.phase === 'confirmed')
       return 'combatInProgress'

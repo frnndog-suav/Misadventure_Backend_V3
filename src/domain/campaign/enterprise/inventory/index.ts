@@ -54,7 +54,8 @@ export function addToInventory(
   inventory: readonly TInventorySlot[],
   card: TEquipmentCard | TItemCard,
   quantity: number,
-  capacity: number
+  capacity: number,
+  equipmentState?: TEquipmentState
 ): TInventorySlot[] | null {
   if (stacksInInventory(card)) {
     const index = inventory.findIndex((slot) => slot.cardId === card.id)
@@ -74,6 +75,7 @@ export function addToInventory(
     ...Array.from({ length: quantity }, () => ({
       cardId: card.id,
       quantity: 1,
+      ...(card.type === 'equipment' && equipmentState && { equipmentState }),
     })),
   ]
 }

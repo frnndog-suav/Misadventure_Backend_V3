@@ -17,6 +17,7 @@ import {
 } from '../inventory'
 import type { TPlayerState } from '../entities/party-member'
 import { capacitiesOf, type TExpansions } from '../markets'
+import type { TEquipmentState } from '../equipment-state'
 
 /**
  * Montaria do jogador (README 26; REQ-157, D-146): a carta em uso, o
@@ -122,18 +123,20 @@ export function receiveResource(input: {
   card: TEquipmentCard | TItemCard
   quantity: number
   capacities: TReceiveCapacities
+  equipmentState?: TEquipmentState
 }): {
   inventory: TInventorySlot[]
   mount: TMountState | null
   received: TReceivedPart<'inventory' | 'mountInventory'>[]
 } | null {
-  const { card, quantity, capacities } = input
+  const { card, quantity, capacities, equipmentState } = input
   const mount = input.mount ?? null
   const main = addToInventory(
     input.inventory,
     card,
     quantity,
-    capacities.inventory
+    capacities.inventory,
+    equipmentState
   )
   if (main !== null) {
     return {
@@ -162,13 +165,15 @@ export function receiveResource(input: {
     input.inventory,
     card,
     inMain,
-    capacities.inventory
+    capacities.inventory,
+    equipmentState
   )
   const extra = addToInventory(
     mount.inventory,
     card,
     quantity - inMain,
-    capacities.mountInventory
+    capacities.mountInventory,
+    equipmentState
   )
   if (inventory === null || extra === null) return null
   return {
