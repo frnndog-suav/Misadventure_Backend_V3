@@ -374,12 +374,22 @@ async function equipment(game) {
   game.report({ revision: result.revision, gold: gold(result) })
 }
 
-async function revalidation(game) {
+async function invalidatePendingTrade(game) {
   const opened = await game.session()
   const trade = opened.pendingTrade
+  assert(trade, 'O cenário exige uma oferta pendente.')
   const { state } = await stored(game.id)
+  assert(
+    state.members[0].player.completionItems.some(({ cardId }) => cardId === b)
+  )
   state.members[0].player.completionItems = []
   await save(game.id, state)
+  return opened
+}
+
+async function revalidation(game) {
+  const opened = await invalidatePendingTrade(game)
+  const trade = opened.pendingTrade
   await checkRefusal(
     game,
     { type: 'respondToTrade', tradeId: trade.id, accept: true },
@@ -485,6 +495,28 @@ async function main() {
   console.log(JSON.stringify({ api: base, health }))
   await db.connect()
   try {
+    if (process.argv[2] === 'reserve-recovery') {
+      const invalidated = await campaign(
+        'FE revalidacao',
+        pendingState('human')
+      )
+      const opened = await invalidatePendingTrade(invalidated)
+      invalidated.report({
+        revision: opened.revision,
+        tradeId: opened.pendingTrade.id,
+        memberId: invalidated.human.id,
+      })
+      for (const name of ['controle', 'retomada-chave', 'retomada-sessao']) {
+        const game = await campaign('FE ' + name, pendingState('human'))
+        const session = await game.session()
+        assert(session.pendingTrade, 'O cenário exige uma oferta pendente.')
+        game.report({
+          revision: session.revision,
+          tradeId: session.pendingTrade.id,
+        })
+      }
+      return
+    }
     if (process.argv[2] === 'reserve-equipment') {
       for (const name of ['equipamento', 'inventario-cheio']) {
         const game = await campaign('FE ' + name, equipmentSetup)

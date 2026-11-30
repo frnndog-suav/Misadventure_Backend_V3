@@ -81,3 +81,26 @@ Esta revisão alterou apenas este devlog e usou os resultados integrados reporta
 O frontend confirmou os dois formatos observados na revisão `9070187`. O CONTRATO v1.26 documenta `forbidTrade` no catálogo de zonas, `negotiate` nas ações do membro elegível e a localização de `tradeOptions` e `pendingTrade` na raiz de `Party`. O ROADMAP v1.16 aponta para a nova revisão do contrato.
 
 Etapa documental verificada com a revisão do diff e `git diff --check`. A validação integrada aguarda o ajuste do schema de zona, a abertura dos saves sem erro de catálogo e os demais cenários da matriz da T-120 do frontend.
+
+### Preparação dos cenários restantes da T-120 do frontend
+
+O frontend confirmou a abertura dos quatro saves com a API real e o MSW desligado após a errata. O modo `reserve-recovery` de `test/run-feat-23.cjs` prepara uma oferta após a retirada do fragmento do convidado, uma execução contínua de controle e duas ofertas para retomar por chave e por sessão. A retirada ocorre depois da abertura e antes de entregar o save. A comparação da recusa parte desse estado já alterado e deve preservar oferta, bens, PA, revisão e RNG.
+
+Para o corte, o servidor local `test/serve-t91.cjs` usa o mesmo ponto de falha do E2E de REQ-195. O cabeçalho `X-T91-Cut-After-Ai-Turns: 0` no aceite deve retornar 500 com o consumo já persistido. Uma chave concorrente deve receber `ACTION_ADVANCE_PENDING` até a retomada. Depois, a ação original deve devolver 200 com o mesmo recibo em cada reenvio, a outra chave deve receber `staleTrade` e a transferência deve ocorrer uma vez, com estado e RNG equivalentes ao controle.
+
+Prettier, ESLint, `node --check` e `git diff --check` passaram. Aguardam confirmação do PostgreSQL local, migração do banco dedicado, inicialização da API de preparação pelo autor e verificação integrada do roteiro. A URL servida, a revisão executada e os IDs novos serão confirmados nessa verificação.
+
+### Verificação e entrega dos saves restantes
+
+A API de preparação em `http://127.0.0.1:3391` respondeu 200 em `/health` com `contractVersion: "1.13"`. Build de `d35425c`, com a alteração local no roteiro de preparação. O banco dedicado `misadventures_t91` foi migrado pelo Drizzle ORM após erro `uv_os_get_passwd` no Drizzle Kit.
+
+O HTTP direto e as leituras no PostgreSQL confirmaram a recusa por posse alterada com snapshot intacto. As duas retomadas retornaram 500 no corte, barraram outra chave com `ACTION_ADVANCE_PENDING`, concluíram na revisão 5 e devolveram repetidamente o recibo original. Uma chave diferente recebeu `staleTrade` após a conclusão. Controle e retomadas tiveram a mesma revisão, PA, saldos, fragmentos, RNG e sequência de tipos de eventos. A1 recebeu uma cópia de B e pagou uma moeda.
+
+| Cenário | Save reservado | Revisão inicial |
+|---|---|---|
+| Revalidação com fragmento B já retirado durante a oferta | `6ebf4f5e-352d-4484-87c7-3cb0ae3747de` | 3 |
+| Controle sem corte | `ac1b2ab9-e734-4648-86d7-988c2f74761e` | 3 |
+| Corte e retomada pela chave original | `9cd00d83-abdc-4bf4-a217-d8dfda439420` | 3 |
+| Corte e retomada por nova sessão | `dafd2309-7bd5-4ac5-97be-9d47e26940d6` | 3 |
+
+Manter a API de preparação e o PostgreSQL ligados para o frontend. A FEAT-23 e a T-121 aguardam o resultado integrado.
