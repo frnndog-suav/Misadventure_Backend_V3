@@ -1,6 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
 
-> **Versão:** 1.17 · **Data:** 2026-11-29
+> **Versão:** 1.18 · **Data:** 2026-11-29
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -85,7 +85,7 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | FEAT-21 | Acompanhar as vezes dos ajudantes de IA (P-02 aprovada) | 11.4 | validado | validado |
 | FEAT-22 | Recrutar ajudantes e combate em grupo | 19.5 | validado | validado |
 | FEAT-23 | Negociação ([CONTRATO v1.27](CONTRATO.md#feat-23--negociação--validado)) | 23 | validado | validado |
-| FEAT-24 | Métricas da IA no laboratório (taxa de nocaute, rodadas até concluir) | II.6, II.7 | a fazer | a fazer |
+| FEAT-24 | Métricas da IA no laboratório ([CONTRATO v1.28](CONTRATO.md#feat-24--métricas-da-ia-no-laboratório--proposto-be)) | II.6, II.7 | a fazer | a fazer |
 | FEAT-29 | Executável Tauri para um humano com IA (cliente do servidor remoto) | II.2 | a fazer | — |
 
 #### Pausa obrigatória para teste do autor
@@ -239,3 +239,4 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.15 | 2026-11-29 | FEAT-23 pronta no backend e registrada como `implementado (BE)` no CONTRATO v1.25 após os testes da T-121. Aguarda validação integrada. |
 | 1.16 | 2026-11-29 | Errata da FEAT-23 acordada e registrada no CONTRATO v1.26. Validação integrada aguarda o ajuste do schema de zona e os cenários restantes da T-120 do frontend. |
 | 1.17 | 2026-11-29 | FEAT-23 `validado` nos dois lados após a matriz da T-120 (CONTRATO v1.27, devlog FE 158). |
+| 1.18 | 2026-11-29 | FEAT-24 planejada no backend (SPEC-BACKEND v1.21, T-122 a T-125). CONTRATO v1.28 proposto pelo BE, aguardando revisão do FE. |

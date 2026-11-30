@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.27 · **Data:** 2026-11-29
+> **Versão do contrato:** 1.28 · **Data:** 2026-11-29
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -4205,6 +4205,111 @@ Duas chaves concorrentes podem consumir a oferta uma única vez. A segunda receb
 | Restrições e revalidação | Cobrir corpo inválido, combate, escolha pendente, revisão antiga, zona proibida, alvo inelegível, bem ausente e espaço insuficiente. Comparar motivo e, em `tradeOfferUnavailable`, membro e causa. Revalidar em teste controlado um aceite com posse ou capacidade alterada e comparar a oferta, bens, PA, revisão e RNG antes e depois da recusa HTTP. |
 | Cancelamento | Exercitar no domínio uma oferta pendente cancelada pelo iniciador, com liberação da escolha, bens e PA preservados. Na API deste escopo, tentar cancelar a oferta da IA como humano convidado e esperar `choicePending`. Usar um ID superado e esperar `staleTrade`, mesmo com ator incompatível. Na interface, conferir que a oferta da IA permite responder e que a oferta humana recebe resultado síncrono. |
 
+### FEAT-24 — Métricas da IA no laboratório — `proposto (BE)`
+
+Base: README II.6, II.7 e Apêndice B (L4), ROADMAP v1.18 e SPEC-BACKEND v1.21 (REQ-196 a REQ-200, D-159 a D-162). Como as demais rotas `/lab/*`, só existe com o laboratório ligado; desligado, `404 NOT_FOUND`.
+
+#### Configuração
+
+`GameConfigValues` ganha quatro chaves inteiras, com `values`, `defaults` e `limits` como as demais (PATCH tudo ou nada, reset, `LAB_CONFIG_INVALID` com `notInteger`/`outOfRange`). Só valem para a simulação; campanhas não as fotografam.
+
+| Chave | Padrão | Mínimo–máximo | Uso |
+|---|---|---|---|
+| `aiSimulationMaxRuns` | 20 | 1–100 | Teto de `runs` por pedido. |
+| `aiSimulationMaxRounds` | 200 | 1–1000 | Rodadas por execução antes de parar sem conclusão. |
+| `aiTargetMaxKnockoutsPer100Rounds` | 10 | 0–100 | Meta: nocautes por 100 rodadas-membro, no máximo. |
+| `aiTargetMaxRoundsToComplete` | 60 | 1–1000 | Meta: média de rodadas até concluir, no máximo. |
+
+#### Endpoint
+
+| Método | Rota | Pedido | Resposta | Erros |
+|---|---|---|---|---|
+| POST | `/lab/ai-simulations` | `AiSimulationRequest` | `200` `AiSimulationReport` | `400` `AI_SIMULATION_INVALID`, `404` `CARD_NOT_FOUND`, `409` `DIMENSION_INVALID`, `404` `NOT_FOUND` |
+
+Síncrono: a resposta traz o relatório completo. Roda `runs` campanhas só de ajudantes de IA, preparadas e avançadas pelas regras das FEATs 20 a 23 com as prioridades vigentes (`aiPlayerPriorities`), cada uma até a primeira conclusão da dimensão ou até `aiSimulationMaxRounds` rodadas. **Nada é gravado**: nenhuma campanha aparece em `/parties`. Mesmo pedido, configuração e conteúdo → mesmo relatório.
+
+#### Tipos
+
+```ts
+/** POST /lab/ai-simulations */
+interface AiSimulationRequest {
+  /** Carta de Dimensão publicada. */
+  dimensionCardId: string
+  /** Ajudantes de IA, de 1 a values.maxPlayers. */
+  aiCount: number
+  /** Execuções, de 1 a values.aiSimulationMaxRuns. */
+  runs: number
+  /** Inteiro de 0 a 2147483647; a execução i (base 0) usa seed + i. */
+  seed: number
+}
+
+interface AiSimulationRun {
+  index: number
+  seed: number
+  /** Concluiu a dimensão antes do teto. */
+  completed: boolean
+  /** Rodadas iniciadas até a conclusão ou o teto (a rodada da conclusão conta). */
+  rounds: number
+  /** Nocautes de membros (README 21) na execução. */
+  knockouts: number
+  /** knockouts × 100 ÷ (aiCount × rounds), 2 casas. */
+  knockoutsPer100Rounds: number
+}
+
+interface AiSimulationTarget {
+  /** Valor vigente da chave de meta. */
+  target: number
+  /** Valor medido (null só em roundsToComplete sem execução concluída). */
+  value: number | null
+  /** value ≤ target; false quando value é null. */
+  met: boolean
+}
+
+interface AiSimulationReport {
+  request: AiSimulationRequest
+  /** Limite de rodadas usado (values.aiSimulationMaxRounds). */
+  maxRounds: number
+  runs: AiSimulationRun[] // em ordem de index
+  summary: {
+    /** Concluídas ÷ runs, 2 casas (0 a 1). */
+    completionRate: number
+    /** Média de rounds das concluídas, 2 casas; null sem nenhuma. */
+    meanRoundsToComplete: number | null
+    /** Soma de knockouts × 100 ÷ soma de (aiCount × rounds), 2 casas. */
+    knockoutsPer100Rounds: number
+  }
+  targets: {
+    knockoutsPer100Rounds: AiSimulationTarget // aiTargetMaxKnockoutsPer100Rounds
+    roundsToComplete: AiSimulationTarget // aiTargetMaxRoundsToComplete
+  }
+}
+
+/** details do erro AI_SIMULATION_INVALID. */
+interface AiSimulationInvalidDetails {
+  fields: {
+    /** null só com invalidBody; com unknownKey, o nome recebido. */
+    field: string | null
+    reason: 'invalidBody' | 'unknownKey' | 'required' | 'notString' | 'notInteger' | 'outOfRange'
+  }[]
+}
+```
+
+Arredondamento: meio para cima, 2 casas. O frontend exibe os valores como vêm; não recalcula. `CARD_NOT_FOUND`: `dimensionCardId` inexistente, não publicado ou que não é Carta de Dimensão. `DIMENSION_INVALID`: a preparação da dimensão falhou (como na criação de grupo, FEAT-06); nada é devolvido parcialmente.
+
+#### Cenários de validação
+
+Conteúdo de teste do backend (`fixture`), laboratório ligado e configuração padrão. Os números exatos das execuções (`rounds`, `knockouts`, `completed`) saem da implementação e são entregues na validação integrada (T-125), junto com as sementes.
+
+- Quando `GET /lab/config`, então `values` e `defaults` trazem `aiSimulationMaxRuns: 20`, `aiSimulationMaxRounds: 200`, `aiTargetMaxKnockoutsPer100Rounds: 10`, `aiTargetMaxRoundsToComplete: 60`, e `limits` as faixas da tabela.
+- Quando `PATCH /lab/config` com `{ "aiSimulationMaxRuns": 0 }`, então `400 LAB_CONFIG_INVALID` com `details.fields = [{ "field": "aiSimulationMaxRuns", "reason": "outOfRange" }]`.
+- Quando `POST /lab/ai-simulations` com `{ "dimensionCardId": "fixture.test-dimension", "aiCount": 2, "runs": 3, "seed": 42 }`, então `200` com `runs` de `index` 0, 1, 2 e `seed` 42, 43, 44; `maxRounds: 200`; cada `rounds` entre 1 e 200; `summary` e `targets` coerentes com as fórmulas acima; `GET /parties` não muda.
+- Repetir o pedido anterior → corpo idêntico.
+- Dado `PATCH /lab/config` com `{ "aiSimulationMaxRounds": 1 }`, quando o mesmo pedido, então toda execução tem `rounds: 1` e, se nenhuma concluir, `meanRoundsToComplete: null` e `targets.roundsToComplete = { "target": 60, "value": null, "met": false }`.
+- Quando `POST /lab/ai-simulations` com `{ "dimensionCardId": "fixture.test-dimension", "aiCount": 0, "runs": 21, "seed": 1.5, "foo": 1 }`, então `400` com `{ "error": { "code": "AI_SIMULATION_INVALID", "message": "Simulação do laboratório inválida.", "details": { "fields": [{ "field": "aiCount", "reason": "outOfRange" }, { "field": "runs", "reason": "outOfRange" }, { "field": "seed", "reason": "notInteger" }, { "field": "foo", "reason": "unknownKey" }] } } }`.
+- Quando `POST /lab/ai-simulations` com `{}`, então `400 AI_SIMULATION_INVALID` com `required` para `dimensionCardId`, `aiCount`, `runs` e `seed`, nessa ordem.
+- Quando o corpo tem `"dimensionCardId": "fixture.nope"` (demais campos válidos), então `404` com `{ "error": { "code": "CARD_NOT_FOUND", "message": "Carta não encontrada." } }`.
+- Dado o laboratório desligado, quando `POST /lab/ai-simulations`, então `404 NOT_FOUND`.
+
 ## 4. Códigos de erro
 
 | Código | Quando acontece | FEAT |
@@ -4232,6 +4337,7 @@ Duas chaves concorrentes podem consumir a oferta uma única vez. A segunda receb
 | `LAB_GRANT_INVALID` | Doação do laboratório malformada ou de carta que não se doa (400); `details.fields`. | FEAT-10 |
 | `MEMBER_NOT_FOUND` | Membro inexistente no grupo (404). | FEAT-10 |
 | `PARTY_FROZEN` | Save congelado: a dimensão foi concluída e a próxima ainda não foi lançada (409, ao abrir a sessão). | FEAT-19 |
+| `AI_SIMULATION_INVALID` | Pedido de simulação do laboratório malformado (400); `details.fields` diz cada campo e o motivo. | FEAT-24 |
 | `LAB_GRANT_NO_SPACE` | A doação não cabe no inventário ou na pasta (409); `details.reason`. Nada muda. | FEAT-10 |
 
 ## 5. Histórico
@@ -4365,3 +4471,4 @@ Duas chaves concorrentes podem consumir a oferta uma única vez. A segunda receb
 | 1.25 | 2026-11-29 | BE | FEAT-23 `implementado (BE)`. Campanhas da T-121 verificadas na API real e recuperação do checkpoint verificada no E2E com PostgreSQL. Formatos e cenários da v1.24 preservados. Aguarda validação integrada. |
 | 1.26 | 2026-11-29 | BE | Errata da FEAT-23 acordada com o frontend. Documenta `forbidTrade` no catálogo de zonas e `negotiate` em `members[].player.availableActions`. |
 | 1.27 | 2026-11-29 | FE | FEAT-23 `validado` após a matriz da T-120 contra a API real, com MSW desligado (devlog FE 158). Recibo reenviado comparado como mesmo JSON, sem ordem de chaves. Sem mudança de formato. |
+| 1.28 | 2026-11-29 | BE | FEAT-24 `proposto (BE)`: quatro chaves de `LabConfig`, `POST /lab/ai-simulations` (síncrono, nada gravado), `AiSimulationReport` com nocautes por 100 rodadas-membro e metas, código `AI_SIMULATION_INVALID`. |
