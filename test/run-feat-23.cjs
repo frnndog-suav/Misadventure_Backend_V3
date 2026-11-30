@@ -517,6 +517,92 @@ async function main() {
       }
       return
     }
+    if (process.argv[2] === 'reserve-matrix') {
+      const opened = async (name, prepare, mutate = () => {}) => {
+        const game = await campaign('FE ' + name, prepare)
+        await game.session()
+        const { state } = await stored(game.id)
+        await mutate(state, game)
+        await save(game.id, state)
+        const { revision } = await stored(game.id)
+        game.report({ revision, url: base + '/parties/' + game.id })
+        return game
+      }
+      const helpersAway = (state) => {
+        for (const helper of state.members.slice(1))
+          helper.player.zoneId = 'fixture.old-mine'
+      }
+      const allAway = (state) => {
+        for (const { player } of state.members)
+          player.zoneId = 'fixture.old-mine'
+      }
+      const {
+        createCombat,
+      } = require('../dist/domain/campaign/enterprise/combat')
+      const wolves = await request('/catalog/cards/fixture.howling-wolves')
+      const unopened = async (name, prepare) => {
+        const game = await campaign('FE ' + name, prepare)
+        const { revision } = await stored(game.id)
+        game.report({ revision, url: base + '/parties/' + game.id })
+      }
+      await unopened('ia-ia-recusa', (state, human, first) => {
+        state.turn.memberId = first.id
+        human.player.zoneId = 'fixture.old-mine'
+        state.config.treasureValueUncommon = 1
+        first.player.inventory = [slot('fixture.lucky-coin')]
+      })
+      await opened('projecao-combate', undefined, (state, game) => {
+        state.combat = createCombat(
+          randomUUID(),
+          wolves,
+          game.human.id,
+          game.human.player,
+          state.config
+        )
+      })
+      await opened('projecao-escolha-pendente', pendingState('human'))
+      await opened('projecao-vez-ia', undefined, (state, game) => {
+        state.turn.memberId = game.first.id
+      })
+      await opened('projecao-zona-proibitiva', undefined, allAway)
+      await opened('projecao-sem-alvo', undefined, helpersAway)
+      await opened('projecao-save-legado', undefined, (state) => {
+        state.schemaVersion = 10
+        delete state.pendingTrade
+      })
+      const historic = await opened('recibo-historico')
+      const party = await historic.get()
+      const body = offer(party, historic.first, side(2), empty)
+      const key = randomUUID()
+      await historic.act(body, key)
+      await db.query(
+        "update party_action_receipts set response = response - 'tradeOptions' - 'pendingTrade' where party_id = $1 and key = $2",
+        [historic.id, key]
+      )
+      historic.report({ historicKey: key, body })
+      await unopened('capacidade-espaco-exato', equipmentSetup)
+      await unopened('capacidade-pasta-extra', (state, human, first) => {
+        state.config.tcgFolderCapacity = 1
+        human.player.tcgFolder = [{ cardId: attribute, copies: 1 }]
+        first.player.tcgFolder = [{ cardId: attribute, copies: 1 }]
+        first.player.mount = {
+          cardId: 'fixture.plow-horse',
+          inventory: [],
+          tcgFolder: [],
+        }
+      })
+      for (const name of ['capacidade-bolsa-limite', 'capacidade-bolsa-acima'])
+        await unopened(name, (state, human, first) => {
+          state.config.purseCapacity = 12
+          first.player.gold = 11
+        })
+      await unopened('restricao-corpo-invalido')
+      await unopened('restricao-revisao-antiga')
+      await unopened('restricao-zona-proibida', allAway)
+      await unopened('restricao-alvo-inelegivel', helpersAway)
+      await opened('cancelamento-pelo-convidado', pendingState('human'))
+      return
+    }
     if (process.argv[2] === 'reserve-equipment') {
       for (const name of ['equipamento', 'inventario-cheio']) {
         const game = await campaign('FE ' + name, equipmentSetup)
