@@ -1,6 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
 
-> **Versão:** 1.23 · **Data:** 2026-11-30
+> **Versão:** 1.24 · **Data:** 2026-11-30
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -252,3 +252,4 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.21 | 2026-11-30 | FEAT-24: lado backend `pronto` (CONTRATO v1.32 `implementado (BE)`); aguarda a validação do frontend. |
 | 1.22 | 2026-11-30 | FEAT-24 `validado` nos dois lados (T-123 do FE contra a API real, CONTRATO v1.33). |
 | 1.23 | 2026-11-30 | FEAT-29 (Tauri) adiada por decisão do autor (README B.22): sai do Momento 2 e da pausa, que entrega a versão jogável no navegador. Revisão visual com IA planejada no FE (SPEC-FRONTEND v1.19). |
+| 1.24 | 2026-11-30 | Pausa obrigatória do Momento 2 iniciada: campanha com IA validada no navegador nos dois desfechos (T-128 do FE, backend `8329cab`, CONTRATO v1.33). Desenvolvimento interrompido nos dois repositórios até o teste do autor e a autorização explícita do Momento 3. |
