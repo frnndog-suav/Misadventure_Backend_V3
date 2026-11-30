@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.26 · **Data:** 2026-11-29
+> **Versão do contrato:** 1.27 · **Data:** 2026-11-29
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -4115,7 +4115,7 @@ Propor transições públicas `combatInviteOpened`, `combatInviteAnswered`, `com
 
 Preparar URL, IDs de saves, catálogo, sementes, estado inicial e resultados por participante. T-109 começa após o acordo. T-112 usa API real, MSW desligado e os cenários acima.
 
-### FEAT-23 — Negociação — `implementado (BE)`
+### FEAT-23 — Negociação — `validado`
 
 Base: README §§11.3–11.4, 23, 28.1 e II.7, ROADMAP v1.16 e SPEC-BACKEND v1.20 (REQ-192 a REQ-195, T-118). O escopo é a campanha com um humano e ajudantes de IA.
 
@@ -4364,3 +4364,4 @@ Duas chaves concorrentes podem consumir a oferta uma única vez. A segunda receb
 | 1.24 | 2026-11-29 | BE | FEAT-23 acordada após o frontend confirmar os cinco ajustes da T-118 no CONTRATO v1.23 e a referência no ROADMAP v1.13. |
 | 1.25 | 2026-11-29 | BE | FEAT-23 `implementado (BE)`. Campanhas da T-121 verificadas na API real e recuperação do checkpoint verificada no E2E com PostgreSQL. Formatos e cenários da v1.24 preservados. Aguarda validação integrada. |
 | 1.26 | 2026-11-29 | BE | Errata da FEAT-23 acordada com o frontend. Documenta `forbidTrade` no catálogo de zonas e `negotiate` em `members[].player.availableActions`. |
+| 1.27 | 2026-11-29 | FE | FEAT-23 `validado` após a matriz da T-120 contra a API real, com MSW desligado (devlog FE 158). Recibo reenviado comparado como mesmo JSON, sem ordem de chaves. Sem mudança de formato. |
