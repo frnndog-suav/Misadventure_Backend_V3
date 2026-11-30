@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.24 · **Data:** 2026-11-29
+> **Versão do contrato:** 1.25 · **Data:** 2026-11-29
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -4115,7 +4115,7 @@ Propor transições públicas `combatInviteOpened`, `combatInviteAnswered`, `com
 
 Preparar URL, IDs de saves, catálogo, sementes, estado inicial e resultados por participante. T-109 começa após o acordo. T-112 usa API real, MSW desligado e os cenários acima.
 
-### FEAT-23 — Negociação — `acordado`
+### FEAT-23 — Negociação — `implementado (BE)`
 
 Base: README §§11.3–11.4, 23, 28.1 e II.7, ROADMAP v1.14 e SPEC-BACKEND v1.20 (REQ-192 a REQ-195, T-118). O escopo é a campanha com um humano e ajudantes de IA.
 
@@ -4361,3 +4361,4 @@ Duas chaves concorrentes podem consumir a oferta uma única vez. A segunda receb
 | 1.22 | 2026-11-29 | BE | FEAT-23 proposta para revisão do frontend. Define ofertas, capacidade bilateral, pausas da IA, retomada e cenários de negociação. |
 | 1.23 | 2026-11-29 | BE | FEAT-23 revisada na T-118 após retorno do FE. Define resultado síncrono, projeções, recibos, precedência das recusas e cenários. Aguarda acordo do FE. |
 | 1.24 | 2026-11-29 | BE | FEAT-23 acordada após o frontend confirmar os cinco ajustes da T-118 no CONTRATO v1.23 e a referência no ROADMAP v1.13. |
+| 1.25 | 2026-11-29 | BE | FEAT-23 `implementado (BE)`. Campanhas da T-121 verificadas na API real e recuperação do checkpoint verificada no E2E com PostgreSQL. Formatos e cenários da v1.24 preservados. Aguarda validação integrada. |

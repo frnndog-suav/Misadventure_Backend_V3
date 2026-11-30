@@ -1,0 +1,49 @@
+# 130 — Campanhas da FEAT-23
+
+- **ID** — T-121 · **Data** — 2026-11-29 · **Status** — verificação do backend concluída, aguardando o frontend.
+- **Referências** — CONTRATO v1.24, REQ-192 a REQ-195, devlog 129. Revisão de partida `293acae`.
+- **Horas** — a preencher pelo autor.
+
+## Preparação
+
+`test/prepare-feat-23.cjs` gera em diretório temporário uma cópia do catálogo de teste com a dimensão `fixture.test-dimension`. A conclusão na Mina Velha exige uma cópia de cada um dos fragmentos `fixture.trade-a` e `fixture.trade-b`. A Mina Velha proíbe negociar. O Porto Cinzento permite isolar as trocas sem eventos automáticos da dimensão.
+
+`test/run-feat-23.cjs` cria campanhas próprias pela API, prepara os estados iniciais pelo PostgreSQL e verifica respostas e persistência. O caso de combate usa o construtor de combate do build para preparar o save. A injeção de falha após o checkpoint é feita pelo E2E em instância isolada. Arquivos da etapa: os dois scripts, este devlog, seu índice, o registro de tempo, CONTRATO v1.25 e ROADMAP v1.15.
+
+## Verificação
+
+API real em `http://localhost:3336`, código da T-120 em `293acae`. O `/health` respondeu 200 e anunciou `contractVersion: "1.13"`. Os cenários foram conferidos pelo CONTRATO v1.24. O validador de conteúdo usado no boot aprovou o catálogo de 32 cartas.
+
+| Percurso | Save executado | Resultado |
+|---|---|---|
+| Humano → IA com 0 PA | `adb399ce-531e-47b8-a891-f2a02bbb00a0` | Aceite altera os saldos de 10/10/10 para 8/12/10. Recusa posterior mantém bens e PA. Ambos retornam 200 com resultado explícito e sem oferta pendente. Reenvios preservam os recibos. O recibo de aceite também foi regravado sem os dois campos de negociação e devolvido no formato histórico. |
+| IA → humano, aceitar | `0f33b2e8-0c8b-41de-9c63-59076e0d679c` | Oferta abre na r3. GET e nova sessão preservam revisão, oferta e prazo nulo. Duas chaves concorrem e só uma consome a oferta. A1 recebe B uma vez e retoma a rodada gravada. Reenvio integral, conflito de corpo e `staleTrade` verificados. |
+| IA → humano, recusar | `bba9d4e8-0225-498b-9df7-9923438e9a5f` | Oferta abre na r3 e a recusa resolve na r5. A1 conserva A, com recibo e evento de resolução da oferta correta. |
+| Duas pausas | `0c11df3c-63b0-4a29-8709-f8bee8aa9379` | Aceite da primeira oferta na r6 abre outra, com ID próprio. O recibo preserva o resultado anterior e entrega `tradeResolved` antes de `tradeOpened`. |
+| IA → IA, aceitar | `9234172e-f15c-46b4-8124-5ba1164da312` | A1 começa só com A, A2 só com B. A1 termina com A e B e paga uma moeda a A2. Eventos `3-1` e `3-2` trazem abertura e resolução nessa ordem. Reenvio mantém recibo e snapshot. |
+| IA → IA, recusar | `3dfdfac4-5ddd-455d-8d3e-c28d283c4631` | A1 oferece a Moeda da Sorte por uma moeda. A2 recusa. Tesouro e saldos 10/10/10 preservados. Abertura precede resolução, que precede o fim da vez. Reenvio preserva os eventos. |
+| Equipamento e capacidade | `82fcac88-88fa-46b2-bc90-7ca38dacc505` | Projeção exibe estado padrão e modificado, inclusive no inventário da montaria, e omite o campo na carta de atributo. Com ambos os inventários cheios, a troca abre as vagas e conserva refino 4, encantamento, duas marcas de reparo e quebra. A carta de atributo entra na pasta da montaria. O lote sem saída recebe `inventoryFull`. |
+| Equipamento em oferta | `3e496998-8227-45a9-bd14-a24e4da7c101` | A oferta da IA projeta o estado modificado da espada da montaria e o GET devolve a mesma oferta. |
+| Bolsa | `accbf03e-1d72-4258-af29-c3a1bcac61f9` | Saldo final 13 com capacidade 12 recebe `purseFull` e mantém o snapshot. O lote bilateral que termina com 12 é aceito. |
+| Restrições e save legado | `c81929c9-1b14-4ad2-a88d-93c71df17f6b`, `d59e6145-4097-4c0a-87b8-43749a4a4b51` | Combate, vez da IA, zona proibitiva e falta de alvo ocultam `negotiate` e projetam `tradeOptions: null`. O save v10 é lido com `pendingTrade: null`. Motivos e snapshots conferidos. O percurso humano também cobre corpo vazio, revisão velha, alvo inelegível e bem ausente. A oferta pendente bloqueia nova negociação com `choicePending`. |
+| Revalidação | `ba325632-dea2-4bb1-aabe-c581dd27ce28` | Após remover B do convidado no save de teste, o aceite retorna `tradeOfferUnavailable`, com o membro correto e `assetUnavailable`. Oferta, bens, PA, revisão e RNG permanecem iguais ao snapshot anterior à requisição. |
+| Cancelamento | Mesmos saves de IA → humano | Humano convidado recebe `choicePending` para a oferta corrente e `staleTrade` para ID divergente. O cancelamento pelo iniciador foi conferido no teste de domínio. |
+
+Passaram os 12 percursos do roteiro, 24 E2E de avanço automático e 11 testes de negociação no domínio. A injeção do E2E confirmou `ACTION_ADVANCE_PENDING` após a persistência do consumo e, após recuperação pela sessão, `staleTrade` para a outra chave e reenvio integral da vencedora. O runner padrão falhou ao carregar o binding nativo do SWC, e as duas suítes passaram com configurações temporárias de transpilações do TypeScript e do Vite.
+
+## Saves reservados para o frontend
+
+Configure `VITE_API_URL=http://localhost:3336` e use MSW desligado. A dimensão é `fixture.test-dimension` e o RNG inicial é `[0,0,0,10]` em todos os saves. Os cinco primeiros começam na revisão 1, antes de abrir sessão.
+
+| Save | ID | Roteiro e resultado esperado |
+|---|---|---|
+| Humano → IA | `15023f4b-de36-4415-85b7-67db8ab85c3e` | Abra a sessão. Com zero PA, negocie com A1 oferecendo 2 ouro. Espere aceite síncrono e saldos Lia/A1 de 8/12. Peça 2 ouro de volta sem contrapartida. Espere recusa e saldos preservados. |
+| IA → humano, aceitar | `ba26fb79-c0d6-4869-ada1-7f175f0e7576` | Abra a sessão. A1 oferece uma moeda por B e pausa na r3. Reabra a sessão antes da resposta e confira a mesma oferta. Aceite e espere A1 com A e B, a resolução da oferta e a retomada da vez. |
+| IA → humano, recusar | `8629d489-9a9c-40c8-955e-4b8fba2eb41a` | Abra a sessão para receber a oferta. Recuse e confira que Lia conserva B e A1 conserva A. |
+| IA → IA, aceitar | `b9250080-df15-4a97-aae4-05a7fec7e2b4` | Abra a sessão e confira abertura antes da resolução no lote automático. A1 termina com A e B; A2 recebe uma moeda. |
+| Equipamento | `1f7491bd-77e5-444a-bc63-d9743733b1c8` | Com inventários cheios, ofereça 1 moeda, a espada refinada e a carta de Força em troca do escudo de A1. Confira o estado das cópias, o aceite e a carta na pasta da montaria. Repetir a intenção sem liberar vaga em um save novo deve mostrar `inventoryFull`. |
+| Equipamento em oferta | `3e496998-8227-45a9-bd14-a24e4da7c101` | A sessão já tem oferta na r3. Confira a espada da montaria com refino 4, encantamento e duas marcas de reparo. A oferta permite responder e permanece igual ao reabrir. |
+
+## Retomada
+
+A FEAT-23 está `implementado (BE)` no CONTRATO v1.25 e pronta no backend no ROADMAP v1.15. A T-121 e a FEAT aguardam a confirmação integrada. Manter disponíveis o PostgreSQL e a API na porta 3336.
