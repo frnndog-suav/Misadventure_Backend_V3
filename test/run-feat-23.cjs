@@ -333,6 +333,18 @@ function equipmentSetup(state, human, first) {
   }
 }
 
+// A IA só aceita com ganho próprio (REQ-194): oferecer a carta com 1 de ouro.
+function extraFolderSetup(state, human, first) {
+  state.config.tcgFolderCapacity = 1
+  human.player.tcgFolder = [{ cardId: attribute, copies: 1 }]
+  first.player.tcgFolder = [{ cardId: attribute, copies: 1 }]
+  first.player.mount = {
+    cardId: 'fixture.plow-horse',
+    inventory: [],
+    tcgFolder: [],
+  }
+}
+
 async function equipment(game) {
   const party = await game.session()
   const { initiator, targets } = party.tradeOptions
@@ -517,6 +529,12 @@ async function main() {
       }
       return
     }
+    if (process.argv[2] === 'reserve-extra-folder') {
+      const game = await campaign('FE capacidade-pasta-extra', extraFolderSetup)
+      const { revision } = await stored(game.id)
+      game.report({ revision, url: base + '/parties/' + game.id })
+      return
+    }
     if (process.argv[2] === 'reserve-matrix') {
       const opened = async (name, prepare, mutate = () => {}) => {
         const game = await campaign('FE ' + name, prepare)
@@ -581,16 +599,7 @@ async function main() {
       )
       historic.report({ historicKey: key, body })
       await unopened('capacidade-espaco-exato', equipmentSetup)
-      await unopened('capacidade-pasta-extra', (state, human, first) => {
-        state.config.tcgFolderCapacity = 1
-        human.player.tcgFolder = [{ cardId: attribute, copies: 1 }]
-        first.player.tcgFolder = [{ cardId: attribute, copies: 1 }]
-        first.player.mount = {
-          cardId: 'fixture.plow-horse',
-          inventory: [],
-          tcgFolder: [],
-        }
-      })
+      await unopened('capacidade-pasta-extra', extraFolderSetup)
       for (const name of ['capacidade-bolsa-limite', 'capacidade-bolsa-acima'])
         await unopened(name, (state, human, first) => {
           state.config.purseCapacity = 12
