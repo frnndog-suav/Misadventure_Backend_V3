@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.20 · **Data:** 2026-11-29
+> **Versão da spec:** 1.21 · **Data:** 2026-11-29
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -509,6 +509,16 @@ Planejamento aprovado pelo autor em 2026-11-29. Base: README §§11.3–11.4, 23
 - **REQ-194 — Negociação da IA.** Dado um ajudante elegível, quando avaliar uma oferta ou puder iniciar na sua vez, então aplicar as prioridades de II.7 em ordem. Vetar perda de recursos necessários à sobrevivência. Priorizar uma troca que permita a um dos participantes completar integralmente o requisito de itens onde nenhum dos dois o cumpria. Nos demais casos exigir ganho próprio em progresso de missão, Pico ou ouro, avaliados nessa ordem. Avaliar com o estado simulado após a troca e reutilizar as avaliações de jogo disponíveis. Para iniciar, priorizar candidatos que reúnam os itens faltantes, pedir apenas o necessário e desempatar pela ordem de membros do grupo e pelo ID da carta. Sem uma oferta válida e vantajosa, seguir a política normal. Após uma tentativa autônoma na vez, seguir o restante do avanço, inclusive após recusa. Uma mesma entrada e semente devem gerar a mesma decisão.
 - **REQ-195 — Pausa recuperável.** Dada uma oferta da IA ao humano, quando alcançar a escolha, então persistir a oferta e a continuação com o mesmo mecanismo das FEATs 20 a 22. A resposta válida consome a decisão uma vez, retoma o avanço e preserva a semântica de revisão e dos recibos. Entre ajudantes, resolver automaticamente e manter a ordem dos acontecimentos. Saves anteriores sem oferta continuam carregáveis.
 
+### FEAT-24 — Métricas da IA no laboratório
+
+Proposta para revisão (2026-11-29). Base: README II.6, II.7 e Apêndice B (L4), ROADMAP v1.14 e as escolhas do autor de 2026-11-29: métricas por **simulação no laboratório**, taxa de nocaute **por rodada**, execução **síncrona com tetos**. Formatos exatos: CONTRATO, seção FEAT-24 (a propor na T-122).
+
+- **REQ-196 — Metas e tetos na configuração.** Dado o laboratório ligado, quando `GET /lab/config`, então `values`, `defaults` e `limits` trazem as chaves da D-159: tetos `aiSimulationMaxRuns` e `aiSimulationMaxRounds` e metas `aiTargetMaxKnockoutsPer100Rounds` e `aiTargetMaxRoundsToComplete`. PATCH e reset seguem REQ-05 a REQ-07; valor não inteiro ou fora de `limits` → `400 LAB_CONFIG_INVALID` sem salvar nada.
+- **REQ-197 — Simulação de campanhas só de IA.** Dado o laboratório ligado, uma Carta de Dimensão publicada e um pedido com `dimensionCardId`, `aiCount` (de 1 a `maxPlayers` vigente), `runs` (de 1 a `aiSimulationMaxRuns`) e `seed` inteiro, quando `POST /lab/ai-simulations`, então rodar `runs` campanhas independentes, a execução `i` (base 0) com a semente `seed + i`, cada uma preparada pelo fluxo real (REQ-179, com todos os membros ajudantes de IA e as prioridades vigentes, REQ-181) e avançada pelas regras de REQ-182, REQ-183 e das FEATs 22 e 23 até a **primeira conclusão da dimensão** ou até completar `aiSimulationMaxRounds` rodadas. Nada é gravado: nenhuma campanha, save ou recibo aparece em `/parties`, e a configuração e o conteúdo não mudam. Mesmo pedido, configuração e conteúdo → relatório idêntico.
+- **REQ-198 — Métricas por execução.** Dada uma execução terminada, quando montar o relatório, então registrar `seed`, `completed` (concluiu a dimensão), `rounds` (rodadas iniciadas até a conclusão ou o teto; a rodada da conclusão conta), `knockouts` (total de nocautes de membros, README 21) e `knockoutsPer100Rounds = knockouts × 100 ÷ (aiCount × rounds)`, arredondado a 2 casas.
+- **REQ-199 — Resumo e metas.** Dado o conjunto de execuções, quando responder `200`, então trazer as execuções em ordem de `i` e o resumo: `completionRate` (concluídas ÷ `runs`), `meanRoundsToComplete` (média de `rounds` só das concluídas; `null` sem nenhuma) e `knockoutsPer100Rounds` (total de nocautes × 100 ÷ soma de `aiCount × rounds`), arredondados a 2 casas; e, por meta, o alvo vigente e `met` (`knockoutsPer100Rounds ≤ aiTargetMaxKnockoutsPer100Rounds`; `meanRoundsToComplete ≤ aiTargetMaxRoundsToComplete`, `false` quando `null`).
+- **REQ-200 — Pedido inválido e laboratório desligado.** Dado corpo que não é objeto, campo ausente, não inteiro ou fora da faixa, quando `POST /lab/ai-simulations`, então `400` com o código e os `details.fields` do contrato, sem simular. Dimensão inexistente ou não publicada → o código do contrato (proposta: `404 CARD_NOT_FOUND`). Laboratório desligado → `404 NOT_FOUND` (REQ-08).
+
 ## Decisões
 
 - **D-111 — Persistência da FEAT-15.** Salvar quadro, deck de origem, missões e etapas, vínculo de tentativa, concessões e entrega pendente pelas portas existentes. Usar IDs e RNG pelas portas, com transições atômicas e ordem estável. Recusas preservam save, decks e RNG. GET e reabertura não reaplicam progresso e preservam a retomada do nocaute da FEAT-14.
@@ -703,6 +713,11 @@ Planejamento aprovado pelo autor em 2026-11-29. Base: README §§11.3–11.4, 23
 - **D-156 — Política de decisão (proposta).** Manter a seleção de intenções em código de domínio determinístico, com avaliação lexicográfica das prioridades e desempate por ordem estável das opções. Separar os sorteios uniformes de classe e especialização dessa avaliação. Aplicar intenções pelos validadores e resoluções existentes. Definir limites de avaliação e de escolhas por vez na implementação, com encerramento legal ou continuação recuperável quando couber. Medir a duração com cinco ajudantes antes da entrega.
 - **D-157 — Transações e serialização por save (proposta).** Usar a trava transacional existente com nova leitura após adquirir a trava em cada transação. Persistir a intenção humana e o recibo na mesma transação; cada vez automática concluída tem transação própria para estado, RNG e checkpoint. Finalizar o recibo com o snapshot público e o lote completo na transação que confirma o fim do avanço, inclusive via POST de sessão. Guardar a identidade do corpo validado e o corpo completo da resposta; consultar o recibo antes de executar qualquer nova jogada. Reenvios concorrentes compartilham o progresso persistido. Manter domínio livre de NestJS e Drizzle.
 - **D-158 — Validação determinística (proposta).** Preparar campanhas pelo fluxo real em Postgres e catálogo dedicados, com sementes conhecidas, interrupções controladas nas fronteiras de commit e restauração da configuração anterior. Comparar com execução equivalente contínua e publicar o roteiro HTTP, as entradas e os resultados para a T-104.
+
+- **D-159 — Chaves da FEAT-24 (proposta, 2026-11-29).** Inteiras, como as demais (REQ-06). Padrões e faixas iniciais, a confirmar pelo autor: `aiSimulationMaxRuns` 20 (1–100), `aiSimulationMaxRounds` 200 (1–1000), `aiTargetMaxKnockoutsPer100Rounds` 10 (0–100), `aiTargetMaxRoundsToComplete` 60 (1–1000). A taxa é por 100 rodadas-membro para a meta ser inteira. Campanhas não fotografam essas chaves (só valem para a simulação).
+- **D-160 — Campanha sem humano só na simulação (proposta).** O domínio ganha uma preparação com zero humanos, usada apenas pelo caso de uso da simulação; `POST /parties` continua exigindo o humano host (REQ-178). Sem humanos, o avanço de REQ-183 nunca para em decisão humana; recrutamento (REQ-186) e negociação (REQ-194) seguem as regras de IA com IA. A simulação para na primeira conclusão (não prepara a sucessora nem congela).
+- **D-161 — Execução em memória e síncrona (proposta).** O caso de uso roda o agregado em memória, sem transação, trava nem repositório de campanha; `Rng` semeado por execução e IDs determinísticos por execução. Os tetos limitam o tempo da resposta; sem fila nem job. Nocautes contados pelos eventos de domínio do agregado (`pullDomainEvents()`), sem campo novo no save.
+- **D-162 — Fora do escopo.** Métricas de campanhas reais, histórico de simulações, gráficos e comparação entre configurações. O autor compara rodando de novo com outra configuração. Sem migração do Drizzle prevista (nada é gravado; as chaves novas cabem no armazenamento atual da configuração, a conferir na T-124).
 
 ## 4. Tarefas
 
@@ -918,6 +933,13 @@ Contrato necessário (seção FEAT-11, a propor pelo backend com `/contrato FEAT
 - [x] **T-120 — Política da IA, HTTP e retomada (REQ-192, REQ-194, REQ-195).** Integrar ações, projeções, persistência, eventos e avanço automático. Verificar determinismo, concorrência e reenvio.
 - [ ] **T-121 — Campanhas e validação integrada (REQ-192 a REQ-195).** Executar os cenários no backend e entregar ao frontend revisão, URL, saves, sementes e resultados esperados. Registrar a implementação após verificar o backend e fechar a FEAT após confirmação integrada.
 
+### FEAT-24 — Métricas da IA no laboratório
+
+- [ ] **T-122 — Contrato (REQ-196 a REQ-200).** Propor pelo backend a seção FEAT-24 do CONTRATO: chaves novas de `LabConfig`, `POST /lab/ai-simulations` com `AiSimulationRequest` e `AiSimulationReport`, motivos de `details.fields`, código da dimensão inválida e cenários. Sem código. **Verificação:** seção `acordado` após o retorno do frontend.
+- [ ] **T-123 — Simulação no domínio (REQ-197 a REQ-199, D-160, D-161).** Preparação sem humano, laço de avanço até a conclusão ou o teto, contagem por eventos e cálculo do relatório. Unitários com conteúdo de teste e sementes fixas, inclusive reprodutibilidade. **Verificação:** `npx vitest related --run` dos arquivos tocados.
+- [ ] **T-124 — Configuração e HTTP (REQ-196, REQ-197, REQ-200).** Chaves na configuração do laboratório, parser do pedido, controller e presenter. e2e Supertest de config, simulação, erros e laboratório desligado. **Verificação:** `npm run test:e2e` dos controllers do laboratório.
+- [ ] **T-125 — Validação integrada.** Registrar `implementado (BE)` e entregar ao frontend URL, dimensão, sementes e relatório esperado; fechar após a confirmação.
+
 ## 8. Histórico
 
 | Versão | Data | Mudança |
@@ -1046,3 +1068,4 @@ Contrato necessário (seção FEAT-11, a propor pelo backend com `/contrato FEAT
 | 1.18 | 2026-11-27 | FEAT-22 encerrada após o retorno final da T-112, com T-113 a T-117 concluídas conforme os devlogs 120 a 124. |
 | 1.19 | 2026-11-29 | Planejamento aprovado da FEAT-23, com REQ-192 a REQ-195 e T-118 a T-121. CONTRATO v1.22 proposto pelo backend. |
 | 1.20 | 2026-11-29 | T-118 concluída com o acordo da FEAT-23 no CONTRATO v1.24. T-119 é a próxima tarefa de implementação. |
+| 1.21 | 2026-11-29 | FEAT-24 planejada (proposta): REQ-196 a REQ-200, D-159 a D-162, T-122 a T-125. Simulação no laboratório, nocautes por 100 rodadas-membro, execução síncrona com tetos. |
