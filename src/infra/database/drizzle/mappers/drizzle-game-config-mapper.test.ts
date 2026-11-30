@@ -31,6 +31,19 @@ describe('DrizzleGameConfigMapper', () => {
     expect(Object.keys(config.values)).not.toContain('removedKey')
   })
 
+  it('REQ-196 (D-165 d): aiSimulationMaxRounds salvo acima de 300 volta ao padrão 200', () => {
+    const config = DrizzleGameConfigMapper.toDomain({
+      values: { aiSimulationMaxRounds: 1000 },
+    })
+
+    expect(config.values.aiSimulationMaxRounds).toBe(200)
+    expect(
+      DrizzleGameConfigMapper.toDomain({
+        values: { aiSimulationMaxRounds: 300 },
+      }).values.aiSimulationMaxRounds
+    ).toBe(300)
+  })
+
   it('REQ-09: valor salvo fora dos limites ou não inteiro cai no padrão', () => {
     const config = DrizzleGameConfigMapper.toDomain({
       values: {

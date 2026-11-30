@@ -119,20 +119,20 @@
       }
     }
   },
-  "2 IAs, 2 execuções, teto 1000": {
+  "2 IAs, 2 execuções, teto 300": {
     "request": {
       "dimensionCardId": "fixture.test-dimension",
       "aiCount": 2,
       "runs": 2,
       "seed": 42
     },
-    "maxRounds": 1000,
+    "maxRounds": 300,
     "runs": [
       {
         "index": 0,
         "seed": 42,
         "completed": false,
-        "rounds": 1000,
+        "rounds": 300,
         "knockouts": 0,
         "knockoutsPer100Rounds": 0
       },
@@ -140,7 +140,7 @@
         "index": 1,
         "seed": 43,
         "completed": false,
-        "rounds": 1000,
+        "rounds": 300,
         "knockouts": 0,
         "knockoutsPer100Rounds": 0
       }
@@ -163,20 +163,20 @@
       }
     }
   },
-  "6 IAs, 1 execução, teto 1000": {
+  "6 IAs, 1 execução, teto 300": {
     "request": {
       "dimensionCardId": "fixture.test-dimension",
       "aiCount": 6,
       "runs": 1,
       "seed": 42
     },
-    "maxRounds": 1000,
+    "maxRounds": 300,
     "runs": [
       {
         "index": 0,
         "seed": 42,
         "completed": false,
-        "rounds": 1000,
+        "rounds": 300,
         "knockouts": 0,
         "knockoutsPer100Rounds": 0
       }

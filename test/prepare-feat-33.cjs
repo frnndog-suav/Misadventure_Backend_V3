@@ -429,7 +429,7 @@ async function campaigns(mode) {
             actionPoints: 3,
             gold: 150,
             inventory: player.inventory,
-          completionItems: player.completionItems,
+            completionItems: player.completionItems,
             vault: player.vault,
             market,
             ...internal(state),

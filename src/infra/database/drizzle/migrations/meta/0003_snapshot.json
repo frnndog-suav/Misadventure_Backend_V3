@@ -143,12 +143,8 @@
           "name": "party_action_receipts_party_id_parties_id_fk",
           "tableFrom": "party_action_receipts",
           "tableTo": "parties",
-          "columnsFrom": [
-            "party_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["party_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -156,10 +152,7 @@
       "compositePrimaryKeys": {
         "party_action_receipts_party_id_key_pk": {
           "name": "party_action_receipts_party_id_key_pk",
-          "columns": [
-            "party_id",
-            "key"
-          ]
+          "columns": ["party_id", "key"]
         }
       },
       "uniqueConstraints": {},

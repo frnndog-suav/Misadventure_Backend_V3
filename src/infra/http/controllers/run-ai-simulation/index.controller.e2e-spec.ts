@@ -50,7 +50,7 @@ describe('FEAT-24: POST /lab/ai-simulations (e2e)', () => {
     expect(response.body.defaults).toMatchObject(defaults)
     expect(response.body.limits).toMatchObject({
       aiSimulationMaxRuns: { min: 1, max: 100 },
-      aiSimulationMaxRounds: { min: 1, max: 1000 },
+      aiSimulationMaxRounds: { min: 1, max: 300 },
       aiTargetMaxKnockoutsPer100Rounds: { min: 0, max: 100 },
       aiTargetMaxRoundsToComplete: { min: 1, max: 1000 },
     })
@@ -71,6 +71,26 @@ describe('FEAT-24: POST /lab/ai-simulations (e2e)', () => {
     })
     const config = await request(server).get('/lab/config').expect(200)
     expect(config.body.values.aiSimulationMaxRuns).toBe(20)
+  })
+
+  it('REQ-196 (D-165 d): teto de rodadas 300; 301 → 400 outOfRange, 300 aceito', async () => {
+    const server = app.getHttpServer()
+    const response = await request(server)
+      .patch('/lab/config')
+      .send({ aiSimulationMaxRounds: 301 })
+      .expect(400)
+
+    expect(response.body.error).toMatchObject({
+      code: 'LAB_CONFIG_INVALID',
+      details: {
+        fields: [{ field: 'aiSimulationMaxRounds', reason: 'outOfRange' }],
+      },
+    })
+    const accepted = await request(server)
+      .patch('/lab/config')
+      .send({ aiSimulationMaxRounds: 300 })
+      .expect(200)
+    expect(accepted.body.values.aiSimulationMaxRounds).toBe(300)
   })
 
   it('REQ-196: PATCH salva as chaves e o reset volta aos padrões', async () => {

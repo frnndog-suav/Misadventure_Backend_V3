@@ -113,7 +113,10 @@ describe('loadContent', () => {
         ],
         cards: [
           { status: 'draft', card: makeAttributeCard() },
-          { status: 'published', card: makeItemCard({ completionItem: false }) },
+          {
+            status: 'published',
+            card: makeItemCard({ completionItem: false }),
+          },
         ],
         classes: [],
       },

@@ -32,16 +32,16 @@ const CASES = [
     maxRounds: 200,
   },
   {
-    name: '2 IAs, 2 execuções, teto 1000',
+    name: '2 IAs, 2 execuções, teto 300',
     aiCount: 2,
     runs: 2,
-    maxRounds: 1000,
+    maxRounds: 300,
   },
   {
-    name: '6 IAs, 1 execução, teto 1000',
+    name: '6 IAs, 1 execução, teto 300',
     aiCount: 6,
     runs: 1,
-    maxRounds: 1000,
+    maxRounds: 300,
   },
 ]
 
