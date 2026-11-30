@@ -1,6 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
 
-> **Versão:** 1.22 · **Data:** 2026-11-30
+> **Versão:** 1.23 · **Data:** 2026-11-30
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -86,11 +86,10 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | FEAT-22 | Recrutar ajudantes e combate em grupo | 19.5 | validado | validado |
 | FEAT-23 | Negociação ([CONTRATO v1.27](CONTRATO.md#feat-23--negociação--validado)) | 23 | validado | validado |
 | FEAT-24 | Métricas da IA no laboratório ([CONTRATO v1.33](CONTRATO.md#feat-24--métricas-da-ia-no-laboratório--validado)) | II.6, II.7 | validado | validado |
-| FEAT-29 | Executável Tauri para um humano com IA (cliente do servidor remoto) | II.2 | a fazer | — |
 
 #### Pausa obrigatória para teste do autor
 
-1. Finalizar e validar todas as funcionalidades previstas para um humano com ajudantes de IA, incluindo a revisão visual dos fluxos com IA e, depois, o executável. A FEAT-29 mantém o servidor remoto para o jogo individual.
+1. Finalizar e validar todas as funcionalidades previstas para um humano com ajudantes de IA, incluindo a revisão visual dos fluxos com IA. A versão jogável é entregue no navegador; o executável (FEAT-29) está adiado.
 2. Assim que só restar o escopo de multiplayer entre humanos, entregar ao autor a versão jogável e o roteiro para testar uma campanha com IA, da criação do save à conclusão da dimensão. Registrar a revisão e interromper o desenvolvimento nos dois repositórios.
 3. Depois do teste do autor e da resolução de eventuais ajustes da versão com IA, pedir autorização explícita para iniciar o Momento 3. Até recebê-la, manter bloqueadas as tarefas de multiplayer online, inclusive código preparatório, protótipos, dependências e infraestrutura dedicados. A confirmação do teste e a conclusão das FEATs anteriores não liberam essa etapa.
 
@@ -103,7 +102,15 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | FEAT-27 | Relógios da vez e jogador ausente | 11.3 | bloqueado | bloqueado |
 | FEAT-28 | Desconexão e IA que assume o personagem | 28.1 | bloqueado | bloqueado |
 
-**FEAT-30 e FEAT-29:** o acabamento solo inclui layout de PC, componentes e estados, tratamento PSX, artes e ícones do autor, animações simples e transições de interface. A revisão visual dos fluxos com IA ocorre no Momento 2 antes da FEAT-29. As adaptações específicas para vários humanos entram no Momento 3.
+**FEAT-30 e revisão visual com IA:** o acabamento solo inclui layout de PC, componentes e estados, tratamento PSX, artes e ícones do autor, animações simples e transições de interface. A revisão visual dos fluxos com IA ocorre no Momento 2, antes da pausa. As adaptações específicas para vários humanos entram no Momento 3.
+
+### Adiado por decisão do autor
+
+| FEAT | Título | README | FE | BE |
+|---|---|---|---|---|
+| FEAT-29 | Executável Tauri (cliente do servidor remoto) | II.2, B.22 | adiado | — |
+
+**FEAT-29 (decisão do autor, 2026-11-30):** fora do Momento 2 e da pausa obrigatória. Nenhum dos lados instala, configura ou prepara o Tauri até o autor decidir retomá-la. A decisão F28 (servidor remoto obrigatório) continua valendo para quando for retomada.
 
 **FEAT-31 (decisão do autor, 2026-11-15):** vem logo depois da FEAT-05, para o autor criar conteúdo de teste desde a FEAT-06. Como o laboratório, o editor cresce junto: cada FEAT que trouxer conteúdo novo (FEAT-06 classes com deck pré-pronto, Carta de Dimensão e forma das setas das zonas; FEAT-11 efeitos estruturados, FEAT-15 missões, FEAT-16 boosters e estoque, FEAT-17 encantamentos, FEAT-18 montarias, FEAT-19 campos de conclusão da Carta de Dimensão) acrescenta os campos dela ao editor.
 
@@ -244,3 +251,4 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.20 | 2026-11-30 | FEAT-24: teto de `aiSimulationMaxRounds` em 300, acordado no CONTRATO v1.31. |
 | 1.21 | 2026-11-30 | FEAT-24: lado backend `pronto` (CONTRATO v1.32 `implementado (BE)`); aguarda a validação do frontend. |
 | 1.22 | 2026-11-30 | FEAT-24 `validado` nos dois lados (T-123 do FE contra a API real, CONTRATO v1.33). |
+| 1.23 | 2026-11-30 | FEAT-29 (Tauri) adiada por decisão do autor (README B.22): sai do Momento 2 e da pausa, que entrega a versão jogável no navegador. Revisão visual com IA planejada no FE (SPEC-FRONTEND v1.19). |

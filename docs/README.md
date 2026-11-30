@@ -1,6 +1,6 @@
 # Misadventures
 
-> **Revisão do documento:** 2026-11-27. A revisão desta data institui a pausa obrigatória antes do multiplayer online (III.4).
+> **Revisão do documento:** 2026-11-30. A revisão desta data adia o executável Tauri (B.22); a pausa obrigatória antes do multiplayer online (III.4) entrega a versão no navegador.
 
 > *Working title.* Jogo de cartas colecionáveis (TCG) para web, com frontend e backend, que mistura **TCG**, **RPG**, **jogo de tabuleiro**, **grind** e **interatividade em tempo real**.
 
@@ -2503,7 +2503,7 @@ Valores padrão para teste ([7.2](#72-energia-pico-e-vigor)). Quando uma carta d
 ## II.2 Stack
 
 - **Frontend:** TypeScript, Vite, React, TanStack Query (React Query) e React Router DOM, além de outras bibliotecas a decidir durante o desenvolvimento.
-  - Primeiro roda localmente via web; depois será portado para executável de PC com **[Tauri](https://v2.tauri.app/start/)**. **Distribuição do executável (decidida):** **servidor remoto obrigatório**. O executável Tauri é só o cliente (frontend); o backend NestJS e o banco de dados rodam sempre num servidor remoto, o mesmo da versão web. Não há backend embutido nem banco local, e é preciso estar conectado para jogar, inclusive sozinho.
+  - Primeiro roda localmente via web; depois será portado para executável de PC com **[Tauri](https://v2.tauri.app/start/)** (**adiado** por decisão do autor, [B.22](#b22-vigésima-segunda-revisão-30112026): não implementar nem preparar até o autor retomar). **Distribuição do executável (decidida):** **servidor remoto obrigatório**. O executável Tauri é só o cliente (frontend); o backend NestJS e o banco de dados rodam sempre num servidor remoto, o mesmo da versão web. Não há backend embutido nem banco local, e é preciso estar conectado para jogar, inclusive sozinho.
   - **O jogo é inteiramente 2D.** Não há renderização 3D. O estilo PSX ([II.5](#ii5-estilo-gráfico-psx)) aparece nas **imagens, ícones, animações e transições**.
 - **Backend:** TypeScript, NestJS, ORM Drizzle, arquitetura hexagonal e Domain-Driven Design, além de WebSockets, Socket.IO, Aggregate Root, Domain Events & State Machine, Portas (interfaces) e Adaptadores (implementações), e outras tecnologias e arquiteturas que surgirem conforme a necessidade.
   - **Docker Compose** para o banco de dados e o backend, para implementar primeiro localmente antes do deploy (as plataformas de hospedagem são pagas).
@@ -2611,7 +2611,7 @@ A lista completa de valores está no [Apêndice A](#apêndice-a--valores-ajustá
   1. Jogo funcional (frontend e backend) para **um jogador**.
   2. **Mais jogadores controlados por IA** (testar com outros três jogadores, todos IAs oniscientes; veja [II.7](#ii7-jogadores-controlados-por-ia)).
   3. Jogo **online web** com interatividade em tempo real, WebSockets, etc.
-- **Pausa obrigatória entre os momentos 2 e 3.** Concluir e validar a versão para um humano com ajudantes de IA, incluindo o acabamento visual (FEAT-30) e, em seguida, o executável Tauri (FEAT-29) com conexão ao servidor remoto. Entregar a versão jogável e o roteiro de teste ao autor e interromper o desenvolvimento nos dois repositórios. Após o teste e eventuais ajustes, pedir e aguardar a autorização explícita do autor antes de iniciar a implementação ou qualquer trabalho preparatório de multiplayer entre humanos. O [`ROADMAP.md`](ROADMAP.md) §3 detalha a passagem entre os momentos.
+- **Pausa obrigatória entre os momentos 2 e 3.** Concluir e validar a versão para um humano com ajudantes de IA, incluindo o acabamento visual (FEAT-30) e a revisão visual dos fluxos com IA, no navegador e com conexão ao servidor remoto (o executável Tauri está adiado, B.22). Entregar a versão jogável e o roteiro de teste ao autor e interromper o desenvolvimento nos dois repositórios. Após o teste e eventuais ajustes, pedir e aguardar a autorização explícita do autor antes de iniciar a implementação ou qualquer trabalho preparatório de multiplayer entre humanos. O [`ROADMAP.md`](ROADMAP.md) §3 detalha a passagem entre os momentos.
 - Separar em **dois arquivos**: um com todo o contexto, regras, aspectos e etapas do frontend, e outro com o mesmo para o backend.
 
 **Etapa 2 — Manual de regras para jogadores**
@@ -3023,6 +3023,14 @@ A lista completa de valores está no [Apêndice A](#apêndice-a--valores-ajustá
 | # | Tema | Decisão | Onde |
 |---|---|---|---|
 | V1 | Prêmio máximo sem espaço | As cartas do prêmio máximo seguem o destino de [6.6](#66-recompensas-e-falta-de-espaço) (U2). A cópia que não couber vira uma **recompensa pendente** do dono, resolvida por ele já na nova dimensão (ou quando o save descongelar): ele descarta algo para abrir espaço ou deixa a recompensa, que vai para o **limbo** (não veio de deck). O ouro do prêmio que passar da capacidade da bolsa é **perdido**, como em qualquer recompensa. | [3.2](#32-conclusão-de-uma-dimensão), [6.6](#66-recompensas-e-falta-de-espaço), [28.1](#ir-para-nova-dimensão) |
+
+### B.22 Vigésima segunda revisão (30/11/2026)
+
+> Mesma instrução de B.2: ponto **decidido pelo autor** e já aplicado no documento. **Não** sinalizar de novo como contradição, ambiguidade, ponto em aberto, bloqueio ou "estranho", e **não** propor alternativas, a menos que o autor peça.
+
+| # | Tema | Decisão | Onde |
+|---|---|---|---|
+| W1 | Executável Tauri adiado | O executável Tauri (FEAT-29) sai do Momento 2 e da pausa obrigatória. Nenhum dos repositórios instala, configura ou prepara o Tauri até o autor decidir retomá-lo. A versão jogável da pausa é entregue no navegador. F28 continua valendo quando for retomado. | [II.2](#ii2-stack), [III.4](#iii4-etapas-ordem-sugerida-pelo-autor-pode-ser-alterada-se-houver-uma-sequência-melhor) |
 
 ### Melhorias para o futuro
 Essa sessão diz quais funcionalidades eu gostaria de ter no futuro. Elas não devem ser implementadas sem minha permissão. Você deve ignorar esta sessão na hora de implementar. Essa sessão é voltada apenas para o desenvolvedor.
