@@ -79,7 +79,9 @@ export class TakePartyActionUseCase {
     private readonly cardCatalog: CardCatalog,
     private readonly ids?: IdGenerator,
     private readonly eventActionsEnabled = true,
-    private readonly combatEnabled = true
+    private readonly combatEnabled = true,
+    /** `false` na simulação (D-160): a conclusão não prepara a sucessora e congela em memória. */
+    private readonly successorEnabled = true
   ) {}
 
   execute({
@@ -1024,7 +1026,9 @@ export class TakePartyActionUseCase {
         const result = party.applyDimensionCompletion(
           dimension,
           cards,
-          await findDimensionSuccessor(this.cardCatalog, dimension),
+          this.successorEnabled
+            ? await findDimensionSuccessor(this.cardCatalog, dimension)
+            : null,
           this.clock.now(),
           this.ids,
           bossVictory?.type === 'combatEnded'

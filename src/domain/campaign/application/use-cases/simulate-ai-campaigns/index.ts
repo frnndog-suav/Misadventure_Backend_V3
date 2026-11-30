@@ -1,0 +1,193 @@
+import { UniqueEntityID } from '@/core/entities/unique-entity-id'
+import { type Either, left, right } from '@/core/error/either'
+import type { Clock } from '@/core/ports/clock'
+import { IdGenerator } from '@/core/ports/id-generator'
+import { SeededRng } from '@/core/rng/seeded-rng'
+import { listMarketCards } from '@/domain/campaign/application/market-catalog'
+import { PartiesRepository } from '@/domain/campaign/application/repositories/parties-repository'
+import {
+  aiSimulationReport,
+  aiSimulationRun,
+  type TAiSimulationReport,
+  type TAiSimulationRequest,
+  type TAiSimulationSettings,
+} from '@/domain/campaign/enterprise/ai-simulation'
+import { Party } from '@/domain/campaign/enterprise/entities/party'
+import { marketCandidatesOf } from '@/domain/campaign/enterprise/markets'
+import type { CardCatalog } from '@/domain/catalog/application/repositories/card-catalog'
+import { CardNotFoundError } from '@/domain/catalog/application/use-cases/_errors/card-not-found-error'
+import { commercialCollectionsOf } from '@/domain/catalog/enterprise/commercial-collections'
+import type { TZoneCard } from '@/domain/catalog/enterprise/value-objects/card'
+import type { GetGameConfigUseCase } from '@/domain/lab/application/use-cases/get-game-config'
+
+import { DimensionInvalidError } from '../_errors/dimension-invalid-error'
+import { listHelperClasses } from '../list-helper-classes'
+import { TakePartyActionUseCase } from '../take-party-action'
+
+export type TSimulateAiCampaignsUseCaseRequest = TAiSimulationRequest & {
+  /** Teto e metas vigentes (D-159); a validação do pedido é do parser (REQ-200). */
+  settings: TAiSimulationSettings
+}
+
+export type TSimulateAiCampaignsUseCaseResponse = Either<
+  CardNotFoundError | DimensionInvalidError,
+  { report: TAiSimulationReport }
+>
+
+/** IDs determinísticos por execução (D-161). */
+class RunIds extends IdGenerator {
+  private count = 0
+
+  constructor(private readonly run: number) {
+    super()
+  }
+
+  next(): UniqueEntityID {
+    this.count += 1
+    return new UniqueEntityID(`simulation-${this.run}-${this.count}`)
+  }
+}
+
+/** A simulação roda em memória e nada grava (REQ-197, D-161). */
+class NoPersistence extends PartiesRepository {
+  private refuse(): never {
+    throw new Error('A simulação do laboratório não grava campanhas.')
+  }
+
+  create(): Promise<void> {
+    return this.refuse()
+  }
+  save(): Promise<void> {
+    return this.refuse()
+  }
+  findById(): Promise<Party | null> {
+    return this.refuse()
+  }
+  withLockedParty<T>(): Promise<T> {
+    return this.refuse()
+  }
+  findAll(): Promise<Party[]> {
+    return this.refuse()
+  }
+  delete(): Promise<void> {
+    return this.refuse()
+  }
+  findContentInUse(): Promise<{
+    collectionIds: ReadonlySet<string>
+    cardIds: ReadonlySet<string>
+    playerClasses: ReadonlySet<string>
+  }> {
+    return this.refuse()
+  }
+}
+
+/**
+ * Simular campanhas só de IA (REQ-197 a REQ-199; D-160, D-161): `runs`
+ * execuções independentes, a `i` com a semente `seed + i`, preparadas como
+ * na criação de grupo e avançadas vez a vez pela política da IA até a
+ * primeira conclusão da dimensão ou até `maxRounds` rodadas. Síncrona e em
+ * memória; nocautes contados pelos eventos `MemberKnockedOut`.
+ */
+export class SimulateAiCampaignsUseCase {
+  constructor(
+    private readonly getGameConfig: GetGameConfigUseCase,
+    private readonly cardCatalog: CardCatalog,
+    private readonly clock: Clock
+  ) {}
+
+  async execute({
+    settings,
+    ...request
+  }: TSimulateAiCampaignsUseCaseRequest): Promise<TSimulateAiCampaignsUseCaseResponse> {
+    const dimension = await this.cardCatalog.findCard(request.dimensionCardId)
+    if (dimension?.type !== 'dimension') return left(new CardNotFoundError())
+
+    const { config } = (await this.getGameConfig.execute()).value
+    const cards = await this.cardCatalog.listCards(dimension.collectionId)
+    const zones = cards.filter(
+      (card): card is TZoneCard => card.type === 'zone'
+    )
+    const helperClasses = await listHelperClasses(this.cardCatalog)
+    const marketCandidates = marketCandidatesOf(
+      await listMarketCards(
+        this.cardCatalog,
+        commercialCollectionsOf(dimension)
+      )
+    )
+
+    const runs = []
+    for (let index = 0; index < request.runs; index++) {
+      const seed = request.seed + index
+      const ids = new RunIds(index)
+      const created = Party.createAiSimulation(
+        {
+          aiCount: request.aiCount,
+          helperClasses,
+          dimension,
+          zones,
+          dimensionCards: cards,
+          marketCandidates,
+          config: config.values,
+          rngState: SeededRng.fromSeed(seed).state(),
+          now: this.clock.now(),
+        },
+        ids
+      )
+      if (created.isLeft()) {
+        const { dimensionCardId, problems } = created.value
+        return left(new DimensionInvalidError(dimensionCardId, problems))
+      }
+      const party = created.value
+      party.startSession(this.clock.now())
+      party.pullDomainEvents()
+
+      const actions = new TakePartyActionUseCase(
+        new NoPersistence(),
+        this.clock,
+        this.cardCatalog,
+        ids,
+        true,
+        true,
+        false
+      )
+      let completed = false
+      let rounds = settings.maxRounds
+      let knockouts = 0
+      while (party.turn.round <= settings.maxRounds) {
+        const { round, memberId } = party.turn
+        const result = await actions.executeAiTurn(party)
+        knockouts += party
+          .pullDomainEvents()
+          .filter(({ type }) => type === 'MemberKnockedOut').length
+        if (result.isLeft()) {
+          if (result.value instanceof DimensionInvalidError)
+            return left(result.value)
+          // A política só escolhe intenções legais (REQ-182): recusa aqui é defeito.
+          throw new Error(
+            `Simulação: a IA não conseguiu agir (${result.value.code}).`
+          )
+        }
+        if (party.lastDimensionCompletion) {
+          completed = true
+          rounds = round
+          break
+        }
+        if (party.turn.round === round && party.turn.memberId.equals(memberId))
+          throw new Error('Simulação: a vez da IA não avançou.')
+      }
+
+      runs.push(
+        aiSimulationRun({
+          index,
+          seed,
+          aiCount: request.aiCount,
+          completed,
+          rounds,
+          knockouts,
+        })
+      )
+    }
+
+    return right({ report: aiSimulationReport(request, settings, runs) })
+  }
+}

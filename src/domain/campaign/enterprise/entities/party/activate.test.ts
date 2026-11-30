@@ -388,6 +388,7 @@ describe('Custos em sequência e condições', () => {
       'EffectActivationApplied',
       'EffectActivationApplied',
       'EffectActivationApplied',
+      'MemberKnockedOut',
       'TurnEnded',
       'TurnStarted',
       'TurnEnded',

@@ -171,6 +171,13 @@ export interface ScavengedEvent extends DomainEvent {
 }
 
 /** Registrado antes de apagar o save, para o despacho. */
+/** Nocaute de membro (README 20.2; REQ-128): registrado ao respawnar, antes da passagem. Conta nocautes na simulação (REQ-198, D-161). */
+export interface MemberKnockedOutEvent extends DomainEvent {
+  readonly type: 'MemberKnockedOut'
+  readonly memberId: UniqueEntityID
+  readonly round: number
+}
+
 export interface PartyAbandonedEvent extends DomainEvent {
   readonly type: 'PartyAbandoned'
 }
@@ -217,5 +224,6 @@ export type TPartyEvent =
   | SentToLimboEvent
   | ScavengedEvent
   | StatusExpiredEvent
+  | MemberKnockedOutEvent
   | TEffectEvent
   | PartyAbandonedEvent

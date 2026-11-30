@@ -6853,6 +6853,68 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       return left({ type: 'invalid', issues })
     }
 
+    return Party.assemble(
+      input,
+      name,
+      { characterName, classDefinition },
+      helperCount,
+      input.helperClasses?.length
+        ? input.helperClasses
+        : [{ classDefinition, attributeCards: input.attributeCards }],
+      ids
+    )
+  }
+
+  /**
+   * Campanha só de ajudantes de IA, para a simulação do laboratório
+   * (REQ-197, D-160). Mesma preparação e ordem de sorteios de `create`, sem
+   * o humano: nenhum membro é o host (`hostMemberId` = id do grupo), então o
+   * avanço nunca espera decisão humana. Nunca é gravada.
+   */
+  static createAiSimulation(
+    input: Omit<
+      TCreatePartyInput,
+      | 'name'
+      | 'characterName'
+      | 'playerClass'
+      | 'classDefinition'
+      | 'attributeCards'
+      | 'aiHelperCount'
+      | 'helperClasses'
+    > & {
+      aiCount: number
+      helperClasses: NonNullable<TCreatePartyInput['helperClasses']>
+    },
+    ids: IdGenerator
+  ): Either<Extract<TCreatePartyFailure, { type: 'dimensionInvalid' }>, Party> {
+    return Party.assemble(
+      input,
+      'Simulação',
+      null,
+      input.aiCount,
+      input.helperClasses,
+      ids
+    )
+  }
+
+  private static assemble(
+    input: Pick<
+      TCreatePartyInput,
+      | 'dimension'
+      | 'zones'
+      | 'dimensionCards'
+      | 'marketCandidates'
+      | 'config'
+      | 'rngState'
+      | 'now'
+    > &
+      Partial<Pick<TCreatePartyInput, 'attributeCards'>>,
+    name: string,
+    human: { characterName: string; classDefinition: TClassDefinition } | null,
+    helperCount: number,
+    helperClasses: NonNullable<TCreatePartyInput['helperClasses']>,
+    ids: IdGenerator
+  ): Either<Extract<TCreatePartyFailure, { type: 'dimensionInvalid' }>, Party> {
     const { dimension, zones } = input
     const problems = checkDimensionComposition({
       dimension,
@@ -6879,24 +6941,23 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     const { startingCityZoneId, map, mapWithQuestDecks } = prepared.value
 
     const partyId = ids.next()
-    const host = PartyMember.create(
-      {
-        characterName,
-        kind: 'human',
-        player: createStartingPlayer({
-          config: input.config,
-          classDefinition,
-          attributeCards: input.attributeCards,
-          startingCityZoneId,
-          rng,
-        }),
-      },
-      ids.next()
-    )
-    const members = [host]
-    const helperClasses = input.helperClasses?.length
-      ? input.helperClasses
-      : [{ classDefinition, attributeCards: input.attributeCards }]
+    const host =
+      human &&
+      PartyMember.create(
+        {
+          characterName: human.characterName,
+          kind: 'human',
+          player: createStartingPlayer({
+            config: input.config,
+            classDefinition: human.classDefinition,
+            attributeCards: input.attributeCards ?? [],
+            startingCityZoneId,
+            rng,
+          }),
+        },
+        ids.next()
+      )
+    const members = host ? [host] : []
     for (let index = 0; index < helperCount; index++) {
       const starter = helperClasses[rng.nextInt(0, helperClasses.length - 1)]
       members.push(
@@ -6934,7 +6995,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       {
         name,
         members,
-        hostMemberId: host.id,
+        hostMemberId: host?.id ?? partyId,
         status: 'idle',
         config: structuredClone(input.config),
         rngState: rng.state(),
@@ -7302,6 +7363,13 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       vigor,
       health,
       gold: player.gold - purseGoldLost,
+    })
+    this.addDomainEvent({
+      type: 'MemberKnockedOut',
+      memberId: this.props.members[index].id,
+      round: roundAtKnockout,
+      occurredAt: at,
+      aggregateId: this.id,
     })
     if (advanceTurn) this.advancePlayableTurn(at)
     if (solo && advanceTurn)

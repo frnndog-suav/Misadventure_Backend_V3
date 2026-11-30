@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.22 · **Data:** 2026-11-29
+> **Versão da spec:** 1.23 · **Data:** 2026-11-30
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -718,6 +718,7 @@ Proposta para revisão (2026-11-29). Base: README II.6, II.7 e Apêndice B (L4),
 - **D-160 — Campanha sem humano só na simulação (proposta).** O domínio ganha uma preparação com zero humanos, usada apenas pelo caso de uso da simulação; `POST /parties` continua exigindo o humano host (REQ-178). Sem humanos, o avanço de REQ-183 nunca para em decisão humana; recrutamento (REQ-186) e negociação (REQ-194) seguem as regras de IA com IA. A simulação para na primeira conclusão (não prepara a sucessora nem congela).
 - **D-161 — Execução em memória e síncrona (proposta).** O caso de uso roda o agregado em memória, sem transação, trava nem repositório de campanha; `Rng` semeado por execução e IDs determinísticos por execução. Os tetos limitam o tempo da resposta; sem fila nem job. Nocautes contados pelos eventos de domínio do agregado (`pullDomainEvents()`), sem campo novo no save.
 - **D-162 — Fora do escopo.** Métricas de campanhas reais, histórico de simulações, gráficos e comparação entre configurações. O autor compara rodando de novo com outra configuração. Sem migração do Drizzle prevista (nada é gravado; as chaves novas cabem no armazenamento atual da configuração, a conferir na T-124).
+- **D-163 — Simulação no domínio (T-123, 2026-11-30).** (a) `SimulateAiCampaignsUseCase` recebe o pedido já validado e `settings` (`maxRounds` e as duas metas); ler as chaves da configuração e validar as faixas é da T-124 (escolha do autor). (b) `Party.createAiSimulation`: mesma preparação e ordem de sorteios de `create`, sem humano; `hostMemberId` = id do grupo (nenhum membro é host), então o avanço nunca espera decisão humana. (c) `TakePartyActionUseCase` ganha `successorEnabled` (padrão `true`); na simulação é `false`: a conclusão não busca a sucessora e congela só em memória; a simulação detecta a conclusão por `lastDimensionCompletion` e para. (d) Evento interno `MemberKnockedOut` (membro, rodada do nocaute), registrado em `respawn` antes da passagem da vez; não é público. (e) IDs `simulation-<i>-<n>` por execução; repositório que recusa qualquer uso (nada é gravado). (f) Recusa da IA ou vez que não avança é defeito: exceção (500), sem código do contrato. (g) Arredondamento meio para cima feito em inteiros.
 
 ## 4. Tarefas
 
@@ -931,12 +932,12 @@ Contrato necessário (seção FEAT-11, a propor pelo backend com `/contrato FEAT
 - [x] **T-118 — Acordo de contrato (REQ-192 a REQ-195).** Revisar a proposta com o frontend e registrar o acordo antes de implementar.
 - [x] **T-119 — Oferta e transferência (REQ-192, REQ-193).** Implementar elegibilidade, efeito de zona, validação e transferência no domínio. Cobrir capacidades, categorias de bens e preservação do estado das cópias.
 - [x] **T-120 — Política da IA, HTTP e retomada (REQ-192, REQ-194, REQ-195).** Integrar ações, projeções, persistência, eventos e avanço automático. Verificar determinismo, concorrência e reenvio.
-- [ ] **T-121 — Campanhas e validação integrada (REQ-192 a REQ-195).** Executar os cenários no backend e entregar ao frontend revisão, URL, saves, sementes e resultados esperados. Registrar a implementação após verificar o backend e fechar a FEAT após confirmação integrada.
+- [x] **T-121 — Campanhas e validação integrada (REQ-192 a REQ-195).** Executar os cenários no backend e entregar ao frontend revisão, URL, saves, sementes e resultados esperados. Registrar a implementação após verificar o backend e fechar a FEAT após confirmação integrada.
 
 ### FEAT-24 — Métricas da IA no laboratório
 
 - [x] **T-122 — Contrato (REQ-196 a REQ-200).** Propor pelo backend a seção FEAT-24 do CONTRATO: chaves novas de `LabConfig`, `POST /lab/ai-simulations` com `AiSimulationRequest` e `AiSimulationReport`, motivos de `details.fields`, código da dimensão inválida e cenários. Sem código. **Verificação:** seção `acordado` após o retorno do frontend.
-- [ ] **T-123 — Simulação no domínio (REQ-197 a REQ-199, D-160, D-161).** Preparação sem humano, laço de avanço até a conclusão ou o teto, contagem por eventos e cálculo do relatório. Unitários com conteúdo de teste e sementes fixas, inclusive reprodutibilidade. **Verificação:** `npx vitest related --run` dos arquivos tocados.
+- [x] **T-123 — Simulação no domínio (REQ-197 a REQ-199, D-160, D-161).** Preparação sem humano, laço de avanço até a conclusão ou o teto, contagem por eventos e cálculo do relatório. Unitários com conteúdo de teste e sementes fixas, inclusive reprodutibilidade. **Verificação:** `npx vitest related --run` dos arquivos tocados.
 - [ ] **T-124 — Configuração e HTTP (REQ-196, REQ-197, REQ-200).** Chaves na configuração do laboratório, parser do pedido, controller e presenter. e2e Supertest de config, simulação, erros e laboratório desligado. **Verificação:** `npm run test:e2e` dos controllers do laboratório.
 - [ ] **T-125 — Validação integrada.** Registrar `implementado (BE)` e entregar ao frontend URL, dimensão, sementes e relatório esperado; medir o tempo da resposta com os padrões e com os limites máximos (100 execuções × 1000 rodadas, 6 IAs) e comparar com o timeout do cliente e da infraestrutura (pedido do frontend, 2026-11-29); fechar após a confirmação.
 
@@ -1070,3 +1071,4 @@ Contrato necessário (seção FEAT-11, a propor pelo backend com `/contrato FEAT
 | 1.20 | 2026-11-29 | T-118 concluída com o acordo da FEAT-23 no CONTRATO v1.24. T-119 é a próxima tarefa de implementação. |
 | 1.21 | 2026-11-29 | FEAT-24 planejada (proposta): REQ-196 a REQ-200, D-159 a D-162, T-122 a T-125. Simulação no laboratório, nocautes por 100 rodadas-membro, execução síncrona com tetos. |
 | 1.22 | 2026-11-29 | T-122 concluída: FEAT-24 acordada no CONTRATO v1.29. T-125 inclui a medição de tempo pedida pelo frontend. T-123 é a próxima. |
+| 1.23 | 2026-11-30 | T-123 concluída: D-163 (simulação em memória, campanha sem humano, `MemberKnockedOut`, `successorEnabled`). T-121 marcada `[x]` (já concluída no devlog 130). T-124 é a próxima. |

@@ -118,3 +118,42 @@ describe('Penalidades e passagem de vez (REQ-128)', () => {
     expect(party.turn.actionPoints).toBe(party.config.actionPointsPerTurn)
   })
 })
+
+describe('Contagem de nocautes (REQ-198, D-161)', () => {
+  it('REQ-198: o nocaute registra MemberKnockedOut com o membro e a rodada, antes da passagem', () => {
+    const first = member('member-1')
+    const fallen = member('member-2', { down: true, health: 0 })
+    const party = makeParty({
+      status: 'inSession',
+      members: [first, fallen],
+      turnOrder: [first.id, fallen.id],
+      turn: { round: 4, memberId: fallen.id, actionPoints: 1 },
+    })
+
+    party.completeKnockout()
+
+    const events = party.pullDomainEvents()
+    const knockouts = events.filter(({ type }) => type === 'MemberKnockedOut')
+    expect(knockouts).toEqual([
+      expect.objectContaining({
+        type: 'MemberKnockedOut',
+        memberId: fallen.id,
+        round: 4,
+      }),
+    ])
+    const order = events.map(({ type }) => type)
+    expect(order.indexOf('MemberKnockedOut')).toBeLessThan(
+      order.indexOf('TurnStarted')
+    )
+  })
+
+  it('REQ-198: sem membro caído, nenhum MemberKnockedOut', () => {
+    const party = makeParty({ status: 'inSession' })
+
+    party.completeKnockout()
+
+    expect(
+      party.pullDomainEvents().filter(({ type }) => type === 'MemberKnockedOut')
+    ).toEqual([])
+  })
+})

@@ -10,9 +10,7 @@ import { listMarketCards } from '@/domain/campaign/application/market-catalog'
 import { commercialCollectionsOf } from '@/domain/catalog/enterprise/commercial-collections'
 import { CardCatalog } from '@/domain/catalog/application/repositories/card-catalog'
 import type {
-  TAttributeCard,
   TCard,
-  TClassDefinition,
   TDimensionCard,
   TZoneCard,
 } from '@/domain/catalog/enterprise/value-objects/card'
@@ -20,6 +18,7 @@ import type { GetGameConfigUseCase } from '@/domain/lab/application/use-cases/ge
 
 import { DimensionInvalidError } from '../_errors/dimension-invalid-error'
 import { PartyInvalidError } from '../_errors/party-invalid-error'
+import { findStarterCards, listHelperClasses } from '../list-helper-classes'
 
 export interface TCreatePartyUseCaseRequest {
   /** Corpo do POST, ainda não validado (REQ-17 inclui `invalidBody`). */
@@ -70,18 +69,7 @@ export class CreatePartyUseCase {
       Number.isInteger(count) &&
       count > 0 &&
       count + 1 <= config.values.maxPlayers
-        ? await Promise.all(
-            (await this.cardCatalog.listClasses())
-              .sort((a, b) =>
-                a.playerClass < b.playerClass
-                  ? -1
-                  : Number(a.playerClass > b.playerClass)
-              )
-              .map(async (definition) => ({
-                classDefinition: definition,
-                attributeCards: await this.findStarterCards(definition),
-              }))
-          )
+        ? await listHelperClasses(this.cardCatalog)
         : undefined
 
     const result = Party.create(
@@ -92,7 +80,10 @@ export class CreatePartyUseCase {
         aiHelperCount: count,
         helperClasses,
         classDefinition,
-        attributeCards: await this.findStarterCards(classDefinition),
+        attributeCards: await findStarterCards(
+          this.cardCatalog,
+          classDefinition
+        ),
         dimension,
         zones,
         dimensionCards: cards,
@@ -156,17 +147,6 @@ export class CreatePartyUseCase {
         (card): card is TZoneCard => card.type === 'zone'
       ),
     }
-  }
-
-  private async findStarterCards(
-    classDefinition: TClassDefinition | null
-  ): Promise<TAttributeCard[]> {
-    const cards: TAttributeCard[] = []
-    for (const { cardId } of classDefinition?.starterDeck ?? []) {
-      const card = await this.cardCatalog.findCard(cardId)
-      if (card?.type === 'attribute') cards.push(card)
-    }
-    return cards
   }
 }
 
