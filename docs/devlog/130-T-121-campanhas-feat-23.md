@@ -104,3 +104,11 @@ O HTTP direto e as leituras no PostgreSQL confirmaram a recusa por posse alterad
 | Corte e retomada por nova sessão | `dafd2309-7bd5-4ac5-97be-9d47e26940d6` | 3 |
 
 Manter a API de preparação e o PostgreSQL ligados para o frontend. A FEAT-23 e a T-121 aguardam o resultado integrado.
+
+### Retorno do frontend e repetição da retomada pela chave
+
+O frontend confirmou a revalidação, o controle e a retomada por nova sessão contra a API real, com MSW desligado. Os dois percursos de retomada e o controle terminaram na revisão 5, com 3 PA, saldos Lia/A1/A2 de 11/9/10 e uma única cópia do fragmento B com A1. A captura HTTP da retomada pela chave original foi truncada. O GET e o PostgreSQL confirmaram a revisão 5 do save original.
+
+O roteiro existente `node test/run-feat-23.cjs reserve-recovery` passou contra a API em `http://127.0.0.1:3391` e o banco `misadventures_t91`. O novo save para retomada pela chave original é `794f24ee-a677-4698-8cff-a6633b2831fd`, na revisão 3, com oferta pendente `3dbfbc5a-472c-4c61-8fe0-fc4ddd91e2a7` e semente inicial `[0,0,0,10]`. O roteiro também reservou os outros três cenários da matriz.
+
+Manter a API de preparação e o PostgreSQL ligados. A validação integrada aguarda a captura do corte com HTTP 500, do bloqueio concorrente com HTTP 409 e `ACTION_ADVANCE_PENDING`, da conclusão com HTTP 200 pela chave original e da igualdade integral do recibo no reenvio. Depois da conclusão, a chave concorrente deve receber HTTP 409 com `staleTrade`. A FEAT-23 e a T-121 seguem abertas.
