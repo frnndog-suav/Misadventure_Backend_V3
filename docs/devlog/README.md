@@ -152,6 +152,7 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 132 | T-122 | [Contrato da FEAT-24: métricas da IA no laboratório](132-T-122-contrato-feat-24.md) | concluída |
 | 133 | T-123 | [Simulação de campanhas só de IA no domínio](133-T-123-simulacao-no-dominio.md) | concluída |
 | 134 | T-124 | [Configuração e HTTP da simulação de IA](134-T-124-configuracao-e-http-da-simulacao.md) | concluída |
+| 135 | T-125 | [Medição da simulação de IA](135-T-125-medicao-da-simulacao.md) | em andamento |
 
 ## Como replicar
 1. `CLAUDE.md` com a constituição (domínio puro, determinístico, hexagonal; contrato primeiro; AVISO DE FRONTEND; instruções do README III.1).
