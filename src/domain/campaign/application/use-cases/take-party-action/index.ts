@@ -81,7 +81,9 @@ export class TakePartyActionUseCase {
     private readonly eventActionsEnabled = true,
     private readonly combatEnabled = true,
     /** `false` na simulação (D-160): a conclusão não prepara a sucessora e congela em memória. */
-    private readonly successorEnabled = true
+    private readonly successorEnabled = true,
+    /** `true` na simulação (D-165): o chamador já entregou as candidatas ao agregado, uma vez por execução. */
+    private readonly marketCandidatesProvided = false
   ) {}
 
   execute({
@@ -1049,7 +1051,7 @@ export class TakePartyActionUseCase {
 
   /** REQ-139: o fim da rodada pode precisar de um novo pool; o agregado recebe as elegíveis da coleção vigente (D-116, D-125). */
   private async provideMarketCandidates(party: Party): Promise<void> {
-    if (!party.hasSinglesMarkets) return
+    if (this.marketCandidatesProvided || !party.hasSinglesMarkets) return
     const dimension = await this.cardCatalog.findCard(
       party.dimension.dimensionCardId
     )
@@ -1096,71 +1098,68 @@ export class TakePartyActionUseCase {
             )?.stageIndex ?? 0
           ]
         : undefined
-    const ids = new Set([
-      ...(dimension?.completion?.grandPrize.cards.map(({ cardId }) => cardId) ??
-        []),
-      ...party.members.flatMap(
-        ({ player }) =>
-          player.openZoneQuests?.map(({ questCardId }) => questCardId) ?? []
-      ),
-      ...(reservedCardId ? [reservedCardId] : []),
-      ...(questStage?.type === 'randomEvent' ? [questStage.eventCardId] : []),
-      ...(deck?.cards.map(({ cardId }) => cardId) ?? []),
-      ...(savedDeck?.cards ?? []),
-      ...(savedDeck?.discard ?? []),
-      ...(party.rewardDecks.find((entry) => entry.zoneType === zoneType)
-        ?.cards ?? []),
-      ...party.config.reserveDeck.flatMap((entry) =>
-        entry.type === 'card' ? [entry.cardId] : []
-      ),
-      ...party.pendingRewards.map(({ cardId }) => cardId),
-      ...(party.boosterQueue?.remaining ?? []),
-      ...(
-        party.questRewardDelivery?.steps ??
+    const ids = new Set<string>()
+    const addRewardSteps = (
+      steps: readonly { type: string; cardId?: string }[] | undefined
+    ): void => {
+      for (const step of steps ?? [])
+        if (
+          (step.type === 'grantReward' || step.type === 'searchReward') &&
+          step.cardId !== undefined
+        )
+          ids.add(step.cardId)
+    }
+    for (const { cardId } of dimension?.completion?.grandPrize.cards ?? [])
+      ids.add(cardId)
+    for (const { player: member } of party.members)
+      for (const { questCardId } of member.openZoneQuests ?? [])
+        ids.add(questCardId)
+    if (reservedCardId) ids.add(reservedCardId)
+    if (questStage?.type === 'randomEvent') ids.add(questStage.eventCardId)
+    for (const { cardId } of deck?.cards ?? []) ids.add(cardId)
+    for (const id of savedDeck?.cards ?? []) ids.add(id)
+    for (const id of savedDeck?.discard ?? []) ids.add(id)
+    for (const id of party.rewardDecks.find(
+      (entry) => entry.zoneType === zoneType
+    )?.cards ?? [])
+      ids.add(id)
+    for (const entry of party.config.reserveDeck)
+      if (entry.type === 'card') ids.add(entry.cardId)
+    for (const { cardId } of party.pendingRewards) ids.add(cardId)
+    for (const id of party.boosterQueue?.remaining ?? []) ids.add(id)
+    addRewardSteps(
+      party.questRewardDelivery?.steps ??
         (quest?.type === 'zoneQuest' ? quest.rewards : [])
-      ).flatMap((step) =>
-        step.type === 'grantReward' || step.type === 'searchReward'
-          ? [step.cardId]
-          : []
-      ),
-      ...[
-        party.eventEncounter?.card?.goodOutcome,
-        party.eventEncounter?.card?.badOutcome,
-        party.combatOutcomeCard?.goodOutcome,
-        party.combatOutcomeCard?.badOutcome,
-        questStage?.type === 'combatEvent'
-          ? questStage.combat.goodOutcome
-          : undefined,
-        questStage?.type === 'combatEvent'
-          ? questStage.combat.badOutcome
-          : undefined,
-      ].flatMap(
-        (outcome) =>
-          outcome?.steps?.flatMap((step) =>
-            step.type === 'grantReward' || step.type === 'searchReward'
-              ? [step.cardId]
-              : []
-          ) ?? []
-      ),
-      ...(revealingCombat || party.combatOutcomeCard || quest
-        ? party.members.map(({ player }) => player)
-        : player
-          ? [player]
-          : []
-      ).flatMap((member) => [
-        ...member.hand,
-        ...member.deck,
-        ...member.discard,
-        ...member.inventory.map(({ cardId }) => cardId),
-        ...Object.values(member.equipment).filter(
-          (id): id is string => id !== null
-        ),
-        ...(member.mount ? [member.mount.cardId] : []),
-      ]),
-      ...(party.eventEncounter?.payments.flatMap(
-        (receipt) => receipt.handCards?.map(({ cardId }) => cardId) ?? []
-      ) ?? []),
+    )
+    for (const outcome of [
+      party.eventEncounter?.card?.goodOutcome,
+      party.eventEncounter?.card?.badOutcome,
+      party.combatOutcomeCard?.goodOutcome,
+      party.combatOutcomeCard?.badOutcome,
+      questStage?.type === 'combatEvent'
+        ? questStage.combat.goodOutcome
+        : undefined,
+      questStage?.type === 'combatEvent'
+        ? questStage.combat.badOutcome
+        : undefined,
     ])
+      addRewardSteps(outcome?.steps)
+    // Direto no conjunto, sem listas intermediárias: é o trecho mais quente da simulação (D-165).
+    for (const member of revealingCombat || party.combatOutcomeCard || quest
+      ? party.members.map(({ player }) => player)
+      : player
+        ? [player]
+        : []) {
+      for (const id of member.hand) ids.add(id)
+      for (const id of member.deck) ids.add(id)
+      for (const id of member.discard) ids.add(id)
+      for (const { cardId } of member.inventory) ids.add(cardId)
+      for (const id of Object.values(member.equipment))
+        if (id !== null) ids.add(id)
+      if (member.mount) ids.add(member.mount.cardId)
+    }
+    for (const receipt of party.eventEncounter?.payments ?? [])
+      for (const { cardId } of receipt.handCards ?? []) ids.add(cardId)
     const cards = new Map<string, TCard>()
     for (const card of await Promise.all(
       [...ids].map((id) => this.cardCatalog.findCard(id))

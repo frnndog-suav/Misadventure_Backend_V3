@@ -631,6 +631,14 @@ function isPlayableEvent(card: TCard | undefined): boolean {
   return isExecutableEvent(card) || isExecutableCombatEvent(card)
 }
 
+function deepFreeze<T>(value: T): T {
+  if (typeof value === 'object' && value !== null && !Object.isFrozen(value)) {
+    Object.freeze(value)
+    for (const child of Object.values(value)) deepFreeze(child)
+  }
+  return value
+}
+
 export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
   get name(): string {
     return this.props.name
@@ -648,8 +656,9 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     return this.props.status
   }
 
+  /** Congelada na criação; devolvê-la sem copiar é seguro (D-165). */
   get config(): TGameConfigValues {
-    return structuredClone(this.props.config)
+    return this.props.config
   }
 
   get rngState(): RngState {
@@ -6997,7 +7006,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         members,
         hostMemberId: host?.id ?? partyId,
         status: 'idle',
-        config: structuredClone(input.config),
+        config: deepFreeze(structuredClone(input.config)),
         rngState: rng.state(),
         dimension: {
           dimensionCardId: dimension.id,
@@ -7046,7 +7055,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       {
         ...props,
         members: [...props.members],
-        config: structuredClone(props.config),
+        config: deepFreeze(structuredClone(props.config)),
         rewardDecks: props.rewardDecks.map((deck) => ({
           zoneType: deck.zoneType,
           cards: [...deck.cards],

@@ -1,0 +1,202 @@
+{
+  "2 IAs, 5 execuções, 200 rodadas": {
+    "request": {
+      "dimensionCardId": "fixture.test-dimension",
+      "aiCount": 2,
+      "runs": 5,
+      "seed": 42
+    },
+    "maxRounds": 200,
+    "runs": [
+      {
+        "index": 0,
+        "seed": 42,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 1,
+        "seed": 43,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 2,
+        "seed": 44,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 3,
+        "seed": 45,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 4,
+        "seed": 46,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      }
+    ],
+    "summary": {
+      "completionRate": 0,
+      "meanRoundsToComplete": null,
+      "knockoutsPer100Rounds": 0
+    },
+    "targets": {
+      "knockoutsPer100Rounds": {
+        "target": 10,
+        "value": 0,
+        "met": true
+      },
+      "roundsToComplete": {
+        "target": 60,
+        "value": null,
+        "met": false
+      }
+    }
+  },
+  "6 IAs, 3 execuções, 200 rodadas": {
+    "request": {
+      "dimensionCardId": "fixture.test-dimension",
+      "aiCount": 6,
+      "runs": 3,
+      "seed": 42
+    },
+    "maxRounds": 200,
+    "runs": [
+      {
+        "index": 0,
+        "seed": 42,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 1,
+        "seed": 43,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 2,
+        "seed": 44,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      }
+    ],
+    "summary": {
+      "completionRate": 0,
+      "meanRoundsToComplete": null,
+      "knockoutsPer100Rounds": 0
+    },
+    "targets": {
+      "knockoutsPer100Rounds": {
+        "target": 10,
+        "value": 0,
+        "met": true
+      },
+      "roundsToComplete": {
+        "target": 60,
+        "value": null,
+        "met": false
+      }
+    }
+  },
+  "2 IAs, 2 execuções, teto 1000": {
+    "request": {
+      "dimensionCardId": "fixture.test-dimension",
+      "aiCount": 2,
+      "runs": 2,
+      "seed": 42
+    },
+    "maxRounds": 1000,
+    "runs": [
+      {
+        "index": 0,
+        "seed": 42,
+        "completed": false,
+        "rounds": 1000,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 1,
+        "seed": 43,
+        "completed": false,
+        "rounds": 1000,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      }
+    ],
+    "summary": {
+      "completionRate": 0,
+      "meanRoundsToComplete": null,
+      "knockoutsPer100Rounds": 0
+    },
+    "targets": {
+      "knockoutsPer100Rounds": {
+        "target": 10,
+        "value": 0,
+        "met": true
+      },
+      "roundsToComplete": {
+        "target": 60,
+        "value": null,
+        "met": false
+      }
+    }
+  },
+  "6 IAs, 1 execução, teto 1000": {
+    "request": {
+      "dimensionCardId": "fixture.test-dimension",
+      "aiCount": 6,
+      "runs": 1,
+      "seed": 42
+    },
+    "maxRounds": 1000,
+    "runs": [
+      {
+        "index": 0,
+        "seed": 42,
+        "completed": false,
+        "rounds": 1000,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      }
+    ],
+    "summary": {
+      "completionRate": 0,
+      "meanRoundsToComplete": null,
+      "knockoutsPer100Rounds": 0
+    },
+    "targets": {
+      "knockoutsPer100Rounds": {
+        "target": 10,
+        "value": 0,
+        "met": true
+      },
+      "roundsToComplete": {
+        "target": 60,
+        "value": null,
+        "met": false
+      }
+    }
+  }
+}

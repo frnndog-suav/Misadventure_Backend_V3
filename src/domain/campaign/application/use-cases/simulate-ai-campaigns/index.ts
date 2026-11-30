@@ -14,10 +14,15 @@ import {
 } from '@/domain/campaign/enterprise/ai-simulation'
 import { Party } from '@/domain/campaign/enterprise/entities/party'
 import { marketCandidatesOf } from '@/domain/campaign/enterprise/markets'
-import type { CardCatalog } from '@/domain/catalog/application/repositories/card-catalog'
+import { CardCatalog } from '@/domain/catalog/application/repositories/card-catalog'
 import { CardNotFoundError } from '@/domain/catalog/application/use-cases/_errors/card-not-found-error'
 import { commercialCollectionsOf } from '@/domain/catalog/enterprise/commercial-collections'
-import type { TZoneCard } from '@/domain/catalog/enterprise/value-objects/card'
+import type {
+  TCard,
+  TClassDefinition,
+  TCollection,
+  TZoneCard,
+} from '@/domain/catalog/enterprise/value-objects/card'
 import type { GetGameConfigUseCase } from '@/domain/lab/application/use-cases/get-game-config'
 
 import { DimensionInvalidError } from '../_errors/dimension-invalid-error'
@@ -45,6 +50,74 @@ class RunIds extends IdGenerator {
   next(): UniqueEntityID {
     this.count += 1
     return new UniqueEntityID(`simulation-${this.run}-${this.count}`)
+  }
+}
+
+/**
+ * Leituras do catálogo guardadas durante uma simulação (D-165): o conteúdo não
+ * muda no meio do pedido e a IA consulta as mesmas cartas a cada vez. Cada
+ * chamada recebe a mesma carta de sempre; só as listas são cópias.
+ */
+class MemoizedCardCatalog extends CardCatalog {
+  private readonly collections = new Map<string, Promise<TCollection | null>>()
+  private readonly cardsByCollection = new Map<string, Promise<TCard[]>>()
+  private readonly cards = new Map<string, Promise<TCard | null>>()
+  private readonly classesByName = new Map<
+    string,
+    Promise<TClassDefinition | null>
+  >()
+  private allCollections?: Promise<TCollection[]>
+  private allClasses?: Promise<TClassDefinition[]>
+
+  constructor(private readonly source: CardCatalog) {
+    super()
+  }
+
+  private remember<T>(
+    store: Map<string, Promise<T>>,
+    key: string,
+    load: () => Promise<T>
+  ): Promise<T> {
+    let found = store.get(key)
+    if (!found) {
+      found = load()
+      store.set(key, found)
+    }
+    return found
+  }
+
+  async listCollections(): Promise<TCollection[]> {
+    this.allCollections ??= this.source.listCollections()
+    return [...(await this.allCollections)]
+  }
+
+  findCollection(id: string): Promise<TCollection | null> {
+    return this.remember(this.collections, id, () =>
+      this.source.findCollection(id)
+    )
+  }
+
+  async listCards(collectionId: string): Promise<TCard[]> {
+    return [
+      ...(await this.remember(this.cardsByCollection, collectionId, () =>
+        this.source.listCards(collectionId)
+      )),
+    ]
+  }
+
+  findCard(id: string): Promise<TCard | null> {
+    return this.remember(this.cards, id, () => this.source.findCard(id))
+  }
+
+  async listClasses(): Promise<TClassDefinition[]> {
+    this.allClasses ??= this.source.listClasses()
+    return [...(await this.allClasses)]
+  }
+
+  findClass(playerClass: string): Promise<TClassDefinition | null> {
+    return this.remember(this.classesByName, playerClass, () =>
+      this.source.findClass(playerClass)
+    )
   }
 }
 
@@ -91,7 +164,7 @@ class NoPersistence extends PartiesRepository {
 export class SimulateAiCampaignsUseCase {
   constructor(
     private readonly getGameConfig: GetGameConfigUseCase,
-    private readonly cardCatalog: CardCatalog,
+    private readonly source: CardCatalog,
     private readonly clock: Clock
   ) {}
 
@@ -99,20 +172,18 @@ export class SimulateAiCampaignsUseCase {
     settings,
     ...request
   }: TSimulateAiCampaignsUseCaseRequest): Promise<TSimulateAiCampaignsUseCaseResponse> {
-    const dimension = await this.cardCatalog.findCard(request.dimensionCardId)
+    const cardCatalog = new MemoizedCardCatalog(this.source)
+    const dimension = await cardCatalog.findCard(request.dimensionCardId)
     if (dimension?.type !== 'dimension') return left(new CardNotFoundError())
 
     const { config } = (await this.getGameConfig.execute()).value
-    const cards = await this.cardCatalog.listCards(dimension.collectionId)
+    const cards = await cardCatalog.listCards(dimension.collectionId)
     const zones = cards.filter(
       (card): card is TZoneCard => card.type === 'zone'
     )
-    const helperClasses = await listHelperClasses(this.cardCatalog)
+    const helperClasses = await listHelperClasses(cardCatalog)
     const marketCandidates = marketCandidatesOf(
-      await listMarketCards(
-        this.cardCatalog,
-        commercialCollectionsOf(dimension)
-      )
+      await listMarketCards(cardCatalog, commercialCollectionsOf(dimension))
     )
 
     const runs = []
@@ -138,17 +209,19 @@ export class SimulateAiCampaignsUseCase {
         return left(new DimensionInvalidError(dimensionCardId, problems))
       }
       const party = created.value
+      party.provideMarketCandidates(marketCandidates)
       party.startSession(this.clock.now())
       party.pullDomainEvents()
 
       const actions = new TakePartyActionUseCase(
         new NoPersistence(),
         this.clock,
-        this.cardCatalog,
+        cardCatalog,
         ids,
         true,
         true,
-        false
+        false,
+        true
       )
       let completed = false
       let rounds = settings.maxRounds
