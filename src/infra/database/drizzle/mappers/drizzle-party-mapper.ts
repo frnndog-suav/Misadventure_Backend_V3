@@ -1057,6 +1057,31 @@ const equipmentStateSchema = z.strictObject({
   repairMarks: z.number().int().min(0),
   broken: z.boolean(),
 })
+const tradeItem = z.discriminatedUnion('space', [
+  z.strictObject({
+    space: z.enum(['inventory', 'mountInventory']),
+    slotIndex: z.number().int().nonnegative(),
+    cardId: id,
+    copies: z.number().int().positive(),
+    equipmentState: equipmentStateSchema.optional(),
+  }),
+  z.strictObject({
+    space: z.enum(['tcgFolder', 'mountTcgFolder', 'completionItems']),
+    cardId: id,
+    copies: z.number().int().positive(),
+  }),
+])
+const tradeSide = z.strictObject({
+  gold: z.number().int().nonnegative(),
+  items: z.array(tradeItem),
+})
+const pendingTrade = z.strictObject({
+  id,
+  initiatorMemberId: id,
+  inviteeMemberId: id,
+  offered: tradeSide,
+  requested: tradeSide,
+})
 const stateSlot = z.strictObject({
   cardId: id,
   quantity: z.number().int().min(1),
@@ -1278,6 +1303,8 @@ const v10State = v8State.extend({
 // REQ-157, D-146: a montaria (`null` sem montaria).
 const v11State = v8State.extend({
   schemaVersion: z.literal(SCHEMA_VERSION),
+  pendingTrade: pendingTrade.optional(),
+  automaticTradeAttempted: z.literal(true).optional(),
   grandPrizeRewards: z.array(pendingReward).optional(),
   lastDimensionCompletion: dimensionCompletion.nullable().optional(),
   ...v9Fields,
@@ -1377,6 +1404,8 @@ export class DrizzlePartyMapper {
             return upgraded ? [upgraded] : []
           }),
           lastDimensionCompletion: state.lastDimensionCompletion,
+          pendingTrade: state.pendingTrade,
+          automaticTradeAttempted: state.automaticTradeAttempted,
         }),
         ...((state.schemaVersion === 8 ||
           state.schemaVersion === 9 ||
@@ -1633,6 +1662,12 @@ export class DrizzlePartyMapper {
           marketPool: party.marketPool.map((entry) => ({ ...entry })),
         }),
         ...(snapshot.combat && { combat: combat.parse(snapshot.combat) }),
+        ...(party.pendingTrade && {
+          pendingTrade: pendingTrade.parse(party.pendingTrade),
+        }),
+        ...(party.automaticTradeAttempted && {
+          automaticTradeAttempted: true as const,
+        }),
         ...(snapshot.automaticTurnPaused && {
           automaticTurnPaused: true as const,
         }),

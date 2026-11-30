@@ -6,6 +6,12 @@ import {
 import { MARKET_EXPANSIONS, type TMarketExpansion } from '../markets'
 import type { TReceiveSpace } from '../mount'
 import type { TResolveRewardAction, TRewardDiscard } from '../rewards'
+import {
+  validTradeOffer,
+  type TTradeItem,
+  type TTradeOffer,
+  type TTradeSide,
+} from '../trade'
 import type { TQuestAction, TZoneQuestAction } from '../zone-quests'
 
 /** Os três modos do Recuperar (README 12.5; REQ-63). */
@@ -151,7 +157,17 @@ export type TBlacksmithOperation =
   | { operation: 'craft'; inventorySlotIndex: number }
 
 /** Intenção de jogo (CONTRATO §1.6). União por `type`; as FEATs 10+ acrescentam variantes. */
+export type TTradeAction =
+  | ({
+      type: 'negotiate'
+      inviteeMemberId: string
+      expectedRevision: number
+    } & TTradeOffer)
+  | { type: 'respondToTrade'; tradeId: string; accept: boolean }
+  | { type: 'cancelTrade'; tradeId: string }
+
 export type TPartyAction =
+  | TTradeAction
   | TRandomEventAction
   | TQuestAction
   | TResolveTriggeredEffectAction
@@ -233,6 +249,10 @@ export function parsePartyAction(
   }
 
   switch (body.type) {
+    case 'negotiate':
+    case 'respondToTrade':
+    case 'cancelTrade':
+      return parseTradeAction(body.type, body)
     case 'resolveTriggeredEffect':
       return combatEnabled
         ? parseTriggeredEffectAction(body)
@@ -1478,6 +1498,101 @@ function parseBlacksmithOperation(
       issues.push({ field: `${path}.operation`, reason: 'unknownOperation' })
       return null
   }
+}
+
+function tradeRecord(value: unknown): Record<string, unknown> | null {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : null
+}
+
+function tradeInteger(value: unknown, minimum: number): value is number {
+  return (
+    typeof value === 'number' && Number.isSafeInteger(value) && value >= minimum
+  )
+}
+
+function parseTradeSide(value: unknown): TTradeSide | null {
+  const side = tradeRecord(value)
+  if (
+    !side ||
+    extraKeys(side, ['gold', 'items']).length ||
+    !tradeInteger(side.gold, 0) ||
+    !Array.isArray(side.items)
+  )
+    return null
+
+  const items: TTradeItem[] = []
+  for (const raw of side.items) {
+    const item = tradeRecord(raw)
+    if (!item) return null
+    const { space, cardId, copies, slotIndex } = item
+    if (typeof cardId !== 'string' || !cardId || !tradeInteger(copies, 1))
+      return null
+    const fields = ['space', 'cardId', 'copies']
+    if (space === 'inventory' || space === 'mountInventory') {
+      if (
+        !tradeInteger(slotIndex, 0) ||
+        extraKeys(item, [...fields, 'slotIndex']).length
+      )
+        return null
+      items.push({ space, cardId, copies, slotIndex })
+    } else if (
+      space === 'tcgFolder' ||
+      space === 'mountTcgFolder' ||
+      space === 'completionItems'
+    ) {
+      if (extraKeys(item, fields).length) return null
+      items.push({ space, cardId, copies })
+    } else return null
+  }
+  return { gold: side.gold, items }
+}
+
+function parseTradeAction(
+  type: TTradeAction['type'],
+  body: Record<string, unknown>
+): Either<TActionIssue[], TTradeAction> {
+  if (type === 'negotiate') {
+    const { inviteeMemberId, expectedRevision } = body
+    const offered = parseTradeSide(body.offered)
+    const requested = parseTradeSide(body.requested)
+    const issues = extraKeys(body, [
+      'type',
+      'inviteeMemberId',
+      'expectedRevision',
+      'offered',
+      'requested',
+    ])
+    if (issues.length) return left(issues)
+    if (typeof inviteeMemberId !== 'string' || !inviteeMemberId)
+      return left([{ field: 'inviteeMemberId', reason: 'invalidItem' }])
+    if (!tradeInteger(expectedRevision, 0))
+      return left([
+        { field: 'expectedRevision', reason: 'notNonNegativeInteger' },
+      ])
+    if (!offered || !requested || !validTradeOffer({ offered, requested }))
+      return left([{ field: null, reason: 'invalidBody' }])
+    return right({
+      type,
+      inviteeMemberId,
+      expectedRevision,
+      offered,
+      requested,
+    })
+  }
+  const { tradeId, accept } = body
+  const issues = extraKeys(
+    body,
+    type === 'cancelTrade' ? ['type', 'tradeId'] : ['type', 'tradeId', 'accept']
+  )
+  if (issues.length) return left(issues)
+  if (typeof tradeId !== 'string' || !tradeId)
+    return left([{ field: 'tradeId', reason: 'invalidItem' }])
+  if (type === 'cancelTrade') return right({ type, tradeId })
+  if (typeof accept !== 'boolean')
+    return left([{ field: 'accept', reason: 'invalidItem' }])
+  return right({ type, tradeId, accept })
 }
 
 function extraKeys(

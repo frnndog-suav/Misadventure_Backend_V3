@@ -105,6 +105,7 @@ import {
   type TMountLimboSink,
 } from '../../mount'
 import {
+  missingCompletionItems,
   simulateTrade,
   validTradeOffer,
   type TPendingTrade,
@@ -579,6 +580,7 @@ export interface TPartyProps {
   triggeredEffectSequence?: number
   pendingReward?: TPendingReward | null
   pendingTrade?: TPendingTrade | null
+  automaticTradeAttempted?: boolean
   grandPrizeRewards?: readonly TPendingReward[]
   lastDimensionCompletion?: TDimensionCompletionResult | null
   questRewardDelivery?: QuestRewardDelivery
@@ -706,6 +708,50 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     return this.props.pendingTrade ?? null
   }
 
+  get automaticTradeAttempted(): boolean {
+    return this.props.automaticTradeAttempted ?? false
+  }
+
+  markAutomaticTradeAttempted(): void {
+    this.props.automaticTradeAttempted = true
+  }
+
+  tradeTargets(
+    actorId: UniqueEntityID,
+    zoneAllowsTrade: TTradeContext['zoneAllowsTrade']
+  ) {
+    const actor = this.props.members.find(({ id }) => id.equals(actorId))
+    if (
+      this.tradeOpeningBlock(actorId) ||
+      !actor ||
+      actor.player.down ||
+      !zoneAllowsTrade(actor.player.zoneId)
+    )
+      return []
+    return this.props.members.filter(
+      ({ id, player }) =>
+        !id.equals(actorId) &&
+        !player.down &&
+        player.zoneId === actor.player.zoneId
+    )
+  }
+
+  private tradeOpeningBlock(
+    actorId: UniqueEntityID
+  ): Extract<TTradeRefusal, string> | null {
+    if (this.status !== 'inSession') return 'sessionNotActive'
+    if (this.tradeCombatInProgress()) return 'combatInProgress'
+    if (
+      this.pendingTrade ||
+      this.triggeredEffectChoice ||
+      this.pendingRewards.length ||
+      this.eventEncounter ||
+      this.questRewardDelivery
+    )
+      return 'choicePending'
+    return actorId.equals(this.props.turn.memberId) ? null : 'notYourTurn'
+  }
+
   openTrade(
     actorId: UniqueEntityID,
     inviteeId: UniqueEntityID,
@@ -716,17 +762,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     at: Date
   ): Either<TTradeRefusal, TPendingTrade> {
     if (!validTradeOffer(offer)) return left('invalidTradeOffer')
-    if (this.status !== 'inSession') return left('sessionNotActive')
-    if (this.tradeCombatInProgress()) return left('combatInProgress')
-    if (
-      this.pendingTrade ||
-      this.triggeredEffectChoice ||
-      this.pendingRewards.length ||
-      this.eventEncounter ||
-      this.questRewardDelivery
-    )
-      return left('choicePending')
-    if (!actorId.equals(this.props.turn.memberId)) return left('notYourTurn')
+    const blocked = this.tradeOpeningBlock(actorId)
+    if (blocked) return left(blocked)
     if (expectedRevision !== this.revision) return left('staleTradeRevision')
 
     const initiatorMemberId = actorId.toString()
@@ -745,6 +782,10 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       ...transfer.value.offer,
     }
     this.props.pendingTrade = pending
+    this.automaticTurnEvents?.push({
+      type: 'tradeOpened',
+      payload: { tradeId, initiatorMemberId, inviteeMemberId },
+    })
     this.props.savedAt = at
     return right(pending)
   }
@@ -795,7 +836,12 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     }
     this.props.pendingTrade = null
     this.props.savedAt = at
-    return right({ tradeId, initiatorMemberId, inviteeMemberId, outcome })
+    const resolution = { tradeId, initiatorMemberId, inviteeMemberId, outcome }
+    this.automaticTurnEvents?.push({
+      type: 'tradeResolved',
+      payload: resolution,
+    })
+    return right(resolution)
   }
 
   private tradeCombatInProgress(): boolean {
@@ -934,6 +980,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
 
   setAutomaticTurnPaused(paused: boolean): void {
     this.props.automaticTurnPaused = paused || undefined
+    if (!paused) this.props.automaticTradeAttempted = undefined
   }
 
   private automaticTurnEvents?: TAutomaticTurnEvent[]
@@ -1513,14 +1560,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     const completion = dimension?.completion
     if (!completion) return 'noCompletion'
     if (zone?.title !== completion.zoneTitle) return 'notCompletionZone'
-    const { completionItems } = this.props.members[this.actorIndex()].player
-    if (
-      !completion.requirement.every(
-        ({ cardId, count }) =>
-          (completionItems.find((item) => item.cardId === cardId)?.quantity ??
-            0) >= count
-      )
-    )
+    const { player } = this.props.members[this.actorIndex()]
+    if (missingCompletionItems(player, completion.requirement).length)
       return 'completionRequirementNotMet'
     return null
   }
@@ -1826,6 +1867,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     this.props.marketPool = markets.pool
     this.props.rngState = rng.state()
     const memberId = this.props.turnOrder[0]
+    this.props.automaticTradeAttempted = undefined
     this.props.turn = {
       round: 1,
       memberId,
@@ -1836,6 +1878,24 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     this.addDomainEvent({ type: 'TurnOrderDecided', ...base })
     this.addDomainEvent({ type: 'PlayersArrived', ...base })
     this.addDomainEvent({ type: 'TurnStarted', memberId, round: 1, ...base })
+  }
+
+  mentorTrainingAvailable(
+    player: TPlayerState,
+    cards: ReadonlyMap<string, TCard>,
+    classes: readonly TClassDefinition[]
+  ): boolean {
+    return (
+      acceptsGenericQuests(cards.get(player.zoneId)) &&
+      classes.some(
+        ({ playerClass }) =>
+          !this.genericQuestRefusal(
+            { type: 'trainWithMentor', classId: playerClass },
+            player,
+            classes
+          )
+      )
+    )
   }
 
   questState(
@@ -7294,6 +7354,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
   }
 
   private advanceTurn(at: Date): boolean {
+    this.props.automaticTradeAttempted = undefined
     const ended = this.props.turn
     const position = this.props.turnOrder.findIndex((id) =>
       id.equals(ended.memberId)

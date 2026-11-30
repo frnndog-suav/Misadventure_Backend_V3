@@ -63,6 +63,7 @@ function snapshot(party: Party): Party {
   return Party.restore(
     {
       name: party.name,
+      revision: party.revision,
       members: [...party.members],
       hostMemberId: party.hostMemberId,
       status: party.status,
@@ -75,6 +76,8 @@ function snapshot(party: Party): Party {
       eventDecks: structuredClone(party.eventDecks),
       eventEncounter: structuredClone(party.eventEncounter),
       ...structuredClone(party.combatSnapshot()),
+      pendingTrade: structuredClone(party.pendingTrade),
+      automaticTradeAttempted: party.automaticTradeAttempted,
       pendingReward: structuredClone(
         party.pendingRewards.find(({ source }) => source.type !== 'grandPrize')
       ),

@@ -8,11 +8,17 @@ import type {
   TMinimumCheck,
 } from '../../../enterprise/random-event'
 import type { TRewardRefusal } from '../../../enterprise/rewards'
+import type { TTradeRefusal } from '../../../enterprise/trade'
 import type { TQuestRefusal } from '../../../enterprise/zone-quests'
 
 /** CONTRATO §4 `ACTION_NOT_ALLOWED`; `details` = `ActionNotAllowedDetails` (FEATs seguintes acrescentam motivos). */
 export type TActionNotAllowedReason =
   | TCombatRefusal
+  | Exclude<
+      Extract<TTradeRefusal, string>,
+      'invalidTradeOffer' | 'sessionNotActive'
+    >
+  | 'tradeOfferUnavailable'
   | TQuestRefusal['reason']
   | TTriggeredEffectRefusal
   | Extract<TEventRefusal, string>
@@ -73,6 +79,8 @@ export class ActionNotAllowedError extends DomainError {
   readonly message = 'Esta ação não é permitida agora.'
   override readonly details: {
     reason: TActionNotAllowedReason
+    memberId?: string
+    cause?: Extract<TTradeRefusal, object>['cause']
     cardId?: string
     operationIndex?: number
     checks?: TMinimumCheck[]
@@ -87,7 +95,8 @@ export class ActionNotAllowedError extends DomainError {
    * `operationIndex` só no `useVault`, no `visitMarket`, no `visitBlacksmith` e no `artificerWorkshop` (CONTRATO FEAT-32, FEAT-16 e FEAT-17).
    */
   constructor(
-    reason: TActionNotAllowedReason | TQuestRefusal,
+    reason:
+      TActionNotAllowedReason | TQuestRefusal | Extract<TTradeRefusal, object>,
     cardId?: string,
     operationIndex?: number,
     checks?: TMinimumCheck[]

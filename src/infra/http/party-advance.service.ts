@@ -44,6 +44,7 @@ function hasAiTurn(party: Party): boolean {
 
 function awaitsHuman(party: Party): boolean {
   return Boolean(
+    party.pendingTrade ||
     party.pendingCombatDecision ||
     party.triggeredEffectChoice?.memberId === party.hostMemberId.toString()
   )
@@ -121,8 +122,11 @@ function restoreReceipt(response: TStoredPartyActionHttp): TPartyActionHttp {
 
 function sessionProjection(response: TPartyActionHttp): TPartySessionHttp {
   const snapshot: TPartySessionHttp &
-    Partial<Pick<TPartyActionHttp, 'combatUpdates'>> = { ...response }
+    Partial<Pick<TPartyActionHttp, 'combatUpdates' | 'tradeResult'>> = {
+    ...response,
+  }
   delete snapshot.combatUpdates
+  delete snapshot.tradeResult
   return snapshot
 }
 
@@ -147,12 +151,17 @@ export class PartyAdvanceService {
         if (party.status === 'idle')
           throw new DomainErrorException(new PartySessionNotActiveError())
         const hasHelpers = party.members.some(({ kind }) => kind === 'aiHelper')
-        const key = hasHelpers ? validKey(header, true) : undefined
+        const helperKey = hasHelpers ? validKey(header, true) : undefined
         const parsed = this.actions.parseAction(body)
         if (parsed.isLeft()) throw new DomainErrorException(parsed.value)
         const action = parsed.value
 
-        if (hasHelpers && key) {
+        const key =
+          helperKey ??
+          (action.type === 'negotiate' || 'tradeId' in action
+            ? validKey(header, true)
+            : undefined)
+        if (key) {
           const previous = await receipts.find('action', key)
           if (previous) {
             if (
@@ -175,7 +184,11 @@ export class PartyAdvanceService {
 
         const context = automaticTurnContext(party)
         const events: TAutomaticTurnEvent[] = []
-        if (party.automaticTurnPaused) party.recordAutomaticTurn(events)
+        if (
+          party.automaticTurnPaused ||
+          (hasAiTurn(party) && party.pendingTrade)
+        )
+          party.recordAutomaticTurn(events)
         const applied = await this.actions.executeHumanAction(party, action)
         party.recordAutomaticTurn(undefined)
         if (applied.isLeft()) throw new DomainErrorException(applied.value)
@@ -194,7 +207,9 @@ export class PartyAdvanceService {
           hasAiTurn(party) && !awaitsHuman(party)
             ? null
             : await this.present(party, combatUpdates, domainEvents)
-        if (hasHelpers && key)
+        if (response && applied.value.tradeResult)
+          response.tradeResult = applied.value.tradeResult
+        if (key)
           await receipts.save({
             route: 'action',
             key,
@@ -304,14 +319,31 @@ export class PartyAdvanceService {
             hasAiTurn(party) && !awaitsHuman(party)
               ? null
               : await this.present(party, combatUpdates, domainEvents)
-          for (const pending of await receipts.findPending())
+          let currentResponse = response
+          for (const pending of await receipts.findPending()) {
+            const action = pending.action
+            const resolution =
+              action && 'tradeId' in action
+                ? domainEvents.find(
+                    (event) =>
+                      event.type === 'tradeResolved' &&
+                      event.payload.tradeId === action.tradeId
+                  )
+                : undefined
+            const completed =
+              response && resolution?.type === 'tradeResolved'
+                ? { ...response, tradeResult: resolution.payload }
+                : response
             await receipts.save({
               ...pending,
               combatUpdates,
               domainEvents,
-              response,
+              response: completed,
             })
-          return response
+            if (pending.route === route && pending.key === key)
+              currentResponse = completed
+          }
+          return currentResponse
         }
       )
       if (response) return response

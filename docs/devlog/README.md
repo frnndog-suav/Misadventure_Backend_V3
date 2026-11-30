@@ -146,6 +146,7 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 126 | FEAT-23 | [Planejamento e proposta de negociação](126-FEAT-23-planejamento-negociacao.md) | concluída |
 | 127 | T-118 | [Revisão do contrato de negociação](127-T-118-revisao-contrato-negociacao.md) | concluída, contrato acordado |
 | 128 | T-119 | [Oferta e transferência no domínio](128-T-119-oferta-transferencia.md) | concluída |
+| 129 | T-120 | [Negociação da IA, HTTP e retomada](129-T-120-negociacao-ia-http-retomada.md) | concluída |
 
 ## Como replicar
 1. `CLAUDE.md` com a constituição (domínio puro, determinístico, hexagonal; contrato primeiro; AVISO DE FRONTEND; instruções do README III.1).

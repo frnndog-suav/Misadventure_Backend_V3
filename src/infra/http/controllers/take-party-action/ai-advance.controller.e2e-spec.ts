@@ -93,6 +93,327 @@ describe('FEAT-20: avanço e recuperação (T-90)', () => {
     ).body
   }
 
+  async function tradeFixture(
+    first: 'human' | 'helper',
+    target: 'human' | 'helper'
+  ) {
+    const group = await fixture(first)
+    const row = await stored(group.id)
+    const [human, actor, other] = row.state.members
+    for (const { player } of row.state.members) {
+      player.zoneId = human.player.zoneId
+      player.inventory = []
+      player.tcgFolder = []
+      player.completionItems = []
+      player.gold = 10
+    }
+    const a = 'fixture.trade-a'
+    const b = 'fixture.trade-b'
+    const invitee = target === 'human' ? human : other
+    if (first === 'helper') {
+      actor.player.completionItems = [{ cardId: a, quantity: 1 }]
+      invitee.player.completionItems = [{ cardId: b, quantity: 1 }]
+    }
+    row.state.turn.actionPoints = 0
+    row.state.eventDecks = [{ zoneType: 'urban', cards: [], discard: [] }]
+    for (const zone of row.state.dimension.map.zones) zone.questDeck = []
+    await repository.save(DrizzlePartyMapper.toDomain(row))
+    const catalog = app.get(CardCatalog)
+    const lookup = catalog.findCard.bind(catalog)
+    vi.spyOn(catalog, 'findCard').mockImplementation(async (id) => {
+      const card = await lookup(id)
+      if (
+        card?.type !== 'dimension' ||
+        id !== row.state.dimension.dimensionCardId
+      )
+        return card
+      return {
+        ...card,
+        completion: {
+          zoneTitle: 'Outra zona',
+          requirement: [
+            { cardId: a, count: 1 },
+            { cardId: b, count: 1 },
+          ],
+          grandPrize: { cards: [], gold: 0 },
+          finalBoss: null,
+        },
+      }
+    })
+    return { ...group, a, b }
+  }
+
+  it('REQ-192: negociação humana com zero PA devolve aceite e recusa síncronos e recibos', async () => {
+    const { id, firstHelper } = await tradeFixture('human', 'helper')
+    await session(id).expect(200)
+    const before = await current(id)
+    expect(before.turn.actionPoints).toBe(0)
+    expect(before.members[0].player.availableActions).toContain('negotiate')
+    expect(
+      before.tradeOptions.targets.map(
+        ({ memberId }: { memberId: string }) => memberId
+      )
+    ).toContain(firstHelper)
+    const offer = {
+      type: 'negotiate',
+      inviteeMemberId: firstHelper,
+      expectedRevision: before.revision,
+      offered: { gold: 2, items: [] },
+      requested: { gold: 0, items: [] },
+    }
+    const accepted = (await action(id, KEY, offer).expect(200)).body
+    expect(accepted.tradeResult).toMatchObject({
+      outcome: 'accepted',
+      inviteeMemberId: firstHelper,
+    })
+    expect(accepted.pendingTrade).toBeNull()
+    expect(accepted.turn.actionPoints).toBe(0)
+    expect(
+      accepted.members.map(
+        ({ player }: { player: { gold: number } }) => player.gold
+      )
+    ).toEqual([8, 12, 10])
+    const counter = {
+      ...offer,
+      expectedRevision: accepted.revision,
+      offered: offer.requested,
+      requested: offer.offered,
+    }
+    const declined = (await action(id, NEXT_KEY, counter).expect(200)).body
+    expect(declined.tradeResult.outcome).toBe('declined')
+    expect(declined.members).toEqual(accepted.members)
+    expect((await action(id, KEY, offer).expect(200)).body).toEqual(accepted)
+  })
+
+  it.each([true, false])(
+    'REQ-195: oferta da IA, consumo único e recuperação (aceite %s)',
+    async (accept) => {
+      const { id, human, firstHelper, b } = await tradeFixture(
+        'helper',
+        'human'
+      )
+      const opened = (await session(id, TURN_KEY).expect(200)).body
+      const trade = opened.pendingTrade
+      expect(trade).toMatchObject({
+        initiatorMemberId: firstHelper,
+        inviteeMemberId: human,
+        decisionDeadlineAt: null,
+        availableActions: ['respondToTrade'],
+      })
+      expect(opened.tradeOptions).toBeNull()
+      expect(
+        opened.domainEvents.map(({ type }: { type: string }) => type)
+      ).toEqual(['turnStarted', 'tradeOpened'])
+      expect((await current(id)).pendingTrade).toEqual(trade)
+      expect(
+        (await session(id, NEXT_KEY).expect(200)).body.pendingTrade
+      ).toEqual(trade)
+      const body = { type: 'respondToTrade', tradeId: trade.id, accept }
+      expect(
+        (
+          await action(id, KEY, {
+            type: 'cancelTrade',
+            tradeId: trade.id,
+          }).expect(409)
+        ).body.error.details.reason
+      ).toBe('choicePending')
+      let winner = KEY
+      let loser = NEXT_KEY
+      if (accept) {
+        const stopped = vi
+          .spyOn(app.get(TakePartyActionUseCase), 'executeAiTurn')
+          .mockRejectedValueOnce(new Error('checkpoint de negociação'))
+        await action(id, winner, body).expect(500)
+        expect(
+          (await action(id, loser, body).expect(409)).body.error.code
+        ).toBe('ACTION_ADVANCE_PENDING')
+        stopped.mockRestore()
+        const recovered = (await session(id).expect(200)).body
+        expect(recovered).not.toHaveProperty('tradeResult')
+      } else {
+        const responses = await Promise.all([
+          action(id, KEY, body),
+          action(id, NEXT_KEY, body),
+        ])
+        expect(responses.map(({ status }) => status).sort()).toEqual([200, 409])
+        if (responses[1].status === 200) [winner, loser] = [NEXT_KEY, KEY]
+        const error = responses.find(({ status }) => status === 409)!.body.error
+        expect(['ACTION_ADVANCE_PENDING', 'ACTION_NOT_ALLOWED']).toContain(
+          error.code
+        )
+        if (error.code === 'ACTION_NOT_ALLOWED')
+          expect(error.details.reason).toBe('staleTrade')
+      }
+      const replay = (await action(id, winner, body).expect(200)).body
+      expect(replay.tradeResult).toEqual({
+        tradeId: trade.id,
+        initiatorMemberId: firstHelper,
+        inviteeMemberId: human,
+        outcome: accept ? 'accepted' : 'declined',
+      })
+      expect(replay.domainEvents[0]).toMatchObject({
+        type: 'tradeResolved',
+        memberId: firstHelper,
+        payload: replay.tradeResult,
+      })
+      expect(replay.pendingTrade).toBeNull()
+      expect(replay.turn.memberId).toBe(human)
+      expect(
+        (await action(id, loser, body).expect(409)).body.error.details.reason
+      ).toBe('staleTrade')
+      expect(
+        (await action(id, winner, { ...body, accept: !accept }).expect(409))
+          .body.error.code
+      ).toBe('ACTION_IDEMPOTENCY_CONFLICT')
+      expect((await action(id, winner, body).expect(200)).body).toEqual(replay)
+      expect((await session(id, TURN_KEY).expect(200)).body).toEqual(opened)
+      const row = await stored(id)
+      expect(
+        row.state.members[accept ? 1 : 0].player.completionItems
+      ).toContainEqual({ cardId: b, quantity: 1 })
+      expect(row.state.members.map(({ player }) => player.gold)).toEqual(
+        accept ? [11, 9, 10] : [10, 10, 10]
+      )
+    }
+  )
+
+  it('REQ-194: oferta entre IAs é resolvida na vez e o reenvio conserva eventos', async () => {
+    const { id, firstHelper, lastHelper, a, b } = await tradeFixture(
+      'helper',
+      'helper'
+    )
+    const opened = (await session(id, KEY).expect(200)).body
+    expect(opened.pendingTrade).toBeNull()
+    const events = opened.domainEvents.filter(({ type }: { type: string }) =>
+      type.startsWith('trade')
+    )
+    expect(events.map(({ type }: { type: string }) => type)).toEqual([
+      'tradeOpened',
+      'tradeResolved',
+    ])
+    expect(events[1]).toMatchObject({
+      memberId: firstHelper,
+      payload: {
+        initiatorMemberId: firstHelper,
+        inviteeMemberId: lastHelper,
+        outcome: 'accepted',
+      },
+    })
+    const row = await stored(id)
+    expect(row.state.members[1].player.completionItems).toEqual([
+      { cardId: a, quantity: 1 },
+      { cardId: b, quantity: 1 },
+    ])
+    expect((await session(id, KEY).expect(200)).body).toEqual(opened)
+    expect(await stored(id)).toEqual(row)
+  })
+
+  it('REQ-194: IA recusa proposta da outra IA e a vez segue com os bens intactos', async () => {
+    const { id, firstHelper, lastHelper } = await tradeFixture(
+      'helper',
+      'helper'
+    )
+    const row = await stored(id)
+    const [human, actor, target] = row.state.members
+    human.player.zoneId = row.state.dimension.map.zones.find(
+      ({ zoneId }) => zoneId !== actor.player.zoneId
+    )!.zoneId
+    actor.player.completionItems = []
+    target.player.completionItems = []
+    const treasure = makeItemCard({
+      id: 'fixture.trade-treasure',
+      itemCategory: 'treasure',
+      stockPrice: 2,
+      stockQuantity: 1,
+    })
+    actor.player.inventory = [{ cardId: treasure.id, quantity: 1 }]
+    await repository.save(DrizzlePartyMapper.toDomain(row))
+    const catalog = app.get(CardCatalog)
+    const lookup = vi.mocked(catalog.findCard).getMockImplementation()
+    if (!lookup) throw new Error('Catálogo de teste ausente')
+    vi.mocked(catalog.findCard).mockImplementation((cardId) =>
+      cardId === treasure.id ? Promise.resolve(treasure) : lookup(cardId)
+    )
+    const response = (await session(id, KEY).expect(200)).body
+    expect(response.domainEvents).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          type: 'tradeOpened',
+          memberId: firstHelper,
+          payload: expect.objectContaining({ inviteeMemberId: lastHelper }),
+        }),
+        expect.objectContaining({
+          type: 'tradeResolved',
+          memberId: firstHelper,
+          payload: expect.objectContaining({ outcome: 'declined' }),
+        }),
+      ])
+    )
+    const events = response.domainEvents.map(
+      ({ type }: { type: string }) => type
+    )
+    expect(events.indexOf('tradeOpened')).toBeLessThan(
+      events.indexOf('tradeResolved')
+    )
+    expect(events.indexOf('tradeResolved')).toBeLessThan(
+      events.indexOf('turnEnded')
+    )
+    const after = await stored(id)
+    expect(after.state.members[1].player.inventory).toEqual(
+      actor.player.inventory
+    )
+    expect(after.state.members.map(({ player }) => player.gold)).toEqual([
+      10, 10, 10,
+    ])
+    expect((await session(id, KEY).expect(200)).body).toEqual(response)
+  })
+
+  it('REQ-195: conserva o resultado da resposta quando o avanço abre outra negociação', async () => {
+    const { id, a, b } = await tradeFixture('helper', 'human')
+    const row = await stored(id)
+    const [human, first, last] = row.state.members
+    row.state.turnOrder = [first.id, last.id, human.id]
+    human.player.completionItems = [{ cardId: b, quantity: 2 }]
+    last.player.completionItems = [{ cardId: a, quantity: 1 }]
+    await repository.save(DrizzlePartyMapper.toDomain(row))
+    const initial = (await session(id, KEY).expect(200)).body
+    const body = {
+      type: 'respondToTrade',
+      tradeId: initial.pendingTrade.id,
+      accept: true,
+    }
+    const resumed = (await action(id, NEXT_KEY, body).expect(200)).body
+    expect(resumed.pendingTrade).toMatchObject({
+      initiatorMemberId: last.id,
+      inviteeMemberId: human.id,
+    })
+    expect(resumed.pendingTrade.id).not.toBe(body.tradeId)
+    expect(resumed.tradeResult).toMatchObject({
+      tradeId: body.tradeId,
+      outcome: 'accepted',
+    })
+    expect(
+      resumed.domainEvents.filter(({ type }: { type: string }) =>
+        type.startsWith('trade')
+      )
+    ).toMatchObject([
+      {
+        type: 'tradeResolved',
+        memberId: first.id,
+        payload: { tradeId: body.tradeId },
+      },
+      {
+        type: 'tradeOpened',
+        memberId: last.id,
+        payload: { tradeId: resumed.pendingTrade.id },
+      },
+    ])
+    expect(
+      (await action(id, TURN_KEY, body).expect(409)).body.error.details.reason
+    ).toBe('staleTrade')
+    expect((await action(id, NEXT_KEY, body).expect(200)).body).toEqual(resumed)
+  })
+
   it('REQ-183 a REQ-185 / FEAT-21: recupera abertura com chave em paralelo', async () => {
     const { id } = await fixture('helper')
     await session(id, 'invalid').expect(400)
@@ -110,7 +431,7 @@ describe('FEAT-20: avanço e recuperação (T-90)', () => {
     )
   })
 
-  it('REQ-185 / FEAT-21: preserva os campos do recibo de ação anterior à revisão', async () => {
+  it('REQ-185 / REQ-195: preserva recibo anterior à revisão e à negociação', async () => {
     const { id } = await fixture('human')
     await session(id).expect(200)
     const original = await action(id, KEY).expect(200)
@@ -118,7 +439,7 @@ describe('FEAT-20: avanço e recuperação (T-90)', () => {
     await db
       .update(partyActionReceipts)
       .set({
-        response: sql`${partyActionReceipts.response} - 'revision' - 'domainEvents'`,
+        response: sql`${partyActionReceipts.response} - 'revision' - 'domainEvents' - 'tradeOptions' - 'pendingTrade'`,
       })
       .where(
         and(
@@ -126,8 +447,11 @@ describe('FEAT-20: avanço e recuperação (T-90)', () => {
           eq(partyActionReceipts.key, KEY)
         )
       )
+    const legacy = { ...original.body }
+    delete legacy.tradeOptions
+    delete legacy.pendingTrade
     await action(id, KEY).expect(200, {
-      ...original.body,
+      ...legacy,
       revision: 0,
       domainEvents: [],
     })

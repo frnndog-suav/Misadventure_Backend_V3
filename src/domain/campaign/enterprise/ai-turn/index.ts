@@ -9,13 +9,15 @@ import type { Party } from '../entities/party'
 import { maxHealthOf } from '../entities/party-member'
 import { sellOffersOf } from '../market-trade'
 import { capacitiesOf } from '../markets'
-import type { TPartyAction } from '../party-action'
+import type { TPartyAction, TTradeAction } from '../party-action'
 import { aiBuildOptions } from './build'
 import { eventPaymentIntents } from './event-payments'
 import { movesTowardLocations, movesTowardQuests } from './quest-movement'
 
+type AiTurnAction = Exclude<TPartyAction, TTradeAction>
+
 type Candidate = {
-  action: TPartyAction
+  action: AiTurnAction
   scores?: Partial<Record<TAiPlayerPriority, number>>
 }
 
@@ -27,7 +29,7 @@ export function aiTurnIntents(
   dimension: TDimensionCard | null,
   classes: readonly TClassDefinition[],
   canStartEvent: boolean
-): TPartyAction[] {
+): AiTurnAction[] {
   const candidates = turnCandidates(
     party,
     cards,

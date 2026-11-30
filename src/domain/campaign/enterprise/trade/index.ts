@@ -1,5 +1,8 @@
 import { left, right, type Either } from '@/core/error/either'
-import type { TCard } from '@/domain/catalog/enterprise/value-objects/card'
+import type {
+  TCard,
+  TDimensionCompletion,
+} from '@/domain/catalog/enterprise/value-objects/card'
 import type { TGameConfigValues } from '@/domain/lab/enterprise/value-objects/game-config/defaults'
 
 import type { TPlayerState } from '../entities/party-member'
@@ -26,7 +29,7 @@ export type TTradeItem = TIndexedTradeItem | TUnindexedTradeItem
 type TTradeItemView =
   | (TIndexedTradeItem & Readonly<{ equipmentState?: TEquipmentState }>)
   | TUnindexedTradeItem
-type TTradeSide<Item = TTradeItem> = Readonly<{
+export type TTradeSide<Item = TTradeItem> = Readonly<{
   gold: number
   items: readonly Item[]
 }>
@@ -37,12 +40,13 @@ export type TTradeOffer<Item = TTradeItem> = Readonly<{
 export type TPendingTrade = TTradeOffer<TTradeItemView> &
   Readonly<{ id: string; initiatorMemberId: string; inviteeMemberId: string }>
 export type TTradeOutcome = 'accepted' | 'declined' | 'cancelled'
-export type TTradeResolution = Readonly<{
+export type TTradeReference = Readonly<{
   tradeId: string
   initiatorMemberId: string
   inviteeMemberId: string
-  outcome: TTradeOutcome
 }>
+export type TTradeResolution = TTradeReference &
+  Readonly<{ outcome: TTradeOutcome }>
 
 export type TTradeContext = Readonly<{
   cards: ReadonlyMap<string, TCard>
@@ -68,6 +72,79 @@ export type TTradeRefusal =
   | 'zoneActionUnavailable'
   | 'tradeTargetUnavailable'
   | 'staleTrade'
+
+export function missingCompletionItems(
+  player: TPlayerState,
+  requirement: TDimensionCompletion['requirement']
+) {
+  return requirement.flatMap(({ cardId, count }) => {
+    const copies =
+      count -
+      (player.completionItems.find((item) => item.cardId === cardId)
+        ?.quantity ?? 0)
+    return copies > 0
+      ? [{ cardId, copies, space: 'completionItems' as const }]
+      : []
+  })
+}
+
+export function zoneAllowsTrade(zone: TCard | undefined): boolean {
+  return (
+    zone?.type === 'zone' &&
+    !zone.effects.some(
+      ({ trigger, cost, activation, duration }) =>
+        trigger === null &&
+        cost.length === 0 &&
+        (duration.kind === 'whileInThisZone' ||
+          duration.kind === 'whileSourceActive') &&
+        activation.some(({ kind }) => kind === 'forbidTrade')
+    )
+  )
+}
+
+export function tradeCardIds(player: TPlayerState): string[] {
+  return [
+    ...player.inventory,
+    ...(player.mount?.inventory ?? []),
+    ...player.tcgFolder,
+    ...(player.mount?.tcgFolder ?? []),
+  ].map(({ cardId }) => cardId)
+}
+
+export function tradeAssets(
+  player: TPlayerState,
+  cards: ReadonlyMap<string, TCard>
+): TTradeSide<TTradeItemView> {
+  const items: TTradeItemView[] = []
+  for (const space of ['inventory', 'mountInventory'] as const) {
+    const inventory =
+      space === 'inventory' ? player.inventory : player.mount?.inventory
+    inventory?.forEach(({ cardId, quantity, equipmentState }, slotIndex) => {
+      const card = cards.get(cardId)
+      if (card?.type !== 'equipment' && card?.type !== 'item') return
+      items.push({
+        space,
+        slotIndex,
+        cardId,
+        copies: quantity,
+        ...(card.type === 'equipment' && {
+          equipmentState: equipmentState ?? DEFAULT_EQUIPMENT_STATE,
+        }),
+      })
+    })
+  }
+  for (const space of ['tcgFolder', 'mountTcgFolder'] as const) {
+    const folder =
+      space === 'tcgFolder' ? player.tcgFolder : player.mount?.tcgFolder
+    for (const { cardId, copies } of folder ?? []) {
+      if (cards.get(cardId)?.type === 'attribute')
+        items.push({ space, cardId, copies })
+    }
+  }
+  for (const { cardId, quantity } of player.completionItems)
+    items.push({ space: 'completionItems', cardId, copies: quantity })
+  return { gold: player.gold, items }
+}
 
 export function validTradeOffer({ offered, requested }: TTradeOffer): boolean {
   return (

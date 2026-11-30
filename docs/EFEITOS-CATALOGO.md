@@ -169,6 +169,14 @@ Nenhum gatilho é executado na FEAT-11 (fora do escopo, D-95): todos os `entra` 
 
 ## 4. Ativações (`activation`, 13.3 e 13.6)
 
+### Permissão de negociação na zona
+
+| `kind` | Parâmetros | Exemplo (pt-BR) | Origem | Executa | Autor |
+|---|---|---|---|---|---|
+| `forbidTrade` | nenhum | "Nesta zona não é permitido negociar." | 23 | FEAT-23 | entra |
+
+Use em efeito de zona sem gatilho ou custo, com duração `whileInThisZone` ou `whileSourceActive`.
+
 ### Interação matemática
 
 | `kind` | Parâmetros | Exemplo (pt-BR) | Origem | Executa | Autor |

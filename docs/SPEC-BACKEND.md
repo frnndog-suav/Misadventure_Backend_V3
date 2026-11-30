@@ -915,7 +915,7 @@ Contrato necessário (seção FEAT-11, a propor pelo backend com `/contrato FEAT
 
 - [x] **T-118 — Acordo de contrato (REQ-192 a REQ-195).** Revisar a proposta com o frontend e registrar o acordo antes de implementar.
 - [x] **T-119 — Oferta e transferência (REQ-192, REQ-193).** Implementar elegibilidade, efeito de zona, validação e transferência no domínio. Cobrir capacidades, categorias de bens e preservação do estado das cópias.
-- [ ] **T-120 — Política da IA, HTTP e retomada (REQ-192, REQ-194, REQ-195).** Integrar ações, projeções, persistência, eventos e avanço automático. Verificar determinismo, concorrência e reenvio.
+- [x] **T-120 — Política da IA, HTTP e retomada (REQ-192, REQ-194, REQ-195).** Integrar ações, projeções, persistência, eventos e avanço automático. Verificar determinismo, concorrência e reenvio.
 - [ ] **T-121 — Campanhas e validação integrada (REQ-192 a REQ-195).** Executar os cenários no backend e entregar ao frontend revisão, URL, saves, sementes e resultados esperados. Registrar a implementação após verificar o backend e fechar a FEAT após confirmação integrada.
 
 ## 8. Histórico

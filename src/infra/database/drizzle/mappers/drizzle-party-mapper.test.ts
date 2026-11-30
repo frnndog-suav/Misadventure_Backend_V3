@@ -13,6 +13,8 @@ import { PartyPresenter } from '@/infra/http/presenters/party-presenter'
 import { removePostV6Config } from '../../../../../test/factories/remove-post-v6-config'
 import {
   makeCombatEventCard,
+  makeEquipmentCard,
+  makeZoneCard,
   makeItemCard,
 } from '../../../../../test/factories/make-card'
 import {
@@ -33,6 +35,117 @@ function usedRngParty() {
 }
 
 describe('DrizzlePartyMapper', () => {
+  it('REQ-192 / REQ-195: projeta equipamentos e recupera oferta, vez e RNG do save', () => {
+    const zone = makeZoneCard({ id: 'fixture.gray-harbor' })
+    const equipment = makeEquipmentCard()
+    const cards = new Map<string, typeof zone | typeof equipment>([
+      [zone.id, zone],
+      [equipment.id, equipment],
+    ])
+    const human = usedRngParty().members[0]
+    const helper = PartyMember.create(
+      {
+        kind: 'aiHelper',
+        characterName: 'Guia',
+        player: makePlayerState({
+          inventory: [{ cardId: equipment.id, quantity: 1 }],
+        }),
+      },
+      new UniqueEntityID('helper')
+    )
+    const party = makeParty({
+      status: 'inSession',
+      hostMemberId: human.id,
+      members: [human, helper],
+      turnOrder: [human.id, helper.id],
+      turn: { memberId: helper.id, round: 3, actionPoints: 0 },
+    })
+    const context = { cards, zoneAllowsTrade: () => true }
+    const opened = party.openTrade(
+      helper.id,
+      human.id,
+      'trade-1',
+      party.revision,
+      {
+        offered: {
+          gold: 0,
+          items: [
+            {
+              space: 'inventory',
+              slotIndex: 0,
+              cardId: equipment.id,
+              copies: 1,
+            },
+          ],
+        },
+        requested: { gold: 0, items: [] },
+      },
+      context,
+      party.savedAt
+    )
+    expect(opened.isRight()).toBe(true)
+    party.markAutomaticTradeAttempted()
+    party.setAutomaticTurnPaused(true)
+    const row = DrizzlePartyMapper.toDrizzle(party)
+    const loaded = DrizzlePartyMapper.toDomain(row)
+    expect(DrizzlePartyMapper.toDrizzle(loaded)).toEqual(row)
+    expect(loaded.automaticTradeAttempted).toBe(true)
+    expect(loaded.automaticTurnPaused).toBe(true)
+    expect(loaded.turn).toEqual(party.turn)
+    expect(loaded.rngState).toEqual(party.rngState)
+    const projected = PartyPresenter.toHTTP(loaded, cards)
+    expect(projected.pendingTrade).toMatchObject({
+      availableActions: ['respondToTrade'],
+      decisionDeadlineAt: null,
+      offered: {
+        items: [
+          {
+            equipmentState: {
+              refinement: 0,
+              enchantments: [],
+              repairMarks: 0,
+              broken: false,
+            },
+          },
+        ],
+      },
+    })
+    expect(projected.members[0].player.availableActions).toEqual([
+      'respondToTrade',
+    ])
+    expect(projected.tradeOptions).toBeNull()
+
+    delete row.state.pendingTrade
+    delete row.state.automaticTradeAttempted
+    delete row.state.automaticTurnPaused
+    row.state.turn.memberId = human.id.toString()
+    const legacy = DrizzlePartyMapper.toDomain(row)
+    const options = PartyPresenter.toHTTP(legacy, cards)
+    expect(options.pendingTrade).toBeNull()
+    expect(options.members[0].player.availableActions).toContain('negotiate')
+    expect(options.tradeOptions?.targets[0].items).toEqual(
+      projected.pendingTrade?.offered.items
+    )
+
+    cards.set(zone.id, {
+      ...zone,
+      effects: [
+        {
+          text: 'Negociação proibida',
+          polarity: 'negative',
+          trigger: null,
+          cost: [],
+          activation: [{ kind: 'forbidTrade' }],
+          duration: { kind: 'whileInThisZone' },
+        },
+      ],
+    })
+    const blocked = PartyPresenter.toHTTP(legacy, cards)
+    expect(blocked.tradeOptions).toBeNull()
+    expect(blocked.members[0].player.availableActions).not.toContain(
+      'negotiate'
+    )
+  })
   it('REQ-187 / REQ-191: preserva o convite, a vez e o combate em grupo após recarregar', () => {
     const base = usedRngParty()
     const human = base.members[0]

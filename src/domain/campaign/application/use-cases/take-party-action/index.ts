@@ -1,9 +1,22 @@
+import { UniqueEntityID } from '@/core/entities/unique-entity-id'
 import { type Either, left, right } from '@/core/error/either'
 import type { Clock } from '@/core/ports/clock'
 import type { IdGenerator } from '@/core/ports/id-generator'
 import { PartiesRepository } from '@/domain/campaign/application/repositories/parties-repository'
 import type { Party } from '@/domain/campaign/enterprise/entities/party'
 import type { TCombatUpdate } from '@/domain/campaign/enterprise/combat'
+import {
+  aiAcceptsTrade,
+  aiTradeProposal,
+} from '@/domain/campaign/enterprise/ai-turn/trade'
+import {
+  tradeCardIds,
+  zoneAllowsTrade,
+  type TTradeContext,
+  type TTradeOffer,
+  type TTradeRefusal,
+  type TTradeResolution,
+} from '@/domain/campaign/enterprise/trade'
 import { aiTurnIntents } from '@/domain/campaign/enterprise/ai-turn'
 import { marketCandidatesOf } from '@/domain/campaign/enterprise/markets'
 import {
@@ -14,6 +27,7 @@ import {
   parsePartyAction,
   type TPartyAction,
   type TPrepareOperation,
+  type TTradeAction,
   type TVaultOperation,
 } from '@/domain/campaign/enterprise/party-action'
 import { rewardSpaces } from '@/domain/campaign/enterprise/rewards'
@@ -50,7 +64,7 @@ type TPartyActionError =
 
 export type TTakePartyActionUseCaseResponse = Either<
   TPartyActionError,
-  { party: Party }
+  { party: Party; tradeResult?: TTradeResolution }
 >
 
 /**
@@ -112,6 +126,14 @@ export class TakePartyActionUseCase {
   ): Promise<TTakePartyActionUseCaseResponse> {
     if (party.status !== 'inSession')
       return left(new PartySessionNotActiveError())
+    if (
+      action.type === 'negotiate' ||
+      action.type === 'respondToTrade' ||
+      action.type === 'cancelTrade'
+    )
+      return this.executeHumanTrade(party, action)
+    if (party.pendingTrade)
+      return left(new ActionNotAllowedError('choicePending'))
     const decision = party.pendingCombatDecision
     const host = party.hostMemberId.toString()
     if ('decisionId' in action) return this.applyHumanAction(party, action)
@@ -156,9 +178,128 @@ export class TakePartyActionUseCase {
     return this.applyHumanAction(party, action)
   }
 
+  private tradeError(refusal: TTradeRefusal) {
+    if (refusal === 'sessionNotActive') return new PartySessionNotActiveError()
+    if (refusal === 'invalidTradeOffer')
+      return new ActionInvalidError([{ field: null, reason: 'invalidBody' }])
+    return new ActionNotAllowedError(refusal)
+  }
+
+  private async tradeCatalog(party: Party, cards = new Map<string, TCard>()) {
+    const ids = new Set(
+      party.members.flatMap(({ player }) => [
+        player.zoneId,
+        ...tradeCardIds(player),
+        ...player.build.map(({ cardId }) => cardId),
+        ...player.hand,
+        ...Object.values(player.equipment).filter(
+          (id): id is string => id !== null
+        ),
+        ...(player.mount ? [player.mount.cardId] : []),
+      ])
+    )
+    for (const card of await Promise.all(
+      [...ids]
+        .filter((id) => !cards.has(id))
+        .map((id) => this.cardCatalog.findCard(id))
+    )) {
+      if (card) cards.set(card.id, card)
+    }
+    return {
+      cards,
+      zoneAllowsTrade: (zoneId: string) => zoneAllowsTrade(cards.get(zoneId)),
+    }
+  }
+
+  private async executeHumanTrade(
+    party: Party,
+    action: TTradeAction
+  ): Promise<TTakePartyActionUseCaseResponse> {
+    const context = await this.tradeCatalog(party)
+    if (action.type === 'negotiate') {
+      if (!this.ids)
+        return left(
+          new ActionInvalidError([{ field: 'type', reason: 'unknownAction' }])
+        )
+      const found = await this.cardCatalog.findCard(
+        party.dimension.dimensionCardId
+      )
+      const classes = await this.cardCatalog.listClasses()
+      return this.openTrade(
+        party,
+        party.hostMemberId,
+        new UniqueEntityID(action.inviteeMemberId),
+        action.expectedRevision,
+        action,
+        context,
+        found?.type === 'dimension' ? found : null,
+        classes
+      )
+    }
+    const resolved = party.resolveTrade(
+      party.hostMemberId,
+      action.tradeId,
+      action.type === 'cancelTrade'
+        ? 'cancelled'
+        : action.accept
+          ? 'accepted'
+          : 'declined',
+      context,
+      this.clock.now()
+    )
+    return resolved.isLeft()
+      ? left(this.tradeError(resolved.value))
+      : right({ party, tradeResult: resolved.value })
+  }
+
+  private openTrade(
+    party: Party,
+    initiatorId: UniqueEntityID,
+    inviteeId: UniqueEntityID,
+    revision: number,
+    offer: TTradeOffer,
+    context: TTradeContext,
+    dimension: TDimensionCard | null,
+    classes: readonly TClassDefinition[]
+  ): TTakePartyActionUseCaseResponse {
+    const at = this.clock.now()
+    const opened = party.openTrade(
+      initiatorId,
+      inviteeId,
+      this.ids!.next().toString(),
+      revision,
+      offer,
+      context,
+      at
+    )
+    if (opened.isLeft()) return left(this.tradeError(opened.value))
+    const invitee = party.members.find(({ id }) => id.equals(inviteeId))!
+    if (invitee.kind === 'human') return right({ party })
+    const initiator = party.members.find(({ id }) => id.equals(initiatorId))!
+    const accept = aiAcceptsTrade(
+      party,
+      initiator,
+      invitee,
+      opened.value,
+      context.cards,
+      dimension,
+      classes
+    )
+    const resolved = party.resolveTrade(
+      inviteeId,
+      opened.value.id,
+      accept ? 'accepted' : 'declined',
+      context,
+      at
+    )
+    return resolved.isLeft()
+      ? left(this.tradeError(resolved.value))
+      : right({ party, tradeResult: resolved.value })
+  }
+
   private async applyHumanAction(
     party: Party,
-    action: TPartyAction
+    action: Exclude<TPartyAction, TTradeAction>
   ): Promise<TTakePartyActionUseCaseResponse> {
     const result = await this.applyAction(party, action)
     if (result.isLeft() || !party.turn.memberId.equals(party.hostMemberId))
@@ -220,6 +361,7 @@ export class TakePartyActionUseCase {
     const classes = await this.cardCatalog.listClasses()
     for (let choice = 0; choice < maxChoices || party.combatActor; choice++) {
       if (
+        party.pendingTrade ||
         party.pendingCombatDecision ||
         party.triggeredEffectChoice?.memberId === party.hostMemberId.toString()
       )
@@ -247,6 +389,38 @@ export class TakePartyActionUseCase {
           .map((id) => this.cardCatalog.findCard(id))
       )) {
         if (card) cards.set(card.id, card)
+      }
+      if (
+        this.ids &&
+        !party.automaticTradeAttempted &&
+        player &&
+        zoneAllowsTrade(cards.get(player.zoneId)) &&
+        party.tradeTargets(memberId, () => true).length
+      ) {
+        const context = await this.tradeCatalog(party, cards)
+        const actor = party.members.find(({ id }) => id.equals(memberId))!
+        const proposal = aiTradeProposal(
+          party,
+          actor,
+          cards,
+          dimension,
+          classes
+        )
+        if (proposal) {
+          const opened = this.openTrade(
+            party,
+            memberId,
+            proposal.invitee.id,
+            party.revision,
+            proposal.offer,
+            context,
+            dimension,
+            classes
+          )
+          if (opened.isLeft()) return left(opened.value)
+          party.markAutomaticTradeAttempted()
+          if (party.pendingTrade) return right({ party, combatUpdates })
+        }
       }
       let applied = false
       const canStartEvent =
@@ -288,7 +462,7 @@ export class TakePartyActionUseCase {
 
   private async applyAction(
     party: Party,
-    action: TPartyAction,
+    action: Exclude<TPartyAction, TTradeAction>,
     aiClasses?: readonly TClassDefinition[]
   ): Promise<TTakePartyActionUseCaseResponse> {
     await this.provideMarketCandidates(party)

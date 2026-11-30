@@ -59,6 +59,12 @@ import {
   noExpansions,
   type TMarketExpansion,
 } from '@/domain/campaign/enterprise/markets'
+import {
+  tradeAssets,
+  tradeCardIds,
+  zoneAllowsTrade,
+  type TPendingTrade,
+} from '@/domain/campaign/enterprise/trade'
 import { questBoard } from '@/domain/campaign/enterprise/zone-quests'
 import type { CardCatalog } from '@/domain/catalog/application/repositories/card-catalog'
 import type {
@@ -242,6 +248,13 @@ export interface TPartyHttp {
   turn: TPartyTurnHttp
   randomEventEncounter: ReturnType<Party['describeRandomEvent']>
   triggeredEffectChoice: Party['triggeredEffectChoice']
+  pendingTrade:
+    | (TPendingTrade & {
+        decisionDeadlineAt: null
+        availableActions: ('respondToTrade' | 'cancelTrade')[]
+      })
+    | null
+  tradeOptions: ReturnType<typeof tradeOptions>
   pendingRewards: readonly TPendingReward[]
   pendingCombatDecision: Party['pendingCombatDecision']
   combat: Party['combat']
@@ -338,7 +351,8 @@ function playerToHTTP(
   member: PartyMember,
   cards: TPartyCards,
   encounter: TPartyHttp['randomEventEncounter'],
-  classes: readonly TClassDefinition[]
+  classes: readonly TClassDefinition[],
+  canNegotiate: boolean
 ): TPlayerStateHttp {
   const player = member.player
   const expansions = player.expansions ?? noExpansions()
@@ -453,7 +467,8 @@ function playerToHTTP(
           zone?.zoneType === 'urban',
           quests.questChoices,
           boosterCardIds,
-          party.canCompleteDimension(zone, dimension)
+          party.canCompleteDimension(zone, dimension),
+          canNegotiate
         )
       : [],
     build: copiesToHTTP(player.build),
@@ -557,7 +572,7 @@ export async function findPartyCards(
     if (party.turn.memberId.equals(id) || party.combatActor?.id.equals(id)) {
       for (const cardId of player.hand) cardIds.add(cardId)
     }
-    for (const { cardId } of player.inventory) cardIds.add(cardId)
+    for (const cardId of tradeCardIds(player)) cardIds.add(cardId)
     if (player.mount) {
       // REQ-157: a carta da montaria e o inventário extra.
       cardIds.add(player.mount.cardId)
@@ -620,6 +635,20 @@ export async function findPartyCards(
   return cards
 }
 
+function tradeOptions(party: Party, cards: TPartyCards) {
+  const host = party.members.find(({ id }) => id.equals(party.hostMemberId))
+  if (!host) return null
+  const targets = party.tradeTargets(host.id, (zoneId) =>
+    zoneAllowsTrade(cards.get(zoneId))
+  )
+  if (!targets.length) return null
+  const options = ({ id, player }: PartyMember) => ({
+    memberId: id.toString(),
+    ...tradeAssets(player, cards),
+  })
+  return { initiator: options(host), targets: targets.map(options) }
+}
+
 export class PartyPresenter {
   static toHTTP(
     party: Party,
@@ -628,6 +657,8 @@ export class PartyPresenter {
   ): TPartyHttp {
     const { dimensionCardId, startingCityZoneId, map } = party.dimension
     const encounter = party.describeRandomEvent(cards)
+    const options = tradeOptions(party, cards)
+    const trade = party.pendingTrade
     return {
       id: party.id.toString(),
       name: party.name,
@@ -637,7 +668,14 @@ export class PartyPresenter {
         characterName: member.characterName,
         kind: member.kind,
         isHost: party.isHost(member),
-        player: playerToHTTP(party, member, cards, encounter, classes),
+        player: playerToHTTP(
+          party,
+          member,
+          cards,
+          encounter,
+          classes,
+          Boolean(options && party.isHost(member))
+        ),
       })),
       dimension: {
         dimensionCardId,
@@ -662,6 +700,17 @@ export class PartyPresenter {
       },
       randomEventEncounter: encounter,
       triggeredEffectChoice: party.triggeredEffectChoice,
+      pendingTrade: trade && {
+        ...trade,
+        decisionDeadlineAt: null,
+        availableActions:
+          trade.inviteeMemberId === party.hostMemberId.toString()
+            ? ['respondToTrade']
+            : trade.initiatorMemberId === party.hostMemberId.toString()
+              ? ['cancelTrade']
+              : [],
+      },
+      tradeOptions: options,
       pendingRewards: party.pendingRewards,
       pendingCombatDecision: party.pendingCombatDecision,
       combat: party.describeCombat(cards),

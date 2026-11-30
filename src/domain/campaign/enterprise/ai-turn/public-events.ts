@@ -1,7 +1,11 @@
 import type { TCombatUpdate } from '../combat'
 import type { TEventResult } from '../random-event'
 
+import type { TTradeReference, TTradeResolution } from '../trade'
+
 export type TAutomaticTurnEvent =
+  | { type: 'tradeOpened'; payload: TTradeReference }
+  | { type: 'tradeResolved'; payload: TTradeResolution }
   | { type: 'turnStarted'; payload: { zoneId: string; actionPoints: number } }
   | {
       type: 'turnEnded'

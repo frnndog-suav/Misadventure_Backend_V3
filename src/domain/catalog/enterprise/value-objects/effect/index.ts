@@ -261,6 +261,7 @@ export type TModifierChange<K extends string> = Readonly<
 >
 
 export type TActivation =
+  | Readonly<{ kind: 'forbidTrade' }>
   | Readonly<{ kind: 'gainGold'; amount: number }>
   | Readonly<{ kind: 'loseGold'; amount: number }>
   | Readonly<{ kind: 'heal'; amount: number }>

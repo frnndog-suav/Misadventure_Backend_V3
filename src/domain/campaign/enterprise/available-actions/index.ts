@@ -35,10 +35,16 @@ export function availableActions(
   questChoices: readonly TZoneQuestChoice[] = [],
   /** Os ids do inventário do membro que são boosters (REQ-144; `openBooster`). */
   boosterCardIds: ReadonlySet<string> = new Set(),
-  canCompleteDimension = false
+  canCompleteDimension = false,
+  canNegotiate = false
 ): TPartyActionType[] {
   const { turn } = party
   if (party.status === 'frozen') return []
+  if (party.pendingTrade) {
+    const id = memberId.toString()
+    if (id === party.pendingTrade.inviteeMemberId) return ['respondToTrade']
+    return id === party.pendingTrade.initiatorMemberId ? ['cancelTrade'] : []
+  }
   const choice = party.triggeredEffectChoice
   if (choice)
     return choice.memberId === memberId.toString()
@@ -101,6 +107,7 @@ export function availableActions(
     actions.push('move')
   }
   if (turn.actionPoints >= 1) actions.push('recover')
+  if (canNegotiate) actions.push('negotiate')
   // Gratuita (K2, D-77): entra com qualquer quantidade de pontos.
   if (
     member &&

@@ -108,7 +108,16 @@ describe('Missões e progressão de classes solo (HTTP e save, T-60)', () => {
       kind: 'aiHelper' as const,
       player: { ...actor.player },
     }
-    row.state.members = [helper, { ...actor, id: hostId, kind: 'human' }]
+    // A inelegibilidade do anfitrião isola as decisões de missão da negociação.
+    row.state.members = [
+      helper,
+      {
+        ...actor,
+        id: hostId,
+        kind: 'human',
+        player: { ...actor.player, down: true },
+      },
+    ]
     row.state.hostMemberId = hostId
     row.state.turnOrder = [actor.id, hostId]
     row.state.turn.actionPoints = actionPoints

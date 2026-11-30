@@ -195,6 +195,7 @@ const COSTS: Record<TCostKind, Rule> = {
 const AMOUNT: Rule = { ints: { amount: GE1 } }
 
 const ACTIVATIONS: Record<TActivationKind, Rule> = {
+  forbidTrade: NONE,
   gainGold: AMOUNT,
   loseGold: AMOUNT,
   heal: AMOUNT,
@@ -601,14 +602,22 @@ export function checkEffects(card: TEffectSource, report: TEffectReport): void {
     if (!Array.isArray(activation) || activation.length === 0) {
       report(`${path}.activation`, 'empty')
     } else {
-      activation.forEach((entry, activationIndex) =>
-        checkNode(
-          entry,
-          ACTIVATIONS,
-          `${path}.activation[${activationIndex}]`,
-          report
+      activation.forEach((entry, activationIndex) => {
+        const field = `${path}.activation[${activationIndex}]`
+        checkNode(entry, ACTIVATIONS, field, report)
+        if (
+          isRec(entry) &&
+          entry.kind === 'forbidTrade' &&
+          (card.type !== 'zone' ||
+            draft.trigger !== null ||
+            cost.length !== 0 ||
+            !isRec(draft.duration) ||
+            !['whileInThisZone', 'whileSourceActive'].includes(
+              String(draft.duration.kind)
+            ))
         )
-      )
+          report(field, 'unknownEffectKind')
+      })
     }
 
     checkNode(draft.duration, DURATIONS, `${path}.duration`, report)

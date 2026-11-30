@@ -178,7 +178,13 @@ describe('Eventos aleatórios (HTTP e save)', () => {
     const hostId = '90f93fed-8cf6-47e0-aec7-0a69fbe54d69'
     row.state.members = [
       { ...actor, kind: 'aiHelper' },
-      { ...actor, id: hostId, kind: 'human' },
+      // A inelegibilidade do anfitrião isola a resolução do encontro.
+      {
+        ...actor,
+        id: hostId,
+        kind: 'human',
+        player: { ...actor.player, down: true },
+      },
     ]
     row.state.hostMemberId = hostId
     row.state.turnOrder = [actor.id, hostId]
