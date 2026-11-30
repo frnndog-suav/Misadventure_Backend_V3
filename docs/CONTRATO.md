@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.32 · **Data:** 2026-11-30
+> **Versão do contrato:** 1.33 · **Data:** 2026-11-30
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -4205,7 +4205,7 @@ Duas chaves concorrentes podem consumir a oferta uma única vez. A segunda receb
 | Restrições e revalidação | Cobrir corpo inválido, combate, escolha pendente, revisão antiga, zona proibida, alvo inelegível, bem ausente e espaço insuficiente. Comparar motivo e, em `tradeOfferUnavailable`, membro e causa. Revalidar em teste controlado um aceite com posse ou capacidade alterada e comparar a oferta, bens, PA, revisão e RNG antes e depois da recusa HTTP. |
 | Cancelamento | Exercitar no domínio uma oferta pendente cancelada pelo iniciador, com liberação da escolha, bens e PA preservados. Na API deste escopo, tentar cancelar a oferta da IA como humano convidado e esperar `choicePending`. Usar um ID superado e esperar `staleTrade`, mesmo com ator incompatível. Na interface, conferir que a oferta da IA permite responder e que a oferta humana recebe resultado síncrono. |
 
-### FEAT-24 — Métricas da IA no laboratório — `implementado (BE)`
+### FEAT-24 — Métricas da IA no laboratório — `validado`
 
 Base: README II.6, II.7 e Apêndice B (L4), ROADMAP v1.18 e SPEC-BACKEND v1.21 (REQ-196 a REQ-200, D-159 a D-162). Como as demais rotas `/lab/*`, só existe com o laboratório ligado; desligado, `404 NOT_FOUND`.
 
@@ -4476,3 +4476,4 @@ Conteúdo de teste do backend (`fixture`), laboratório ligado e configuração 
 | 1.30 | 2026-11-30 | BE | FEAT-24 `proposto (BE)`: teto de `aiSimulationMaxRounds` cai de 1000 para 300 (medição T-125/T-126: 6 IAs × 100 × 1000 levaria ~134 s; com 300, ~40 s). Formato, padrões e demais faixas inalterados; PATCH com 301+ → `400 LAB_CONFIG_INVALID`. |
 | 1.31 | 2026-11-30 | FE | FEAT-24 `acordado`: frontend aceita o teto 300 de `aiSimulationMaxRounds`, sem outra mudança. O formulário já usa `limits` vindos do backend; fixtures do MSW alinhadas. |
 | 1.32 | 2026-11-30 | BE | FEAT-24 `implementado (BE)` (SPEC-BACKEND T-122 a T-127): `POST /lab/ai-simulations` e as quatro chaves de `LabConfig` cobertos por e2e. Sem mudança de formato. Números esperados e medição de tempo entregues na validação integrada (T-125). |
+| 1.33 | 2026-11-30 | FE | FEAT-24 `validado` após a T-123 contra a API real (conteúdo `fixture`, MSW desligado; devlog FE 162). Sem mudança de formato. Tempo: 6 IAs × 100 × 300 em 34,1 s; o cliente não impõe timeout. |

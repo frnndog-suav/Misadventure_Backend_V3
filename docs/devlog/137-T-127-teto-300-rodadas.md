@@ -1,6 +1,6 @@
 # 137 — T-127: teto 300 de `aiSimulationMaxRounds`
 
-- **ID** — T-127 · **Data** — 2026-11-30 · **Status** — aguardando revisão · **Spec** — v1.28 · **Contrato** — v1.31 (FEAT-24 `acordado`, sem mudança nesta etapa)
+- **ID** — T-127 · **Data** — 2026-11-30 · **Status** — concluída · **Spec** — v1.28 · **Contrato** — v1.31 (FEAT-24 `acordado`, sem mudança nesta etapa)
 
 ## Objetivo
 Aplicar o teto de 300 rodadas acordado no CONTRATO v1.31 (D-159, D-165 d), porque a T-126 não atingiu 60 s com o teto 1000.
