@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.29 · **Data:** 2026-11-30
+> **Versão da spec:** 1.30 · **Data:** 2026-11-30
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -1082,3 +1082,4 @@ Contrato necessário (seção FEAT-11, a propor pelo backend com `/contrato FEAT
 | 1.27 | 2026-11-30 | CONTRATO v1.31: teto de `aiSimulationMaxRounds` de 1000 para 300 (D-159, D-165 d). T-127 nova (alinha a T-124); T-126 e T-125 medem o máximo com 300. |
 | 1.28 | 2026-11-30 | T-127 concluída: limite 1–300; valor salvo acima de 300 lido como o padrão 200 (D-165 d). Relatórios congelados da regressão com teto 300. |
 | 1.29 | 2026-11-30 | T-126 concluída: medição com `curl` no backend do autor, 6 IAs × 20 × 200 em 4,5 s (meta ≤ 5 s) e 6 IAs × 100 × 300 em 29,5 s (meta ≤ 60 s); PATCH 301 → `400 LAB_CONFIG_INVALID` `outOfRange`. |
+| 1.30 | 2026-11-30 | T-125: CONTRATO v1.32 `implementado (BE)`, medição e relatório esperado entregues. A tarefa fecha após a confirmação do frontend. |

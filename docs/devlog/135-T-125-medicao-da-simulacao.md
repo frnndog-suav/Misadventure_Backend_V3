@@ -1,6 +1,6 @@
 # 135 — T-125: medição da simulação de IA (validação integrada, parte 1)
 
-- **ID** — T-125 · **Data** — 2026-11-30 · **Status** — em andamento (bloqueada por otimização) · **Spec** — v1.24 · **Contrato** — v1.29 (sem mudança)
+- **ID** — T-125 · **Data** — 2026-11-30 · **Status** — aguardando validação do frontend · **Spec** — v1.24 · **Contrato** — v1.29 (sem mudança)
 
 ## Objetivo
 Medir o tempo de `POST /lab/ai-simulations` com os padrões e com os limites máximos, comparar com os timeouts (pedido do frontend, 2026-11-29) e só então registrar `implementado (BE)`.
@@ -30,3 +30,10 @@ Perfilar e otimizar sem mudar o contrato, numa tarefa nova a planejar por `/muda
 
 ## Commit sugerido
 `docs/t-125 ai simulation timing`
+
+## Retomada (2026-11-30, após a T-126 e a T-127)
+- **Status:** `implementado (BE)` registrado; T-125 segue `[ ]` até a confirmação do frontend. **Contrato** v1.32 (só situação e histórico), **Spec** v1.30.
+- **Tempos** (curl no backend do autor, devlog 136; a comparação com o timeout do cliente fica com o frontend): padrões 6 IAs × 20 × 200 = 4,47 s; máximo 6 IAs × 100 × 300 = 29,49 s. O backend não tem timeout próprio; a execução é síncrona e ocupa o processo durante a simulação. Pedir ao frontend que o timeout do cliente seja ≥ 60 s e que a tela mostre "em andamento".
+- **Relatório esperado** (fixture, `fixture.test-dimension`, semente 42, config padrão; `test/fixtures/simulation/golden.json` e e2e): a dimensão da fixture nunca conclui, então toda execução tem `completed: false`, `rounds` = teto, `knockouts: 0`, `knockoutsPer100Rounds: 0`; `summary = { completionRate: 0, meanRoundsToComplete: null, knockoutsPer100Rounds: 0 }`; `targets.knockoutsPer100Rounds = { target: 10, value: 0, met: true }`; `targets.roundsToComplete = { target: 60, value: null, met: false }`.
+- **Corrigido:** `CONTRACT_VERSION` estava em 1.13; agora 1.32 (e o e2e de `/health`).
+- **Verificação:** e2e de `run-ai-simulation`, `health` e `lab.module` (20 testes) e regressão da simulação verdes.
