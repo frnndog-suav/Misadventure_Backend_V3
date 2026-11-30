@@ -46,6 +46,13 @@ const modified = {
   ],
 }
 const indexed = (space, cardId) => ({ space, cardId, slotIndex: 0, copies: 1 })
+const projectedEquipment = (state, active) => ({
+  ...state,
+  enchantments: state.enchantments.map((enchantment) => ({
+    ...enchantment,
+    active,
+  })),
+})
 
 async function request(
   path,
@@ -329,7 +336,10 @@ function equipmentSetup(state, human, first) {
 async function equipment(game) {
   const party = await game.session()
   const { initiator, targets } = party.tradeOptions
-  assert.deepEqual(initiator.items[0].equipmentState, modified)
+  assert.deepEqual(
+    initiator.items[0].equipmentState,
+    projectedEquipment(modified, false)
+  )
   assert(!Object.hasOwn(initiator.items[1], 'equipmentState'))
   assert.deepEqual(
     targets[0].items.find(({ space }) => space === 'inventory').equipmentState,
@@ -397,7 +407,10 @@ async function pendingEquipment() {
   )
   const opened = await game.session()
   assert.deepEqual(opened.pendingTrade.offered.items, [
-    { ...indexed('mountInventory', sword), equipmentState: working },
+    {
+      ...indexed('mountInventory', sword),
+      equipmentState: projectedEquipment(working, true),
+    },
   ])
   assert.deepEqual((await game.get()).pendingTrade, opened.pendingTrade)
   game.report({
@@ -472,6 +485,14 @@ async function main() {
   console.log(JSON.stringify({ api: base, health }))
   await db.connect()
   try {
+    if (process.argv[2] === 'reserve-equipment') {
+      for (const name of ['equipamento', 'inventario-cheio']) {
+        const game = await campaign('FE ' + name, equipmentSetup)
+        const { revision } = await stored(game.id)
+        game.report({ revision, url: base + '/parties/' + game.id })
+      }
+      return
+    }
     if (process.argv[2] === 'reserve') {
       const reserves = [
         ['humano-ia', undefined],

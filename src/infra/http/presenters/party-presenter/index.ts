@@ -249,7 +249,9 @@ export interface TPartyHttp {
   randomEventEncounter: ReturnType<Party['describeRandomEvent']>
   triggeredEffectChoice: Party['triggeredEffectChoice']
   pendingTrade:
-    | (TPendingTrade & {
+    | (Omit<TPendingTrade, 'offered' | 'requested'> & {
+        offered: ReturnType<typeof tradeSideToHTTP>
+        requested: ReturnType<typeof tradeSideToHTTP>
         decisionDeadlineAt: null
         availableActions: ('respondToTrade' | 'cancelTrade')[]
       })
@@ -562,6 +564,14 @@ export async function findPartyCards(
   party: Party
 ): Promise<TPartyCards> {
   const cardIds = new Set<string>()
+  if (party.pendingTrade) {
+    for (const side of [
+      party.pendingTrade.offered,
+      party.pendingTrade.requested,
+    ]) {
+      for (const { cardId } of side.items) cardIds.add(cardId)
+    }
+  }
   for (const deck of party.eventDecks) {
     for (const id of [...deck.cards, ...deck.discard]) cardIds.add(id)
   }
@@ -635,6 +645,22 @@ export async function findPartyCards(
   return cards
 }
 
+function tradeSideToHTTP(side: TPendingTrade['offered'], cards: TPartyCards) {
+  return {
+    gold: side.gold,
+    items: side.items.map((item) => {
+      if (!('slotIndex' in item)) return item
+      const { equipmentState, ...indexed } = item
+      return equipmentState === undefined
+        ? indexed
+        : {
+            ...indexed,
+            equipmentState: stateToHTTP(cards.get(item.cardId), equipmentState),
+          }
+    }),
+  }
+}
+
 function tradeOptions(party: Party, cards: TPartyCards) {
   const host = party.members.find(({ id }) => id.equals(party.hostMemberId))
   if (!host) return null
@@ -644,7 +670,7 @@ function tradeOptions(party: Party, cards: TPartyCards) {
   if (!targets.length) return null
   const options = ({ id, player }: PartyMember) => ({
     memberId: id.toString(),
-    ...tradeAssets(player, cards),
+    ...tradeSideToHTTP(tradeAssets(player, cards), cards),
   })
   return { initiator: options(host), targets: targets.map(options) }
 }
@@ -702,6 +728,8 @@ export class PartyPresenter {
       triggeredEffectChoice: party.triggeredEffectChoice,
       pendingTrade: trade && {
         ...trade,
+        offered: tradeSideToHTTP(trade.offered, cards),
+        requested: tradeSideToHTTP(trade.requested, cards),
         decisionDeadlineAt: null,
         availableActions:
           trade.inviteeMemberId === party.hostMemberId.toString()

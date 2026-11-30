@@ -48,7 +48,29 @@ describe('DrizzlePartyMapper', () => {
         kind: 'aiHelper',
         characterName: 'Guia',
         player: makePlayerState({
-          inventory: [{ cardId: equipment.id, quantity: 1 }],
+          inventory: [
+            {
+              cardId: equipment.id,
+              quantity: 1,
+              equipmentState: {
+                refinement: 4,
+                repairMarks: 2,
+                broken: false,
+                enchantments: [null, 0].map((slotIndex) => ({
+                  slotIndex,
+                  zoneId: zone.id,
+                  enchantment: {
+                    id: 'ember-edge',
+                    name: 'Fio de Brasa',
+                    kind: 'element' as const,
+                    element: 'fire' as const,
+                    bonusPercent: 10,
+                    materials: [],
+                  },
+                })),
+              },
+            },
+          ],
         }),
       },
       new UniqueEntityID('helper')
@@ -101,9 +123,9 @@ describe('DrizzlePartyMapper', () => {
         items: [
           {
             equipmentState: {
-              refinement: 0,
-              enchantments: [],
-              repairMarks: 0,
+              refinement: 4,
+              enchantments: [{ active: true }, { active: false }],
+              repairMarks: 2,
               broken: false,
             },
           },

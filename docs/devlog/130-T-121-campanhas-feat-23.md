@@ -47,3 +47,11 @@ Configure `VITE_API_URL=http://localhost:3336` e use MSW desligado. A dimensão 
 ## Retomada
 
 A FEAT-23 está `implementado (BE)` no CONTRATO v1.25 e pronta no backend no ROADMAP v1.15. A T-121 e a FEAT aguardam a confirmação integrada. Manter disponíveis o PostgreSQL e a API na porta 3336.
+
+## Retorno da validação integrada (FE 158)
+
+O frontend confirmou aceite e recusa de IA para humano e o lote IA para IA. O HTTP direto confirmou a negociação a zero PA e a transferência com inventários cheios. A leitura de ações no frontend precisa usar members[].player.availableActions. O frontend rejeitou as duas projeções de equipamento por falta de active.
+
+O apresentador HTTP aplica o cálculo de EquipmentState do inventário aos dois lados de tradeOptions e pendingTrade. O teste de regressão em drizzle-party-mapper.test.ts confirmou a falha antes do ajuste e passou com os 60 testes do mapper. O runner padrão falhou no binding nativo do SWC. Com configuração temporária do Vite, a suíte unitária registrou 1908 sucessos e uma falha em REQ-56 (movimento do ajudante). Build, typecheck e lint dos arquivos alterados passaram.
+
+O roteiro run-feat-23.cjs agora valida active: false na espada quebrada e active: true na espada funcional em oferta. O modo reserve-equipment prepara um save para repetir a troca e outro para oferecer a espada sem pedir o escudo, esperando 409 ACTION_NOT_ALLOWED com reason tradeOfferUnavailable, cause inventoryFull e o ID de A1. A reabertura do save pendente exige uma chave nova, pois recibos anteriores preservam a resposta original. A FEAT-23 permanece em validação. A revisão servida e os IDs novos aguardam a API corrigida e o PostgreSQL.
