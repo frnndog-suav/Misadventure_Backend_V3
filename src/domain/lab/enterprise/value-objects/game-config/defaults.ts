@@ -213,6 +213,24 @@ export const COMPLETION_PEAK_LIMITS = {
   { min: number; max: number }
 >
 
+/** FEAT-24 (D-159): teto e metas da simulação de IA no laboratório. */
+export const AI_SIMULATION_DEFAULTS = {
+  aiSimulationMaxRuns: 20,
+  aiSimulationMaxRounds: 200,
+  aiTargetMaxKnockoutsPer100Rounds: 10,
+  aiTargetMaxRoundsToComplete: 60,
+} as const
+
+export const AI_SIMULATION_LIMITS = {
+  aiSimulationMaxRuns: { min: 1, max: 100 },
+  aiSimulationMaxRounds: { min: 1, max: 1000 },
+  aiTargetMaxKnockoutsPer100Rounds: { min: 0, max: 100 },
+  aiTargetMaxRoundsToComplete: { min: 1, max: 1000 },
+} satisfies Record<
+  keyof typeof AI_SIMULATION_DEFAULTS,
+  { min: number; max: number }
+>
+
 export const MOUNT_DEFAULTS = {
   mountPriceCommon: 80,
   mountPriceUncommon: 150,
@@ -239,7 +257,8 @@ export interface TGameConfigValues extends Record<
   | keyof typeof MARKET_DEFAULTS
   | keyof typeof BLACKSMITH_DEFAULTS
   | keyof typeof MOUNT_DEFAULTS
-  | keyof typeof COMPLETION_PEAK_DEFAULTS,
+  | keyof typeof COMPLETION_PEAK_DEFAULTS
+  | keyof typeof AI_SIMULATION_DEFAULTS,
   number
 > {
   enemyAbilityPriorities: TEnemyAbilityPriorities
@@ -320,6 +339,7 @@ export const GAME_CONFIG_DEFAULTS: Readonly<TGameConfigValues> = Object.freeze({
   ...BLACKSMITH_DEFAULTS,
   ...MOUNT_DEFAULTS,
   ...COMPLETION_PEAK_DEFAULTS,
+  ...AI_SIMULATION_DEFAULTS,
   ...COMBAT_NUMERIC_DEFAULTS,
   aiPlayerPriorities: AI_PLAYER_PRIORITIES,
   enemyAbilityPriorities: {
@@ -415,6 +435,7 @@ export const GAME_CONFIG_LIMITS: Readonly<
   ...BLACKSMITH_LIMITS,
   ...MOUNT_LIMITS,
   ...COMPLETION_PEAK_LIMITS,
+  ...AI_SIMULATION_LIMITS,
   recoverVigorPercent: { min: 0, max: 100 },
   recoverHandSize: { min: 0, max: 200 },
   inventoryCapacity: { min: 0, max: 100 },

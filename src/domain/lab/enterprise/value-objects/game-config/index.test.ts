@@ -360,3 +360,42 @@ describe('GameConfig', () => {
     ).toBe(true)
   })
 })
+
+describe('GameConfig: chaves da FEAT-24 (REQ-196, D-159)', () => {
+  it('REQ-196: padrões e limites', () => {
+    expect(GAME_CONFIG_DEFAULTS).toMatchObject({
+      aiSimulationMaxRuns: 20,
+      aiSimulationMaxRounds: 200,
+      aiTargetMaxKnockoutsPer100Rounds: 10,
+      aiTargetMaxRoundsToComplete: 60,
+    })
+    expect(GAME_CONFIG_LIMITS).toMatchObject({
+      aiSimulationMaxRuns: { min: 1, max: 100 },
+      aiSimulationMaxRounds: { min: 1, max: 1000 },
+      aiTargetMaxKnockoutsPer100Rounds: { min: 0, max: 100 },
+      aiTargetMaxRoundsToComplete: { min: 1, max: 1000 },
+    })
+  })
+
+  it('REQ-196: aceita as bordas', () => {
+    const result = GameConfig.withDefaults().applyPatch({
+      aiSimulationMaxRuns: 100,
+      aiSimulationMaxRounds: 1,
+      aiTargetMaxKnockoutsPer100Rounds: 0,
+      aiTargetMaxRoundsToComplete: 1000,
+    })
+    expect(result.isRight()).toBe(true)
+  })
+
+  it.each([
+    ['aiSimulationMaxRuns', 0, 'outOfRange'],
+    ['aiSimulationMaxRuns', 101, 'outOfRange'],
+    ['aiSimulationMaxRounds', 1001, 'outOfRange'],
+    ['aiTargetMaxKnockoutsPer100Rounds', -1, 'outOfRange'],
+    ['aiTargetMaxRoundsToComplete', 0, 'outOfRange'],
+    ['aiTargetMaxRoundsToComplete', 1.5, 'notInteger'],
+  ])('REQ-196: %s = %j → %s, sem salvar', (field, value, reason) => {
+    const result = GameConfig.withDefaults().applyPatch({ [field]: value })
+    expect(result.value).toEqual([{ field, reason }])
+  })
+})

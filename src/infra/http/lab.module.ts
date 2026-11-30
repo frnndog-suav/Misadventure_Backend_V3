@@ -2,6 +2,8 @@ import { Module } from '@nestjs/common'
 import { Clock } from '@/core/ports/clock'
 import { PartiesRepository } from '@/domain/campaign/application/repositories/parties-repository'
 import { GrantToMemberUseCase } from '@/domain/campaign/application/use-cases/grant-to-member'
+import { RunAiSimulationUseCase } from '@/domain/campaign/application/use-cases/run-ai-simulation'
+import { SimulateAiCampaignsUseCase } from '@/domain/campaign/application/use-cases/simulate-ai-campaigns'
 import { CardCatalog } from '@/domain/catalog/application/repositories/card-catalog'
 import { GameConfigRepository } from '@/domain/lab/application/repositories/game-config-repository'
 import { GetGameConfigUseCase } from '@/domain/lab/application/use-cases/get-game-config'
@@ -12,6 +14,7 @@ import { ContentEditorModule } from './content-editor.module'
 import { GetLabConfigController } from './controllers/get-lab-config/index.controller'
 import { GrantToMemberController } from './controllers/grant-to-member/index.controller'
 import { ResetLabConfigController } from './controllers/reset-lab-config/index.controller'
+import { RunAiSimulationController } from './controllers/run-ai-simulation/index.controller'
 import { UpdateLabConfigController } from './controllers/update-lab-config/index.controller'
 
 // Rotas /lab/*; só é importado com LAB_ENABLED=true (D-14, app.module.ts).
@@ -23,6 +26,7 @@ import { UpdateLabConfigController } from './controllers/update-lab-config/index
     UpdateLabConfigController,
     ResetLabConfigController,
     GrantToMemberController,
+    RunAiSimulationController,
   ],
   providers: [
     // Também existe no CampaignModule, que não o exporta.
@@ -35,6 +39,23 @@ import { UpdateLabConfigController } from './controllers/update-lab-config/index
         clock: Clock,
         catalog: CardCatalog
       ) => new GrantToMemberUseCase(parties, clock, catalog),
+    },
+    {
+      provide: SimulateAiCampaignsUseCase,
+      inject: [GetGameConfigUseCase, CardCatalog, Clock],
+      useFactory: (
+        config: GetGameConfigUseCase,
+        catalog: CardCatalog,
+        clock: Clock
+      ) => new SimulateAiCampaignsUseCase(config, catalog, clock),
+    },
+    {
+      provide: RunAiSimulationUseCase,
+      inject: [GetGameConfigUseCase, SimulateAiCampaignsUseCase],
+      useFactory: (
+        config: GetGameConfigUseCase,
+        simulate: SimulateAiCampaignsUseCase
+      ) => new RunAiSimulationUseCase(config, simulate),
     },
     {
       provide: GetGameConfigUseCase,
