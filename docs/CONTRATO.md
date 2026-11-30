@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.25 · **Data:** 2026-11-29
+> **Versão do contrato:** 1.26 · **Data:** 2026-11-29
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -4117,7 +4117,7 @@ Preparar URL, IDs de saves, catálogo, sementes, estado inicial e resultados por
 
 ### FEAT-23 — Negociação — `implementado (BE)`
 
-Base: README §§11.3–11.4, 23, 28.1 e II.7, ROADMAP v1.14 e SPEC-BACKEND v1.20 (REQ-192 a REQ-195, T-118). O escopo é a campanha com um humano e ajudantes de IA.
+Base: README §§11.3–11.4, 23, 28.1 e II.7, ROADMAP v1.16 e SPEC-BACKEND v1.20 (REQ-192 a REQ-195, T-118). O escopo é a campanha com um humano e ajudantes de IA.
 
 #### Intenções e projeção
 
@@ -4167,7 +4167,8 @@ type PendingTrade = {
 ```
 
 - Ouro é inteiro seguro não negativo, cópias são inteiros seguros positivos, índices são de base zero e cada origem (espaço e índice ou espaço e carta) aparece no máximo uma vez por lado. Exigir pelo menos uma transferência. A revisão vincula os índices ao estado consultado. O backend lê o estado real da cópia a partir da origem validada. `equipmentState` é um campo exclusivo da projeção, presente em todo equipamento com índice (inclusive no estado padrão da FEAT-17) e omitido nos demais itens. As opções mostram os máximos disponíveis. A oferta mostra os valores e cópias selecionados por cada lado, com o estado das cópias na abertura.
-- Nas projeções atuais de `Party`, publicar sempre `tradeOptions: TradeOptions | null` e `pendingTrade: PendingTrade | null`. Publicar `tradeOptions` com o humano iniciador e os destinatários elegíveis na mesma zona quando `negotiate` estiver em `Party.availableActions`, inclusive com 0 PA. Em combate, escolha pendente, vez da IA, zona proibitiva ou sem destinatário elegível, publicar `tradeOptions: null` e omitir `negotiate` das ações disponíveis. Publicar `pendingTrade: null` quando não houver oferta aguardando resposta. Aceitar saves anteriores sem esses campos, interpretando a ausência de oferta como nenhuma oferta e calculando as opções para a projeção atual. Recibos históricos podem omitir ambos os campos e são devolvidos como gravados.
+- No catálogo, uma carta de zona pode proibir a negociação com a entrada `{ "kind": "forbidTrade" }` em `effects[].activation[]`, sem campos adicionais. `GET /catalog/cards/fixture.old-mine` é um exemplo.
+- Nas projeções atuais, publicar sempre na raiz de `Party` `tradeOptions: TradeOptions | null` e `pendingTrade: PendingTrade | null`. Publicar `tradeOptions` com o humano iniciador e os destinatários elegíveis na mesma zona quando `negotiate` estiver em `members[].player.availableActions` do membro elegível, inclusive com 0 PA. A tela consulta a lista do anfitrião para habilitar **Negociar**. Em combate, escolha pendente, vez da IA, zona proibitiva ou sem destinatário elegível, publicar `tradeOptions: null` e omitir `negotiate` das ações disponíveis. Publicar `pendingTrade: null` quando não houver oferta aguardando resposta. Aceitar saves anteriores sem esses campos, interpretando a ausência de oferta como nenhuma oferta e calculando as opções para a projeção atual. Recibos históricos podem omitir ambos os campos e são devolvidos como gravados.
 - A IA responde dentro do próprio `negotiate` humano. O `200 PartyActionResponse` inclui `tradeResult: TradeResolution` com `accepted` ou `declined`, e `pendingTrade: null`. O mesmo campo `tradeResult` é obrigatório no 200 das intenções `respondToTrade` e `cancelTrade` bem-sucedidas e identifica a oferta que a intenção resolveu, inclusive se o avanço abrir outra oferta no mesmo recibo. O campo é omitido nas demais respostas de ação atuais, em GET e em respostas de sessão. Recibos anteriores podem omiti-lo. O reenvio mantém o resultado original.
 - Durante uma oferta pendente, só o humano convidado pode responder e só o humano iniciador pode cancelar, com as ações normais bloqueadas. No escopo atual, a única oferta pendente exposta é da IA ao humano. Ela tem `pendingTrade.availableActions: ['respondToTrade']`. A ação `cancelTrade` fica prevista para oferta pendente do próprio iniciador, sem percurso HTTP bem-sucedido para o humano neste escopo.
 - Uma negociação aceita aplica as duas saídas e depois as duas entradas na mesma transação. Entradas seguem a ordem dos itens na oferta e preenchem primeiro os espaços do personagem, depois os da montaria. Ouro deve caber nas bolsas pelo saldo final. Itens de conclusão ficam na área própria. Uma recusa ou cancelamento encerra a oferta sem transferência nem gasto de PA.
@@ -4362,3 +4363,4 @@ Duas chaves concorrentes podem consumir a oferta uma única vez. A segunda receb
 | 1.23 | 2026-11-29 | BE | FEAT-23 revisada na T-118 após retorno do FE. Define resultado síncrono, projeções, recibos, precedência das recusas e cenários. Aguarda acordo do FE. |
 | 1.24 | 2026-11-29 | BE | FEAT-23 acordada após o frontend confirmar os cinco ajustes da T-118 no CONTRATO v1.23 e a referência no ROADMAP v1.13. |
 | 1.25 | 2026-11-29 | BE | FEAT-23 `implementado (BE)`. Campanhas da T-121 verificadas na API real e recuperação do checkpoint verificada no E2E com PostgreSQL. Formatos e cenários da v1.24 preservados. Aguarda validação integrada. |
+| 1.26 | 2026-11-29 | BE | Errata da FEAT-23 acordada com o frontend. Documenta `forbidTrade` no catálogo de zonas e `negotiate` em `members[].player.availableActions`. |

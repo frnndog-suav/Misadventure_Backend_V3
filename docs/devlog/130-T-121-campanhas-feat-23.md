@@ -75,3 +75,9 @@ O frontend confirmou no Chromium, sem MSW, os quatro saves desta etapa: troca bi
 Ao abrir os quatro saves, o frontend exibiu “Servidor indisponível. Tente novamente.”. O GET de `fixture.old-mine` retornou 200 com `{ "kind": "forbidTrade" }` em `effects[0].activation[0]`, rejeitado pelo schema de zona do frontend. A revisão estática do schema de efeitos, da elegibilidade de negociação e dos testes de projeção do backend confirmou os dois formatos a propor para o contrato: a ativação de zona `forbidTrade`, sem campos adicionais, e `negotiate` em `members[].player.availableActions` do membro elegível. O marcador de zona impede negociar conforme REQ-192.
 
 Esta revisão alterou apenas este devlog e usou os resultados integrados reportados pelo frontend. O CONTRATO v1.25 aguarda a confirmação dos dois formatos para a errata. A FEAT-23 e a T-121 seguem em validação até a abertura dos saves sem o erro de catálogo e o retorno dos cenários restantes da matriz da T-120 do frontend.
+
+### Errata acordada com o frontend
+
+O frontend confirmou os dois formatos observados na revisão `9070187`. O CONTRATO v1.26 documenta `forbidTrade` no catálogo de zonas, `negotiate` nas ações do membro elegível e a localização de `tradeOptions` e `pendingTrade` na raiz de `Party`. O ROADMAP v1.16 aponta para a nova revisão do contrato.
+
+Etapa documental verificada com a revisão do diff e `git diff --check`. A validação integrada aguarda o ajuste do schema de zona, a abertura dos saves sem erro de catálogo e os demais cenários da matriz da T-120 do frontend.
