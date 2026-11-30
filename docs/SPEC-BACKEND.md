@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.28 · **Data:** 2026-11-30
+> **Versão da spec:** 1.29 · **Data:** 2026-11-30
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -941,7 +941,7 @@ Contrato necessário (seção FEAT-11, a propor pelo backend com `/contrato FEAT
 - [x] **T-122 — Contrato (REQ-196 a REQ-200).** Propor pelo backend a seção FEAT-24 do CONTRATO: chaves novas de `LabConfig`, `POST /lab/ai-simulations` com `AiSimulationRequest` e `AiSimulationReport`, motivos de `details.fields`, código da dimensão inválida e cenários. Sem código. **Verificação:** seção `acordado` após o retorno do frontend.
 - [x] **T-123 — Simulação no domínio (REQ-197 a REQ-199, D-160, D-161).** Preparação sem humano, laço de avanço até a conclusão ou o teto, contagem por eventos e cálculo do relatório. Unitários com conteúdo de teste e sementes fixas, inclusive reprodutibilidade. **Verificação:** `npx vitest related --run` dos arquivos tocados.
 - [x] **T-124 — Configuração e HTTP (REQ-196, REQ-197, REQ-200).** Chaves na configuração do laboratório, parser do pedido, controller e presenter. e2e Supertest de config, simulação, erros e laboratório desligado. **Verificação:** `npm run test:e2e` dos controllers do laboratório.
-- [ ] **T-126 — Desempenho da simulação (REQ-197, D-165).** Antes de otimizar: teste de regressão com os relatórios atuais congelados (`fixture.test-dimension`, semente 42; 2 e 6 IAs; inclusive teto 300 com poucas execuções) e perfil (`node --cpu-prof`) de uma simulação para achar o gargalo. Otimizar só o gargalo, sem mudar a ordem dos sorteios nem o formato. **Verificação:** regressão e unitários/e2e da simulação verdes; tempos de D-165(b) e (d) medidos com `curl` no backend do autor. Entra antes da T-125.
+- [x] **T-126 — Desempenho da simulação (REQ-197, D-165).** Antes de otimizar: teste de regressão com os relatórios atuais congelados (`fixture.test-dimension`, semente 42; 2 e 6 IAs; inclusive teto 300 com poucas execuções) e perfil (`node --cpu-prof`) de uma simulação para achar o gargalo. Otimizar só o gargalo, sem mudar a ordem dos sorteios nem o formato. **Verificação:** regressão e unitários/e2e da simulação verdes; tempos de D-165(b) e (d) medidos com `curl` no backend do autor. Entra antes da T-125.
 - [x] **T-127 — Teto 300 de `aiSimulationMaxRounds` (REQ-196, D-159, D-165 d).** Alinha a T-124: `limits.aiSimulationMaxRounds = { min: 1, max: 300 }` na configuração do laboratório; e2e de `GET /lab/config` com o novo limite e de `PATCH { "aiSimulationMaxRounds": 301 }` → `400 LAB_CONFIG_INVALID` `outOfRange` (300 aceito). Sem migração de banco (a configuração guarda só valores). O teste de regressão da T-126 (`ai-simulation-regression.test.ts`) troca o caso de teto 1000 por 300. **Verificação:** unitários da configuração e e2e dos controllers do laboratório e da simulação. Entra antes de fechar a T-126.
 - [ ] **T-125 — Validação integrada.** Registrar `implementado (BE)` e entregar ao frontend URL, dimensão, sementes e relatório esperado; medir o tempo da resposta com os padrões e com os limites máximos (100 execuções × 300 rodadas, 6 IAs) e comparar com o timeout do cliente e da infraestrutura (pedido do frontend, 2026-11-29; primeira medição no devlog 135, refazer após a T-126); fechar após a confirmação.
 
@@ -1081,3 +1081,4 @@ Contrato necessário (seção FEAT-11, a propor pelo backend com `/contrato FEAT
 | 1.26 | 2026-11-30 | T-126 parcial: 6 IAs × 20 × 200 em 4,9 s (de 30,5 s), relatórios idênticos; 6 IAs × 100 × 1000 estimado em ~134 s (meta de 60 s não atingida). Devolvida ao autor (D-165 c). |
 | 1.27 | 2026-11-30 | CONTRATO v1.31: teto de `aiSimulationMaxRounds` de 1000 para 300 (D-159, D-165 d). T-127 nova (alinha a T-124); T-126 e T-125 medem o máximo com 300. |
 | 1.28 | 2026-11-30 | T-127 concluída: limite 1–300; valor salvo acima de 300 lido como o padrão 200 (D-165 d). Relatórios congelados da regressão com teto 300. |
+| 1.29 | 2026-11-30 | T-126 concluída: medição com `curl` no backend do autor, 6 IAs × 20 × 200 em 4,5 s (meta ≤ 5 s) e 6 IAs × 100 × 300 em 29,5 s (meta ≤ 60 s); PATCH 301 → `400 LAB_CONFIG_INVALID` `outOfRange`. |

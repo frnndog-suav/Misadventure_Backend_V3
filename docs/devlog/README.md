@@ -153,7 +153,7 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 133 | T-123 | [Simulação de campanhas só de IA no domínio](133-T-123-simulacao-no-dominio.md) | concluída |
 | 134 | T-124 | [Configuração e HTTP da simulação de IA](134-T-124-configuracao-e-http-da-simulacao.md) | concluída |
 | 135 | T-125 | [Medição da simulação de IA](135-T-125-medicao-da-simulacao.md) | em andamento |
-| 136 | T-126 | [Desempenho da simulação de IA](136-T-126-desempenho-da-simulacao.md) | em andamento |
+| 136 | T-126 | [Desempenho da simulação de IA](136-T-126-desempenho-da-simulacao.md) | concluída |
 | 137 | T-127 | [Teto 300 de rodadas da simulação](137-T-127-teto-300-rodadas.md) | aguardando revisão |
 
 ## Como replicar
