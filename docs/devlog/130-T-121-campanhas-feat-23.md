@@ -67,3 +67,11 @@ Na revisão local `9070187`, os roteiros `equipamento` e `equipamento-pendente` 
 | Equipamento em oferta, aguardando resposta | `438dfea7-55c1-41e3-a7f8-a43eee212000` | 3 |
 
 A semente inicial é `[0,0,0,10]`. O PostgreSQL e a API na porta 3336 precisam continuar disponíveis para a validação integrada. A FEAT-23 e a T-121 aguardam o retorno do frontend, incluindo o cenário de negociação a zero PA após o ajuste da leitura de `members[].player.availableActions`.
+
+### Retorno dos quatro cenários e divergência no catálogo
+
+O frontend confirmou no Chromium, sem MSW, os quatro saves desta etapa: troca bilateral de equipamento com inventários em 1/1, recusa por falta de espaço em A1, reabertura da mesma oferta pendente com chaves distintas e negociação do humano com zero PA. Reportou também a regressão REQ-120 aprovada, 36 testes aprovados nas suítes afetadas e typecheck aprovado.
+
+Ao abrir os quatro saves, o frontend exibiu “Servidor indisponível. Tente novamente.”. O GET de `fixture.old-mine` retornou 200 com `{ "kind": "forbidTrade" }` em `effects[0].activation[0]`, rejeitado pelo schema de zona do frontend. A revisão estática do schema de efeitos, da elegibilidade de negociação e dos testes de projeção do backend confirmou os dois formatos a propor para o contrato: a ativação de zona `forbidTrade`, sem campos adicionais, e `negotiate` em `members[].player.availableActions` do membro elegível. O marcador de zona impede negociar conforme REQ-192.
+
+Esta revisão alterou apenas este devlog e usou os resultados integrados reportados pelo frontend. O CONTRATO v1.25 aguarda a confirmação dos dois formatos para a errata. A FEAT-23 e a T-121 seguem em validação até a abertura dos saves sem o erro de catálogo e o retorno dos cenários restantes da matriz da T-120 do frontend.
