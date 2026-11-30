@@ -406,6 +406,28 @@ describe('DrizzlePartyMapper', () => {
     })
   })
 
+  it('REQ-196: lê save sem as chaves da simulação de IA (valem os padrões)', () => {
+    const row = DrizzlePartyMapper.toDrizzle(usedRngParty())
+    const config: Record<string, unknown> = { ...row.state.config }
+    delete config.aiSimulationMaxRuns
+    delete config.aiSimulationMaxRounds
+    delete config.aiTargetMaxKnockoutsPer100Rounds
+    delete config.aiTargetMaxRoundsToComplete
+
+    const restored = DrizzlePartyMapper.toDomain({
+      ...row,
+      state: { ...row.state, config } as typeof row.state,
+    })
+
+    expect(restored.config).toMatchObject({
+      aiSimulationMaxRuns: 20,
+      aiSimulationMaxRounds: 200,
+      aiTargetMaxKnockoutsPer100Rounds: 10,
+      aiTargetMaxRoundsToComplete: 60,
+      initialGold: 40,
+    })
+  })
+
   it.each([false, true])(
     'REQ-123/REQ-168: preserva combate ativo e RNG no save (chefe final: %s)',
     (finalBoss) => {

@@ -53,6 +53,7 @@ import {
   BLACKSMITH_LIMITS,
   MOUNT_LIMITS,
   COMPLETION_PEAK_LIMITS,
+  AI_SIMULATION_LIMITS,
   COMBAT_NUMERIC_LIMITS,
   AI_PLAYER_PRIORITIES,
   GAME_CONFIG_DEFAULTS,
@@ -114,6 +115,7 @@ const optionalNumericConfigLimits = {
   ...BLACKSMITH_LIMITS,
   ...MOUNT_LIMITS,
   ...COMPLETION_PEAK_LIMITS,
+  ...AI_SIMULATION_LIMITS,
 }
 type TOptionalNumericConfigKey = keyof typeof optionalNumericConfigLimits
 type TLegacyConfigKey = Exclude<
