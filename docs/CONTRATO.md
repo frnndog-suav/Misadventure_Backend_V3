@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.28 · **Data:** 2026-11-29
+> **Versão do contrato:** 1.29 · **Data:** 2026-11-29
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -4205,7 +4205,7 @@ Duas chaves concorrentes podem consumir a oferta uma única vez. A segunda receb
 | Restrições e revalidação | Cobrir corpo inválido, combate, escolha pendente, revisão antiga, zona proibida, alvo inelegível, bem ausente e espaço insuficiente. Comparar motivo e, em `tradeOfferUnavailable`, membro e causa. Revalidar em teste controlado um aceite com posse ou capacidade alterada e comparar a oferta, bens, PA, revisão e RNG antes e depois da recusa HTTP. |
 | Cancelamento | Exercitar no domínio uma oferta pendente cancelada pelo iniciador, com liberação da escolha, bens e PA preservados. Na API deste escopo, tentar cancelar a oferta da IA como humano convidado e esperar `choicePending`. Usar um ID superado e esperar `staleTrade`, mesmo com ator incompatível. Na interface, conferir que a oferta da IA permite responder e que a oferta humana recebe resultado síncrono. |
 
-### FEAT-24 — Métricas da IA no laboratório — `proposto (BE)`
+### FEAT-24 — Métricas da IA no laboratório — `acordado`
 
 Base: README II.6, II.7 e Apêndice B (L4), ROADMAP v1.18 e SPEC-BACKEND v1.21 (REQ-196 a REQ-200, D-159 a D-162). Como as demais rotas `/lab/*`, só existe com o laboratório ligado; desligado, `404 NOT_FOUND`.
 
@@ -4472,3 +4472,4 @@ Conteúdo de teste do backend (`fixture`), laboratório ligado e configuração 
 | 1.26 | 2026-11-29 | BE | Errata da FEAT-23 acordada com o frontend. Documenta `forbidTrade` no catálogo de zonas e `negotiate` em `members[].player.availableActions`. |
 | 1.27 | 2026-11-29 | FE | FEAT-23 `validado` após a matriz da T-120 contra a API real, com MSW desligado (devlog FE 158). Recibo reenviado comparado como mesmo JSON, sem ordem de chaves. Sem mudança de formato. |
 | 1.28 | 2026-11-29 | BE | FEAT-24 `proposto (BE)`: quatro chaves de `LabConfig`, `POST /lab/ai-simulations` (síncrono, nada gravado), `AiSimulationReport` com nocautes por 100 rodadas-membro e metas, código `AI_SIMULATION_INVALID`. |
+| 1.29 | 2026-11-29 | BE | FEAT-24 `acordado` após aceite do frontend, sem mudança de formato. A validação integrada (T-125) mede o tempo da resposta com os padrões e com os limites máximos (100 execuções × 1000 rodadas, 6 IAs) contra o timeout do cliente e da infraestrutura. |

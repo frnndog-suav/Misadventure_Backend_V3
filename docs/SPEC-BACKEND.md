@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.21 · **Data:** 2026-11-29
+> **Versão da spec:** 1.22 · **Data:** 2026-11-29
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -935,10 +935,10 @@ Contrato necessário (seção FEAT-11, a propor pelo backend com `/contrato FEAT
 
 ### FEAT-24 — Métricas da IA no laboratório
 
-- [ ] **T-122 — Contrato (REQ-196 a REQ-200).** Propor pelo backend a seção FEAT-24 do CONTRATO: chaves novas de `LabConfig`, `POST /lab/ai-simulations` com `AiSimulationRequest` e `AiSimulationReport`, motivos de `details.fields`, código da dimensão inválida e cenários. Sem código. **Verificação:** seção `acordado` após o retorno do frontend.
+- [x] **T-122 — Contrato (REQ-196 a REQ-200).** Propor pelo backend a seção FEAT-24 do CONTRATO: chaves novas de `LabConfig`, `POST /lab/ai-simulations` com `AiSimulationRequest` e `AiSimulationReport`, motivos de `details.fields`, código da dimensão inválida e cenários. Sem código. **Verificação:** seção `acordado` após o retorno do frontend.
 - [ ] **T-123 — Simulação no domínio (REQ-197 a REQ-199, D-160, D-161).** Preparação sem humano, laço de avanço até a conclusão ou o teto, contagem por eventos e cálculo do relatório. Unitários com conteúdo de teste e sementes fixas, inclusive reprodutibilidade. **Verificação:** `npx vitest related --run` dos arquivos tocados.
 - [ ] **T-124 — Configuração e HTTP (REQ-196, REQ-197, REQ-200).** Chaves na configuração do laboratório, parser do pedido, controller e presenter. e2e Supertest de config, simulação, erros e laboratório desligado. **Verificação:** `npm run test:e2e` dos controllers do laboratório.
-- [ ] **T-125 — Validação integrada.** Registrar `implementado (BE)` e entregar ao frontend URL, dimensão, sementes e relatório esperado; fechar após a confirmação.
+- [ ] **T-125 — Validação integrada.** Registrar `implementado (BE)` e entregar ao frontend URL, dimensão, sementes e relatório esperado; medir o tempo da resposta com os padrões e com os limites máximos (100 execuções × 1000 rodadas, 6 IAs) e comparar com o timeout do cliente e da infraestrutura (pedido do frontend, 2026-11-29); fechar após a confirmação.
 
 ## 8. Histórico
 
@@ -1069,3 +1069,4 @@ Contrato necessário (seção FEAT-11, a propor pelo backend com `/contrato FEAT
 | 1.19 | 2026-11-29 | Planejamento aprovado da FEAT-23, com REQ-192 a REQ-195 e T-118 a T-121. CONTRATO v1.22 proposto pelo backend. |
 | 1.20 | 2026-11-29 | T-118 concluída com o acordo da FEAT-23 no CONTRATO v1.24. T-119 é a próxima tarefa de implementação. |
 | 1.21 | 2026-11-29 | FEAT-24 planejada (proposta): REQ-196 a REQ-200, D-159 a D-162, T-122 a T-125. Simulação no laboratório, nocautes por 100 rodadas-membro, execução síncrona com tetos. |
+| 1.22 | 2026-11-29 | T-122 concluída: FEAT-24 acordada no CONTRATO v1.29. T-125 inclui a medição de tempo pedida pelo frontend. T-123 é a próxima. |
