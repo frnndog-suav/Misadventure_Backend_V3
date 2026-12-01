@@ -29,7 +29,12 @@
     ],
     "goodOutcome": {
       "text": "Os goblins fogem, largando o butim.",
-      "steps": [{ "type": "drawRewards", "count": 1 }]
+      "steps": [
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
     },
     "badOutcome": {
       "text": "Os goblins roubam parte dos suprimentos.",
@@ -38,8 +43,195 @@
           "type": "effect",
           "effect": {
             "text": "Perca 5 de ouro.",
-            "activation": [{ "kind": "loseGold", "amount": 5 }],
-            "duration": { "kind": "immediate" },
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 5
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "noEscape": false
+  },
+  {
+    "id": "base.goblin-raiders",
+    "title": "Saqueadores Goblins",
+    "flavorText": "Risadas e o tilintar de lâminas tortas.",
+    "enemies": [
+      {
+        "name": "Goblin Saqueador",
+        "flavorText": null,
+        "count": 2,
+        "enemyTypes": ["humanoid"],
+        "creature": "Goblin",
+        "enemyCategory": "common",
+        "element": null,
+        "health": 5,
+        "modifiers": {
+          "attack": 2,
+          "defense": 1,
+          "accuracy": 2,
+          "evasion": 2,
+          "celerity": 2,
+          "piercing": 0,
+          "reflection": 0
+        },
+        "vigor": null,
+        "abilities": [],
+        "behavior": "aggressive"
+      }
+    ],
+    "goodOutcome": {
+      "text": "Os goblins fogem largando o butim.",
+      "steps": [
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Eles levam parte do seu ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 4 de ouro.",
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "noEscape": false
+  },
+  {
+    "id": "base.crypt-skeletons",
+    "title": "Esqueletos da Cripta",
+    "flavorText": "Ossos se erguem do pó.",
+    "enemies": [
+      {
+        "name": "Esqueleto Guardião",
+        "flavorText": null,
+        "count": 2,
+        "enemyTypes": ["undead"],
+        "creature": "Esqueleto",
+        "enemyCategory": "common",
+        "element": null,
+        "health": 7,
+        "modifiers": {
+          "attack": 3,
+          "defense": 2,
+          "accuracy": 2,
+          "evasion": 1,
+          "celerity": 1,
+          "piercing": 0,
+          "reflection": 0
+        },
+        "vigor": null,
+        "abilities": [],
+        "behavior": "defensive"
+      }
+    ],
+    "goodOutcome": {
+      "text": "Entre os ossos, algo brilha.",
+      "steps": [
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "O frio da morte penetra seus ossos.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 3 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 3
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "noEscape": false
+  },
+  {
+    "id": "base.marsh-troll",
+    "title": "O Troll do Pântano",
+    "flavorText": "O chão treme sob passos pesados.",
+    "enemies": [
+      {
+        "name": "Troll do Pântano",
+        "flavorText": null,
+        "count": 1,
+        "enemyTypes": ["beast"],
+        "creature": "Troll",
+        "enemyCategory": "elite",
+        "element": "organic",
+        "health": 18,
+        "modifiers": {
+          "attack": 5,
+          "defense": 3,
+          "accuracy": 2,
+          "evasion": 1,
+          "celerity": 1,
+          "piercing": 0,
+          "reflection": 0
+        },
+        "vigor": null,
+        "abilities": [],
+        "behavior": "hunter"
+      }
+    ],
+    "goodOutcome": {
+      "text": "O troll tomba; seu covil guarda riquezas.",
+      "steps": [
+        {
+          "type": "drawRewards",
+          "count": 2
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Você foge ferido pelo lamaçal.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 5 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 5
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
             "mark": null
           }
         }

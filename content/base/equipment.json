@@ -6,12 +6,328 @@
     "rarity": "common",
     "slot": "shield",
     "tags": ["escudo"],
-    "modifiers": [{ "modifier": "defense", "value": 1 }],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 1
+      }
+    ],
     "peakRequirement": null,
     "classRestriction": [],
     "blocksShield": false,
     "abilities": [],
     "effects": [],
+    "refinement": null,
+    "enchantment": null,
+    "priceMultiplier": 1,
+    "scavengeTool": null
+  },
+  {
+    "id": "base.squire-longsword",
+    "name": "Espada Longa do Escudeiro",
+    "flavorText": "Toda lenda começa com uma lâmina modesta.",
+    "rarity": "common",
+    "slot": "weapon",
+    "tags": ["espada"],
+    "modifiers": [
+      {
+        "modifier": "attack",
+        "value": 2
+      }
+    ],
+    "peakRequirement": null,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [],
+    "refinement": {
+      "maxLevel": 5,
+      "materials": [
+        {
+          "cardId": "base.montressor-iron",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 2
+        }
+      ]
+    },
+    "priceMultiplier": 1,
+    "scavengeTool": null
+  },
+  {
+    "id": "base.dragonbone-greataxe",
+    "name": "Machado de Osso de Dragão",
+    "flavorText": "Ainda está quente ao toque.",
+    "rarity": "epic",
+    "slot": "weapon",
+    "tags": ["machado", "duas mãos"],
+    "modifiers": [
+      {
+        "modifier": "attack",
+        "value": 5
+      },
+      {
+        "modifier": "piercing",
+        "value": 1
+      }
+    ],
+    "peakRequirement": 40,
+    "classRestriction": [],
+    "blocksShield": true,
+    "abilities": [],
+    "effects": [],
+    "refinement": null,
+    "enchantment": null,
+    "priceMultiplier": 1,
+    "scavengeTool": null
+  },
+  {
+    "id": "base.willow-staff",
+    "name": "Cajado de Salgueiro",
+    "flavorText": null,
+    "rarity": "uncommon",
+    "slot": "weapon",
+    "tags": ["cajado"],
+    "modifiers": [
+      {
+        "modifier": "attack",
+        "value": 1
+      },
+      {
+        "modifier": "accuracy",
+        "value": 2
+      }
+    ],
+    "peakRequirement": null,
+    "classRestriction": ["mage", "druid", "sorcerer", "warlock"],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [],
+    "refinement": null,
+    "enchantment": null,
+    "priceMultiplier": 1,
+    "scavengeTool": null
+  },
+  {
+    "id": "base.elven-longbow",
+    "name": "Arco Longo Élfico",
+    "flavorText": null,
+    "rarity": "rare",
+    "slot": "weapon",
+    "tags": ["arco", "duas mãos"],
+    "modifiers": [
+      {
+        "modifier": "attack",
+        "value": 3
+      },
+      {
+        "modifier": "accuracy",
+        "value": 3
+      }
+    ],
+    "peakRequirement": null,
+    "classRestriction": ["ranger", "rogue"],
+    "blocksShield": true,
+    "abilities": [],
+    "effects": [],
+    "refinement": null,
+    "enchantment": null,
+    "priceMultiplier": 1,
+    "scavengeTool": null
+  },
+  {
+    "id": "base.tower-shield",
+    "name": "Escudo-Torre de Valdren",
+    "flavorText": null,
+    "rarity": "uncommon",
+    "slot": "shield",
+    "tags": ["escudo"],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 3
+      },
+      {
+        "modifier": "celerity",
+        "value": -1
+      }
+    ],
+    "peakRequirement": null,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [],
+    "refinement": null,
+    "enchantment": null,
+    "priceMultiplier": 1,
+    "scavengeTool": null
+  },
+  {
+    "id": "base.chainmail",
+    "name": "Cota de Malha",
+    "flavorText": null,
+    "rarity": "common",
+    "slot": "torso",
+    "tags": ["metal"],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 2
+      }
+    ],
+    "peakRequirement": null,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [],
+    "refinement": null,
+    "enchantment": null,
+    "priceMultiplier": 1,
+    "scavengeTool": null
+  },
+  {
+    "id": "base.wanderer-boots",
+    "name": "Botas do Andarilho",
+    "flavorText": null,
+    "rarity": "common",
+    "slot": "feet",
+    "tags": [],
+    "modifiers": [
+      {
+        "modifier": "celerity",
+        "value": 1
+      },
+      {
+        "modifier": "evasion",
+        "value": 1
+      }
+    ],
+    "peakRequirement": null,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [],
+    "refinement": null,
+    "enchantment": null,
+    "priceMultiplier": 1,
+    "scavengeTool": null
+  },
+  {
+    "id": "base.owl-hood",
+    "name": "Capuz da Coruja",
+    "flavorText": "Enxerga-se melhor no escuro com ele.",
+    "rarity": "uncommon",
+    "slot": "head",
+    "tags": [],
+    "modifiers": [
+      {
+        "modifier": "evasion",
+        "value": 2
+      }
+    ],
+    "peakRequirement": null,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [],
+    "refinement": null,
+    "enchantment": null,
+    "priceMultiplier": 1,
+    "scavengeTool": null
+  },
+  {
+    "id": "base.mirror-cape",
+    "name": "Capa Espelhada",
+    "flavorText": null,
+    "rarity": "rare",
+    "slot": "cape",
+    "tags": [],
+    "modifiers": [
+      {
+        "modifier": "reflection",
+        "value": 2
+      }
+    ],
+    "peakRequirement": null,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [
+      {
+        "text": "+10% de Evasão enquanto estiver em uso.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierPercent",
+            "changes": [
+              {
+                "modifier": "evasion",
+                "percent": 10
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": null,
+    "enchantment": null,
+    "priceMultiplier": 1,
+    "scavengeTool": null
+  },
+  {
+    "id": "base.kings-signet",
+    "name": "Sinete do Rei Caído",
+    "flavorText": "O último rei de Montressor nunca o tirou do dedo.",
+    "rarity": "legendary",
+    "slot": "accessory",
+    "tags": [],
+    "modifiers": [
+      {
+        "modifier": "attack",
+        "value": 1
+      },
+      {
+        "modifier": "defense",
+        "value": 1
+      }
+    ],
+    "peakRequirement": null,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [
+      {
+        "text": "Gaste 3 de Vigor: ganhe 8 moedas de ouro.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 3
+          }
+        ],
+        "activation": [
+          {
+            "kind": "gainGold",
+            "amount": 8
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
+        "mark": null
+      }
+    ],
     "refinement": null,
     "enchantment": null,
     "priceMultiplier": 1,

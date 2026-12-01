@@ -79,5 +79,48 @@
     "attributeKind": "basic",
     "attributes": ["wisdom"],
     "effects": []
+  },
+  {
+    "id": "base.valor-and-guile",
+    "name": "Bravura e Astúcia",
+    "flavorText": "Nem todo golpe precisa ser honesto.",
+    "rarity": "uncommon",
+    "attributeKind": "synergy",
+    "attributes": ["strength", "dexterity"],
+    "effects": []
+  },
+  {
+    "id": "base.starlit-insight",
+    "name": "Intuição Estrelada",
+    "flavorText": "As constelações de Montressor sussurram respostas.",
+    "rarity": "rare",
+    "attributeKind": "synergy",
+    "attributes": ["wisdom", "spirit"],
+    "effects": []
+  },
+  {
+    "id": "base.iron-will",
+    "name": "Vontade de Ferro",
+    "flavorText": "Quem já viu a Cripta não teme mais nada.",
+    "rarity": "epic",
+    "attributeKind": "enhanced",
+    "attributes": ["sanity"],
+    "effects": [
+      {
+        "text": "Ao usar esta carta, recupere 2 de vida.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "heal",
+            "amount": 2
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
+        "mark": null
+      }
+    ]
   }
 ]
