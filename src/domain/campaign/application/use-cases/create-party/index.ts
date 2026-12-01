@@ -8,6 +8,7 @@ import { Party } from '@/domain/campaign/enterprise/entities/party'
 import { marketCandidatesOf } from '@/domain/campaign/enterprise/markets'
 import { listMarketCards } from '@/domain/campaign/application/market-catalog'
 import { commercialCollectionsOf } from '@/domain/catalog/enterprise/commercial-collections'
+import { AvatarCatalog } from '@/domain/catalog/application/repositories/avatar-catalog'
 import { CardCatalog } from '@/domain/catalog/application/repositories/card-catalog'
 import type {
   TCard,
@@ -42,7 +43,8 @@ export class CreatePartyUseCase {
     private readonly cardCatalog: CardCatalog,
     private readonly clock: Clock,
     private readonly ids: IdGenerator,
-    private readonly seeds: SeedGenerator
+    private readonly seeds: SeedGenerator,
+    private readonly avatarCatalog: AvatarCatalog
   ) {}
 
   async execute({
@@ -77,6 +79,11 @@ export class CreatePartyUseCase {
         name: body.name,
         characterName: body.characterName,
         playerClass: body.playerClass,
+        avatarId: body.avatarId,
+        avatarIds:
+          typeof body.avatarId === 'string'
+            ? (await this.avatarCatalog.list()).map(({ id }) => id)
+            : [],
         aiHelperCount: count,
         helperClasses,
         classDefinition,

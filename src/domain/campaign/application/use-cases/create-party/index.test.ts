@@ -21,6 +21,7 @@ import { InMemoryContentStore } from '../../../../../../test/fakes/in-memory-con
 import { sequentialIds } from '../../../../../../test/fakes/sequential-ids'
 import { InMemoryGameConfigRepository } from '../../../../../../test/repositories/in-memory-game-config-repository'
 import { InMemoryPartiesRepository } from '../../../../../../test/repositories/in-memory-parties-repository'
+import { InMemoryAvatarCatalog } from '../../../../../../test/repositories/in-memory-avatar-catalog'
 
 import { DimensionInvalidError } from '../_errors/dimension-invalid-error'
 import { PartyInvalidError } from '../_errors/party-invalid-error'
@@ -53,7 +54,8 @@ describe('CreatePartyUseCase', () => {
       catalog,
       fixedClock(NOW),
       sequentialIds('p'),
-      fixedSeed(42)
+      fixedSeed(42),
+      new InMemoryAvatarCatalog()
     )
   })
 
@@ -411,6 +413,69 @@ describe('CreatePartyUseCase', () => {
     await sut.execute({ body: BODY })
     expect(create).toHaveBeenCalledTimes(1)
   })
+  it('REQ-202: avatarId da galeria vai para o humano; ajudantes ficam com null', async () => {
+    const result = await sut.execute({
+      body: { ...BODY, avatarId: 'test-avatar-b', aiHelperCount: 2 },
+    })
+
+    if (!result.isRight()) throw new Error('esperava sucesso')
+    const { party } = result.value
+    expect(party.members.map((m) => m.avatarId)).toEqual([
+      'test-avatar-b',
+      null,
+      null,
+    ])
+    const stored = await parties.findById(party.id.toString())
+    expect(stored?.members[0]?.avatarId).toBe('test-avatar-b')
+  })
+
+  it('REQ-202: sem avatarId → null', async () => {
+    const result = await sut.execute({ body: BODY })
+
+    if (!result.isRight()) throw new Error('esperava sucesso')
+    expect(result.value.party.members[0]?.avatarId).toBeNull()
+  })
+
+  it.each([
+    ['nope', 'unknownAvatar'],
+    [7, 'notString'],
+    [null, 'notString'],
+  ])(
+    'REQ-202: avatarId %j → PARTY_INVALID %s e nada é gravado',
+    async (avatarId, reason) => {
+      const result = await sut.execute({ body: { ...BODY, avatarId } })
+
+      expect(result.isLeft()).toBe(true)
+      expect(result.value).toBeInstanceOf(PartyInvalidError)
+      if (!(result.value instanceof PartyInvalidError)) return
+      expect(result.value.details.fields).toEqual([
+        { field: 'avatarId', reason },
+      ])
+      expect(parties.items).toHaveLength(0)
+    }
+  )
+
+  it('REQ-202: avatarId vem entre playerClass e aiHelperCount na ordem dos problemas', async () => {
+    const result = await sut.execute({
+      body: {
+        name: '',
+        characterName: 'Lia',
+        playerClass: 'banana',
+        avatarId: 'nope',
+        aiHelperCount: -1,
+      },
+    })
+
+    if (!(result.value instanceof PartyInvalidError)) {
+      throw new Error('esperava PARTY_INVALID')
+    }
+    expect(result.value.details.fields.map(({ field }) => field)).toEqual([
+      'name',
+      'playerClass',
+      'avatarId',
+      'aiHelperCount',
+    ])
+  })
 })
 
 describe('CreatePartyUseCase — mercados (REQ-138)', () => {
@@ -435,7 +500,8 @@ describe('CreatePartyUseCase — mercados (REQ-138)', () => {
       catalog,
       fixedClock(NOW),
       sequentialIds('p'),
-      fixedSeed(42)
+      fixedSeed(42),
+      new InMemoryAvatarCatalog()
     )
 
     const result = await sut.execute({ body: BODY })

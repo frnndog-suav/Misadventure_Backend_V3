@@ -242,6 +242,7 @@ export type TPartyIssue =
       reason: 'required' | 'notString' | 'blank' | 'tooLong'
     }
   | { field: 'playerClass'; reason: 'required' | 'notString' | 'unknownClass' }
+  | { field: 'avatarId'; reason: 'notString' | 'unknownAvatar' }
   | {
       field: 'aiHelperCount'
       reason:
@@ -605,6 +606,10 @@ export interface TCreatePartyInput {
   classDefinition: TClassDefinition | null
   /** Cartas de atributo do `starterDeck` da classe. */
   attributeCards: readonly TAttributeCard[]
+  /** Ainda não validado; ausente = sem avatar (REQ-202). */
+  avatarId?: unknown
+  /** Ids da galeria de avatares (REQ-201); sem lista, nenhum id é aceito. */
+  avatarIds?: readonly string[]
   aiHelperCount?: unknown
   helperClasses?: readonly {
     classDefinition: TClassDefinition
@@ -6822,7 +6827,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
   /**
    * Grupo de 1 com o host, já preparado (README 10.1; REQ-16, REQ-17, REQ-31
    * a REQ-36). Primeiro os dados do pedido (problemas na ordem `name`,
-   * `characterName`, `playerClass`, `members`), depois a dimensão. Os ids só
+   * `characterName`, `playerClass`, `avatarId`, `members`), depois a dimensão. Os ids só
    * são gerados quando tudo é válido. Sorteios na ordem: mapa, deck de cada
    * membro, ordem dos jogadores e, por último, os decks de recompensas
    * (REQ-89, D-87: não mudam os anteriores).
@@ -6840,6 +6845,16 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       issues
     )
     const classDefinition = checkPlayerClass(input, issues)
+    let avatarId: string | null = null
+    if (input.avatarId !== undefined) {
+      if (typeof input.avatarId !== 'string') {
+        issues.push({ field: 'avatarId', reason: 'notString' })
+      } else if (!(input.avatarIds ?? []).includes(input.avatarId)) {
+        issues.push({ field: 'avatarId', reason: 'unknownAvatar' })
+      } else {
+        avatarId = input.avatarId
+      }
+    }
     const helperCount =
       input.aiHelperCount === undefined ? 0 : input.aiHelperCount
     if (typeof helperCount !== 'number' || !Number.isInteger(helperCount)) {
@@ -6865,7 +6880,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     return Party.assemble(
       input,
       name,
-      { characterName, classDefinition },
+      { characterName, classDefinition, avatarId },
       helperCount,
       input.helperClasses?.length
         ? input.helperClasses
@@ -6919,7 +6934,11 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     > &
       Partial<Pick<TCreatePartyInput, 'attributeCards'>>,
     name: string,
-    human: { characterName: string; classDefinition: TClassDefinition } | null,
+    human: {
+      characterName: string
+      classDefinition: TClassDefinition
+      avatarId: string | null
+    } | null,
     helperCount: number,
     helperClasses: NonNullable<TCreatePartyInput['helperClasses']>,
     ids: IdGenerator
@@ -6956,6 +6975,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         {
           characterName: human.characterName,
           kind: 'human',
+          avatarId: human.avatarId,
           player: createStartingPlayer({
             config: input.config,
             classDefinition: human.classDefinition,

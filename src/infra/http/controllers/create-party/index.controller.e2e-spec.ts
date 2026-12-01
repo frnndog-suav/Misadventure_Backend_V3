@@ -53,6 +53,7 @@ describe('POST /parties (e2e)', () => {
         {
           id: expect.any(String),
           characterName: 'Lia',
+          avatarId: null,
           kind: 'human',
           isHost: true,
           player: {
@@ -488,4 +489,43 @@ describe('POST /parties (e2e)', () => {
       (await parties.findById(before.id))?.config.actionPointsPerTurn
     ).toBe(3)
   })
+
+  it('REQ-202: avatarId da galeria → members[0].avatarId; o GET devolve o mesmo', async () => {
+    const created = await postParty(app, {
+      ...WARRIOR,
+      avatarId: 'test-avatar-b',
+    })
+
+    const members = created.members as { avatarId: string | null }[]
+    expect(members[0]?.avatarId).toBe('test-avatar-b')
+    const read = await request(app.getHttpServer()).get(
+      `/parties/${created.id}`
+    )
+    expect(read.body.members[0].avatarId).toBe('test-avatar-b')
+  })
+
+  it('REQ-202: sem avatarId → null; ajudantes de IA → null', async () => {
+    const created = await postParty(app, { ...WARRIOR, aiHelperCount: 2 })
+
+    const members = created.members as { avatarId: string | null }[]
+    expect(members.map((m) => m.avatarId)).toEqual([null, null, null])
+  })
+
+  it.each([
+    ['nope', 'unknownAvatar'],
+    [7, 'notString'],
+    [null, 'notString'],
+  ])(
+    'REQ-202: avatarId %j → 400 %s e nada é gravado',
+    async (avatarId, reason) => {
+      const response = await request(app.getHttpServer())
+        .post('/parties')
+        .send({ ...WARRIOR, avatarId })
+
+      expect(response.status).toBe(400)
+      expect(response.body).toEqual(invalid([{ field: 'avatarId', reason }]))
+      const list = await request(app.getHttpServer()).get('/parties')
+      expect(list.body).toEqual([])
+    }
+  )
 })

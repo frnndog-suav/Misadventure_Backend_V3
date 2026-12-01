@@ -223,6 +223,8 @@ export interface TPartyMemberHttp {
   id: string
   characterName: string
   kind: TPartyMemberKind
+  /** FEAT-34. `null` sem avatar (ajudantes de IA e saves antigos). */
+  avatarId: string | null
   isHost: boolean
   player: TPlayerStateHttp
 }
@@ -693,6 +695,7 @@ export class PartyPresenter {
         id: member.id.toString(),
         characterName: member.characterName,
         kind: member.kind,
+        avatarId: member.avatarId,
         isHost: party.isHost(member),
         player: playerToHTTP(
           party,

@@ -684,6 +684,7 @@ describe('DrizzlePartyMapper', () => {
           {
             id: 'member-1',
             characterName: 'Lia',
+            avatarId: null,
             kind: 'human',
             player: storedPlayer,
           },
@@ -1893,5 +1894,39 @@ describe('DrizzlePartyMapper — save v10 (REQ-147, D-131)', () => {
     ) as TPartyRow
 
     expect(() => DrizzlePartyMapper.toDomain(row)).toThrow()
+  })
+
+  it('REQ-202: avatarId vai e volta pelo save', () => {
+    const human = PartyMember.create(
+      {
+        characterName: 'Lia',
+        kind: 'human',
+        avatarId: 'test-avatar-a',
+        player: makePlayerState(),
+      },
+      new UniqueEntityID('member-1')
+    )
+    const row = DrizzlePartyMapper.toDrizzle(
+      makeParty({ members: [human], hostMemberId: human.id })
+    )
+
+    expect(row.state.members[0]?.avatarId).toBe('test-avatar-a')
+    expect(DrizzlePartyMapper.toDomain(row).members[0]?.avatarId).toBe(
+      'test-avatar-a'
+    )
+  })
+
+  it('REQ-203: membro de save anterior sem avatarId → null', () => {
+    const row = DrizzlePartyMapper.toDrizzle(makeParty())
+    const members = row.state.members.map((member) => {
+      const legacy: Record<string, unknown> = { ...member }
+      delete legacy.avatarId
+      return legacy
+    })
+    const legacyRow: TPartyRow = { ...row, state: { ...row.state, members } }
+
+    const party = DrizzlePartyMapper.toDomain(legacyRow)
+
+    expect(party.members.map((m) => m.avatarId)).toEqual([null])
   })
 })

@@ -42,4 +42,20 @@ describe('GET /parties/:partyId (e2e)', () => {
       expect(response.body).toEqual(PARTY_NOT_FOUND)
     }
   })
+
+  it('REQ-202: devolve o avatarId gravado na criação', async () => {
+    const created = await postParty(app, {
+      name: 'Os Teimosos',
+      characterName: 'Lia',
+      playerClass: 'warrior',
+      avatarId: 'test-avatar-a',
+    })
+
+    const response = await request(app.getHttpServer()).get(
+      `/parties/${created.id}`
+    )
+
+    expect(response.status).toBe(200)
+    expect(response.body.members[0].avatarId).toBe('test-avatar-a')
+  })
 })

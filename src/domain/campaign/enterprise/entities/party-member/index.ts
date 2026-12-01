@@ -119,6 +119,8 @@ export type TPlayerState = Readonly<{
 export interface TPartyMemberProps {
   characterName: string
   kind: TPartyMemberKind
+  /** Avatar da galeria (REQ-202); ausente = `null` (ajudantes e saves antigos, REQ-203). */
+  avatarId?: string | null
   player: TPlayerState
 }
 
@@ -147,6 +149,10 @@ export class PartyMember extends Entity<TPartyMemberProps> {
     return this.props.kind
   }
 
+  get avatarId(): string | null {
+    return this.props.avatarId ?? null
+  }
+
   get player(): TPlayerState {
     return this.props.player
   }
@@ -159,6 +165,7 @@ export class PartyMember extends Entity<TPartyMemberProps> {
     return new PartyMember(
       {
         ...props,
+        avatarId: props.avatarId ?? null,
         player: {
           ...props.player,
           lastKnockout: props.player.lastKnockout ?? null,

@@ -1036,6 +1036,7 @@ const stateFields = <TConfig extends z.ZodType, TPlayer extends z.ZodType>(
         id,
         characterName: z.string().min(1),
         kind: z.enum(['human', 'aiHelper']),
+        avatarId: z.string().nullable().optional(),
         player,
       })
     )
@@ -1388,6 +1389,7 @@ export class DrizzlePartyMapper {
             {
               characterName: m.characterName,
               kind: m.kind,
+              avatarId: m.avatarId ?? null,
               player: upgradePlayer(m.player, config, state.dimension),
             },
             new UniqueEntityID(m.id)
@@ -1491,6 +1493,7 @@ export class DrizzlePartyMapper {
           id: m.id.toString(),
           characterName: m.characterName,
           kind: m.kind,
+          avatarId: m.avatarId,
           player: {
             statuses: m.player.statuses.map((status) =>
               statusSchema.parse(status)
