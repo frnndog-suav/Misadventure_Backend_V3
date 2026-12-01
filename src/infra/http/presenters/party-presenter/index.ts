@@ -42,7 +42,11 @@ import {
   moveRoutes,
   type TMoveRoute,
 } from '@/domain/campaign/enterprise/connected-zones'
-import { effectiveModifiers } from '@/domain/campaign/enterprise/effective-modifiers'
+import {
+  effectiveModifiers,
+  modifierBreakdown,
+  type TModifierComponent,
+} from '@/domain/campaign/enterprise/effective-modifiers'
 import { mountCardOf } from '@/domain/campaign/enterprise/mount'
 import {
   DEFAULT_EQUIPMENT_STATE,
@@ -175,6 +179,8 @@ export interface TPlayerStateHttp {
   } | null
   purseCapacity: number
   effectiveModifiers: Record<TModifier, number>
+  /** FEAT-34 (REQ-204). */
+  modifierBreakdown: Record<TModifier, TModifierComponent[]>
   statuses: readonly TPlayerStatus[]
   activatableEffects: TActivatableEffect[]
   /** FEAT-32 (REQ-83, REQ-90, REQ-96). */
@@ -365,6 +371,21 @@ function playerToHTTP(
   const equipmentCards = Object.values(player.equipment)
     .map((cardId) => (cardId === null ? undefined : cards.get(cardId)))
     .filter((card): card is TEquipmentCard => card?.type === 'equipment')
+  const modifierInput = {
+    modifiers: player.modifiers,
+    peak: player.peak,
+    equipment: equipmentCards,
+    equipmentStates: player.equipmentStates,
+    refineBonusPercent: party.config.refineBonusPercent,
+    statuses: player.statuses,
+    abilityOwner: player,
+    mountCard: mountCardOf(player, cards),
+  }
+  // D-166 (d): rótulo do status = nome da carta de origem; fora do catálogo, o id.
+  const cardName = (cardId: string) => {
+    const card = cards.get(cardId)
+    return card && ('name' in card ? card.name : card.title)
+  }
   const equipmentCardIds = new Set(
     player.inventory
       .map(({ cardId }) => cardId)
@@ -511,16 +532,15 @@ function playerToHTTP(
     effectiveModifiers:
       (party.combatActor?.id.equals(member.id)
         ? party.combatPlayerModifiers(cards)
+        : null) ?? effectiveModifiers(modifierInput),
+    modifierBreakdown:
+      (party.combatActor?.id.equals(member.id)
+        ? party.combatPlayerModifierBreakdown(cards, cardName)
         : null) ??
-      effectiveModifiers({
-        modifiers: player.modifiers,
-        peak: player.peak,
-        equipment: equipmentCards,
-        equipmentStates: player.equipmentStates,
-        refineBonusPercent: party.config.refineBonusPercent,
-        statuses: player.statuses,
-        abilityOwner: player,
-        mountCard: mountCardOf(player, cards),
+      modifierBreakdown({
+        ...modifierInput,
+        hasPlayerClass: player.playerClasses.length > 0,
+        statusSourceName: cardName,
       }),
     vault: {
       slots: player.vault.slots.map((slot) => slotToHTTP(slot, cards)),
@@ -591,6 +611,8 @@ export async function findPartyCards(
       for (const { cardId } of player.mount.inventory) cardIds.add(cardId)
     }
     for (const { cardId } of player.vault.slots) cardIds.add(cardId)
+    // REQ-204 (D-166 d): rótulo do status = nome da carta de origem.
+    for (const { sourceCardId } of player.statuses) cardIds.add(sourceCardId)
     for (const cardId of Object.values(player.equipment)) {
       if (cardId !== null) cardIds.add(cardId)
     }

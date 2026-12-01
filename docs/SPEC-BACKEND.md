@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.34 · **Data:** 2026-12-01
+> **Versão da spec:** 1.35 · **Data:** 2026-12-01
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -963,7 +963,7 @@ Contrato já `acordado` (CONTRATO v1.36); nenhuma mudança de contrato prevista.
 - [x] **T-128 — Composição no domínio (REQ-204, REQ-205, D-166 b–d).** `effective-modifiers` devolve as parcelas por modificador e o valor final a partir delas; chamadores atuais (agregado, combate, pagamento, presenter) sem mudança de resultado. Unitários: base com e sem classe, equipamento com refino e passivo, montaria, habilidade passiva, status (e expiração), Pico, Percentuais com exaustão, omissão de 0/×1 e a igualdade de REQ-205 nos casos do contrato. **Verificação:** `npx vitest related --run` dos arquivos tocados; regressão da simulação (T-126) idêntica.
 - [x] **T-129 — Galeria de avatares (REQ-201, D-166 a).** Porta `AvatarCatalog`, adaptador de `avatars.json`, `test/fixtures/content/avatars.json`, `GET /catalog/avatars` (controller e presenter). Unitários do adaptador (ausente, válido, malformado, id repetido) e e2e Supertest. **Verificação:** e2e do controller. Concluída em 2026-12-01: o leitor do conteúdo ignora `avatars.json` na raiz (antes seria "arquivo desconhecido"); caso de uso `ListAvatarsUseCase` entre o controller e a porta.
 - [x] **T-130 — Avatar no grupo (REQ-202, REQ-203, D-166 e).** `avatarId` no `PartyMember`, validação em `CreatePartyUseCase` com a porta da T-129, mapper com leitura de save antigo, presenter. Unitários e e2e dos cenários de avatar do contrato. Sem migração. **Verificação:** unitários do caso de uso e do mapper; e2e de `create-party` e `get-party`. Concluída em 2026-12-01: `Party.create` valida `avatarId` contra os ids da galeria que o caso de uso passa (a porta só é consultada quando `avatarId` é texto); o save grava `avatarId` (inclusive `null`).
-- [ ] **T-131 — `modifierBreakdown` no HTTP (REQ-204, REQ-205).** Presenter do `PlayerState` com rótulos resolvidos pelo catálogo, dentro e fora de combate. e2e com os cenários de composição do contrato (Guerreiro recém-criado, arma `B`, status `T` e expiração, Armadura do Guardião, save antigo). **Verificação:** e2e dos controllers de party.
+- [x] **T-131 — `modifierBreakdown` no HTTP (REQ-204, REQ-205).** Presenter do `PlayerState` com rótulos resolvidos pelo catálogo, dentro e fora de combate. e2e com os cenários de composição do contrato (Guerreiro recém-criado, arma `B`, status `T` e expiração, Armadura do Guardião, save antigo). **Verificação:** e2e dos controllers de party. Concluída em 2026-12-01: em combate, `Party.combatPlayerModifierBreakdown` usa a mesma entrada de `combatPlayerModifiers` (status condicionais incluídos); `findPartyCards` passa a carregar as cartas de origem dos status para resolver o rótulo.
 - [ ] **T-132 — Validação integrada.** Marcar `implementado (BE)` com `/contrato FEAT-34`, entregar ao frontend URL, `CONTENT_DIR` e os ids de avatar; fechar após o `validado` da T-143 do frontend.
 
 ## 8. Histórico
@@ -1108,3 +1108,4 @@ Contrato já `acordado` (CONTRATO v1.36); nenhuma mudança de contrato prevista.
 | 1.32 | 2026-12-01 | T-128 concluída: `modifierBreakdown` e `effectiveModifiers` saem do mesmo cálculo; regressão da simulação idêntica. T-129 é a próxima. |
 | 1.33 | 2026-12-01 | T-129 concluída: porta `AvatarCatalog`, `loadAvatars` (boot falha se malformado), `GET /catalog/avatars`. T-130 é a próxima. |
 | 1.34 | 2026-12-01 | T-130 concluída: `avatarId` no `PartyMember`, validação na criação, save e presenter; save antigo lido com `null`. T-131 é a próxima. |
+| 1.35 | 2026-12-01 | T-131 concluída: `modifierBreakdown` no `PlayerState` dentro e fora de combate, rótulos de status pelo catálogo. T-132 é a próxima. |

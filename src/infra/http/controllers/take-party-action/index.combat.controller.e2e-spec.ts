@@ -185,6 +185,39 @@ describe('Combate solo (HTTP e save)', () => {
     expect(fight.turn.memberId.toString()).toBe(hostId)
   })
 
+  it('REQ-204/REQ-205: composição em combate bate com effectiveModifiers', async () => {
+    const id = await setup()
+    const started = await act(id, { type: 'startEvent' }).expect(200)
+    const revealed = await act(id, {
+      type: 'revealEvent',
+      encounterId: started.body.randomEventEncounter.id,
+    }).expect(200)
+    expect(revealed.body.combat).not.toBeNull()
+    const { modifierBreakdown, effectiveModifiers } =
+      revealed.body.members[0].player
+    expect(modifierBreakdown.defense[0]).toEqual({
+      label: 'Base da classe',
+      operation: 'add',
+      amount: 100,
+    })
+    for (const [modifier, components] of Object.entries(
+      modifierBreakdown as Record<
+        string,
+        { operation: string; amount: number }[]
+      >
+    )) {
+      const sum = components
+        .filter(({ operation }) => operation === 'add')
+        .reduce((total, { amount }) => total + amount, 0)
+      const factor = components
+        .filter(({ operation }) => operation === 'multiply')
+        .reduce((total, { amount }) => total * amount, 1)
+      expect(Math.floor(Math.max(0, sum * factor) + 1e-9)).toBe(
+        effectiveModifiers[modifier]
+      )
+    }
+  })
+
   it('REQ-182/D-156: resolve o combate e a entrega pendente antes de passar a vez', async () => {
     const id = await setup()
     const started = await act(id, { type: 'startEvent' }).expect(200)

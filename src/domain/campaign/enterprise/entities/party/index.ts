@@ -81,7 +81,12 @@ import {
   type TAbilitySlot,
 } from '../../combat/abilities'
 import { describeAbilityPayment, payAbility } from '../../combat/payment'
-import { effectiveModifiers, equipmentWorks } from '../../effective-modifiers'
+import {
+  effectiveModifiers,
+  equipmentWorks,
+  modifierBreakdown,
+  type TEffectiveModifiersInput,
+} from '../../effective-modifiers'
 import { applyActivations } from '../../effect-activation'
 import type { TPartyEvent } from '../../events/party-events'
 import {
@@ -1325,6 +1330,33 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       false,
       this.focusCombat(state, this.combatActorIndex(state))
     ).modifiers
+  }
+
+  /** REQ-204: composição do jogador em combate, com os mesmos condicionais de `combatPlayerModifiers`. */
+  combatPlayerModifierBreakdown(
+    cards: ReadonlyMap<string, TCard>,
+    statusSourceName: (sourceCardId: string) => string | undefined
+  ) {
+    const state = this.props.combat
+    if (!state) return null
+    const index = this.combatActorIndex(state)
+    const player = this.props.members[index].player
+    return modifierBreakdown({
+      ...this.combatModifierInput(
+        player,
+        cards,
+        this.combatEquipment(player, cards),
+        this.conditionalCombatStatuses(
+          player,
+          cards,
+          this.focusCombat(state, index)
+        ),
+        undefined,
+        false
+      ),
+      hasPlayerClass: player.playerClasses.length > 0,
+      statusSourceName,
+    })
   }
 
   private abilityOptions(
@@ -2679,12 +2711,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     projectile = false,
     battle: TCombatState | null | undefined = this.props.combat
   ): Parameters<typeof resolveCombatTurn>[1] {
-    const equipment = EQUIPMENT_SLOTS.flatMap((slot) => {
-      if (player.brokenEquipment?.includes(slot)) return []
-      const id = player.equipment[slot]
-      const card = id ? cards.get(id) : undefined
-      return card?.type === 'equipment' ? [card] : []
-    })
+    const equipment = this.combatEquipment(player, cards)
     const conditional = battle
       ? this.conditionalCombatStatuses(player, cards, battle)
       : []
@@ -2739,22 +2766,54 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
           card.slot === 'shield' &&
           (card.peakRequirement === null || player.peak >= card.peakRequirement)
       ),
-      modifiers: effectiveModifiers({
-        ...player,
-        equipment,
-        mountCard: mountCardOf(player, cards),
-        refineBonusPercent: this.config.refineBonusPercent,
-        statuses: [...player.statuses, ...conditional],
-        abilityOwner: player,
-        combat: {
+      modifiers: effectiveModifiers(
+        this.combatModifierInput(
+          player,
+          cards,
+          equipment,
+          conditional,
           power,
-          projectileAccuracyBonusPercent: projectile
-            ? this.config.projectileAccuracyBonusPercent
-            : 0,
-          exhaustionPenaltyPercent:
-            player.vigor === 0 ? this.config.exhaustionPenaltyPercent : 0,
-        },
-      }),
+          projectile
+        )
+      ),
+    }
+  }
+
+  private combatEquipment(
+    player: TPlayerState,
+    cards: ReadonlyMap<string, TCard>
+  ): TEquipmentCard[] {
+    return EQUIPMENT_SLOTS.flatMap((slot) => {
+      if (player.brokenEquipment?.includes(slot)) return []
+      const id = player.equipment[slot]
+      const card = id ? cards.get(id) : undefined
+      return card?.type === 'equipment' ? [card] : []
+    })
+  }
+
+  private combatModifierInput(
+    player: TPlayerState,
+    cards: ReadonlyMap<string, TCard>,
+    equipment: TEquipmentCard[],
+    conditional: readonly TPlayerStatus[],
+    power: number | undefined,
+    projectile: boolean
+  ): TEffectiveModifiersInput {
+    return {
+      ...player,
+      equipment,
+      mountCard: mountCardOf(player, cards),
+      refineBonusPercent: this.config.refineBonusPercent,
+      statuses: [...player.statuses, ...conditional],
+      abilityOwner: player,
+      combat: {
+        power,
+        projectileAccuracyBonusPercent: projectile
+          ? this.config.projectileAccuracyBonusPercent
+          : 0,
+        exhaustionPenaltyPercent:
+          player.vigor === 0 ? this.config.exhaustionPenaltyPercent : 0,
+      },
     }
   }
 

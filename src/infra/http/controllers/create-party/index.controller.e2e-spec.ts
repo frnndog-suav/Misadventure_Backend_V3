@@ -21,6 +21,12 @@ function invalid(fields: { field: string | null; reason: string }[]) {
 }
 
 const WARRIOR = WARRIOR_BODY
+const base = (amount: number) => ({
+  label: 'Base da classe',
+  operation: 'add',
+  amount,
+})
+const peak = { label: 'Pico', operation: 'multiply', amount: 1.1 }
 
 describe('POST /parties (e2e)', () => {
   let app: INestApplication
@@ -151,6 +157,16 @@ describe('POST /parties (e2e)', () => {
               celerity: 8,
               piercing: 0,
               reflection: 0,
+            },
+            // FEAT-34 (REQ-204): base da classe e Pico; cenários no e2e de breakdown.
+            modifierBreakdown: {
+              attack: [base(6), peak],
+              defense: [base(5), peak],
+              accuracy: [base(45), peak],
+              evasion: [base(15), peak],
+              celerity: [base(8), peak],
+              piercing: [base(0), peak],
+              reflection: [base(0), peak],
             },
             vault: { slots: [], decks: [], gold: 0 },
             vaultCapacity: 30,
