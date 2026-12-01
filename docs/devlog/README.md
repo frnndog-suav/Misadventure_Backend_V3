@@ -157,6 +157,7 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 137 | T-127 | [Teto 300 de rodadas da simulação](137-T-127-teto-300-rodadas.md) | concluída |
 | 138 | FEAT-24 | [Fechamento da FEAT-24 (`validado`)](138-FEAT-24-validado.md) | aguardando revisão |
 | 139 | — | [Pausa obrigatória do Momento 2](139-pausa-momento-2.md) | em pausa |
+| 140 | T-128 | [Composição dos modificadores no domínio](140-T-128-composicao-modificadores.md) | aguardando revisão |
 
 ## Como replicar
 1. `CLAUDE.md` com a constituição (domínio puro, determinístico, hexagonal; contrato primeiro; AVISO DE FRONTEND; instruções do README III.1).

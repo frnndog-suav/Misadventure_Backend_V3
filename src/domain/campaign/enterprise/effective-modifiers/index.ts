@@ -1,4 +1,5 @@
 import {
+  EQUIPMENT_SLOTS,
   MODIFIERS,
   type TEquipmentCard,
   type TEquipmentSlot,
@@ -6,6 +7,7 @@ import {
   type TModifier,
   type TMountCard,
 } from '@/domain/catalog/enterprise/value-objects/card'
+import type { TEffect } from '@/domain/catalog/enterprise/value-objects/effect'
 
 import { applyEquipmentState, type TWornStates } from '../equipment-state'
 import type { TPlayerState } from '../entities/party-member'
@@ -90,21 +92,93 @@ export function abilityMatchesOwner(
   )
 }
 
+/** CONTRATO FEAT-34: uma parcela da composição, na ordem de README 7.4. */
+export type TModifierComponent = Readonly<{
+  label: string
+  operation: 'add' | 'multiply'
+  amount: number
+}>
+
+export type TModifierBreakdownInput = TEffectiveModifiersInput &
+  Readonly<{
+    /** D-166 (b): a base vem da classe (REQ-34) ou dos valores padrão. */
+    hasPlayerClass: boolean
+    /** D-166 (d): nome da carta de origem do status; sem nome, o id. */
+    statusSourceName?: (sourceCardId: string) => string | undefined
+  }>
+
+type TSource = Readonly<{
+  label: () => string
+  cents: Record<TModifier, number>
+}>
+
+function zeros(): Record<TModifier, number> {
+  return {
+    attack: 0,
+    defense: 0,
+    accuracy: 0,
+    evasion: 0,
+    celerity: 0,
+    piercing: 0,
+    reflection: 0,
+  }
+}
+
+function isPassiveModifierEffect(effect: TEffect) {
+  return (
+    effect.trigger === null &&
+    effect.cost.length === 0 &&
+    effect.duration.kind === 'whileSourceActive' &&
+    effect.activation.every(
+      ({ kind }) => kind === 'modifierFlat' || kind === 'modifierPercent'
+    )
+  )
+}
+
 /**
- * Pipeline de README 7.4 (REQ-71, REQ-102): soma fixa, Pico, fator percentual
- * acumulado e piso zero, com arredondamento para baixo só no fim.
+ * Pipeline de README 7.4 (REQ-71, REQ-102) separado por origem (D-166 c):
+ * o valor final e a composição saem das mesmas parcelas. Sem `statusLabel`,
+ * só acumula (caminho quente do combate e da simulação).
  */
-export function effectiveModifiers({
-  modifiers,
-  peak,
-  equipment,
-  mountCard = null,
-  equipmentStates,
-  refineBonusPercent = 0,
-  statuses = [],
-  abilityOwner,
-  combat,
-}: TEffectiveModifiersInput): Record<TModifier, number> {
+function compose(
+  {
+    peak,
+    equipment,
+    mountCard = null,
+    equipmentStates,
+    refineBonusPercent = 0,
+    statuses = [],
+    abilityOwner,
+    combat,
+  }: TEffectiveModifiersInput,
+  statusLabel?: (sourceCardId: string) => string
+) {
+  const fixed = zeros()
+  const percent = zeros()
+  const sources: TSource[] | null = statusLabel ? [] : null
+  let current: Record<TModifier, number> | null = null
+  const open = (label: () => string) => {
+    if (!sources) return
+    current = zeros()
+    sources.push({ label, cents: current })
+  }
+  const addFixed = (modifier: TModifier, cents: number) => {
+    fixed[modifier] += cents
+    if (current) current[modifier] += cents
+  }
+  const addActivations = (activations: TEffect['activation']) => {
+    for (const activation of activations) {
+      if (activation.kind === 'modifierFlat') {
+        for (const change of activation.changes)
+          addFixed(change.modifier, change.amount * 100)
+      }
+      if (activation.kind === 'modifierPercent') {
+        for (const change of activation.changes)
+          percent[change.modifier] += change.percent
+      }
+    }
+  }
+
   const standing = equipment.filter(
     (card) =>
       equipmentWorks(card, peak) &&
@@ -113,87 +187,145 @@ export function effectiveModifiers({
   const working = standing.map((card) =>
     applyEquipmentState(card, equipmentStates?.[card.slot], refineBonusPercent)
   )
-  const equipmentBonuses = working.flatMap((card) => card.modifiers)
-  const sources: readonly { effects: TEquipmentCard['effects'] }[] = [
-    ...working,
-    ...(mountCard ? [mountCard] : []),
-  ]
-  const passives = sources.flatMap((card) =>
-    card.effects.filter(
-      (effect) =>
-        effect.trigger === null &&
-        effect.cost.length === 0 &&
-        effect.duration.kind === 'whileSourceActive' &&
-        effect.activation.every(
-          ({ kind }) => kind === 'modifierFlat' || kind === 'modifierPercent'
-        )
-    )
-  )
-  const disabledIds = new Set(
-    equipment.filter((card) => !standing.includes(card)).map(({ id }) => id)
-  )
-  const activeStatuses = statuses.filter(
-    ({ sourceCardId }) => !disabledIds.has(sourceCardId)
-  )
-  const passiveAbilities = abilityOwner
-    ? [
-        ...working.filter((card) =>
-          abilitySourceWorks(card, card.slot, {
-            peak,
-            statuses,
-            ...abilityOwner,
-          })
-        ),
-        ...(mountCard && mountAbilitiesWork(statuses) ? [mountCard] : []),
-      ].flatMap((card) =>
-        card.abilities.flatMap((ability) =>
-          ability.id !== undefined &&
-          ability.form === 'passive' &&
-          abilityMatchesOwner(
+  const bySlot = sources
+    ? [...working].sort(
+        (a, b) =>
+          EQUIPMENT_SLOTS.indexOf(a.slot) - EQUIPMENT_SLOTS.indexOf(b.slot)
+      )
+    : working
+  for (const card of bySlot) {
+    open(() => card.name)
+    for (const entry of card.modifiers)
+      addFixed(entry.modifier, Math.round(entry.value * 100))
+    for (const effect of card.effects)
+      if (isPassiveModifierEffect(effect)) addActivations(effect.activation)
+  }
+  if (mountCard) {
+    open(() => mountCard.name)
+    for (const effect of mountCard.effects)
+      if (isPassiveModifierEffect(effect)) addActivations(effect.activation)
+  }
+
+  if (abilityOwner) {
+    const abilityCards = [
+      ...working.filter((card) =>
+        abilitySourceWorks(card, card.slot, {
+          peak,
+          statuses,
+          ...abilityOwner,
+        })
+      ),
+      ...(mountCard && mountAbilitiesWork(statuses) ? [mountCard] : []),
+    ]
+    for (const card of abilityCards) {
+      for (const ability of card.abilities) {
+        if (
+          ability.id === undefined ||
+          ability.form !== 'passive' ||
+          !abilityMatchesOwner(
             ability,
             abilityOwner.playerClasses,
             Boolean(combat)
           )
-            ? ability.effects.filter(
-                (effect) => effect.trigger === null && !effect.cost.length
-              )
-            : []
         )
-      )
-    : []
-  const activations = [
-    ...passives,
-    ...passiveAbilities,
-    ...activeStatuses,
-  ].flatMap((effect) => effect.activation)
-  const result = {} as Record<TModifier, number>
-  for (const modifier of MODIFIERS) {
-    let fixed = equipmentBonuses
-      .filter((entry) => entry.modifier === modifier)
-      .reduce((sum, entry) => sum + Math.round(entry.value * 100), 0)
-    if (modifier === 'attack') fixed += (combat?.power ?? 0) * 100
-    let percent = -(combat?.exhaustionPenaltyPercent ?? 0)
-    if (modifier === 'accuracy')
-      percent += combat?.projectileAccuracyBonusPercent ?? 0
-    for (const activation of activations) {
-      if (activation.kind === 'modifierFlat') {
-        for (const change of activation.changes) {
-          if (change.modifier === modifier) fixed += change.amount * 100
-        }
-      }
-      if (activation.kind === 'modifierPercent') {
-        for (const change of activation.changes) {
-          if (change.modifier === modifier) percent += change.percent
-        }
+          continue
+        open(() => ability.name)
+        for (const effect of ability.effects)
+          if (effect.trigger === null && !effect.cost.length)
+            addActivations(effect.activation)
       }
     }
+  }
+
+  const disabledIds = new Set(
+    equipment.filter((card) => !standing.includes(card)).map(({ id }) => id)
+  )
+  for (const status of statuses) {
+    if (disabledIds.has(status.sourceCardId)) continue
+    open(() => statusLabel?.(status.sourceCardId) ?? status.sourceCardId)
+    addActivations(status.activation)
+  }
+
+  if (combat?.power) {
+    // Poder do golpe: só existe na resolução do ataque, nunca no PlayerState.
+    open(() => 'Poder')
+    addFixed('attack', combat.power * 100)
+  }
+  for (const modifier of MODIFIERS)
+    percent[modifier] -= combat?.exhaustionPenaltyPercent ?? 0
+  percent.accuracy += combat?.projectileAccuracyBonusPercent ?? 0
+  return { fixed, percent, sources: sources ?? [] }
+}
+
+/**
+ * Pipeline de README 7.4 (REQ-71, REQ-102): soma fixa, Pico, fator percentual
+ * acumulado e piso zero, com arredondamento para baixo só no fim.
+ */
+export function effectiveModifiers(
+  input: TEffectiveModifiersInput
+): Record<TModifier, number> {
+  const { fixed, percent } = compose(input)
+  const result = {} as Record<TModifier, number>
+  for (const modifier of MODIFIERS) {
     // Divisão única evita perder um inteiro por arredondamento intermediário;
     // o fixo vai em centésimos para o refino (decimais) não depender de ponto flutuante.
     const numerator =
-      (modifiers[modifier] * 100 + fixed) *
-      (100 + peak) *
-      Math.max(0, 100 + percent)
+      (input.modifiers[modifier] * 100 + fixed[modifier]) *
+      (100 + input.peak) *
+      Math.max(0, 100 + percent[modifier])
     result[modifier] = Math.floor(Math.max(0, numerator) / 1_000_000)
+  }
+  return result
+}
+
+/**
+ * REQ-204, REQ-205: as parcelas que levam a `effectiveModifiers`, com os
+ * rótulos do CONTRATO (FEAT-34). Parcelas 0 e ×1 omitidas, exceto a base.
+ */
+export function modifierBreakdown({
+  hasPlayerClass,
+  statusSourceName,
+  ...input
+}: TModifierBreakdownInput): Record<TModifier, TModifierComponent[]> {
+  // O Poder do golpe só existe na resolução do ataque, não no PlayerState
+  // (fora dos rótulos do CONTRATO FEAT-34).
+  const combat = input.combat && { ...input.combat, power: undefined }
+  const { percent, sources } = compose(
+    { ...input, combat },
+    (id) => statusSourceName?.(id) ?? id
+  )
+  const result = {} as Record<TModifier, TModifierComponent[]>
+  for (const modifier of MODIFIERS) {
+    const components: TModifierComponent[] = [
+      {
+        label: hasPlayerClass ? 'Base da classe' : 'Valor padrão',
+        operation: 'add',
+        amount: input.modifiers[modifier],
+      },
+    ]
+    for (const source of sources) {
+      const cents = source.cents[modifier]
+      if (cents !== 0)
+        components.push({
+          label: source.label(),
+          operation: 'add',
+          amount: Math.round(cents) / 100,
+        })
+    }
+    if (input.peak !== 0)
+      components.push({
+        label: 'Pico',
+        operation: 'multiply',
+        amount: (100 + input.peak) / 100,
+      })
+    const factor = Math.max(0, 100 + percent[modifier])
+    if (factor !== 100)
+      components.push({
+        label: 'Percentuais',
+        operation: 'multiply',
+        amount: factor / 100,
+      })
+    result[modifier] = components
   }
   return result
 }
