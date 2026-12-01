@@ -1,6 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
 
-> **Versão:** 1.25 · **Data:** 2026-12-01
+> **Versão:** 1.27 · **Data:** 2026-12-01
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -86,7 +86,7 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | FEAT-22 | Recrutar ajudantes e combate em grupo | 19.5 | validado | validado |
 | FEAT-23 | Negociação ([CONTRATO v1.27](CONTRATO.md#feat-23--negociação--validado)) | 23 | validado | validado |
 | FEAT-24 | Métricas da IA no laboratório ([CONTRATO v1.33](CONTRATO.md#feat-24--métricas-da-ia-no-laboratório--validado)) | II.6, II.7 | validado | validado |
-| FEAT-34 | HUD: composição dos modificadores e avatar escolhido numa galeria ([CONTRATO v1.34](CONTRATO.md#feat-34--hud-composição-dos-modificadores-e-avatar--proposto-fe)) | 7.1, 7.4, 28.1 | aguardando outro lado | pendente |
+| FEAT-34 | HUD: composição dos modificadores e avatar escolhido numa galeria ([CONTRATO v1.36](CONTRATO.md#feat-34--hud-composição-dos-modificadores-e-avatar--acordado)) | 7.1, 7.4, 28.1 | aguardando outro lado | a fazer |
 
 #### Pausa obrigatória para teste do autor
 
@@ -255,3 +255,5 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.23 | 2026-11-30 | FEAT-29 (Tauri) adiada por decisão do autor (README B.22): sai do Momento 2 e da pausa, que entrega a versão jogável no navegador. Revisão visual com IA planejada no FE (SPEC-FRONTEND v1.19). |
 | 1.24 | 2026-11-30 | Pausa obrigatória do Momento 2 iniciada: campanha com IA validada no navegador nos dois desfechos (T-128 do FE, backend `8329cab`, CONTRATO v1.33). Desenvolvimento interrompido nos dois repositórios até o teste do autor e a autorização explícita do Momento 3. |
 | 1.25 | 2026-12-01 | FEAT-34 (HUD: composição dos modificadores e avatar) criada no Momento 2, ajuste do teste do autor na pausa; contrato proposto pelo FE (CONTRATO v1.34). |
+| 1.26 | 2026-12-01 | FEAT-34 `acordado` (CONTRATO v1.36): ajustes do BE na v1.35 aceitos pelo FE. T-142 do FE liberada com MSW; BE implementa. |
+| 1.27 | 2026-12-01 | FEAT-34 FE `aguardando outro lado`: T-142 pronta com MSW; falta validar contra o backend real (T-143). |

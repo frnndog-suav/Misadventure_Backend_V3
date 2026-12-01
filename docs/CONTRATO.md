@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.35 · **Data:** 2026-12-01
+> **Versão do contrato:** 1.36 · **Data:** 2026-12-01
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -4317,7 +4317,7 @@ Conteúdo de teste do backend (`fixture`), laboratório ligado e configuração 
 - Quando o corpo tem `"dimensionCardId": "fixture.nope"` (demais campos válidos), então `404` com `{ "error": { "code": "CARD_NOT_FOUND", "message": "Carta não encontrada." } }`.
 - Dado o laboratório desligado, quando `POST /lab/ai-simulations`, então `404 NOT_FOUND`.
 
-### FEAT-34 — HUD: composição dos modificadores e avatar — `proposto (BE)`
+### FEAT-34 — HUD: composição dos modificadores e avatar — `acordado`
 
 Origem: HUD da partida (spec FE REQ-151 e REQ-152, D-77 itens 7 e 8; T-141). README 7.1, 7.4 (composição) e 28.1 (criação do grupo). Decisões do autor em 2026-12-01: parcela tipada com rótulo, operação e número; galeria de avatares listada pelo backend.
 
@@ -4568,3 +4568,4 @@ Conteúdo `fixture` (com `avatars.json` de teste) e configuração padrão.
 | 1.33 | 2026-11-30 | FE | FEAT-24 `validado` após a T-123 contra a API real (conteúdo `fixture`, MSW desligado; devlog FE 162). Sem mudança de formato. Tempo: 6 IAs × 100 × 300 em 34,1 s; o cliente não impõe timeout. |
 | 1.34 | 2026-12-01 | FE | FEAT-34 `proposto (FE)` (spec FE T-141): `GET /catalog/avatars` (`AvatarOption`), `avatarId` em `CreatePartyRequest` e `PartyMember`, motivo `unknownAvatar` em `PARTY_INVALID`, `PlayerState.modifierBreakdown` (`ModifierComponent`: rótulo, `add`/`multiply`, número); glossário §2.19. Sem código de erro novo. |
 | 1.35 | 2026-12-01 | BE | FEAT-34 `proposto (BE)`: rótulos e ordem das parcelas definidos (base, equipamentos, habilidades passivas, status, `Pico`, `Percentuais` numa parcela só); `add` com até 2 casas; galeria lida de `CONTENT_DIR/avatars.json`; `avatarId: null` → `notString`; cenários com valores exatos. |
+| 1.36 | 2026-12-01 | FE | FEAT-34 `acordado`: frontend aceita a v1.35 sem mudanças (rótulos, ordem e valores prontos do backend; o frontend só formata o sinal, inclusive `add` com decimais). T-142 liberada com MSW. |
