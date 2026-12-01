@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.35 · **Data:** 2026-12-01
+> **Versão da spec:** 1.36 · **Data:** 2026-12-01
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -1109,3 +1109,4 @@ Contrato já `acordado` (CONTRATO v1.36); nenhuma mudança de contrato prevista.
 | 1.33 | 2026-12-01 | T-129 concluída: porta `AvatarCatalog`, `loadAvatars` (boot falha se malformado), `GET /catalog/avatars`. T-130 é a próxima. |
 | 1.34 | 2026-12-01 | T-130 concluída: `avatarId` no `PartyMember`, validação na criação, save e presenter; save antigo lido com `null`. T-131 é a próxima. |
 | 1.35 | 2026-12-01 | T-131 concluída: `modifierBreakdown` no `PlayerState` dentro e fora de combate, rótulos de status pelo catálogo. T-132 é a próxima. |
+| 1.36 | 2026-12-01 | T-132 em andamento: FEAT-34 `implementado (BE)` (CONTRATO v1.37, ROADMAP v1.28, `/health` em 1.37). A tarefa fecha após o `validado` da T-143 do frontend. |

@@ -161,6 +161,7 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 141 | T-129 | [Galeria de avatares](141-T-129-galeria-de-avatares.md) | aguardando revisão |
 | 142 | T-130 | [Avatar no grupo](142-T-130-avatar-no-grupo.md) | aguardando revisão |
 | 143 | T-131 | [`modifierBreakdown` no HTTP](143-T-131-modifier-breakdown-http.md) | aguardando revisão |
+| 144 | T-132 | [Validação integrada da FEAT-34](144-T-132-validacao-integrada.md) | aguardando frontend |
 
 ## Como replicar
 1. `CLAUDE.md` com a constituição (domínio puro, determinístico, hexagonal; contrato primeiro; AVISO DE FRONTEND; instruções do README III.1).
