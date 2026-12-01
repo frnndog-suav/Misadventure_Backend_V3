@@ -1,6 +1,6 @@
 # 145 — T-144: contrato da FEAT-35
 
-- **ID** — T-144 · **Data** — 2026-12-01 · **Status** — aguardando frontend (`acordado`) · **Contrato** — v1.38 → v1.39 · **Spec** — v1.37 → v1.38
+- **ID** — T-144 · **Data** — 2026-12-01 · **Status** — concluída · **Contrato** — v1.38 → v1.41 · **Roadmap** — v1.30 → v1.32 · **Spec** — v1.37 → v1.39
 
 ## Objetivo
 Propor ao frontend a seção FEAT-35 (imagens do conteúdo) no CONTRATO, com a situação `proposto (BE)`.
@@ -28,3 +28,9 @@ AVISO DE FRONTEND — FEAT-35 (CONTRATO v1.39, `proposto (BE)`). A T-145 começa
 
 ## Commit sugerido
 `docs/t-144 feat-35 contract proposed (be)`
+
+## Retorno do frontend (2026-12-01)
+- A v1.40 do FE fez dois pedidos: um limite e o erro `413 IMPORT_TOO_LARGE` no import, e o glossário §2.19 alinhado à §2.20. Os dois foram aceitos.
+- O BE definiu o limite em 50 MB, só na rota do import, com a mensagem "O arquivo de importação passa de 50 MB." (D-173).
+- FEAT-35 `acordado` (CONTRATO v1.41, ROADMAP v1.32). A T-144 está `[x]`.
+- Commit sugerido: `docs/t-144 feat-35 contract agreed`

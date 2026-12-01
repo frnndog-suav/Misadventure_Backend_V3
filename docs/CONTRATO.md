@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.39 · **Data:** 2026-12-01
+> **Versão do contrato:** 1.41 · **Data:** 2026-12-01
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -326,7 +326,7 @@ Base dos nomes no código dos dois lados e dos termos com destaque e tooltip (RE
 | Termo | Identificador | Observação |
 |---|---|---|
 | Composição do modificador | `PlayerState.modifierBreakdown` | parcelas `ModifierComponent` (`label`, `operation`, `amount`) |
-| Avatar | `avatarId` / `AvatarOption` | imagem do autor no frontend, pelo id |
+| Avatar | `avatarId` / `AvatarOption` | imagem pela `imageUrl` do backend (FEAT-35); sem ela, o substituto do frontend |
 
 ### 2.20 Imagens do conteúdo (README 27, II.6) — FEAT-35
 
@@ -4407,7 +4407,7 @@ Conteúdo `fixture` (com `avatars.json` de teste) e configuração padrão.
 - Save gravado antes desta versão → aberto com `avatarId: null` e `modifierBreakdown` preenchido.
 
 
-### FEAT-35 — Imagens do conteúdo — `proposto (BE)`
+### FEAT-35 — Imagens do conteúdo — `acordado`
 
 Origem: SPEC-BACKEND v1.37 (REQ-206 a REQ-211, D-167 a D-172; T-144). README 27, II.4, II.6. Decisão do autor em 2026-12-01: servidor de imagens local (`nginx`) no compose do backend; o backend grava, o `nginx` serve. Nada muda nas regras do jogo.
 
@@ -4429,8 +4429,11 @@ Origem: SPEC-BACKEND v1.37 (REQ-206 a REQ-211, D-167 a D-172; T-144). README 27,
 | PUT | `/lab/content/avatars/:avatarId` | `AvatarInput` | `200` `AvatarOption` | `400` `CONTENT_INVALID`, `404` `AVATAR_NOT_FOUND`, `409` `CONTENT_ID_TAKEN`, `409` `CONTENT_IN_USE` |
 | DELETE | `/lab/content/avatars/:avatarId` | — | `204` | `404` `AVATAR_NOT_FOUND`, `409` `CONTENT_IN_USE` |
 | GET | `/catalog/avatars` | — | `200` `AvatarOption[]` (agora com `assetId` e `imageUrl`) | — |
+| POST | `/lab/content/import` (FEAT-31) | `CollectionExport` v1 ou v2 | `201` `ImportResult` | os da FEAT-31 e (v1.40) `413` `IMPORT_TOO_LARGE` |
 
 As rotas da FEAT-04 e da FEAT-31 que devolvem `Card` passam a trazer `artAssetId` e `imageUrl`; `GET .../export` e `POST /lab/content/import` usam o `CollectionExport` abaixo.
+
+**Tamanho do import (v1.40, pedido do FE; v1.41, BE):** o corpo do `POST /lab/content/import` aceita até **50 MB** (cerca de 18 imagens de 2 MB em base64, mais as cartas). Acima disso, `413` no formato de §1.4 com `code: "IMPORT_TOO_LARGE"` e mensagem "O arquivo de importação passa de 50 MB.", sem gravar nada. As demais rotas JSON continuam com o limite atual do backend.
 
 #### Tipos
 
@@ -4508,7 +4511,7 @@ Regras do formato (o frontend não calcula):
 - Import v2: cada `assets.N` precisa ter `id` igual ao SHA-256 do conteúdo + extensão do tipo, tipo aceito e até 2 MB; senão `CONTENT_INVALID` com path `assets.N`, "Imagem inválida ou corrompida.". Assets que já existem não são regravados. Toda carta do arquivo com `artAssetId` precisa ter o asset no arquivo ou já no servidor. Tudo ou nada: com erro, nada é gravado.
 - `GET /catalog/avatars` e `GET /lab/content/avatars` devolvem a mesma lista (`CONTENT_DIR/avatars.json`).
 
-Mensagens (`message` do §1.4): `ASSET_INVALID` "Envie uma imagem PNG, JPEG ou WebP."; `ASSET_TOO_LARGE` "A imagem passa de 2 MB."; `ASSET_NOT_FOUND` "Imagem não encontrada."; `AVATAR_NOT_FOUND` "Avatar não encontrado."; `CONTENT_REFERENCED` nas rotas de assets "Esta imagem é usada por uma carta ou avatar e não pode ser apagada."; `CONTENT_IN_USE` como na FEAT-31. Textos novos de `fields[].message` no editor de avatares: `id` inválido "Use só letras minúsculas, números e hífens."; `name` vazio "Informe o nome."; `assetId` inexistente "Imagem não encontrada."; `id` repetido (`CONTENT_ID_TAKEN`) "Já existe um avatar com este identificador.".
+Mensagens (`message` do §1.4): `ASSET_INVALID` "Envie uma imagem PNG, JPEG ou WebP."; `ASSET_TOO_LARGE` "A imagem passa de 2 MB."; `ASSET_NOT_FOUND` "Imagem não encontrada."; `AVATAR_NOT_FOUND` "Avatar não encontrado."; `IMPORT_TOO_LARGE` "O arquivo de importação passa de 50 MB."; `CONTENT_REFERENCED` nas rotas de assets "Esta imagem é usada por uma carta ou avatar e não pode ser apagada."; `CONTENT_IN_USE` como na FEAT-31. Textos novos de `fields[].message` no editor de avatares: `id` inválido "Use só letras minúsculas, números e hífens."; `name` vazio "Informe o nome."; `assetId` inexistente "Imagem não encontrada."; `id` repetido (`CONTENT_ID_TAKEN`) "Já existe um avatar com este identificador.".
 
 #### Cenários de validação
 
@@ -4526,6 +4529,7 @@ Conteúdo `fixture` num `CONTENT_DIR` temporário (cópia de `test/fixtures/cont
 - Dado um grupo criado com `"avatarId": "lia"`, então `DELETE /lab/content/avatars/lia` → `409` `CONTENT_IN_USE`; `PUT /lab/content/avatars/lia` com `"id": "lia-nova"` → `409` `CONTENT_IN_USE`; com o mesmo `id` e `"name": "Lia Nova"` → `200`; `DELETE /lab/content/assets/<red>` → `409` `CONTENT_IN_USE`; `DELETE /lab/content/avatars/nope` → `404` com `{ "error": { "code": "AVATAR_NOT_FOUND", "message": "Avatar não encontrado." } }`.
 - Dado `fixture.blade-of-dusk` com `<red>`, quando `GET /lab/content/collections/fixture/export`, então `200` com `formatVersion: 2` e `assets = [{ "id": "<red>", "contentType": "image/png", "base64": "<conteúdo de red-4x2.png em base64>" }]`.
 - Dado esse export, num `CONTENT_DIR` sem `<red>`, quando `POST /lab/content/import?replace=true`, então `201`, `<red>` aparece em `GET /lab/content/assets` e a carta volta com `imageUrl`; com `assets.0.base64` alterado → `400` `CONTENT_INVALID` com `fields` contendo `{ "path": "assets.0", "message": "Imagem inválida ou corrompida." }` e nada gravado (nem a coleção nem a imagem). Um export `formatVersion: 1` antigo continua sendo importado (`201`).
+- (v1.40) Quando `POST /lab/content/import` com um corpo acima de 50 MB, então `413` com `{ "error": { "code": "IMPORT_TOO_LARGE", "message": "O arquivo de importação passa de 50 MB." } }`; `GET /lab/content/collections` e `GET /lab/content/assets` não mudam.
 - Dado o laboratório desligado, quando `GET /lab/content/assets` ou `GET /lab/content/avatars`, então `404` `NOT_FOUND`.
 
 ## 4. Códigos de erro
@@ -4561,6 +4565,7 @@ Conteúdo `fixture` num `CONTENT_DIR` temporário (cópia de `test/fixtures/cont
 | `ASSET_TOO_LARGE` | Upload acima de 2 MB (413). | FEAT-35 |
 | `ASSET_NOT_FOUND` | Imagem inexistente (404). | FEAT-35 |
 | `AVATAR_NOT_FOUND` | Avatar inexistente no editor (404). | FEAT-35 |
+| `IMPORT_TOO_LARGE` | Corpo do import acima de 50 MB (413). Nada é gravado. | FEAT-35 |
 
 ## 5. Histórico
 
@@ -4705,3 +4710,5 @@ Conteúdo `fixture` num `CONTENT_DIR` temporário (cópia de `test/fixtures/cont
 | 1.37 | 2026-12-01 | BE | FEAT-34 `implementado (BE)` (SPEC-BACKEND T-128 a T-131). Cenários cobertos pelos e2e `list-avatars`, `create-party`, `get-party` e `take-party-action` (`index.breakdown`, `index.combat`), 64 testes com `CONTENT_DIR=test/fixtures/content`. Sem mudança de formato. Galeria de teste: `test-avatar-a`, `test-avatar-b`; `content/base` não tem `avatars.json` (galeria vazia). |
 | 1.38 | 2026-12-01 | FE | FEAT-34 `validado` (T-143): os cenários da seção passaram com chamadas HTTP contra o backend real (`http://localhost:3333`, `CONTENT_DIR=test/fixtures/content`, health 1.37), e a galeria, a criação com avatar e o popover dos modificadores (Ataque 6, Defesa 19) passaram na tela com o MSW desligado. Sem mudança de formato. |
 | 1.39 | 2026-12-01 | BE | FEAT-35 `proposto (BE)` (SPEC-BACKEND T-144): `Asset` e rotas `/lab/content/assets` (upload multipart, lista, exclusão), `artAssetId`/`imageUrl` em todas as cartas, `CardInput` sem `imageUrl`, `AvatarOption` com `assetId`/`imageUrl`, editor de avatares `/lab/content/avatars`, `CollectionExport` v2 com `assets` em base64 (import aceita 1 e 2); códigos `ASSET_INVALID`, `ASSET_TOO_LARGE`, `ASSET_NOT_FOUND`, `AVATAR_NOT_FOUND`; glossário §2.20. |
+| 1.40 | 2026-12-01 | FE | FEAT-35 → `proposto (FE)`, dois pedidos: (1) limite do corpo do `POST /lab/content/import` definido pelo backend, com `413` `IMPORT_TOO_LARGE` e mensagem pt-BR pronta (o import v2 traz imagens em base64); cenário novo; (2) glossário §2.19 alinhado à §2.20 (avatar pela `imageUrl` do backend). O resto da proposta aceito sem mudanças. |
+| 1.41 | 2026-12-01 | BE | FEAT-35 `acordado`: pedidos da v1.40 aceitos. Limite do corpo do import: 50 MB; mensagem de `IMPORT_TOO_LARGE`: "O arquivo de importação passa de 50 MB.". Cenário com o valor exato. |

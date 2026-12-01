@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.38 · **Data:** 2026-12-01
+> **Versão da spec:** 1.39 · **Data:** 2026-12-01
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -537,7 +537,7 @@ Planejamento de 2026-12-01, autorizado pelo autor com prioridade total durante a
 - **REQ-207 — Listar e excluir assets.** `GET /lab/content/assets` → `200` com todos, em ordem de `id`. `DELETE /lab/content/assets/:assetId` → `204` e o arquivo some do armazenamento; inexistente → `404 ASSET_NOT_FOUND`; asset citado por carta ou avatar → `409 CONTENT_REFERENCED`; citado por algo usado num save (avatar de membro, arte de carta em uso) → `409 CONTENT_IN_USE`, que vem antes (ordem da FEAT-31).
 - **REQ-208 — Arte das cartas.** Dado `CardInput` de qualquer tipo, quando trouxer `artAssetId` (`string | null`; ausente = `null` em conteúdo legado), então o editor valida que o asset existe (`CONTENT_INVALID`, path `artAssetId`) ao salvar, publicar e importar. Catálogo e editor devolvem a carta com `imageUrl` = `PUBLIC_ASSETS_URL` + `/` + `artAssetId`, ou `null`. O frontend nunca monta a URL (CONTRATO §1.3).
 - **REQ-209 — Avatares geridos pelo editor.** Dado o laboratório ligado, quando `POST`/`PUT`/`DELETE /lab/content/avatars[/:avatarId]` com `{ id, name, assetId }`, então a galeria é gravada em `CONTENT_DIR/avatars.json` (mesmo arquivo da REQ-201, agora com `assetId`). `GET /catalog/avatars` passa a trazer `imageUrl`. Avatar escolhido por algum save não pode ser excluído (`409 CONTENT_IN_USE`) nem ter o `id` trocado. Arquivo legado sem `assetId` → `imageUrl: null`. `GET /lab/content/avatars` devolve a mesma lista; avatar inexistente → `404 AVATAR_NOT_FOUND` (D-173).
-- **REQ-210 — Export e import com imagens.** Dado uma coleção com cartas que citam assets, quando `GET .../export`, então `formatVersion: 2` com `assets: { id, contentType, base64 }[]` dos assets citados. O import aceita os formatos 1 e 2, confere o hash de cada asset (`CONTENT_INVALID`, path `assets.N`), grava os que faltam e é tudo ou nada.
+- **REQ-210 — Export e import com imagens.** Dado uma coleção com cartas que citam assets, quando `GET .../export`, então `formatVersion: 2` com `assets: { id, contentType, base64 }[]` dos assets citados. O import aceita os formatos 1 e 2, confere o hash de cada asset (`CONTENT_INVALID`, path `assets.N`), grava os que faltam e é tudo ou nada. Corpo acima de 50 MB → `413 IMPORT_TOO_LARGE`, nada gravado (D-173).
 - **REQ-211 — Servidor de imagens.** Dado `docker compose up`, então um container `nginx` serve, só leitura, a pasta de assets em `http://localhost:8080/assets/<id>` com `Cache-Control: public, max-age=31536000, immutable`. `PUBLIC_ASSETS_URL` (padrão `http://localhost:8080/assets`) é validado no env. O backend nunca serve a pasta.
 
 ## Decisões
@@ -748,7 +748,7 @@ Planejamento de 2026-12-01, autorizado pelo autor com prioridade total durante a
 - **D-169 — Arquivos no git.** `content/assets/` fica versionado (arte do autor, leve no estilo PSX). Os e2e usam um `CONTENT_DIR` temporário por execução, nunca a pasta real.
 - **D-170 — Sem processamento.** O arquivo é aceito como veio (PNG, JPEG, WebP; máx. 2 MB; SVG recusado por poder conter script). Conversão e miniaturas (lib `sharp`) ficam fora até o autor pedir.
 - **D-171 — Upload multipart.** `FileInterceptor` do `@nestjs/platform-express` com `multer` (já instalado como dependência dele), em memória e com o limite de 2 MB no próprio multer. `@types/multer` é dependência de desenvolvimento nova: **pedir autorização na T-146**; recusada → tipar o arquivo localmente.
-- **D-173 — Contrato da FEAT-35 (aprovado pelo autor, 2026-12-01, T-144).** Código novo `AVATAR_NOT_FOUND` (404) no editor de avatares (`NOT_FOUND` fica só para rota inexistente); `GET /lab/content/avatars` no editor, igual a `/catalog/avatars`; `CONTENT_REFERENCED` nas rotas de assets com mensagem própria ("Esta imagem é usada por uma carta ou avatar e não pode ser apagada."). Formatos: CONTRATO v1.39, seção FEAT-35.
+- **D-173 — Contrato da FEAT-35 (aprovado pelo autor, 2026-12-01, T-144).** Código novo `AVATAR_NOT_FOUND` (404) no editor de avatares (`NOT_FOUND` fica só para rota inexistente); `GET /lab/content/avatars` no editor, igual a `/catalog/avatars`; `CONTENT_REFERENCED` nas rotas de assets com mensagem própria ("Esta imagem é usada por uma carta ou avatar e não pode ser apagada."). Limite do corpo do import: 50 MB, só nessa rota (pedido do FE, v1.40), `413 IMPORT_TOO_LARGE` "O arquivo de importação passa de 50 MB.". Formatos: CONTRATO v1.41, seção FEAT-35.
 - **D-172 — Fora do escopo.** Imagem própria para inimigos impressos, ícones de classe e capa de coleção (entram depois pelo mesmo padrão, se o autor pedir); limpeza automática de órfãos; trocar o avatar depois da criação; adaptador de nuvem.
 
 ## 4. Tarefas
@@ -988,7 +988,7 @@ Contrato já `acordado` (CONTRATO v1.36); nenhuma mudança de contrato prevista.
 
 Prioridade total (autor, 2026-12-01). O contrato vem antes de qualquer código.
 
-- [ ] **T-144 — Contrato da FEAT-35.** *(proposto (BE) no CONTRATO v1.39; aguarda o `acordado` do frontend.)* Propor a seção pelo `/contrato FEAT-35` (`proposto (BE)`): `Asset`, `imageUrl` nas cartas e em `AvatarOption`, `artAssetId` em `CardInput`, rotas `/lab/content/assets` e `/lab/content/avatars`, `CollectionExport` v2, códigos `ASSET_INVALID`, `ASSET_TOO_LARGE`, `ASSET_NOT_FOUND`, glossário §2.20 e cenários. AVISO DE FRONTEND; espera o acordo.
+- [x] **T-144 — Contrato da FEAT-35.** *(acordado no CONTRATO v1.41.)* Propor a seção pelo `/contrato FEAT-35` (`proposto (BE)`): `Asset`, `imageUrl` nas cartas e em `AvatarOption`, `artAssetId` em `CardInput`, rotas `/lab/content/assets` e `/lab/content/avatars`, `CollectionExport` v2, códigos `ASSET_INVALID`, `ASSET_TOO_LARGE`, `ASSET_NOT_FOUND`, glossário §2.20 e cenários. AVISO DE FRONTEND; espera o acordo.
 - [ ] **T-145 — Domínio dos assets (REQ-206, REQ-207, D-168).** Porta `AssetStorage`, porta do catálogo de assets, leitura de cabeçalho (tipo e dimensões), hash, casos de uso de upload, listagem e exclusão (com `CONTENT_REFERENCED`/`CONTENT_IN_USE`), erros de domínio. Unitários com fake em memória.
 - [ ] **T-146 — Infra e servidor de imagens (REQ-206, REQ-207, REQ-211, D-167, D-169 a D-171).** Adaptador de disco, `assets.json`, `PUBLIC_ASSETS_URL` no env, controller multipart, serviço `nginx` no compose com `nginx.conf` (cache e só leitura), e2e Supertest com `CONTENT_DIR` temporário. Pedir autorização de `@types/multer`. **Verificação:** e2e; o autor sobe o compose e confere `curl -I` de uma imagem.
 - [ ] **T-147 — Arte das cartas (REQ-208).** `artAssetId` no schema das cartas, validador (`validate:content`), editor, integridade e `imageUrl` nos presenters do catálogo e do editor. Unitários e e2e.
@@ -1142,3 +1142,4 @@ Prioridade total (autor, 2026-12-01). O contrato vem antes de qualquer código.
 | 1.36 | 2026-12-01 | T-132 em andamento: FEAT-34 `implementado (BE)` (CONTRATO v1.37, ROADMAP v1.28, `/health` em 1.37). A tarefa fecha após o `validado` da T-143 do frontend. |
 | 1.37 | 2026-12-01 | Planejamento da FEAT-35 (imagens do conteúdo, prioridade total): REQ-206 a REQ-211, D-167 a D-172, T-144 a T-150. Inclui o fechamento da T-132 (FEAT-34 `validado`, CONTRATO v1.38, ROADMAP v1.29). Próxima: T-144 (contrato). |
 | 1.38 | 2026-12-01 | T-144: FEAT-35 `proposto (BE)` (CONTRATO v1.39). D-173 (`AVATAR_NOT_FOUND`, `GET /lab/content/avatars`, mensagem de `CONTENT_REFERENCED` para imagens); REQ-209 ajustado. Aguarda o frontend. |
+| 1.39 | 2026-12-01 | T-144 concluída: FEAT-35 `acordado` (CONTRATO v1.41, ROADMAP v1.32). REQ-210 e D-173 com o limite de 50 MB do import (`IMPORT_TOO_LARGE`). Próxima: T-145. |

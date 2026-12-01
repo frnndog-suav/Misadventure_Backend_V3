@@ -1,6 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
 
-> **Versão:** 1.30 · **Data:** 2026-12-01
+> **Versão:** 1.32 · **Data:** 2026-12-01
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -261,3 +261,5 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.28 | 2026-12-01 | FEAT-34: lado backend `pronto` (CONTRATO v1.37 `implementado (BE)`); aguarda a validação do frontend (T-143). |
 | 1.29 | 2026-12-01 | FEAT-34 `validado` nos dois lados (T-143 contra a API real, MSW desligado; CONTRATO v1.38). |
 | 1.30 | 2026-12-01 | FEAT-35 (imagens do conteúdo) criada no Momento 2 com prioridade total, por decisão do autor durante a pausa; planejada no BE (SPEC-BACKEND v1.37, T-144 a T-150). Contrato a propor pelo BE. |
+| 1.31 | 2026-12-01 | FEAT-35: FE pede mudanças na seção (CONTRATO v1.40, `proposto (FE)`: limite e erro `IMPORT_TOO_LARGE` no import; glossário §2.19); FE `aguardando outro lado`. |
+| 1.32 | 2026-12-01 | FEAT-35 `acordado` (CONTRATO v1.41: limite de 50 MB no import). FE e BE `a fazer`; T-145 do BE liberada. |
