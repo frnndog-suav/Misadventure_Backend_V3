@@ -1,11 +1,13 @@
 import { Global, Module } from '@nestjs/common'
 
+import { AvatarCatalog } from '@/domain/catalog/application/repositories/avatar-catalog'
 import { CardCatalog } from '@/domain/catalog/application/repositories/card-catalog'
 import { CardInputParser } from '@/domain/catalog/application/repositories/card-input-parser'
 import { ClassInputParser } from '@/domain/catalog/application/repositories/class-input-parser'
 import { ContentStore } from '@/domain/catalog/application/repositories/content-store'
 
 import { EnvService } from '../env/env.service'
+import { FileAvatarCatalog, loadAvatars } from './file-avatar-catalog'
 import { FileContentStore } from './file-content-store'
 import { InvalidContentError, loadContent } from './load-content'
 import { ZodCardInputParser } from './zod-card-input-parser'
@@ -29,11 +31,26 @@ import { ZodClassInputParser } from './zod-class-input-parser'
         return new FileContentStore(root, result.content)
       },
     },
+    {
+      provide: AvatarCatalog,
+      inject: [EnvService],
+      useFactory: async (env: EnvService): Promise<FileAvatarCatalog> => {
+        const result = await loadAvatars(env.get('CONTENT_DIR'))
+        if (!result.ok) throw new InvalidContentError(result.problems)
+        return new FileAvatarCatalog(result.avatars)
+      },
+    },
     { provide: CardCatalog, useExisting: FileContentStore },
     { provide: ContentStore, useExisting: FileContentStore },
     { provide: CardInputParser, useClass: ZodCardInputParser },
     { provide: ClassInputParser, useClass: ZodClassInputParser },
   ],
-  exports: [CardCatalog, ContentStore, CardInputParser, ClassInputParser],
+  exports: [
+    CardCatalog,
+    AvatarCatalog,
+    ContentStore,
+    CardInputParser,
+    ClassInputParser,
+  ],
 })
 export class ContentModule {}

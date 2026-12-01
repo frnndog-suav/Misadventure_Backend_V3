@@ -22,6 +22,7 @@ import {
   classFileSchema,
   collectionFileSchema,
 } from './card-schemas'
+import { AVATARS_FILE } from './file-avatar-catalog'
 import { catalogIssueMessage, contentIssueMessage } from './content-messages'
 
 /**
@@ -88,7 +89,8 @@ export async function loadContent(
     collectionDirs = []
     for (const entry of await sortedEntries(path)) {
       if (entry.isDirectory()) collectionDirs.push(join(path, entry.name))
-      else {
+      else if (entry.name !== AVATARS_FILE) {
+        // `avatars.json` é a galeria (REQ-201), lida por `loadAvatars`.
         problems.push(
           problem(
             join(path, entry.name),
