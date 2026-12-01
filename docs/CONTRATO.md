@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.38 · **Data:** 2026-12-01
+> **Versão do contrato:** 1.39 · **Data:** 2026-12-01
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -327,6 +327,14 @@ Base dos nomes no código dos dois lados e dos termos com destaque e tooltip (RE
 |---|---|---|
 | Composição do modificador | `PlayerState.modifierBreakdown` | parcelas `ModifierComponent` (`label`, `operation`, `amount`) |
 | Avatar | `avatarId` / `AvatarOption` | imagem do autor no frontend, pelo id |
+
+### 2.20 Imagens do conteúdo (README 27, II.6) — FEAT-35
+
+| Termo | Identificador | Observação |
+|---|---|---|
+| Imagem | `Asset` / `assetId` | id = SHA-256 do conteúdo + extensão; rotas `/lab/content/assets` |
+| Arte da carta | `artAssetId` / `imageUrl` | `imageUrl` sempre pronta do backend |
+| Servidor de imagens | `PUBLIC_ASSETS_URL` | `nginx` fora do backend |
 
 ## 3. Features
 
@@ -4399,6 +4407,127 @@ Conteúdo `fixture` (com `avatars.json` de teste) e configuração padrão.
 - Save gravado antes desta versão → aberto com `avatarId: null` e `modifierBreakdown` preenchido.
 
 
+### FEAT-35 — Imagens do conteúdo — `proposto (BE)`
+
+Origem: SPEC-BACKEND v1.37 (REQ-206 a REQ-211, D-167 a D-172; T-144). README 27, II.4, II.6. Decisão do autor em 2026-12-01: servidor de imagens local (`nginx`) no compose do backend; o backend grava, o `nginx` serve. Nada muda nas regras do jogo.
+
+**Altera:** FEAT-04 (`Card` ganha `artAssetId` e `imageUrl`), FEAT-31 (`CardInput`, `CollectionExport` v2, rotas novas em `/lab/content`), FEAT-34 (`AvatarOption` ganha `assetId` e `imageUrl`; a galeria passa a ser editada no laboratório). Conteúdo de antes desta versão é lido com `artAssetId: null` / `imageUrl: null`.
+
+**Acesso:** as rotas `/lab/content/assets` e `/lab/content/avatars` seguem a FEAT-31: só existem com o laboratório ligado; desligado, `404` `NOT_FOUND`. `GET /catalog/avatars` e as imagens não dependem do laboratório.
+
+**Imagens:** servidas fora do backend, pela `imageUrl` (padrão local `http://localhost:8080/assets/<id>`), com `Cache-Control: public, max-age=31536000, immutable` (o `id` é o hash do conteúdo, então o arquivo de um `id` nunca muda). O frontend usa `imageUrl` como vem e **nunca monta a URL** (§1.3); `null` → o frontend mostra o substituto dele.
+
+#### Endpoints
+
+| Método | Rota | Pedido | Resposta | Erros |
+|---|---|---|---|---|
+| POST | `/lab/content/assets` | `multipart/form-data`, campo `file` (PNG, JPEG ou WebP; até 2 MB) | `201` `Asset` | `400` `ASSET_INVALID`, `413` `ASSET_TOO_LARGE` |
+| GET | `/lab/content/assets` | — | `200` `Asset[]` (ordem de `id`) | — |
+| DELETE | `/lab/content/assets/:assetId` | — | `204` | `404` `ASSET_NOT_FOUND`, `409` `CONTENT_IN_USE`, `409` `CONTENT_REFERENCED` |
+| GET | `/lab/content/avatars` | — | `200` `AvatarOption[]` (ordem da galeria) | — |
+| POST | `/lab/content/avatars` | `AvatarInput` | `201` `AvatarOption` (entra no fim da galeria) | `400` `CONTENT_INVALID`, `409` `CONTENT_ID_TAKEN` |
+| PUT | `/lab/content/avatars/:avatarId` | `AvatarInput` | `200` `AvatarOption` | `400` `CONTENT_INVALID`, `404` `AVATAR_NOT_FOUND`, `409` `CONTENT_ID_TAKEN`, `409` `CONTENT_IN_USE` |
+| DELETE | `/lab/content/avatars/:avatarId` | — | `204` | `404` `AVATAR_NOT_FOUND`, `409` `CONTENT_IN_USE` |
+| GET | `/catalog/avatars` | — | `200` `AvatarOption[]` (agora com `assetId` e `imageUrl`) | — |
+
+As rotas da FEAT-04 e da FEAT-31 que devolvem `Card` passam a trazer `artAssetId` e `imageUrl`; `GET .../export` e `POST /lab/content/import` usam o `CollectionExport` abaixo.
+
+#### Tipos
+
+```ts
+/** FEAT-35. Uma imagem guardada pelo backend. */
+interface Asset {
+  /** SHA-256 do conteúdo em hexadecimal minúsculo + extensão ("….png", "….jpg", "….webp"). Mesmo arquivo → mesmo id. */
+  id: string
+  /** URL pública pronta (PUBLIC_ASSETS_URL + "/" + id). */
+  url: string
+  contentType: 'image/png' | 'image/jpeg' | 'image/webp'
+  /** Tamanho em bytes. */
+  bytes: number
+  /** Dimensões em pixels, lidas do cabeçalho do arquivo. */
+  width: number
+  height: number
+}
+
+// Todas as variantes de Card (FEAT-04, FEAT-06, FEAT-18) ganham:
+interface CardArt {
+  /** FEAT-35. Id de um `Asset`, ou `null` sem arte. */
+  artAssetId: string | null
+  /** FEAT-35. URL pronta da arte, ou `null`. Só na resposta; o backend monta. */
+  imageUrl: string | null
+}
+
+/** Substitui o da FEAT-31: `imageUrl` não é enviado; `artAssetId` é opcional (ausente = null). */
+type CardInput = DistributiveOmit<Card, 'id' | 'collectionId' | 'artAssetId' | 'imageUrl'> & {
+  slug: string
+  artAssetId?: string | null
+}
+
+/** Substitui o da FEAT-34. */
+interface AvatarOption {
+  id: string
+  /** Nome acessível em pt-BR. */
+  name: string
+  /** FEAT-35. `null` só em galeria legada sem `assetId`. */
+  assetId: string | null
+  /** FEAT-35. URL pronta, ou `null`. */
+  imageUrl: string | null
+}
+
+/** FEAT-35. Corpo de POST e PUT /lab/content/avatars. */
+interface AvatarInput {
+  /** Letras minúsculas, números e hífens. No PUT, um `id` diferente do da rota renomeia (proibido se o avatar é usado por algum save). */
+  id: string
+  name: string
+  /** Precisa existir em GET /lab/content/assets. */
+  assetId: string
+}
+
+/** Substitui o da FEAT-31. O export sempre sai na versão 2; o import aceita 1 e 2. */
+interface CollectionExport {
+  formatVersion: 1 | 2
+  collection: CollectionInput
+  cards: EditorCard[]
+  classes: EditorClass[]
+  /** Versão 2: os assets citados pelas cartas do arquivo, em ordem de id, cada um uma vez. Ausente (versão 1) = []. */
+  assets?: AssetFile[]
+}
+
+interface AssetFile {
+  id: string
+  contentType: 'image/png' | 'image/jpeg' | 'image/webp'
+  /** Conteúdo do arquivo em base64 padrão (sem prefixo `data:`). */
+  base64: string
+}
+```
+
+Regras do formato (o frontend não calcula):
+- O tipo do arquivo é conferido pelo conteúdo (*magic bytes*), não pela extensão nem pelo `Content-Type` da parte. SVG e qualquer outro tipo → `ASSET_INVALID`. Nada é convertido nem redimensionado.
+- Ao salvar, publicar ou importar uma carta, `artAssetId` que não existe → `400` `CONTENT_INVALID` com path `artAssetId` (no import, `cards.N.card.artAssetId`), "Imagem não encontrada.".
+- Excluir um asset: citado por algum save (avatar de membro, arte de carta em uso) → `409` `CONTENT_IN_USE` (vem antes, como na FEAT-31); citado por carta (qualquer situação) ou avatar da galeria → `409` `CONTENT_REFERENCED`.
+- Import v2: cada `assets.N` precisa ter `id` igual ao SHA-256 do conteúdo + extensão do tipo, tipo aceito e até 2 MB; senão `CONTENT_INVALID` com path `assets.N`, "Imagem inválida ou corrompida.". Assets que já existem não são regravados. Toda carta do arquivo com `artAssetId` precisa ter o asset no arquivo ou já no servidor. Tudo ou nada: com erro, nada é gravado.
+- `GET /catalog/avatars` e `GET /lab/content/avatars` devolvem a mesma lista (`CONTENT_DIR/avatars.json`).
+
+Mensagens (`message` do §1.4): `ASSET_INVALID` "Envie uma imagem PNG, JPEG ou WebP."; `ASSET_TOO_LARGE` "A imagem passa de 2 MB."; `ASSET_NOT_FOUND` "Imagem não encontrada."; `AVATAR_NOT_FOUND` "Avatar não encontrado."; `CONTENT_REFERENCED` nas rotas de assets "Esta imagem é usada por uma carta ou avatar e não pode ser apagada."; `CONTENT_IN_USE` como na FEAT-31. Textos novos de `fields[].message` no editor de avatares: `id` inválido "Use só letras minúsculas, números e hífens."; `name` vazio "Informe o nome."; `assetId` inexistente "Imagem não encontrada."; `id` repetido (`CONTENT_ID_TAKEN`) "Já existe um avatar com este identificador.".
+
+#### Cenários de validação
+
+Conteúdo `fixture` num `CONTENT_DIR` temporário (cópia de `test/fixtures/content`), laboratório ligado, `PUBLIC_ASSETS_URL=http://localhost:8080/assets`. Arquivos de teste em `test/fixtures/assets/`: `red-4x2.png` (PNG 4×2), `blue-1x1.webp` (WebP 1×1), `fake.png` (texto com extensão .png), `big.png` (PNG de 2 MB + 1 byte). O `id` exato de cada um (SHA-256) é publicado com o `implementado (BE)`; abaixo, `<red>` e `<blue>`.
+
+- Quando `POST /lab/content/assets` com `file` = `red-4x2.png`, então `201` com `{ "id": "<red>", "url": "http://localhost:8080/assets/<red>", "contentType": "image/png", "bytes": <tamanho do arquivo>, "width": 4, "height": 2 }`, `<red>` terminando em `.png`; repetir → `201` com o mesmo corpo; `GET /lab/content/assets` → `200` com 1 item.
+- Quando `POST /lab/content/assets` com `fake.png`, ou sem o campo `file`, então `400` com `{ "error": { "code": "ASSET_INVALID", "message": "Envie uma imagem PNG, JPEG ou WebP." } }`; com `big.png` → `413` com `{ "error": { "code": "ASSET_TOO_LARGE", "message": "A imagem passa de 2 MB." } }`; `GET /lab/content/assets` não muda.
+- Com o servidor de imagens no ar (compose), `curl -I http://localhost:8080/assets/<red>` → `200`, `Content-Type: image/png`, `Cache-Control: public, max-age=31536000, immutable`.
+- Dado `<red>`, quando `PUT /lab/content/cards/fixture.blade-of-dusk` com o `CardInput` atual dela mais `"artAssetId": "<red>"`, então `200` com `card.artAssetId: "<red>"` e `card.imageUrl: "http://localhost:8080/assets/<red>"`; `GET /catalog/cards/fixture.blade-of-dusk` → os mesmos dois campos. Carta sem arte → `"artAssetId": null, "imageUrl": null`.
+- Quando o mesmo `PUT` com `"artAssetId": "nope.png"`, então `400` `CONTENT_INVALID` com `details.fields = [{ "path": "artAssetId", "message": "Imagem não encontrada." }]`.
+- Dado `fixture.blade-of-dusk` com `<red>`, quando `DELETE /lab/content/assets/<red>`, então `409` com `{ "error": { "code": "CONTENT_REFERENCED", "message": "Esta imagem é usada por uma carta ou avatar e não pode ser apagada." } }`; `DELETE /lab/content/assets/nope.png` → `404` com `{ "error": { "code": "ASSET_NOT_FOUND", "message": "Imagem não encontrada." } }`.
+- Dado `<blue>` enviado e sem uso, quando `DELETE /lab/content/assets/<blue>`, então `204`; `GET /lab/content/assets` seguinte não o traz e a URL dele passa a dar `404` no servidor de imagens.
+- Quando `GET /catalog/avatars` com o `avatars.json` de teste (legado, sem `assetId`), então `[{ "id": "test-avatar-a", "name": "Avatar A", "assetId": null, "imageUrl": null }, { "id": "test-avatar-b", "name": "Avatar B", "assetId": null, "imageUrl": null }]`.
+- Quando `POST /lab/content/avatars` com `{ "id": "lia", "name": "Lia", "assetId": "<red>" }`, então `201` com `{ "id": "lia", "name": "Lia", "assetId": "<red>", "imageUrl": "http://localhost:8080/assets/<red>" }`; `GET /catalog/avatars` traz `lia` em terceiro; repetir → `409` `CONTENT_ID_TAKEN` com `fields = [{ "path": "id", "message": "Já existe um avatar com este identificador." }]`; com `{ "id": "lia-2", "name": " ", "assetId": "nope.png" }` → `400` `CONTENT_INVALID` com `fields = [{ "path": "name", "message": "Informe o nome." }, { "path": "assetId", "message": "Imagem não encontrada." }]`.
+- Dado um grupo criado com `"avatarId": "lia"`, então `DELETE /lab/content/avatars/lia` → `409` `CONTENT_IN_USE`; `PUT /lab/content/avatars/lia` com `"id": "lia-nova"` → `409` `CONTENT_IN_USE`; com o mesmo `id` e `"name": "Lia Nova"` → `200`; `DELETE /lab/content/assets/<red>` → `409` `CONTENT_IN_USE`; `DELETE /lab/content/avatars/nope` → `404` com `{ "error": { "code": "AVATAR_NOT_FOUND", "message": "Avatar não encontrado." } }`.
+- Dado `fixture.blade-of-dusk` com `<red>`, quando `GET /lab/content/collections/fixture/export`, então `200` com `formatVersion: 2` e `assets = [{ "id": "<red>", "contentType": "image/png", "base64": "<conteúdo de red-4x2.png em base64>" }]`.
+- Dado esse export, num `CONTENT_DIR` sem `<red>`, quando `POST /lab/content/import?replace=true`, então `201`, `<red>` aparece em `GET /lab/content/assets` e a carta volta com `imageUrl`; com `assets.0.base64` alterado → `400` `CONTENT_INVALID` com `fields` contendo `{ "path": "assets.0", "message": "Imagem inválida ou corrompida." }` e nada gravado (nem a coleção nem a imagem). Um export `formatVersion: 1` antigo continua sendo importado (`201`).
+- Dado o laboratório desligado, quando `GET /lab/content/assets` ou `GET /lab/content/avatars`, então `404` `NOT_FOUND`.
+
 ## 4. Códigos de erro
 
 | Código | Quando acontece | FEAT |
@@ -4428,6 +4557,10 @@ Conteúdo `fixture` (com `avatars.json` de teste) e configuração padrão.
 | `PARTY_FROZEN` | Save congelado: a dimensão foi concluída e a próxima ainda não foi lançada (409, ao abrir a sessão). | FEAT-19 |
 | `AI_SIMULATION_INVALID` | Pedido de simulação do laboratório malformado (400); `details.fields` diz cada campo e o motivo. | FEAT-24 |
 | `LAB_GRANT_NO_SPACE` | A doação não cabe no inventário ou na pasta (409); `details.reason`. Nada muda. | FEAT-10 |
+| `ASSET_INVALID` | Upload sem arquivo ou de tipo não aceito (400; só PNG, JPEG e WebP). | FEAT-35 |
+| `ASSET_TOO_LARGE` | Upload acima de 2 MB (413). | FEAT-35 |
+| `ASSET_NOT_FOUND` | Imagem inexistente (404). | FEAT-35 |
+| `AVATAR_NOT_FOUND` | Avatar inexistente no editor (404). | FEAT-35 |
 
 ## 5. Histórico
 
@@ -4571,3 +4704,4 @@ Conteúdo `fixture` (com `avatars.json` de teste) e configuração padrão.
 | 1.36 | 2026-12-01 | FE | FEAT-34 `acordado`: frontend aceita a v1.35 sem mudanças (rótulos, ordem e valores prontos do backend; o frontend só formata o sinal, inclusive `add` com decimais). T-142 liberada com MSW. |
 | 1.37 | 2026-12-01 | BE | FEAT-34 `implementado (BE)` (SPEC-BACKEND T-128 a T-131). Cenários cobertos pelos e2e `list-avatars`, `create-party`, `get-party` e `take-party-action` (`index.breakdown`, `index.combat`), 64 testes com `CONTENT_DIR=test/fixtures/content`. Sem mudança de formato. Galeria de teste: `test-avatar-a`, `test-avatar-b`; `content/base` não tem `avatars.json` (galeria vazia). |
 | 1.38 | 2026-12-01 | FE | FEAT-34 `validado` (T-143): os cenários da seção passaram com chamadas HTTP contra o backend real (`http://localhost:3333`, `CONTENT_DIR=test/fixtures/content`, health 1.37), e a galeria, a criação com avatar e o popover dos modificadores (Ataque 6, Defesa 19) passaram na tela com o MSW desligado. Sem mudança de formato. |
+| 1.39 | 2026-12-01 | BE | FEAT-35 `proposto (BE)` (SPEC-BACKEND T-144): `Asset` e rotas `/lab/content/assets` (upload multipart, lista, exclusão), `artAssetId`/`imageUrl` em todas as cartas, `CardInput` sem `imageUrl`, `AvatarOption` com `assetId`/`imageUrl`, editor de avatares `/lab/content/avatars`, `CollectionExport` v2 com `assets` em base64 (import aceita 1 e 2); códigos `ASSET_INVALID`, `ASSET_TOO_LARGE`, `ASSET_NOT_FOUND`, `AVATAR_NOT_FOUND`; glossário §2.20. |
