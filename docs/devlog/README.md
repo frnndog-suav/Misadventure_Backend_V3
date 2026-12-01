@@ -170,6 +170,6 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 4. Skills em `.claude/skills/`: `tarefa`, `mudar-spec`, `checar`, `testar`, `registrar-etapa`, `contrato`, `retorno-frontend`, `validar-cartas`.
 5. Agentes em `.claude/agents/`: `test-writer`, `domain-dev`, `infra-dev`, `spec-reviewer`, `content-author`.
 6. Reiniciar a sessão do Claude Code para carregar agentes e skills.
-7. `docs/devlog/tempo.html`: registro de tempo (array `SESSOES`); a `/registrar-etapa` acrescenta a sessão de cada etapa, perguntando as horas ao autor.
+7. `docs/devlog/tempo.html`: registro de tempo (array `SESSOES`); só a `/registrar-etapa` (passo 7) o altera: uma linha por etapa, com as horas de `node .claude/hooks/tempo.mjs fechar <ID>`, sem perguntar ao autor. Fora disso, não ler nem alterar.
 8. Convenções do autor (2026-11-14): mensagem de commit sugerida sempre em inglês; Docker ligado só para testar e desligado ao terminar. Revisão 2026-11-15: o Docker é manual (o autor abre o Docker Desktop e sobe/para containers; o agente só pede e confere com `docker compose ps`).
 9. No Codex, siga a seção **Operação do ambiente local** de `AGENTS.md`. As horas ficam a preencher pelo autor.

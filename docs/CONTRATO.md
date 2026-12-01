@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.37 · **Data:** 2026-12-01
+> **Versão do contrato:** 1.38 · **Data:** 2026-12-01
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -4317,7 +4317,7 @@ Conteúdo de teste do backend (`fixture`), laboratório ligado e configuração 
 - Quando o corpo tem `"dimensionCardId": "fixture.nope"` (demais campos válidos), então `404` com `{ "error": { "code": "CARD_NOT_FOUND", "message": "Carta não encontrada." } }`.
 - Dado o laboratório desligado, quando `POST /lab/ai-simulations`, então `404 NOT_FOUND`.
 
-### FEAT-34 — HUD: composição dos modificadores e avatar — `implementado (BE)`
+### FEAT-34 — HUD: composição dos modificadores e avatar — `validado`
 
 Origem: HUD da partida (spec FE REQ-151 e REQ-152, D-77 itens 7 e 8; T-141). README 7.1, 7.4 (composição) e 28.1 (criação do grupo). Decisões do autor em 2026-12-01: parcela tipada com rótulo, operação e número; galeria de avatares listada pelo backend.
 
@@ -4570,3 +4570,4 @@ Conteúdo `fixture` (com `avatars.json` de teste) e configuração padrão.
 | 1.35 | 2026-12-01 | BE | FEAT-34 `proposto (BE)`: rótulos e ordem das parcelas definidos (base, equipamentos, habilidades passivas, status, `Pico`, `Percentuais` numa parcela só); `add` com até 2 casas; galeria lida de `CONTENT_DIR/avatars.json`; `avatarId: null` → `notString`; cenários com valores exatos. |
 | 1.36 | 2026-12-01 | FE | FEAT-34 `acordado`: frontend aceita a v1.35 sem mudanças (rótulos, ordem e valores prontos do backend; o frontend só formata o sinal, inclusive `add` com decimais). T-142 liberada com MSW. |
 | 1.37 | 2026-12-01 | BE | FEAT-34 `implementado (BE)` (SPEC-BACKEND T-128 a T-131). Cenários cobertos pelos e2e `list-avatars`, `create-party`, `get-party` e `take-party-action` (`index.breakdown`, `index.combat`), 64 testes com `CONTENT_DIR=test/fixtures/content`. Sem mudança de formato. Galeria de teste: `test-avatar-a`, `test-avatar-b`; `content/base` não tem `avatars.json` (galeria vazia). |
+| 1.38 | 2026-12-01 | FE | FEAT-34 `validado` (T-143): os cenários da seção passaram com chamadas HTTP contra o backend real (`http://localhost:3333`, `CONTENT_DIR=test/fixtures/content`, health 1.37), e a galeria, a criação com avatar e o popover dos modificadores (Ataque 6, Defesa 19) passaram na tela com o MSW desligado. Sem mudança de formato. |

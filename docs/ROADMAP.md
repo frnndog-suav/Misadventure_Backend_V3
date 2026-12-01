@@ -1,6 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
 
-> **Versão:** 1.28 · **Data:** 2026-12-01
+> **Versão:** 1.30 · **Data:** 2026-12-01
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -86,7 +86,8 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | FEAT-22 | Recrutar ajudantes e combate em grupo | 19.5 | validado | validado |
 | FEAT-23 | Negociação ([CONTRATO v1.27](CONTRATO.md#feat-23--negociação--validado)) | 23 | validado | validado |
 | FEAT-24 | Métricas da IA no laboratório ([CONTRATO v1.33](CONTRATO.md#feat-24--métricas-da-ia-no-laboratório--validado)) | II.6, II.7 | validado | validado |
-| FEAT-34 | HUD: composição dos modificadores e avatar escolhido numa galeria ([CONTRATO v1.37](CONTRATO.md#feat-34--hud-composição-dos-modificadores-e-avatar--implementado-be)) | 7.1, 7.4, 28.1 | aguardando outro lado | pronto |
+| FEAT-34 | HUD: composição dos modificadores e avatar escolhido numa galeria ([CONTRATO v1.38](CONTRATO.md#feat-34--hud-composição-dos-modificadores-e-avatar--validado)) | 7.1, 7.4, 28.1 | validado | validado |
+| FEAT-35 | Imagens do conteúdo: servidor de imagens local (nginx + volume), upload no laboratório, arte das cartas e avatares com URL pronta, export/import com imagens (prioridade total, decisão do autor em 2026-12-01) | 27, II.4, II.6 | a fazer | a fazer |
 
 #### Pausa obrigatória para teste do autor
 
@@ -258,3 +259,5 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.26 | 2026-12-01 | FEAT-34 `acordado` (CONTRATO v1.36): ajustes do BE na v1.35 aceitos pelo FE. T-142 do FE liberada com MSW; BE implementa. |
 | 1.27 | 2026-12-01 | FEAT-34 FE `aguardando outro lado`: T-142 pronta com MSW; falta validar contra o backend real (T-143). |
 | 1.28 | 2026-12-01 | FEAT-34: lado backend `pronto` (CONTRATO v1.37 `implementado (BE)`); aguarda a validação do frontend (T-143). |
+| 1.29 | 2026-12-01 | FEAT-34 `validado` nos dois lados (T-143 contra a API real, MSW desligado; CONTRATO v1.38). |
+| 1.30 | 2026-12-01 | FEAT-35 (imagens do conteúdo) criada no Momento 2 com prioridade total, por decisão do autor durante a pausa; planejada no BE (SPEC-BACKEND v1.37, T-144 a T-150). Contrato a propor pelo BE. |
