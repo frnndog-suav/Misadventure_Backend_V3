@@ -43,6 +43,15 @@ const ASSET_INVALID: TErrorBody = {
   },
 }
 
+export const IMPORT_PATH = '/lab/content/import'
+
+const IMPORT_TOO_LARGE: TErrorBody = {
+  error: {
+    code: 'IMPORT_TOO_LARGE',
+    message: 'O arquivo de importação passa de 50 MB.',
+  },
+}
+
 const ASSET_TOO_LARGE: TErrorBody = {
   error: { code: 'ASSET_TOO_LARGE', message: 'A imagem passa de 2 MB.' },
 }
@@ -146,6 +155,16 @@ function isBodyParseError(exception: unknown): boolean {
   )
 }
 
+/** Erro do `body-parser` (`entity.too.large`) para corpo acima do limite. */
+function isBodyTooLarge(exception: unknown): boolean {
+  return (
+    typeof exception === 'object' &&
+    exception !== null &&
+    'type' in exception &&
+    exception.type === 'entity.too.large'
+  )
+}
+
 // Traduz qualquer exceção para o corpo de CONTRATO §1.4 (D-08).
 @Catch()
 export class AllExceptionsFilter implements ExceptionFilter {
@@ -187,6 +206,20 @@ export class AllExceptionsFilter implements ExceptionFilter {
         ASSETS_PATH
     ) {
       httpAdapter.reply(response, ASSET_TOO_LARGE, HttpStatus.PAYLOAD_TOO_LARGE)
+      return
+    }
+
+    // D-178 e: o parser de JSON recusou o corpo do import acima de 50 MB.
+    if (
+      isBodyTooLarge(exception) &&
+      String(httpAdapter.getRequestUrl(http.getRequest())).split('?')[0] ===
+        IMPORT_PATH
+    ) {
+      httpAdapter.reply(
+        response,
+        IMPORT_TOO_LARGE,
+        HttpStatus.PAYLOAD_TOO_LARGE
+      )
       return
     }
 

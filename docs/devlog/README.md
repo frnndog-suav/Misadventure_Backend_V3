@@ -177,4 +177,5 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 146 | T-145 | [Domínio dos assets](146-T-145-dominio-dos-assets.md) | concluída |
 | 147 | T-146 | [Infra e servidor de imagens](147-T-146-infra-e-servidor-de-imagens.md) | concluída |
 | 148 | T-147 | [Arte das cartas](148-T-147-arte-das-cartas.md) | concluída |
-| 149 | T-148 | [Avatares no editor](149-T-148-avatares-no-editor.md) | aguardando revisão |
+| 149 | T-148 | [Avatares no editor](149-T-148-avatares-no-editor.md) | concluída |
+| 150 | T-149 | [Export e import v2 com imagens](150-T-149-export-e-import-v2.md) | aguardando revisão |

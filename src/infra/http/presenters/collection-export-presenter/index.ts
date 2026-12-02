@@ -8,12 +8,20 @@ import {
   type TEditorCardHttp,
 } from '../editor-card-presenter'
 
-/** CONTRATO FEAT-31, tipo `CollectionExport` (`classes` preenchido pela FEAT-06). */
+/** CONTRATO FEAT-31 e FEAT-35, tipo `CollectionExport` (o export sai sempre na versão 2). */
 export interface TCollectionExportHttp {
-  formatVersion: 1
+  formatVersion: 2
   collection: { id: string; name: string; description: string }
   cards: TEditorCardHttp[]
   classes: TEditorClassHttp[]
+  assets: TAssetFileHttp[]
+}
+
+/** CONTRATO FEAT-35, tipo `AssetFile`: conteúdo em base64 padrão, sem prefixo `data:`. */
+export interface TAssetFileHttp {
+  id: string
+  contentType: 'image/png' | 'image/jpeg' | 'image/webp'
+  base64: string
 }
 
 export class CollectionExportPresenter {
@@ -32,6 +40,11 @@ export class CollectionExportPresenter {
         EditorCardPresenter.toHTTP(entry, publicUrl)
       ),
       classes: file.classes.map((entry) => EditorClassPresenter.toHTTP(entry)),
+      assets: file.assets.map((asset) => ({
+        id: asset.id,
+        contentType: asset.contentType,
+        base64: Buffer.from(asset.bytes).toString('base64'),
+      })),
     }
   }
 }

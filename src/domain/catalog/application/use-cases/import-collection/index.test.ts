@@ -103,8 +103,8 @@ describe('ImportCollectionUseCase', () => {
     expect(store.collections).toEqual([])
   })
 
-  it('REQ-48: formatVersion diferente de 1 → path formatVersion', async () => {
-    const out = await fieldsOf(file({ formatVersion: 2 }))
+  it('REQ-48, REQ-210: formatVersion diferente de 1 e 2 → path formatVersion', async () => {
+    const out = await fieldsOf(file({ formatVersion: 3 }))
 
     expect(out?.fields).toEqual([
       { path: 'formatVersion', reason: 'unsupportedFormatVersion' },

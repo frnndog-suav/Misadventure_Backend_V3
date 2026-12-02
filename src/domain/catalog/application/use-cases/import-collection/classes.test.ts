@@ -351,7 +351,7 @@ describe('ImportCollectionUseCase: classes (REQ-38, REQ-48)', () => {
     store.cards = [{ status: 'published', card: makeAttributeCard() }]
     await parties.create(makeParty())
 
-    const out = await failure({ ...file(), formatVersion: 2 }, 'true')
+    const out = await failure({ ...file(), formatVersion: 3 }, 'true')
 
     expect(out?.error).toBeInstanceOf(ContentInvalidError)
   })

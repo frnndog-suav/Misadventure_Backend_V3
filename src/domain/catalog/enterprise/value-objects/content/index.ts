@@ -3,6 +3,7 @@ import type {
   TCardType,
   TClassDefinition,
 } from '@/domain/catalog/enterprise/value-objects/card'
+import type { TAssetContentType } from '@/domain/catalog/enterprise/asset-header'
 import type { TCatalogIssueReason } from '@/domain/catalog/enterprise/catalog-integrity'
 
 /**
@@ -65,12 +66,20 @@ export type TEditorClassSummary = Readonly<{
   status: TContentStatus
 }>
 
-/** `CollectionExport` (CONTRATO FEAT-31; `classes` preenchido pela FEAT-06). */
+/** `AssetFile` do export (CONTRATO FEAT-35); o base64 é do presenter (D-178 a). */
+export type TExportedAsset = Readonly<{
+  id: string
+  contentType: TAssetContentType
+  bytes: Uint8Array
+}>
+
+/** `CollectionExport` (CONTRATO FEAT-31 e FEAT-35: o export sai sempre na versão 2). */
 export type TCollectionExport = Readonly<{
-  formatVersion: 1
+  formatVersion: 2
   collection: TContentCollection
   cards: readonly TEditorCard[]
   classes: readonly TEditorClass[]
+  assets: readonly TExportedAsset[]
 }>
 
 /** Motivos de um problema de conteúdo (D-49): o infra traduz para pt-BR. */
@@ -90,6 +99,7 @@ export type TContentIssueReason =
   | 'rewardDeckCardNotPublished'
   | 'invalidReplace'
   | 'invalidFormat'
+  | 'invalidAsset'
 
 /**
  * Problema de conteúdo. `path` com pontos e índices (`enemies.0.health`);

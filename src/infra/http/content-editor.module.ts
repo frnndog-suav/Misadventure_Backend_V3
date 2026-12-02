@@ -219,7 +219,15 @@ const avatarProviders: Provider[] = [
     withStore(UpdateCollectionUseCase),
     withStoreAndParties(DeleteCollectionUseCase),
     withStore(ValidateDimensionUseCase),
-    withStore(ExportCollectionUseCase),
+    {
+      provide: ExportCollectionUseCase,
+      inject: [ContentStore, AssetCatalog, AssetStorage],
+      useFactory: (
+        store: ContentStore,
+        assets: AssetCatalog,
+        storage: AssetStorage
+      ) => new ExportCollectionUseCase(store, assets, storage),
+    },
     {
       provide: ImportCollectionUseCase,
       inject: [
@@ -228,20 +236,26 @@ const avatarProviders: Provider[] = [
         ClassInputParser,
         PartiesRepository,
         AssetCatalog,
+        AssetStorage,
+        ContentHasher,
       ],
       useFactory: (
         store: ContentStore,
         cardParser: CardInputParser,
         classParser: ClassInputParser,
         parties: PartiesRepository,
-        assets: AssetCatalog
+        assets: AssetCatalog,
+        storage: AssetStorage,
+        hasher: ContentHasher
       ) =>
         new ImportCollectionUseCase(
           store,
           cardParser,
           classParser,
           parties,
-          assets
+          assets,
+          storage,
+          hasher
         ),
     },
     withStore(ListEditorCardsUseCase),

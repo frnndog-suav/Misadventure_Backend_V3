@@ -62,6 +62,9 @@ describe('content-messages (D-49)', () => {
     expect(
       message({ path: 'formatVersion', reason: 'unsupportedFormatVersion' })
     ).toBe('Versão do arquivo não suportada.')
+    expect(message({ path: 'assets.0', reason: 'invalidAsset' })).toBe(
+      'Imagem inválida ou corrompida.'
+    )
     expect(
       message({
         path: 'starterDeck.0.cardId',

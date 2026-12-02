@@ -1,8 +1,14 @@
 import { type Either, left, right } from '@/core/error/either'
+import { AssetStorage } from '@/core/ports/asset-storage'
+import { ContentHasher } from '@/core/ports/content-hasher'
 import { breaksCommercialCollectionReferences } from '@/domain/catalog/enterprise/commercial-collections'
 import { PartiesRepository } from '@/domain/campaign/application/repositories/parties-repository'
 import { AssetCatalog } from '@/domain/catalog/application/repositories/asset-catalog'
 import { CardInputParser } from '@/domain/catalog/application/repositories/card-input-parser'
+import {
+  parseAssetFile,
+  type TParsedAssetFile,
+} from '@/domain/catalog/application/use-cases/_shared/asset-file'
 import { loadAssetIds } from '@/domain/catalog/application/use-cases/_shared/asset-ids'
 import { ClassInputParser } from '@/domain/catalog/application/repositories/class-input-parser'
 import { ContentStore } from '@/domain/catalog/application/repositories/content-store'
@@ -86,7 +92,9 @@ type TParsedClass = {
  * outra coleção (409 `CONTENT_REFERENCED`, D-60) e grava. Os problemas das
  * cartas dependem da coleção do arquivo e só aparecem quando ela é válida; as
  * regras das classes (REQ-38) só são conferidas quando o resto do arquivo está
- * sem problemas, porque dependem das cartas do arquivo.
+ * sem problemas, porque dependem das cartas do arquivo. REQ-210 (D-178): os
+ * `assets` do arquivo entram na mesma validação e só são gravados, antes da
+ * coleção, depois de tudo conferido.
  */
 export class ImportCollectionUseCase {
   constructor(
@@ -94,7 +102,9 @@ export class ImportCollectionUseCase {
     private readonly cardInputParser: CardInputParser,
     private readonly classInputParser: ClassInputParser,
     private readonly partiesRepository: PartiesRepository,
-    private readonly assetCatalog?: AssetCatalog
+    private readonly assetCatalog?: AssetCatalog,
+    private readonly assetStorage?: AssetStorage,
+    private readonly contentHasher?: ContentHasher
   ) {}
 
   async execute({
@@ -109,11 +119,12 @@ export class ImportCollectionUseCase {
 
     const issues: TContentIssue[] = []
 
-    if (body.formatVersion !== 1) {
+    if (body.formatVersion !== 1 && body.formatVersion !== 2) {
       issues.push({ path: 'formatVersion', reason: 'unsupportedFormatVersion' })
     }
 
     const collection = this.readCollection(body.collection, issues)
+    const fileAssets = this.readAssets(body.assets, issues)
 
     // REQ-82 (D-91): cartas das outras coleções citadas em `rewardDecks`.
     const outside = collection
@@ -132,7 +143,7 @@ export class ImportCollectionUseCase {
         issues,
         outside.map(({ card }) => card),
         (await this.contentStore.listCollections()).map(({ id }) => id),
-        await loadAssetIds(this.assetCatalog)
+        withFileAssets(await loadAssetIds(this.assetCatalog), fileAssets)
       )
       const editorCards = [
         ...outside,
@@ -236,6 +247,7 @@ export class ImportCollectionUseCase {
     const cards: TEditorCard[] = parsedCards.flatMap(({ card, status }) =>
       status ? [{ status, card }] : []
     )
+    await this.saveMissingAssets(fileAssets)
     const classes: TEditorClass[] = parsedClasses.map(
       ({ definition, status }) => ({ status, classDefinition: definition })
     )
@@ -249,6 +261,56 @@ export class ImportCollectionUseCase {
       cardCount: cards.length,
       classCount: classes.length,
     })
+  }
+
+  /**
+   * `assets` do arquivo (`assets.N`, REQ-210): só os válidos, sem repetir
+   * `id`. Ausente = []. Sem as portas de armazenamento e hash, ignorados.
+   */
+  private readAssets(
+    raw: unknown,
+    issues: TContentIssue[]
+  ): TParsedAssetFile[] {
+    if (raw === undefined || !this.assetStorage || !this.contentHasher) {
+      return []
+    }
+    if (!Array.isArray(raw)) {
+      issues.push({ path: 'assets', reason: 'invalidFormat' })
+      return []
+    }
+
+    const hasher = this.contentHasher
+    const parsed = new Map<string, TParsedAssetFile>()
+    raw.forEach((entry: unknown, index) => {
+      const path = `assets.${index}`
+      if (!isRecord(entry)) {
+        issues.push({ path, reason: 'notAnObject' })
+        return
+      }
+      const file = parseAssetFile(entry, (bytes) => hasher.sha256Hex(bytes))
+      if (!file) {
+        issues.push({ path, reason: 'invalidAsset' })
+        return
+      }
+      if (!parsed.has(file.asset.id)) parsed.set(file.asset.id, file)
+    })
+    return [...parsed.values()]
+  }
+
+  /** Grava o arquivo e o registro dos que faltam; regrava o arquivo que sumiu do armazenamento. */
+  private async saveMissingAssets(
+    files: readonly TParsedAssetFile[]
+  ): Promise<void> {
+    if (!this.assetCatalog || !this.assetStorage) return
+    for (const { asset, bytes } of files) {
+      const existing = await this.assetCatalog.find(asset.id)
+      if (!existing) {
+        await this.assetStorage.put(asset.id, bytes)
+        await this.assetCatalog.save(asset)
+      } else if (!(await this.assetStorage.exists(asset.id))) {
+        await this.assetStorage.put(asset.id, bytes)
+      }
+    }
   }
 
   /** As classes das outras coleções (as da coleção do arquivo são trocadas junto). */
@@ -642,6 +704,15 @@ export class ImportCollectionUseCase {
 
     return parsedCards
   }
+}
+
+/** Assets do servidor mais os válidos do arquivo; `undefined` = não confere (REQ-208). */
+function withFileAssets(
+  serverIds: ReadonlySet<string> | undefined,
+  files: readonly TParsedAssetFile[]
+): ReadonlySet<string> | undefined {
+  if (!serverIds) return undefined
+  return new Set([...serverIds, ...files.map(({ asset }) => asset.id)])
 }
 
 function classOf(input: TClassInput, collectionId: string): TClassDefinition {

@@ -37,7 +37,7 @@ describe('ExportCollectionUseCase', () => {
     expect(result.isRight()).toBe(true)
     if (result.isLeft()) return
     expect(result.value.file).toEqual({
-      formatVersion: 1,
+      formatVersion: 2,
       collection: {
         id: 'fixture',
         name: 'Coleção de Teste',
@@ -48,6 +48,7 @@ describe('ExportCollectionUseCase', () => {
         { status: 'published', card: makeAttributeCard() },
       ],
       classes: [],
+      assets: [],
     })
   })
 

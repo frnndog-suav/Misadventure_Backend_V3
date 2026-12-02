@@ -1,5 +1,7 @@
 import type { INestApplication } from '@nestjs/common'
+import type { NestExpressApplication } from '@nestjs/platform-express'
 import { Test } from '@nestjs/testing'
+import { useImportBodyLimit } from '@/infra/http/import-body-limit'
 
 /**
  * Sobe o app completo com o laboratório ligado ou desligado (D-14).
@@ -15,7 +17,8 @@ export async function createApp(
   const moduleRef = await Test.createTestingModule({
     imports: [AppModule],
   }).compile()
-  const app = moduleRef.createNestApplication()
+  const app = moduleRef.createNestApplication<NestExpressApplication>()
+  useImportBodyLimit(app)
   await app.init()
   return app
 }
