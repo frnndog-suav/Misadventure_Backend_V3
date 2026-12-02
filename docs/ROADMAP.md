@@ -1,6 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
 
-> **Versão:** 1.35 · **Data:** 2026-12-02
+> **Versão:** 1.37 · **Data:** 2026-12-02
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -88,6 +88,7 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | FEAT-24 | Métricas da IA no laboratório ([CONTRATO v1.33](CONTRATO.md#feat-24--métricas-da-ia-no-laboratório--validado)) | II.6, II.7 | validado | validado |
 | FEAT-34 | HUD: composição dos modificadores e avatar escolhido numa galeria ([CONTRATO v1.38](CONTRATO.md#feat-34--hud-composição-dos-modificadores-e-avatar--validado)) | 7.1, 7.4, 28.1 | validado | validado |
 | FEAT-35 | Imagens do conteúdo: servidor de imagens local (nginx + volume), upload no laboratório, arte das cartas e avatares com URL pronta, export/import com imagens (prioridade total, decisão do autor em 2026-12-01) | 27, II.4, II.6 | validado | validado |
+| FEAT-36 | Mesa de coleções no editor: lista de cartas do editor com a carta completa e filtros por raridade, sem arte, subtipo e restrição de classe (decisão do autor em 2026-12-02) | 27, II.6 | a fazer | a fazer |
 
 #### Pausa obrigatória para teste do autor
 
@@ -258,7 +259,7 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.25 | 2026-12-01 | FEAT-34 (HUD: composição dos modificadores e avatar) criada no Momento 2, ajuste do teste do autor na pausa; contrato proposto pelo FE (CONTRATO v1.34). |
 | 1.26 | 2026-12-01 | FEAT-34 `acordado` (CONTRATO v1.36): ajustes do BE na v1.35 aceitos pelo FE. T-142 do FE liberada com MSW; BE implementa. |
 | 1.27 | 2026-12-01 | FEAT-34 FE `aguardando outro lado`: T-142 pronta com MSW; falta validar contra o backend real (T-143). |
-| 1.28 | 2026-12-01 | FEAT-34: lado backend `pronto` (CONTRATO v1.37 `implementado (BE)`); aguarda a validação do frontend (T-143). |
+| 1.28 | 2026-12-01 | FEAT-34: BE `pronto` (CONTRATO v1.37, `implementado (BE)`). |
 | 1.29 | 2026-12-01 | FEAT-34 `validado` nos dois lados (T-143 contra a API real, MSW desligado; CONTRATO v1.38). |
 | 1.30 | 2026-12-01 | FEAT-35 (imagens do conteúdo) criada no Momento 2 com prioridade total, por decisão do autor durante a pausa; planejada no BE (SPEC-BACKEND v1.37, T-144 a T-150). Contrato a propor pelo BE. |
 | 1.31 | 2026-12-01 | FEAT-35: FE pede mudanças na seção (CONTRATO v1.40, `proposto (FE)`: limite e erro `IMPORT_TOO_LARGE` no import; glossário §2.19); FE `aguardando outro lado`. |
@@ -266,3 +267,5 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.33 | 2026-12-02 | FEAT-35: FE `aguardando outro lado` (T-146 a T-151 prontas com MSW); a T-152 (validação com API real) fica bloqueada até o BE concluir a T-150 (`implementado (BE)`). BE `a fazer` (só a T-144 concluída). |
 | 1.34 | 2026-12-02 | FEAT-35: lado BE `pronto` (SPEC-BACKEND v1.45, T-144 a T-150; CONTRATO v1.42 `implementado (BE)`). Falta o FE validar contra o backend real (T-152 do FE). |
 | 1.35 | 2026-12-02 | FEAT-35 `validado` nos dois lados (T-152 contra a API real; CONTRATO v1.44). |
+| 1.36 | 2026-12-02 | FEAT-36 (mesa de coleções no editor) criada no Momento 2 por decisão do autor; planejada no FE (SPEC-FRONTEND v1.58, T-156 a T-164). Contrato a propor pelo FE. |
+| 1.37 | 2026-12-02 | FEAT-36 `acordado` (CONTRATO v1.46, esclarecimentos do BE sem mudança de formato). FE: T-158 liberada com MSW. BE `a fazer` (falta planejar REQs e tarefas na SPEC-BACKEND). |

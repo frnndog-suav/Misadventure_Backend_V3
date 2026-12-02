@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.44 · **Data:** 2026-12-02
+> **Versão do contrato:** 1.46 · **Data:** 2026-12-02
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -335,6 +335,16 @@ Base dos nomes no código dos dois lados e dos termos com destaque e tooltip (RE
 | Imagem | `Asset` / `assetId` | id = SHA-256 do conteúdo + extensão; rotas `/lab/content/assets` |
 | Arte da carta | `artAssetId` / `imageUrl` | `imageUrl` sempre pronta do backend |
 | Servidor de imagens | `PUBLIC_ASSETS_URL` | `nginx` fora do backend |
+
+### 2.21 Mesa de coleções no editor (README 27, II.6) — FEAT-36
+
+| Termo | Identificador | Observação |
+|---|---|---|
+| Filtros do editor | `EditorCardFilters` | query da lista de cartas do editor |
+| Só cartas sem arte / com arte | `hasArt` = `false` / `true` | |
+| Tipo de inimigo (um) | `enemyType` | casa com qualquer inimigo do evento cujo `enemyTypes` contém o valor |
+
+*(Raridade, tipo de zona, slot, categoria de item, categoria de inimigo e restrição de classe já estão em §2.3 e §2.7.)*
 
 ## 3. Features
 
@@ -4541,6 +4551,72 @@ URLs: API em `http://localhost:3333`; imagens em `http://localhost:8080/assets/<
 - (v1.40) Quando `POST /lab/content/import` com um corpo acima de 50 MB, então `413` com `{ "error": { "code": "IMPORT_TOO_LARGE", "message": "O arquivo de importação passa de 50 MB." } }`; `GET /lab/content/collections` e `GET /lab/content/assets` não mudam.
 - Dado o laboratório desligado, quando `GET /lab/content/assets` ou `GET /lab/content/avatars`, então `404` `NOT_FOUND`.
 
+### FEAT-36 — Mesa de coleções no editor — `acordado`
+
+Origem: SPEC-FRONTEND v1.58 (REQ-166, REQ-169, D-81). README 27, II.6. Decisão do autor em 2026-12-02: a tela de coleções do editor vira uma mesa com as cartas renderizadas, e o arranjo fica só no navegador (não trafega). Nada muda nas regras do jogo.
+
+**Altera (contrato acordado):** FEAT-31, a rota `GET /lab/content/collections/:collectionId/cards`, que está `validado`. A resposta passa de `EditorCardSummary[]` para `EditorCard[]`, e a rota ganha filtros. O único consumidor é o editor do frontend, que muda junto (T-158). `EditorCardSummary` deixa de ser usado por essa rota.
+
+**Acesso:** igual à FEAT-31 (só com o laboratório ligado; desligado, `404` `NOT_FOUND`).
+
+#### Endpoints
+
+| Método | Rota | Pedido | Resposta | Erros |
+|---|---|---|---|---|
+| GET | `/lab/content/collections/:collectionId/cards` | query opcionais da FEAT-31 (`type`, `status`, `q`) e mais: `rarity` (`Rarity`), `hasArt` (`true`/`false`), `zoneType` (`ZoneType`), `slot` (`EquipmentSlot`), `itemCategory` (`ItemCategory`), `enemyType` (`EnemyType`), `enemyCategory` (`EnemyCategory`), `classRestriction` (`PlayerClass`) | `200` `EditorCard[]` (ordem por `id`, como hoje) | `400` `CONTENT_INVALID`, `404` `COLLECTION_NOT_FOUND` |
+
+**Como cada filtro casa:** os filtros se combinam com E. Uma carta que não tem o campo do filtro não entra no resultado (ex.: `rarity` exclui zonas e eventos).
+- `rarity`: o `rarity` da carta é igual.
+- `hasArt`: `true` → `artAssetId` não nulo; `false` → `artAssetId` nulo.
+- `zoneType`: carta de zona com esse `zoneType`.
+- `slot`: equipamento com esse `slot`.
+- `itemCategory`: item com essa `itemCategory`.
+- `enemyType`: evento de combate com pelo menos um inimigo cujo `enemyTypes` contém o valor.
+- `enemyCategory`: evento de combate com pelo menos um inimigo com essa `enemyCategory`.
+- `classRestriction`: carta cujo `classRestriction` contém a classe. A lista vazia, que quer dizer "sem restrição", **não** casa.
+
+Os filtros de subtipo não exigem `type` (`?zoneType=forest` sozinho devolve só zonas). O frontend só os envia com o `type` correspondente (REQ-169). Valor fora da enumeração → `400` `CONTENT_INVALID` com `details.fields = [{ "path": "<nome do filtro>", "message": "Valor de filtro desconhecido." }]`, um item por filtro inválido, nesta ordem: `type`, `status`, `q`, `rarity`, `hasArt`, `zoneType`, `slot`, `itemCategory`, `enemyType`, `enemyCategory`, `classRestriction`. A mensagem do `type` (FEAT-31, "Tipo de carta desconhecido.") não muda. Filtro novo repetido (ex.: `?rarity=common&rarity=rare`) ou vazio (`?rarity=`) também recebe "Valor de filtro desconhecido."; "Informe a busca uma vez só." (FEAT-31) continua só para `q`. `enemyType` e `enemyCategory` olham só cartas `combatEvent`: os inimigos das etapas de missão (`zoneQuest`) e o chefe final da Carta de Dimensão não entram (v1.46, BE).
+
+#### Tipos
+
+```ts
+/** FEAT-36. Query de GET /lab/content/collections/:collectionId/cards. */
+interface EditorCardFilters {
+  type?: CardType
+  status?: ContentStatus
+  q?: string
+  rarity?: Rarity
+  hasArt?: boolean
+  zoneType?: ZoneType
+  slot?: EquipmentSlot
+  itemCategory?: ItemCategory
+  enemyType?: EnemyType
+  enemyCategory?: EnemyCategory
+  classRestriction?: PlayerClass
+}
+
+// Resposta: EditorCard[] (FEAT-31: { status: ContentStatus; card: Card }, com artAssetId e imageUrl da FEAT-35).
+```
+
+#### Cenários de validação
+
+Coleção criada no editor (não a `fixture`, v1.43): `mesa`, com quatro cartas (corpos no formato `CardInput` da FEAT-31, campos não citados com valores válidos quaisquer):
+- `mesa.forca`: atributo, `rarity: "common"`, sem arte, rascunho;
+- `mesa.espada`: equipamento, `rarity: "rare"`, `slot: "weapon"`, `classRestriction: ["warrior"]`, `artAssetId: "<red>"` (o de teste da FEAT-35), publicada;
+- `mesa.manto`: equipamento, `rarity: "common"`, `slot: "cape"`, `classRestriction: []`, sem arte, rascunho;
+- `mesa.lobos`: evento de combate com um inimigo `enemyTypes: ["beast"]`, `enemyCategory: "elite"`, sem arte, rascunho.
+
+- Quando `GET /lab/content/collections/mesa/cards`, então `200` com 4 `EditorCard` na ordem `mesa.espada`, `mesa.forca`, `mesa.lobos`, `mesa.manto`, cada um com `status` e o `card` completo, igual ao de `GET /lab/content/cards/:cardId`. O de `mesa.espada` traz `artAssetId: "<red>"` e `imageUrl: "http://localhost:8080/assets/<red>"`.
+- Com `?rarity=common` → `mesa.forca`, `mesa.manto`. Com `?rarity=common&type=equipment` → `mesa.manto`.
+- Com `?hasArt=true` → `mesa.espada`. Com `?hasArt=false` → `mesa.forca`, `mesa.lobos`, `mesa.manto`.
+- Com `?slot=weapon` → `mesa.espada`. Com `?zoneType=forest` → `[]`. Com `?itemCategory=tool` → `[]`.
+- Com `?enemyType=beast` → `mesa.lobos`. Com `?enemyCategory=boss` → `[]`. Com `?enemyCategory=elite&status=draft` → `mesa.lobos`.
+- Com `?classRestriction=warrior` → `mesa.espada`. Com `?classRestriction=mage` → `[]` (`mesa.manto`, sem restrição, não entra).
+- Com `?status=published&q=espa` → `mesa.espada`.
+- Com `?rarity=mythic&hasArt=talvez`, então `400` `CONTENT_INVALID` com `details.fields = [{ "path": "rarity", "message": "Valor de filtro desconhecido." }, { "path": "hasArt", "message": "Valor de filtro desconhecido." }]`.
+- Quando `GET /lab/content/collections/nope/cards?rarity=common`, então `404` `COLLECTION_NOT_FOUND`.
+- Dado o laboratório desligado, quando `GET /lab/content/collections/mesa/cards`, então `404` `NOT_FOUND`.
+
 ## 4. Códigos de erro
 
 | Código | Quando acontece | FEAT |
@@ -4716,7 +4792,7 @@ URLs: API em `http://localhost:3333`; imagens em `http://localhost:8080/assets/<
 | 1.34 | 2026-12-01 | FE | FEAT-34 `proposto (FE)` (spec FE T-141): `GET /catalog/avatars` (`AvatarOption`), `avatarId` em `CreatePartyRequest` e `PartyMember`, motivo `unknownAvatar` em `PARTY_INVALID`, `PlayerState.modifierBreakdown` (`ModifierComponent`: rótulo, `add`/`multiply`, número); glossário §2.19. Sem código de erro novo. |
 | 1.35 | 2026-12-01 | BE | FEAT-34 `proposto (BE)`: rótulos e ordem das parcelas definidos (base, equipamentos, habilidades passivas, status, `Pico`, `Percentuais` numa parcela só); `add` com até 2 casas; galeria lida de `CONTENT_DIR/avatars.json`; `avatarId: null` → `notString`; cenários com valores exatos. |
 | 1.36 | 2026-12-01 | FE | FEAT-34 `acordado`: frontend aceita a v1.35 sem mudanças (rótulos, ordem e valores prontos do backend; o frontend só formata o sinal, inclusive `add` com decimais). T-142 liberada com MSW. |
-| 1.37 | 2026-12-01 | BE | FEAT-34 `implementado (BE)` (SPEC-BACKEND T-128 a T-131). Cenários cobertos pelos e2e `list-avatars`, `create-party`, `get-party` e `take-party-action` (`index.breakdown`, `index.combat`), 64 testes com `CONTENT_DIR=test/fixtures/content`. Sem mudança de formato. Galeria de teste: `test-avatar-a`, `test-avatar-b`; `content/base` não tem `avatars.json` (galeria vazia). |
+| 1.37 | 2026-12-01 | BE | FEAT-34 `implementado (BE)`, sem mudança de formato. Galeria lida de `CONTENT_DIR/avatars.json` (conteúdo de teste: `test-avatar-a`, `test-avatar-b`; `content/base`: `[]`). |
 | 1.38 | 2026-12-01 | FE | FEAT-34 `validado` (T-143): os cenários da seção passaram com chamadas HTTP contra o backend real (`http://localhost:3333`, `CONTENT_DIR=test/fixtures/content`, health 1.37), e a galeria, a criação com avatar e o popover dos modificadores (Ataque 6, Defesa 19) passaram na tela com o MSW desligado. Sem mudança de formato. |
 | 1.39 | 2026-12-01 | BE | FEAT-35 `proposto (BE)` (SPEC-BACKEND T-144): `Asset` e rotas `/lab/content/assets` (upload multipart, lista, exclusão), `artAssetId`/`imageUrl` em todas as cartas, `CardInput` sem `imageUrl`, `AvatarOption` com `assetId`/`imageUrl`, editor de avatares `/lab/content/avatars`, `CollectionExport` v2 com `assets` em base64 (import aceita 1 e 2); códigos `ASSET_INVALID`, `ASSET_TOO_LARGE`, `ASSET_NOT_FOUND`, `AVATAR_NOT_FOUND`; glossário §2.20. |
 | 1.40 | 2026-12-01 | FE | FEAT-35 → `proposto (FE)`, dois pedidos: (1) limite do corpo do `POST /lab/content/import` definido pelo backend, com `413` `IMPORT_TOO_LARGE` e mensagem pt-BR pronta (o import v2 traz imagens em base64); cenário novo; (2) glossário §2.19 alinhado à §2.20 (avatar pela `imageUrl` do backend). O resto da proposta aceito sem mudanças. |
@@ -4724,3 +4800,5 @@ URLs: API em `http://localhost:3333`; imagens em `http://localhost:8080/assets/<
 | 1.42 | 2026-12-02 | BE | FEAT-35 `implementado (BE)` (SPEC-BACKEND T-144 a T-150): rotas de assets e avatares, arte das cartas, servidor de imagens (nginx), export/import v2 e limite de 50 MB entregues e cobertos por e2e. Sem mudança de formato; `id` de cada arquivo de teste publicado nos cenários. `/health` passa a informar `contractVersion` 1.42. |
 | 1.43 | 2026-12-02 | BE | FEAT-35, retorno da validação do FE (20 de 22 cenários passaram): (1) o cenário de ida e volta do export/import passa a usar uma coleção criada no editor, porque a `fixture` não pode ser reimportada (`fixture.howling-wolves` sem desfechos executáveis; pendência do conteúdo de teste, anterior à FEAT-35); (2) o cenário `CONTENT_REFERENCED` de asset explicita "nenhum save usando a carta"; com saves no banco vale `CONTENT_IN_USE`. Coberto no backend pelo e2e com banco limpo (`replace-card/index.art`). Sem mudança de formato. |
 | 1.44 | 2026-12-02 | FE | FEAT-35 `validado` (T-152): 20 de 22 conferências contra o backend real (`http://localhost:3334`, `fixture`, health 1.42/1.43; imagens pelo nginx em `:8080`) passaram; o `CONTENT_REFERENCED` de asset fica coberto pelo e2e do backend com banco limpo, e a ida e volta do export/import foi validada com uma coleção criada no editor (decisões do autor, v1.43). Sem mudança de formato. |
+| 1.45 | 2026-12-02 | FE | FEAT-36 `proposto (FE)` (SPEC-FRONTEND v1.58): `GET /lab/content/collections/:collectionId/cards` (FEAT-31, `validado`) passa a devolver `EditorCard[]` e ganha os filtros `rarity`, `hasArt`, `zoneType`, `slot`, `itemCategory`, `enemyType`, `enemyCategory`, `classRestriction`; glossário §2.21; cenários com a coleção `mesa`. |
+| 1.46 | 2026-12-02 | BE | FEAT-36 `acordado`, sem mudança de formato. Esclarecimentos: ordem de `details.fields` (type, status, q e os 8 filtros novos, na ordem da query); filtro novo repetido ou vazio → "Valor de filtro desconhecido." ("Informe a busca uma vez só." só em `q`); `enemyType`/`enemyCategory` só em cartas `combatEvent`. |
