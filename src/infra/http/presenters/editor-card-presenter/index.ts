@@ -21,10 +21,10 @@ export interface TEditorCardSummaryHttp {
 }
 
 export class EditorCardPresenter {
-  static toHTTP(editorCard: TEditorCard): TEditorCardHttp {
+  static toHTTP(editorCard: TEditorCard, publicUrl: string): TEditorCardHttp {
     return {
       status: editorCard.status,
-      card: CardPresenter.toHTTP(editorCard.card),
+      card: CardPresenter.toHTTP(editorCard.card, publicUrl),
     }
   }
 

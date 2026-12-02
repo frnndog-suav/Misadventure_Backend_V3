@@ -18,6 +18,7 @@ const CATALOG_MESSAGES: Record<TCatalogIssueReason, string> = {
     'O prêmio aceita atributo, equipamento, item que não seja de conclusão ou montaria.',
   invalidFinalBossEnemy:
     'O campo não é válido para um inimigo jogável do chefe final.',
+  assetNotFound: 'Imagem não encontrada.',
   duplicateId: 'Id repetido.',
   unknownCollection: 'Coleção inexistente.',
   invalidIdFormat:
@@ -266,6 +267,7 @@ export function contentIssueMessage(issue: TContentIssue): string {
     case 'completionItemRequired':
     case 'invalidGrandPrizeCard':
     case 'invalidFinalBossEnemy':
+    case 'assetNotFound':
       return CATALOG_MESSAGES[reason]
     default: {
       const _exhaustive: never = reason

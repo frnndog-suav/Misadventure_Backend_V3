@@ -1,5 +1,6 @@
 import { Body, Controller, Param, Put } from '@nestjs/common'
 import { ReplaceCardUseCase } from '@/domain/catalog/application/use-cases/replace-card'
+import { EnvService } from '../../../env/env.service'
 import { DomainErrorException } from '../../errors/domain-error-exception'
 import {
   EditorCardPresenter,
@@ -8,7 +9,10 @@ import {
 
 @Controller('lab/content/cards/:cardId')
 export class ReplaceCardController {
-  constructor(private readonly replaceCard: ReplaceCardUseCase) {}
+  constructor(
+    private readonly replaceCard: ReplaceCardUseCase,
+    private readonly env: EnvService
+  ) {}
 
   // O corpo vai cru: toda a validação é do domínio (REQ-43, REQ-44).
   @Put()
@@ -20,6 +24,9 @@ export class ReplaceCardController {
     if (result.isLeft()) {
       throw new DomainErrorException(result.value)
     }
-    return EditorCardPresenter.toHTTP(result.value.editorCard)
+    return EditorCardPresenter.toHTTP(
+      result.value.editorCard,
+      this.env.get('PUBLIC_ASSETS_URL')
+    )
   }
 }

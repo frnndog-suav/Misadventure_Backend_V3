@@ -1,7 +1,9 @@
 import { type Either, left, right } from '@/core/error/either'
 import { breaksCommercialCollectionReferences } from '@/domain/catalog/enterprise/commercial-collections'
 import { PartiesRepository } from '@/domain/campaign/application/repositories/parties-repository'
+import { AssetCatalog } from '@/domain/catalog/application/repositories/asset-catalog'
 import { CardInputParser } from '@/domain/catalog/application/repositories/card-input-parser'
+import { loadAssetIds } from '@/domain/catalog/application/use-cases/_shared/asset-ids'
 import { ClassInputParser } from '@/domain/catalog/application/repositories/class-input-parser'
 import { ContentStore } from '@/domain/catalog/application/repositories/content-store'
 import { ContentIdTakenError } from '@/domain/catalog/application/use-cases/_errors/content-id-taken-error'
@@ -91,7 +93,8 @@ export class ImportCollectionUseCase {
     private readonly contentStore: ContentStore,
     private readonly cardInputParser: CardInputParser,
     private readonly classInputParser: ClassInputParser,
-    private readonly partiesRepository: PartiesRepository
+    private readonly partiesRepository: PartiesRepository,
+    private readonly assetCatalog?: AssetCatalog
   ) {}
 
   async execute({
@@ -128,7 +131,8 @@ export class ImportCollectionUseCase {
         collection,
         issues,
         outside.map(({ card }) => card),
-        (await this.contentStore.listCollections()).map(({ id }) => id)
+        (await this.contentStore.listCollections()).map(({ id }) => id),
+        await loadAssetIds(this.assetCatalog)
       )
       const editorCards = [
         ...outside,
@@ -534,7 +538,8 @@ export class ImportCollectionUseCase {
     collection: TCollectionInput | null,
     issues: TContentIssue[],
     referenceCards: readonly TCard[],
-    referenceCollectionIds: readonly string[]
+    referenceCollectionIds: readonly string[],
+    assetIds: ReadonlySet<string> | undefined
   ): TParsedCard[] {
     const parsedCards: TParsedCard[] = []
     const seenIds = new Set<string>()
@@ -584,7 +589,9 @@ export class ImportCollectionUseCase {
       const parsed = this.cardInputParser.parse({
         ...Object.fromEntries(
           Object.entries(raw).filter(
-            ([key]) => key !== 'id' && key !== 'collectionId'
+            // `imageUrl` só existe na resposta (REQ-208): o export a traz e o import a ignora.
+            ([key]) =>
+              key !== 'id' && key !== 'collectionId' && key !== 'imageUrl'
           )
         ),
         slug: id.slice(prefix.length),
@@ -620,6 +627,7 @@ export class ImportCollectionUseCase {
         cards: sortByCardId(parsedCards.map(({ card }) => card)),
         referenceCards,
         referenceCollectionIds,
+        assetIds,
       })
       for (const issue of integrity) {
         if (issue.cardId === null) continue

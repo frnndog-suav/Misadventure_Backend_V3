@@ -25,6 +25,8 @@ describe('POST /lab/content/cards/:cardId/duplicate (e2e)', () => {
         type: 'attribute',
         id: 'fixture.strength-basic-copia',
         collectionId: 'fixture',
+        artAssetId: null,
+        imageUrl: null,
         name: 'Força',
         flavorText: null,
         rarity: 'common',

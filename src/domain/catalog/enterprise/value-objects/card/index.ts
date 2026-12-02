@@ -554,7 +554,10 @@ export type TMountCard = Readonly<{
   abilities: readonly TAbility[]
 }>
 
-export type TCard =
+/** REQ-208: id de um asset (D-168). Ausente em conteúdo legado = sem arte. */
+export type TCardArt = Readonly<{ artAssetId?: string | null }>
+
+export type TCard = (
   | TZoneCard
   | TAttributeCard
   | TEquipmentCard
@@ -564,6 +567,8 @@ export type TCard =
   | TZoneQuestCard
   | TDimensionCard
   | TMountCard
+) &
+  TCardArt
 
 export type TCollection = Readonly<{ id: string; name: string }>
 

@@ -2,6 +2,7 @@ import { Global, Module } from '@nestjs/common'
 
 import { AssetStorage } from '@/core/ports/asset-storage'
 import { ContentHasher } from '@/core/ports/content-hasher'
+import { PartiesRepository } from '@/domain/campaign/application/repositories/parties-repository'
 import { AssetCatalog } from '@/domain/catalog/application/repositories/asset-catalog'
 import { AssetUsage } from '@/domain/catalog/application/repositories/asset-usage'
 import { AvatarCatalog } from '@/domain/catalog/application/repositories/avatar-catalog'
@@ -13,7 +14,7 @@ import { ContentStore } from '@/domain/catalog/application/repositories/content-
 import { FileAssetCatalog, loadAssets } from '../assets/file-asset-catalog'
 import { FileAssetStorage } from '../assets/file-asset-storage'
 import { NodeContentHasher } from '../assets/node-content-hasher'
-import { NoAssetUsage } from '../assets/no-asset-usage'
+import { ContentAssetUsage } from '../assets/content-asset-usage'
 import { EnvService } from '../env/env.service'
 import { FileAvatarCatalog, loadAvatars } from './file-avatar-catalog'
 import { FileContentStore } from './file-content-store'
@@ -65,7 +66,12 @@ import { ZodClassInputParser } from './zod-class-input-parser'
         new FileAssetStorage(env.get('CONTENT_DIR')),
     },
     { provide: ContentHasher, useClass: NodeContentHasher },
-    { provide: AssetUsage, useClass: NoAssetUsage },
+    {
+      provide: AssetUsage,
+      inject: [FileContentStore, PartiesRepository],
+      useFactory: (store: FileContentStore, parties: PartiesRepository) =>
+        new ContentAssetUsage(store, parties),
+    },
     { provide: CardCatalog, useExisting: FileContentStore },
     { provide: ContentStore, useExisting: FileContentStore },
     { provide: CardInputParser, useClass: ZodCardInputParser },

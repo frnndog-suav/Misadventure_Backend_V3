@@ -27,6 +27,7 @@ describe('Ferreiro no catálogo e no editor (e2e)', () => {
       collectionId: string
     }
     const { id, collectionId, ...rest } = card
+    delete rest.imageUrl // só na resposta (CONTRATO FEAT-35)
     return { ...rest, slug: id.slice(collectionId.length + 1) }
   }
 

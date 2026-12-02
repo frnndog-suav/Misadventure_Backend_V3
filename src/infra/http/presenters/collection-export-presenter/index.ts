@@ -17,7 +17,10 @@ export interface TCollectionExportHttp {
 }
 
 export class CollectionExportPresenter {
-  static toHTTP(file: TCollectionExport): TCollectionExportHttp {
+  static toHTTP(
+    file: TCollectionExport,
+    publicUrl: string
+  ): TCollectionExportHttp {
     return {
       formatVersion: file.formatVersion,
       collection: {
@@ -25,7 +28,9 @@ export class CollectionExportPresenter {
         name: file.collection.name,
         description: file.collection.description,
       },
-      cards: file.cards.map((entry) => EditorCardPresenter.toHTTP(entry)),
+      cards: file.cards.map((entry) =>
+        EditorCardPresenter.toHTTP(entry, publicUrl)
+      ),
       classes: file.classes.map((entry) => EditorClassPresenter.toHTTP(entry)),
     }
   }

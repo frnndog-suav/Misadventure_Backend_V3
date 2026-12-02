@@ -1,5 +1,6 @@
 import type {
   TAttributeCard,
+  TCardArt,
   TCard,
   TClassDefinition,
   TCollection,
@@ -92,8 +93,8 @@ export function makeUrbanZoneCard(
 }
 
 export function makeAttributeCard(
-  override: Partial<TAttributeCard> = {}
-): TAttributeCard {
+  override: Partial<TAttributeCard> & TCardArt = {}
+): TAttributeCard & TCardArt {
   return {
     type: 'attribute',
     id: 'fixture.strength-basic',

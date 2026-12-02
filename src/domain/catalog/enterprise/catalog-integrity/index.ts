@@ -58,6 +58,7 @@ export type TCatalogIssueReason =
   | 'duplicateValue'
   | 'effectsNotAllowed'
   | 'effectsRequired'
+  | 'assetNotFound'
   | 'onlyForWeapons'
   | 'empty'
   // REQ-26
@@ -143,6 +144,11 @@ export type TCatalogContent = {
    * `boosterCollectionId` (REQ-136); elas mesmas não são conferidas.
    */
   referenceCollectionIds?: readonly string[]
+  /**
+   * REQ-208: ids dos assets existentes. Presente = o `artAssetId` de cada
+   * carta precisa estar aqui; ausente = a arte não é conferida.
+   */
+  assetIds?: ReadonlySet<string>
 }
 
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/
@@ -161,6 +167,7 @@ export function checkCatalogIntegrity({
   classes = [],
   referenceCards = [],
   referenceCollectionIds = [],
+  assetIds,
 }: TCatalogContent): TCatalogIssue[] {
   const issues: TCatalogIssue[] = []
 
@@ -209,6 +216,10 @@ export function checkCatalogIntegrity({
 
     if (cardIds.has(card.id)) report('id', 'duplicateId')
     cardIds.add(card.id)
+
+    if (assetIds && card.artAssetId != null && !assetIds.has(card.artAssetId)) {
+      report('artAssetId', 'assetNotFound')
+    }
 
     if (!collectionIds.has(card.collectionId)) {
       report('collectionId', 'unknownCollection')

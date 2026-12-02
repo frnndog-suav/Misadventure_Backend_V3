@@ -23,6 +23,7 @@ import {
   collectionFileSchema,
 } from './card-schemas'
 import { ASSETS_DIR, ASSETS_FILE } from '../assets/asset-paths'
+import { loadAssets } from '../assets/file-asset-catalog'
 import { AVATARS_FILE } from './file-avatar-catalog'
 import { catalogIssueMessage, contentIssueMessage } from './content-messages'
 
@@ -106,6 +107,19 @@ export async function loadContent(
     }
   }
 
+  // REQ-208: a arte das cartas é conferida contra o `assets.json` da raiz do
+  // conteúdo (a pasta pai quando o caminho é uma coleção ou um arquivo).
+  const assetsRoot = info.isFile()
+    ? dirname(dirname(path))
+    : collectionDirs[0] === path
+      ? dirname(path)
+      : path
+  const loadedAssets = await loadAssets(assetsRoot)
+  if (!loadedAssets.ok) problems.push(...loadedAssets.problems)
+  const assetIds = new Set(
+    loadedAssets.ok ? loadedAssets.assets.map(({ id }) => id) : []
+  )
+
   for (const dir of collectionDirs) {
     const collectionId = basename(dir)
     const collection = await readCollection(dir, problems)
@@ -133,6 +147,7 @@ export async function loadContent(
   for (const issue of checkCatalogIntegrity({
     collections,
     cards: cards.map(({ card }) => card),
+    assetIds,
     classes: classes.map(({ status, classDefinition }) => ({
       ...classDefinition,
       status,

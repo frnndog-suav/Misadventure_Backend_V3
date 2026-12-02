@@ -174,5 +174,6 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 7. `docs/devlog/tempo.html`: registro de tempo (array `SESSOES`); só a `/registrar-etapa` (passo 7) o altera: uma linha por etapa, com as horas de `node .claude/hooks/tempo.mjs fechar <ID>`, sem perguntar ao autor. Fora disso, não ler nem alterar.
 8. Convenções do autor (2026-11-14): mensagem de commit sugerida sempre em inglês; Docker ligado só para testar e desligado ao terminar. Revisão 2026-11-15: o Docker é manual (o autor abre o Docker Desktop e sobe/para containers; o agente só pede e confere com `docker compose ps`).
 9. No Codex, siga a seção **Operação do ambiente local** de `AGENTS.md`. As horas ficam a preencher pelo autor.
-| 146 | T-145 | [Domínio dos assets](146-T-145-dominio-dos-assets.md) | aguardando revisão |
-| 147 | T-146 | [Infra e servidor de imagens](147-T-146-infra-e-servidor-de-imagens.md) | aguardando revisão |
+| 146 | T-145 | [Domínio dos assets](146-T-145-dominio-dos-assets.md) | concluída |
+| 147 | T-146 | [Infra e servidor de imagens](147-T-146-infra-e-servidor-de-imagens.md) | concluída |
+| 148 | T-147 | [Arte das cartas](148-T-147-arte-das-cartas.md) | aguardando revisão |

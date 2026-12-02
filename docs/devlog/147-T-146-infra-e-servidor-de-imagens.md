@@ -23,6 +23,8 @@ Infra da FEAT-35 para imagens (REQ-206, REQ-207, REQ-211, D-167, D-169 a D-171):
 - e2e: `VITE_CONFIG_NATIVE_IGNORE_WARNING=true npx vitest run --pool=vmForks --config vitest.config.e2e.ts src/infra/http/controllers/create-asset src/infra/http/controllers/list-assets src/infra/http/controllers/delete-asset` → verdes.
 - Compose: `docker compose up -d`, upload pelo backend e `curl -I http://localhost:8080/assets/<red>` → `200`, `image/png`, `Cache-Control: public, max-age=31536000, immutable`.
 
+- Roteiro executado pelo autor (2026-12-02, compose no ar): upload `201` com `bytes: 73`, `width: 4`, `height: 2`; `curl -I` → `200`, `Content-Type: image/png`, `Cache-Control: public, max-age=31536000, immutable`; `fake.png` → `ASSET_INVALID`. Tudo conforme.
+
 ## Problemas
 - Pool padrão do Vitest quebrado no ambiente (ver devlog 146); usado `--pool=vmForks`.
 - Pré-existentes, iguais no HEAD (conferido num worktree limpo): 22 unitários falham (`test/fixtures/content/123teste` e `xxx-123` versionados; mapper sob vmForks) e 2 e2e (`catalog-published-only`, `delete-collection`). `list-avatars` e2e falha só com o `.env` local do autor (`CONTENT_DIR` vence o `??=` do `setup-e2e`).

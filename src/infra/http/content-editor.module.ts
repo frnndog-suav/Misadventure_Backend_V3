@@ -65,15 +65,25 @@ function withStore<T>(useCase: new (store: ContentStore) => T): Provider {
   }
 }
 
-/** Caso de uso que também recebe o corpo cru de uma carta (D-46). */
+/**
+ * Caso de uso que também recebe o corpo cru de uma carta (D-46) e confere a
+ * arte contra o catálogo de assets (REQ-208).
+ */
 function withStoreAndParser<T>(
-  useCase: new (store: ContentStore, parser: CardInputParser) => T
+  useCase: new (
+    store: ContentStore,
+    parser: CardInputParser,
+    assets: AssetCatalog
+  ) => T
 ): Provider {
   return {
     provide: useCase,
-    inject: [ContentStore, CardInputParser],
-    useFactory: (store: ContentStore, parser: CardInputParser) =>
-      new useCase(store, parser),
+    inject: [ContentStore, CardInputParser, AssetCatalog],
+    useFactory: (
+      store: ContentStore,
+      parser: CardInputParser,
+      assets: AssetCatalog
+    ) => new useCase(store, parser, assets),
   }
 }
 
@@ -173,19 +183,33 @@ const assetProviders: Provider[] = [
         CardInputParser,
         ClassInputParser,
         PartiesRepository,
+        AssetCatalog,
       ],
       useFactory: (
         store: ContentStore,
         cardParser: CardInputParser,
         classParser: ClassInputParser,
-        parties: PartiesRepository
-      ) => new ImportCollectionUseCase(store, cardParser, classParser, parties),
+        parties: PartiesRepository,
+        assets: AssetCatalog
+      ) =>
+        new ImportCollectionUseCase(
+          store,
+          cardParser,
+          classParser,
+          parties,
+          assets
+        ),
     },
     withStore(ListEditorCardsUseCase),
     withStoreAndParser(CreateCardUseCase),
     withStore(GetEditorCardUseCase),
     withStoreAndParser(ReplaceCardUseCase),
-    withStore(PublishCardUseCase),
+    {
+      provide: PublishCardUseCase,
+      inject: [ContentStore, AssetCatalog],
+      useFactory: (store: ContentStore, assets: AssetCatalog) =>
+        new PublishCardUseCase(store, assets),
+    },
     withStore(DuplicateCardUseCase),
     withStoreAndParties(DeleteCardUseCase),
     withStore(ListEditorClassesUseCase),

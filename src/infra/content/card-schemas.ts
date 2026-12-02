@@ -236,10 +236,13 @@ const questStage = z.discriminatedUnion('type', [
 ])
 
 const id = text
+/** REQ-208: id do asset da arte; ausente ou null = sem arte (D-168). */
+const art = { artAssetId: z.string().min(1).nullable().optional() }
 
 const cardSchemas = {
   zone: z.strictObject({
     id,
+    ...art,
     title: text,
     zoneType: z.enum(ZONE_TYPES),
     location: text,
@@ -264,6 +267,7 @@ const cardSchemas = {
   }),
   attribute: z.strictObject({
     id,
+    ...art,
     name: text,
     flavorText,
     rarity: z.enum(RARITIES),
@@ -274,6 +278,7 @@ const cardSchemas = {
   }),
   equipment: z.strictObject({
     id,
+    ...art,
     name: text,
     flavorText,
     rarity: z.enum(RARITIES),
@@ -296,6 +301,7 @@ const cardSchemas = {
   }),
   item: z.strictObject({
     id,
+    ...art,
     name: text,
     flavorText,
     rarity: z.enum(RARITIES),
@@ -322,6 +328,7 @@ const cardSchemas = {
   }),
   randomEvent: z.strictObject({
     id,
+    ...art,
     title: text,
     flavorText,
     requirements: z.array(z.union([ruleText, eventRequirement])),
@@ -332,6 +339,7 @@ const cardSchemas = {
   }),
   combatEvent: z.strictObject({
     id,
+    ...art,
     title: text,
     flavorText,
     ...combatFields,
@@ -340,6 +348,7 @@ const cardSchemas = {
   }),
   zoneQuest: z.strictObject({
     id,
+    ...art,
     title: text,
     summary: text,
     stages: z.array(questStage).min(1),
@@ -347,6 +356,7 @@ const cardSchemas = {
   }),
   dimension: z.strictObject({
     id,
+    ...art,
     name: text,
     flavorText,
     releaseOrder: z.number(),
@@ -376,6 +386,7 @@ const cardSchemas = {
   // REQ-155: tipos e criatura vazios são conferidos na integridade (mensagem própria).
   mount: z.strictObject({
     id,
+    ...art,
     name: text,
     flavorText,
     rarity: z.enum(RARITIES),

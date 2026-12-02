@@ -46,6 +46,8 @@ describe('GET /lab/content/collections/:collectionId/export (e2e)', () => {
             type: 'attribute',
             id: 'bosque.forca-bruta',
             collectionId: 'bosque',
+            artAssetId: null,
+            imageUrl: null,
             name: 'Força',
             flavorText: null,
             rarity: 'common',

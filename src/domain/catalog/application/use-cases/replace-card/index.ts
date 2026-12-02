@@ -1,6 +1,8 @@
 import { type Either, left, right } from '@/core/error/either'
 import { breaksCommercialCollectionReferences } from '@/domain/catalog/enterprise/commercial-collections'
+import { AssetCatalog } from '@/domain/catalog/application/repositories/asset-catalog'
 import { CardInputParser } from '@/domain/catalog/application/repositories/card-input-parser'
+import { loadAssetIds } from '@/domain/catalog/application/use-cases/_shared/asset-ids'
 import { ContentStore } from '@/domain/catalog/application/repositories/content-store'
 import { commercialCollectionPublicationIssues } from '@/domain/catalog/enterprise/commercial-collections'
 import {
@@ -59,7 +61,8 @@ export type TReplaceCardUseCaseResponse = Either<
 export class ReplaceCardUseCase {
   constructor(
     private readonly contentStore: ContentStore,
-    private readonly cardInputParser: CardInputParser
+    private readonly cardInputParser: CardInputParser,
+    private readonly assetCatalog?: AssetCatalog
   ) {}
 
   async execute({
@@ -149,7 +152,8 @@ export class ReplaceCardUseCase {
         citesOtherCards(card) ? cardsOutside(allCards, collectionId) : [],
         card.type === 'item'
           ? (await this.contentStore.listCollections()).map(({ id }) => id)
-          : []
+          : [],
+        await loadAssetIds(this.assetCatalog)
       ),
       ...(current.status === 'published'
         ? [

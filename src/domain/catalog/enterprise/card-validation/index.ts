@@ -60,6 +60,8 @@ export function sortByCardId<T extends { readonly id: string }>(
  * em `rewardDecks` (REQ-82, D-91) e no estoque do mercado (REQ-136).
  * `referenceCollectionIds` = os ids das outras coleções, só para o
  * `boosterCollectionId` (REQ-136).
+ * `assetIds` = ids dos assets existentes, para conferir `artAssetId`
+ * (REQ-208); ausente = a arte não é conferida.
  */
 export function validateCandidate(
   collection: TContentCollection,
@@ -68,7 +70,8 @@ export function validateCandidate(
   replacedId?: string,
   otherDimensions: readonly TDimensionCard[] = [],
   referenceCards: readonly TCard[] = [],
-  referenceCollectionIds: readonly string[] = []
+  referenceCollectionIds: readonly string[] = [],
+  assetIds?: ReadonlySet<string>
 ): TContentIssue[] {
   const issues: TContentIssue[] = []
 
@@ -92,6 +95,7 @@ export function validateCandidate(
     cards: [...otherDimensions, ...cards],
     referenceCards,
     referenceCollectionIds,
+    assetIds,
   })) {
     if (issue.cardId !== candidate.id) continue
     // `id` e `collectionId` saem do `slug` e da rota, não do corpo.

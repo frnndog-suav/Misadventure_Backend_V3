@@ -1,5 +1,6 @@
 import { Controller, Get, Param } from '@nestjs/common'
 import { ExportCollectionUseCase } from '@/domain/catalog/application/use-cases/export-collection'
+import { EnvService } from '../../../env/env.service'
 import { DomainErrorException } from '../../errors/domain-error-exception'
 import {
   CollectionExportPresenter,
@@ -8,7 +9,10 @@ import {
 
 @Controller('lab/content/collections/:collectionId/export')
 export class ExportCollectionController {
-  constructor(private readonly exportCollection: ExportCollectionUseCase) {}
+  constructor(
+    private readonly exportCollection: ExportCollectionUseCase,
+    private readonly env: EnvService
+  ) {}
 
   @Get()
   async handle(
@@ -18,6 +22,9 @@ export class ExportCollectionController {
     if (result.isLeft()) {
       throw new DomainErrorException(result.value)
     }
-    return CollectionExportPresenter.toHTTP(result.value.file)
+    return CollectionExportPresenter.toHTTP(
+      result.value.file,
+      this.env.get('PUBLIC_ASSETS_URL')
+    )
   }
 }

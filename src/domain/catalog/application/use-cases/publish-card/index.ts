@@ -1,5 +1,7 @@
 import { type Either, left, right } from '@/core/error/either'
+import { AssetCatalog } from '@/domain/catalog/application/repositories/asset-catalog'
 import { ContentStore } from '@/domain/catalog/application/repositories/content-store'
+import { loadAssetIds } from '@/domain/catalog/application/use-cases/_shared/asset-ids'
 import { commercialCollectionPublicationIssues } from '@/domain/catalog/enterprise/commercial-collections'
 import {
   cardsOutside,
@@ -30,7 +32,10 @@ export type TPublishCardUseCaseResponse = Either<
 
 /** REQ-45: revalida (REQ-43, D-50) e publica; já publicada = sem mudança. */
 export class PublishCardUseCase {
-  constructor(private readonly contentStore: ContentStore) {}
+  constructor(
+    private readonly contentStore: ContentStore,
+    private readonly assetCatalog?: AssetCatalog
+  ) {}
 
   async execute({
     cardId,
@@ -58,7 +63,8 @@ export class PublishCardUseCase {
         citesOtherCards(card) ? cardsOutside(allCards, card.collectionId) : [],
         card.type === 'item'
           ? (await this.contentStore.listCollections()).map(({ id }) => id)
-          : []
+          : [],
+        await loadAssetIds(this.assetCatalog)
       ),
       ...commercialCollectionPublicationIssues(card, allCards),
       ...rewardDeckPublicationIssues(card, statusById(allCards)),

@@ -25,6 +25,8 @@ describe('GET /lab/content/cards/:cardId (e2e)', () => {
         type: 'attribute',
         id: 'fixture.strength-basic',
         collectionId: 'fixture',
+        artAssetId: null,
+        imageUrl: null,
         name: 'Força',
         flavorText: null,
         rarity: 'common',
