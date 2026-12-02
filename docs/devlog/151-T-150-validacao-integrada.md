@@ -33,3 +33,9 @@ AVISO DE FRONTEND — FEAT-35 (entregue na resposta da tarefa): CONTRATO v1.42 e
 
 ## Commit sugerido
 `docs/t-150 feat-35 implemented be`
+
+## Retorno do frontend (2026-12-02)
+Validação contra o backend real: na instância de produção, todos os cenários sem fixture passaram. Na instância com cópia da fixture (porta 3334), 20 de 22 passaram.
+- `DELETE <red>` usado só pela carta voltou `CONTENT_IN_USE`, não `CONTENT_REFERENCED`: o banco compartilhado tinha 628 saves antigos com a `fixture.blade-of-dusk`, e a precedência do contrato manda `CONTENT_IN_USE` primeiro. Decisão do autor: aceitar como prova o e2e com banco limpo (`replace-card/index.art.controller.e2e-spec.ts`).
+- O import do export da `fixture` foi recusado (`cards.26…eventDecks.0.cards.1.cardId.goodOutcome/badOutcome`): a `fixture.test-dimension` cita a `fixture.howling-wolves`, que tem desfechos só em texto, e a regra de publicação da FEAT-32 (`combatDeckPublicationIssues`) recusa. O boot não aplica essa regra, por isso a fixture carrega. O problema é anterior à FEAT-35. Decisão do autor: o cenário passa a usar uma coleção criada no editor; corrigir a fixture fica como pendência fora da FEAT-35.
+- CONTRATO v1.42 → v1.43 (só cenários); `CONTRACT_VERSION` → 1.43.
