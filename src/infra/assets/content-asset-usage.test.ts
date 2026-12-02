@@ -3,27 +3,33 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import type { PartiesRepository } from '@/domain/campaign/application/repositories/parties-repository'
 import { makeAttributeCard } from '../../../test/factories/make-card'
 import { InMemoryContentStore } from '../../../test/fakes/in-memory-content-store'
+import { InMemoryAvatarCatalog } from '../../../test/repositories/in-memory-avatar-catalog'
 import { ContentAssetUsage } from './content-asset-usage'
 
 const ART = `${'a'.repeat(64)}.png`
 
-describe('ContentAssetUsage (REQ-207, REQ-208)', () => {
+describe('ContentAssetUsage (REQ-207, REQ-208, REQ-209)', () => {
   let store: InMemoryContentStore
+  let avatars: InMemoryAvatarCatalog
   let cardIdsInUse: Set<string>
+  let avatarIdsInUse: Set<string>
   let sut: ContentAssetUsage
 
   beforeEach(() => {
     store = new InMemoryContentStore()
     store.collections = [{ id: 'fixture', name: 'C', description: '' }]
+    avatars = new InMemoryAvatarCatalog()
     cardIdsInUse = new Set()
+    avatarIdsInUse = new Set()
     const parties = {
       findContentInUse: async () => ({
         collectionIds: new Set<string>(),
         cardIds: cardIdsInUse,
         playerClasses: new Set<string>(),
+        avatarIds: avatarIdsInUse,
       }),
     } as unknown as PartiesRepository
-    sut = new ContentAssetUsage(store, parties)
+    sut = new ContentAssetUsage(store, parties, avatars)
   })
 
   it('REQ-207: nenhuma carta cita a arte → sem uso', async () => {
@@ -53,5 +59,31 @@ describe('ContentAssetUsage (REQ-207, REQ-208)', () => {
       inSave: true,
       inContent: true,
     })
+  })
+
+  it('REQ-209: avatar da galeria cita a imagem → inContent, não inSave', async () => {
+    avatars.items = [{ id: 'lia', name: 'Lia', assetId: ART }]
+    expect(await sut.findReferences(ART)).toEqual({
+      inSave: false,
+      inContent: true,
+    })
+  })
+
+  it('REQ-209: avatar que cita a imagem foi escolhido por um save → inSave e inContent', async () => {
+    avatars.items = [{ id: 'lia', name: 'Lia', assetId: ART }]
+    avatarIdsInUse.add('lia')
+    expect(await sut.findReferences(ART)).toEqual({
+      inSave: true,
+      inContent: true,
+    })
+  })
+
+  it('REQ-209: save que usa outro avatar não segura esta imagem', async () => {
+    avatars.items = [
+      { id: 'lia', name: 'Lia', assetId: ART },
+      { id: 'bia', name: 'Bia', assetId: null },
+    ]
+    avatarIdsInUse.add('bia')
+    expect((await sut.findReferences(ART)).inSave).toBe(false)
   })
 })

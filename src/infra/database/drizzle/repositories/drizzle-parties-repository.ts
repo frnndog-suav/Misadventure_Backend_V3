@@ -152,10 +152,12 @@ export class DrizzlePartiesRepository implements PartiesRepository {
     collectionIds: ReadonlySet<string>
     cardIds: ReadonlySet<string>
     playerClasses: ReadonlySet<string>
+    avatarIds: ReadonlySet<string>
   }> {
     const cardIds = new Set<string>()
     const collectionIds = new Set<string>()
     const playerClasses = new Set<string>()
+    const avatarIds = new Set<string>()
     const [savedParties, gameConfig] = await Promise.all([
       this.findAll(),
       this.gameConfigRepository.get(),
@@ -170,8 +172,11 @@ export class DrizzlePartiesRepository implements PartiesRepository {
       for (const id of inUse.cardIds) cardIds.add(id)
       for (const playerClass of inUse.playerClasses)
         playerClasses.add(playerClass)
+      for (const member of party.members) {
+        if (member.avatarId !== null) avatarIds.add(member.avatarId)
+      }
     }
-    return { cardIds, playerClasses, collectionIds }
+    return { cardIds, playerClasses, collectionIds, avatarIds }
   }
 
   async delete(party: Party): Promise<void> {

@@ -176,4 +176,5 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 9. No Codex, siga a seção **Operação do ambiente local** de `AGENTS.md`. As horas ficam a preencher pelo autor.
 | 146 | T-145 | [Domínio dos assets](146-T-145-dominio-dos-assets.md) | concluída |
 | 147 | T-146 | [Infra e servidor de imagens](147-T-146-infra-e-servidor-de-imagens.md) | concluída |
-| 148 | T-147 | [Arte das cartas](148-T-147-arte-das-cartas.md) | aguardando revisão |
+| 148 | T-147 | [Arte das cartas](148-T-147-arte-das-cartas.md) | concluída |
+| 149 | T-148 | [Avatares no editor](149-T-148-avatares-no-editor.md) | aguardando revisão |

@@ -4,8 +4,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { createApp } from '../../../../../test/lab-app'
 
 const EXPECTED = [
-  { id: 'test-avatar-a', name: 'Avatar A' },
-  { id: 'test-avatar-b', name: 'Avatar B' },
+  { id: 'test-avatar-a', name: 'Avatar A', assetId: null, imageUrl: null },
+  { id: 'test-avatar-b', name: 'Avatar B', assetId: null, imageUrl: null },
 ]
 
 describe('GET /catalog/avatars (e2e)', () => {

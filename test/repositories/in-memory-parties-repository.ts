@@ -44,18 +44,23 @@ export class InMemoryPartiesRepository implements PartiesRepository {
     collectionIds: ReadonlySet<string>
     cardIds: ReadonlySet<string>
     playerClasses: ReadonlySet<string>
+    avatarIds: ReadonlySet<string>
   }> {
     const cardIds = new Set<string>()
     const collectionIds = new Set<string>()
     const playerClasses = new Set<string>()
+    const avatarIds = new Set<string>()
     for (const item of this.items) {
       const inUse = item.contentInUse()
       for (const id of item.dimension.commercialCollectionIds ?? [])
         collectionIds.add(id)
       inUse.cardIds.forEach((id) => cardIds.add(id))
       inUse.playerClasses.forEach((id) => playerClasses.add(id))
+      for (const member of item.members) {
+        if (member.avatarId !== null) avatarIds.add(member.avatarId)
+      }
     }
-    return { cardIds, playerClasses, collectionIds }
+    return { cardIds, playerClasses, collectionIds, avatarIds }
   }
 }
 

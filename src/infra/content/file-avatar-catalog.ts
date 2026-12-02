@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises'
+import { readFile, rename, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { z } from 'zod'
 
@@ -12,7 +12,11 @@ import type { TContentProblem } from './load-content'
 export const AVATARS_FILE = 'avatars.json'
 
 const avatarListSchema = z.array(
-  z.object({ id: z.string().min(1), name: z.string().min(1) })
+  z.object({
+    id: z.string().min(1),
+    name: z.string().min(1),
+    assetId: z.string().min(1).nullable().optional(),
+  })
 )
 
 export type TLoadAvatarsResult =
@@ -51,7 +55,7 @@ export async function loadAvatars(root: string): Promise<TLoadAvatarsResult> {
   if (!parsed.success) {
     const issue = parsed.error.issues[0]
     return fail(
-      `Galeria inválida: esperado uma lista de { id, name } com textos não vazios${
+      `Galeria inválida: esperado uma lista de { id, name, assetId? } com textos não vazios${
         issue && issue.path.length > 0 ? ` (em ${issue.path.join('.')})` : ''
       }.`
     )
@@ -62,15 +66,73 @@ export async function loadAvatars(root: string): Promise<TLoadAvatarsResult> {
     if (seen.has(id)) return fail(`Id de avatar repetido: "${id}".`)
     seen.add(id)
   }
-  return { ok: true, avatars: parsed.data }
+  return {
+    ok: true,
+    avatars: parsed.data.map(({ id, name, assetId }) => ({
+      id,
+      name,
+      assetId: assetId ?? null,
+    })),
+  }
 }
 
+/**
+ * Galeria em `CONTENT_DIR/avatars.json`, na ordem do arquivo. Depois do boot a
+ * memória é a fonte; cada mudança passa por uma fila única, grava o arquivo
+ * (por um temporário, depois `rename`) e só então troca a memória (D-177).
+ */
 export class FileAvatarCatalog extends AvatarCatalog {
-  constructor(private readonly avatars: TAvatarOption[]) {
+  private avatars: readonly TAvatarOption[]
+  private queue: Promise<void> = Promise.resolve()
+
+  constructor(
+    private readonly root: string,
+    avatars: readonly TAvatarOption[]
+  ) {
     super()
+    this.avatars = avatars.map((avatar) => ({ ...avatar }))
   }
 
   async list(): Promise<TAvatarOption[]> {
-    return this.avatars.map(({ id, name }) => ({ id, name }))
+    return this.avatars.map((avatar) => ({ ...avatar }))
+  }
+
+  async find(id: string): Promise<TAvatarOption | null> {
+    const avatar = this.avatars.find((a) => a.id === id)
+    return avatar ? { ...avatar } : null
+  }
+
+  add(avatar: TAvatarOption): Promise<void> {
+    return this.mutate((avatars) => [...avatars, { ...avatar }])
+  }
+
+  replace(currentId: string, avatar: TAvatarOption): Promise<void> {
+    return this.mutate((avatars) =>
+      avatars.map((a) => (a.id === currentId ? { ...avatar } : a))
+    )
+  }
+
+  delete(id: string): Promise<void> {
+    return this.mutate((avatars) => avatars.filter((a) => a.id !== id))
+  }
+
+  private mutate(
+    change: (avatars: readonly TAvatarOption[]) => TAvatarOption[]
+  ): Promise<void> {
+    const run = this.queue.then(async () => {
+      const next = change(this.avatars)
+      const target = join(this.root, AVATARS_FILE)
+      const temporary = `${target}.tmp`
+      await writeFile(
+        temporary,
+        `${JSON.stringify(next, null, 2)}
+`,
+        'utf8'
+      )
+      await rename(temporary, target)
+      this.avatars = next
+    })
+    this.queue = run.catch(() => undefined)
+    return run
   }
 }

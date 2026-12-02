@@ -4,6 +4,15 @@ import { ContentHasher } from '@/core/ports/content-hasher'
 import { PartiesRepository } from '@/domain/campaign/application/repositories/parties-repository'
 import { AssetCatalog } from '@/domain/catalog/application/repositories/asset-catalog'
 import { AssetUsage } from '@/domain/catalog/application/repositories/asset-usage'
+import { AvatarCatalog } from '@/domain/catalog/application/repositories/avatar-catalog'
+import { ListAvatarsUseCase } from '@/domain/catalog/application/use-cases/list-avatars'
+import { CreateAvatarUseCase } from '@/domain/catalog/application/use-cases/create-avatar'
+import { DeleteAvatarUseCase } from '@/domain/catalog/application/use-cases/delete-avatar'
+import { ReplaceAvatarUseCase } from '@/domain/catalog/application/use-cases/replace-avatar'
+import { CreateAvatarController } from './controllers/create-avatar/index.controller'
+import { DeleteAvatarController } from './controllers/delete-avatar/index.controller'
+import { ListEditorAvatarsController } from './controllers/list-editor-avatars/index.controller'
+import { ReplaceAvatarController } from './controllers/replace-avatar/index.controller'
 import { DeleteAssetUseCase } from '@/domain/catalog/application/use-cases/delete-asset'
 import { ListAssetsUseCase } from '@/domain/catalog/application/use-cases/list-assets'
 import { UploadAssetUseCase } from '@/domain/catalog/application/use-cases/upload-asset'
@@ -138,6 +147,31 @@ const assetProviders: Provider[] = [
   },
 ]
 
+/** Casos de uso do editor de avatares (FEAT-35, REQ-209, D-177). */
+const avatarProviders: Provider[] = [
+  {
+    provide: CreateAvatarUseCase,
+    inject: [AvatarCatalog, AssetCatalog],
+    useFactory: (avatars: AvatarCatalog, assets: AssetCatalog) =>
+      new CreateAvatarUseCase(avatars, assets),
+  },
+  {
+    provide: ReplaceAvatarUseCase,
+    inject: [AvatarCatalog, AssetCatalog, PartiesRepository],
+    useFactory: (
+      avatars: AvatarCatalog,
+      assets: AssetCatalog,
+      parties: PartiesRepository
+    ) => new ReplaceAvatarUseCase(avatars, assets, parties),
+  },
+  {
+    provide: DeleteAvatarUseCase,
+    inject: [AvatarCatalog, PartiesRepository],
+    useFactory: (avatars: AvatarCatalog, parties: PartiesRepository) =>
+      new DeleteAvatarUseCase(avatars, parties),
+  },
+]
+
 // Rotas /lab/content/* (FEAT-31); importado pelo LabModule, só com
 // LAB_ENABLED=true (D-51, D-14). As portas vêm do ContentModule (global).
 @Module({
@@ -166,9 +200,19 @@ const assetProviders: Provider[] = [
     CreateAssetController,
     ListAssetsController,
     DeleteAssetController,
+    ListEditorAvatarsController,
+    CreateAvatarController,
+    ReplaceAvatarController,
+    DeleteAvatarController,
   ],
   providers: [
     ...assetProviders,
+    ...avatarProviders,
+    {
+      provide: ListAvatarsUseCase,
+      inject: [AvatarCatalog],
+      useFactory: (catalog: AvatarCatalog) => new ListAvatarsUseCase(catalog),
+    },
     withStore(ListEditorCollectionsUseCase),
     withStore(CreateCollectionUseCase),
     withStore(GetEditorCollectionUseCase),

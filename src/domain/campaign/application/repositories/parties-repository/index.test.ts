@@ -84,4 +84,27 @@ describe('REQ-39: conteúdo em uso por saves', () => {
     expect(after.cardIds.size).toBe(0)
     expect(after.playerClasses.size).toBe(0)
   })
+
+  it('REQ-209: avatares escolhidos pelos membros dos saves entram em avatarIds', async () => {
+    const repository = new InMemoryPartiesRepository()
+    expect((await repository.findContentInUse()).avatarIds.size).toBe(0)
+
+    const host = PartyMember.create(
+      {
+        characterName: 'Ana',
+        kind: 'human',
+        avatarId: 'lia',
+        player: makePlayerState(),
+      },
+      new UniqueEntityID('member-1')
+    )
+    const party = makeParty({ members: [host] })
+    await repository.create(party)
+    expect([...(await repository.findContentInUse()).avatarIds]).toEqual([
+      'lia',
+    ])
+
+    await repository.delete(party)
+    expect((await repository.findContentInUse()).avatarIds.size).toBe(0)
+  })
 })

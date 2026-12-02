@@ -46,7 +46,7 @@ import { ZodClassInputParser } from './zod-class-input-parser'
       useFactory: async (env: EnvService): Promise<FileAvatarCatalog> => {
         const result = await loadAvatars(env.get('CONTENT_DIR'))
         if (!result.ok) throw new InvalidContentError(result.problems)
-        return new FileAvatarCatalog(result.avatars)
+        return new FileAvatarCatalog(env.get('CONTENT_DIR'), result.avatars)
       },
     },
     {
@@ -68,9 +68,12 @@ import { ZodClassInputParser } from './zod-class-input-parser'
     { provide: ContentHasher, useClass: NodeContentHasher },
     {
       provide: AssetUsage,
-      inject: [FileContentStore, PartiesRepository],
-      useFactory: (store: FileContentStore, parties: PartiesRepository) =>
-        new ContentAssetUsage(store, parties),
+      inject: [FileContentStore, PartiesRepository, AvatarCatalog],
+      useFactory: (
+        store: FileContentStore,
+        parties: PartiesRepository,
+        avatars: AvatarCatalog
+      ) => new ContentAssetUsage(store, parties, avatars),
     },
     { provide: CardCatalog, useExisting: FileContentStore },
     { provide: ContentStore, useExisting: FileContentStore },

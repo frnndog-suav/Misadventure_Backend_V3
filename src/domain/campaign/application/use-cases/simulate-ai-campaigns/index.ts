@@ -149,6 +149,7 @@ class NoPersistence extends PartiesRepository {
     collectionIds: ReadonlySet<string>
     cardIds: ReadonlySet<string>
     playerClasses: ReadonlySet<string>
+    avatarIds: ReadonlySet<string>
   }> {
     return this.refuse()
   }
