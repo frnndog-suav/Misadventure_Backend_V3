@@ -5,6 +5,7 @@ import {
   HttpException,
   HttpStatus,
   Logger,
+  PayloadTooLargeException,
 } from '@nestjs/common'
 import { HttpAdapterHost } from '@nestjs/core'
 import type { DomainError } from '@/core/error/domain-error'
@@ -27,8 +28,23 @@ const INTERNAL_ERROR: TErrorBody = {
   },
 }
 
-type TInvalidBody = {
-  error: { code: string; message: string; details: { fields: unknown[] } }
+type TInvalidBody =
+  | TErrorBody
+  | {
+      error: { code: string; message: string; details: { fields: unknown[] } }
+    }
+
+const ASSETS_PATH = '/lab/content/assets'
+
+const ASSET_INVALID: TErrorBody = {
+  error: {
+    code: 'ASSET_INVALID',
+    message: 'Envie uma imagem PNG, JPEG ou WebP.',
+  },
+}
+
+const ASSET_TOO_LARGE: TErrorBody = {
+  error: { code: 'ASSET_TOO_LARGE', message: 'A imagem passa de 2 MB.' },
 }
 
 function invalidBody(code: string, message: string): TInvalidBody {
@@ -50,6 +66,8 @@ const INVALID_BODY_BY_PATH: readonly {
   prefix: string
   body: TInvalidBody
 }[] = [
+  // Multipart malformado ou campo inesperado no upload (FEAT-35).
+  { prefix: ASSETS_PATH, body: ASSET_INVALID },
   {
     prefix: '/lab/content',
     body: {
@@ -160,6 +178,16 @@ export class AllExceptionsFilter implements ExceptionFilter {
         httpAdapter.reply(response, body, HttpStatus.BAD_REQUEST)
         return
       }
+    }
+
+    // D-171: o multer recusou o arquivo acima do limite (`LIMIT_FILE_SIZE`).
+    if (
+      exception instanceof PayloadTooLargeException &&
+      String(httpAdapter.getRequestUrl(http.getRequest())).split('?')[0] ===
+        ASSETS_PATH
+    ) {
+      httpAdapter.reply(response, ASSET_TOO_LARGE, HttpStatus.PAYLOAD_TOO_LARGE)
+      return
     }
 
     if (

@@ -9,6 +9,11 @@ export const envSchema = z.object({
   LAB_ENABLED: z.enum(['true', 'false']).default('false'),
   // Pasta do conteúdo (cartas) lida no boot (D-21).
   CONTENT_DIR: z.string().min(1).default('content'),
+  // Base pública das imagens, servidas pelo nginx (REQ-211, D-167); sem barra final.
+  PUBLIC_ASSETS_URL: z
+    .url({ protocol: /^https?$/ })
+    .default('http://localhost:8080/assets')
+    .transform((url) => url.replace(/\/+$/, '')),
 })
 
 export type Env = z.infer<typeof envSchema>

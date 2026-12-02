@@ -1,11 +1,19 @@
 import { Global, Module } from '@nestjs/common'
 
+import { AssetStorage } from '@/core/ports/asset-storage'
+import { ContentHasher } from '@/core/ports/content-hasher'
+import { AssetCatalog } from '@/domain/catalog/application/repositories/asset-catalog'
+import { AssetUsage } from '@/domain/catalog/application/repositories/asset-usage'
 import { AvatarCatalog } from '@/domain/catalog/application/repositories/avatar-catalog'
 import { CardCatalog } from '@/domain/catalog/application/repositories/card-catalog'
 import { CardInputParser } from '@/domain/catalog/application/repositories/card-input-parser'
 import { ClassInputParser } from '@/domain/catalog/application/repositories/class-input-parser'
 import { ContentStore } from '@/domain/catalog/application/repositories/content-store'
 
+import { FileAssetCatalog, loadAssets } from '../assets/file-asset-catalog'
+import { FileAssetStorage } from '../assets/file-asset-storage'
+import { NodeContentHasher } from '../assets/node-content-hasher'
+import { NoAssetUsage } from '../assets/no-asset-usage'
 import { EnvService } from '../env/env.service'
 import { FileAvatarCatalog, loadAvatars } from './file-avatar-catalog'
 import { FileContentStore } from './file-content-store'
@@ -40,12 +48,34 @@ import { ZodClassInputParser } from './zod-class-input-parser'
         return new FileAvatarCatalog(result.avatars)
       },
     },
+    {
+      provide: AssetCatalog,
+      inject: [EnvService],
+      useFactory: async (env: EnvService): Promise<FileAssetCatalog> => {
+        const root = env.get('CONTENT_DIR')
+        const result = await loadAssets(root)
+        if (!result.ok) throw new InvalidContentError(result.problems)
+        return new FileAssetCatalog(root, result.assets)
+      },
+    },
+    {
+      provide: AssetStorage,
+      inject: [EnvService],
+      useFactory: (env: EnvService) =>
+        new FileAssetStorage(env.get('CONTENT_DIR')),
+    },
+    { provide: ContentHasher, useClass: NodeContentHasher },
+    { provide: AssetUsage, useClass: NoAssetUsage },
     { provide: CardCatalog, useExisting: FileContentStore },
     { provide: ContentStore, useExisting: FileContentStore },
     { provide: CardInputParser, useClass: ZodCardInputParser },
     { provide: ClassInputParser, useClass: ZodClassInputParser },
   ],
   exports: [
+    AssetCatalog,
+    AssetStorage,
+    ContentHasher,
+    AssetUsage,
     CardCatalog,
     AvatarCatalog,
     ContentStore,

@@ -17,7 +17,29 @@ describe('validateEnv', () => {
       CORS_ORIGIN: 'http://localhost:4000',
       LAB_ENABLED: 'false',
       CONTENT_DIR: 'content',
+      PUBLIC_ASSETS_URL: 'http://localhost:8080/assets',
     })
+  })
+
+  it('REQ-211: PUBLIC_ASSETS_URL ausente vale http://localhost:8080/assets', () => {
+    expect(validateEnv({ DATABASE_URL }).PUBLIC_ASSETS_URL).toBe(
+      'http://localhost:8080/assets'
+    )
+  })
+
+  it('REQ-211: PUBLIC_ASSETS_URL aceita outra URL http(s) e tira a barra final', () => {
+    expect(
+      validateEnv({
+        DATABASE_URL,
+        PUBLIC_ASSETS_URL: 'https://cdn.example.com/assets/',
+      }).PUBLIC_ASSETS_URL
+    ).toBe('https://cdn.example.com/assets')
+  })
+
+  it('REQ-211: rejeita PUBLIC_ASSETS_URL que não é URL http(s)', () => {
+    expect(() =>
+      validateEnv({ DATABASE_URL, PUBLIC_ASSETS_URL: 'assets' })
+    ).toThrow(/PUBLIC_ASSETS_URL/)
   })
 
   it('REQ-10: CONTENT_DIR ausente vale content; aceita outro caminho', () => {

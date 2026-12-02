@@ -32,5 +32,16 @@ services:
       postgres:
         condition: service_healthy
 
+  # REQ-211, D-167: serve as imagens que o backend grava em ./content/assets
+  # (mesmo volume do backend), só leitura. URL: http://localhost:8080/assets/<id>
+  assets:
+    image: nginx:alpine
+    container_name: misadventures-assets
+    ports:
+      - '8080:80'
+    volumes:
+      - ./content/assets:/srv/assets:ro
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+
 volumes:
   postgres-data:

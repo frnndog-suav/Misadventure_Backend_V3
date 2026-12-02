@@ -1,5 +1,15 @@
 import { Module, type Provider } from '@nestjs/common'
+import { AssetStorage } from '@/core/ports/asset-storage'
+import { ContentHasher } from '@/core/ports/content-hasher'
 import { PartiesRepository } from '@/domain/campaign/application/repositories/parties-repository'
+import { AssetCatalog } from '@/domain/catalog/application/repositories/asset-catalog'
+import { AssetUsage } from '@/domain/catalog/application/repositories/asset-usage'
+import { DeleteAssetUseCase } from '@/domain/catalog/application/use-cases/delete-asset'
+import { ListAssetsUseCase } from '@/domain/catalog/application/use-cases/list-assets'
+import { UploadAssetUseCase } from '@/domain/catalog/application/use-cases/upload-asset'
+import { CreateAssetController } from './controllers/create-asset/index.controller'
+import { DeleteAssetController } from './controllers/delete-asset/index.controller'
+import { ListAssetsController } from './controllers/list-assets/index.controller'
 import { CardInputParser } from '@/domain/catalog/application/repositories/card-input-parser'
 import { ClassInputParser } from '@/domain/catalog/application/repositories/class-input-parser'
 import { ContentStore } from '@/domain/catalog/application/repositories/content-store'
@@ -91,6 +101,33 @@ function withStoreAndParties<T>(
   }
 }
 
+/** Casos de uso dos assets (FEAT-35, D-168, D-174). */
+const assetProviders: Provider[] = [
+  {
+    provide: UploadAssetUseCase,
+    inject: [AssetStorage, AssetCatalog, ContentHasher],
+    useFactory: (
+      storage: AssetStorage,
+      catalog: AssetCatalog,
+      hasher: ContentHasher
+    ) => new UploadAssetUseCase(storage, catalog, hasher),
+  },
+  {
+    provide: ListAssetsUseCase,
+    inject: [AssetCatalog],
+    useFactory: (catalog: AssetCatalog) => new ListAssetsUseCase(catalog),
+  },
+  {
+    provide: DeleteAssetUseCase,
+    inject: [AssetStorage, AssetCatalog, AssetUsage],
+    useFactory: (
+      storage: AssetStorage,
+      catalog: AssetCatalog,
+      usage: AssetUsage
+    ) => new DeleteAssetUseCase(storage, catalog, usage),
+  },
+]
+
 // Rotas /lab/content/* (FEAT-31); importado pelo LabModule, só com
 // LAB_ENABLED=true (D-51, D-14). As portas vêm do ContentModule (global).
 @Module({
@@ -116,8 +153,12 @@ function withStoreAndParties<T>(
     ReplaceClassController,
     PublishClassController,
     DeleteClassController,
+    CreateAssetController,
+    ListAssetsController,
+    DeleteAssetController,
   ],
   providers: [
+    ...assetProviders,
     withStore(ListEditorCollectionsUseCase),
     withStore(CreateCollectionUseCase),
     withStore(GetEditorCollectionUseCase),

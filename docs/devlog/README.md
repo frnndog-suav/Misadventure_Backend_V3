@@ -175,3 +175,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 8. Convenções do autor (2026-11-14): mensagem de commit sugerida sempre em inglês; Docker ligado só para testar e desligado ao terminar. Revisão 2026-11-15: o Docker é manual (o autor abre o Docker Desktop e sobe/para containers; o agente só pede e confere com `docker compose ps`).
 9. No Codex, siga a seção **Operação do ambiente local** de `AGENTS.md`. As horas ficam a preencher pelo autor.
 | 146 | T-145 | [Domínio dos assets](146-T-145-dominio-dos-assets.md) | aguardando revisão |
+| 147 | T-146 | [Infra e servidor de imagens](147-T-146-infra-e-servidor-de-imagens.md) | aguardando revisão |

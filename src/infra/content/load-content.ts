@@ -22,6 +22,7 @@ import {
   classFileSchema,
   collectionFileSchema,
 } from './card-schemas'
+import { ASSETS_DIR, ASSETS_FILE } from '../assets/asset-paths'
 import { AVATARS_FILE } from './file-avatar-catalog'
 import { catalogIssueMessage, contentIssueMessage } from './content-messages'
 
@@ -88,9 +89,13 @@ export async function loadContent(
   } else {
     collectionDirs = []
     for (const entry of await sortedEntries(path)) {
-      if (entry.isDirectory()) collectionDirs.push(join(path, entry.name))
-      else if (entry.name !== AVATARS_FILE) {
-        // `avatars.json` é a galeria (REQ-201), lida por `loadAvatars`.
+      // `assets/` guarda as imagens (D-168); não é coleção.
+      if (entry.isDirectory()) {
+        if (entry.name !== ASSETS_DIR)
+          collectionDirs.push(join(path, entry.name))
+      } else if (entry.name !== AVATARS_FILE && entry.name !== ASSETS_FILE) {
+        // `avatars.json` é a galeria (REQ-201), lida por `loadAvatars`;
+        // `assets.json` é o catálogo de imagens (D-168), lido por `loadAssets`.
         problems.push(
           problem(
             join(path, entry.name),
