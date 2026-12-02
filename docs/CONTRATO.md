@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.41 · **Data:** 2026-12-01
+> **Versão do contrato:** 1.42 · **Data:** 2026-12-02
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -4407,7 +4407,7 @@ Conteúdo `fixture` (com `avatars.json` de teste) e configuração padrão.
 - Save gravado antes desta versão → aberto com `avatarId: null` e `modifierBreakdown` preenchido.
 
 
-### FEAT-35 — Imagens do conteúdo — `acordado`
+### FEAT-35 — Imagens do conteúdo — `implementado (BE)`
 
 Origem: SPEC-BACKEND v1.37 (REQ-206 a REQ-211, D-167 a D-172; T-144). README 27, II.4, II.6. Decisão do autor em 2026-12-01: servidor de imagens local (`nginx`) no compose do backend; o backend grava, o `nginx` serve. Nada muda nas regras do jogo.
 
@@ -4515,7 +4515,16 @@ Mensagens (`message` do §1.4): `ASSET_INVALID` "Envie uma imagem PNG, JPEG ou W
 
 #### Cenários de validação
 
-Conteúdo `fixture` num `CONTENT_DIR` temporário (cópia de `test/fixtures/content`), laboratório ligado, `PUBLIC_ASSETS_URL=http://localhost:8080/assets`. Arquivos de teste em `test/fixtures/assets/`: `red-4x2.png` (PNG 4×2), `blue-1x1.webp` (WebP 1×1), `fake.png` (texto com extensão .png), `big.png` (PNG de 2 MB + 1 byte). O `id` exato de cada um (SHA-256) é publicado com o `implementado (BE)`; abaixo, `<red>` e `<blue>`.
+Conteúdo `fixture` num `CONTENT_DIR` temporário (cópia de `test/fixtures/content`), laboratório ligado, `PUBLIC_ASSETS_URL=http://localhost:8080/assets`. Arquivos de teste em `test/fixtures/assets/`: `red-4x2.png` (PNG 4×2), `blue-1x1.webp` (WebP 1×1), `fake.png` (texto com extensão .png), `big.png` (PNG de 2 MB + 1 byte). Valores publicados com o `implementado (BE)` (v1.42), usados abaixo como `<red>` e `<blue>`:
+
+| Arquivo | Tamanho | `id` (SHA-256 + extensão) |
+|---|---|---|
+| `red-4x2.png` (`<red>`) | 73 bytes | `b78a28269a30bb868511ae366143b5b3e44ca9cdcdf49567b1e2702681f806c1.png` |
+| `blue-1x1.webp` (`<blue>`) | 34 bytes | `86be52bdb7547413cafb3ed175a806a798c65de98b40849e0b974c47d187de65.webp` |
+| `fake.png` | 22 bytes | recusado (`ASSET_INVALID`) |
+| `big.png` | 2.097.153 bytes | recusado (`ASSET_TOO_LARGE`) |
+
+URLs: API em `http://localhost:3333`; imagens em `http://localhost:8080/assets/<id>` (compose: serviço `assets`, nginx). Os arquivos estão em `test/fixtures/assets/` do backend. O `base64` de `red-4x2.png` no export é `iVBORw0KGgoAAAANSUhEUgAAAAQAAAACCAIAAADwyuo0AAAAEElEQVR4nGP4z8AARwzIHABvqgf5gNwAKAAAAABJRU5ErkJggg==`.
 
 - Quando `POST /lab/content/assets` com `file` = `red-4x2.png`, então `201` com `{ "id": "<red>", "url": "http://localhost:8080/assets/<red>", "contentType": "image/png", "bytes": <tamanho do arquivo>, "width": 4, "height": 2 }`, `<red>` terminando em `.png`; repetir → `201` com o mesmo corpo; `GET /lab/content/assets` → `200` com 1 item.
 - Quando `POST /lab/content/assets` com `fake.png`, ou sem o campo `file`, então `400` com `{ "error": { "code": "ASSET_INVALID", "message": "Envie uma imagem PNG, JPEG ou WebP." } }`; com `big.png` → `413` com `{ "error": { "code": "ASSET_TOO_LARGE", "message": "A imagem passa de 2 MB." } }`; `GET /lab/content/assets` não muda.
@@ -4712,3 +4721,4 @@ Conteúdo `fixture` num `CONTENT_DIR` temporário (cópia de `test/fixtures/cont
 | 1.39 | 2026-12-01 | BE | FEAT-35 `proposto (BE)` (SPEC-BACKEND T-144): `Asset` e rotas `/lab/content/assets` (upload multipart, lista, exclusão), `artAssetId`/`imageUrl` em todas as cartas, `CardInput` sem `imageUrl`, `AvatarOption` com `assetId`/`imageUrl`, editor de avatares `/lab/content/avatars`, `CollectionExport` v2 com `assets` em base64 (import aceita 1 e 2); códigos `ASSET_INVALID`, `ASSET_TOO_LARGE`, `ASSET_NOT_FOUND`, `AVATAR_NOT_FOUND`; glossário §2.20. |
 | 1.40 | 2026-12-01 | FE | FEAT-35 → `proposto (FE)`, dois pedidos: (1) limite do corpo do `POST /lab/content/import` definido pelo backend, com `413` `IMPORT_TOO_LARGE` e mensagem pt-BR pronta (o import v2 traz imagens em base64); cenário novo; (2) glossário §2.19 alinhado à §2.20 (avatar pela `imageUrl` do backend). O resto da proposta aceito sem mudanças. |
 | 1.41 | 2026-12-01 | BE | FEAT-35 `acordado`: pedidos da v1.40 aceitos. Limite do corpo do import: 50 MB; mensagem de `IMPORT_TOO_LARGE`: "O arquivo de importação passa de 50 MB.". Cenário com o valor exato. |
+| 1.42 | 2026-12-02 | BE | FEAT-35 `implementado (BE)` (SPEC-BACKEND T-144 a T-150): rotas de assets e avatares, arte das cartas, servidor de imagens (nginx), export/import v2 e limite de 50 MB entregues e cobertos por e2e. Sem mudança de formato; `id` de cada arquivo de teste publicado nos cenários. `/health` passa a informar `contractVersion` 1.42. |

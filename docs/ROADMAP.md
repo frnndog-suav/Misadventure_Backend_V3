@@ -1,6 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
 
-> **Versão:** 1.33 · **Data:** 2026-12-02
+> **Versão:** 1.34 · **Data:** 2026-12-02
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -87,7 +87,7 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | FEAT-23 | Negociação ([CONTRATO v1.27](CONTRATO.md#feat-23--negociação--validado)) | 23 | validado | validado |
 | FEAT-24 | Métricas da IA no laboratório ([CONTRATO v1.33](CONTRATO.md#feat-24--métricas-da-ia-no-laboratório--validado)) | II.6, II.7 | validado | validado |
 | FEAT-34 | HUD: composição dos modificadores e avatar escolhido numa galeria ([CONTRATO v1.38](CONTRATO.md#feat-34--hud-composição-dos-modificadores-e-avatar--validado)) | 7.1, 7.4, 28.1 | validado | validado |
-| FEAT-35 | Imagens do conteúdo: servidor de imagens local (nginx + volume), upload no laboratório, arte das cartas e avatares com URL pronta, export/import com imagens (prioridade total, decisão do autor em 2026-12-01) | 27, II.4, II.6 | aguardando outro lado | a fazer |
+| FEAT-35 | Imagens do conteúdo: servidor de imagens local (nginx + volume), upload no laboratório, arte das cartas e avatares com URL pronta, export/import com imagens (prioridade total, decisão do autor em 2026-12-01) | 27, II.4, II.6 | aguardando outro lado | pronto |
 
 #### Pausa obrigatória para teste do autor
 
@@ -264,3 +264,4 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.31 | 2026-12-01 | FEAT-35: FE pede mudanças na seção (CONTRATO v1.40, `proposto (FE)`: limite e erro `IMPORT_TOO_LARGE` no import; glossário §2.19); FE `aguardando outro lado`. |
 | 1.32 | 2026-12-01 | FEAT-35 `acordado` (CONTRATO v1.41: limite de 50 MB no import). FE e BE `a fazer`; T-145 do BE liberada. |
 | 1.33 | 2026-12-02 | FEAT-35: FE `aguardando outro lado` (T-146 a T-151 prontas com MSW); a T-152 (validação com API real) fica bloqueada até o BE concluir a T-150 (`implementado (BE)`). BE `a fazer` (só a T-144 concluída). |
+| 1.34 | 2026-12-02 | FEAT-35: lado BE `pronto` (SPEC-BACKEND v1.45, T-144 a T-150; CONTRATO v1.42 `implementado (BE)`). Falta o FE validar contra o backend real (T-152 do FE). |

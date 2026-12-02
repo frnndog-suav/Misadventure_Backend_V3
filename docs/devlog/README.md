@@ -179,3 +179,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 148 | T-147 | [Arte das cartas](148-T-147-arte-das-cartas.md) | concluída |
 | 149 | T-148 | [Avatares no editor](149-T-148-avatares-no-editor.md) | concluída |
 | 150 | T-149 | [Export e import v2 com imagens](150-T-149-export-e-import-v2.md) | aguardando revisão |
+| 151 | T-150 | [Validação integrada da FEAT-35](151-T-150-validacao-integrada.md) | aguardando revisão |

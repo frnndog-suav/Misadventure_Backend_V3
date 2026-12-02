@@ -20,6 +20,8 @@ export async function createContentApp(
   await cp('test/fixtures/content', root, { recursive: true })
   // Muda a cópia antes de o app ler o conteúdo no boot (ex.: sem dimensão).
   await prepare?.(root)
+  // Com --pool=vmForks o process.env é do processo: devolve o valor no close.
+  const previousContentDir = process.env.CONTENT_DIR
   process.env.CONTENT_DIR = root
   const app = await createApp(true)
   return {
@@ -27,6 +29,7 @@ export async function createContentApp(
     root,
     close: async () => {
       await app.close()
+      process.env.CONTENT_DIR = previousContentDir
       await rm(root, { recursive: true, force: true })
     },
   }

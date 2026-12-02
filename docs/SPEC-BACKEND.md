@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.44 · **Data:** 2026-12-02
+> **Versão da spec:** 1.45 · **Data:** 2026-12-02
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -999,7 +999,7 @@ Prioridade total (autor, 2026-12-01). O contrato vem antes de qualquer código.
 - [x] **T-147 — Arte das cartas (REQ-208, D-176).** `artAssetId` no schema das cartas, validador (`validate:content`), editor, integridade e `imageUrl` nos presenters do catálogo e do editor. Unitários e e2e.
 - [x] **T-148 — Avatares no editor (REQ-209, D-177).** `assetId` no `avatars.json`, rotas do editor de avatares, `imageUrl` em `GET /catalog/avatars`, proteção de uso pelos saves. Unitários e e2e.
 - [x] **T-149 — Export e import v2 (REQ-210, D-178).** Formato 2 com base64, leitura do formato 1, conferência de hash, tudo ou nada. e2e de ida e volta.
-- [ ] **T-150 — Validação integrada.** `implementado (BE)` pelo `/contrato`, entregar ao frontend as URLs, os assets de teste e o comando do compose; fechar com o `validado`.
+- [x] **T-150 — Validação integrada.** `implementado (BE)` pelo `/contrato` (CONTRATO v1.42), URLs, ids dos assets de teste e comando do compose entregues ao frontend; o `validado` só vem do frontend (`/retorno-frontend`).
 
 ## 8. Histórico
 
@@ -1153,3 +1153,4 @@ Prioridade total (autor, 2026-12-01). O contrato vem antes de qualquer código.
 | 1.42 | 2026-12-02 | T-147 concluída: `artAssetId`/`imageUrl` nas cartas, `assetIds` na integridade, `ContentAssetUsage`. D-176. Próxima: T-148. |
 | 1.43 | 2026-12-02 | T-148 concluída: editor de avatares (`POST`/`PUT`/`DELETE`/`GET /lab/content/avatars`), `assetId`/`imageUrl` na galeria, `avatarIds` em `findContentInUse`, `AssetUsage` com avatares. D-177. Próxima: T-149. |
 | 1.44 | 2026-12-02 | T-149 concluída: export `formatVersion: 2` com `assets` em base64, import v1/v2 com conferência de hash (`assets.N`), tudo ou nada, limite de 50 MB (`IMPORT_TOO_LARGE`). D-178. Próxima: T-150. |
+| 1.45 | 2026-12-02 | T-150 concluída: FEAT-35 `implementado (BE)` (CONTRATO v1.42, ROADMAP v1.34); ids SHA-256 dos assets de teste publicados no contrato; `contractVersion` do `/health` → 1.42. Falta o frontend validar (`validado`). |
