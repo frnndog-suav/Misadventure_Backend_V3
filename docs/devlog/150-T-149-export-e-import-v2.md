@@ -26,6 +26,8 @@ O export da coleção sai em `formatVersion: 2` com `assets` em base64 (os citad
 ## Como verificar
 Servidor do autor com laboratório ligado: enviar `red-4x2.png` em `POST /lab/content/assets`, criar carta com `artAssetId`, `GET /lab/content/collections/<id>/export` → `formatVersion: 2` e `assets: [{ id, contentType: "image/png", base64 }]`; apagar a coleção e o asset; `POST /lab/content/import` com o arquivo → 201 e a imagem volta em `GET /lab/content/assets`. Com `base64` alterado → 400 `CONTENT_INVALID` com `assets.0` / "Imagem inválida ou corrompida." e nada gravado.
 
+Resultado real (2026-12-02, backend reconstruído, conteúdo de produção): export de `base` → `2 []`; import com `base64` "AAAA" → 400 `CONTENT_INVALID`, `assets.0` "Imagem inválida ou corrompida.".
+
 ## Problemas
 - No Bash do ambiente o Vitest falha com "Cannot read properties of undefined (reading 'config')"; no PowerShell funciona.
 - Primeira versão do limite de 50 MB com um só `useBodyParser` quebrou todas as rotas com corpo (ver Decisões); corrigido registrando também o parser padrão.
