@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.43 · **Data:** 2026-12-02
+> **Versão do contrato:** 1.44 · **Data:** 2026-12-02
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -4407,7 +4407,7 @@ Conteúdo `fixture` (com `avatars.json` de teste) e configuração padrão.
 - Save gravado antes desta versão → aberto com `avatarId: null` e `modifierBreakdown` preenchido.
 
 
-### FEAT-35 — Imagens do conteúdo — `implementado (BE)`
+### FEAT-35 — Imagens do conteúdo — `validado`
 
 Origem: SPEC-BACKEND v1.37 (REQ-206 a REQ-211, D-167 a D-172; T-144). README 27, II.4, II.6. Decisão do autor em 2026-12-01: servidor de imagens local (`nginx`) no compose do backend; o backend grava, o `nginx` serve. Nada muda nas regras do jogo.
 
@@ -4723,3 +4723,4 @@ URLs: API em `http://localhost:3333`; imagens em `http://localhost:8080/assets/<
 | 1.41 | 2026-12-01 | BE | FEAT-35 `acordado`: pedidos da v1.40 aceitos. Limite do corpo do import: 50 MB; mensagem de `IMPORT_TOO_LARGE`: "O arquivo de importação passa de 50 MB.". Cenário com o valor exato. |
 | 1.42 | 2026-12-02 | BE | FEAT-35 `implementado (BE)` (SPEC-BACKEND T-144 a T-150): rotas de assets e avatares, arte das cartas, servidor de imagens (nginx), export/import v2 e limite de 50 MB entregues e cobertos por e2e. Sem mudança de formato; `id` de cada arquivo de teste publicado nos cenários. `/health` passa a informar `contractVersion` 1.42. |
 | 1.43 | 2026-12-02 | BE | FEAT-35, retorno da validação do FE (20 de 22 cenários passaram): (1) o cenário de ida e volta do export/import passa a usar uma coleção criada no editor, porque a `fixture` não pode ser reimportada (`fixture.howling-wolves` sem desfechos executáveis; pendência do conteúdo de teste, anterior à FEAT-35); (2) o cenário `CONTENT_REFERENCED` de asset explicita "nenhum save usando a carta"; com saves no banco vale `CONTENT_IN_USE`. Coberto no backend pelo e2e com banco limpo (`replace-card/index.art`). Sem mudança de formato. |
+| 1.44 | 2026-12-02 | FE | FEAT-35 `validado` (T-152): 20 de 22 conferências contra o backend real (`http://localhost:3334`, `fixture`, health 1.42/1.43; imagens pelo nginx em `:8080`) passaram; o `CONTENT_REFERENCED` de asset fica coberto pelo e2e do backend com banco limpo, e a ida e volta do export/import foi validada com uma coleção criada no editor (decisões do autor, v1.43). Sem mudança de formato. |

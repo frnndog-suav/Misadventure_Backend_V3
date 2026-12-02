@@ -1,6 +1,6 @@
 # 151 — T-150: validação integrada da FEAT-35
 
-- **ID** — T-150 · **Data** — 2026-12-02 · **Status** — aguardando revisão · **Contrato** — v1.41 → v1.42 · **Spec** — v1.44 → v1.45 · **Roadmap** — v1.33 → v1.34
+- **ID** — T-150 · **Data** — 2026-12-02 · **Status** — concluída · **Contrato** — v1.41 → v1.44 · **Spec** — v1.44 → v1.45 · **Roadmap** — v1.33 → v1.34
 
 ## Objetivo
 Fechar o lado backend da FEAT-35: marcar a seção `implementado (BE)`, publicar no contrato os `id` (SHA-256) dos assets de teste, as URLs e o comando do compose, e entregar o AVISO DE FRONTEND. O `validado` só vem do frontend (T-152 de lá).
@@ -39,3 +39,6 @@ Validação contra o backend real: na instância de produção, todos os cenári
 - `DELETE <red>` usado só pela carta voltou `CONTENT_IN_USE`, não `CONTENT_REFERENCED`: o banco compartilhado tinha 628 saves antigos com a `fixture.blade-of-dusk`, e a precedência do contrato manda `CONTENT_IN_USE` primeiro. Decisão do autor: aceitar como prova o e2e com banco limpo (`replace-card/index.art.controller.e2e-spec.ts`).
 - O import do export da `fixture` foi recusado (`cards.26…eventDecks.0.cards.1.cardId.goodOutcome/badOutcome`): a `fixture.test-dimension` cita a `fixture.howling-wolves`, que tem desfechos só em texto, e a regra de publicação da FEAT-32 (`combatDeckPublicationIssues`) recusa. O boot não aplica essa regra, por isso a fixture carrega. O problema é anterior à FEAT-35. Decisão do autor: o cenário passa a usar uma coleção criada no editor; corrigir a fixture fica como pendência fora da FEAT-35.
 - CONTRATO v1.42 → v1.43 (só cenários); `CONTRACT_VERSION` → 1.43.
+
+## Fechamento (2026-12-02)
+O frontend marcou a FEAT-35 `validado` (T-152, devlog FE 194): CONTRATO v1.44 e ROADMAP v1.35 copiados do frontend, com as mesmas mudanças aplicadas aqui. `CONTRACT_VERSION` → 1.44. Pendência fora da FEAT-35: dar desfechos executáveis à `fixture.howling-wolves` para a `fixture` voltar a ser reimportável.
