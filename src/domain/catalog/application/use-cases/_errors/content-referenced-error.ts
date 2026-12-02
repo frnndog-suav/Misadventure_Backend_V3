@@ -11,8 +11,10 @@ export type TContentReference =
   | 'stable'
   | 'dimensionCompletion'
   | 'commercialCollection'
+  | 'asset'
 
 const MESSAGES: Record<TContentReference, string> = {
+  asset: 'Esta imagem é usada por uma carta ou avatar e não pode ser apagada.',
   commercialCollection:
     'Esta coleção é referenciada como extensão ou reprint por outra dimensão.',
   quest: 'Esta carta é referenciada por uma missão ou por um deck de missões.',
