@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 
+import { InMemoryAssetUsage } from '../../../../../../test/fakes/in-memory-asset-usage'
 import { InMemoryAssetCatalog } from '../../../../../../test/repositories/in-memory-asset-catalog'
 
 import { ListAssetsUseCase } from '.'
@@ -10,11 +11,12 @@ describe('ListAssetsUseCase', () => {
 
   beforeEach(() => {
     catalog = new InMemoryAssetCatalog()
-    sut = new ListAssetsUseCase(catalog)
+    sut = new ListAssetsUseCase(catalog, new InMemoryAssetUsage())
   })
 
   it('REQ-207: lista todos em ordem de id', async () => {
     const base = {
+      nickname: null,
       contentType: 'image/png',
       bytes: 10,
       width: 1,

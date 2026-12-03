@@ -185,3 +185,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 154 | FEAT-37 | [Proposta de contrato para o laboratório e o Editor](154-FEAT-37-proposta-contrato.md) | proposta concluída |
 | 155 | FEAT-37 | [Acordo de contrato com o frontend](155-FEAT-37-acordo-contrato.md) | concluída |
 | 156 | FEAT-37 | [Planejamento da implementação no backend](156-FEAT-37-planejamento-backend.md) | concluída |
+| 157 | T-153 | [Apelidos e vínculos da biblioteca](157-T-153-apelidos-e-vinculos-da-biblioteca.md) | concluída |

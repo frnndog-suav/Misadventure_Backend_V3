@@ -44,6 +44,7 @@ describe('REQ-208: arte da carta nos casos de uso', () => {
     assets = new InMemoryAssetCatalog()
     await assets.save({
       id: ART,
+      nickname: null,
       contentType: 'image/png',
       bytes: 10,
       width: 4,

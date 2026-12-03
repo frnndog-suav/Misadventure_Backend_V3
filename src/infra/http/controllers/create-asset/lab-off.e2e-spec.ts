@@ -21,6 +21,9 @@ describe('/lab/content/assets com o laboratório desligado (e2e)', () => {
       await request(server).post('/lab/content/assets'),
       await request(server).get('/lab/content/assets'),
       await request(server).delete('/lab/content/assets/x.png'),
+      await request(server)
+        .patch('/lab/content/assets/x.png')
+        .send({ nickname: 'Arte' }),
     ]
 
     for (const response of responses) {

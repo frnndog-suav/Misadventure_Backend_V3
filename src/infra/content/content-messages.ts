@@ -183,6 +183,8 @@ export function contentIssueMessage(issue: TContentIssue): string {
       return 'Use true ou false.'
     case 'invalidAsset':
       return 'Imagem inválida ou corrompida.'
+    case 'invalidNickname':
+      return 'Informe um apelido de 1 a 80 caracteres ou null para limpá-lo.'
     case 'invalidFormat':
       return issue.path === 'cards'
         ? 'Informe a lista de cartas.'

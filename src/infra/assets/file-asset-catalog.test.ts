@@ -19,6 +19,7 @@ afterEach(async () => {
 
 const asset = (id: string): TAsset => ({
   id,
+  nickname: null,
   contentType: 'image/png',
   bytes: 10,
   width: 4,
@@ -68,6 +69,30 @@ describe('loadAssets (REQ-206, D-168)', () => {
 })
 
 describe('FileAssetCatalog (REQ-206, REQ-207)', () => {
+  it('REQ-214: carrega apelido legado e persiste a edição ao reabrir', async () => {
+    const image = {
+      id: 'a.png',
+      contentType: 'image/png',
+      bytes: 10,
+      width: 4,
+      height: 2,
+    }
+    await writeFile(join(root, 'assets.json'), JSON.stringify([image]))
+    const loaded = await loadAssets(root)
+    if (!loaded.ok) throw new Error('Catálogo inválido')
+    expect(loaded.assets[0]).toEqual({ ...image, nickname: null })
+
+    const catalog = new FileAssetCatalog(root, loaded.assets)
+    await expect(catalog.updateNickname(image.id, 'Arte')).resolves.toEqual({
+      ...image,
+      nickname: 'Arte',
+    })
+    expect(await loadAssets(root)).toEqual({
+      ok: true,
+      assets: [{ ...image, nickname: 'Arte' }],
+    })
+  })
+
   it('REQ-206: save grava assets.json em ordem de id e find acha', async () => {
     const catalog = new FileAssetCatalog(root, [])
 

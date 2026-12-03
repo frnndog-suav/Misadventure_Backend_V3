@@ -7,6 +7,10 @@ export class InMemoryAssetUsage extends AssetUsage {
   public inSave = new Set<string>()
   public inContent = new Set<string>()
 
+  async listLinkedCards() {
+    return new Map()
+  }
+
   async findReferences(assetId: string): Promise<TAssetReferences> {
     return {
       inSave: this.inSave.has(assetId),

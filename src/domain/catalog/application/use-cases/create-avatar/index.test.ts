@@ -17,6 +17,7 @@ describe('CreateAvatarUseCase (REQ-209)', () => {
     assets = new InMemoryAssetCatalog()
     await assets.save({
       id: 'red.png',
+      nickname: null,
       contentType: 'image/png',
       bytes: 3,
       width: 4,

@@ -38,6 +38,7 @@ describe('POST /lab/content/assets (e2e)', () => {
     expect(response.status).toBe(201)
     expect(response.body).toEqual({
       id: RED_ID,
+      nickname: null,
       url: `${URL_BASE}/${RED_ID}`,
       contentType: 'image/png',
       bytes: (await readFile(RED)).length,

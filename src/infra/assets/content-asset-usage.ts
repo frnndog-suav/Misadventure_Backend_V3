@@ -1,6 +1,7 @@
 import { PartiesRepository } from '@/domain/campaign/application/repositories/parties-repository'
 import {
   AssetUsage,
+  type TAssetLinkedCard,
   type TAssetReferences,
 } from '@/domain/catalog/application/repositories/asset-usage'
 import { AvatarCatalog } from '@/domain/catalog/application/repositories/avatar-catalog'
@@ -20,6 +21,26 @@ export class ContentAssetUsage extends AssetUsage {
     private readonly avatarCatalog: AvatarCatalog
   ) {
     super()
+  }
+
+  async listLinkedCards(): Promise<ReadonlyMap<string, TAssetLinkedCard[]>> {
+    const cards = await loadAllCards(this.contentStore)
+    const byAsset = new Map<string, TAssetLinkedCard[]>()
+    for (const { card } of cards) {
+      if (!card.artAssetId) continue
+      const linked = byAsset.get(card.artAssetId) ?? []
+      linked.push({
+        cardId: card.id,
+        name: 'name' in card ? card.name : card.title,
+      })
+      byAsset.set(card.artAssetId, linked)
+    }
+    for (const linked of byAsset.values()) {
+      linked.sort((a, b) =>
+        a.cardId < b.cardId ? -1 : a.cardId > b.cardId ? 1 : 0
+      )
+    }
+    return byAsset
   }
 
   async findReferences(assetId: string): Promise<TAssetReferences> {

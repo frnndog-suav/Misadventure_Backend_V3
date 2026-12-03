@@ -32,6 +32,29 @@ describe('ContentAssetUsage (REQ-207, REQ-208, REQ-209)', () => {
     sut = new ContentAssetUsage(store, parties, avatars)
   })
 
+  it('REQ-215: agrupa cartas publicadas e rascunhos em ordem de ID e rele o estado', async () => {
+    const draft = makeAttributeCard({
+      id: 'fixture.z',
+      name: 'Draft',
+      artAssetId: ART,
+    })
+    const published = makeAttributeCard({
+      id: 'fixture.a',
+      name: 'Published',
+      artAssetId: ART,
+    })
+    store.cards = [
+      { status: 'draft', card: draft },
+      { status: 'published', card: published },
+    ]
+    expect((await sut.listLinkedCards()).get(ART)).toEqual([
+      { cardId: published.id, name: published.name },
+      { cardId: draft.id, name: draft.name },
+    ])
+    store.cards = []
+    expect((await sut.listLinkedCards()).has(ART)).toBe(false)
+  })
+
   it('REQ-207: nenhuma carta cita a arte → sem uso', async () => {
     store.cards = [{ status: 'published', card: makeAttributeCard() }]
     expect(await sut.findReferences(ART)).toEqual({

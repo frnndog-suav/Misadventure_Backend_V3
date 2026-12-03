@@ -16,9 +16,11 @@ import { ReplaceAvatarController } from './controllers/replace-avatar/index.cont
 import { DeleteAssetUseCase } from '@/domain/catalog/application/use-cases/delete-asset'
 import { ListAssetsUseCase } from '@/domain/catalog/application/use-cases/list-assets'
 import { UploadAssetUseCase } from '@/domain/catalog/application/use-cases/upload-asset'
+import { UpdateAssetNicknameUseCase } from '@/domain/catalog/application/use-cases/update-asset-nickname'
 import { CreateAssetController } from './controllers/create-asset/index.controller'
 import { DeleteAssetController } from './controllers/delete-asset/index.controller'
 import { ListAssetsController } from './controllers/list-assets/index.controller'
+import { UpdateAssetNicknameController } from './controllers/update-asset-nickname/index.controller'
 import { CardInputParser } from '@/domain/catalog/application/repositories/card-input-parser'
 import { ClassInputParser } from '@/domain/catalog/application/repositories/class-input-parser'
 import { ContentStore } from '@/domain/catalog/application/repositories/content-store'
@@ -133,8 +135,15 @@ const assetProviders: Provider[] = [
   },
   {
     provide: ListAssetsUseCase,
+    inject: [AssetCatalog, AssetUsage],
+    useFactory: (catalog: AssetCatalog, usage: AssetUsage) =>
+      new ListAssetsUseCase(catalog, usage),
+  },
+  {
+    provide: UpdateAssetNicknameUseCase,
     inject: [AssetCatalog],
-    useFactory: (catalog: AssetCatalog) => new ListAssetsUseCase(catalog),
+    useFactory: (catalog: AssetCatalog) =>
+      new UpdateAssetNicknameUseCase(catalog),
   },
   {
     provide: DeleteAssetUseCase,
@@ -199,6 +208,7 @@ const avatarProviders: Provider[] = [
     DeleteClassController,
     CreateAssetController,
     ListAssetsController,
+    UpdateAssetNicknameController,
     DeleteAssetController,
     ListEditorAvatarsController,
     CreateAvatarController,

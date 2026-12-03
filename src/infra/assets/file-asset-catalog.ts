@@ -11,6 +11,7 @@ import { ASSETS_FILE } from './asset-paths'
 const assetListSchema = z.array(
   z.object({
     id: z.string().min(1),
+    nickname: z.string().nullable().default(null),
     contentType: z.enum(['image/png', 'image/jpeg', 'image/webp']),
     bytes: z.number().int().positive(),
     width: z.number().int().positive(),
@@ -96,28 +97,49 @@ export class FileAssetCatalog extends AssetCatalog {
     return asset ? { ...asset } : null
   }
 
-  save(asset: TAsset): Promise<void> {
-    return this.mutate((assets) =>
-      [...assets.filter((a) => a.id !== asset.id), { ...asset }].sort(byId)
+  async save(asset: TAsset): Promise<TAsset> {
+    const next = await this.mutate((assets) =>
+      assets.some((a) => a.id === asset.id)
+        ? assets
+        : [...assets, { ...asset }].sort(byId)
     )
+    return { ...(next.find((a) => a.id === asset.id) ?? asset) }
   }
 
-  delete(id: string): Promise<void> {
-    return this.mutate((assets) => assets.filter((a) => a.id !== id))
+  async updateNickname(
+    id: string,
+    nickname: string | null
+  ): Promise<TAsset | null> {
+    const next = await this.mutate((assets) =>
+      assets.some((a) => a.id === id)
+        ? assets.map((a) => (a.id === id ? { ...a, nickname } : a))
+        : assets
+    )
+    const asset = next.find((a) => a.id === id)
+    return asset ? { ...asset } : null
+  }
+
+  async delete(id: string): Promise<void> {
+    await this.mutate((assets) => assets.filter((a) => a.id !== id))
   }
 
   private mutate(
-    change: (assets: readonly TAsset[]) => TAsset[]
-  ): Promise<void> {
+    change: (assets: readonly TAsset[]) => readonly TAsset[]
+  ): Promise<readonly TAsset[]> {
     const run = this.queue.then(async () => {
       const next = change(this.assets)
+      if (next === this.assets) return next
       const target = join(this.root, ASSETS_FILE)
       const temporary = `${target}.tmp`
       await writeFile(temporary, `${JSON.stringify(next, null, 2)}\n`, 'utf8')
       await rename(temporary, target)
       this.assets = next
+      return next
     })
-    this.queue = run.catch(() => undefined)
+    this.queue = run.then(
+      () => undefined,
+      () => undefined
+    )
     return run
   }
 }

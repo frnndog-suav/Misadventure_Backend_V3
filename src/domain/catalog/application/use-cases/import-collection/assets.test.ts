@@ -90,6 +90,7 @@ describe('ImportCollectionUseCase — assets do arquivo (REQ-210)', () => {
     expect(catalog.items).toEqual([
       {
         id: ID,
+        nickname: null,
         contentType: 'image/png',
         bytes: IMAGE.length,
         width: 4,
@@ -231,6 +232,7 @@ describe('ImportCollectionUseCase — assets do arquivo (REQ-210)', () => {
   it('REQ-210: asset que já existe não duplica; arquivo que sumiu do armazenamento é regravado; repetido no arquivo grava uma vez', async () => {
     await catalog.save({
       id: ID,
+      nickname: null,
       contentType: 'image/png',
       bytes: IMAGE.length,
       width: 4,

@@ -37,6 +37,7 @@ describe('UploadAssetUseCase', () => {
     const id = `${hasher.sha256Hex(bytes)}.png`
     expect(result.value.asset).toEqual({
       id,
+      nickname: null,
       contentType: 'image/png',
       bytes: bytes.length,
       width: 4,

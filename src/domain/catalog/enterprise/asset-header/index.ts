@@ -3,6 +3,7 @@ export type TAssetContentType = 'image/png' | 'image/jpeg' | 'image/webp'
 /** CONTRATO FEAT-35, `Asset` (sem a `url`, que o infra monta). */
 export type TAsset = {
   id: string
+  nickname: string | null
   contentType: TAssetContentType
   bytes: number
   width: number

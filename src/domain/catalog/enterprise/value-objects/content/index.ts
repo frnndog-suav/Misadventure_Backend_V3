@@ -93,6 +93,7 @@ export type TContentIssueReason =
   | 'invalidReplace'
   | 'invalidFormat'
   | 'invalidAsset'
+  | 'invalidNickname'
 
 /**
  * Problema de conteúdo. `path` com pontos e índices (`enemies.0.health`);

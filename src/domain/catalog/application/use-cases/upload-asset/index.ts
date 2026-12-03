@@ -55,14 +55,13 @@ export class UploadAssetUseCase {
 
     const asset: TAsset = {
       id,
+      nickname: null,
       contentType: header.contentType,
       bytes: bytes.length,
       width: header.width,
       height: header.height,
     }
     await this.assetStorage.put(id, bytes)
-    await this.assetCatalog.save(asset)
-
-    return right({ asset })
+    return right({ asset: await this.assetCatalog.save(asset) })
   }
 }

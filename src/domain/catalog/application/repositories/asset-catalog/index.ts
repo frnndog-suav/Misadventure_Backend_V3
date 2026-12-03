@@ -5,6 +5,11 @@ export abstract class AssetCatalog {
   /** Em ordem de `id`. */
   abstract list(): Promise<TAsset[]>
   abstract find(id: string): Promise<TAsset | null>
-  abstract save(asset: TAsset): Promise<void>
+  /** Registra um hash novo ou devolve o registro existente com seus metadados. */
+  abstract save(asset: TAsset): Promise<TAsset>
+  abstract updateNickname(
+    id: string,
+    nickname: string | null
+  ): Promise<TAsset | null>
   abstract delete(id: string): Promise<void>
 }

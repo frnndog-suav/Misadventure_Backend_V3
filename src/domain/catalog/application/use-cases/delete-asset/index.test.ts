@@ -21,6 +21,7 @@ describe('DeleteAssetUseCase', () => {
     usage = new InMemoryAssetUsage()
     await catalog.save({
       id: 'red.png',
+      nickname: null,
       contentType: 'image/png',
       bytes: 3,
       width: 4,

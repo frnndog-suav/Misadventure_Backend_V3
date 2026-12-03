@@ -26,6 +26,7 @@ let sut: ExportCollectionUseCase
 async function addAsset(id: string, bytes: Uint8Array) {
   await catalog.save({
     id,
+    nickname: null,
     contentType: 'image/png',
     bytes: bytes.length,
     width: 4,

@@ -41,6 +41,7 @@ describe('ReplaceAvatarUseCase (REQ-209)', () => {
     parties = new InMemoryPartiesRepository()
     await assets.save({
       id: 'red.png',
+      nickname: null,
       contentType: 'image/png',
       bytes: 3,
       width: 4,
