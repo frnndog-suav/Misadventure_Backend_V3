@@ -1,6 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
 
-> **Versão:** 1.37 · **Data:** 2026-12-02
+> **Versão:** 1.38 · **Data:** 2026-12-03
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -269,3 +269,4 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.35 | 2026-12-02 | FEAT-35 `validado` nos dois lados (T-152 contra a API real; CONTRATO v1.44). |
 | 1.36 | 2026-12-02 | FEAT-36 (mesa de coleções no editor) criada no Momento 2 por decisão do autor; planejada no FE (SPEC-FRONTEND v1.58, T-156 a T-164). Contrato a propor pelo FE. |
 | 1.37 | 2026-12-02 | FEAT-36 `acordado` (CONTRATO v1.46, esclarecimentos do BE sem mudança de formato). FE: T-158 liberada com MSW. BE `a fazer` (falta planejar REQs e tarefas na SPEC-BACKEND). |
+| 1.38 | 2026-12-03 | FEAT-36: lado FE pronto com MSW (T-156 a T-163); FE `aguardando outro lado`. T-164 (validação com API real) bloqueada até o BE entregar. |
