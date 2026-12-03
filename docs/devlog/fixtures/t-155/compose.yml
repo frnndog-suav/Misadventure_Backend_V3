@@ -1,0 +1,4 @@
+services:
+  assets:
+    volumes:
+      - "${T155_CONTENT:?Informe a pasta de conteudo descartavel}/assets:/srv/assets:ro"

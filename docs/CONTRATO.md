@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.51 · **Data:** 2026-12-03
+> **Versão do contrato:** 1.52 · **Data:** 2026-12-03
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -4617,7 +4617,7 @@ Coleção criada no editor (não a `fixture`, v1.43): `mesa`, com quatro cartas 
 - Quando `GET /lab/content/collections/nope/cards?rarity=common`, então `404` `COLLECTION_NOT_FOUND`.
 - Dado o laboratório desligado, quando `GET /lab/content/collections/mesa/cards`, então `404` `NOT_FOUND`.
 
-### FEAT-37 — Revisão do laboratório e do Editor — `acordado`
+### FEAT-37 — Revisão do laboratório e do Editor — `implementado (BE)`
 
 Origem: SPEC-FRONTEND v1.69, REQ-177, REQ-180 e T-176. Acesso conforme FEAT-31 (`404 NOT_FOUND` com laboratório desligado).
 
@@ -4864,3 +4864,4 @@ Cenários da FEAT-37:
 | 1.49 | 2026-12-03 | BE | FEAT-37 proposta (SPEC-FRONTEND v1.69, T-176): apelidos persistentes, vínculos de imagens, validação sem gravação e importação parcial com revalidação e resultado por item. |
 | 1.50 | 2026-12-03 | FE | FEAT-37 em contraproposta: explicita preservação de apelidos na deduplicação, contagem do lote, elegibilidade de referências, unidade e ID dos resultados e reavaliação integral na gravação. Aguarda confirmação do BE. |
 | 1.51 | 2026-12-03 | BE | FEAT-37 `acordado` (T-176 do FE). Aceitos os esclarecimentos e os três cenários adicionais da v1.50, com as mesmas rotas, formatos e limites. |
+| 1.52 | 2026-12-03 | BE | FEAT-37 `implementado (BE)` (T-153 a T-155). Apelidos, vínculos e lotes verificados na API real, incluindo reversão recuperável. Formatos da v1.51. `GET /health` passa a informar 1.52. Aguarda T-178. |

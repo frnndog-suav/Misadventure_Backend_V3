@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.49 · **Data:** 2026-12-03
+> **Versão da spec:** 1.50 · **Data:** 2026-12-03
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -1026,9 +1026,9 @@ Contrato `acordado` no CONTRATO v1.46.
 
 ### FEAT-37 — Revisão do laboratório e do Editor
 
-- [ ] **T-153 — Apelidos e vínculos da biblioteca (REQ-214, REQ-215, D-180).** Entregar leitura legada, PATCH, resposta de upload e expansão da listagem. Cobrir a persistência após reabrir o catálogo, deduplicação por upload e import, Unicode, parâmetros inválidos e atualização dos vínculos após mutações de cartas.
-- [ ] **T-154 — Prévia e gravação de lotes (REQ-216 a REQ-218, D-181).** Integrar limite de corpo, validação do pedido, avaliação ordenada e gravação por unidade. Escrever unitários e E2E identificados pelo requisito antes da implementação. Cobrir os dois modos, caminhos absolutos, conflitos com estado alterado em ambos os sentidos entre prévia e gravação, 501 posições com entradas inválidas e referência disponível só adiante. Injetar falha recuperável na escrita de uma unidade aceita na prévia e verificar reversão das imagens exclusivas, preservação dos aceites anteriores, recusa do dependente sem alternativa e importação da unidade independente posterior. Conferir a regressão do import avulso e o bloqueio com laboratório desligado.
-- [ ] **T-155 — Verificação e entrega para a T-178 do frontend.** Executar os cenários acordados contra o backend real com laboratório habilitado. Preparar dados reproduzíveis com IDs e estado inicial, arquivos de imagem e exemplos de lotes, passos de restauração, resultados esperados e instruções para reproduzir o conflito entre prévia e confirmação. Registrar como o cenário de falha recuperável foi exercitado no backend. Entregar URL, valor de `contractVersion` observado em `GET /health`, dados e resultados. Marcar `implementado (BE)` após a entrega e os testes do backend e `validado` após o retorno da T-178.
+- [x] **T-153 — Apelidos e vínculos da biblioteca (REQ-214, REQ-215, D-180).** Entregar leitura legada, PATCH, resposta de upload e expansão da listagem. Cobrir a persistência após reabrir o catálogo, deduplicação por upload e import, Unicode, parâmetros inválidos e atualização dos vínculos após mutações de cartas.
+- [x] **T-154 — Prévia e gravação de lotes (REQ-216 a REQ-218, D-181).** Integrar limite de corpo, validação do pedido, avaliação ordenada e gravação por unidade. Escrever unitários e E2E identificados pelo requisito antes da implementação. Cobrir os dois modos, caminhos absolutos, conflitos com estado alterado em ambos os sentidos entre prévia e gravação, 501 posições com entradas inválidas e referência disponível só adiante. Injetar falha recuperável na escrita de uma unidade aceita na prévia e verificar reversão das imagens exclusivas, preservação dos aceites anteriores, recusa do dependente sem alternativa e importação da unidade independente posterior. Conferir a regressão do import avulso e o bloqueio com laboratório desligado.
+- [x] **T-155 — Verificação e entrega para a T-178 do frontend.** Executar os cenários acordados contra o backend real com laboratório habilitado. Preparar dados reproduzíveis com IDs e estado inicial, arquivos de imagem e exemplos de lotes, passos de restauração, resultados esperados e instruções para reproduzir o conflito entre prévia e confirmação. Registrar como o cenário de falha recuperável foi exercitado no backend. Entregar URL, valor de `contractVersion` observado em `GET /health`, dados e resultados. Marcar `implementado (BE)` após a entrega e os testes do backend e `validado` após o retorno da T-178.
 
 ## 8. Histórico
 
@@ -1187,3 +1187,4 @@ Contrato `acordado` no CONTRATO v1.46.
 | 1.47 | 2026-12-03 | T-151 concluída: `list-editor-cards` devolve `EditorCard[]` com os 8 filtros da mesa (razão `unknownFilterValue`, "Valor de filtro desconhecido."); `TEditorCardSummary` removido (D-179 c). Próxima: T-152. |
 | 1.48 | 2026-12-03 | T-152 concluída: FEAT-36 `implementado (BE)` (CONTRATO v1.47, ROADMAP v1.39); `contractVersion` do `/health` → 1.47. Falta o frontend validar (`validado`). |
 | 1.49 | 2026-12-03 | FEAT-37 planejada conforme CONTRATO v1.51: REQ-214 a REQ-218, D-180 e D-181, T-153 a T-155. Próxima: T-153. |
+| 1.50 | 2026-12-03 | FEAT-37 com T-153 a T-155 concluídas. Cenários do CONTRATO v1.51 verificados na API real, com entrega registrada no devlog 159 e no CONTRATO v1.52. Aguarda T-178 do frontend. |
