@@ -12,6 +12,7 @@ const STRENGTH_BASIC = {
   name: 'Força',
   flavorText: null,
   rarity: 'common',
+  attributeArt: 'standard',
   attributeKind: 'basic',
   attributes: ['strength'],
   effects: [],

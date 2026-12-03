@@ -1,4 +1,7 @@
-import type { TCard } from '@/domain/catalog/enterprise/value-objects/card'
+import {
+  classifyAttributeArt,
+  type TCard,
+} from '@/domain/catalog/enterprise/value-objects/card'
 
 /**
  * CONTRATO FEAT-04, tipo `Card`, com a arte da FEAT-35 (`CardArt`). Os
@@ -13,6 +16,19 @@ export type TCardHttp = TCard & {
 export class CardPresenter {
   /** `publicUrl` é `PUBLIC_ASSETS_URL` (sem barra final): o backend monta a URL (REQ-208). */
   static toHTTP(card: TCard, publicUrl: string): TCardHttp {
+    if (card.type === 'attribute') {
+      const attributeArt = classifyAttributeArt(card)
+      if (attributeArt === 'standard')
+        return { ...card, attributeArt, artAssetId: null, imageUrl: null }
+
+      const artAssetId = card.artAssetId ?? null
+      return {
+        ...card,
+        attributeArt,
+        artAssetId,
+        imageUrl: artAssetId && publicUrl ? `${publicUrl}/${artAssetId}` : null,
+      }
+    }
     const artAssetId = card.artAssetId ?? null
     const art = {
       artAssetId,

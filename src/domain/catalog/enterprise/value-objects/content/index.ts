@@ -77,6 +77,7 @@ export type TCollectionExport = Readonly<{
 /** Motivos de um problema de conteúdo (D-49): o infra traduz para pt-BR. */
 export type TContentIssueReason =
   | TCatalogIssueReason
+  | 'attributeArtRequired'
   | 'notAnObject'
   | 'required'
   | 'unknownField'

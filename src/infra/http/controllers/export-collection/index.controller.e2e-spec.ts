@@ -55,6 +55,7 @@ describe('GET /lab/content/collections/:collectionId/export (e2e)', () => {
             name: 'Força',
             flavorText: null,
             rarity: 'common',
+            attributeArt: 'standard',
             attributeKind: 'basic',
             attributes: ['strength'],
             effects: [],

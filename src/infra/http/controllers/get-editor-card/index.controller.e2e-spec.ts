@@ -30,6 +30,7 @@ describe('GET /lab/content/cards/:cardId (e2e)', () => {
         name: 'Força',
         flavorText: null,
         rarity: 'common',
+        attributeArt: 'standard',
         attributeKind: 'basic',
         attributes: ['strength'],
         effects: [],

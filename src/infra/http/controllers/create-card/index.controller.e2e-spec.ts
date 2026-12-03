@@ -39,6 +39,7 @@ describe('POST /lab/content/collections/:collectionId/cards (e2e)', () => {
         name: 'Força',
         flavorText: null,
         rarity: 'common',
+        attributeArt: 'standard',
         attributeKind: 'basic',
         attributes: ['strength'],
         effects: [],

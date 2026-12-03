@@ -30,6 +30,7 @@ describe('POST /lab/content/cards/:cardId/duplicate (e2e)', () => {
         name: 'Força',
         flavorText: null,
         rarity: 'common',
+        attributeArt: 'standard',
         attributeKind: 'basic',
         attributes: ['strength'],
         effects: [],

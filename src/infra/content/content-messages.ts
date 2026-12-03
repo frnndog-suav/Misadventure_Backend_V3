@@ -19,6 +19,9 @@ const CATALOG_MESSAGES: Record<TCatalogIssueReason, string> = {
   invalidFinalBossEnemy:
     'O campo não é válido para um inimigo jogável do chefe final.',
   assetNotFound: 'Imagem não encontrada.',
+  standardArtOnlyForBasic: 'Só cartas de atributo básicas aceitam arte padrão.',
+  assetNotAllowedForStandardArt:
+    'Cartas de atributo com arte padrão não aceitam vínculo com imagem.',
   duplicateId: 'Id repetido.',
   unknownCollection: 'Coleção inexistente.',
   invalidIdFormat:
@@ -140,6 +143,8 @@ export function contentIssueMessage(issue: TContentIssue): string {
   if (issue.message !== undefined) return issue.message
   const reason: TContentIssueReason = issue.reason
   switch (reason) {
+    case 'attributeArtRequired':
+      return 'Vincule uma imagem para publicar esta carta de atributo exclusiva.'
     case 'invalidIdFormat':
       return 'Use só letras minúsculas, números e hífens.'
     case 'duplicateId':
@@ -273,6 +278,8 @@ export function contentIssueMessage(issue: TContentIssue): string {
     case 'completionItemRequired':
     case 'invalidGrandPrizeCard':
     case 'invalidFinalBossEnemy':
+    case 'standardArtOnlyForBasic':
+    case 'assetNotAllowedForStandardArt':
     case 'assetNotFound':
       return CATALOG_MESSAGES[reason]
     default: {

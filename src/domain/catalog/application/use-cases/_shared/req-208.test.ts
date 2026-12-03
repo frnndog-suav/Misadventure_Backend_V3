@@ -7,6 +7,7 @@ import { ReplaceCardUseCase } from '@/domain/catalog/application/use-cases/repla
 import { checkCatalogIntegrity } from '@/domain/catalog/enterprise/catalog-integrity'
 import {
   makeAttributeCard,
+  makeEffect,
   toCardInput,
 } from '../../../../../../test/factories/make-card'
 import { FakeCardInputParser } from '../../../../../../test/fakes/fake-card-input-parser'
@@ -203,5 +204,86 @@ describe('REQ-208: arte da carta nos casos de uso', () => {
       { path: 'cards.0.card.artAssetId', reason: 'assetNotFound' },
     ])
     expect(store.cards).toEqual([])
+  })
+})
+
+describe('REQ-219: publicação da arte exclusiva', () => {
+  it.each(['basic', 'synergy', 'enhanced'] as const)(
+    'recusa publicar %s exclusiva sem arte e publica depois de vincular',
+    async (attributeKind) => {
+      const store = new InMemoryContentStore()
+      store.collections = [collection]
+      const assets = new InMemoryAssetCatalog()
+      await assets.save({
+        id: ART,
+        nickname: null,
+        contentType: 'image/png',
+        bytes: 10,
+        width: 4,
+        height: 2,
+      })
+      const card = makeAttributeCard({
+        attributeKind,
+        attributeArt: 'exclusive',
+        attributes:
+          attributeKind === 'synergy' ? ['strength', 'luck'] : ['strength'],
+        effects: attributeKind === 'enhanced' ? [makeEffect({ cost: [] })] : [],
+      })
+      const sut = new PublishCardUseCase(store, assets)
+      store.cards = [{ status: 'draft', card }]
+
+      expect(await fieldsOf(sut.execute({ cardId: card.id }))).toEqual([
+        { path: 'artAssetId', reason: 'attributeArtRequired' },
+      ])
+      expect(store.cards[0]?.status).toBe('draft')
+
+      store.cards = [{ status: 'draft', card: { ...card, artAssetId: ART } }]
+      const result = await sut.execute({ cardId: card.id })
+      expect(result.isRight()).toBe(true)
+      expect(store.cards[0]).toMatchObject({
+        status: 'published',
+        card: { attributeArt: 'exclusive', artAssetId: ART },
+      })
+    }
+  )
+})
+
+describe('REQ-219: restrições da arte padrão', () => {
+  it('rejeita arte padrão em sinérgica e aprimorada', () => {
+    for (const attributeKind of ['synergy', 'enhanced'] as const) {
+      expect(
+        checkCatalogIntegrity({
+          collections: [collection],
+          cards: [
+            makeAttributeCard({
+              attributeKind,
+              attributeArt: 'standard',
+              attributes:
+                attributeKind === 'synergy'
+                  ? ['strength', 'luck']
+                  : ['strength'],
+              effects:
+                attributeKind === 'enhanced' ? [makeEffect({ cost: [] })] : [],
+            }),
+          ],
+        })
+      ).toMatchObject([
+        { field: 'attributeArt', reason: 'standardArtOnlyForBasic' },
+      ])
+    }
+  })
+
+  it('rejeita vínculo em básica padrão', () => {
+    expect(
+      checkCatalogIntegrity({
+        collections: [collection],
+        cards: [
+          makeAttributeCard({ attributeArt: 'standard', artAssetId: ART }),
+        ],
+        assetIds: new Set([ART]),
+      })
+    ).toMatchObject([
+      { field: 'artAssetId', reason: 'assetNotAllowedForStandardArt' },
+    ])
   })
 })

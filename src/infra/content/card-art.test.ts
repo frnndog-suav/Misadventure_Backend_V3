@@ -77,3 +77,15 @@ describe('loadContent confere artAssetId contra assets.json (REQ-208, REQ-11)', 
     ])
   })
 })
+
+describe('REQ-219: entrada de arte exclusiva', () => {
+  it('preserva a classificação explícita sem vínculo no rascunho', () => {
+    const input = {
+      ...toCardInput(makeAttributeCard()),
+      attributeArt: 'exclusive',
+    }
+    expect(parser.parse(input)).toMatchObject({
+      value: { attributeArt: 'exclusive' },
+    })
+  })
+})

@@ -39,3 +39,34 @@ describe('CardPresenter (REQ-208)', () => {
     expect(http.card).toMatchObject({ imageUrl: `${URL_BASE}/${ART}` })
   })
 })
+
+describe('REQ-219 e REQ-224: classificação de arte', () => {
+  it.each([
+    [{}, 'standard', null],
+    [{ artAssetId: ART }, 'exclusive', ART],
+    [{ attributeKind: 'synergy' }, 'exclusive', null],
+    [{ attributeKind: 'enhanced' }, 'exclusive', null],
+    [{ attributeArt: 'exclusive' }, 'exclusive', null],
+  ] as const)(
+    'classifica %j independentemente da URL',
+    (fields, attributeArt, artAssetId) => {
+      const card = makeAttributeCard(fields)
+      expect(CardPresenter.toHTTP(card, URL_BASE)).toMatchObject({
+        id: card.id,
+        attributeArt,
+        artAssetId,
+        imageUrl: artAssetId === null ? null : `${URL_BASE}/${artAssetId}`,
+      })
+    }
+  )
+
+  it('REQ-219: mantém o vínculo e a classificação quando a URL pública está ausente', () => {
+    expect(
+      CardPresenter.toHTTP(makeAttributeCard({ artAssetId: ART }), '')
+    ).toMatchObject({
+      attributeArt: 'exclusive',
+      artAssetId: ART,
+      imageUrl: null,
+    })
+  })
+})

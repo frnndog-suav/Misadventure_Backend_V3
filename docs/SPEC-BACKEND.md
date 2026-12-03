@@ -1043,7 +1043,7 @@ Contrato `acordado` no CONTRATO v1.46.
 
 ### FEAT-38 — Cartas de atributo e edição de build
 
-- [ ] **T-156 — Editor e classificação de atributos (REQ-219, REQ-224).** Cobrir conteúdo legado, rascunho, publicação, consultas e exportação. Reutilizar vínculos e validações de assets e conferir a classificação nas respostas sem URL.
+- [x] **T-156 — Editor e classificação de atributos (REQ-219, REQ-224).** Cobrir conteúdo legado, rascunho, publicação, consultas e exportação. Reutilizar vínculos e validações de assets e conferir a classificação nas respostas sem URL.
 - [ ] **T-157 — Pré-pronto e decks guardados (REQ-220, REQ-224).** Validar a publicação de classes, gerar a composição guardada em saves novos e ajustar `saveDeck` e `unpackDeck`. Cobrir composição mista e reabertura de saves legados sem reaplicar o pré-pronto.
 - [ ] **T-158 — Disponibilidade e posse na build (REQ-221, REQ-222, REQ-224).** Projetar as listas e aplicar as regras de posse na edição e troca da build. Cobrir pasta extra da montaria, lotes de cofre, cenários 7/8, tetos de sinérgicas e aprimoradas e preservação do estado na recusa.
 - [ ] **T-159 — Boosters de atributos (REQ-223, REQ-224).** Filtrar a elegibilidade antes do sorteio semeado e contabilizar cada cópia entregue. Cobrir IDs repetidos nos dois fluxos, ausência de elegíveis e exclusivas legadas sem arte.

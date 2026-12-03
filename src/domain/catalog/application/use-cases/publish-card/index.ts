@@ -13,6 +13,7 @@ import { CardNotFoundError } from '@/domain/catalog/application/use-cases/_error
 import { CollectionNotFoundError } from '@/domain/catalog/application/use-cases/_errors/collection-not-found-error'
 import { ContentInvalidError } from '@/domain/catalog/application/use-cases/_errors/content-invalid-error'
 import {
+  attributeArtPublicationIssues,
   citesOtherCards,
   effectCitationPublicationIssues,
   combatDeckPublicationIssues,
@@ -69,6 +70,7 @@ export class PublishCardUseCase {
       ...commercialCollectionPublicationIssues(card, allCards),
       ...rewardDeckPublicationIssues(card, statusById(allCards)),
       ...questPublicationIssues(card, allCards),
+      ...attributeArtPublicationIssues(card),
       ...refinementPublicationIssues(card),
       ...combatDeckPublicationIssues(
         card,

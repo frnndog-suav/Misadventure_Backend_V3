@@ -306,6 +306,9 @@ export type TZoneCard = Readonly<{
   }> | null
 }>
 
+export const ATTRIBUTE_ART = ['standard', 'exclusive'] as const
+export type TAttributeArt = (typeof ATTRIBUTE_ART)[number]
+
 export type TAttributeCard = Readonly<{
   type: 'attribute'
   id: string
@@ -314,6 +317,7 @@ export type TAttributeCard = Readonly<{
   flavorText: string | null
   rarity: TRarity
   attributeKind: TAttributeKind
+  attributeArt?: TAttributeArt
   attributes: readonly TAttribute[]
   effects: readonly TEffect[]
   /** REQ-136: ajuste de preço, 0,8 a 1,5 com até 2 casas. */
@@ -569,6 +573,18 @@ export type TCard = (
   | TMountCard
 ) &
   TCardArt
+
+/** REQ-224: classifica conteúdo anterior à introdução de attributeArt. */
+export function classifyAttributeArt(
+  card: TAttributeCard & TCardArt
+): TAttributeArt {
+  return (
+    card.attributeArt ??
+    (card.attributeKind === 'basic' && card.artAssetId == null
+      ? 'standard'
+      : 'exclusive')
+  )
+}
 
 export type TCollection = Readonly<{ id: string; name: string }>
 

@@ -4,9 +4,10 @@ import {
   combatExecutionFields,
 } from '@/domain/catalog/enterprise/catalog-integrity'
 import { effectCitations } from '@/domain/catalog/enterprise/effect-rules'
-import type {
-  TCard,
-  TDimensionCard,
+import {
+  classifyAttributeArt,
+  type TCard,
+  type TDimensionCard,
 } from '@/domain/catalog/enterprise/value-objects/card'
 import {
   SLUG_PATTERN,
@@ -30,6 +31,14 @@ export function slugOf(card: TCard): string {
 export function buildCard(input: TCardInput, collectionId: string): TCard {
   const { slug, ...rest } = input
   return { ...rest, id: buildCardId(collectionId, slug), collectionId } as TCard
+}
+
+export function attributeArtPublicationIssues(card: TCard): TContentIssue[] {
+  return card.type === 'attribute' &&
+    classifyAttributeArt(card) === 'exclusive' &&
+    card.artAssetId == null
+    ? [{ path: 'artAssetId', reason: 'attributeArtRequired' }]
+    : []
 }
 
 /** `enemies[0].health` → `enemies.0.health` (caminho do contrato). */

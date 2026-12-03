@@ -190,3 +190,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 159 | T-155 | [Verificação real e entrega para a T-178](159-T-155-verificacao-e-entrega.md) | concluída |
 | 160 | FEAT-38 | [Acordo de contrato com o frontend](160-FEAT-38-acordo-contrato.md) | concluída |
 | 161 | FEAT-38 | [Planejamento do backend](161-FEAT-38-planejamento-backend.md) | concluída |
+| 162 | T-156 | [Editor e classificação de atributos](162-T-156-editor-classificacao-atributos.md) | concluída |

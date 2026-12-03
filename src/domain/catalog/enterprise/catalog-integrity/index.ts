@@ -19,6 +19,7 @@ import {
   MODIFIERS,
   type TAbility,
   type TAttributeCard,
+  type TCardArt,
   type TCard,
   type TClassDefinition,
   type TCollection,
@@ -59,6 +60,8 @@ export type TCatalogIssueReason =
   | 'effectsNotAllowed'
   | 'effectsRequired'
   | 'assetNotFound'
+  | 'standardArtOnlyForBasic'
+  | 'assetNotAllowedForStandardArt'
   | 'onlyForWeapons'
   | 'empty'
   // REQ-26
@@ -518,7 +521,16 @@ function checkZone(card: TZoneCard, report: TReport): void {
 }
 
 /** README 4.3 */
-function checkAttribute(card: TAttributeCard, report: TReport): void {
+function checkAttribute(
+  card: TAttributeCard & TCardArt,
+  report: TReport
+): void {
+  if (card.attributeArt === 'standard') {
+    if (card.attributeKind !== 'basic')
+      report('attributeArt', 'standardArtOnlyForBasic')
+    if (card.artAssetId != null)
+      report('artAssetId', 'assetNotAllowedForStandardArt')
+  }
   // Um motivo por tipo, para o texto pt-BR dizer a regra certa (D-49).
   const count = card.attributes.length
   switch (card.attributeKind) {
