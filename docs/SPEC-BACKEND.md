@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.47 · **Data:** 2026-12-03
+> **Versão da spec:** 1.48 · **Data:** 2026-12-03
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -1009,7 +1009,7 @@ Prioridade total (autor, 2026-12-01). O contrato vem antes de qualquer código.
 Contrato `acordado` no CONTRATO v1.46.
 
 - [x] **T-151 — Lista do editor com filtros (REQ-212, REQ-213, D-179).** `list-editor-cards` devolve `TEditorCard[]` e aplica os 8 filtros novos; controller e presenter de `GET /lab/content/collections/:collectionId/cards` com os parâmetros novos e o texto pt-BR. Unitários do caso de uso e e2e Supertest com os cenários da FEAT-36 (coleção `mesa` criada no teste, asset `red-4x2.png`). Ajustar os e2e de REQ-46 ao formato novo.
-- [ ] **T-152 — Validação integrada.** `implementado (BE)` pelo `/contrato FEAT-36`, URL e dados entregues ao frontend (T-164 de lá); o `validado` só vem do frontend.
+- [x] **T-152 — Validação integrada.** `implementado (BE)` pelo `/contrato FEAT-36`, URL e dados entregues ao frontend (T-164 de lá); o `validado` só vem do frontend.
 
 ## 8. Histórico
 
@@ -1166,3 +1166,4 @@ Contrato `acordado` no CONTRATO v1.46.
 | 1.45 | 2026-12-02 | T-150 concluída: FEAT-35 `implementado (BE)` (CONTRATO v1.42, ROADMAP v1.34); ids SHA-256 dos assets de teste publicados no contrato; `contractVersion` do `/health` → 1.42. Falta o frontend validar (`validado`). |
 | 1.46 | 2026-12-03 | Planejamento da FEAT-36 (CONTRATO v1.46 `acordado`, ROADMAP v1.38): REQ-212, REQ-213, D-179, T-151 e T-152. REQ-46 passa a devolver `EditorCard[]`. Próxima: T-151. |
 | 1.47 | 2026-12-03 | T-151 concluída: `list-editor-cards` devolve `EditorCard[]` com os 8 filtros da mesa (razão `unknownFilterValue`, "Valor de filtro desconhecido."); `TEditorCardSummary` removido (D-179 c). Próxima: T-152. |
+| 1.48 | 2026-12-03 | T-152 concluída: FEAT-36 `implementado (BE)` (CONTRATO v1.47, ROADMAP v1.39); `contractVersion` do `/health` → 1.47. Falta o frontend validar (`validado`). |

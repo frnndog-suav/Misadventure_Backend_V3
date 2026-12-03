@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.46 · **Data:** 2026-12-02
+> **Versão do contrato:** 1.47 · **Data:** 2026-12-03
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -4551,7 +4551,7 @@ URLs: API em `http://localhost:3333`; imagens em `http://localhost:8080/assets/<
 - (v1.40) Quando `POST /lab/content/import` com um corpo acima de 50 MB, então `413` com `{ "error": { "code": "IMPORT_TOO_LARGE", "message": "O arquivo de importação passa de 50 MB." } }`; `GET /lab/content/collections` e `GET /lab/content/assets` não mudam.
 - Dado o laboratório desligado, quando `GET /lab/content/assets` ou `GET /lab/content/avatars`, então `404` `NOT_FOUND`.
 
-### FEAT-36 — Mesa de coleções no editor — `acordado`
+### FEAT-36 — Mesa de coleções no editor — `implementado (BE)`
 
 Origem: SPEC-FRONTEND v1.58 (REQ-166, REQ-169, D-81). README 27, II.6. Decisão do autor em 2026-12-02: a tela de coleções do editor vira uma mesa com as cartas renderizadas, e o arranjo fica só no navegador (não trafega). Nada muda nas regras do jogo.
 
@@ -4802,3 +4802,4 @@ Coleção criada no editor (não a `fixture`, v1.43): `mesa`, com quatro cartas 
 | 1.44 | 2026-12-02 | FE | FEAT-35 `validado` (T-152): 20 de 22 conferências contra o backend real (`http://localhost:3334`, `fixture`, health 1.42/1.43; imagens pelo nginx em `:8080`) passaram; o `CONTENT_REFERENCED` de asset fica coberto pelo e2e do backend com banco limpo, e a ida e volta do export/import foi validada com uma coleção criada no editor (decisões do autor, v1.43). Sem mudança de formato. |
 | 1.45 | 2026-12-02 | FE | FEAT-36 `proposto (FE)` (SPEC-FRONTEND v1.58): `GET /lab/content/collections/:collectionId/cards` (FEAT-31, `validado`) passa a devolver `EditorCard[]` e ganha os filtros `rarity`, `hasArt`, `zoneType`, `slot`, `itemCategory`, `enemyType`, `enemyCategory`, `classRestriction`; glossário §2.21; cenários com a coleção `mesa`. |
 | 1.46 | 2026-12-02 | BE | FEAT-36 `acordado`, sem mudança de formato. Esclarecimentos: ordem de `details.fields` (type, status, q e os 8 filtros novos, na ordem da query); filtro novo repetido ou vazio → "Valor de filtro desconhecido." ("Informe a busca uma vez só." só em `q`); `enemyType`/`enemyCategory` só em cartas `combatEvent`. |
+| 1.47 | 2026-12-03 | BE | FEAT-36 `implementado (BE)` (SPEC-BACKEND T-151 e T-152): `GET /lab/content/collections/:collectionId/cards` devolve `EditorCard[]` com os 8 filtros novos; todos os cenários cobertos por e2e (`list-editor-cards/index.mesa.controller.e2e-spec.ts`). Sem mudança de formato. `/health` passa a informar `contractVersion` 1.47. |

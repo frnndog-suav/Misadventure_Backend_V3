@@ -180,4 +180,5 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 149 | T-148 | [Avatares no editor](149-T-148-avatares-no-editor.md) | concluída |
 | 150 | T-149 | [Export e import v2 com imagens](150-T-149-export-e-import-v2.md) | concluída |
 | 151 | T-150 | [Validação integrada da FEAT-35](151-T-150-validacao-integrada.md) | concluída |
-| 152 | T-151 | [Lista do editor com filtros](152-T-151-lista-do-editor-com-filtros.md) | aguardando revisão |
+| 152 | T-151 | [Lista do editor com filtros](152-T-151-lista-do-editor-com-filtros.md) | concluída |
+| 153 | T-152 | [Validação integrada da FEAT-36](153-T-152-validacao-integrada.md) | concluída |
