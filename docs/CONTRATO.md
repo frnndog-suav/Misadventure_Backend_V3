@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.47 · **Data:** 2026-12-03
+> **Versão do contrato:** 1.49 · **Data:** 2026-12-03
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -4551,7 +4551,7 @@ URLs: API em `http://localhost:3333`; imagens em `http://localhost:8080/assets/<
 - (v1.40) Quando `POST /lab/content/import` com um corpo acima de 50 MB, então `413` com `{ "error": { "code": "IMPORT_TOO_LARGE", "message": "O arquivo de importação passa de 50 MB." } }`; `GET /lab/content/collections` e `GET /lab/content/assets` não mudam.
 - Dado o laboratório desligado, quando `GET /lab/content/assets` ou `GET /lab/content/avatars`, então `404` `NOT_FOUND`.
 
-### FEAT-36 — Mesa de coleções no editor — `implementado (BE)`
+### FEAT-36 — Mesa de coleções no editor — `validado`
 
 Origem: SPEC-FRONTEND v1.58 (REQ-166, REQ-169, D-81). README 27, II.6. Decisão do autor em 2026-12-02: a tela de coleções do editor vira uma mesa com as cartas renderizadas, e o arranjo fica só no navegador (não trafega). Nada muda nas regras do jogo.
 
@@ -4616,6 +4616,55 @@ Coleção criada no editor (não a `fixture`, v1.43): `mesa`, com quatro cartas 
 - Com `?rarity=mythic&hasArt=talvez`, então `400` `CONTENT_INVALID` com `details.fields = [{ "path": "rarity", "message": "Valor de filtro desconhecido." }, { "path": "hasArt", "message": "Valor de filtro desconhecido." }]`.
 - Quando `GET /lab/content/collections/nope/cards?rarity=common`, então `404` `COLLECTION_NOT_FOUND`.
 - Dado o laboratório desligado, quando `GET /lab/content/collections/mesa/cards`, então `404` `NOT_FOUND`.
+
+### FEAT-37 — Revisão do laboratório e do Editor — `proposto (BE)`
+
+Origem: SPEC-FRONTEND v1.69, REQ-177, REQ-180 e T-176. Acesso conforme FEAT-31 (`404 NOT_FOUND` com laboratório desligado).
+
+#### Apelidos e descoberta de arte
+
+A FEAT-35 oferece upload, ID, URL pronta e vínculo por `Card.artAssetId`. As listagens do editor incluem cartas publicadas e rascunhos por coleção, com nome ou título e vínculo. Proposta para toda a biblioteca:
+
+- `Asset` ganha `nickname: string | null` nas respostas de listagem e upload. Imagens antigas começam com `null`. Reenviar os mesmos bytes devolve o asset existente, com seu apelido.
+- `PATCH /lab/content/assets/:assetId` com `{ nickname: string | null }` → `200 Asset`. Aceita de 1 a 80 pontos de código Unicode após remover espaços nas pontas. `null` limpa o apelido. Campo ausente, vazio ou fora do limite → `400 CONTENT_INVALID` em `nickname`. Imagem inexistente → `404 ASSET_NOT_FOUND`. Apelidos podem repetir e persistem na biblioteca. O formato `AssetFile` permanece conforme FEAT-35.
+- `GET /lab/content/assets?include=linkedCards` → `200`, em ordem de ID, acrescenta `linkedCards: { cardId: string; name: string }[]` em ordem de `cardId`. Inclui todas as cartas que referenciam a imagem, inclusive rascunhos. `name` vem de `Card.name` ou `Card.title`. Imagens sem vínculo trazem `[]`. A expansão é opcional. Parâmetro vazio, desconhecido ou repetido → `400 CONTENT_INVALID` em `include`.
+- A busca pode filtrar no frontend por trecho de apelido, qualquer nome vinculado, ID ou URL, ignorando maiúsculas e acentos.
+
+#### Validação e importação em lote
+
+O fluxo de uma coleção `POST /lab/content/import?replace=...` mantém `CollectionExport` v1/v2 e `ImportResult`. Para os lotes, propor `POST /lab/content/import/batch/validate` para prévia e `POST /lab/content/import/batch` para gravar. As duas rotas recebem o mesmo JSON e devolvem `200` com um resultado por posição, inclusive quando todas são recusadas.
+
+```ts
+type ContentImportBatch =
+  | { formatVersion: 1; mode: 'cards'; collectionId: string; cards: CardInput[] }
+  | { formatVersion: 1; mode: 'collections'; collections: CollectionExport[] }
+
+type BatchItemResult = { index: number; id: string | null } & (
+  | { status: 'accepted' | 'imported' }
+  | {
+      status: 'rejected'
+      error: {
+        code: 'CONTENT_INVALID' | 'CONTENT_ID_TAKEN' | 'CONTENT_WRITE_FAILED'
+        message: string
+        fields: { path: string; message: string }[]
+      }
+    }
+)
+
+type ContentImportBatchResult = { items: BatchItemResult[] }
+```
+
+- Limites propostos por pedido: 50 MiB de JSON (52.428.800 bytes, incluindo base64), 1 a 500 cartas no modo `cards` ou 1 a 20 coleções e até 500 cartas somadas no modo `collections`. Vale o limite por imagem da FEAT-35. Corpo acima do limite → `413 IMPORT_TOO_LARGE`. JSON, envelope, ID da coleção alvo ou contagem inválidos → `400 CONTENT_INVALID` com `details.fields`. Alvo bem formado e inexistente → `404 COLLECTION_NOT_FOUND`. Esses erros encerram o pedido inteiro sem escrita.
+- No modo `cards`, cada `CardInput` entra como `draft`, com ID `<collectionId>.<slug>` e imagens existentes por `artAssetId`. No modo `collections`, cada coleção é uma unidade de aceitação, com o respectivo `CollectionExport` v1 ou v2, estados, classes e imagens conforme FEAT-35.
+- Processar na ordem do arquivo. Cada item pode usar conteúdo existente ou aceito em posições anteriores. Uma coleção também resolve referências internas pelas regras do import vigente. Se a referência continuar ausente porque o outro item foi recusado ou vem depois, recusar o item dependente. ID existente ou já aceito no lote → `CONTENT_ID_TAKEN` por item, sem sobrescrita. A primeira ocorrência válida pode entrar. Deduplicar imagens pelo hash conforme a FEAT-35.
+- Manter a ordem do arquivo na resposta. `index` começa em zero e `id` é o ID completo da carta ou o ID da coleção (`null` se indisponível). Valores inválidos dentro da lista são erros do item. Os caminhos em `fields` são absolutos, como `cards.2.slug`, `collections.0.collection.id` e `collections.1.cards.0.card.artAssetId`. Mensagens em pt-BR.
+- A prévia devolve `accepted` ou `rejected`, simulando os aceites em memória sem escrever conteúdo, metadados ou imagens. A gravação recebe o lote integral após confirmação, revalida contra o estado vigente sob a fila de mutações de conteúdo e assets e devolve `imported` ou `rejected`. Alterações confirmadas de itens anteriores permanecem. Em falha de escrita recuperável, desfazer as alterações daquela unidade, inclusive imagens novas exclusivas dela, retornar `CONTENT_WRITE_FAILED` com `fields: []` e avaliar os itens seguintes no estado efetivo.
+
+Cenários para o acordo:
+
+- Imagem legada vinculada a uma publicada e a um rascunho é encontrada pelo nome de qualquer uma. Apelido permanece após reiniciar e reenviar os mesmos bytes. Limpar com `null` preserva os vínculos.
+- Lote de cartas com ID ocupado, carta válida e entrada inválida retorna `rejected`, `accepted`, `rejected` na prévia, sem escrita. Se outra operação ocupar o segundo ID antes da gravação, ambas as cartas são recusadas por `CONTENT_ID_TAKEN`.
+- Lote com coleção existente e export v2 válido com imagem inédita recusa a primeira e aceita o segundo na prévia sem criar a imagem. Na gravação entra somente a segunda coleção com sua imagem. Se uma carta do export for inválida, recusar a coleção inteira e apontar o caminho da carta.
 
 ## 4. Códigos de erro
 
@@ -4803,3 +4852,5 @@ Coleção criada no editor (não a `fixture`, v1.43): `mesa`, com quatro cartas 
 | 1.45 | 2026-12-02 | FE | FEAT-36 `proposto (FE)` (SPEC-FRONTEND v1.58): `GET /lab/content/collections/:collectionId/cards` (FEAT-31, `validado`) passa a devolver `EditorCard[]` e ganha os filtros `rarity`, `hasArt`, `zoneType`, `slot`, `itemCategory`, `enemyType`, `enemyCategory`, `classRestriction`; glossário §2.21; cenários com a coleção `mesa`. |
 | 1.46 | 2026-12-02 | BE | FEAT-36 `acordado`, sem mudança de formato. Esclarecimentos: ordem de `details.fields` (type, status, q e os 8 filtros novos, na ordem da query); filtro novo repetido ou vazio → "Valor de filtro desconhecido." ("Informe a busca uma vez só." só em `q`); `enemyType`/`enemyCategory` só em cartas `combatEvent`. |
 | 1.47 | 2026-12-03 | BE | FEAT-36 `implementado (BE)` (SPEC-BACKEND T-151 e T-152): `GET /lab/content/collections/:collectionId/cards` devolve `EditorCard[]` com os 8 filtros novos; todos os cenários cobertos por e2e (`list-editor-cards/index.mesa.controller.e2e-spec.ts`). Sem mudança de formato. `/health` passa a informar `contractVersion` 1.47. |
+| 1.48 | 2026-12-03 | FE | FEAT-36 `validado` (T-164): os cenários da seção passaram com chamadas HTTP contra o backend real (`http://localhost:3333`, health 1.47; coleção `mesa` criada no editor, 21 conferências), e a mesa e os filtros passaram na tela com o MSW desligado. O de laboratório desligado não foi rodado (pede reiniciar o backend). Sem mudança de formato. |
+| 1.49 | 2026-12-03 | BE | FEAT-37 proposta (SPEC-FRONTEND v1.69, T-176): apelidos persistentes, vínculos de imagens, validação sem gravação e importação parcial com revalidação e resultado por item. |
