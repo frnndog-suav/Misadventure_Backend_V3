@@ -1,6 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
 
-> **Versão:** 1.44 · **Data:** 2026-12-03
+> **Versão:** 1.45 · **Data:** 2026-12-03
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -89,7 +89,7 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | FEAT-34 | HUD: composição dos modificadores e avatar escolhido numa galeria ([CONTRATO v1.38](CONTRATO.md#feat-34--hud-composição-dos-modificadores-e-avatar--validado)) | 7.1, 7.4, 28.1 | validado | validado |
 | FEAT-35 | Imagens do conteúdo: servidor de imagens local (nginx + volume), upload no laboratório, arte das cartas e avatares com URL pronta, export/import com imagens (prioridade total, decisão do autor em 2026-12-01) | 27, II.4, II.6 | validado | validado |
 | FEAT-36 | Mesa de coleções no editor: lista de cartas do editor com a carta completa e filtros por raridade, sem arte, subtipo e restrição de classe (decisão do autor em 2026-12-02) | 27, II.6 | validado | validado |
-| FEAT-37 | Revisão do laboratório e do editor aprovada pelo autor durante a pausa. Backend entregue e verificado na T-155 (CONTRATO v1.52). Aguarda validação da T-178 no frontend. | 27, II.6 | pronto | a fazer |
+| FEAT-37 | Revisão do laboratório e do editor aprovada pelo autor durante a pausa. Backend verificado na T-155 e Editor validado na T-178 contra a API real (CONTRATO v1.53). | 27, II.6 | validado | validado |
 
 #### Pausa obrigatória para teste do autor
 
@@ -277,3 +277,4 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.42 | 2026-12-03 | T-176 revisou a proposta BE v1.49. CONTRATO v1.50 `proposto (FE)` aguarda confirmação do backend. T-177 segue bloqueada. |
 | 1.43 | 2026-12-03 | FEAT-37 `acordado` (CONTRATO v1.51). T-176 concluída, T-177 liberada para implementação e validação contra a API real após a entrega do backend. Próxima etapa do BE: planejar a FEAT-37 na SPEC-BACKEND. |
 | 1.44 | 2026-12-03 | FEAT-37 com backend `pronto` (T-155, CONTRATO v1.52). Dados e roteiro de validação da T-178 no devlog 159 do backend. |
+| 1.45 | 2026-12-03 | FEAT-37 `validado` nos dois lados (T-178 contra a API real, MSW desligado; CONTRATO v1.53). |

@@ -79,6 +79,13 @@ O CONTRATO v1.52 registra a FEAT-37 como `implementado (BE)`. A situação `vali
 
 A instância da T-178 está em `http://localhost:3333` e as imagens em `http://localhost:8080/assets`. Os arquivos gerados nesta sessão estão na pasta pai do `CONTENT_DIR` (`t155-Sdohqc`). Mantenha backend, PostgreSQL e nginx disponíveis durante a validação.
 
+## Encerramento da FEAT-37 — retorno da T-178 (2026-12-03)
+
+- A T-178 passou no Editor com MSW desligado e API real (SPEC-FRONTEND v1.71, devlog 223). Os cenários de lote incluíram o limite de 501 posições, ordem de referências e reversão de falha recuperável.
+- Após o reinício com a mesma cópia `t155-Sdohqc`, o health confirmou 1.52. O Editor encontrou Arte de Verificação, e o reenvio de `red-4x2.png` retornou 201 com o mesmo ID e apelido. O catálogo permaneceu com uma imagem. A limpeza com `nickname: null` retornou 200 e preservou os vínculos `t155-seed.publicada` e `t155-seed.rascunho`.
+- CONTRATO v1.53 e ROADMAP v1.45 registram a validação nos dois lados. A constante e o E2E do health acompanham a nova versão. O E2E passou com PostgreSQL e schema isolado em configuração temporária com transpile TypeScript, após falha do carregamento nativo do SWC na configuração padrão.
+- Pendente a sincronização integral dos dois documentos no frontend. A pausa anterior ao Momento 3 continua vigente.
+
 ## Commit sugerido
 
 `docs/verify and hand off feat-37 (t-155)`
