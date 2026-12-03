@@ -1,7 +1,10 @@
 import { type Either, left, right } from '@/core/error/either'
 import { AssetCatalog } from '@/domain/catalog/application/repositories/asset-catalog'
 import { CardInputParser } from '@/domain/catalog/application/repositories/card-input-parser'
-import { ContentStore } from '@/domain/catalog/application/repositories/content-store'
+import {
+  ContentStore,
+  type TContentReader,
+} from '@/domain/catalog/application/repositories/content-store'
 import {
   cardsOutside,
   loadAllCards,
@@ -39,18 +42,30 @@ export class CreateCardUseCase {
     private readonly assetCatalog?: AssetCatalog
   ) {}
 
-  async execute({
-    collectionId,
-    body,
-  }: TCreateCardUseCaseRequest): Promise<TCreateCardUseCaseResponse> {
-    const collection = await this.contentStore.findCollection(collectionId)
+  async execute(
+    request: TCreateCardUseCaseRequest
+  ): Promise<TCreateCardUseCaseResponse> {
+    const result = await this.evaluate(request)
+    if (result.isRight()) await this.save(result.value.editorCard)
+    return result
+  }
+
+  async save({ card, status }: TEditorCard): Promise<void> {
+    await this.contentStore.saveCard(card, status)
+  }
+
+  async evaluate(
+    { collectionId, body }: TCreateCardUseCaseRequest,
+    contentStore: TContentReader = this.contentStore
+  ): Promise<TCreateCardUseCaseResponse> {
+    const collection = await contentStore.findCollection(collectionId)
     if (!collection) return left(new CollectionNotFoundError())
 
     const parsed = this.cardInputParser.parse(body)
     if (parsed.isLeft()) return left(new ContentInvalidError(parsed.value))
 
     const card = buildCard(parsed.value, collectionId)
-    const others = (await this.contentStore.listEditorCards(collectionId)).map(
+    const others = (await contentStore.listEditorCards(collectionId)).map(
       (entry) => entry.card
     )
 
@@ -59,24 +74,22 @@ export class CreateCardUseCase {
       others,
       card,
       undefined,
-      await loadOtherDimensions(this.contentStore, collectionId),
+      await loadOtherDimensions(contentStore, collectionId),
       citesOtherCards(card)
-        ? cardsOutside(await loadAllCards(this.contentStore), collectionId)
+        ? cardsOutside(await loadAllCards(contentStore), collectionId)
         : [],
       card.type === 'item'
-        ? (await this.contentStore.listCollections()).map(({ id }) => id)
+        ? (await contentStore.listCollections()).map(({ id }) => id)
         : [],
       await loadAssetIds(this.assetCatalog)
     )
     if (issues.length > 0) return left(new ContentInvalidError(issues))
 
-    if (await this.contentStore.findEditorCard(card.id)) {
+    if (await contentStore.findEditorCard(card.id)) {
       return left(
         new ContentIdTakenError([{ path: 'slug', reason: 'idTaken' }])
       )
     }
-
-    await this.contentStore.saveCard(card, 'draft')
 
     return right({ editorCard: { status: 'draft', card } })
   }

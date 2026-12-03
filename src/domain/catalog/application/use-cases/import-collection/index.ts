@@ -11,7 +11,10 @@ import {
 } from '@/domain/catalog/application/use-cases/_shared/asset-file'
 import { loadAssetIds } from '@/domain/catalog/application/use-cases/_shared/asset-ids'
 import { ClassInputParser } from '@/domain/catalog/application/repositories/class-input-parser'
-import { ContentStore } from '@/domain/catalog/application/repositories/content-store'
+import {
+  ContentStore,
+  type TContentReader,
+} from '@/domain/catalog/application/repositories/content-store'
 import { ContentIdTakenError } from '@/domain/catalog/application/use-cases/_errors/content-id-taken-error'
 import { ContentInUseError } from '@/domain/catalog/application/use-cases/_errors/content-in-use-error'
 import { ContentInvalidError } from '@/domain/catalog/application/use-cases/_errors/content-invalid-error'
@@ -85,6 +88,14 @@ type TParsedClass = {
   status: TContentStatus
 }
 
+export type TCollectionImportPlan = {
+  collection: TCollectionInput
+  cards: TEditorCard[]
+  classes: TEditorClass[]
+  fileAssets: TParsedAssetFile[]
+  replaceExisting: boolean
+}
+
 /**
  * REQ-48. Valida o arquivo inteiro antes de gravar (todos os problemas
  * juntos, 400); depois confere os ids já usados (409), o conteúdo da coleção
@@ -107,10 +118,43 @@ export class ImportCollectionUseCase {
     private readonly contentHasher?: ContentHasher
   ) {}
 
-  async execute({
-    body,
-    replace,
-  }: TImportCollectionUseCaseRequest): Promise<TImportCollectionUseCaseResponse> {
+  async execute(
+    request: TImportCollectionUseCaseRequest
+  ): Promise<TImportCollectionUseCaseResponse> {
+    const result = await this.evaluate(request)
+    if (result.isLeft()) return left(result.value)
+    const plan = result.value
+    const { collection, cards, classes, fileAssets, replaceExisting } = plan
+    if (
+      replaceExisting &&
+      (await this.contentStore.findCollection(collection.id))
+    ) {
+      const blocked = await this.checkReplacement(
+        collection.id,
+        cards,
+        await this.classesOutside(this.contentStore, collection.id),
+        (await loadAllCards(this.contentStore)).filter(
+          ({ card }) => card.collectionId !== collection.id
+        )
+      )
+      if (blocked) return left(blocked)
+    }
+    await this.saveMissingAssets(fileAssets)
+    await this.contentStore.importCollection(plan, replaceExisting)
+    return right({
+      collectionId: collection.id,
+      cardCount: cards.length,
+      classCount: classes.length,
+    })
+  }
+
+  async evaluate(
+    { body, replace }: TImportCollectionUseCaseRequest,
+    contentStore: TContentReader = this.contentStore,
+    simulatedAssets: ReadonlySet<string> = new Set()
+  ): Promise<
+    Either<ContentInvalidError | ContentIdTakenError, TCollectionImportPlan>
+  > {
     if (!isRecord(body)) {
       return left(
         new ContentInvalidError([{ path: '', reason: 'notAnObject' }])
@@ -128,7 +172,7 @@ export class ImportCollectionUseCase {
 
     // REQ-82 (D-91): cartas das outras coleções citadas em `rewardDecks`.
     const outside = collection
-      ? (await loadAllCards(this.contentStore)).filter(
+      ? (await loadAllCards(contentStore)).filter(
           ({ card }) => card.collectionId !== collection.id
         )
       : []
@@ -142,8 +186,12 @@ export class ImportCollectionUseCase {
         collection,
         issues,
         outside.map(({ card }) => card),
-        (await this.contentStore.listCollections()).map(({ id }) => id),
-        withFileAssets(await loadAssetIds(this.assetCatalog), fileAssets)
+        (await contentStore.listCollections()).map(({ id }) => id),
+        withFileAssets(
+          await loadAssetIds(this.assetCatalog),
+          fileAssets,
+          simulatedAssets
+        )
       )
       const editorCards = [
         ...outside,
@@ -186,7 +234,12 @@ export class ImportCollectionUseCase {
 
     if (issues.length === 0 && collection) {
       issues.push(
-        ...(await this.checkClassRules(collection, parsedCards, parsedClasses))
+        ...(await this.checkClassRules(
+          contentStore,
+          collection,
+          parsedCards,
+          parsedClasses
+        ))
       )
     }
 
@@ -199,18 +252,18 @@ export class ImportCollectionUseCase {
     const taken: TContentIssue[] = []
     if (
       !replaceExisting &&
-      (await this.contentStore.findCollection(collection.id))
+      (await contentStore.findCollection(collection.id))
     ) {
       taken.push({ path: 'collection.id', reason: 'idTaken' })
     }
     for (const { index, card } of parsedCards) {
-      const other = await this.contentStore.findEditorCard(card.id)
+      const other = await contentStore.findEditorCard(card.id)
       if (other && other.card.collectionId !== collection.id) {
         taken.push({ path: `cards.${index}.card.id`, reason: 'idTaken' })
       }
     }
 
-    const otherClasses = await this.classesOutside(collection.id)
+    const otherClasses = await this.classesOutside(contentStore, collection.id)
     const seenClasses = new Set<string>()
     for (const { index, definition } of parsedClasses) {
       if (
@@ -229,38 +282,39 @@ export class ImportCollectionUseCase {
     }
     if (taken.length > 0) return left(new ContentIdTakenError(taken))
 
-    if (
-      replaceExisting &&
-      (await this.contentStore.findCollection(collection.id))
-    ) {
-      const blocked = await this.checkReplacement(
-        collection.id,
-        parsedCards.flatMap(({ card, status }) =>
-          status ? [{ card, status }] : []
-        ),
-        otherClasses,
-        outside
-      )
-      if (blocked) return left(blocked)
-    }
-
     const cards: TEditorCard[] = parsedCards.flatMap(({ card, status }) =>
       status ? [{ status, card }] : []
     )
-    await this.saveMissingAssets(fileAssets)
     const classes: TEditorClass[] = parsedClasses.map(
       ({ definition, status }) => ({ status, classDefinition: definition })
     )
-    await this.contentStore.importCollection(
-      { collection, cards, classes },
-      replaceExisting
-    )
+    return right({ collection, cards, classes, fileAssets, replaceExisting })
+  }
 
-    return right({
-      collectionId: collection.id,
-      cardCount: cards.length,
-      classCount: classes.length,
-    })
+  async saveBatchUnit(plan: TCollectionImportPlan): Promise<boolean> {
+    const undo: (() => Promise<void>)[] = []
+    try {
+      await this.saveMissingAssets(plan.fileAssets, undo)
+      // A inclusão da coleção só fica visível após a troca atômica da pasta.
+      await this.contentStore.importCollection(plan, false)
+      return true
+    } catch (writeError) {
+      const rollbackErrors: unknown[] = []
+      for (const restore of undo.reverse()) {
+        try {
+          await restore()
+        } catch (error) {
+          rollbackErrors.push(error)
+        }
+      }
+      if (rollbackErrors.length > 0) {
+        throw new AggregateError(
+          [writeError, ...rollbackErrors],
+          'Falha ao reverter a unidade de importação.'
+        )
+      }
+      return false
+    }
   }
 
   /**
@@ -299,23 +353,38 @@ export class ImportCollectionUseCase {
 
   /** Grava o arquivo e o registro dos que faltam; regrava o arquivo que sumiu do armazenamento. */
   private async saveMissingAssets(
-    files: readonly TParsedAssetFile[]
+    files: readonly TParsedAssetFile[],
+    undo?: (() => Promise<void>)[]
   ): Promise<void> {
-    if (!this.assetCatalog || !this.assetStorage) return
+    const catalog = this.assetCatalog
+    const storage = this.assetStorage
+    if (!catalog || !storage) return
     for (const { asset, bytes } of files) {
-      const existing = await this.assetCatalog.find(asset.id)
+      const existing = await catalog.find(asset.id)
+      if (!existing || !(await storage.exists(asset.id))) {
+        if (undo) {
+          const previous = await storage.get(asset.id)
+          undo.push(() =>
+            previous
+              ? storage.put(asset.id, previous)
+              : storage.delete(asset.id)
+          )
+        }
+        await storage.put(asset.id, bytes)
+      }
       if (!existing) {
-        await this.assetStorage.put(asset.id, bytes)
-        await this.assetCatalog.save(asset)
-      } else if (!(await this.assetStorage.exists(asset.id))) {
-        await this.assetStorage.put(asset.id, bytes)
+        await catalog.save(asset)
+        undo?.push(() => catalog.delete(asset.id))
       }
     }
   }
 
   /** As classes das outras coleções (as da coleção do arquivo são trocadas junto). */
-  private async classesOutside(collectionId: string): Promise<TEditorClass[]> {
-    return (await this.contentStore.listEditorClasses()).filter(
+  private async classesOutside(
+    contentStore: TContentReader,
+    collectionId: string
+  ): Promise<TEditorClass[]> {
+    return (await contentStore.listEditorClasses()).filter(
       ({ classDefinition }) => classDefinition.collectionId !== collectionId
     )
   }
@@ -525,6 +594,7 @@ export class ImportCollectionUseCase {
    * arquivo (a repetição recai sobre a que vem depois).
    */
   private async checkClassRules(
+    contentStore: TContentReader,
     collection: TCollectionInput,
     parsedCards: readonly TParsedCard[],
     parsedClasses: readonly TParsedClass[]
@@ -535,13 +605,13 @@ export class ImportCollectionUseCase {
         status ? [[card.id, { status, card }] as const] : []
       )
     )
-    const outside = await this.classesOutside(collection.id)
+    const outside = await this.classesOutside(contentStore, collection.id)
     const prefix = `${collection.id}.`
     const specializationCards = parsedClasses.some(({ definition }) =>
       definition.specializations?.some(({ effects }) => effects.length > 0)
     )
       ? [
-          ...(await loadAllCards(this.contentStore)).filter(
+          ...(await loadAllCards(contentStore)).filter(
             ({ card }) => card.collectionId !== collection.id
           ),
           ...fileCards.values(),
@@ -558,7 +628,7 @@ export class ImportCollectionUseCase {
           fileCards.get(cardId) ??
           (cardId.startsWith(prefix)
             ? null
-            : await this.contentStore.findEditorCard(cardId))
+            : await contentStore.findEditorCard(cardId))
         if (entry) cards.push(entry)
       }
       const before: TEditorClass[] = parsedClasses
@@ -709,10 +779,15 @@ export class ImportCollectionUseCase {
 /** Assets do servidor mais os válidos do arquivo; `undefined` = não confere (REQ-208). */
 function withFileAssets(
   serverIds: ReadonlySet<string> | undefined,
-  files: readonly TParsedAssetFile[]
+  files: readonly TParsedAssetFile[],
+  simulatedAssets: ReadonlySet<string>
 ): ReadonlySet<string> | undefined {
   if (!serverIds) return undefined
-  return new Set([...serverIds, ...files.map(({ asset }) => asset.id)])
+  return new Set([
+    ...serverIds,
+    ...simulatedAssets,
+    ...files.map(({ asset }) => asset.id),
+  ])
 }
 
 function classOf(input: TClassInput, collectionId: string): TClassDefinition {

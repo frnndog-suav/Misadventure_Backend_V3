@@ -1,4 +1,5 @@
 import { Module, type Provider } from '@nestjs/common'
+import { APP_INTERCEPTOR } from '@nestjs/core'
 import { AssetStorage } from '@/core/ports/asset-storage'
 import { ContentHasher } from '@/core/ports/content-hasher'
 import { PartiesRepository } from '@/domain/campaign/application/repositories/parties-repository'
@@ -39,6 +40,7 @@ import { ExportCollectionUseCase } from '@/domain/catalog/application/use-cases/
 import { GetEditorCardUseCase } from '@/domain/catalog/application/use-cases/get-editor-card'
 import { GetEditorCollectionUseCase } from '@/domain/catalog/application/use-cases/get-editor-collection'
 import { ImportCollectionUseCase } from '@/domain/catalog/application/use-cases/import-collection'
+import { ImportBatchUseCase } from '@/domain/catalog/application/use-cases/import-collection/batch'
 import { ListEditorCardsUseCase } from '@/domain/catalog/application/use-cases/list-editor-cards'
 import { ListEditorCollectionsUseCase } from '@/domain/catalog/application/use-cases/list-editor-collections'
 import { PublishCardUseCase } from '@/domain/catalog/application/use-cases/publish-card'
@@ -54,6 +56,8 @@ import { ExportCollectionController } from './controllers/export-collection/inde
 import { GetEditorCardController } from './controllers/get-editor-card/index.controller'
 import { GetEditorCollectionController } from './controllers/get-editor-collection/index.controller'
 import { ImportCollectionController } from './controllers/import-collection/index.controller'
+import { ImportBatchController } from './controllers/import-collection/batch.controller'
+import { EditorMutationInterceptor } from './editor-mutation.interceptor'
 import { ListEditorCardsController } from './controllers/list-editor-cards/index.controller'
 import { ListEditorCollectionsController } from './controllers/list-editor-collections/index.controller'
 import { PublishCardController } from './controllers/publish-card/index.controller'
@@ -193,6 +197,7 @@ const avatarProviders: Provider[] = [
     ValidateDimensionController,
     ExportCollectionController,
     ImportCollectionController,
+    ImportBatchController,
     ListEditorCardsController,
     CreateCardController,
     GetEditorCardController,
@@ -216,6 +221,16 @@ const avatarProviders: Provider[] = [
     DeleteAvatarController,
   ],
   providers: [
+    { provide: APP_INTERCEPTOR, useClass: EditorMutationInterceptor },
+    {
+      provide: ImportBatchUseCase,
+      inject: [ContentStore, CreateCardUseCase, ImportCollectionUseCase],
+      useFactory: (
+        store: ContentStore,
+        createCard: CreateCardUseCase,
+        importCollection: ImportCollectionUseCase
+      ) => new ImportBatchUseCase(store, createCard, importCollection),
+    },
     ...assetProviders,
     ...avatarProviders,
     {

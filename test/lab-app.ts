@@ -18,7 +18,7 @@ export async function createApp(
     imports: [AppModule],
   }).compile()
   const app = moduleRef.createNestApplication<NestExpressApplication>()
-  useImportBodyLimit(app)
+  useImportBodyLimit(app, labEnabled)
   await app.init()
   return app
 }

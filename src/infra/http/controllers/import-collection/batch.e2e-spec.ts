@@ -1,0 +1,428 @@
+import { cp, mkdtemp, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { Global, Module, type INestApplication } from '@nestjs/common'
+import { APP_FILTER } from '@nestjs/core'
+import type { NestExpressApplication } from '@nestjs/platform-express'
+import { Test } from '@nestjs/testing'
+import request from 'supertest'
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
+import { AssetStorage } from '@/core/ports/asset-storage'
+import { PartiesRepository } from '@/domain/campaign/application/repositories/parties-repository'
+import { AssetCatalog } from '@/domain/catalog/application/repositories/asset-catalog'
+import { ContentStore } from '@/domain/catalog/application/repositories/content-store'
+import { ContentModule } from '@/infra/content/content.module'
+import { EnvService } from '@/infra/env/env.service'
+import { ContentEditorModule } from '@/infra/http/content-editor.module'
+import { AllExceptionsFilter } from '@/infra/http/errors/all-exceptions-filter'
+import { useImportBodyLimit } from '@/infra/http/import-body-limit'
+import { FORCA_INPUT } from '../../../../../test/content-app'
+import {
+  makeSeededPng,
+  pngAssetId,
+} from '../../../../../test/factories/make-asset-file'
+import randomEvents from '../../../../../test/fixtures/content/fixture/randomEvent.json'
+import { InMemoryPartiesRepository } from '../../../../../test/repositories/in-memory-parties-repository'
+
+const path = '/lab/content/import/batch'
+const routes = [path, path + '/validate']
+const cards = (collectionId: string, ...cards: unknown[]) => ({
+  formatVersion: 1,
+  mode: 'cards',
+  collectionId,
+  cards,
+})
+const collections = (...collections: unknown[]) => ({
+  formatVersion: 1,
+  mode: 'collections',
+  collections,
+})
+const file = (id: string, cards: unknown[] = []) => ({
+  formatVersion: 1,
+  collection: { id, name: id, description: '' },
+  cards,
+})
+const { slug, ...attributeInput } = FORCA_INPUT
+const attribute = (collectionId: string, artAssetId: string) => ({
+  status: 'published',
+  card: {
+    ...attributeInput,
+    id: collectionId + '.' + slug,
+    collectionId,
+    artAssetId,
+  },
+})
+const booster = (id: string, target: string) => ({
+  status: 'draft',
+  card: {
+    id: id + '.booster',
+    collectionId: id,
+    type: 'item',
+    name: 'Booster',
+    flavorText: null,
+    rarity: 'common',
+    itemCategory: 'booster',
+    tags: [],
+    effects: [],
+    toolKind: null,
+    scavengeZoneTypes: [],
+    scavengeTool: null,
+    boosterCollectionId: target,
+  },
+})
+
+@Global()
+@Module({
+  providers: [
+    { provide: EnvService, useValue: {} },
+    { provide: PartiesRepository, useClass: InMemoryPartiesRepository },
+  ],
+  exports: [EnvService, PartiesRepository],
+})
+class Dependencies {}
+
+async function createApp(imports: (typeof ContentModule)[], root: string) {
+  const ref = await Test.createTestingModule({
+    imports: [Dependencies, ...imports],
+    providers: [{ provide: APP_FILTER, useClass: AllExceptionsFilter }],
+  })
+    .overrideProvider(EnvService)
+    .useValue({
+      get: (key: string) =>
+        key === 'CONTENT_DIR' ? root : 'http://localhost/assets',
+    })
+    .compile()
+  const app = ref.createNestApplication<NestExpressApplication>()
+  useImportBodyLimit(app, imports.includes(ContentEditorModule))
+  await app.init()
+  return app
+}
+
+describe('Importação de lotes pela API', () => {
+  let root: string
+  let app: INestApplication
+  const post = (url = path) => request(app.getHttpServer()).post(url)
+  const send = (body: object, preview = false) =>
+    post(preview ? path + '/validate' : path)
+      .send(body)
+      .expect(200)
+
+  beforeAll(async () => {
+    root = await mkdtemp(join(tmpdir(), 'batch-e2e-'))
+    await cp('test/fixtures/content', root, { recursive: true })
+    app = await createApp([ContentModule, ContentEditorModule], root)
+  })
+
+  afterAll(async () => {
+    await app?.close()
+    if (root) await rm(root, { recursive: true, force: true })
+  })
+
+  it.each(routes)(
+    'REQ-216: rejeita 501 posições, JSON inválido, alvo inválido e alvo inexistente em %s',
+    async (url) => {
+      for (const body of [
+        collections(file('fixture', Array(500).fill(null)), { cards: [null] }),
+        cards('??', FORCA_INPUT),
+        cards('fixture'),
+        { ...collections(file('limite')), formatVersion: 2 },
+      ]) {
+        const { body: response } = await post(url).send(body).expect(400)
+        expect(response.error.code).toBe('CONTENT_INVALID')
+        expect(response.error.details.fields[0]).toEqual({
+          path: expect.any(String),
+          message: expect.any(String),
+        })
+      }
+      const malformed = await post(url).type('json').send('{').expect(400)
+      expect(malformed.body.error.details.fields).toHaveLength(1)
+      const missing = await post(url)
+        .send(cards('ausente', FORCA_INPUT))
+        .expect(404)
+      expect(missing.body.error.code).toBe('COLLECTION_NOT_FOUND')
+    }
+  )
+
+  it.each(routes)(
+    'REQ-216: admite 50 MiB e recusa 50 MiB + 1 byte em %s',
+    async (url) => {
+      const json = JSON.stringify(cards('fixture', null))
+      const atLimit = json.padEnd(50 * 1024 * 1024, ' ')
+      await post(url).type('json').send(atLimit).expect(200)
+      const oversized = await post(url)
+        .type('json')
+        .send(atLimit + ' ')
+        .expect(413)
+      expect(oversized.body.error.code).toBe('IMPORT_TOO_LARGE')
+    },
+    30000
+  )
+
+  it('REQ-217 e REQ-218: prévia sem escrita, caminhos absolutos e reavaliação nos dois sentidos', async () => {
+    const store = app.get(ContentStore)
+    const a = { ...FORCA_INPUT, slug: 'ocupada' }
+    const b = { ...FORCA_INPUT, slug: 'livre' }
+    await send(cards('fixture', a))
+    const batch = cards('fixture', a, b, { slug: 'malformada' })
+    const preview = await send(batch, true)
+    expect(preview.body.items).toMatchObject([
+      {
+        index: 0,
+        id: 'fixture.ocupada',
+        status: 'rejected',
+        error: { code: 'CONTENT_ID_TAKEN', fields: [{ path: 'cards.0.slug' }] },
+      },
+      { index: 1, id: 'fixture.livre', status: 'accepted' },
+      {
+        index: 2,
+        id: 'fixture.malformada',
+        status: 'rejected',
+        error: { code: 'CONTENT_INVALID' },
+      },
+    ])
+    expect(await store.findEditorCard('fixture.livre')).toBeNull()
+    await request(app.getHttpServer())
+      .delete('/lab/content/cards/fixture.ocupada')
+      .expect(204)
+    await request(app.getHttpServer())
+      .post('/lab/content/collections/fixture/cards')
+      .send(b)
+      .expect(201)
+    const actual = await send(batch)
+    expect(actual.body.items).toMatchObject([
+      { status: 'imported' },
+      { status: 'rejected', error: { code: 'CONTENT_ID_TAKEN' } },
+      { status: 'rejected' },
+    ])
+    expect(await store.findEditorCard('fixture.ocupada')).toMatchObject({
+      status: 'draft',
+    })
+  })
+
+  it('REQ-217 e REQ-218: coleção é uma unidade, referências vão só para trás e falha reverte imagem exclusiva', async () => {
+    const store = app.get(ContentStore)
+    const assets = app.get(AssetCatalog)
+    const storage = app.get(AssetStorage)
+    const bytes = makeSeededPng(91)
+    const id = pngAssetId(bytes)
+    const image = {
+      id,
+      contentType: 'image/png',
+      base64: Buffer.from(bytes).toString('base64'),
+    }
+    const existingBytes = makeSeededPng(92)
+    const existingId = pngAssetId(existingBytes)
+    const shared = {
+      id: existingId,
+      contentType: 'image/png',
+      base64: Buffer.from(existingBytes).toString('base64'),
+    }
+    const pictured = {
+      ...file('imagem', [attribute('imagem', id)]),
+      formatVersion: 2,
+      assets: [image, shared],
+    }
+    const batch = collections(
+      { ...file('anterior'), formatVersion: 2, assets: [shared] },
+      file('cedo', [booster('cedo', 'imagem')]),
+      pictured,
+      file('depende', [booster('depende', 'imagem'), attribute('depende', id)]),
+      file('independente'),
+      file('fixture'),
+      file('invalida', [null])
+    )
+    const statuses = (body: { items: { status: string }[] }) =>
+      body.items.map((item) => item.status)
+    const preview = await send(batch, true)
+    expect(statuses(preview.body)).toEqual([
+      'accepted',
+      'rejected',
+      'accepted',
+      'accepted',
+      'accepted',
+      'rejected',
+      'rejected',
+    ])
+    expect(preview.body.items[6]).toMatchObject({
+      id: 'invalida',
+      error: { fields: [{ path: 'collections.6.cards.0' }] },
+    })
+    expect(await store.findCollection('anterior')).toBeNull()
+    expect(await assets.list()).toEqual([])
+    expect(await storage.exists(id)).toBe(false)
+
+    const originalImport = store.importCollection.bind(store)
+    let imageWrittenBeforeFailure = false
+    const fail = vi
+      .spyOn(store, 'importCollection')
+      .mockImplementation(async (unit, replace) => {
+        if (unit.collection.id === 'imagem') {
+          imageWrittenBeforeFailure =
+            (await storage.exists(id)) && (await assets.find(id)) !== null
+          throw new Error('falha de escrita injetada')
+        }
+        await originalImport(unit, replace)
+      })
+    try {
+      const actual = await send(batch)
+      expect(statuses(actual.body)).toEqual([
+        'imported',
+        'rejected',
+        'rejected',
+        'rejected',
+        'imported',
+        'rejected',
+        'rejected',
+      ])
+      expect(actual.body.items[2]).toMatchObject({
+        id: 'imagem',
+        error: { code: 'CONTENT_WRITE_FAILED', fields: [] },
+      })
+      expect(actual.body.items[3].error.fields[0].path).toBe(
+        'collections.3.cards.0.card.boosterCollectionId'
+      )
+      expect(await store.findCollection('imagem')).toBeNull()
+      expect(imageWrittenBeforeFailure).toBe(true)
+      expect(await assets.find(id)).toBeNull()
+      expect(await storage.exists(id)).toBe(false)
+      expect(await assets.find(existingId)).not.toBeNull()
+      expect(await storage.exists(existingId)).toBe(true)
+    } finally {
+      fail.mockRestore()
+    }
+  })
+
+  it('REQ-217: importa export v2, reaproveita arte por ID e recusa duplicatas', async () => {
+    const bytes = makeSeededPng(93)
+    const id = pngAssetId(bytes)
+    const img = {
+      id,
+      contentType: 'image/png',
+      base64: Buffer.from(bytes).toString('base64'),
+    }
+    const withArt = {
+      ...file('com-arte', [attribute('com-arte', id)]),
+      formatVersion: 2,
+      assets: [img],
+    }
+    const dependent = file('reusa-arte', [attribute('reusa-arte', id)])
+    const batch = collections(withArt, dependent, withArt)
+    const preview = await send(batch, true)
+    expect(preview.body.items).toMatchObject([
+      { status: 'accepted' },
+      { status: 'accepted' },
+      {
+        status: 'rejected',
+        error: {
+          code: 'CONTENT_ID_TAKEN',
+          fields: [{ path: 'collections.2.collection.id' }],
+        },
+      },
+    ])
+    expect(await app.get(AssetStorage).exists(id)).toBe(false)
+    const actual = await send(batch)
+    expect(actual.body.items).toMatchObject([
+      { status: 'imported' },
+      { status: 'imported' },
+      { status: 'rejected' },
+    ])
+    expect(
+      await app.get(ContentStore).findEditorCard('com-arte.forca')
+    ).toMatchObject({
+      status: 'published',
+      card: { artAssetId: id },
+    })
+    const card = { ...FORCA_INPUT, slug: 'com-arte', artAssetId: id }
+    const fromCardBatch = await send(cards('fixture', card, card, false))
+    expect(fromCardBatch.body.items).toMatchObject([
+      { status: 'imported' },
+      { status: 'rejected', error: { code: 'CONTENT_ID_TAKEN' } },
+      {
+        status: 'rejected',
+        id: null,
+        error: { fields: [{ path: 'cards.2' }] },
+      },
+    ])
+    const rejected = await send(cards('fixture', card, false), true)
+    expect(rejected.body.items).toMatchObject([
+      { status: 'rejected' },
+      { status: 'rejected' },
+    ])
+  })
+
+  it('REQ-217: usa publicadas anteriores e preexistentes mesmo quando a colisão recusa uma unidade', async () => {
+    const reward = (collectionId: string, cardId: string) => ({
+      status: 'published',
+      card: {
+        ...randomEvents[0],
+        type: 'randomEvent',
+        id: collectionId + '.evento',
+        collectionId,
+        goodOutcome: {
+          text: 'Encontre uma carta.',
+          steps: [{ type: 'searchReward', cardId }],
+        },
+      },
+    })
+    const { card } = attribute('recompensas', 'unused')
+    const batch = collections(
+      file('fixture'),
+      file('recompensas', [
+        { status: 'draft', card: { ...card, artAssetId: null } },
+        {
+          status: 'published',
+          card: { ...card, id: 'recompensas.publica', artAssetId: null },
+        },
+      ]),
+      file('cita-draft', [reward('cita-draft', 'recompensas.forca')]),
+      file('cita-publicada', [reward('cita-publicada', 'recompensas.publica')]),
+      file('cita-existente', [
+        reward('cita-existente', 'fixture.strength-basic'),
+      ])
+    )
+    const preview = await send(batch, true)
+    expect(preview.body.items).toMatchObject([
+      { status: 'rejected', error: { code: 'CONTENT_ID_TAKEN' } },
+      { status: 'accepted' },
+      {
+        status: 'rejected',
+        error: {
+          code: 'CONTENT_INVALID',
+          fields: [
+            { path: 'collections.2.cards.0.card.goodOutcome.steps.0.cardId' },
+          ],
+        },
+      },
+      { status: 'accepted' },
+      { status: 'accepted' },
+    ])
+  })
+
+  it('REQ-217: o import avulso mantém 201 e as rotas dependem do módulo do laboratório', async () => {
+    const { body } = await post('/lab/content/import')
+      .send(file('avulsa'))
+      .expect(201)
+    expect(body).toEqual({
+      collectionId: 'avulsa',
+      cardCount: 0,
+      classCount: 0,
+    })
+    const off = await createApp([], root)
+    try {
+      for (const route of routes) {
+        const { body } = await request(off.getHttpServer())
+          .post(route)
+          .send(cards('fixture', FORCA_INPUT))
+          .expect(404)
+        expect(body.error.code).toBe('NOT_FOUND')
+        await request(off.getHttpServer())
+          .post(route)
+          .type('json')
+          .send('{')
+          .expect(404)
+      }
+    } finally {
+      await off.close()
+    }
+  })
+})

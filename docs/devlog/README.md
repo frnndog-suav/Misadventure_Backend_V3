@@ -186,3 +186,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 155 | FEAT-37 | [Acordo de contrato com o frontend](155-FEAT-37-acordo-contrato.md) | concluída |
 | 156 | FEAT-37 | [Planejamento da implementação no backend](156-FEAT-37-planejamento-backend.md) | concluída |
 | 157 | T-153 | [Apelidos e vínculos da biblioteca](157-T-153-apelidos-e-vinculos-da-biblioteca.md) | concluída |
+| 158 | T-154 | [Prévia e gravação de lotes](158-T-154-importacao-em-lote.md) | concluída |

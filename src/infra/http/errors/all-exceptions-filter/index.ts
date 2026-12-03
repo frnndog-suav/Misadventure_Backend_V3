@@ -17,7 +17,7 @@ import { DOMAIN_ERROR_STATUS } from '../domain-error-status'
 
 type TErrorBody = { error: { code: string; message: string } }
 
-const NOT_FOUND: TErrorBody = {
+export const NOT_FOUND: TErrorBody = {
   error: { code: 'NOT_FOUND', message: 'Recurso não encontrado.' },
 }
 
@@ -43,7 +43,21 @@ const ASSET_INVALID: TErrorBody = {
   },
 }
 
-export const IMPORT_PATH = '/lab/content/import'
+const IMPORT_PATH = '/lab/content/import'
+const BATCH_PATH = IMPORT_PATH + '/batch'
+
+function pathOf(url: string): string {
+  return url.split('?')[0].replace(/\/$/, '').toLowerCase()
+}
+
+export function isBatchImportPath(url: string): boolean {
+  const path = pathOf(url)
+  return path === BATCH_PATH || path === BATCH_PATH + '/validate'
+}
+
+export function isImportPath(url: string): boolean {
+  return pathOf(url) === IMPORT_PATH || isBatchImportPath(url)
+}
 
 const IMPORT_TOO_LARGE: TErrorBody = {
   error: {
@@ -125,7 +139,7 @@ function presentDetails(error: DomainError): unknown {
 }
 
 function invalidBodyFor(url: string): TInvalidBody | null {
-  const path = url.split('?')[0] ?? ''
+  const path = pathOf(url)
   const match = INVALID_BODY_BY_PATH.find(({ prefix }) => {
     if (prefix.includes('*')) {
       // `*` casa um segmento da rota (ex.: `/parties/*/actions`, D-62)
@@ -212,8 +226,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
     // D-178 e: o parser de JSON recusou o corpo do import acima de 50 MB.
     if (
       isBodyTooLarge(exception) &&
-      String(httpAdapter.getRequestUrl(http.getRequest())).split('?')[0] ===
-        IMPORT_PATH
+      isImportPath(String(httpAdapter.getRequestUrl(http.getRequest())))
     ) {
       httpAdapter.reply(
         response,

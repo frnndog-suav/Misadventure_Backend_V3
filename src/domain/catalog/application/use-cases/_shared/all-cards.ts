@@ -1,9 +1,9 @@
-import { ContentStore } from '@/domain/catalog/application/repositories/content-store'
+import type { TContentReader } from '@/domain/catalog/application/repositories/content-store'
 import type { TEditorCard } from '@/domain/catalog/enterprise/value-objects/content'
 
 /** As cartas (qualquer status) de todas as coleções (REQ-82: citadas em `rewardDecks`). */
 export async function loadAllCards(
-  contentStore: ContentStore
+  contentStore: TContentReader
 ): Promise<TEditorCard[]> {
   const cards: TEditorCard[] = []
   for (const collection of await contentStore.listCollections()) {

@@ -52,3 +52,12 @@ export abstract class ContentStore {
     replace: boolean
   ): Promise<void>
 }
+
+export type TContentReader = Pick<
+  ContentStore,
+  | 'listCollections'
+  | 'findCollection'
+  | 'listEditorCards'
+  | 'findEditorCard'
+  | 'listEditorClasses'
+>
