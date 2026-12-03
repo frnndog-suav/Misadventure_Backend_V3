@@ -188,3 +188,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 157 | T-153 | [Apelidos e vínculos da biblioteca](157-T-153-apelidos-e-vinculos-da-biblioteca.md) | concluída |
 | 158 | T-154 | [Prévia e gravação de lotes](158-T-154-importacao-em-lote.md) | concluída |
 | 159 | T-155 | [Verificação real e entrega para a T-178](159-T-155-verificacao-e-entrega.md) | concluída |
+| 160 | FEAT-38 | [Acordo de contrato com o frontend](160-FEAT-38-acordo-contrato.md) | concluída |

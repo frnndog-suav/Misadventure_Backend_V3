@@ -1,6 +1,6 @@
 # Misadventures
 
-> **Revisão do documento:** 2026-11-30. A revisão desta data adia o executável Tauri (B.22); a pausa obrigatória antes do multiplayer online (III.4) entrega a versão no navegador.
+> **Revisão do documento:** 2026-12-03, B.23. O Apêndice B registra a atualização das cartas de atributo, incluindo pré-pronto e decks guardados. A revisão de 2026-11-30 adia o executável Tauri (B.22), e a pausa obrigatória antes do multiplayer online (III.4) entrega a versão no navegador.
 
 > *Working title.* Jogo de cartas colecionáveis (TCG) para web, com frontend e backend, que mistura **TCG**, **RPG**, **jogo de tabuleiro**, **grind** e **interatividade em tempo real**.
 
@@ -396,11 +396,13 @@ Espírito e Sanidade **não são exclusivos de personagens mágicos**. Um guerre
 
 | Tipo | Descrição | Cópias permitidas no deck |
 |---|---|---|
-| **Básico** | Vale **1** do atributo da carta. | Ilimitadas |
+| **Básico** | Vale **1** do atributo da carta. Pode ter arte padrão ou arte exclusiva de coleção. | Ilimitadas para a básica padrão. A básica exclusiva pode usar todo o estoque possuído, sem teto adicional por carta. |
 | **Sinérgico** | Vale por **2 a 4 atributos diferentes**. Ex.: 1 Carisma + 1 Sabedoria; ou 1 Resistência + 1 Destreza + 1 Sorte. | Máximo 4 da mesma carta (número especulativo, sujeito a análise) |
 | **Aprimorado** | Igual ao Básico, mas possui um **efeito**. Cada carta diz o **próprio gatilho** do efeito (ex.: ao ser paga, enquanto estiver na mão); não há regra geral de quando ele vale. | Máximo 4 da mesma carta (número especulativo, sujeito a análise) |
 
-O limite de cópias vale **dentro do deck**; na pasta de TCG e no cofre, não há limite de cópias.
+As básicas padrão ficam disponíveis diretamente ao montar ou editar a build, sem aquisição ou retirada do inventário ou cofre. Básicas exclusivas, sinérgicas e aprimoradas têm arte exclusiva de coleção, são adquiridas por boosters ou outras fontes do jogo e contam por unidade. O jogador começa sem sinérgicas e aprimoradas. A quantidade possuída também limita o uso das cartas colecionáveis no deck.
+
+O teto por carta de sinérgicas e aprimoradas vale **dentro do deck**. A pasta de TCG e o cofre seguem suas regras de capacidade.
 
 **Como a carta sinérgica paga requisitos:**
 - A carta sinérgica fornece **todos** os seus atributos ao mesmo tempo, mas **só num único pagamento** (não dá para usar o Carisma num evento e a Sabedoria noutro). No pagamento **por partes** de um evento ([14.2](#142-requisitos-de-resolução)), ela entrega todos os seus atributos de uma vez, quando é paga; os atributos dela que não cumprirem nenhum requisito ainda não pago se perdem.
@@ -415,7 +417,8 @@ O limite de cópias vale **dentro do deck**; na pasta de TCG e no cofre, não h�
 - O **deck building** deste jogo consiste em construir o deck de atributos.
 - As cartas de atributo são usadas principalmente para **resolver eventos**, **ativar efeitos/habilidades/recursos** e **pagar custos** de efeitos.
 - **Deck pré-pronto:** cada classe primária tem um **deck básico pré-pronto** de 60 cartas que já cumpre a trava da classe (veja [8.2](#82-a-trava-do-deck)). Ao iniciar uma partida sem progresso, o jogador escolhe a classe e o deck pré-pronto dela.
-  - O pré-pronto é dado **uma única vez**, no início do save. As cartas passam a ser do jogador (como qualquer outra carta) e o deck ocupa um slot de decks do cofre. Ganhar uma nova classe (mentor) **não** dá o pré-pronto dela.
+  - O pré-pronto é dado **uma única vez**, no início do save. É uma composição de básicas padrão que ocupa um slot de decks do cofre, sem gerar estoque. Ganhar uma nova classe (mentor) **não** dá o pré-pronto dela.
+  - Guardar um deck aceita básicas padrão sem consumir estoque, e desmontá-lo não gera unidades dessas cartas. Cartas colecionáveis continuam movimentadas por unidade. Saves existentes conservam suas composições e seus estoques.
 
 **Build e cartas em jogo.** Chama-se **build** a lista de cartas do deck salva pelo jogador. Durante a partida, as cartas da build estão sempre em um destes três lugares: **deck de atributos**, **mão** ou **pilha de descarte de atributos**. Juntos, eles formam as **cartas em jogo**.
 
@@ -2097,7 +2100,7 @@ O mercado tem **três vitrines**:
 
 **Conteúdo e raridade** (ponto de partida para o laboratório):
 - **8 cartas** por booster, com proporção **variada** entre atributos e recursos. Algumas cartas são **mais raras** (têm chance menor de vir no booster).
-- **Composição (sorteio):** para cada carta, sorteia-se a **raridade** pela tabela abaixo e depois **uma carta da coleção com essa raridade**, com chance igual entre as elegíveis (atributos e recursos juntos; ficam de fora montarias, tesouros, boosters e itens de conclusão). Por isso a quantidade de atributos e de recursos varia de booster para booster.
+- **Composição (sorteio):** para cada carta, sorteia-se a **raridade** pela tabela abaixo e depois **uma carta da coleção com essa raridade**, com chance igual entre as elegíveis. Entre as cartas de atributo, só entram as que têm arte exclusiva da coleção. Também ficam de fora montarias, tesouros, boosters e itens de conclusão. Por isso a quantidade de atributos e de recursos varia de booster para booster.
 - **Slot garantido:** 1 carta de cada booster é Incomum ou melhor. Nesse slot, a tabela é refeita **sem a Comum** (as chances das outras raridades mantêm a proporção entre si).
 - **Raridade única por carta:** cada carta tem **uma única raridade**, impressa e definida pelo designer. Todas as cópias têm a mesma raridade, inclusive em reprints ([27](#27-coleções)); não existem versões da mesma carta. Para outra raridade, cria-se outra carta.
 - **Cartas de atributo Básicas** são sempre Comuns; cada carta Sinérgica ou Aprimorada tem a raridade que o designer definir.
@@ -3031,6 +3034,13 @@ A lista completa de valores está no [Apêndice A](#apêndice-a--valores-ajustá
 | # | Tema | Decisão | Onde |
 |---|---|---|---|
 | W1 | Executável Tauri adiado | O executável Tauri (FEAT-29) sai do Momento 2 e da pausa obrigatória. Nenhum dos repositórios instala, configura ou prepara o Tauri até o autor decidir retomá-lo. A versão jogável da pausa é entregue no navegador. F28 continua valendo quando for retomado. | [II.2](#ii2-stack), [III.4](#iii4-etapas-ordem-sugerida-pelo-autor-pode-ser-alterada-se-houver-uma-sequência-melhor) |
+
+### B.23 Vigésima terceira revisão (03/12/2026)
+
+| # | Tema | Decisão | Onde |
+|---|---|---|---|
+| X1 | Cartas de atributo | Básicas padrão valem 1 e têm oferta ilimitada na montagem e edição da build. Básicas exclusivas, sinérgicas e aprimoradas têm arte de coleção e são adquiridas por unidade. Entre os atributos, boosters só entregam cartas exclusivas. | §4.3, §4.4, §24.3 |
+| X2 | Pré-pronto e decks guardados | O pré-pronto ocupa um slot como composição de básicas padrão. Guardar ou desmontar essas cartas não movimenta estoque. Os saves existentes preservam composições e estoques. | §4.4 |
 
 ### Melhorias para o futuro
 Essa sessão diz quais funcionalidades eu gostaria de ter no futuro. Elas não devem ser implementadas sem minha permissão. Você deve ignorar esta sessão na hora de implementar. Essa sessão é voltada apenas para o desenvolvedor.
