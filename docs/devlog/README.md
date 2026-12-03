@@ -178,5 +178,6 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 147 | T-146 | [Infra e servidor de imagens](147-T-146-infra-e-servidor-de-imagens.md) | concluída |
 | 148 | T-147 | [Arte das cartas](148-T-147-arte-das-cartas.md) | concluída |
 | 149 | T-148 | [Avatares no editor](149-T-148-avatares-no-editor.md) | concluída |
-| 150 | T-149 | [Export e import v2 com imagens](150-T-149-export-e-import-v2.md) | aguardando revisão |
+| 150 | T-149 | [Export e import v2 com imagens](150-T-149-export-e-import-v2.md) | concluída |
 | 151 | T-150 | [Validação integrada da FEAT-35](151-T-150-validacao-integrada.md) | concluída |
+| 152 | T-151 | [Lista do editor com filtros](152-T-151-lista-do-editor-com-filtros.md) | aguardando revisão |

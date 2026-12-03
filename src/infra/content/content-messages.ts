@@ -169,6 +169,8 @@ export function contentIssueMessage(issue: TContentIssue): string {
       return 'Situação desconhecida.'
     case 'repeatedParam':
       return 'Informe a busca uma vez só.'
+    case 'unknownFilterValue':
+      return 'Valor de filtro desconhecido.'
     case 'unsupportedFormatVersion':
       return 'Versão do arquivo não suportada.'
     case 'collectionMismatch':

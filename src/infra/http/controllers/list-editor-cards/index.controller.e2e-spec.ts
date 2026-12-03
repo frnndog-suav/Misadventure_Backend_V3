@@ -27,7 +27,7 @@ describe('GET /lab/content/collections/:collectionId/cards (e2e)', () => {
     await ctx.close()
   })
 
-  it('REQ-46: filtro status=draft lista só os rascunhos', async () => {
+  it('REQ-46/REQ-212: filtro status=draft lista só os rascunhos, como EditorCard', async () => {
     const response = await request(ctx.app.getHttpServer()).get(
       '/lab/content/collections/bosque/cards?status=draft'
     )
@@ -35,10 +35,12 @@ describe('GET /lab/content/collections/:collectionId/cards (e2e)', () => {
     expect(response.status).toBe(200)
     expect(response.body).toEqual([
       {
-        id: 'bosque.forca-bruta-copia',
-        type: 'attribute',
-        name: 'Força Bruta',
         status: 'draft',
+        card: expect.objectContaining({
+          id: 'bosque.forca-bruta-copia',
+          type: 'attribute',
+          name: 'Força Bruta',
+        }),
       },
     ])
   })
@@ -49,10 +51,9 @@ describe('GET /lab/content/collections/:collectionId/cards (e2e)', () => {
     )
 
     expect(response.status).toBe(200)
-    expect(response.body.map((card: { id: string }) => card.id)).toEqual([
-      'bosque.forca-bruta',
-      'bosque.forca-bruta-copia',
-    ])
+    expect(
+      response.body.map(({ card }: { card: { id: string } }) => card.id)
+    ).toEqual(['bosque.forca-bruta', 'bosque.forca-bruta-copia'])
   })
 
   it('REQ-46: tipo desconhecido → 400 CONTENT_INVALID no parâmetro type (antes da coleção)', async () => {
@@ -77,9 +78,9 @@ describe('GET /lab/content/collections/:collectionId/cards (e2e)', () => {
     )
 
     expect(response.status).toBe(200)
-    expect(response.body.map((card: { id: string }) => card.id)).toEqual([
-      'bosque.forca-bruta',
-    ])
+    expect(
+      response.body.map(({ card }: { card: { id: string } }) => card.id)
+    ).toEqual(['bosque.forca-bruta'])
   })
 
   it('REQ-46: status desconhecido → 400 CONTENT_INVALID "Situação desconhecida."', async () => {

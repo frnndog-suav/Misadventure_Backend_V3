@@ -23,6 +23,7 @@ describe('Laboratório desligado (e2e)', () => {
     ['patch', '/lab/config'],
     ['post', '/lab/config/reset'],
     ['get', '/lab/content/collections'],
+    ['get', '/lab/content/collections/mesa/cards'],
     ['post', '/lab/content/import'],
     ['post', '/lab/parties/p/members/m/grants'],
     ['post', '/lab/ai-simulations'],

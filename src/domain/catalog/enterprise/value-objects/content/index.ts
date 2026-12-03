@@ -1,6 +1,5 @@
 import type {
   TCard,
-  TCardType,
   TClassDefinition,
 } from '@/domain/catalog/enterprise/value-objects/card'
 import type { TAssetContentType } from '@/domain/catalog/enterprise/asset-header'
@@ -50,13 +49,6 @@ export type TEditorClass = Readonly<{
   classDefinition: TClassDefinition
 }>
 
-export type TEditorCardSummary = Readonly<{
-  id: string
-  type: TCardType
-  name: string
-  status: TContentStatus
-}>
-
 /** `ClassInput` (CONTRATO FEAT-06): a classe sem `collectionId`. */
 export type TClassInput = Omit<TClassDefinition, 'collectionId'>
 
@@ -93,6 +85,7 @@ export type TContentIssueReason =
   | 'unknownCardType'
   | 'unknownStatus'
   | 'repeatedParam'
+  | 'unknownFilterValue'
   | 'unsupportedFormatVersion'
   | 'collectionMismatch'
   | 'starterDeckCardNotPublished'
