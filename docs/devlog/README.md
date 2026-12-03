@@ -183,3 +183,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 152 | T-151 | [Lista do editor com filtros](152-T-151-lista-do-editor-com-filtros.md) | concluída |
 | 153 | T-152 | [Validação integrada da FEAT-36](153-T-152-validacao-integrada.md) | concluída |
 | 154 | FEAT-37 | [Proposta de contrato para o laboratório e o Editor](154-FEAT-37-proposta-contrato.md) | proposta concluída |
+| 155 | FEAT-37 | [Acordo de contrato com o frontend](155-FEAT-37-acordo-contrato.md) | concluída |
