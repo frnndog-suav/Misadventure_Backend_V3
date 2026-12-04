@@ -1,0 +1,195 @@
+[
+  {
+    "id": "teste123.zona-4-gray-bishop",
+    "artAssetId": "d2c2a4dfbf403dd3a66713c2eb10d1128b3ca311fbaa5690886c3fefb5de5c24.webp",
+    "title": "Bispado de Cinza-Branca",
+    "zoneType": "urban",
+    "location": "Cidade",
+    "connectionArrows": 4,
+    "arrowLayout": null,
+    "zoneActions": [
+      "move",
+      "recover",
+      "prepare",
+      "adjustDeck",
+      "negotiate",
+      "abandonQuest",
+      "startEvent",
+      "useVault",
+      "takeQuest",
+      "continueQuest",
+      "finishQuest",
+      "visitBlacksmith",
+      "visitMarket",
+      "trainWithMentor",
+      "saveRespawnPoint"
+    ],
+    "questDeck": [],
+    "effects": [],
+    "market": {
+      "stock": [],
+      "singles": false,
+      "mounts": []
+    },
+    "blacksmith": {
+      "enchantments": []
+    },
+    "status": "draft"
+  },
+  {
+    "id": "teste123.zona-5-drowned-roots",
+    "artAssetId": "af73fa0ee27760453900d36b98eca94ef197b100eed6a543c54735014ad5837e.webp",
+    "title": "Brejo das Raízes Afundadas",
+    "zoneType": "swamp",
+    "location": "Pântano",
+    "connectionArrows": 2,
+    "arrowLayout": "straight",
+    "zoneActions": [
+      "move",
+      "recover",
+      "prepare",
+      "adjustDeck",
+      "startEvent",
+      "scavenge",
+      "takeQuest",
+      "continueQuest",
+      "finishQuest"
+    ],
+    "questDeck": [],
+    "effects": [],
+    "market": null,
+    "blacksmith": null,
+    "status": "draft"
+  },
+  {
+    "id": "teste123.zona-6-surveil-chasm",
+    "artAssetId": "ce4fe88b36cc4e17fb878b0f23ac57f20a8467620abbc1e03c967c7795011ebd.webp",
+    "title": "Desfiladeiro da Vigia",
+    "zoneType": "mountainous",
+    "location": "Desfiladeiro",
+    "connectionArrows": 2,
+    "arrowLayout": "straight",
+    "zoneActions": [
+      "move",
+      "prepare",
+      "adjustDeck",
+      "abandonQuest",
+      "startEvent",
+      "scavenge",
+      "takeQuest",
+      "continueQuest",
+      "finishQuest"
+    ],
+    "questDeck": [],
+    "effects": [],
+    "market": null,
+    "blacksmith": null,
+    "status": "draft"
+  },
+  {
+    "id": "teste123.zona-9-citadel-aimedstone",
+    "artAssetId": "5342bf42b64644cef99c19ad834c645d5dc1dac70135dc2dd36f39d0b92b04a2.webp",
+    "title": "Cidadela de Pedra-Alva",
+    "zoneType": "urban",
+    "location": "Cidade",
+    "connectionArrows": 4,
+    "arrowLayout": null,
+    "zoneActions": [
+      "move",
+      "recover",
+      "prepare",
+      "adjustDeck",
+      "negotiate",
+      "abandonQuest",
+      "startEvent",
+      "useVault",
+      "takeQuest",
+      "continueQuest",
+      "finishQuest",
+      "visitBlacksmith",
+      "visitMarket",
+      "trainWithMentor",
+      "saveRespawnPoint"
+    ],
+    "questDeck": [],
+    "effects": [],
+    "market": {
+      "stock": [],
+      "singles": false,
+      "mounts": []
+    },
+    "blacksmith": {
+      "enchantments": []
+    },
+    "status": "draft"
+  },
+  {
+    "id": "teste123.zone-3-wind-valley",
+    "artAssetId": "2c5f24718a303ae60d87b93a5c06c439bc4b89a367f3f8b5a0e144b7bb44201f.webp",
+    "title": "Vale dos Ventos Cortantes",
+    "zoneType": "mountainous",
+    "location": "Vale",
+    "connectionArrows": 2,
+    "arrowLayout": "corner",
+    "zoneActions": [
+      "move",
+      "recover",
+      "prepare",
+      "adjustDeck",
+      "startEvent",
+      "scavenge",
+      "continueQuest"
+    ],
+    "questDeck": [],
+    "effects": [],
+    "market": null,
+    "blacksmith": null,
+    "status": "draft"
+  },
+  {
+    "id": "teste123.zone-7-twisted-branch",
+    "artAssetId": "f42e18736239334afba01a451ade4b3592d658bfa38c2a8582defadc8ee16ad5.webp",
+    "title": "Bosque do Carvalho Torcido",
+    "zoneType": "forest",
+    "location": "Bosque",
+    "connectionArrows": 3,
+    "arrowLayout": null,
+    "zoneActions": [
+      "move",
+      "recover",
+      "prepare",
+      "abandonQuest",
+      "startEvent",
+      "scavenge",
+      "takeQuest",
+      "continueQuest",
+      "finishQuest"
+    ],
+    "questDeck": [],
+    "effects": [],
+    "market": null,
+    "blacksmith": null,
+    "status": "draft"
+  },
+  {
+    "id": "teste123.zone-8-old-tree",
+    "artAssetId": "e5bf782420c9f824c17dc890f794249634d37276c1cce4cb5627cf11ed7a045b.webp",
+    "title": "Salgueiro Cinza",
+    "zoneType": "swamp",
+    "location": "Pântano",
+    "connectionArrows": 2,
+    "arrowLayout": "corner",
+    "zoneActions": [
+      "move",
+      "abandonQuest",
+      "startEvent",
+      "continueQuest",
+      "finishQuest"
+    ],
+    "questDeck": [],
+    "effects": [],
+    "market": null,
+    "blacksmith": null,
+    "status": "draft"
+  }
+]

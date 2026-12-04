@@ -168,7 +168,16 @@ describe('POST /parties (e2e)', () => {
               piercing: [base(0), peak],
               reflection: [base(0), peak],
             },
-            vault: { slots: [], decks: [], gold: 0 },
+            vault: {
+              slots: [],
+              decks: [
+                [
+                  { cardId: 'fixture.endurance-basic', copies: 30 },
+                  { cardId: 'fixture.strength-basic', copies: 30 },
+                ],
+              ],
+              gold: 0,
+            },
             vaultCapacity: 30,
             vaultDeckSlots: 10,
             vaultGoldCapacity: 2000,

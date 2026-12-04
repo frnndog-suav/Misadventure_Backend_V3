@@ -2,6 +2,7 @@ import request from 'supertest'
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import { eq } from 'drizzle-orm'
 import { DRIZZLE, type Database } from '@/infra/database/database.tokens'
+import { AI_SIMULATION_LIMITS } from '@/domain/lab/enterprise/value-objects/game-config/defaults'
 import { parties } from '@/infra/database/drizzle/schema'
 import { removePostV6Config } from '../../../../../test/factories/remove-post-v6-config'
 import { createContentApp } from '../../../../../test/content-app'
@@ -22,6 +23,11 @@ const I = 'fixture.iron-ore'
 const P = 'fixture.healing-potion'
 const STR = 'fixture.strength-basic'
 const END = 'fixture.endurance-basic'
+
+const starterDeck = [
+  { cardId: END, copies: 30 },
+  { cardId: STR, copies: 30 },
+]
 
 type TPlayer = {
   gold: number
@@ -129,11 +135,11 @@ describe('Cofre e Vasculhar (e2e)', () => {
     await db.update(parties).set({ state }).where(eq(parties.id, id))
   }
 
-  it('REQ-83/REQ-90/REQ-93/REQ-96: na criação, cofre vazio, capacidades da config, sem alvos, lastScavenge null e useVault na cidade', async () => {
+  it('REQ-220/REQ-90/REQ-93/REQ-96: na criação, pré-pronto sem estoque, capacidades da config, sem alvos, lastScavenge null e useVault na cidade', async () => {
     const created = (await postParty(ctx.app)) as unknown as TParty
 
     const p = player(created)
-    expect(p.vault).toEqual({ slots: [], decks: [], gold: 0 })
+    expect(p.vault).toEqual({ slots: [], decks: [starterDeck], gold: 0 })
     expect(p.vaultCapacity).toBe(30)
     expect(p.vaultDeckSlots).toBe(10)
     expect(p.vaultGoldCapacity).toBe(2000)
@@ -331,7 +337,7 @@ describe('Cofre e Vasculhar (e2e)', () => {
     expect(p.inventory).toEqual([{ cardId: P, quantity: 1 }])
     expect(p.vault).toEqual({
       slots: [{ cardId: P, quantity: 1 }],
-      decks: [],
+      decks: [starterDeck],
       gold: 60,
     })
     expect(p.gold).toBe(40)
@@ -410,12 +416,16 @@ describe('Cofre e Vasculhar (e2e)', () => {
     )
     expect(saved.status).toBe(200)
     expect(player(saved.body).vault.decks).toEqual([
+      starterDeck,
       [{ cardId: STR, copies: 2 }],
+    ])
+    expect(player(saved.body).vault.slots).toEqual([
+      { cardId: STR, quantity: 2 },
     ])
 
     const swap = await act(
       party.id,
-      useVault([{ operation: 'swapBuild', deckIndex: 0 }])
+      useVault([{ operation: 'swapBuild', deckIndex: 1 }])
     )
     expect(swap.status).toBe(409)
     expect(swap.body).toEqual(
@@ -430,6 +440,23 @@ describe('Cofre e Vasculhar (e2e)', () => {
     expect(missing.body).toEqual(
       notAllowed({ reason: 'deckNotFound', operationIndex: 0 })
     )
+  })
+
+  it('REQ-220: saves a new composition without stock and unpacks the starter without crediting stock', async () => {
+    const party = await startedParty()
+    const composition = [{ cardId: STR, copies: 60 }]
+    const response = await act(
+      party.id,
+      useVault([
+        { operation: 'saveDeck', cards: composition },
+        { operation: 'unpackDeck', deckIndex: 0 },
+      ])
+    )
+
+    expect(response.status).toBe(200)
+    const vault = { slots: [], decks: [composition], gold: 0 }
+    expect(player(response.body).vault).toEqual(vault)
+    expect(player(await get(party.id)).vault).toEqual(vault)
   })
 
   it('REQ-88: capacidades baixas no laboratório → vaultFull, vaultGoldFull e deckSlotsFull', async () => {
@@ -543,7 +570,7 @@ describe('Cofre e Vasculhar (e2e)', () => {
     expect(referenced.body.error.code).toBe('CONTENT_REFERENCED')
   })
 
-  it('REQ-95/REQ-96/D-87: save v5 inserido à mão é lido com cofre vazio, lastScavenge null, sem deck (Vasculhar não acha) e regravado como v9', async () => {
+  it('REQ-95/REQ-96/REQ-224: save v5 inserido à mão é lido com cofre vazio, lastScavenge null, sem deck (Vasculhar não acha) e regravado como v11', async () => {
     const party = await startedParty()
     await give(party, F)
     const state = (await rawState(party.id)) as {
@@ -553,6 +580,7 @@ describe('Cofre e Vasculhar (e2e)', () => {
     }
     const config = { ...state.config }
     removePostV6Config(config)
+    for (const key of Object.keys(AI_SIMULATION_LIMITS)) delete config[key]
     delete config.escapeVigorPercent
     delete config.reserveDeck
     delete config.vaultCapacity

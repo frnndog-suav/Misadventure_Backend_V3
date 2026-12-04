@@ -61,6 +61,21 @@ describe('PublishClassUseCase', () => {
     expect(result.isRight()).toBe(true)
   })
 
+  it.each(['basic', 'synergy', 'enhanced'] as const)(
+    'REQ-220: rejects a collectible %s in the starter deck',
+    async (attributeKind) => {
+      store.cards[1] = {
+        status: 'published',
+        card: { ...dexterity, attributeKind, attributeArt: 'exclusive' },
+      }
+
+      expect(await issuesOf('warrior')).toEqual([
+        { path: 'starterDeck.1.cardId', reason: 'notStandardAttribute' },
+      ])
+      expect(store.classes[0].status).toBe('draft')
+    }
+  )
+
   it('REQ-38: inexistente → CLASS_NOT_FOUND', async () => {
     const result = await sut.execute({ playerClass: 'mage' })
 

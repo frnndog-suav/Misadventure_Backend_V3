@@ -39,12 +39,15 @@ function input(
 }
 
 describe('createStartingPlayer', () => {
-  it('REQ-83: o cofre nasce vazio (slots, decks e ouro)', () => {
-    expect(createStartingPlayer(input()).vault).toEqual({
+  it('REQ-220: saves the starter composition without adding stock', () => {
+    const player = createStartingPlayer(input())
+
+    expect(player.vault).toEqual({
       slots: [],
-      decks: [],
+      decks: [warrior.starterDeck],
       gold: 0,
     })
+    expect(player.tcgFolder).toEqual([])
   })
 
   it('REQ-103: jogador recém-criado começa sem status', () => {

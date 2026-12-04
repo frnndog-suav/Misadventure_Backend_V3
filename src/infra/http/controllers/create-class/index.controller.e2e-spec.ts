@@ -1,3 +1,5 @@
+import { readFile, writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
 import request from 'supertest'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import {
@@ -13,7 +15,21 @@ describe('Classes no editor /lab/content (e2e)', () => {
   let ctx: Awaited<ReturnType<typeof createContentApp>>
 
   beforeAll(async () => {
-    ctx = await createContentApp()
+    ctx = await createContentApp(async (root) => {
+      const file = join(root, 'fixture', 'attribute.json')
+      const cards = JSON.parse(await readFile(file, 'utf8'))
+      cards.push({
+        id: 'fixture.strength-exclusive',
+        name: 'Forca exclusiva',
+        flavorText: null,
+        rarity: 'common',
+        attributeKind: 'basic',
+        attributeArt: 'exclusive',
+        attributes: ['strength'],
+        effects: [],
+      })
+      await writeFile(file, JSON.stringify(cards))
+    })
     await request(ctx.app.getHttpServer())
       .post('/lab/content/collections')
       .send(BOSQUE_INPUT)
@@ -136,6 +152,31 @@ describe('Classes no editor /lab/content (e2e)', () => {
     )
     expect(response.status).toBe(200)
     expect(response.body.status).toBe('published')
+  })
+
+  it('REQ-220: publish rejects an exclusive attribute at the starter deck index', async () => {
+    const server = ctx.app.getHttpServer()
+    await request(server)
+      .put('/lab/content/classes/mage')
+      .send({
+        ...MAGE_INPUT,
+        essentialAttributes: ['strength'],
+        starterDeck: [{ cardId: 'fixture.strength-exclusive', copies: 60 }],
+      })
+      .expect(200)
+
+    const response = await request(server)
+      .post('/lab/content/classes/mage/publish')
+      .expect(400)
+
+    expect(response.body.error).toMatchObject({
+      ...CONTENT_INVALID,
+      details: { fields: [{ path: 'starterDeck.0.cardId' }] },
+    })
+    const draft = await request(server)
+      .get('/lab/content/classes/mage')
+      .expect(200)
+    expect(draft.body.status).toBe('draft')
   })
 
   it('REQ-38: excluir mage em rascunho → 204; ler depois → 404 CLASS_NOT_FOUND', async () => {

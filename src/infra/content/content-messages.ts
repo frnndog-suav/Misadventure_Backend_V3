@@ -180,6 +180,8 @@ export function contentIssueMessage(issue: TContentIssue): string {
       return 'Versão do arquivo não suportada.'
     case 'collectionMismatch':
       return 'A carta precisa ser da coleção do arquivo.'
+    case 'notStandardAttribute':
+      return 'Use uma carta de atributo básica padrão no deck pré-pronto.'
     case 'starterDeckCardNotPublished':
       return 'Toda carta do deck pré-pronto precisa estar publicada.'
     case 'rewardDeckCardNotPublished':

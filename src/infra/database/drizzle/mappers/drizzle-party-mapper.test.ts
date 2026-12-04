@@ -962,6 +962,54 @@ describe('DrizzlePartyMapper', () => {
     })
   })
 
+  it('REQ-224: reopens and rewrites a legacy save with standard cards intact', () => {
+    const base = makeParty()
+    const member = base.members[0]
+    const strength = 'fixture.strength-basic'
+    const player = {
+      ...member.player,
+      build: [{ cardId: strength, copies: 60 }],
+      tcgFolder: [{ cardId: strength, copies: 5 }],
+      hand: [strength],
+      discard: [strength, strength],
+      vault: {
+        slots: [{ cardId: strength, quantity: 4 }],
+        decks: [[{ cardId: 'fixture.dexterity-basic', copies: 12 }]],
+        gold: 0,
+      },
+    }
+    const party = makeParty({
+      members: [
+        PartyMember.create(
+          { characterName: member.characterName, kind: member.kind, player },
+          member.id
+        ),
+      ],
+    })
+    const row = JSON.parse(
+      JSON.stringify({
+        ...DrizzlePartyMapper.toDrizzle(party),
+        createdAt: party.createdAt,
+        savedAt: party.savedAt,
+      })
+    ) as TPartyRow
+
+    const restored = DrizzlePartyMapper.toDomain({
+      ...row,
+      createdAt: party.createdAt,
+      savedAt: party.savedAt,
+    })
+    expect(restored.members[0].player).toMatchObject(player)
+    const rewritten = DrizzlePartyMapper.toDrizzle(restored)
+    expect(rewritten.state.members[0].player).toMatchObject({
+      build: player.build,
+      tcgFolder: player.tcgFolder,
+      hand: player.hand,
+      discard: player.discard,
+      vault: player.vault,
+    })
+  })
+
   it('REQ-95: ida e volta preserva o cofre (slots na ordem, decks, ouro) e as chaves de REQ-80', () => {
     const base = makeParty({ status: 'inSession' })
     const member = base.members[0]

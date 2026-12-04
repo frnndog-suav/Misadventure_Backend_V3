@@ -1,8 +1,9 @@
 import { type Either, left, right } from '@/core/error/either'
 import type { SeededRng } from '@/core/rng/seeded-rng'
-import type {
-  TCard,
-  TStarterDeckEntry,
+import {
+  classifyAttributeArt,
+  type TCard,
+  type TStarterDeckEntry,
 } from '@/domain/catalog/enterprise/value-objects/card'
 import type { TGameConfigValues } from '@/domain/lab/enterprise/value-objects/game-config/defaults'
 
@@ -207,6 +208,12 @@ export function applyVaultOperations(input: {
   let lastBoosterOpening: TBoosterOpeningResult | null = null
 
   const cardOf = (cardId: string) => cards.find((c) => c.id === cardId)
+  const isStandardAttribute = (cardId: string) => {
+    const card = cardOf(cardId)
+    return (
+      card?.type === 'attribute' && classifyAttributeArt(card) === 'standard'
+    )
+  }
   const isAttribute = (cardId: string) => cardOf(cardId)?.type === 'attribute'
   /** Primeira carta de atributo não básica acima do limite de cópias (REQ-66 item 4). */
   const copyLimitFailure = (
@@ -381,6 +388,7 @@ export function applyVaultOperations(input: {
         const { cards: deckCards } = operation
         let remaining = slots
         for (const { cardId, copies } of deckCards) {
+          if (isStandardAttribute(cardId)) continue
           const next = removeFromSlots(remaining, cardId, copies)
           if (next === null) return refuse('notInVault')
           remaining = next
@@ -404,6 +412,7 @@ export function applyVaultOperations(input: {
         if (deck === undefined) return refuse('deckNotFound')
         let next: TSlots = slots
         for (const { cardId, copies } of deck) {
+          if (isStandardAttribute(cardId)) continue
           const added = addToSlots(next, cardId, copies, capacity.vaultSlots)
           if (added === null) return refuse('vaultFull')
           next = added

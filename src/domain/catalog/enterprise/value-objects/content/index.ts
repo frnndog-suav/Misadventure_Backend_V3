@@ -89,6 +89,7 @@ export type TContentIssueReason =
   | 'unknownFilterValue'
   | 'unsupportedFormatVersion'
   | 'collectionMismatch'
+  | 'notStandardAttribute'
   | 'starterDeckCardNotPublished'
   | 'rewardDeckCardNotPublished'
   | 'invalidReplace'

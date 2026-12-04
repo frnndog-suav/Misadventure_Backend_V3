@@ -191,3 +191,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 160 | FEAT-38 | [Acordo de contrato com o frontend](160-FEAT-38-acordo-contrato.md) | concluída |
 | 161 | FEAT-38 | [Planejamento do backend](161-FEAT-38-planejamento-backend.md) | concluída |
 | 162 | T-156 | [Editor e classificação de atributos](162-T-156-editor-classificacao-atributos.md) | concluída |
+| 163 | T-157 | [Pré-pronto e decks guardados](163-T-157-pre-pronto-e-decks-guardados.md) | concluída |

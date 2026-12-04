@@ -375,41 +375,48 @@ describe('Party.useVault — limbo (REQ-86)', () => {
 })
 
 describe('Party.useVault — decks e build (REQ-87)', () => {
-  it('REQ-87: saveDeck tira as cópias de vault.slots e cria o deck no fim, em ordem de cardId; sem validar', () => {
+  it('REQ-220: saves a mixed deck and debits only the collectible copies', () => {
     const party = partyOf({
       vault: {
-        slots: [slot(S, 5), slot(D, 2)],
+        slots: [slot(S, 5), slot(Y, 3)],
         decks: [[entry(E, 1)]],
         gold: 0,
       },
     })
 
     const result = run(party, [
-      { operation: 'saveDeck', cards: [entry(S, 3), entry(D, 2)] },
+      {
+        operation: 'saveDeck',
+        cards: [entry(Y, 2), entry(S, 30), entry(D, 30)],
+      },
     ])
 
     expect(result.isRight()).toBe(true)
-    expect(playerOf(party).vault.slots).toEqual([slot(S, 2)])
+    expect(playerOf(party).vault.slots).toEqual([slot(S, 5), slot(Y, 1)])
     expect(playerOf(party).vault.decks).toEqual([
       [entry(E, 1)],
-      [entry(D, 2), entry(S, 3)],
+      [entry(D, 30), entry(S, 30), entry(Y, 2)],
     ])
     expect(party.pullDomainEvents().map((e) => e.type)).toEqual(['VaultUsed'])
   })
 
-  it('REQ-87: unpackDeck devolve as cartas a vault.slots (empilhando) e os decks seguintes sobem', () => {
-    const party = partyOf({
-      vault: {
-        slots: [slot(S, 1)],
-        decks: [[entry(D, 2), entry(S, 3)], [entry(E, 1)], [entry(Y, 4)]],
-        gold: 0,
+  it('REQ-220 / REQ-224: unpacks a mixed legacy deck without crediting standards', () => {
+    const party = partyOf(
+      {
+        vault: {
+          slots: [slot(S, 1), slot(Y, 1)],
+          decks: [[entry(D, 2), entry(S, 3), entry(Y, 2)], [entry(E, 1)]],
+          gold: 0,
+        },
       },
-    })
+      { vaultCapacity: 2 }
+    )
 
-    run(party, [{ operation: 'unpackDeck', deckIndex: 0 }])
-
-    expect(playerOf(party).vault.slots).toEqual([slot(S, 4), slot(D, 2)])
-    expect(playerOf(party).vault.decks).toEqual([[entry(E, 1)], [entry(Y, 4)]])
+    expect(
+      run(party, [{ operation: 'unpackDeck', deckIndex: 0 }]).isRight()
+    ).toBe(true)
+    expect(playerOf(party).vault.slots).toEqual([slot(S, 1), slot(Y, 3)])
+    expect(playerOf(party).vault.decks).toEqual([[entry(E, 1)]])
   })
 
   it('REQ-87: swapBuild põe o deck i como build e guarda a build atual no lugar dele; RNG, mão e DeckAdjusted ao fim', () => {
@@ -497,7 +504,12 @@ describe('Party.useVault — decks e build (REQ-87)', () => {
 
   it('REQ-87: swapBuild e editBuild no mesmo lote → um único embaralhamento no fim', () => {
     const party = partyOf({
-      vault: { slots: [], decks: [[entry(D, 20), entry(S, 40)]], gold: 0 },
+      // A oferta ilimitada em editBuild entra na T-158.
+      vault: {
+        slots: [slot(E, 30)],
+        decks: [[entry(D, 20), entry(S, 40)]],
+        gold: 0,
+      },
     })
     const rng = SeededRng.fromState(party.rngState)
     const expected = shuffle(
@@ -630,7 +642,7 @@ describe('Party.useVault — recusas por operação (REQ-88 item 3)', () => {
     ).toEqual({ reason: 'notInVault', operationIndex: 0 })
     expect(
       refusal({ vault }, [
-        { operation: 'saveDeck', cards: [entry(D, 1), entry(S, 1)] },
+        { operation: 'saveDeck', cards: [entry(D, 1), entry(Y, 1)] },
       ])
     ).toEqual({ reason: 'notInVault', operationIndex: 0 })
   })
@@ -715,7 +727,7 @@ describe('Party.useVault — recusas por operação (REQ-88 item 3)', () => {
     expect(
       refusal(
         {
-          vault: { slots: [slot(P, 1)], decks: [[entry(D, 1)]], gold: 0 },
+          vault: { slots: [slot(P, 1)], decks: [[entry(Y, 1)]], gold: 0 },
         },
         [{ operation: 'unpackDeck', deckIndex: 0 }],
         { vaultCapacity: 1 }

@@ -1,9 +1,10 @@
 import type { SeededRng } from '@/core/rng/seeded-rng'
 import { isClassActive } from '@/domain/catalog/enterprise/class-lock'
-import type {
-  TAttributeCard,
-  TClassDefinition,
-  TModifier,
+import {
+  classifyAttributeArt,
+  type TAttributeCard,
+  type TClassDefinition,
+  type TModifier,
 } from '@/domain/catalog/enterprise/value-objects/card'
 import type { TGameConfigValues } from '@/domain/lab/enterprise/value-objects/game-config/defaults'
 
@@ -77,6 +78,14 @@ export function createStartingPlayer({
   const hand = shuffled.slice(0, config.initialHandSize)
   const deck = shuffled.slice(hand.length)
 
+  const standardIds = new Set(
+    attributeCards
+      .filter((card) => classifyAttributeArt(card) === 'standard')
+      .map(({ id }) => id)
+  )
+  const saveStarter =
+    build.length > 0 && build.every(({ cardId }) => standardIds.has(cardId))
+
   const baseHealth = config.baseHealth
   const peak = config.initialPeak
 
@@ -89,7 +98,7 @@ export function createStartingPlayer({
     completionItems: [],
     equipment: emptyEquipment(),
     mount: null,
-    vault: emptyVault(),
+    vault: { ...emptyVault(), decks: saveStarter ? [build] : [] },
     expansions: noExpansions(),
     lastScavenge: null,
     statuses: [],

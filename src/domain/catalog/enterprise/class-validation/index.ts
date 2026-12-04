@@ -4,7 +4,10 @@ import {
 } from '@/domain/catalog/enterprise/catalog-integrity'
 import { toContentPath } from '@/domain/catalog/enterprise/card-validation'
 import { effectCitations } from '@/domain/catalog/enterprise/effect-rules'
-import type { TClassDefinition } from '@/domain/catalog/enterprise/value-objects/card'
+import {
+  classifyAttributeArt,
+  type TClassDefinition,
+} from '@/domain/catalog/enterprise/value-objects/card'
 import type {
   TContentIssue,
   TContentStatus,
@@ -52,7 +55,8 @@ export function validateClassCandidate({
       (issue) =>
         issue.cardId === null &&
         issue.playerClass === candidate.playerClass &&
-        issue.field !== 'playerClass'
+        issue.field !== 'playerClass' &&
+        issue.reason !== 'starterDeckCopyLimit'
     )
     .map((issue) => ({
       path: toContentPath(issue.field),
@@ -60,12 +64,20 @@ export function validateClassCandidate({
     }))
 
   if (status === 'published') {
-    const statusById = new Map(
-      cards.map((entry) => [entry.card.id, entry.status])
-    )
+    const cardsById = new Map(cards.map((entry) => [entry.card.id, entry]))
     candidate.starterDeck.forEach((entry, index) => {
-      const cardStatus = statusById.get(entry.cardId)
-      if (cardStatus !== undefined && cardStatus !== 'published') {
+      const editorCard = cardsById.get(entry.cardId)
+      if (!editorCard) return
+      const { card, status: cardStatus } = editorCard
+      if (
+        card.type === 'attribute' &&
+        classifyAttributeArt(card) !== 'standard'
+      ) {
+        issues.push({
+          path: `starterDeck.${index}.cardId`,
+          reason: 'notStandardAttribute',
+        })
+      } else if (cardStatus !== 'published') {
         issues.push({
           path: `starterDeck.${index}.cardId`,
           reason: 'starterDeckCardNotPublished',
