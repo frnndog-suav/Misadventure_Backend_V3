@@ -260,8 +260,15 @@ export type TModifierChange<K extends string> = Readonly<
   { modifier: TModifier } & { [P in K]: number }
 >
 
+export type TPaymentCostKind = TCost['kind'] | 'attributes' | 'actionPoints'
+
 export type TActivation =
   | Readonly<{ kind: 'forbidTrade' }>
+  | Readonly<{
+      kind: 'restrictPayment'
+      costKinds: readonly TPaymentCostKind[]
+      attributes: readonly TAttribute[]
+    }>
   | Readonly<{ kind: 'gainGold'; amount: number }>
   | Readonly<{ kind: 'loseGold'; amount: number }>
   | Readonly<{ kind: 'heal'; amount: number }>

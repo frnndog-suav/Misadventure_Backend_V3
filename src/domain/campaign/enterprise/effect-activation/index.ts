@@ -108,6 +108,7 @@ export function applyActivations(
       case 'fleeTargetOverride':
       case 'fleeTargetModifier':
       case 'diceResultModifier':
+      case 'restrictPayment':
         record({})
         break
       default: {

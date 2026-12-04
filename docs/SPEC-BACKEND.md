@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.52 · **Data:** 2026-12-03
+> **Versão da spec:** 1.53 · **Data:** 2026-12-04
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -311,6 +311,8 @@ Regras de README 3.4 (deck de recompensas por tipo de zona; buscar e Vasculhar n
 - **REQ-96 — Resultado do último Vasculhar (CONTRATO v0.45, pedido do FE; princípio 1):** o `PlayerState` traz `lastScavenge: { cardId, found } | null`, gravado no estado do jogador. Dado um grupo recém-criado, então `null`. Quando um `scavenge` é aceito (REQ-91), então vira `{ cardId: C, found }` com o mesmo `found` do evento `Scavenged`, substituindo o anterior. Quando um `scavenge` é recusado (REQ-92) ou outra ação é aceita, então não muda. Ex. de REQ-91: 1º → `{ C, true }`, 2º → `{ C, false }`. Gravado e lido igual no save v6 (REQ-95); um save v5 é lido com `null`.
 
 ### FEAT-11 — Efeitos e status
+
+Os critérios Dado / Quando / Então do complemento “Restrições de pagamento” do CONTRATO v1.61 (REQ-195 e T-194 do frontend) prevalecem nos pontos que estendem a FEAT-11 e a FEAT-37. Isso inclui autoria e validação de `restrictPayment`, elegibilidade de todos os débitos, instruções por custo e alocação conjunta no REQ-101, vínculo e expiração por instância de zona no REQ-103 e precedência das recusas no REQ-105. A cobrança usa as restrições da origem, e uma recusa preserva o save, os pagamentos já aceitos e o RNG.
 
 Regras de README 13 (quatro partes; tabela gatilho × custo; "Usar um recurso"; momentos de uso; o que um efeito pode citar), 13.1 a 13.4 (variações), 13.6 (buff, debuff, marcação, remover), 5.2 ("Usar um item": consumível vai para o limbo), 6.5 (limbo), 7.3 (teto do Vigor; requisito de Pico desliga efeitos), 7.4 (pipeline, etapas 1, 3 e 5), 12.2 (Preparar, parte b) e III.3 (catálogo validado pelo autor). Escopo e modelo: D-95 a D-101. Formatos exatos: CONTRATO, seção FEAT-11 (a propor pelo backend **depois** da T-34). Fora: execução de gatilhos (13.1) e dos efeitos de zona, dimensão e cartas de atributo aprimoradas (as FEATs que trazem o momento de cada gatilho: 12 eventos, 13 combate e elementos, 14 nocaute, 15 missões e classes…); custos e ativações que dependem de combate, evento, dado ou outro jogador; habilidades (FEAT-13), requisitos e coisa boa/ruim de evento (FEAT-12), refino e encantamento (FEAT-17), que continuam `RuleText` (D-98); ordem de resolução de 13.5 (só existe com gatilhos); Exaustão no pipeline (FEAT-13).
 
@@ -1214,3 +1216,4 @@ Contrato `acordado` no CONTRATO v1.46.
 | 1.50 | 2026-12-03 | FEAT-37 com T-153 a T-155 concluídas. Cenários do CONTRATO v1.51 verificados na API real, com entrega registrada no devlog 159 e no CONTRATO v1.52. Aguarda T-178 do frontend. |
 | 1.51 | 2026-12-03 | FEAT-38 planejada conforme CONTRATO v1.56 §3.38: REQ-219 a REQ-224 e T-156 a T-160. Próxima: T-156. |
 | 1.52 | 2026-12-03 | T-160 concluída após verificação de REQ-219 a REQ-224 na API real. FEAT-38 `implementado (BE)` no CONTRATO v1.57. Entrega no devlog 166, aguardando validação da T-182. |
+| 1.53 | 2026-12-04 | Critérios do aditivo FEAT-11 / FEAT-37 incorporados conforme CONTRATO v1.61 (REQ-195 e T-194 do frontend). |

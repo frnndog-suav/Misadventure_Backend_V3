@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.61 · **Data:** 2026-12-04
+> **Versão do contrato:** 1.62 · **Data:** 2026-12-04
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -4693,7 +4693,7 @@ Base: README §4.3, §4.4 e §24.3. A tabela resume os comportamentos. Os itens 
 - **Pré-pronto e decks guardados.** Para saves novos, o `starterDeck` aceita somente básicas padrão. Uma entrada incompatível ao publicar a classe retorna `400 CONTENT_INVALID` no campo `starterDeck.N.cardId`. O pré-pronto ocupa um slot de deck guardado como composição, sem gerar estoque. `saveDeck` aceita básicas padrão na lista sem consumir unidades. `unpackDeck` remove a composição guardada sem creditar básicas padrão. Cartas colecionáveis continuam movimentadas por unidade; troca ou edição da build com básicas padrão usa a oferta ilimitada sem movimentar unidades padrão do estoque.
 - **Legado.** Para cartas sem `attributeArt`, básicas sem vínculo viram `standard`. Básicas com vínculo, sinérgicas e aprimoradas viram `exclusive`, com os mesmos IDs. Exclusivas legadas publicadas sem arte continuam consultáveis e utilizáveis, exibem a arte genérica e ficam fora de boosters até receberem um asset válido. Preservar builds, decks guardados, mão, descarte e registros de básicas padrão nas pastas e no cofre. A oferta ilimitada independe desses registros. Saves existentes não recebem o pré-pronto novamente.
 
-### Complemento FEAT-11 / FEAT-37 — Restrições de pagamento — `acordado`
+### Complemento FEAT-11 / FEAT-37 — Restrições de pagamento — `implementado (BE)`
 
 Aditivo para o REQ-195 e a T-194 do frontend. Esta seção tem situação própria. As T-189 a T-193 do frontend podem seguir com o contrato vigente e MSW.
 
@@ -4952,3 +4952,4 @@ Se o filtro torna um sorteio impagável, projetar a indisponibilidade pelos camp
 | 1.59 | 2026-12-04 | BE | Complemento FEAT-11 / FEAT-37 proposto para a T-194 do FE. Classificação, elegibilidade, recusa e expiração de restrições de pagamento na saída da zona. |
 | 1.60 | 2026-12-04 | BE | Revisão da proposta FEAT-11 / FEAT-37 para a T-194 do FE. Saída com PA bloqueado, instrução por custo em Preparar, sorteio com candidatas insuficientes e classificação de requisitos de eventos e missões. |
 | 1.61 | 2026-12-04 | BE | Aditivo FEAT-11 / FEAT-37 `acordado` após aceite do frontend da v1.60 para o REQ-195 e a T-194 do FE. |
+| 1.62 | 2026-12-04 | Aditivo FEAT-11 / FEAT-37 `implementado (BE)`. Critérios do REQ-195 e da T-194 do FE verificados no domínio, no mapper e em HTTP com PostgreSQL. Resultados no devlog 170. Aguarda validação do frontend. |

@@ -133,6 +133,7 @@ const COST_CASES: Record<string, Record<string, unknown>> = {
 
 const ACTIVATION_CASES: Record<string, Record<string, unknown>> = {
   forbidTrade: {},
+  restrictPayment: { costKinds: ['actionPoints'], attributes: ['sanity'] },
   gainGold: { amount: 1 },
   loseGold: { amount: 1 },
   heal: { amount: 1 },
@@ -272,7 +273,7 @@ const UNIONS = [
 ] as const
 
 describe('REQ-98: espelho das uniões do domínio', () => {
-  it('as quatro uniões cobrem as 174 variações do catálogo (46/11/58/59)', () => {
+  it('as quatro uniões cobrem as 175 variações do catálogo (46/11/59/59)', () => {
     for (const [name, schema, cases] of UNIONS) {
       const domainKinds = [...EFFECT_KINDS[name]]
       expect(Object.keys(cases).sort(), name).toEqual(domainKinds.sort())

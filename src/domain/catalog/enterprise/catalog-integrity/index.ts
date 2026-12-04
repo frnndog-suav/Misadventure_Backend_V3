@@ -7,6 +7,7 @@ import {
 import {
   checkEffects,
   checkEnemyAbilityExecution,
+  checkAbilityPaymentRestrictions,
   checkEventCost,
   checkEventOutcomeEffect,
   type TEffectIssueReason,
@@ -1144,6 +1145,7 @@ function checkAbilities(
   abilities.forEach((ability, index) => {
     if (ability.id === undefined) return
     const field = `${path}[${index}]`
+    checkAbilityPaymentRestrictions(ability, field, report)
     if (ids.has(ability.id)) report(`${field}.id`, 'duplicateValue')
     ids.add(ability.id)
     if ((ability.form === 'channeled') !== (ability.channel !== null)) {

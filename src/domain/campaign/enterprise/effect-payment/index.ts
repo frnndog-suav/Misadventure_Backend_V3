@@ -12,19 +12,26 @@ import type {
 import { effectiveModifiers } from '../effective-modifiers'
 import { maxHealthOf, type TPlayerState } from '../entities/party-member'
 import { mountCardOf } from '../mount'
+import {
+  blockedCardAttributes,
+  paymentRestrictionsOf,
+  type TPaymentRestricted,
+} from '../payment-restrictions'
 import { shuffle } from '../shuffle'
 import { handCount, matchingHands } from './hand-payment'
 
-export type TPaymentRefusal = {
-  reason:
-    | 'notEnoughGold'
-    | 'notEnoughVigor'
-    | 'notEnoughLife'
-    | 'notEnoughPeak'
-    | 'paymentInvalid'
-    | 'minimumNotMet'
-  cardId?: string
-}
+export type TPaymentRefusal =
+  | TPaymentRestricted
+  | {
+      reason:
+        | 'notEnoughGold'
+        | 'notEnoughVigor'
+        | 'notEnoughLife'
+        | 'notEnoughPeak'
+        | 'paymentInvalid'
+        | 'minimumNotMet'
+      cardId?: string
+    }
 export type TCostPaid = {
   cost: TCost['kind']
   amount?: number
@@ -161,8 +168,18 @@ export function payEffectCosts(
   catalog: ReadonlyMap<string, TCard>,
   request?: { handCards: readonly string[] | undefined; rngState: RngState },
   enemyCount = 0,
-  usePassiveAbilities = false
+  usePassiveAbilities = false,
+  respectRestrictions = true
 ): Either<TPaymentRefusal, TPayment> {
+  const restrictions = respectRestrictions
+    ? paymentRestrictionsOf(player, catalog)
+    : { costKinds: [], attributes: [] }
+  const blocked = new Set(
+    player.hand.filter(
+      (id) =>
+        blockedCardAttributes(id, catalog, restrictions.attributes).length > 0
+    )
+  )
   const selectedCount = costs.reduce(
     (sum, cost) =>
       sum +
@@ -174,7 +191,8 @@ export function payEffectCosts(
   function pay(
     index: number,
     state: TPayment,
-    offset: number
+    offset: number,
+    filterHand: boolean
   ): Either<TPaymentRefusal, TPayment> {
     const cost = costs[index]
     if (!cost) {
@@ -205,7 +223,8 @@ export function payEffectCosts(
           consumed,
           rngState,
         },
-        nextOffset
+        nextOffset,
+        filterHand
       )
 
     switch (cost.kind) {
@@ -244,6 +263,8 @@ export function payEffectCosts(
           const choice = selected?.slice(offset, offset + count)
           if (!choice || choice.length !== count)
             return left({ reason: 'paymentInvalid' })
+          if (filterHand && choice.some((id) => blocked.has(id)))
+            return left({ reason: 'paymentInvalid' })
           const hand = removeHandCards(player.hand, choice)
           if (hand.isLeft()) return left(hand.value)
           if (matchingHands(cost, choice, catalog).next().done) {
@@ -258,7 +279,10 @@ export function payEffectCosts(
           state.rngState === undefined
             ? null
             : SeededRng.fromState(state.rngState)
-        const candidates = rng ? shuffle(player.hand, rng) : player.hand
+        const hand = filterHand
+          ? player.hand.filter((id) => !blocked.has(id))
+          : player.hand
+        const candidates = rng ? shuffle(hand, rng) : hand
         const rngState = rng?.state()
         const hasLaterDiscard = costs
           .slice(index + 1)
@@ -312,9 +336,36 @@ export function payEffectCosts(
     }
   }
 
-  return pay(
-    0,
-    { player, paid: [], consumed: false, rngState: request?.rngState },
-    0
-  )
+  const initial = {
+    player,
+    paid: [],
+    consumed: false,
+    rngState: request?.rngState,
+  }
+  const allowed = pay(0, initial, 0, blocked.size > 0)
+  const unrestricted =
+    allowed.isLeft() && blocked.size > 0 ? pay(0, initial, 0, false) : allowed
+  if (unrestricted.isLeft()) return unrestricted
+  const costKinds = unrestricted.value.paid
+    .filter(
+      ({ cost, amount }) =>
+        amount !== 0 && restrictions.costKinds.includes(cost)
+    )
+    .map(({ cost }) => cost)
+  const attributes = allowed.isLeft()
+    ? unrestricted.value.paid.flatMap(({ cost, cardIds }) =>
+        cost === 'discardFromHand'
+          ? (cardIds ?? []).flatMap((id) =>
+              blockedCardAttributes(id, catalog, restrictions.attributes)
+            )
+          : []
+      )
+    : []
+  return costKinds.length > 0 || attributes.length > 0
+    ? left({
+        reason: 'paymentRestricted',
+        costKinds: [...new Set(costKinds)],
+        attributes: [...new Set(attributes)],
+      })
+    : allowed
 }

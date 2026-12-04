@@ -1203,6 +1203,54 @@ describe('T-58 — provação e mentor', () => {
     })
   })
 
+  it('REQ-195 (FE): o mentor cobra ouro e PA somente quando ambos estão permitidos', async () => {
+    const game = await begin({
+      gold: 200,
+      specializations: [knight],
+      statuses: [
+        {
+          statusId: 'mentor-payment-lock',
+          sourceCardId: 'fixture.quest',
+          effectIndex: 0,
+          text: 'Ouro e Vigor bloqueados.',
+          mark: 'debuff',
+          activation: [
+            {
+              kind: 'restrictPayment',
+              costKinds: ['payGold', 'spendVigor'],
+              attributes: [],
+            },
+          ],
+          duration: { kind: 'whileInThisZone' },
+          remaining: null,
+        },
+      ],
+    })
+    const before = DrizzlePartyMapper.toDrizzle(await game.stored())
+    const projected = await game.project(await reload(game))
+    expect(projected.paymentRestrictions).toEqual({
+      costKinds: ['payGold', 'spendVigor'],
+      attributes: [],
+    })
+    expect(projected.availableActions).not.toContain('trainWithMentor')
+    expect(projected.questChoices).not.toContainEqual(
+      expect.objectContaining({ type: 'trainWithMentor' })
+    )
+    const result = await game.execute({
+      type: 'trainWithMentor',
+      classId: 'mage',
+    })
+    expect(result.value).toMatchObject({
+      code: 'ACTION_NOT_ALLOWED',
+      details: {
+        reason: 'paymentRestricted',
+        costKinds: ['payGold'],
+        attributes: [],
+      },
+    })
+    expect(DrizzlePartyMapper.toDrizzle(await game.stored())).toEqual(before)
+  })
+
   it('REQ-133: treina com mentor, consome os PA restantes e mantém o ouro no abandono', async () => {
     const game = await begin({ gold: 200, specializations: [knight] })
     const before = await game.project(await game.stored())

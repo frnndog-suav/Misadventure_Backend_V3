@@ -22,6 +22,11 @@ import {
 } from '../effect-payment/hand-payment'
 import type { TPlayerState } from '../entities/party-member'
 import type { TEventPayment } from '../party-action'
+import {
+  blockedCardAttributes,
+  paymentRestrictionsOf,
+  type TPaymentRestrictions,
+} from '../payment-restrictions'
 import { handCopiesOf, resourceMatches } from '../random-event'
 import { shuffle } from '../shuffle'
 
@@ -38,6 +43,7 @@ type CostOption = { costIndex: number; text: string } & (
     }
 )
 type Payment = { player: TPlayerState; rngState: RngState }
+type PaymentAttempt = Payment & { blocked: TPaymentRestrictions }
 
 function handOptions(
   player: TPlayerState,
@@ -171,10 +177,20 @@ export function payAbility(
   {
     simulate = false,
     enemyCount = 0,
-  }: { simulate?: boolean; enemyCount?: number } = {}
+    respectRestrictions = true,
+  }: {
+    simulate?: boolean
+    enemyCount?: number
+    respectRestrictions?: boolean
+  } = {}
 ): Either<TPaymentRefusal, Payment> {
+  const restrictions = respectRestrictions
+    ? paymentRestrictionsOf(player, cards)
+    : { costKinds: [], attributes: [] }
+  const allowedCopy = ({ cardId }: { cardId: string }) =>
+    blockedCardAttributes(cardId, cards, restrictions.attributes).length === 0
   const invalid = () =>
-    left<TPaymentRefusal, Payment>({ reason: 'paymentInvalid' })
+    left<TPaymentRefusal, PaymentAttempt>({ reason: 'paymentInvalid' })
   const manualHand = payment?.handCards ?? []
   const manualSlots = payment?.equipmentSlots ?? []
   const resources = payment?.resources ?? []
@@ -190,24 +206,51 @@ export function payAbility(
     state: RngState,
     handLeft: readonly string[],
     slotsLeft: readonly TEquipmentSlot[],
-    resourcesLeft: Resources
-  ): Either<TPaymentRefusal, Payment> {
+    resourcesLeft: Resources,
+    restrict: boolean,
+    blocked: TPaymentRestrictions
+  ): Either<TPaymentRefusal, PaymentAttempt> {
     const cost = costs[index]
     if (!cost)
       return handLeft.length || slotsLeft.length || resourcesLeft.length
         ? invalid()
-        : right({ player: current, rngState: state })
+        : right({ player: current, rngState: state, blocked })
     const next = (
       patch: Partial<TPlayerState>,
       nextState = state,
       hand = handLeft,
       slots = slotsLeft,
-      items = resourcesLeft
-    ) => pay(index + 1, { ...current, ...patch }, nextState, hand, slots, items)
+      items = resourcesLeft,
+      cardIds: readonly string[] = [],
+      debits = true
+    ) => {
+      const costKinds =
+        debits && restrictions.costKinds.includes(cost.kind)
+          ? [...blocked.costKinds, cost.kind]
+          : blocked.costKinds
+      const attributes = cardIds.flatMap((id) =>
+        blockedCardAttributes(id, cards, restrictions.attributes)
+      )
+      if (restrict && (costKinds.length || attributes.length)) return invalid()
+      return pay(
+        index + 1,
+        { ...current, ...patch },
+        nextState,
+        hand,
+        slots,
+        items,
+        restrict,
+        {
+          costKinds,
+          attributes: [...blocked.attributes, ...attributes],
+        }
+      )
+    }
     const rng = SeededRng.fromState(state)
     switch (cost.kind) {
       case 'discardFromHand': {
         const available = handCopiesOf(current)
+          .filter((copy) => !restrict || allowedCopy(copy))
           .map(({ copyId }) => copyId)
           .filter(
             (id) =>
@@ -220,7 +263,12 @@ export function payAbility(
           const result = next(
             discardHand(current, choice),
             rng.state(),
-            handLeft.filter((id) => !choice.includes(id))
+            handLeft.filter((id) => !choice.includes(id)),
+            slotsLeft,
+            resourcesLeft,
+            handCopiesOf(current)
+              .filter(({ copyId }) => choice.includes(copyId))
+              .map(({ cardId }) => cardId)
           )
           if (result.isRight() || result.value.reason !== 'paymentInvalid')
             return result
@@ -234,6 +282,7 @@ export function payAbility(
           (cost.kind === 'discardWholeHand' ? 0 : cost.leave)
         if (count < cost.minimum) return left({ reason: 'minimumNotMet' })
         const copies = handCopiesOf(current)
+          .filter((copy) => !restrict || allowedCopy(copy))
           .map(({ copyId }) => copyId)
           .filter((id) => !handLeft.includes(id))
         if (copies.length < count) return invalid()
@@ -242,7 +291,16 @@ export function payAbility(
             ? copies
             : shuffle(copies, rng)
         for (const picked of selections(ordered, count)) {
-          const result = next(discardHand(current, picked), rng.state())
+          const result = next(
+            discardHand(current, picked),
+            rng.state(),
+            handLeft,
+            slotsLeft,
+            resourcesLeft,
+            handCopiesOf(current)
+              .filter(({ copyId }) => picked.includes(copyId))
+              .map(({ cardId }) => cardId)
+          )
           if (result.isRight() || result.value.reason !== 'paymentInvalid')
             return result
         }
@@ -321,13 +379,21 @@ export function payAbility(
         if (mode === 'millTop' || mode === 'millBottom') {
           const cut = mode === 'millTop' ? count : source.length - count
           const [head, tail] = [source.slice(0, cut), source.slice(cut)]
-          return next({
-            deck: mode === 'millTop' ? tail : head,
-            discard: [
-              ...current.discard,
-              ...(mode === 'millTop' ? head : tail),
-            ],
-          })
+          return next(
+            {
+              deck: mode === 'millTop' ? tail : head,
+              discard: [
+                ...current.discard,
+                ...(mode === 'millTop' ? head : tail),
+              ],
+            },
+            state,
+            handLeft,
+            slotsLeft,
+            resourcesLeft,
+            mode === 'millTop' ? head : tail,
+            count > 0
+          )
         }
         if (mode === 'reshuffleDiscard')
           return next(
@@ -335,7 +401,12 @@ export function payAbility(
               discard: source.slice(count),
               deck: shuffle([...current.deck, ...source.slice(0, count)], rng),
             },
-            rng.state()
+            rng.state(),
+            handLeft,
+            slotsLeft,
+            resourcesLeft,
+            source.slice(0, count),
+            count > 0
           )
         const copies = handCopiesOf(current)
         if (mode === 'reshuffleHand') {
@@ -355,12 +426,19 @@ export function payAbility(
                 rng
               ),
             },
-            rng.state()
+            rng.state(),
+            handLeft,
+            slotsLeft,
+            resourcesLeft,
+            moved.map(({ cardId }) => cardId),
+            count > 0
           )
         }
-        const available = simulate
-          ? copies
-          : copies.filter(({ copyId }) => handLeft.includes(copyId))
+        const available = copies.filter(
+          (copy) =>
+            (simulate || handLeft.includes(copy.copyId)) &&
+            (!restrict || allowedCopy(copy))
+        )
         for (const chosen of selections(available, count)) {
           const chosenIds = chosen.map(({ copyId }) => copyId)
           const ordered = simulate
@@ -379,7 +457,11 @@ export function payAbility(
                   : [...current.deck, ...cards],
             },
             state,
-            handLeft.filter((id) => !chosenIds.includes(id))
+            handLeft.filter((id) => !chosenIds.includes(id)),
+            slotsLeft,
+            resourcesLeft,
+            cards,
+            count > 0
           )
           if (result.isRight() || result.value.reason !== 'paymentInvalid')
             return result
@@ -395,13 +477,41 @@ export function payAbility(
           cards,
           undefined,
           enemyCount,
-          true
+          true,
+          false
         )
-        return paid.isLeft() ? left(paid.value) : next(paid.value.player)
+        return paid.isLeft()
+          ? left(paid.value)
+          : next(
+              paid.value.player,
+              state,
+              handLeft,
+              slotsLeft,
+              resourcesLeft,
+              [],
+              paid.value.paid[0]?.amount !== 0
+            )
       }
     }
   }
-  return pay(0, player, rngState, manualHand, manualSlots, resources)
+  const attempt = (restrict: boolean) =>
+    pay(0, player, rngState, manualHand, manualSlots, resources, restrict, {
+      costKinds: [],
+      attributes: [],
+    })
+  const restricted =
+    restrictions.costKinds.length > 0 || restrictions.attributes.length > 0
+  const result = attempt(restricted)
+  if (result.isRight() || !restricted) return result
+  const original = attempt(false)
+  if (original.isLeft()) return original
+  const { costKinds, attributes } = original.value.blocked
+  if (!costKinds.length && !attributes.length) return original
+  return left({
+    reason: 'paymentRestricted',
+    costKinds: [...new Set(costKinds)],
+    attributes: [...new Set(attributes)],
+  })
 }
 
 export function describeAbilityPayment(
@@ -411,16 +521,27 @@ export function describeAbilityPayment(
   cards: Cards,
   rngState: RngState,
   enemyCount = 0,
-  includeUnavailable = false
+  includeUnavailable = false,
+  respectRestrictions = true
 ) {
+  const restrictions = respectRestrictions
+    ? paymentRestrictionsOf(player, cards)
+    : { costKinds: [], attributes: [] }
+  const eligibleHand = handCopiesOf(player).filter(
+    ({ cardId }) =>
+      blockedCardAttributes(cardId, cards, restrictions.attributes).length === 0
+  )
   const canPay = payAbility(player, cardId, costs, cards, rngState, undefined, {
     simulate: true,
     enemyCount,
+    respectRestrictions,
   }).isRight()
   if (!canPay && !includeUnavailable) return null
   const paymentCosts = costs.map((cost, costIndex): CostOption => {
     if (cost.kind === 'discardFromHand' && !cost.random) {
-      const ids = handCopiesOf(player).map(({ copyId }) => copyId)
+      const ids = restrictions.costKinds.includes(cost.kind)
+        ? []
+        : eligibleHand.map(({ copyId }) => copyId)
       const eligible = new Set<string>()
       for (const choice of handOptions(player, cost, cards, ids))
         for (const id of choice) eligible.add(id)
@@ -438,7 +559,9 @@ export function describeAbilityPayment(
         type: 'equipmentSlots',
         count: cost.count,
         text: `Escolha ${cost.count} equipamento(s) para abandonar.`,
-        eligibleSlots: eligibleSlots(player, cost),
+        eligibleSlots: restrictions.costKinds.includes(cost.kind)
+          ? []
+          : eligibleSlots(player, cost),
       }
     if (
       cost.kind === 'manipulateAttributeCards' &&
@@ -449,7 +572,9 @@ export function describeAbilityPayment(
         costIndex,
         type: 'handCards',
         count,
-        eligibleCopyIds: handCopiesOf(player).map(({ copyId }) => copyId),
+        eligibleCopyIds: restrictions.costKinds.includes(cost.kind)
+          ? []
+          : eligibleHand.map(({ copyId }) => copyId),
         text: `Escolha ${count} carta(s) para mover ao ${cost.mode === 'handToTop' ? 'topo' : 'fundo'} do deck.`,
       }
     }
@@ -472,7 +597,9 @@ export function describeAbilityPayment(
         type: 'resources',
         count,
         text: `Escolha ${count} recurso(s) para oferecer.`,
-        eligibleResources: candidates,
+        eligibleResources: restrictions.costKinds.includes(cost.kind)
+          ? []
+          : candidates,
       }
     }
     const amount =

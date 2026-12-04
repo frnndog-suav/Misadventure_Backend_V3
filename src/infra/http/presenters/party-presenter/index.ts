@@ -39,6 +39,10 @@ import {
 } from '@/domain/campaign/enterprise/booster'
 import { availableActions } from '@/domain/campaign/enterprise/available-actions'
 import {
+  paymentRestrictionsOf,
+  type TPaymentRestrictions,
+} from '@/domain/campaign/enterprise/payment-restrictions'
+import {
   moveRoutes,
   type TMoveRoute,
 } from '@/domain/campaign/enterprise/connected-zones'
@@ -157,6 +161,7 @@ export interface TPlayerStateHttp {
   zoneId: string
   respawnZoneId: string
   moveTargets: string[]
+  paymentRestrictions: TPaymentRestrictions
   moveRoutes: TMoveRoute[]
   /** FEAT-08 (REQ-58, D-65). */
   availableActions: TPartyActionType[]
@@ -450,6 +455,9 @@ function playerToHTTP(
   // Zona e Carta de Dimensão lidas no catálogo (D-81, D-92, D-93).
   const zoneCard = cards.get(player.zoneId)
   const zone = zoneCard?.type === 'zone' ? zoneCard : null
+  const paymentRestrictions = paymentRestrictionsOf(player, cards)
+  const actionPointsAllowed =
+    !paymentRestrictions.costKinds.includes('actionPoints')
   const isHuman = member.kind === 'human'
   const routes = isHuman
     ? moveRoutes(map, player.zoneId, player.mount !== null)
@@ -470,14 +478,15 @@ function playerToHTTP(
         encounter.payments.length === 0))
       ? activatableEffects(player, catalogCards, encounter?.phase)
       : []
-  const targets = isHuman
-    ? scavengeTargets({
-        player,
-        zone,
-        dimension,
-        cards: catalogCards,
-      })
-    : []
+  const targets =
+    isHuman && actionPointsAllowed
+      ? scavengeTargets({
+          player,
+          zone,
+          dimension,
+          cards: catalogCards,
+        })
+      : []
   const usableAbilities =
     isHuman && party.turn.memberId.equals(member.id)
       ? party.adventureAbilityOptions(cards)
@@ -527,6 +536,7 @@ function playerToHTTP(
     zoneId: player.zoneId,
     respawnZoneId: player.respawnZoneId,
     moveTargets: routes.map((route) => route.zoneId),
+    paymentRestrictions,
     moveRoutes: routes,
     availableActions: isHuman
       ? availableActions(
@@ -544,7 +554,8 @@ function playerToHTTP(
           quests.questChoices,
           boosterCardIds,
           party.canCompleteDimension(zone, dimension),
-          canNegotiate
+          canNegotiate,
+          actionPointsAllowed
         )
       : [],
     build: copiesToHTTP(player.build),
@@ -607,14 +618,16 @@ function playerToHTTP(
     vaultDeckSlots: capacities.deckSlots,
     vaultGoldCapacity: capacities.vaultGold,
     scavengeTargets: targets,
-    market: isHuman
-      ? marketToHTTP(party.describeMarket(member, cards), cards)
-      : null,
+    market:
+      isHuman && actionPointsAllowed
+        ? marketToHTTP(party.describeMarket(member, cards), cards)
+        : null,
     expansions: { ...expansions },
     lastMarketVisit: marketVisitToHTTP(player.lastMarketVisit),
-    blacksmith: isHuman
-      ? blacksmithToHTTP(party.describeBlacksmith(member, cards), cards)
-      : null,
+    blacksmith:
+      isHuman && actionPointsAllowed
+        ? blacksmithToHTTP(party.describeBlacksmith(member, cards), cards)
+        : null,
     lastBlacksmithVisit: blacksmithVisitToHTTP(player.lastBlacksmithVisit),
     lastBoosterOpening: player.lastBoosterOpening ?? null,
     lastScavenge:

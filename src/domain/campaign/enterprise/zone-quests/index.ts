@@ -107,25 +107,27 @@ export type TZoneQuestAttempt = Readonly<{
   reservedCardId?: string
 }>
 
-export type TQuestRefusal = {
-  reason:
-    | 'questOfferUnavailable'
-    | 'questNotOpen'
-    | 'questWrongStage'
-    | 'questWrongZone'
-    | 'questObjectivesIncomplete'
-    | 'questLimitReached'
-    | 'genericQuestAlreadyOpen'
-    | 'questClassIneligible'
-    | 'questSpecializationIneligible'
-    | 'questPeakTooLow'
-    | 'notEnoughGold'
-    | 'noActionPoints'
-  questId?: string
-  questCardId?: string
-  classId?: string
-  specializationId?: string
-}
+export type TQuestRefusal =
+  | import('../payment-restrictions').TPaymentRestricted
+  | {
+      reason:
+        | 'questOfferUnavailable'
+        | 'questNotOpen'
+        | 'questWrongStage'
+        | 'questWrongZone'
+        | 'questObjectivesIncomplete'
+        | 'questLimitReached'
+        | 'genericQuestAlreadyOpen'
+        | 'questClassIneligible'
+        | 'questSpecializationIneligible'
+        | 'questPeakTooLow'
+        | 'notEnoughGold'
+        | 'noActionPoints'
+      questId?: string
+      questCardId?: string
+      classId?: string
+      specializationId?: string
+    }
 
 export function questOffer(card: TZoneQuestCard) {
   return { questCardId: card.id, title: card.title, summary: card.summary }

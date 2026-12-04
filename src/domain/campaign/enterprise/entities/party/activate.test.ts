@@ -540,7 +540,18 @@ describe('Custos em sequência e condições', () => {
         cardId: card.id,
         effectIndex: 0,
         source: 'inventory',
-        handPayment: { count: 1, text: 'Escolha 1 carta de Força.' },
+        handPayment: {
+          count: 1,
+          text: 'Escolha 1 carta de Força.',
+          choices: [
+            {
+              costIndex: 1,
+              count: 1,
+              text: 'Escolha 1 carta de Força.',
+              eligibleCardIds: [STRENGTH.id],
+            },
+          ],
+        },
       },
     ])
     expect(

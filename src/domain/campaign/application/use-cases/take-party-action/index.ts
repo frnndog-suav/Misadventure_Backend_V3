@@ -651,25 +651,31 @@ export class TakePartyActionUseCase {
           return left(
             typeof refusal === 'string'
               ? new ActionNotAllowedError(refusal)
-              : new ActionNotAllowedError(
-                  refusal.reason,
-                  undefined,
-                  undefined,
-                  refusal.checks
-                )
+              : refusal.reason === 'paymentRestricted'
+                ? new ActionNotAllowedError(refusal)
+                : new ActionNotAllowedError(
+                    refusal.reason,
+                    undefined,
+                    undefined,
+                    refusal.checks
+                  )
           )
         }
         party.completeKnockout(this.ids)
         break
       }
       case 'move': {
+        const origin = await this.findActorZone(party)
         const moved = party.move(
           action.zoneId,
           this.clock.now(),
-          action.viaZoneId
+          action.viaZoneId,
+          origin ?? undefined
         )
         if (moved.isLeft()) {
           const reason = moved.value
+          if (typeof reason === 'object')
+            return left(new ActionNotAllowedError(reason))
           switch (reason) {
             case 'sessionNotActive':
               return left(new PartySessionNotActiveError())
@@ -700,9 +706,15 @@ export class TakePartyActionUseCase {
         break
       }
       case 'recover': {
-        const recovered = party.recover(action.option, this.clock.now())
+        const recovered = party.recover(
+          action.option,
+          this.clock.now(),
+          await this.findActorZone(party)
+        )
         if (recovered.isLeft()) {
           const reason = recovered.value
+          if (typeof reason === 'object')
+            return left(new ActionNotAllowedError(reason))
           switch (reason) {
             case 'sessionNotActive':
               return left(new PartySessionNotActiveError())
@@ -720,11 +732,14 @@ export class TakePartyActionUseCase {
         const adjusted = party.adjustDeck(
           action.build,
           await this.findDeckCatalog(party, action.build),
-          this.clock.now()
+          this.clock.now(),
+          await this.findActorZone(party)
         )
         if (adjusted.isLeft()) {
           const refusal = adjusted.value
           if (typeof refusal === 'object') {
+            if (refusal.reason === 'paymentRestricted')
+              return left(new ActionNotAllowedError(refusal))
             return left(
               new ActionNotAllowedError(refusal.reason, refusal.cardId)
             )
@@ -788,6 +803,8 @@ export class TakePartyActionUseCase {
         if (prepared.isLeft()) {
           const refusal = prepared.value
           if (typeof refusal === 'object') {
+            if (refusal.reason === 'paymentRestricted')
+              return left(new ActionNotAllowedError(refusal))
             return left(
               new ActionNotAllowedError(refusal.reason, refusal.cardId)
             )
@@ -812,6 +829,8 @@ export class TakePartyActionUseCase {
         if (used.isLeft()) {
           const refusal = used.value
           if (typeof refusal === 'object') {
+            if (refusal.reason === 'paymentRestricted')
+              return left(new ActionNotAllowedError(refusal))
             return left(
               new ActionNotAllowedError(
                 refusal.reason,
@@ -843,6 +862,8 @@ export class TakePartyActionUseCase {
         if (visited.isLeft()) {
           const refusal = visited.value
           if (typeof refusal === 'object') {
+            if (refusal.reason === 'paymentRestricted')
+              return left(new ActionNotAllowedError(refusal))
             return left(
               new ActionNotAllowedError(
                 refusal.reason,
@@ -874,6 +895,8 @@ export class TakePartyActionUseCase {
         if (visited.isLeft()) {
           const refusal = visited.value
           if (typeof refusal === 'object') {
+            if (refusal.reason === 'paymentRestricted')
+              return left(new ActionNotAllowedError(refusal))
             return left(
               new ActionNotAllowedError(
                 refusal.reason,
@@ -897,15 +920,17 @@ export class TakePartyActionUseCase {
         break
       }
       case 'artificerWorkshop': {
-        const { cards } = await this.findBlacksmithCatalog(party)
+        const { cards, zone } = await this.findBlacksmithCatalog(party)
         const worked = party.artificerWorkshop(
           action.operations,
-          { cards },
+          { cards, zone },
           this.clock.now()
         )
         if (worked.isLeft()) {
           const refusal = worked.value
           if (typeof refusal === 'object') {
+            if (refusal.reason === 'paymentRestricted')
+              return left(new ActionNotAllowedError(refusal))
             return left(
               new ActionNotAllowedError(
                 refusal.reason,
@@ -938,6 +963,8 @@ export class TakePartyActionUseCase {
         )
         if (scavenged.isLeft()) {
           const refusal = scavenged.value
+          if (typeof refusal === 'object')
+            return left(new ActionNotAllowedError(refusal))
           switch (refusal) {
             case 'sessionNotActive':
               return left(new PartySessionNotActiveError())
@@ -1061,6 +1088,13 @@ export class TakePartyActionUseCase {
     party.provideMarketCandidates(
       marketCandidatesOf(await listMarketCards(this.cardCatalog, collectionIds))
     )
+  }
+
+  private async findActorZone(party: Party): Promise<TCard | undefined> {
+    const actor = party.members.find(({ id }) => id.equals(party.turn.memberId))
+    return actor
+      ? ((await this.cardCatalog.findCard(actor.player.zoneId)) ?? undefined)
+      : undefined
   }
 
   private async findEventCatalog(
@@ -1212,6 +1246,7 @@ export class TakePartyActionUseCase {
     )
     if (operation.operation !== 'unequip') cardIds.add(operation.cardId)
     if (actor && operation.operation === 'activate') {
+      cardIds.add(actor.player.zoneId)
       actor.player.inventory.forEach(({ cardId }) => cardIds.add(cardId))
       actor.player.hand.forEach((cardId) => cardIds.add(cardId))
     }
@@ -1397,6 +1432,7 @@ export class TakePartyActionUseCase {
     cards: TCard[]
     classes: TClassDefinition[]
     zoneActions: TZoneAction[]
+    zone: TCard | null
   }> {
     const actor = party.members.find((member) =>
       member.id.equals(party.turn.memberId)
@@ -1460,6 +1496,7 @@ export class TakePartyActionUseCase {
     return {
       cards,
       classes,
+      zone,
       zoneActions: zone?.type === 'zone' ? [...zone.zoneActions] : [],
     }
   }

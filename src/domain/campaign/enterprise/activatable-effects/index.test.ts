@@ -9,6 +9,7 @@ import {
   makeAttributeCard,
   makeEquipmentCard,
   makeItemCard,
+  makeZoneCard,
 } from '../../../../../test/factories/make-card'
 import { makePlayerState } from '../../../../../test/factories/make-party'
 
@@ -167,7 +168,18 @@ describe('Efeitos disponíveis', () => {
         cardId: amulet.id,
         effectIndex: 1,
         source: 'equipment',
-        handPayment: { count: 1, text: 'Escolha 1 carta de Força.' },
+        handPayment: {
+          count: 1,
+          text: 'Escolha 1 carta de Força.',
+          choices: [
+            {
+              costIndex: 0,
+              count: 1,
+              text: 'Escolha 1 carta de Força.',
+              eligibleCardIds: [strength.id],
+            },
+          ],
+        },
       },
     ])
   })
@@ -181,5 +193,79 @@ describe('Efeitos disponíveis', () => {
     })
 
     expect(activatableEffects(player, cards)).toEqual([])
+  })
+
+  it('REQ-195 (FE): projeta escolhas por índice e exige cópias distintas', () => {
+    const mixed = makeAttributeCard({
+      id: 'mixed',
+      attributes: ['strength', 'dexterity'],
+    })
+    const source = makeItemCard({
+      id: 'source',
+      effects: [
+        effect([
+          cost([{ attribute: 'strength', count: 1 }]),
+          { kind: 'payGold', amount: 1 },
+          cost([{ attribute: 'dexterity', count: 1 }]),
+        ]),
+      ],
+    })
+    const player = makePlayerState({
+      gold: 1,
+      inventory: [{ cardId: source.id, quantity: 1 }],
+      hand: [mixed.id, mixed.id],
+    })
+    expect(
+      activatableEffects(player, [source, mixed])[0]?.handPayment
+    ).toMatchObject({
+      choices: [
+        {
+          costIndex: 0,
+          count: 1,
+          text: 'Escolha 1 carta de Força.',
+          eligibleCardIds: [mixed.id],
+        },
+        {
+          costIndex: 2,
+          count: 1,
+          text: 'Escolha 1 carta de Destreza.',
+          eligibleCardIds: [mixed.id],
+        },
+      ],
+    })
+    expect(
+      activatableEffects({ ...player, hand: [mixed.id] }, [source, mixed])
+    ).toEqual([])
+  })
+
+  it('REQ-195 (FE): opções de Preparar excluem cartas mistas bloqueadas pela zona', () => {
+    const mixed = makeAttributeCard({
+      id: 'mixed',
+      attributes: ['strength', 'sanity'],
+    })
+    const zone = makeZoneCard({
+      effects: [
+        {
+          text: 'Sanidade não pode ser paga aqui.',
+          trigger: null,
+          cost: [],
+          activation: [
+            { kind: 'restrictPayment', costKinds: [], attributes: ['sanity'] },
+          ],
+          duration: { kind: 'whileInThisZone' },
+          polarity: 'negative',
+        },
+      ],
+    })
+    const player = makePlayerState({
+      zoneId: zone.id,
+      equipment: { ...makePlayerState().equipment, accessory: amulet.id },
+      hand: [mixed.id, strength.id],
+    })
+    expect(
+      activatableEffects(player, [...cards, mixed, zone]).find(
+        ({ effectIndex }) => effectIndex === 1
+      )?.handPayment?.choices[0].eligibleCardIds
+    ).toEqual([strength.id])
   })
 })

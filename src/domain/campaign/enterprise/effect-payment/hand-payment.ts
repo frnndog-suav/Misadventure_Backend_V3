@@ -66,7 +66,8 @@ export function handCount(cost: THandRequirement): number {
 export function* matchingHands(
   cost: THandRequirement,
   hand: readonly string[],
-  catalog: ReadonlyMap<string, TCard>
+  catalog: ReadonlyMap<string, TCard>,
+  requiredCardId?: string
 ): Generator<string[]> {
   const count = handCount(cost)
   if (
@@ -74,6 +75,16 @@ export function* matchingHands(
     (cost.constraint === 'distinct' && count > ATTRIBUTES.length)
   )
     return
+
+  if (requiredCardId !== undefined) {
+    const position = hand.indexOf(requiredCardId)
+    if (position < 0) return
+    hand = [
+      requiredCardId,
+      ...hand.slice(0, position),
+      ...hand.slice(position + 1),
+    ]
+  }
 
   const attributesByCard = hand.map((id) => {
     const card = catalog.get(id)
@@ -123,7 +134,8 @@ export function* matchingHands(
     }
     const requirement = slots[index]
     const seen = new Set<string>()
-    for (let position = start; position < hand.length; position++) {
+    const end = index === 0 && requiredCardId !== undefined ? 1 : hand.length
+    for (let position = start; position < end; position++) {
       const id = hand[position]
       if (used.has(position) || seen.has(id)) continue
       seen.add(id)
@@ -153,5 +165,22 @@ export function* matchingHands(
       }
     }
   }
-  yield* choose(0, 0)
+  if (requiredCardId === undefined) {
+    yield* choose(0, 0)
+    return
+  }
+  // A cópia obrigatória pode satisfazer qualquer um dos requisitos.
+  const firstRequirements = [...new Set(slots)].filter((requirement) =>
+    requirement === 'any'
+      ? attributesByCard[0].length > 0
+      : attributesByCard[0].includes(requirement)
+  )
+  for (const requirement of firstRequirements) {
+    const first = slots.indexOf(requirement)
+    slots.splice(first, 1)
+    slots.unshift(requirement)
+    yield* choose(0, 0)
+    slots.shift()
+    slots.splice(first, 0, requirement)
+  }
 }

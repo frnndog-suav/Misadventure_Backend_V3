@@ -1,6 +1,6 @@
 # Catálogo de variações de efeitos
 
-> **Versão:** 1.0 · **Data:** 2026-11-18 · **Situação:** **validado pelo autor de forma provisória** (todas as variações `entra`; pode ser revisto em qualquer nova validação)
+> **Versão:** 1.1 · **Data:** 2026-12-04 · **Situação:** **validado pelo autor de forma provisória** (todas as variações `entra`; pode ser revisto em qualquer nova validação)
 >
 > Uma linha por variação de **gatilho**, **custo**, **ativação** e **duração**, generalizada a partir dos exemplos de README 13.1 a 13.4 (e 13.6) em um `kind` (inglês `camelCase`) com parâmetros tipados. É o catálogo de III.3: o autor decide o que entra e o que sai. Só existe no backend; o contrato carrega os tipos que o frontend precisa (D-96).
 
@@ -174,6 +174,7 @@ Nenhum gatilho é executado na FEAT-11 (fora do escopo, D-95): todos os `entra` 
 | `kind` | Parâmetros | Exemplo (pt-BR) | Origem | Executa | Autor |
 |---|---|---|---|---|---|
 | `forbidTrade` | nenhum | "Nesta zona não é permitido negociar." | 23 | FEAT-23 | entra |
+| `restrictPayment` | `costKinds` e `attributes`, listas sem repetição, pelo menos uma preenchida | "Aqui, nenhuma carta com Sanidade pode ser usada como pagamento." | CONTRATO v1.61, Restrições de pagamento | FEAT-11 / FEAT-37 | entra |
 
 Use em efeito de zona sem gatilho ou custo, com duração `whileInThisZone` ou `whileSourceActive`.
 
@@ -307,7 +308,7 @@ Use em efeito de zona sem gatilho ou custo, com duração `whileInThisZone` ou `
 | `untilEndOfRound` | — | "Até o fim desta rodada." | 13.4 | FEAT-11 | entra |
 | `forRounds` | `rounds: int ≥1` | "Durante 2 rodadas." | 13.4 | FEAT-11 | entra |
 | `untilStartOfNextRound` | — | "Até o início da próxima rodada." | 13.4 | a definir | entra |
-| `whileInThisZone` | — | "Enquanto estiver nesta zona." | 13.4 | a definir | entra |
+| `whileInThisZone` | — | "Enquanto estiver nesta zona." | 13.4 | FEAT-11 / FEAT-37 para restrições de pagamento | entra |
 | `untilLeaveZone` | — | "Até sair desta zona." | 13.4 | FEAT-11 | entra |
 | `untilEnterZoneType` | `zoneTypes: ZoneType[] [1..16]` | "Até entrar numa zona do tipo X." | 13.4 | a definir | entra |
 | `forZonesPassed` | `count: int ≥1` | "Até passar por 3 zonas." | 13.4 | a definir | entra |
@@ -359,3 +360,4 @@ Use em efeito de zona sem gatilho ou custo, com duração `whileInThisZone` ou `
 |---|---|---|
 | 0.1 | 2026-11-18 | Proposta inicial do backend (T-34, REQ-97, D-96): 46 gatilhos, 11 custos, 56 ativações e 59 durações generalizados de README 13.1 a 13.4 e 13.6, com `kind`, parâmetros, exemplo pt-BR, origem, FEAT que executa e coluna Autor vazia. **Aguardando validação do autor.** |
 | 1.0 | 2026-11-18 | **Validação provisória do autor** (registrada pelo agente, a pedido dele): as 172 variações marcadas `entra`, sem cortes. As linhas com Executa "a definir" entram no modelo sem FEAT de execução atribuída — a atribuição fica para a primeira FEAT que mexer no momento. Provisória: o autor pode revisar qualquer linha (`sai`/`depois`) numa nova versão. |
+| 1.1 | 2026-12-04 | `restrictPayment` e execução de `whileInThisZone` no aditivo FEAT-11 / FEAT-37 do CONTRATO v1.61. |

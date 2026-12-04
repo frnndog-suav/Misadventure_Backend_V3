@@ -10,10 +10,12 @@ import type {
 import type { TRewardRefusal } from '../../../enterprise/rewards'
 import type { TTradeRefusal } from '../../../enterprise/trade'
 import type { TQuestRefusal } from '../../../enterprise/zone-quests'
+import type { TPaymentRestricted } from '../../../enterprise/payment-restrictions'
 
 /** CONTRATO §4 `ACTION_NOT_ALLOWED`; `details` = `ActionNotAllowedDetails` (FEATs seguintes acrescentam motivos). */
 export type TActionNotAllowedReason =
-  | TCombatRefusal
+  | 'paymentRestricted'
+  | Extract<TCombatRefusal, string>
   | Exclude<
       Extract<TTradeRefusal, string>,
       'invalidTradeOffer' | 'sessionNotActive'
@@ -88,6 +90,8 @@ export class ActionNotAllowedError extends DomainError {
     questCardId?: string
     classId?: string
     specializationId?: string
+    costKinds?: TPaymentRestricted['costKinds']
+    attributes?: TPaymentRestricted['attributes']
   }
 
   /**
@@ -96,7 +100,10 @@ export class ActionNotAllowedError extends DomainError {
    */
   constructor(
     reason:
-      TActionNotAllowedReason | TQuestRefusal | Extract<TTradeRefusal, object>,
+      | TActionNotAllowedReason
+      | TQuestRefusal
+      | Extract<TTradeRefusal, object>
+      | TPaymentRestricted,
     cardId?: string,
     operationIndex?: number,
     checks?: TMinimumCheck[]

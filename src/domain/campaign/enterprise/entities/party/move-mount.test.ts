@@ -9,6 +9,7 @@ import { UniqueEntityID } from '@/core/entities/unique-entity-id'
 
 import { PartyMember } from '../party-member'
 import type { Party } from '.'
+import type { TPlayerStatus } from '../../player-status'
 
 // T-78: movimentar com montaria (REQ-161, D-145; README 26, 12.2; Apêndice B E21).
 
@@ -36,13 +37,21 @@ const dimension = {
   },
 }
 
-function partyOf(withMount: boolean, actionPoints = 3): Party {
+function partyOf(
+  withMount: boolean,
+  actionPoints = 3,
+  statuses: TPlayerStatus[] = [],
+  health = 22
+): Party {
   const host = PartyMember.create(
     {
       characterName: 'Lia',
       kind: 'human',
       player: makePlayerState({
         zoneId: 'a',
+        respawnZoneId: 'b',
+        health,
+        statuses,
         mount: withMount
           ? { cardId: 'fixture.plow-horse', inventory: [], tcgFolder: [] }
           : null,
@@ -67,6 +76,43 @@ const moved = (party: Party) => {
 }
 
 describe('move com montaria (REQ-161)', () => {
+  it('REQ-195 (FE): deslocamento forçado sem cobrança expira só o efeito da origem', () => {
+    const local: TPlayerStatus = {
+      statusId: 'local',
+      sourceCardId: 'fixture.source',
+      effectIndex: 0,
+      text: 'Bloqueia PA.',
+      mark: 'debuff',
+      duration: { kind: 'whileInThisZone' },
+      remaining: null,
+      activation: [
+        {
+          kind: 'restrictPayment',
+          costKinds: ['actionPoints'],
+          attributes: [],
+        },
+      ],
+    }
+    const persistent: TPlayerStatus = {
+      ...local,
+      statusId: 'persistent',
+      duration: { kind: 'infinite' },
+      activation: [
+        { kind: 'restrictPayment', costKinds: [], attributes: ['sanity'] },
+      ],
+    }
+    const party = partyOf(false, 3, [local, persistent], 0)
+    party.completeKnockout()
+    expect(party.members[0].player.zoneId).toBe('b')
+    expect(party.members[0].player.statuses).toEqual([persistent])
+    expect(party.pullDomainEvents()).toContainEqual(
+      expect.objectContaining({
+        type: 'StatusExpired',
+        statusId: 'local',
+      })
+    )
+  })
+
   it('REQ-161: com viaZoneId válido, vai ao destino a 2 travessias por 1 PA e o evento traz o meio', () => {
     const party = partyOf(true)
 

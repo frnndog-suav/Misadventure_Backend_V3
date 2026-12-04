@@ -30,6 +30,7 @@ import {
 } from '../player-status'
 
 export type TCombatRefusal =
+  | Extract<TPaymentRefusal, { reason: 'paymentRestricted' }>
   | 'combatInProgress'
   | 'combatDecisionPending'
   | 'choicePending'

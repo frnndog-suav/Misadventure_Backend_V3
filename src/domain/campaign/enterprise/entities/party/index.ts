@@ -231,6 +231,11 @@ import {
   placeBoosterInPrepare,
 } from '../../booster'
 import { maxHealthOf, PartyMember, type TPlayerState } from '../party-member'
+import {
+  paymentRestrictionsOf,
+  restrictedDebit,
+  type TPaymentRestricted,
+} from '../../payment-restrictions'
 
 /** Slots de onde saem habilidades: os de equipamento e a montaria (REQ-157). */
 const ABILITY_SLOTS: readonly TAbilitySlot[] = [...EQUIPMENT_SLOTS, 'mount']
@@ -268,6 +273,7 @@ export type TCreatePartyFailure =
 
 /** Por que o Ajustar deck foi recusado (REQ-66; D-71). */
 export type TAdjustDeckRefusal =
+  | TPaymentRestricted
   | 'sessionNotActive'
   | 'noActionPoints'
   | { reason: 'notOwned' | 'copyLimitExceeded'; cardId: string }
@@ -297,6 +303,7 @@ export type TPrepareRefusal =
 
 /** Por que o Usar cofre foi recusado (REQ-88; D-82). */
 export type TUseVaultRefusal =
+  | TPaymentRestricted
   | 'sessionNotActive'
   | 'noActionPoints'
   | 'zoneActionUnavailable'
@@ -304,6 +311,7 @@ export type TUseVaultRefusal =
 
 /** Por que o Ir ao Mercado foi recusado (REQ-140; D-118). */
 export type TVisitMarketRefusal =
+  | TPaymentRestricted
   | 'sessionNotActive'
   | 'noActionPoints'
   | 'zoneActionUnavailable'
@@ -311,6 +319,7 @@ export type TVisitMarketRefusal =
 
 /** Por que o Ir ao Ferreiro foi recusado (REQ-149; D-132). */
 export type TVisitBlacksmithRefusal =
+  | TPaymentRestricted
   | 'sessionNotActive'
   | 'noActionPoints'
   | 'zoneActionUnavailable'
@@ -318,6 +327,7 @@ export type TVisitBlacksmithRefusal =
 
 /** Por que a Oficina do Artífice foi recusada (REQ-153). */
 export type TArtificerWorkshopRefusal =
+  | TPaymentRestricted
   | 'sessionNotActive'
   | 'noActionPoints'
   | 'artificerInactive'
@@ -325,6 +335,7 @@ export type TArtificerWorkshopRefusal =
 
 /** Por que o Vasculhar foi recusado (REQ-92; D-88). */
 export type TScavengeRefusal =
+  | TPaymentRestricted
   | 'sessionNotActive'
   | 'noActionPoints'
   | 'zoneActionUnavailable'
@@ -497,6 +508,7 @@ function triggeredEffectEnemyCount(
 }
 
 export type TTriggeredEffectRefusal =
+  | TPaymentRestricted
   | 'staleTriggeredEffectChoice'
   | 'triggeredEffectUnavailable'
   | 'choicePending'
@@ -941,7 +953,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       requirements: requirementProgress(encounter, player, cards),
       escape:
         encounter.phase === 'encounter'
-          ? this.eventEscape(encounter, player)
+          ? this.eventEscape(encounter, player, cards)
           : null,
     }
   }
@@ -1222,7 +1234,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         effectiveModifiers: enemy.effectiveModifiers,
         statuses: enemy.statuses,
       })),
-      escape: this.combatEscape(state, player),
+      escape: this.combatEscape(state, player, cards),
       attackTargetIds: combatAttackTargets(state, player.health),
       abilities: this.abilityOptions(player, cards, state),
       effects: this.combatEffectOptions(state, player, cards).map(
@@ -1457,7 +1469,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
   private combatEffectOptions(
     state: TCombatState,
     player: TPlayerState,
-    cards: ReadonlyMap<string, TCard>
+    cards: ReadonlyMap<string, TCard>,
+    respectRestrictions = true
   ) {
     if (
       state.turn.actorId !== state.memberId ||
@@ -1511,7 +1524,9 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
           effect.cost,
           cards,
           this.rngState,
-          state.enemies.filter(({ health }) => health > 0).length
+          state.enemies.filter(({ health }) => health > 0).length,
+          false,
+          respectRestrictions
         )
         if (!payment) return []
         const targetsEnemy = effect.activation.some(
@@ -1633,9 +1648,18 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     now: Date,
     ids: IdGenerator,
     combatEntry: CombatEntryMode = 'recruit'
-  ): Either<NonNullable<ReturnType<Party['completionRefusal']>>, void> {
+  ): Either<
+    NonNullable<ReturnType<Party['completionRefusal']>> | TPaymentRestricted,
+    void
+  > {
     const refusal = this.completionRefusal(zone, dimension)
     if (refusal) return left(refusal)
+    const restricted = restrictedDebit(
+      this.props.members[this.actorIndex()].player,
+      cards,
+      'actionPoints'
+    )
+    if (restricted) return left(restricted)
     const boss = dimension?.completion?.finalBoss
     this.spendActionPoint()
     if (boss) {
@@ -1873,7 +1897,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         statuses: player.statuses.filter(
           ({ duration }) =>
             duration.kind !== 'untilPartyEnd' &&
-            duration.kind !== 'untilLeaveZone'
+            duration.kind !== 'untilLeaveZone' &&
+            duration.kind !== 'whileInThisZone'
         ),
         abilityUsage: undefined,
         nextTurnActionPointDebt: 0,
@@ -1936,6 +1961,12 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
   ): boolean {
     return (
       acceptsGenericQuests(cards.get(player.zoneId)) &&
+      !restrictedDebit(
+        player,
+        cards,
+        'actionPoints',
+        ...(this.mentorCost(player) > 0 ? ['payGold' as const] : [])
+      ) &&
       classes.some(
         ({ playerClass }) =>
           !this.genericQuestRefusal(
@@ -2058,7 +2089,19 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
           gold: 0,
         })
     }
-    return { questBoard: board, openQuests, questChoices: choices }
+    return {
+      questBoard: board,
+      openQuests,
+      questChoices: choices.filter(
+        ({ actionPoints, gold }) =>
+          !restrictedDebit(
+            player,
+            cards,
+            ...(actionPoints > 0 ? ['actionPoints' as const] : []),
+            ...(gold > 0 ? ['payGold' as const] : [])
+          )
+      ),
+    }
   }
 
   takeZoneQuestAction(
@@ -2118,6 +2161,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       if (openQuestCount(player) >= this.props.config.maxOpenQuests)
         return left({ reason: 'questLimitReached', questCardId })
       if (this.turn.actionPoints < 1) return left({ reason: 'noActionPoints' })
+      const restricted = restrictedDebit(player, cards, 'actionPoints')
+      if (restricted) return left(restricted)
       const [next, ...rest] = questDrawPile(zone, size)
       board[slot] = next ?? null
       this.updateQuestBoard(zone, board, rest)
@@ -2179,6 +2224,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
                 combatExecutionFields(stage.combat).length > 0))
           )
             return left({ reason: 'questWrongStage', questId })
+          const restricted = restrictedDebit(player, cards, 'actionPoints')
+          if (restricted) return left(restricted)
           const encounterId = ids.next().toValue()
           this.props.questAttempt = {
             questId,
@@ -2218,6 +2265,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
             )
           }
         } else if (action.type === 'finishQuest') {
+          const restricted = restrictedDebit(player, cards, 'actionPoints')
+          if (restricted) return left(restricted)
           const explicitPeak = card.rewards.flatMap((step) =>
             step.type === 'effect'
               ? step.effect.activation.filter(
@@ -2255,6 +2304,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
             ids
           )
         } else {
+          const restricted = restrictedDebit(player, cards, 'actionPoints')
+          if (restricted) return left(restricted)
           this.replaceActor(index, {
             ...player,
             openZoneQuests: open.map((entry) =>
@@ -2303,7 +2354,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     action: TGenericQuestAction,
     player: TPlayerState,
     classes: readonly TClassDefinition[]
-  ): TQuestRefusal['reason'] | null {
+  ): Exclude<TQuestRefusal['reason'], 'paymentRestricted'> | null {
     const definition = classes.find(
       ({ playerClass }) => playerClass === action.classId
     )
@@ -2314,7 +2365,10 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       (player.specializations ?? []).some(
         (entry) => entry.playerClass === playerClass
       )
-    const blocked = (): TQuestRefusal['reason'] | null =>
+    const blocked = (): Exclude<
+      TQuestRefusal['reason'],
+      'paymentRestricted'
+    > | null =>
       player.openGenericQuests?.length
         ? 'genericQuestAlreadyOpen'
         : openQuestCount(player) >= this.props.config.maxOpenQuests
@@ -2355,7 +2409,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
   private genericFinishRefusal(
     quest: TOpenGenericQuest,
     zone: TCard | undefined
-  ): TQuestRefusal['reason'] | null {
+  ): Exclude<TQuestRefusal['reason'], 'paymentRestricted'> | null {
     const targets = this.genericTargets(quest.type)
     if (!acceptsGenericQuests(zone)) return 'questWrongZone'
     if (
@@ -2385,6 +2439,15 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       return left({ reason: 'questWrongZone', ...target })
     const reason = this.genericQuestRefusal(action, player, classes)
     if (reason) return left({ reason, ...target })
+    const restricted = restrictedDebit(
+      player,
+      cards,
+      'actionPoints',
+      ...(action.type === 'trainWithMentor' && this.mentorCost(player) > 0
+        ? ['payGold' as const]
+        : [])
+    )
+    if (restricted) return left(restricted)
     // A recusa acima já conferiu a classe contra o catálogo publicado.
     const classId = action.classId as TPlayerClass
     const questId = ids.next().toString()
@@ -2433,6 +2496,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     else {
       const reason = this.genericFinishRefusal(quest, cards.get(player.zoneId))
       if (reason) return left({ reason, questId })
+      const restricted = restrictedDebit(player, cards, 'actionPoints')
+      if (restricted) return left(restricted)
       const granted =
         quest.type === 'trialQuest'
           ? {
@@ -2469,7 +2534,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     quest: TOpenZoneQuest,
     card: TZoneQuestCard,
     zone: TCard | undefined
-  ): TQuestRefusal['reason'] | null {
+  ): Exclude<TQuestRefusal['reason'], 'paymentRestricted'> | null {
     const stage = card.stages[quest.stageIndex]
     if (!stage || quest.status === 'inProgress') return 'questWrongStage'
     const startsAttempt =
@@ -2907,6 +2972,9 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         return left('wrongCombatPhase')
       const escape = this.combatEscape(state, player)
       if (escape.unavailableReason) return left(escape.unavailableReason)
+      const restricted =
+        escape.vigorCost > 0 && restrictedDebit(player, cards, 'spendVigor')
+      if (restricted) return left(restricted)
       const reaction = this.resolveCombatReactions(
         player,
         cards,
@@ -3236,7 +3304,12 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       action.payment,
       { enemyCount: living.length }
     )
-    if (paid.isLeft()) return left(paid.value.reason)
+    if (paid.isLeft())
+      return left(
+        paid.value.reason === 'paymentRestricted'
+          ? paid.value
+          : paid.value.reason
+      )
     let rng = SeededRng.fromState(paid.value.rngState)
     this.recordCombatUpdates({
       type: 'combatAbilityUsed',
@@ -3421,7 +3494,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     cards: ReadonlyMap<string, TCard>,
     at: Date
   ): Either<TCombatRefusal, void> {
-    const option = this.combatEffectOptions(state, player, cards).find(
+    const option = this.combatEffectOptions(state, player, cards, false).find(
       ({ effectId }) => effectId === action.effectId
     )
     if (!option) return left('notActivatable')
@@ -3445,7 +3518,12 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       action.payment,
       { enemyCount: state.enemies.filter(({ health }) => health > 0).length }
     )
-    if (paid.isLeft()) return left(paid.value.reason)
+    if (paid.isLeft())
+      return left(
+        paid.value.reason === 'paymentRestricted'
+          ? paid.value
+          : paid.value.reason
+      )
     this.recordCombatUpdates({
       type: 'combatEffectActivated',
       combatId: state.id,
@@ -3561,7 +3639,12 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       this.rngState,
       operation.payment
     )
-    if (paid.isLeft()) return left(paid.value.reason)
+    if (paid.isLeft())
+      return left(
+        paid.value.reason === 'paymentRestricted'
+          ? paid.value
+          : paid.value.reason
+      )
     let changed = {
       ...paid.value.player,
       statuses: statusesAfterAbility(
@@ -4012,7 +4095,12 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         action.payment,
         { enemyCount: triggeredEffectEnemyCount(battle, continuation) }
       )
-      if (paid.isLeft()) return left('paymentInvalid')
+      if (paid.isLeft())
+        return left(
+          paid.value.reason === 'paymentRestricted'
+            ? paid.value
+            : 'paymentInvalid'
+        )
       player = paid.value.player
       rngState = paid.value.rngState
     }
@@ -4352,6 +4440,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         return left('zoneActionUnavailable')
       if (!this.canStartEvent(zone, dimension, cards, combatEnabled))
         return left('eventDeckEmpty')
+      const restricted = restrictedDebit(player, cards, 'actionPoints')
+      if (restricted) return left(restricted)
       const deck = this.eventDecks.find(
         (entry) => entry.zoneType === zone.zoneType
       )
@@ -4519,7 +4609,28 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
           action.payment,
           player,
           cards,
-          rng
+          rng,
+          (changed, receipt) => {
+            const updated = {
+              ...encounter,
+              payments: [...encounter.payments, receipt],
+            }
+            const hasPending = requirementProgress(
+              updated,
+              changed,
+              cards
+            ).some(({ status }) => status === 'unpaid' || status === 'partial')
+            if (hasPending) return null
+            const checks = failedMinimums(
+              card,
+              changed,
+              cards,
+              this.config.refineBonusPercent
+            )
+            return checks.length
+              ? { reason: 'eventMinimumNotMet', checks }
+              : null
+          }
         )
         if (payment.isLeft()) return left(payment.value)
         const { player: changed, receipt } = payment.value
@@ -4564,7 +4675,13 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         return isLast || fell ? right(undefined) : complete()
       }
       case 'escapeEvent': {
-        const escape = this.eventEscape(encounter, player)
+        const escape = this.eventEscape(encounter, player, cards)
+        if (escape.unavailableReason === 'paymentRestricted')
+          return left({
+            reason: 'paymentRestricted',
+            costKinds: ['spendVigor'],
+            attributes: [],
+          })
         if (escape.unavailableReason) return left(escape.unavailableReason)
         const { naturalRoll, total, succeeded } = this.rollEscape(
           player,
@@ -5953,7 +6070,11 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     return { automatic, vigorCost, threshold, unavailableReason }
   }
 
-  private eventEscape(encounter: TEventEncounter, player: TPlayerState) {
+  private eventEscape(
+    encounter: TEventEncounter,
+    player: TPlayerState,
+    cards?: ReadonlyMap<string, TCard>
+  ) {
     const escape = this.escapeOption(
       player,
       encounter.card?.escapeThreshold ?? 10,
@@ -5963,16 +6084,35 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       ...escape,
       unavailableReason: encounter.payments.length
         ? ('eventPaymentStarted' as const)
-        : escape.unavailableReason,
+        : (escape.unavailableReason ??
+          (cards &&
+          escape.vigorCost > 0 &&
+          restrictedDebit(player, cards, 'spendVigor')
+            ? ('paymentRestricted' as const)
+            : null)),
     }
   }
 
-  private combatEscape(state: TCombatState, player: TPlayerState) {
-    return this.escapeOption(
+  private combatEscape(
+    state: TCombatState,
+    player: TPlayerState,
+    cards?: ReadonlyMap<string, TCard>
+  ) {
+    const escape = this.escapeOption(
       player,
       state.card.escapeThreshold ?? this.config.combatEscapeThreshold,
       state.card.noEscape
     )
+    return {
+      ...escape,
+      unavailableReason:
+        escape.unavailableReason ??
+        (cards &&
+        escape.vigorCost > 0 &&
+        restrictedDebit(player, cards, 'spendVigor')
+          ? ('paymentRestricted' as const)
+          : null),
+    }
   }
 
   private resolveCombatEscape(
@@ -7210,14 +7350,16 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
   move(
     zoneId: string,
     at: Date,
-    viaZoneId?: string
+    viaZoneId?: string,
+    origin?: TCard
   ): Either<
     | 'sessionNotActive'
     | 'zoneNotInMap'
     | 'viaZoneNotInMap'
     | 'noActionPoints'
     | 'noMount'
-    | 'notConnected',
+    | 'notConnected'
+    | TPaymentRestricted,
     void
   > {
     switch (this.props.status) {
@@ -7267,6 +7409,19 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       via = route.direct ? null : route.via[0]
     }
 
+    const cards = new Map(origin ? [[origin.id, origin]] : [])
+    if (
+      paymentRestrictionsOf(actor.player, cards).costKinds.includes(
+        'actionPoints'
+      )
+    ) {
+      return left({
+        reason: 'paymentRestricted',
+        costKinds: ['actionPoints'],
+        attributes: [],
+      })
+    }
+
     this.props.turn = {
       ...this.props.turn,
       actionPoints: this.props.turn.actionPoints - 1,
@@ -7284,7 +7439,11 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     })
     this.props.members[index] = this.updateStatuses(
       this.props.members[index],
-      (status) => (status.duration.kind === 'untilLeaveZone' ? null : status),
+      (status) =>
+        status.duration.kind === 'untilLeaveZone' ||
+        status.duration.kind === 'whileInThisZone'
+          ? null
+          : status,
       at
     )
     return right(undefined)
@@ -7462,6 +7621,14 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       occurredAt: at,
       aggregateId: this.id,
     })
+    if (respawnZoneId !== player.zoneId) {
+      this.props.members[index] = this.updateStatuses(
+        this.props.members[index],
+        (status) =>
+          status.duration.kind === 'whileInThisZone' ? null : status,
+        at
+      )
+    }
     if (advanceTurn) this.advancePlayableTurn(at)
     if (solo && advanceTurn)
       for (let round = 0; round < config.soloKnockoutWaitRounds; round++)
@@ -7603,8 +7770,9 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
    */
   recover(
     option: TRecoverOption,
-    at: Date
-  ): Either<'sessionNotActive' | 'noActionPoints', void> {
+    at: Date,
+    zone?: TCard
+  ): Either<'sessionNotActive' | 'noActionPoints' | TPaymentRestricted, void> {
     switch (this.props.status) {
       case 'idle':
       case 'frozen':
@@ -7625,6 +7793,13 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     const index = this.actorIndex()
     const actor = this.props.members[index]
     const { player } = actor
+
+    const restricted = restrictedDebit(
+      player,
+      new Map(zone ? [[zone.id, zone]] : []),
+      'actionPoints'
+    )
+    if (restricted) return left(restricted)
 
     const maxHealth = maxHealthOf(player)
     const health = Math.min(
@@ -7703,7 +7878,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       cards: readonly TAttributeCard[]
       classes: readonly TClassDefinition[]
     },
-    at: Date
+    at: Date,
+    zone?: TCard
   ): Either<TAdjustDeckRefusal, void> {
     switch (this.props.status) {
       case 'idle':
@@ -7772,6 +7948,12 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       capacities: receiveCapacitiesOf(config, player.expansions),
     })
     if (spaces === null) return left('tcgFolderFull')
+    const restricted = restrictedDebit(
+      player,
+      new Map(zone ? [[zone.id, zone]] : []),
+      'actionPoints'
+    )
+    if (restricted) return left(restricted)
     const { tcgFolder } = spaces
 
     const newBuild = sortedByCardId(
@@ -7813,6 +7995,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       cards: readonly TCard[]
       classes: readonly TClassDefinition[]
       zoneActions: readonly TZoneAction[]
+      zone?: TCard | null
     },
     at: Date
   ): Either<TUseVaultRefusal, void> {
@@ -7847,6 +8030,12 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       rng,
     })
     if (applied.isLeft()) return left(applied.value)
+    const restricted = restrictedDebit(
+      actor.player,
+      new Map(catalog.zone ? [[catalog.zone.id, catalog.zone]] : []),
+      'actionPoints'
+    )
+    if (restricted) return left(restricted)
     const { limbo, buildChanged, lastBoosterOpening } = applied.value
     const changed =
       lastBoosterOpening === null
@@ -7945,6 +8134,15 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     })
     if (applied.isLeft()) return left(applied.value)
     const { player, state, result } = applied.value
+    const restricted = restrictedDebit(
+      actor.player,
+      new Map([[zone.id, zone]]),
+      'actionPoints',
+      ...(result.results.some(({ gold }) => gold < 0)
+        ? ['payGold' as const]
+        : [])
+    )
+    if (restricted) return left(restricted)
 
     this.props.markets = state.markets
     this.props.marketPool = state.pool
@@ -7978,7 +8176,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     const zone = cards.get(member.player.zoneId)
     if (zone?.type !== 'zone' || !zone.market) return null
     const dimension = cards.get(this.props.dimension.dimensionCardId)
-    return describeMarket({
+    const view = describeMarket({
       config: this.props.config,
       player: member.player,
       cards,
@@ -7990,6 +8188,21 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       commercialCollectionIds: this.dimension.commercialCollectionIds,
       state: { markets: this.markets, pool: this.marketPool },
     })
+    if (!restrictedDebit(member.player, cards, 'payGold')) return view
+    return {
+      ...view,
+      stock: view.stock.filter(({ price }) => price === 0),
+      boosters: view.boosters.filter(({ price }) => price === 0),
+      showcase:
+        view.showcase?.map((slot) =>
+          slot.offer && slot.offer.price > 0 ? { ...slot, offer: null } : slot
+        ) ?? null,
+      services: view.services.filter(({ price }) => price === 0),
+      stable: view.stable && {
+        ...view.stable,
+        offers: view.stable.offers.filter(({ price }) => price === 0),
+      },
+    }
   }
 
   /**
@@ -8028,7 +8241,14 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       rng,
     })
     if (applied.isLeft()) return left(applied.value)
-    const { player, result } = applied.value
+    const { player, result, debits } = applied.value
+    const restricted = restrictedDebit(
+      actor.player,
+      new Map([[zone.id, zone]]),
+      'actionPoints',
+      ...debits
+    )
+    if (restricted) return left(restricted)
 
     this.props.rngState = rng.state()
     this.props.turn = { ...this.props.turn, actionPoints: 0 }
@@ -8055,7 +8275,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
    */
   artificerWorkshop(
     operations: readonly TBlacksmithOperation[],
-    catalog: { cards: readonly TCard[] },
+    catalog: { cards: readonly TCard[]; zone?: TZoneCard | null },
     at: Date
   ): Either<TArtificerWorkshopRefusal, void> {
     if (this.props.status !== 'inSession') return left('sessionNotActive')
@@ -8077,7 +8297,14 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       rng,
     })
     if (applied.isLeft()) return left(applied.value)
-    const { player, result } = applied.value
+    const { player, result, debits } = applied.value
+    const restricted = restrictedDebit(
+      actor.player,
+      new Map(catalog.zone ? [[catalog.zone.id, catalog.zone]] : []),
+      'actionPoints',
+      ...debits
+    )
+    if (restricted) return left(restricted)
 
     this.props.rngState = rng.state()
     this.props.turn = {
@@ -8129,7 +8356,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     | 'choicePending'
     | 'playerDown'
     | 'noActionPoints'
-    | 'zoneActionUnavailable',
+    | 'zoneActionUnavailable'
+    | TPaymentRestricted,
     void
   > {
     if (this.status !== 'inSession') return left('sessionNotActive')
@@ -8146,6 +8374,12 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     if (this.turn.actionPoints < 1) return left('noActionPoints')
     if (zone?.zoneType !== 'urban' || zone.id !== player.zoneId)
       return left('zoneActionUnavailable')
+    const restricted = restrictedDebit(
+      player,
+      new Map([[zone.id, zone]]),
+      'actionPoints'
+    )
+    if (restricted) return left(restricted)
 
     this.spendActionPoint()
     this.replaceActor(index, { ...player, respawnZoneId: player.zoneId })
@@ -8208,6 +8442,12 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     // REQ-159: inventário e, cheio, o inventário extra.
     const withCard = this.addReward(player, card)
     if (!rewardsEnabled && withCard === null) return left('inventoryFull')
+    const restricted = restrictedDebit(
+      player,
+      new Map([[zone.id, zone]]),
+      'actionPoints'
+    )
+    if (restricted) return left(restricted)
     const found = this.searchReward(zone.zoneType, cardId)
     const origin = { type: 'rewardDeck', zoneType: zone.zoneType } as const
     if (found && withCard === null)

@@ -308,6 +308,7 @@ const statusSchema = z.strictObject({
         'untilStartOfNextTurn',
         'untilEndOfRound',
         'untilLeaveZone',
+        'whileInThisZone',
         'infinite',
         'untilPartyEnd',
         'untilKnockout',

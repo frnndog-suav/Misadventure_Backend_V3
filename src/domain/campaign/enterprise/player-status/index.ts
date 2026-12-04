@@ -14,6 +14,7 @@ type TStatusDuration = Extract<
       | 'untilEndOfRound'
       | 'forRounds'
       | 'untilLeaveZone'
+      | 'whileInThisZone'
       | 'infinite'
       | 'untilPartyEnd'
       | 'untilEventEnd'
@@ -73,6 +74,7 @@ export function statusAfterTurn(
       return remaining <= 0 ? null : { ...status, remaining }
     }
     case 'untilLeaveZone':
+    case 'whileInThisZone':
     case 'infinite':
     case 'untilPartyEnd':
     case 'untilEventEnd':

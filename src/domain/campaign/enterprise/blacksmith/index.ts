@@ -10,6 +10,7 @@ import {
   type TZoneCard,
 } from '@/domain/catalog/enterprise/value-objects/card'
 import type { TGameConfigValues } from '@/domain/lab/enterprise/value-objects/game-config/defaults'
+import type { TPaymentCostKind } from '@/domain/catalog/enterprise/value-objects/effect'
 
 import type { TPlayerState } from '../entities/party-member'
 import {
@@ -23,6 +24,7 @@ import {
 } from '../equipment-state'
 import type { TInventorySlot } from '../inventory'
 import type { TBlacksmithOperation, TEquipmentTarget } from '../party-action'
+import { paymentRestrictionsOf } from '../payment-restrictions'
 
 /**
  * Ir ao Ferreiro (README 12.2, 25; REQ-149, REQ-150, REQ-152; D-132, D-138).
@@ -311,6 +313,8 @@ type TPlanned =
       skipped: () => TBlacksmithOperationResult
       /** Nível desejado de um `refine`. */
       targetLevel?: number
+      consumesMaterials?: boolean
+      consumesRecipe?: boolean
     }
 
 function plan(
@@ -387,6 +391,7 @@ function plan(
       return {
         reason: null,
         targetLevel,
+        consumesMaterials: true,
         apply: (rng) => {
           work.gold -= cost
           work.inventory = consume(work.inventory, materials)
@@ -461,6 +466,7 @@ function plan(
       }
       return {
         reason: null,
+        consumesMaterials: materials.length > 0,
         apply: (rng) => {
           work.gold -= cost
           work.inventory = consume(work.inventory, materials)
@@ -538,6 +544,8 @@ function plan(
       }
       return {
         reason: null,
+        consumesMaterials: recipe.materials.length > 0,
+        consumesRecipe: recipe.consumed,
         apply: () => {
           work.gold -= recipe.gold
           const crafted = { cardId: equipment.id, quantity: 1 }
@@ -616,7 +624,11 @@ export function applyBlacksmithOperations(input: {
   rng: TRng
 }): Either<
   TBlacksmithRefusal,
-  { player: TPlayerState; result: TBlacksmithVisitResult }
+  {
+    player: TPlayerState
+    result: TBlacksmithVisitResult
+    debits: TPaymentCostKind[]
+  }
 > {
   const { config, cards, operations } = input
   const source = input.source ?? 'blacksmith'
@@ -647,6 +659,7 @@ export function applyBlacksmithOperations(input: {
   }
 
   const work = startWork(input.player)
+  const debits = new Set<TPaymentCostKind>()
   const results = operations.map((operation, i) => {
     const planned = plan(work, operation, context)
     if (
@@ -654,10 +667,15 @@ export function applyBlacksmithOperations(input: {
       planned.targetLevel !== checked[i].targetLevel
     )
       return checked[i].skipped()
-    return planned.apply(input.rng)
+    if (planned.consumesMaterials) debits.add('offerResources')
+    if (planned.consumesRecipe) debits.add('consumeSelf')
+    const result = planned.apply(input.rng)
+    if (result.gold < 0) debits.add('payGold')
+    return result
   })
 
   return right({
+    debits: [...debits],
     player: {
       ...work.player,
       inventory: work.inventory.map(({ slot }) => slot),
@@ -814,6 +832,10 @@ export function describeBlacksmith(input: {
   zone: TZoneCard
 }): TBlacksmithView | null {
   const { config, player, cards, zone } = input
+  const { costKinds } = paymentRestrictionsOf(player, cards)
+  const canPayGold = !costKinds.includes('payGold')
+  const canOfferResources = !costKinds.includes('offerResources')
+  const canConsumeRecipe = !costKinds.includes('consumeSelf')
   const smithy =
     zone.zoneActions.includes('visitBlacksmith') && zone.blacksmith
       ? zone.blacksmith
@@ -822,7 +844,11 @@ export function describeBlacksmith(input: {
   if (!smithy && !artificer) return null
   const d20Bonus = artificer ? config.artificerD20Bonus : 0
   const arcaneSmith = arcaneSmithActive(player)
-  const enchantments = smithy?.enchantments ?? []
+  const enchantments = (smithy?.enchantments ?? []).filter(
+    (entry) =>
+      (canPayGold || enchantCost(config, entry).gold === 0) &&
+      (canOfferResources || entry.materials.length === 0)
+  )
   const worn = EQUIPMENT_SLOTS.flatMap((slot) => {
     const cardId = player.equipment[slot]
     const card = cardId === null ? undefined : cards.get(cardId)
@@ -855,14 +881,20 @@ export function describeBlacksmith(input: {
   const serviceView = (source: TBlacksmithSource) => ({
     equipment: [...worn, ...carried].map(
       ({ target, card, state }): TServiceEquipment => {
-        const refineSteps = refineStepsOf(config, card, state, d20Bonus, source)
+        const refineSteps = canOfferResources
+          ? refineStepsOf(config, card, state, d20Bonus, source).filter(
+              ({ gold }) => canPayGold || gold === 0
+            )
+          : []
+        const repairGold = serviceRepairGold(config, state.refinement, source)
         return {
           target,
           cardId: card.id,
           state,
-          repair: state.broken
-            ? { gold: serviceRepairGold(config, state.refinement, source) }
-            : null,
+          repair:
+            state.broken && (canPayGold || repairGold === 0)
+              ? { gold: repairGold }
+              : null,
           refineSteps,
           enchantOptions:
             source === 'blacksmith'
@@ -895,7 +927,12 @@ export function describeBlacksmith(input: {
         materials,
         gold,
         consumed,
-        canCraft: hasMaterials(inventory, materials) && player.gold >= gold,
+        canCraft:
+          (canPayGold || gold === 0) &&
+          (canOfferResources || materials.length === 0) &&
+          (canConsumeRecipe || !consumed) &&
+          hasMaterials(inventory, materials) &&
+          player.gold >= gold,
       },
     ]
   })

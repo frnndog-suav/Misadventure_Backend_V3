@@ -198,3 +198,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 167 | T-185 (FE) | [Destino de missão no Editor](167-T-185-destino-de-missao-no-editor.md) | concluída |
 | 168 | T-188 (FE) | [Ambiente para revisão dos formulários do Editor](168-T-188-ambiente-formularios-editor.md) | ambiente verificado |
 | 169 | FEAT-11 / FEAT-37 | [Restrições de pagamento](169-FEAT-11-restricoes-de-pagamento.md) | acordo registrado |
+| 170 | T-194 (FE) | [Restrições de pagamento no backend](170-T-194-restricoes-de-pagamento.md) | implementado (BE) |

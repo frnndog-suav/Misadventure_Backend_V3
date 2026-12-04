@@ -36,9 +36,11 @@ export function availableActions(
   /** Os ids do inventário do membro que são boosters (REQ-144; `openBooster`). */
   boosterCardIds: ReadonlySet<string> = new Set(),
   canCompleteDimension = false,
-  canNegotiate = false
+  canNegotiate = false,
+  actionPointsAllowed = true
 ): TPartyActionType[] {
   const { turn } = party
+  const canSpendPoint = actionPointsAllowed && turn.actionPoints >= 1
   if (party.status === 'frozen') return []
   if (party.pendingTrade) {
     const id = memberId.toString()
@@ -101,12 +103,12 @@ export function availableActions(
   const actions: TPartyActionType[] = []
   if (
     member &&
-    turn.actionPoints >= 1 &&
+    canSpendPoint &&
     connectedZones(party.dimension.map, member.player.zoneId).length > 0
   ) {
     actions.push('move')
   }
-  if (turn.actionPoints >= 1) actions.push('recover')
+  if (canSpendPoint) actions.push('recover')
   if (canNegotiate) actions.push('negotiate')
   // Gratuita (K2, D-77): entra com qualquer quantidade de pontos.
   if (
@@ -121,18 +123,18 @@ export function availableActions(
   ) {
     actions.push('prepare')
   }
-  if (turn.actionPoints >= 1) actions.push('adjustDeck')
+  if (canSpendPoint) actions.push('adjustDeck')
   const questActionTypes = new Set(questChoices.map(({ type }) => type))
   if (questActionTypes.has('abandonQuest')) actions.push('abandonQuest')
   // Universal com Artífice ativo, em qualquer zona (REQ-153).
-  if (member && turn.actionPoints >= 1 && artificerActive(member.player))
+  if (member && canSpendPoint && artificerActive(member.player))
     actions.push('artificerWorkshop')
-  const startEvent = turn.actionPoints >= 1 && canStartEvent
+  const startEvent = canSpendPoint && canStartEvent
   if (startEvent && questChoices.length) actions.push('startEvent')
-  if (turn.actionPoints >= 1 && scavengeTargets.length > 0) {
+  if (canSpendPoint && scavengeTargets.length > 0) {
     actions.push('scavenge')
   }
-  if (turn.actionPoints >= 1 && zoneActions.includes('useVault')) {
+  if (canSpendPoint && zoneActions.includes('useVault')) {
     actions.push('useVault')
   }
   for (const type of [
@@ -142,22 +144,17 @@ export function availableActions(
     'takeTrialQuest',
   ] as const)
     if (questActionTypes.has(type)) actions.push(type)
-  if (turn.actionPoints >= 1 && zoneActions.includes('visitBlacksmith')) {
+  if (canSpendPoint && zoneActions.includes('visitBlacksmith')) {
     actions.push('visitBlacksmith')
   }
-  if (turn.actionPoints >= 1 && zoneActions.includes('visitMarket')) {
+  if (canSpendPoint && zoneActions.includes('visitMarket')) {
     actions.push('visitMarket')
   }
   if (questActionTypes.has('trainWithMentor')) actions.push('trainWithMentor')
-  if (
-    member &&
-    party.status === 'inSession' &&
-    turn.actionPoints >= 1 &&
-    inUrbanZone
-  )
+  if (member && party.status === 'inSession' && canSpendPoint && inUrbanZone)
     actions.push('saveRespawnPoint')
   if (startEvent && !questChoices.length) actions.push('startEvent')
-  if (canCompleteDimension) actions.push('completeDimension')
+  if (canSpendPoint && canCompleteDimension) actions.push('completeDimension')
   actions.push('endTurn')
   return actions
 }

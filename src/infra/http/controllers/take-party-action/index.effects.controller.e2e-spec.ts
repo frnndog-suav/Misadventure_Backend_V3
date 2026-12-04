@@ -288,7 +288,18 @@ describe('FEAT-11 — efeitos e status (e2e)', () => {
         cardId: AMULET,
         effectIndex: 2,
         source: 'equipment',
-        handPayment: { count: 1, text: 'Escolha 1 carta de Força.' },
+        handPayment: {
+          count: 1,
+          text: 'Escolha 1 carta de Força.',
+          choices: [
+            {
+              costIndex: 0,
+              count: 1,
+              text: 'Escolha 1 carta de Força.',
+              eligibleCardIds: [STRENGTH],
+            },
+          ],
+        },
       },
     ])
   })
@@ -656,6 +667,105 @@ describe('FEAT-11 — efeitos e status (e2e)', () => {
       .body as TPartyHttp
     expect(activated.turn.actionPoints).toBe(0)
     expect(player(activated).availableActions).toEqual(['endTurn'])
+  })
+
+  it.each([0, 3])(
+    'REQ-195 (FE): com %i PA, preserva save e destinos ao recusar saída da zona',
+    async (actionPoints) => {
+      const source = await publishConsumable(`payment-lock-${actionPoints}`, [
+        {
+          ...healingEffect,
+          text: 'Não pode pagar pontos de ação nesta zona.',
+          activation: [
+            {
+              kind: 'restrictPayment',
+              costKinds: ['actionPoints'],
+              attributes: [],
+            },
+          ],
+          duration: { kind: 'whileInThisZone' },
+          mark: 'debuff',
+        },
+      ])
+      const party = await startedParty()
+      for (let remaining = 3; remaining > actionPoints; remaining--) {
+        await act(party, { type: 'recover', option: 'drawToHand' }).expect(200)
+      }
+      await give(party, source)
+      await applied(party, source)
+      const before = await get(party)
+      const db = ctx.app.get<Database>(DRIZZLE)
+      const row = () =>
+        db.select().from(parties).where(eq(parties.id, party.id))
+      const saved = await row()
+      expect(player(before).paymentRestrictions).toEqual({
+        costKinds: ['actionPoints'],
+        attributes: [],
+      })
+      const destination = player(before).moveTargets[0]
+      expect(destination).toBeDefined()
+      expect(player(before).availableActions).not.toContain('move')
+      const response = await act(party, {
+        type: 'move',
+        zoneId: destination,
+      }).expect(409)
+      expect(response.body.error).toMatchObject({
+        code: 'ACTION_NOT_ALLOWED',
+        details: actionPoints
+          ? {
+              reason: 'paymentRestricted',
+              costKinds: ['actionPoints'],
+              attributes: [],
+            }
+          : { reason: 'noActionPoints' },
+      })
+      expect(await row()).toEqual(saved)
+      expect(await get(party)).toEqual(before)
+    }
+  )
+
+  it('REQ-195 (FE): expira só o bloqueio da zona depois de reabrir e sair', async () => {
+    const source = await publishConsumable('payment-lock-expiry', [
+      {
+        ...healingEffect,
+        activation: [
+          { kind: 'restrictPayment', costKinds: [], attributes: ['sanity'] },
+        ],
+        duration: { kind: 'whileInThisZone' },
+        mark: 'debuff',
+      },
+      {
+        ...healingEffect,
+        activation: [
+          {
+            kind: 'restrictPayment',
+            costKinds: ['payGold', 'spendVigor'],
+            attributes: ['dexterity'],
+          },
+        ],
+        duration: { kind: 'infinite' },
+        mark: 'debuff',
+      },
+    ])
+    const party = await startedParty()
+    await give(party, source, 2)
+    await applied(party, source)
+    await applied(party, source, 1)
+    expect(player(await get(party)).paymentRestrictions).toEqual({
+      costKinds: ['payGold', 'spendVigor'],
+      attributes: ['sanity', 'dexterity'],
+    })
+    const reopened = await get(party)
+    const destination = player(reopened).moveTargets[0]
+    expect(destination).toBeDefined()
+    const moved = await act(party, {
+      type: 'move',
+      zoneId: destination,
+    }).expect(200)
+    expect(player(moved.body).paymentRestrictions).toEqual({
+      costKinds: ['payGold', 'spendVigor'],
+      attributes: ['dexterity'],
+    })
   })
 
   it('REQ-107: grava save v9 com status em ordem e lê save v6 com lista vazia', async () => {

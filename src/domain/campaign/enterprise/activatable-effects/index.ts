@@ -21,9 +21,16 @@ import {
   type TPayment,
   type TPaymentRefusal,
 } from '../effect-payment'
-import { describeHandPayment } from '../effect-payment/hand-payment'
+import {
+  describeHandPayment,
+  matchingHands,
+} from '../effect-payment/hand-payment'
 import type { TPlayerState } from '../entities/party-member'
 import type { TActivateOperation } from '../party-action'
+import {
+  blockedCardAttributes,
+  paymentRestrictionsOf,
+} from '../payment-restrictions'
 import type { TPlayerStatus } from '../player-status'
 
 const ACTIVATIONS = [
@@ -43,6 +50,7 @@ const ACTIVATIONS = [
   'fleeTargetModifier',
   'diceResultModifier',
   'loseMount',
+  'restrictPayment',
 ] as const satisfies readonly TActivation['kind'][]
 
 function isEventRuleActivation(entry: TActivation): boolean {
@@ -60,6 +68,7 @@ const DURATIONS = [
   'untilEndOfRound',
   'forRounds',
   'untilLeaveZone',
+  'whileInThisZone',
   'infinite',
   'untilPartyEnd',
   'untilEventEnd',
@@ -123,13 +132,41 @@ export type TActivatableEffect = {
   cardId: string
   effectIndex: number
   source: TSource['source']
-  handPayment: ReturnType<typeof handPayment>
+  handPayment:
+    | (NonNullable<ReturnType<typeof handPayment>> & {
+        choices: {
+          costIndex: number
+          count: number
+          text: string
+          eligibleCardIds: string[]
+        }[]
+      })
+    | null
 }
 
 export function handPayment(effect: TEffect) {
   return describeHandPayment(
     effect.cost.filter((cost) => cost.kind === 'discardFromHand')
   )
+}
+
+function describeEffectPayment(
+  effect: TEffect,
+  hand: readonly string[],
+  catalog: ReadonlyMap<string, TCard>
+): TActivatableEffect['handPayment'] {
+  const summary = handPayment(effect)
+  if (!summary) return null
+  const choices = effect.cost.flatMap((cost, costIndex) => {
+    if (cost.kind !== 'discardFromHand' || cost.random) return []
+    const description = describeHandPayment([cost])
+    if (!description) return []
+    const eligibleCardIds = [...new Set(hand)].filter(
+      (id) => !matchingHands(cost, hand, catalog, id).next().done
+    )
+    return [{ costIndex, ...description, eligibleCardIds }]
+  })
+  return { ...summary, choices }
 }
 
 function resolveEffect(
@@ -169,7 +206,8 @@ function resolveEffect(
         ({ kind }) =>
           kind === 'modifierFlat' ||
           kind === 'modifierPercent' ||
-          kind === 'keepPeakOnKnockout'
+          kind === 'keepPeakOnKnockout' ||
+          kind === 'restrictPayment'
       ) ||
       activation.some(isEventRuleActivation)
     ) {
@@ -196,6 +234,10 @@ export function activatableEffects(
   phase?: TEventPhase
 ): TActivatableEffect[] {
   const catalog = new Map(cards.map((card) => [card.id, card]))
+  const { attributes } = paymentRestrictionsOf(player, catalog)
+  const hand = player.hand.filter(
+    (id) => blockedCardAttributes(id, catalog, attributes).length === 0
+  )
   const seen = new Set<string>()
   const available: TActivatableEffect[] = []
   const add = (cardId: string, kind: TSource['source']) => {
@@ -223,7 +265,7 @@ export function activatableEffects(
         cardId,
         effectIndex,
         source,
-        handPayment: handPayment(effect.value),
+        handPayment: describeEffectPayment(effect.value, hand, catalog),
       })
     }
   }

@@ -196,6 +196,10 @@ const AMOUNT: Rule = { ints: { amount: GE1 } }
 
 const ACTIVATIONS: Record<TActivationKind, Rule> = {
   forbidTrade: NONE,
+  restrictPayment: {
+    lists: { costKinds: [0], attributes: [0] },
+    anyOf: ['costKinds', 'attributes'],
+  },
   gainGold: AMOUNT,
   loseGold: AMOUNT,
   heal: AMOUNT,
@@ -620,6 +624,48 @@ export function checkEffects(card: TEffectSource, report: TEffectReport): void {
       })
     }
 
+    const restrictsPayment =
+      Array.isArray(activation) &&
+      activation.some(
+        (entry) => isRec(entry) && entry.kind === 'restrictPayment'
+      )
+    if (restrictsPayment) {
+      const duration = isRec(draft.duration) ? draft.duration.kind : undefined
+      const trigger = isRec(draft.trigger) ? draft.trigger.kind : undefined
+      const activatedSource = ['item', 'equipment', 'mount'].includes(card.type)
+      if (draft.trigger === null && card.type === 'zone') {
+        if (cost.length) report(`${path}.cost`, 'unknownEffectKind')
+        if (duration !== 'whileInThisZone')
+          report(`${path}.duration`, 'unknownEffectKind')
+      } else {
+        if (draft.trigger === null) {
+          if (!activatedSource || cost.length === 0)
+            report(`${path}.cost`, 'unknownEffectKind')
+        } else if (
+          (!activatedSource && !zoneLike) ||
+          typeof trigger !== 'string' ||
+          !COMBAT_TRIGGERS.has(trigger)
+        ) {
+          report(`${path}.trigger`, 'unknownEffectKind')
+        }
+        if (
+          typeof duration !== 'string' ||
+          ['immediate', 'whileSourceActive'].includes(duration) ||
+          !(
+            COMBAT_DURATIONS.has(duration) ||
+            EVENT_DURATIONS.includes(duration) ||
+            [
+              'untilEventEnd',
+              'untilEventPhaseEnd',
+              'untilKnockout',
+              'whileInThisZone',
+            ].includes(duration)
+          )
+        )
+          report(`${path}.duration`, 'unknownEffectKind')
+      }
+    }
+
     checkNode(draft.duration, DURATIONS, `${path}.duration`, report)
 
     // README 13.6: instantâneo não marca; com duração, buff ou debuff.
@@ -642,6 +688,7 @@ export function checkEffects(card: TEffectSource, report: TEffectReport): void {
 
 /** Variantes de FEAT-11 executáveis fora de combate e durações do encontro. */
 const EVENT_ACTIVATIONS = [
+  'restrictPayment',
   'gainGold',
   'loseGold',
   'heal',
@@ -662,6 +709,7 @@ const EVENT_DURATIONS = [
   'untilEndOfRound',
   'forRounds',
   'untilLeaveZone',
+  'whileInThisZone',
   'infinite',
   'untilPartyEnd',
 ]
@@ -792,6 +840,53 @@ export function checkEnemyAbilityExecution(
   })
 }
 
+export function checkAbilityPaymentRestrictions(
+  ability: TExecutableAbility,
+  path: string,
+  report: TEffectReport
+): void {
+  ability.effects.forEach((effect, index) => {
+    const field = `${path}.effects[${index}]`
+    const restrictions = effect.activation.flatMap(
+      (activation, activationIndex) =>
+        activation.kind === 'restrictPayment'
+          ? [{ activation, activationIndex }]
+          : []
+    )
+    if (!restrictions.length) return
+    for (const { activation, activationIndex } of restrictions) {
+      checkNode(
+        activation,
+        ACTIVATIONS,
+        `${field}.activation[${activationIndex}]`,
+        report
+      )
+    }
+    const inherited = ability.form === 'continuous' && ability.duration !== null
+    const duration = inherited ? ability.duration?.kind : effect.duration.kind
+    if (
+      !duration ||
+      duration === 'immediate' ||
+      duration === 'whileSourceActive' ||
+      (!COMBAT_DURATIONS.has(duration) &&
+        duration !== 'whileInThisZone' &&
+        duration !== 'untilKnockout')
+    )
+      report(
+        inherited ? `${path}.duration` : `${field}.duration`,
+        'unknownEffectKind'
+      )
+    if (effect.mark === null) report(`${field}.mark`, 'markRequired')
+    if (ability.target !== 'self' && ability.target !== 'ally')
+      report(`${path}.target`, 'unknownEffectKind')
+    if (
+      (ability.form === 'passive' && !effect.trigger) ||
+      (effect.trigger && !COMBAT_TRIGGERS.has(effect.trigger.kind))
+    )
+      report(`${field}.trigger`, 'unknownEffectKind')
+  })
+}
+
 export function checkEventOutcomeEffect(
   effect: {
     readonly text: string
@@ -808,7 +903,14 @@ export function checkEventOutcomeEffect(
     const field = `${path}.activation[${index}]`
     if (!EVENT_ACTIVATIONS.includes(activation.kind))
       report(field, 'unknownEffectKind')
-    else checkNode(activation, ACTIVATIONS, field, report)
+    else {
+      checkNode(activation, ACTIVATIONS, field, report)
+      if (
+        activation.kind === 'restrictPayment' &&
+        effect.duration.kind === 'immediate'
+      )
+        report(`${path}.duration`, 'unknownEffectKind')
+    }
   })
   const kind = effect.duration.kind
   if (EVENT_DURATIONS.includes(kind)) {

@@ -35,6 +35,61 @@ function usedRngParty() {
 }
 
 describe('DrizzlePartyMapper', () => {
+  it.each([3, 0])(
+    'REQ-195 (FE): restaura bloqueio da zona com %i PA e preserva o mapa e o save',
+    (actionPoints) => {
+      const player = makePlayerState({
+        statuses: [
+          {
+            statusId: 'movement-lock',
+            sourceCardId: 'fixture.payment-lock',
+            effectIndex: 0,
+            text: 'PA bloqueados nesta zona.',
+            mark: 'debuff',
+            activation: [
+              {
+                kind: 'restrictPayment',
+                costKinds: ['actionPoints'],
+                attributes: [],
+              },
+            ],
+            duration: { kind: 'whileInThisZone' },
+            remaining: null,
+          },
+        ],
+      })
+      const member = PartyMember.create(
+        { kind: 'human', characterName: 'Lia', player },
+        new UniqueEntityID('member-1')
+      )
+      const original = makeParty({
+        status: 'inSession',
+        members: [member],
+        turn: { round: 1, memberId: member.id, actionPoints },
+      })
+      const row = DrizzlePartyMapper.toDrizzle(original)
+      const restored = DrizzlePartyMapper.toDomain(row)
+      const view = PartyPresenter.toHTTP(restored, new Map()).members[0].player
+      expect(view.paymentRestrictions).toEqual({
+        costKinds: ['actionPoints'],
+        attributes: [],
+      })
+      expect(view.moveTargets).toContain('fixture.old-mine')
+      expect(view.availableActions).not.toContain('move')
+      expect(restored.move('fixture.old-mine', restored.savedAt).value).toEqual(
+        actionPoints
+          ? {
+              reason: 'paymentRestricted',
+              costKinds: ['actionPoints'],
+              attributes: [],
+            }
+          : 'noActionPoints'
+      )
+      expect(DrizzlePartyMapper.toDrizzle(restored)).toEqual(row)
+      expect(restored.pullDomainEvents()).toEqual([])
+    }
+  )
+
   it('REQ-192 / REQ-195: projeta equipamentos e recupera oferta, vez e RNG do save', () => {
     const zone = makeZoneCard({ id: 'fixture.gray-harbor' })
     const equipment = makeEquipmentCard()

@@ -38,9 +38,9 @@ const gear = (effect: Partial<TEffect>) =>
 const unknown = <T>(value: unknown) => value as T
 
 describe('REQ-98: catálogo de variações (D-96, D-97)', () => {
-  it('REQ-98: as quatro uniões cobrem as 174 variações do catálogo validado', () => {
+  it('REQ-98: as quatro uniões cobrem as 175 variações do catálogo validado', () => {
     expect(Object.values(EFFECT_KINDS).map((kinds) => kinds.length)).toEqual([
-      46, 11, 58, 59,
+      46, 11, 59, 59,
     ])
   })
 
@@ -52,6 +52,46 @@ describe('REQ-98: catálogo de variações (D-96, D-97)', () => {
 })
 
 describe('REQ-99: regras do efeito', () => {
+  it('REQ-195 (FE): valida as listas e a forma obrigatória do efeito de zona', () => {
+    const restriction = {
+      kind: 'restrictPayment',
+      costKinds: ['actionPoints'],
+      attributes: [],
+    } as const
+    const effect = makeZoneEffect({
+      trigger: null,
+      cost: [],
+      activation: [restriction],
+      duration: { kind: 'whileInThisZone' },
+    })
+    expect(problems(makeZoneCard({ effects: [effect] }))).toEqual([])
+    expect(
+      problems(
+        makeZoneCard({
+          effects: [
+            {
+              ...effect,
+              activation: [
+                { ...restriction, costKinds: ['actionPoints', 'actionPoints'] },
+              ],
+            },
+          ],
+        })
+      )
+    ).toContainEqual(['effects[0].activation[0].costKinds', 'duplicateValue'])
+    expect(
+      problems(
+        makeZoneCard({
+          effects: [
+            {
+              ...effect,
+              duration: { kind: 'immediate' },
+            },
+          ],
+        })
+      )
+    ).toContainEqual(['effects[0].duration', 'unknownEffectKind'])
+  })
   it('REQ-99: efeito válido de cada tipo de carta não gera problema', () => {
     expect(problems(potion({}))).toEqual([])
     expect(problems(gear({}))).toEqual([])

@@ -337,6 +337,17 @@ const changesPercent = z.array(
 /** README 13.3 e 13.6. */
 export const activationSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('forbidTrade') }),
+  z.strictObject({
+    kind: z.literal('restrictPayment'),
+    costKinds: z.array(
+      z.enum([
+        ...costSchema.options.map((schema) => schema.shape.kind.value),
+        'attributes',
+        'actionPoints',
+      ] as const)
+    ),
+    attributes: z.array(attribute),
+  }),
   z.strictObject({ kind: z.literal('gainGold'), amount: z.number() }),
   z.strictObject({ kind: z.literal('loseGold'), amount: z.number() }),
   // REQ-163: perde a montaria em uso (alvo: o próprio jogador).

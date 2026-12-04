@@ -14,6 +14,11 @@ import { effectiveModifiers } from '../effective-modifiers'
 import type { TPlayerState } from '../entities/party-member'
 import { mountCardOf } from '../mount'
 import type { TEventPayment } from '../party-action'
+import {
+  blockedCardAttributes,
+  paymentRestrictionsOf,
+  type TPaymentRestricted,
+} from '../payment-restrictions'
 import { shuffle } from '../shuffle'
 
 export type TExecutableEvent = Omit<
@@ -95,6 +100,7 @@ export type TMinimumCheck = {
   actual: number
 }
 export type TEventRefusal =
+  | TPaymentRestricted
   | 'eventDeckEmpty'
   | 'staleEncounter'
   | 'wrongEventPhase'
@@ -233,11 +239,64 @@ export function resourceMatches(card: TCard, filter: string): boolean {
     : card.slot === filter
 }
 
+function fixedPaymentCards(
+  requirement: TRandomEventRequirement,
+  player: TPlayerState
+): readonly string[] {
+  if (requirement.kind === 'discardWholeHand') return player.hand
+  if (requirement.kind === 'discardHandDownTo')
+    return player.hand.slice(
+      0,
+      Math.max(0, player.hand.length - requirement.leave)
+    )
+  if (requirement.kind !== 'manipulateAttributeCards') return []
+  switch (requirement.mode) {
+    case 'handToTop':
+    case 'handToBottom':
+      return []
+    case 'reshuffleHand':
+      return player.hand.slice(0, requirement.count)
+    case 'reshuffleDiscard':
+      return player.discard.slice(0, requirement.count)
+    case 'millTop':
+      return player.deck.slice(0, requirement.count)
+    case 'millBottom':
+      return player.deck.slice(-requirement.count)
+  }
+}
+
+function discardCandidates(
+  requirement: Extract<TRandomEventRequirement, { kind: 'discardFromHand' }>,
+  spent: readonly THandCopy[],
+  hand: readonly THandCopy[],
+  cards: TCards,
+  blocked: readonly TAttribute[]
+): THandCopy[] {
+  return hand.filter(
+    (copy) =>
+      blockedCardAttributes(copy.cardId, cards, blocked).length === 0 &&
+      matchesDiscard(requirement, [...spent, copy], cards)
+  )
+}
+
 export function requirementProgress(
   encounter: TEventEncounter,
   player: TPlayerState,
   cards: TCards
 ): TRequirementProgress[] {
+  return describeRequirements(encounter, player, cards, true)
+}
+
+function describeRequirements(
+  encounter: TEventEncounter,
+  player: TPlayerState,
+  cards: TCards,
+  restrict: boolean
+): TRequirementProgress[] {
+  const restrictions = restrict ? paymentRestrictionsOf(player, cards) : null
+  const allowed = ({ cardId }: THandCopy) =>
+    !restrictions ||
+    blockedCardAttributes(cardId, cards, restrictions.attributes).length === 0
   return (encounter.card?.requirements ?? []).map((requirement) => {
     const receipts = encounter.payments.filter(
       ({ requirementId }) => requirementId === requirement.id
@@ -272,6 +331,7 @@ export function requirementProgress(
         result.status =
           due(remaining) === 0 ? 'paid' : spent.length ? 'partial' : 'unpaid'
         result.eligibleHandCopyIds = hand
+          .filter(allowed)
           .filter(
             (copy) =>
               due(attributeBalance(remaining, symbols(copy.cardId, cards))) <
@@ -286,8 +346,12 @@ export function requirementProgress(
         const remaining =
           requirement.requirements.reduce((sum, part) => sum + part.count, 0) -
           spent.length
-        const eligible = hand.filter((copy) =>
-          matchesDiscard(requirement, [...spent, copy], cards)
+        const eligible = discardCandidates(
+          requirement,
+          spent,
+          hand,
+          cards,
+          restrictions?.attributes ?? []
         )
         result.remaining = { copies: remaining }
         result.status =
@@ -364,12 +428,31 @@ export function requirementProgress(
               : player.deck
         result.handCardSelection = selection ? 'choose' : null
         result.eligibleHandCopyIds = selection
-          ? hand.map(({ copyId }) => copyId)
+          ? hand.filter(allowed).map(({ copyId }) => copyId)
           : []
         result.payable =
-          source.length >= (requirement.minimum ?? requirement.count)
+          source.length >= (requirement.minimum ?? requirement.count) &&
+          (!selection ||
+            result.eligibleHandCopyIds.length >=
+              Math.min(hand.length, requirement.count))
         break
       }
+    }
+    if (
+      restrictions &&
+      requirement.kind !== 'minimum' &&
+      ((result.amountDue !== 0 &&
+        restrictions.costKinds.includes(requirement.kind)) ||
+        fixedPaymentCards(requirement, player).some(
+          (cardId) =>
+            blockedCardAttributes(cardId, cards, restrictions.attributes)
+              .length > 0
+        ))
+    ) {
+      result.payable = false
+      result.eligibleHandCopyIds = []
+      result.eligibleEquipmentSlots = []
+      result.eligibleResourceCardIds = []
     }
     return result.status === 'paid' ? { ...result, payable: false } : result
   })
@@ -408,14 +491,108 @@ export function eventPayment(
   payment: TEventPayment | undefined,
   player: TPlayerState,
   cards: TCards,
-  rng: SeededRng
+  rng: SeededRng,
+  validateUnrestricted?: (
+    changed: TPlayerState,
+    receipt: TEventReceipt
+  ) => TEventRefusal | null
+): Either<TEventRefusal, { player: TPlayerState; receipt: TEventReceipt }> {
+  const restrictions = paymentRestrictionsOf(player, cards)
+  if (
+    restrictions.costKinds.length === 0 &&
+    restrictions.attributes.length === 0
+  )
+    return payRequirement(
+      encounter,
+      requirementId,
+      payment,
+      player,
+      cards,
+      rng,
+      false
+    )
+
+  const original = payRequirement(
+    encounter,
+    requirementId,
+    payment,
+    player,
+    cards,
+    SeededRng.fromState(rng.state()),
+    false
+  )
+  if (original.isLeft()) return original
+  const requirement = encounter.card!.requirements.find(
+    ({ id }) => id === requirementId
+  )!
+  if (requirement.kind === 'minimum') return original
+  const { receipt } = original.value
+  const costKinds =
+    restrictions.costKinds.includes(requirement.kind) &&
+    receipt.gold !== 0 &&
+    receipt.vigor !== 0 &&
+    receipt.health !== 0
+      ? [requirement.kind]
+      : []
+  const allowedRandom =
+    requirement.kind === 'discardFromHand' &&
+    requirement.random &&
+    discardCandidates(
+      requirement,
+      encounter.payments
+        .filter((entry) => entry.requirementId === requirementId)
+        .flatMap((entry) => entry.handCards ?? []),
+      handCopiesOf(player),
+      cards,
+      restrictions.attributes
+    ).length > 0
+  const attributes = allowedRandom
+    ? []
+    : [
+        ...(receipt.handCards ?? []).map(({ cardId }) => cardId),
+        ...(receipt.movedAttributeCards ?? []).map(({ cardId }) => cardId),
+        ...fixedPaymentCards(requirement, player),
+      ].flatMap((id) =>
+        blockedCardAttributes(id, cards, restrictions.attributes)
+      )
+  if (costKinds.length || attributes.length) {
+    const refusal = validateUnrestricted?.(original.value.player, receipt)
+    if (refusal) return left(refusal)
+    return left({
+      reason: 'paymentRestricted',
+      costKinds,
+      attributes: [...new Set(attributes)],
+    })
+  }
+  return payRequirement(
+    encounter,
+    requirementId,
+    payment,
+    player,
+    cards,
+    rng,
+    true
+  )
+}
+
+function payRequirement(
+  encounter: TEventEncounter,
+  requirementId: string,
+  payment: TEventPayment | undefined,
+  player: TPlayerState,
+  cards: TCards,
+  rng: SeededRng,
+  restrict: boolean
 ): Either<TEventRefusal, { player: TPlayerState; receipt: TEventReceipt }> {
   const requirement = encounter.card?.requirements.find(
     ({ id }) => id === requirementId
   )
-  const progress = requirementProgress(encounter, player, cards).find(
-    (entry) => entry.requirementId === requirementId
-  )
+  const progress = describeRequirements(
+    encounter,
+    player,
+    cards,
+    restrict
+  ).find((entry) => entry.requirementId === requirementId)
   if (!requirement || !progress || requirement.kind === 'minimum')
     return left('requirementNotPayable')
   if (progress.status === 'paid') return left('requirementPaid')
@@ -462,8 +639,15 @@ export function eventPayment(
         const spent = encounter.payments
           .filter((entry) => entry.requirementId === requirementId)
           .flatMap((entry) => entry.handCards ?? [])
-        const eligible = hand.filter((copy) =>
-          matchesDiscard(requirement, [...spent, copy], cards)
+        const attributes = restrict
+          ? paymentRestrictionsOf(player, cards).attributes
+          : []
+        const eligible = discardCandidates(
+          requirement,
+          spent,
+          hand,
+          cards,
+          attributes
         )
         return eligible.length
           ? discard([eligible[rng.nextInt(0, eligible.length - 1)]])
