@@ -195,3 +195,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 164 | T-158 | [Disponibilidade e posse na build](164-T-158-disponibilidade-e-posse-na-build.md) | concluída |
 | 165 | T-159 | [Boosters de atributos](165-T-159-boosters-de-atributos.md) | concluída |
 | 166 | T-160 | [Verificação real e entrega para a T-182](166-T-160-verificacao-e-entrega.md) | concluída |
+| 167 | T-185 (FE) | [Destino de missão no Editor](167-T-185-destino-de-missao-no-editor.md) | concluída |
