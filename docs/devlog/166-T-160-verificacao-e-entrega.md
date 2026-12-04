@@ -51,4 +51,10 @@ node docs/devlog/fixtures/t-160/scenarios.mjs restore
 
 Para reproduzir do zero, inicie a API com outra cópia descartável de `test/fixtures/content` e nginx montado em seus `assets`. Use o mesmo bloco com o novo `T160_CONTENT` e o modo `setup` para gerar conteúdo, IDs e manifesto. Reinicie a API com essa cópia para carregar as cartas legadas do disco e execute o modo `verify`. Esse modo restaura os saves antes e depois da bateria.
 
-Arquivos da etapa: preparador e roteiro, índice do devlog, SPEC-BACKEND, CONTRATO, ROADMAP, constante de versão do contrato e E2E do health. A FEAT-38 está `implementado (BE)` e aguarda o retorno da T-182. Mantenha API, PostgreSQL e nginx disponíveis durante a validação.
+Arquivos da entrega: preparador e roteiro, índice do devlog, SPEC-BACKEND, CONTRATO, ROADMAP, constante de versão do contrato e E2E do health.
+
+## Retorno da T-182
+
+Em 2026-12-03, o frontend confirmou no devlog 229 a aprovação dos cenários do CONTRATO v1.57 §3.38 nos oito saves deste roteiro. A rodada usou a API real em `http://localhost:3333`, com MSW desligado e `GET /health` retornando `contractVersion: "1.57"`. No Editor, o bloqueio da URL do PNG exibiu a arte genérica na básica exclusiva e preservou a classificação e o vínculo.
+
+A FEAT-38 foi fechada sem pendências de validação. O CONTRATO v1.58 e o ROADMAP v1.50 registram o fechamento documental. Para repetir a bateria, restaure os saves de teste conforme o roteiro acima.

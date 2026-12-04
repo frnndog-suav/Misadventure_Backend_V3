@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.57 · **Data:** 2026-12-03
+> **Versão do contrato:** 1.58 · **Data:** 2026-12-03
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -4674,7 +4674,7 @@ Cenários da FEAT-37:
 - Lote com coleção existente e export v2 válido com imagem inédita recusa a primeira e aceita o segundo na prévia sem criar a imagem. Na gravação entra somente a segunda coleção com sua imagem. Se uma carta do export for inválida, recusar a coleção inteira e apontar o caminho da carta.
 - Cenários adicionais: (1) importação de um hash conhecido preserva o apelido e atualiza os nomes vinculados; (2) lote de coleções com 501 posições de carta retorna `400 CONTENT_INVALID` em ambas as rotas, mesmo se parte dos itens for inválida; (3) uma referência só disponível numa posição futura é recusada, e um item anterior aceito na prévia que falhe ao gravar deixa de satisfazer a referência na gravação. Uma unidade independente posterior ainda é importada.
 
-### 3.38 FEAT-38 — Cartas de atributo e edição de build — `implementado (BE)`
+### 3.38 FEAT-38 — Cartas de atributo e edição de build — `validado`
 
 Base: README §4.3, §4.4 e §24.3. A tabela resume os comportamentos. Os itens abaixo detalham os formatos e cenários acordados. Os formatos vigentes continuam nas seções já acordadas.
 
@@ -4889,3 +4889,4 @@ Base: README §4.3, §4.4 e §24.3. A tabela resume os comportamentos. Os itens 
 | 1.55 | 2026-12-03 | FE | Revisão do backend aprovada pelo autor, incluindo pré-pronto, decks guardados e estoque legado. Aguarda confirmação da §3.38 pelo backend. |
 | 1.56 | 2026-12-03 | BE | FEAT-38 `acordado` na §3.38 com os formatos e cenários da v1.55. T-180 e T-181 liberadas. T-182 aguarda implementação e dados de teste do backend. |
 | 1.57 | 2026-12-03 | BE | FEAT-38 `implementado (BE)`. REQ-219 a REQ-224 verificados na API real com laboratório. Dados de teste e restauração para a T-182 no devlog 166. |
+| 1.58 | 2026-12-03 | BE | FEAT-38 `validado`. T-182 aprovada nos oito saves contra a API real, com MSW desligado e `contractVersion: "1.57"`. Registro no devlog 229 do frontend e retorno no devlog 166 do backend. |
