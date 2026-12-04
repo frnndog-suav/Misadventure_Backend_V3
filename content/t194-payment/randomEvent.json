@@ -1,0 +1,127 @@
+[
+  {
+    "id": "t194-payment.random-parts",
+    "title": "random-parts",
+    "flavorText": null,
+    "requirements": [
+      {
+        "kind": "discardFromHand",
+        "requirements": [
+          {
+            "attribute": "strength",
+            "count": 2
+          }
+        ],
+        "excludeAttributes": [],
+        "constraint": "none",
+        "random": true,
+        "id": "random-parts",
+        "text": "Descarte em partes."
+      }
+    ],
+    "goodOutcome": {
+      "text": "Êxito",
+      "steps": []
+    },
+    "badOutcome": {
+      "text": "Revés",
+      "steps": []
+    },
+    "escapeThreshold": 10,
+    "noEscape": false
+  },
+  {
+    "id": "t194-payment.two-requirements",
+    "title": "two-requirements",
+    "flavorText": null,
+    "requirements": [
+      {
+        "id": "symbols",
+        "text": "Pague uma Força.",
+        "kind": "attributes",
+        "specific": {
+          "strength": 1
+        },
+        "any": 0
+      },
+      {
+        "kind": "discardFromHand",
+        "requirements": [
+          {
+            "attribute": "any",
+            "count": 1
+          }
+        ],
+        "excludeAttributes": [],
+        "constraint": "none",
+        "random": false,
+        "id": "discard",
+        "text": "Descarte uma cópia."
+      }
+    ],
+    "goodOutcome": {
+      "text": "Êxito",
+      "steps": []
+    },
+    "badOutcome": {
+      "text": "Revés",
+      "steps": []
+    },
+    "escapeThreshold": 10,
+    "noEscape": false
+  },
+  {
+    "id": "t194-payment.union-discard",
+    "title": "union-discard",
+    "flavorText": null,
+    "requirements": [
+      {
+        "kind": "discardFromHand",
+        "requirements": [
+          {
+            "attribute": "any",
+            "count": 1
+          }
+        ],
+        "excludeAttributes": [],
+        "constraint": "none",
+        "random": false,
+        "id": "discard",
+        "text": "Descarte uma cópia."
+      }
+    ],
+    "goodOutcome": {
+      "text": "Êxito",
+      "steps": []
+    },
+    "badOutcome": {
+      "text": "Revés",
+      "steps": []
+    },
+    "escapeThreshold": 10,
+    "noEscape": false
+  },
+  {
+    "id": "t194-payment.whole-hand",
+    "title": "whole-hand",
+    "flavorText": null,
+    "requirements": [
+      {
+        "kind": "discardWholeHand",
+        "minimum": 1,
+        "id": "whole",
+        "text": "Descarte a mão inteira."
+      }
+    ],
+    "goodOutcome": {
+      "text": "Êxito",
+      "steps": []
+    },
+    "badOutcome": {
+      "text": "Revés",
+      "steps": []
+    },
+    "escapeThreshold": 10,
+    "noEscape": false
+  }
+]

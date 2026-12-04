@@ -1,0 +1,26 @@
+[
+  {
+    "id": "t194-payment.forca-sanidade",
+    "artAssetId": "b78a28269a30bb868511ae366143b5b3e44ca9cdcdf49567b1e2702681f806c1.png",
+    "name": "forca-sanidade",
+    "flavorText": null,
+    "rarity": "uncommon",
+    "attributeKind": "synergy",
+    "attributeArt": "exclusive",
+    "attributes": ["strength", "sanity"],
+    "effects": [],
+    "priceMultiplier": 1
+  },
+  {
+    "id": "t194-payment.sanidade-destreza",
+    "artAssetId": "b78a28269a30bb868511ae366143b5b3e44ca9cdcdf49567b1e2702681f806c1.png",
+    "name": "sanidade-destreza",
+    "flavorText": null,
+    "rarity": "uncommon",
+    "attributeKind": "synergy",
+    "attributeArt": "exclusive",
+    "attributes": ["sanity", "dexterity"],
+    "effects": [],
+    "priceMultiplier": 1
+  }
+]

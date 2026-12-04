@@ -1,0 +1,156 @@
+[
+  {
+    "id": "t194-payment.choices",
+    "name": "choices",
+    "flavorText": null,
+    "rarity": "uncommon",
+    "itemCategory": "consumable",
+    "completionItem": false,
+    "tags": [],
+    "effects": [
+      {
+        "text": "Teste T-194",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "discardFromHand",
+            "requirements": [
+              {
+                "attribute": "strength",
+                "count": 1
+              }
+            ],
+            "excludeAttributes": [],
+            "constraint": "none",
+            "random": false
+          },
+          {
+            "kind": "payGold",
+            "amount": 1
+          },
+          {
+            "kind": "discardFromHand",
+            "requirements": [
+              {
+                "attribute": "dexterity",
+                "count": 1
+              }
+            ],
+            "excludeAttributes": [],
+            "constraint": "none",
+            "random": false
+          },
+          {
+            "kind": "consumeSelf"
+          }
+        ],
+        "activation": [
+          {
+            "kind": "gainGold",
+            "amount": 1
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
+        "mark": null
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": null,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null
+  },
+  {
+    "id": "t194-payment.random-two",
+    "name": "random-two",
+    "flavorText": null,
+    "rarity": "uncommon",
+    "itemCategory": "consumable",
+    "completionItem": false,
+    "tags": [],
+    "effects": [
+      {
+        "text": "Teste T-194",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "discardFromHand",
+            "requirements": [
+              {
+                "attribute": "strength",
+                "count": 2
+              }
+            ],
+            "excludeAttributes": [],
+            "constraint": "none",
+            "random": true
+          },
+          {
+            "kind": "consumeSelf"
+          }
+        ],
+        "activation": [
+          {
+            "kind": "gainGold",
+            "amount": 1
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
+        "mark": null
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": null,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null
+  },
+  {
+    "id": "t194-payment.respawn",
+    "name": "respawn",
+    "flavorText": null,
+    "rarity": "uncommon",
+    "itemCategory": "consumable",
+    "completionItem": false,
+    "tags": [],
+    "effects": [
+      {
+        "text": "Teste T-194",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "consumeSelf"
+          }
+        ],
+        "activation": [
+          {
+            "kind": "loseLife",
+            "amount": 999
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
+        "mark": null
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": null,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null
+  }
+]
