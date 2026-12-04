@@ -76,3 +76,15 @@ As recusas verificadas no backend preservaram a linha inteira dos saves, inclusi
 - **Persistência** — as recusas preservaram os dados retornados pelos GETs, inclusive `savedAt`. Oito saves descartáveis avançaram nas ações aceitas.
 - **Situação** — fluxo em partida validado. A autoria de restrições no Editor continua pendente na T-194. O aditivo permanece em `implementado (BE)` até o retorno dessa validação.
 - **Arquivo** — este devlog.
+
+## Retorno da validação de autoria e encerramento
+
+- **Data** — 2026-12-04
+- **Horas** — a preencher pelo autor
+- **Referência** — seção “Autoria no Editor” do devlog 239 do frontend, T-194 e REQ-195 do frontend.
+- **Ambiente** — Chromium com MSW desligado e API real em `http://localhost:3333`. O `GET /health` confirmou a versão implementada 1.62.
+- **Autoria** — criação (201), edição (200) e reabertura preservaram os filtros selecionados e `whileInThisZone`. O catálogo publicado e o JSON exportado refletiram a edição. A prévia aceitou zona com uma ou ambas as listas preenchidas, montaria com custo executável e a coleção exportada.
+- **Caso de borda** — a prévia recusou listas ausentes, ambas vazias, duplicatas e valores desconhecidos. Também recusou combinações incompatíveis de custo, gatilho e duração. O Editor exibiu os caminhos retornados pela API, inclusive o campo de duração da carta na prévia da coleção. As prévias ficaram sem gravação e a coleção descartável foi removida com HTTP 204.
+- **Verificações do frontend** — 574 testes automatizados, três testes de navegador com MSW, typecheck, ESLint e Prettier passaram, conforme devlog 239.
+- **Situação** — autoria e fluxo em partida validados. T-194 concluída e aditivo FEAT-11 / FEAT-37 marcado como `validado` no CONTRATO v1.63. A versão implementada e exercitada na API é 1.62. Resta sincronizar a cópia integral do contrato no frontend. O Momento 3 permanece bloqueado conforme ROADMAP §3.
+- **Arquivos** — `docs/CONTRATO.md`, `docs/devlog/README.md` e este devlog.
