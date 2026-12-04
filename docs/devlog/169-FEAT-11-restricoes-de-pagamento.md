@@ -19,6 +19,11 @@
 
 ## Retomada
 
-Aguardar confirmação do frontend sobre a v1.59 antes de planejar a implementação no backend e liberar a T-194.
+## Revisão após o parecer do frontend — CONTRATO v1.60
 
-Commit sugerido — `docs/propose payment restrictions (fe t-194)`
+- `docs/CONTRATO.md` passou à v1.60 e mantém o aditivo como `proposto (BE)`. A revisão especifica a projeção de deslocamento, a precedência com zero PA, a expiração em saída gratuita, as instruções por custo em Preparar, o sorteio insuficiente após o filtro e os identificadores de requisitos de evento e missão.
+- A proposta atribui à revisão de conteúdo a garantia de uma saída sem PA quando o bloqueio só expira na saída. Em Preparar, preserva a instrução geral e acrescenta `text` a cada escolha manual.
+- Verificação documental com `git diff --check`. Os cenários estão no aditivo, incluindo uma única cópia compartilhada entre dois custos e um sorteio que já falharia antes do filtro. A execução contra a API depende do acordo e da implementação.
+- Levar a cópia integral da v1.60 ao frontend. Aguardar o acordo antes de planejar a implementação no backend e liberar a T-194. As T-189 a T-193 podem seguir com o contrato vigente e MSW.
+
+Commit sugerido — `docs/revise payment restrictions (fe t-194)`

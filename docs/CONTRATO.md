@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.59 · **Data:** 2026-12-04
+> **Versão do contrato:** 1.60 · **Data:** 2026-12-04
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -4695,7 +4695,7 @@ Base: README §4.3, §4.4 e §24.3. A tabela resume os comportamentos. Os itens 
 
 ### Complemento FEAT-11 / FEAT-37 — Restrições de pagamento — `proposto (BE)`
 
-Aditivo para o REQ-195 e a T-194 do frontend. Esta seção tem situação própria.
+Aditivo para o REQ-195 e a T-194 do frontend. Esta seção tem situação própria. As T-189 a T-193 do frontend podem seguir com o contrato vigente e MSW.
 
 **Autoria.** Acrescentar à união `Activation`:
 
@@ -4712,7 +4712,8 @@ As duas listas são obrigatórias e sem duplicatas. Pelo menos uma contém um va
 
 | Débito | Identificador |
 |---|---|
-| Requisito de atributos de evento, inclusive de missão | `attributes` |
+| Requisito de evento ou missão pago por símbolos de atributo | `attributes` |
+| Requisito de evento ou missão com `kind: 'discardFromHand'`, manual ou aleatório | `discardFromHand` |
 | Ouro, Vigor, vida e Pico | `payGold`, `spendVigor`, `donateLife`, `reducePeak` |
 | Pontos de ação | `actionPoints` |
 | Consumo da própria carta, entrega de recursos e abandono de equipamento | `consumeSelf`, `offerResources`, `abandonEquipment` |
@@ -4721,11 +4722,21 @@ As duas listas são obrigatórias e sem duplicatas. Pelo menos uma contém um va
 
 A classificação vale para toda cobrança efetiva, inclusive Vigor embutido no combate, ouro de mentor e serviços e PA de missões e ações de zona. Todos os débitos de uma ação precisam ser permitidos. Mínimos sem débito, dano, descarte como consequência e transferências entre espaços próprios seguem as regras vigentes.
 
+O identificador classifica o requisito. Os atributos das cartas entregues continuam sujeitos a `paymentRestrictions.attributes` em ambos os tipos de requisito.
+
 **Cartas.** A API verifica todos os atributos das cartas usadas no pagamento, inclusive em custos sem filtro de atributo. Uma correspondência torna a cópia inteira inelegível. Seleções manuais e sorteios usam apenas candidatas permitidas. Um sorteio com candidatas insuficientes fica impagável. Um custo integral ou com ordem fixa fica impagável se incluir carta bloqueada. Partes de evento aceitas anteriormente seguem o ledger vigente.
 
 **Duração.** `whileInThisZone` vincula o efeito à instância de zona da ativação e sobrevive à leitura do save. A saída concluída expira o efeito, inclusive em deslocamento forçado ou troca de dimensão. A cobrança da saída usa a zona de origem. Bloquear PA impede uma saída que cobre PA. Uma saída válida sem esse débito expira a restrição. Reentrar aplica a restrição novamente se a fonte voltar a ativá-la.
 
-**Elegibilidade.** Acrescentar `PlayerState.paymentRestrictions: { costKinds: PaymentCostKind[]; attributes: Attribute[] }`, com listas vazias quando livre. O backend aplica os bloqueios junto aos critérios vigentes. Eventos reutilizam `payable` e as listas elegíveis. Combate, habilidades e efeitos disparados reutilizam candidatos de `paymentCosts` e `canPay` quando previsto. Ações e opções inexequíveis saem das listas executáveis conforme cada contexto. Fugas indisponíveis usam `unavailableReason: 'paymentRestricted'` quando o bloqueio for o motivo. Em `activatableEffects[].handPayment`, acrescentar `choices: { costIndex: number; count: number; eligibleCardIds: string[] }[]`, uma entrada por escolha manual na ordem dos custos. Esse fluxo mantém `cardId` repetível no payload. Eventos e combate mantêm `copyId` onde contratado. Listas por custo representam candidatas locais. A API valida a alocação conjunta e o saldo compartilhado.
+Na revisão de conteúdo, a autoria deve evitar um bloqueio de PA que só expire na saída se a zona carecer de uma saída garantida sem cobrança de PA. Uma travessia no mapa ou uma saída gratuita que dependa de sorte pode deixar o jogador preso indefinidamente. A garantia de saída é responsabilidade da autoria nesta proposta. O Editor e a importação validam a estrutura e as combinações executáveis já descritas.
+
+**Elegibilidade.** Acrescentar `PlayerState.paymentRestrictions: { costKinds: PaymentCostKind[]; attributes: Attribute[] }`, com listas vazias quando livre. O backend aplica os bloqueios junto aos critérios vigentes. Eventos reutilizam `payable` e as listas elegíveis. Combate, habilidades e efeitos disparados reutilizam candidatos de `paymentCosts` e `canPay` quando previsto. Ações e opções inexequíveis saem das listas executáveis conforme cada contexto. Fugas indisponíveis usam `unavailableReason: 'paymentRestricted'` quando o bloqueio for o motivo.
+
+`moveTargets` continua representando os destinos alcançáveis pelas travessias, com `moveRoutes` conforme a FEAT-18. Quando `actionPoints` bloqueia a cobrança na origem, omitir `move` de `availableActions`. Com zero PA, manter a recusa `noActionPoints`.
+
+Em `activatableEffects[].handPayment`, manter `count` e `text` do pagamento inteiro e acrescentar `choices: { costIndex: number; count: number; text: string; eligibleCardIds: string[] }[]`. Cada escolha manual traz a instrução em pt-BR para aquele custo. `costIndex` é o índice a partir de zero em `effect.cost`, incluindo na contagem as entradas sem escolha manual. `eligibleCardIds` lista IDs de carta elegíveis para aquele custo. Em `payment.handCards`, cada ocorrência de um `cardId` exige uma cópia distinta e as escolhas seguem a ordem dos custos manuais. Eventos e combate mantêm `copyId` onde contratado. A API verifica a alocação conjunta e o saldo compartilhado. Um efeito sem alocação válida para todos os custos fica fora de `activatableEffects`, mesmo com candidatas suficientes em cada lista isolada.
+
+Se o filtro torna um sorteio impagável, projetar a indisponibilidade pelos campos do contexto e reavaliar o POST antes de consumir RNG. Comparar com a mesma cobrança sem o bloqueio, respeitando a unidade de pagamento vigente. Em eventos e missões com descarte aleatório por partes, cada POST avalia a parte solicitada e preserva as partes aceitas.
 
 **Recusa.** Preservar a precedência de forma, sessão e contexto. Reavaliar as restrições no POST, inclusive para opções omitidas da projeção pelo bloqueio. Se a intenção seria aceita sem a restrição, responder HTTP 409 `ACTION_NOT_ALLOWED`, com mensagem em pt-BR e `details: { reason: 'paymentRestricted', costKinds: PaymentCostKind[], attributes: Attribute[] }`. As listas identificam somente os bloqueios aplicáveis. Intenções que já falhariam recebem a recusa vigente. A recusa preserva o save, partes anteriores, recibos, `savedAt` e RNG.
 
@@ -4734,6 +4745,11 @@ A classificação vale para toda cobrança efetiva, inclusive Vigor embutido no 
 | Mão com Sanidade + Força e Força pura. Sanidade bloqueada. | Consultar o requisito de Força e enviar a cópia mista. | Apenas Força pura aparece na lista. A mista recebe 409 com `attributes: ['sanity']`. Força pura paga normalmente. |
 | Ouro e Vigor bloqueados por um efeito. Sanidade e Destreza por outro. | Tentar pagar ouro do mentor, Vigor em combate e descartar uma carta com os dois atributos nos respectivos contextos. | A projeção reúne os quatro bloqueios. Cada operação recebe 409 com seus bloqueios aplicáveis. |
 | Uma carta bloqueada entre candidatas suficientes para sorteio. | Pagar descarte aleatório e, num cenário independente, tentar pagar descarte integral da mão. | O sorteio usa apenas candidatas permitidas. O descarte integral recebe 409 sem consumir cartas nem RNG. |
+| PA disponível, destino válido e `actionPoints` bloqueado na origem por `whileInThisZone`. | Consultar o estado e enviar `move` diretamente. Repetir com zero PA em cenário independente. | O destino segue em `moveTargets` e `move` sai de `availableActions`. Com PA, o POST retorna 409 `ACTION_NOT_ALLOWED` com `reason: 'paymentRestricted', costKinds: ['actionPoints'], attributes: []`, preservando zona, PA, efeito, save e RNG. Com zero PA, retorna `noActionPoints`. |
+| Mesmo bloqueio de PA com um deslocamento válido que dispensa PA. | Concluir o deslocamento para outra zona. | A restrição vinculada à origem expira. Outros bloqueios ativos continuam valendo. |
+| Efeito com descarte manual de uma carta com Força no índice 0, ouro pagável no 1 e descarte manual de uma carta com Destreza no 2. A mão tem duas cópias da carta mista `m` com Força e Destreza. | Consultar Preparar e enviar `payment.handCards: ['m', 'm']`. Repetir a consulta com apenas uma cópia de `m`. | Com duas cópias, as escolhas têm índices 0 e 2, `count: 1`, `eligibleCardIds: ['m']` e instruções em pt-BR para Força e Destreza, respectivamente. O POST usa duas cópias distintas. Com uma cópia, ambas as listas locais teriam candidata, mas o efeito fica fora de `activatableEffects`. |
+| Descarte aleatório de duas cópias em um único pagamento. A mão tem duas candidatas, uma com Sanidade bloqueada. | Consultar a disponibilidade e enviar o mesmo POST que seria pagável sem o bloqueio. Em cenário independente, partir de uma única candidata mesmo sem o filtro. | No primeiro cenário, a projeção indica indisponibilidade e o POST retorna 409 `ACTION_NOT_ALLOWED` com `reason: 'paymentRestricted', costKinds: [], attributes: ['sanity']`, sem consumir RNG, cartas ou pagamentos anteriores. Se a quantidade já era insuficiente antes do filtro, vale a recusa vigente. |
+| Evento ou missão com um requisito `discardFromHand` e outro por símbolos de Força. Há cópias elegíveis para ambos. Aplicar, em cenários independentes, apenas o bloqueio por tipo `discardFromHand` ou apenas `attributes`. | Consultar e tentar pagar ambos os requisitos em cada cenário. | Cada bloqueio torna indisponível apenas o requisito de seu tipo. O POST bloqueado recebe 409 `ACTION_NOT_ALLOWED` com `reason: 'paymentRestricted'`, o tipo correspondente em `costKinds` e `attributes: []`. O outro requisito continua pagável. |
 | Bloqueio de Sanidade com `whileInThisZone` salvo durante a permanência. | Reabrir o save, sair da zona e consultar um requisito de Força. | A cópia mista continua inelegível após reabrir e volta a ser elegível após a saída se cumprir os demais critérios. |
 
 ## 4. Códigos de erro
@@ -4934,3 +4950,4 @@ A classificação vale para toda cobrança efetiva, inclusive Vigor embutido no 
 | 1.57 | 2026-12-03 | BE | FEAT-38 `implementado (BE)`. REQ-219 a REQ-224 verificados na API real com laboratório. Dados de teste e restauração para a T-182 no devlog 166. |
 | 1.58 | 2026-12-03 | BE | FEAT-38 `validado`. T-182 aprovada nos oito saves contra a API real, com MSW desligado e `contractVersion: "1.57"`. Registro no devlog 229 do frontend e retorno no devlog 166 do backend. |
 | 1.59 | 2026-12-04 | BE | Complemento FEAT-11 / FEAT-37 proposto para a T-194 do FE. Classificação, elegibilidade, recusa e expiração de restrições de pagamento na saída da zona. |
+| 1.60 | 2026-12-04 | BE | Revisão da proposta FEAT-11 / FEAT-37 para a T-194 do FE. Saída com PA bloqueado, instrução por custo em Preparar, sorteio com candidatas insuficientes e classificação de requisitos de eventos e missões. |
