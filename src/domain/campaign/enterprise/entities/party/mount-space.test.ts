@@ -40,7 +40,7 @@ const BO = makeItemCard({
   itemCategory: 'booster',
   boosterCollectionId: 'fixture',
 })
-const ATTR = makeAttributeCard({ id: 'fixture.focus', rarity: 'common' })
+const ATTR = makeAttributeCard({ id: 'fixture.focus', artAssetId: 'focus.png' })
 const CARDS: TCard[] = [P, W, BIG, SHIELD, STR]
 
 const mount = (over: Partial<TMountState> = {}): TMountState => ({

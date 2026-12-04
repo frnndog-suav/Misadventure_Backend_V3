@@ -35,7 +35,7 @@ const BO = makeItemCard({
   itemCategory: 'booster',
   boosterCollectionId: 'fixture',
 })
-const ATTR = makeAttributeCard({ id: 'fixture.focus', rarity: 'common' })
+const ATTR = makeAttributeCard({ id: 'fixture.focus', artAssetId: 'focus.png' })
 const SWORD = makeEquipmentCard({ id: 'fixture.short-sword', rarity: 'common' })
 const VAULT_CITY = makeUrbanZoneCard({
   zoneActions: ['startEvent', 'useVault'],

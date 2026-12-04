@@ -1,6 +1,7 @@
 import type { SeededRng } from '@/core/rng/seeded-rng'
 import {
   RARITIES,
+  classifyAttributeArt,
   type TCard,
   type TItemCard,
   type TRarity,
@@ -45,14 +46,21 @@ export const isBooster = (card: TCard | undefined): card is TItemCard =>
 
 /**
  * Elegíveis do booster (README 24.3; REQ-144): as cartas publicadas da coleção
- * dele, com o mesmo filtro da vitrine (REQ-138), ordenadas por id (D-125).
+ * dele, ordenadas por id (D-125). Para atributos, só entram as exclusivas
+ * com vínculo de arte (REQ-223, REQ-224).
  */
 export function boosterCandidatesOf(
   cards: readonly TCard[],
   collectionId: string | null
 ): TMarketCandidate[] {
   return marketCandidatesOf(
-    cards.filter((card) => card.collectionId === collectionId)
+    cards.filter(
+      (card) =>
+        card.collectionId === collectionId &&
+        (card.type !== 'attribute' ||
+          (classifyAttributeArt(card) === 'exclusive' &&
+            card.artAssetId != null))
+    )
   )
 }
 

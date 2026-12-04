@@ -193,3 +193,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 162 | T-156 | [Editor e classificação de atributos](162-T-156-editor-classificacao-atributos.md) | concluída |
 | 163 | T-157 | [Pré-pronto e decks guardados](163-T-157-pre-pronto-e-decks-guardados.md) | concluída |
 | 164 | T-158 | [Disponibilidade e posse na build](164-T-158-disponibilidade-e-posse-na-build.md) | concluída |
+| 165 | T-159 | [Boosters de atributos](165-T-159-boosters-de-atributos.md) | concluída |

@@ -30,7 +30,19 @@ const BO = makeItemCard({
   boosterCollectionId: 'fixture',
 })
 const POTION = makeItemCard({ id: 'fixture.healing-potion' })
-const ATTR = makeAttributeCard({ id: 'fixture.focus', rarity: 'common' })
+const ATTR = makeAttributeCard({ id: 'fixture.focus', artAssetId: 'focus.png' })
+const STANDARD = makeAttributeCard({ attributeArt: 'standard' })
+const LEGACY = makeAttributeCard({
+  id: 'fixture.legacy',
+  attributeKind: 'enhanced',
+})
+const SYNERGY = makeAttributeCard({
+  id: 'fixture.synergy',
+  attributeKind: 'synergy',
+  rarity: 'uncommon',
+  attributeArt: 'exclusive',
+  artAssetId: 'synergy.png',
+})
 const SWORD = makeEquipmentCard({ id: 'fixture.short-sword', rarity: 'common' })
 const OTHER = makeAttributeCard({
   id: 'other.alien',
@@ -79,6 +91,83 @@ const vault = (
     { cards, classes: [], zoneActions: ['useVault'] },
     LATER
   )
+
+describe('Boosters de atributos', () => {
+  const flows = [
+    {
+      via: 'prepare',
+      open: prepare,
+      stock: { inventory: [slot(BO.id)] },
+      destination: 'tcgFolder',
+    },
+    {
+      via: 'useVault',
+      open: vault,
+      stock: { vault: { slots: [slot(BO.id)], decks: [], gold: 0 } },
+      destination: 'vault',
+    },
+  ] as const
+
+  it.each(flows)(
+    'REQ-223: $via entrega sete cópias comuns e a incomum garantida',
+    ({ via, open, stock, destination }) => {
+      const party = partyOf(
+        { ...stock },
+        {
+          boosterChanceCommon: 1000,
+          boosterChanceUncommon: 0,
+          boosterChanceRare: 0,
+          boosterChanceEpic: 0,
+          boosterChanceLegendary: 0,
+        }
+      )
+      const result = open(party, [BO, STANDARD, ATTR, SYNERGY, LEGACY])
+
+      expect(result.isRight()).toBe(true)
+      const player = playerOf(party)
+      expect(player.lastBoosterOpening).toEqual({
+        boosterCardId: BO.id,
+        via,
+        cards: [
+          ...Array.from({ length: 7 }, () => ({
+            cardId: ATTR.id,
+            destination,
+          })),
+          { cardId: SYNERGY.id, destination },
+        ],
+      })
+      expect(player.inventory).toEqual([])
+      expect(player.tcgFolder).toEqual(
+        via === 'prepare'
+          ? [
+              { cardId: ATTR.id, copies: 7 },
+              { cardId: SYNERGY.id, copies: 1 },
+            ]
+          : []
+      )
+      expect(player.vault.slots).toEqual(
+        via === 'useVault' ? [slot(ATTR.id, 7), slot(SYNERGY.id)] : []
+      )
+    }
+  )
+
+  it.each(flows)(
+    'REQ-223/REQ-224: $via preserva o booster sem atributos elegíveis',
+    ({ via, open, stock }) => {
+      const party = partyOf({ ...stock })
+      const before = partyOf({ ...stock })
+
+      const result = open(party, [BO, STANDARD, LEGACY])
+
+      expect(result.isLeft() && result.value).toEqual(
+        via === 'prepare'
+          ? { reason: 'boosterEmpty' }
+          : { reason: 'boosterEmpty', operationIndex: 0 }
+      )
+      expectUntouched(party, before)
+    }
+  )
+})
 
 /** Recusado: nada muda (pontos, save, RNG, jogador, entrega) e nenhum evento. */
 function expectUntouched(party: Party, before: Party) {

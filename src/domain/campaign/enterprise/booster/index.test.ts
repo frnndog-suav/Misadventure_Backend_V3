@@ -120,12 +120,16 @@ describe('boosterCandidatesOf (REQ-144, mesmo filtro da REQ-138)', () => {
 
   it('só a coleção do booster; sem tesouro nem booster; ordenadas por id', () => {
     const cards = [
-      makeAttributeCard({ id: 'fixture.b' }),
-      makeAttributeCard({ id: 'fixture.a' }),
+      makeAttributeCard({ id: 'fixture.b', artAssetId: 'art.png' }),
+      makeAttributeCard({ id: 'fixture.a', artAssetId: 'art.png' }),
       makeItemCard({ id: 'fixture.coin', itemCategory: 'treasure' }),
       makeItemCard({ id: 'fixture.pack', itemCategory: 'booster' }),
       makeItemCard({ id: 'fixture.potion' }),
-      makeAttributeCard({ id: 'other.x', collectionId: 'other' }),
+      makeAttributeCard({
+        id: 'other.x',
+        collectionId: 'other',
+        artAssetId: 'art.png',
+      }),
     ]
 
     expect(boosterCandidatesOf(cards, 'fixture').map((c) => c.cardId)).toEqual([
