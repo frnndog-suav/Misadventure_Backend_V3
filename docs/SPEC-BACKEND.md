@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.51 · **Data:** 2026-12-03
+> **Versão da spec:** 1.52 · **Data:** 2026-12-03
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -1047,7 +1047,7 @@ Contrato `acordado` no CONTRATO v1.46.
 - [x] **T-157 — Pré-pronto e decks guardados (REQ-220, REQ-224).** Validar a publicação de classes, gerar a composição guardada em saves novos e ajustar `saveDeck` e `unpackDeck`. Cobrir composição mista e reabertura de saves legados sem reaplicar o pré-pronto.
 - [x] **T-158 — Disponibilidade e posse na build (REQ-221, REQ-222, REQ-224).** Projetar as listas e aplicar as regras de posse na edição e troca da build. Cobrir pasta extra da montaria, lotes de cofre, cenários 7/8, tetos de sinérgicas e aprimoradas e preservação do estado na recusa.
 - [x] **T-159 — Boosters de atributos (REQ-223, REQ-224).** Filtrar a elegibilidade antes do sorteio semeado e contabilizar cada cópia entregue. Cobrir IDs repetidos nos dois fluxos, ausência de elegíveis e exclusivas legadas sem arte.
-- [ ] **T-160 — Verificação e entrega para a T-182 do frontend (REQ-219 a REQ-224).** Executar os cenários acordados contra a API real com laboratório habilitado. Preparar dados reproduzíveis com estado inicial, resultados esperados e passos de restauração:
+- [x] **T-160 — Verificação e entrega para a T-182 do frontend (REQ-219 a REQ-224).** Executar os cenários acordados contra a API real com laboratório habilitado. Preparar dados reproduzíveis com estado inicial, resultados esperados e passos de restauração:
   - **Editor e pré-pronto.** Coleção com Forças e Resistências padrão publicadas, básica exclusiva, sinérgica e aprimorada, imagem válida para vínculo, rascunho exclusivo sem arte e conteúdo legado para verificar classificação e arte genérica. Classe com pré-pronto de básicas padrão e exemplo de classe com entrada incompatível para a recusa de publicação.
   - **Build.** Dois saves equivalentes com sete `fixture.strength-exclusive`, um na pasta para `adjustDeck` e outro em `vault.slots` para `editBuild`. Fornecer os pedidos de sete e oito cópias do REQ-222 e o cenário de cinco sinérgicas com teto quatro.
   - **Boosters.** Um booster no inventário para `prepare` e um no cofre para `useVault`, com coleção e configuração que reproduzam sete sorteios comuns e um incomum garantido. Incluir o cenário sem elegíveis e os totais esperados nos destinos.
@@ -1213,3 +1213,4 @@ Contrato `acordado` no CONTRATO v1.46.
 | 1.49 | 2026-12-03 | FEAT-37 planejada conforme CONTRATO v1.51: REQ-214 a REQ-218, D-180 e D-181, T-153 a T-155. Próxima: T-153. |
 | 1.50 | 2026-12-03 | FEAT-37 com T-153 a T-155 concluídas. Cenários do CONTRATO v1.51 verificados na API real, com entrega registrada no devlog 159 e no CONTRATO v1.52. Aguarda T-178 do frontend. |
 | 1.51 | 2026-12-03 | FEAT-38 planejada conforme CONTRATO v1.56 §3.38: REQ-219 a REQ-224 e T-156 a T-160. Próxima: T-156. |
+| 1.52 | 2026-12-03 | T-160 concluída após verificação de REQ-219 a REQ-224 na API real. FEAT-38 `implementado (BE)` no CONTRATO v1.57. Entrega no devlog 166, aguardando validação da T-182. |
