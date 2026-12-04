@@ -5,13 +5,17 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import { eq } from 'drizzle-orm'
 import { DRIZZLE, type Database } from '@/infra/database/database.tokens'
 import { parties } from '@/infra/database/drizzle/schema'
-import { GAME_CONFIG_DEFAULTS } from '@/domain/lab/enterprise/value-objects/game-config/defaults'
+import {
+  AI_SIMULATION_LIMITS,
+  GAME_CONFIG_DEFAULTS,
+} from '@/domain/lab/enterprise/value-objects/game-config/defaults'
 import {
   CONTENT_INVALID,
   createContentApp,
   MAGE_INPUT,
 } from '../../../../../test/content-app'
 import { removePostV6Config } from '../../../../../test/factories/remove-post-v6-config'
+import { makeEffect } from '../../../../../test/factories/make-card'
 import {
   postParty,
   resetCampaign,
@@ -26,6 +30,8 @@ const E = 'fixture.endurance-basic'
 const D = 'fixture.dexterity-basic'
 /** Só na cópia temporária do conteúdo: a fixture não tem carta sinérgica. */
 const SYN = 'fixture.might-synergy'
+const X = 'fixture.strength-exclusive'
+const H = 'fixture.strength-enhanced'
 
 const NEW_KEYS = {
   maxCopiesPerCard: 4,
@@ -46,6 +52,10 @@ type TPlayer = {
   attributeDiscardPileCount: number
   build: TCopies
   buildSize: number
+  buildAvailability: Record<
+    'adjustDeck' | 'editBuild',
+    { cardId: string; maxCopies: number | null }[]
+  >
   tcgFolder: TCopies
   tcgFolderCapacity: number
   availableActions: string[]
@@ -61,6 +71,7 @@ type TParty = {
 type TRawPlayer = {
   build: TCopies
   tcgFolder?: TCopies
+  vault: { slots: { cardId: string; quantity: number }[] }
   deck: string[]
   hand: string[]
   discard: string[]
@@ -105,6 +116,22 @@ describe('Deck de atributos — recover e adjustDeck (e2e)', () => {
         attributes: ['strength', 'endurance'],
         effects: [],
       })
+      for (const [id, attributeKind] of [
+        [X, 'basic'],
+        [H, 'enhanced'],
+      ]) {
+        cards.push({
+          id,
+          name: id,
+          flavorText: null,
+          rarity: 'uncommon',
+          attributeKind,
+          attributeArt: 'exclusive',
+          attributes: ['strength'],
+          effects:
+            attributeKind === 'enhanced' ? [makeEffect({ cost: [] })] : [],
+        })
+      }
       await writeFile(file, JSON.stringify(cards, null, 2))
     })
   })
@@ -146,6 +173,83 @@ describe('Deck de atributos — recover e adjustDeck (e2e)', () => {
     await db.update(parties).set({ state }).where(eq(parties.id, id))
   }
 
+  it.each(['adjustDeck', 'editBuild'] as const)(
+    'REQ-221/REQ-222: %s preserva o save na recusa e mantém a oferta após mover sete unidades',
+    async (action) => {
+      const party = await startedParty()
+      await mount(party.id, (player) => {
+        const stock = [X, SYN, H].map((cardId) => ({
+          cardId,
+          copies: cardId === X ? 7 : 5,
+        }))
+        if (action === 'adjustDeck') player.tcgFolder = stock
+        else
+          player.vault.slots = stock.map(({ cardId, copies }) => ({
+            cardId,
+            quantity: copies,
+          }))
+      })
+      const before = await get(party.id)
+      const availability = (snapshot: TParty) =>
+        snapshot.members[0].player.buildAvailability[action]
+      expect(availability(before)).toEqual(
+        expect.arrayContaining([
+          { cardId: E, maxCopies: null },
+          { cardId: S, maxCopies: null },
+          { cardId: X, maxCopies: 7 },
+          { cardId: SYN, maxCopies: 4 },
+          { cardId: H, maxCopies: 4 },
+        ])
+      )
+      const edit = (cardId: string, copies: number) => {
+        const build = [
+          { cardId: E, copies: 30 },
+          { cardId: S, copies: 30 - copies },
+          { cardId, copies },
+        ]
+        return act(
+          party.id,
+          action === 'adjustDeck'
+            ? { type: action, build }
+            : { type: 'useVault', operations: [{ operation: action, build }] }
+        )
+      }
+      for (const [cardId, copies, reason] of [
+        [X, 8, 'notOwned'],
+        [SYN, 5, 'copyLimitExceeded'],
+        [H, 5, 'copyLimitExceeded'],
+      ] as const) {
+        const response = await edit(cardId, copies).expect(409)
+        expect(response.body).toEqual(
+          notAllowed({
+            reason,
+            cardId,
+            ...(action === 'editBuild' && { operationIndex: 0 }),
+          })
+        )
+        expect(await get(party.id)).toEqual(before)
+      }
+      const accepted = await edit(X, 7).expect(200)
+      const player = (accepted.body as TParty).members[0].player
+      expect(player.buildSize).toBe(60)
+      expect(player.build).toContainEqual({ cardId: X, copies: 7 })
+      expect(availability(accepted.body)).toEqual(availability(before))
+      const db = ctx.app.get<Database>(DRIZZLE)
+      const [row] = await db
+        .select()
+        .from(parties)
+        .where(eq(parties.id, party.id))
+      const persisted = (row.state as { members: { player: TRawPlayer }[] })
+        .members[0].player
+      expect(persisted.tcgFolder?.some(({ cardId }) => cardId === X)).toBe(
+        false
+      )
+      expect(persisted.vault.slots.some(({ cardId }) => cardId === X)).toBe(
+        false
+      )
+    }
+  )
+
   it('REQ-60: /lab/config traz as chaves novas com padrões e limites; o grupo guarda a cópia', async () => {
     const config = await request(server()).get('/lab/config').expect(200)
     expect(config.body.values).toMatchObject(NEW_KEYS)
@@ -181,7 +285,7 @@ describe('Deck de atributos — recover e adjustDeck (e2e)', () => {
     expect(oldDrawn.body.members[0].player.hand).toHaveLength(7)
   })
 
-  it('REQ-61: publicar classe com sinérgica acima de maxCopiesPerCard → 400 CONTENT_INVALID em starterDeck.0.copies', async () => {
+  it('REQ-220: publicar classe com sinérgica → 400 CONTENT_INVALID em starterDeck.0.cardId', async () => {
     await request(server())
       .post('/lab/content/collections/fixture/classes')
       .send({
@@ -202,9 +306,8 @@ describe('Deck de atributos — recover e adjustDeck (e2e)', () => {
     expect(response.body.error).toMatchObject(CONTENT_INVALID)
     expect(response.body.error.details.fields).toEqual([
       {
-        path: 'starterDeck.0.copies',
-        message:
-          'Carta sinérgica ou aprimorada pode ter no máximo 4 cópias no deck pré-pronto.',
+        path: 'starterDeck.0.cardId',
+        message: 'Use uma carta de atributo básica padrão no deck pré-pronto.',
       },
     ])
     await request(server()).delete('/lab/content/classes/mage').expect(204)
@@ -355,10 +458,10 @@ describe('Deck de atributos — recover e adjustDeck (e2e)', () => {
     }
   })
 
-  it('REQ-65: trocar a Força pela Destreza da pasta desliga a trava; o resto vai para a pasta', async () => {
+  it('REQ-65/REQ-221: trocar Força por Destreza da oferta padrão recalcula a trava', async () => {
     const party = await startedParty()
     await mount(party.id, (player) => {
-      player.tcgFolder = [{ cardId: D, copies: 30 }]
+      player.tcgFolder = [{ cardId: S, copies: 2 }]
       player.discard = player.deck.splice(0, 2)
     })
 
@@ -376,7 +479,7 @@ describe('Deck de atributos — recover e adjustDeck (e2e)', () => {
       { cardId: E, copies: 30 },
     ])
     expect(player.buildSize).toBe(60)
-    expect(player.tcgFolder).toEqual([{ cardId: S, copies: 30 }])
+    expect(player.tcgFolder).toEqual([{ cardId: S, copies: 2 }])
     expect(player.hand).toHaveLength(7)
     expect(player.hand.every((card) => card !== S)).toBe(true)
     expect(player.attributeDeckCount).toBe(53)
@@ -435,13 +538,10 @@ describe('Deck de atributos — recover e adjustDeck (e2e)', () => {
       [
         [
           { cardId: E, copies: 30 },
-          { cardId: S, copies: 31 },
+          { cardId: S, copies: 30 },
+          { cardId: X, copies: 1 },
         ],
-        { reason: 'notOwned', cardId: S },
-      ],
-      [
-        [...WARRIOR_BUILD, { cardId: D, copies: 1 }],
-        { reason: 'notOwned', cardId: D },
+        { reason: 'notOwned', cardId: X },
       ],
       [
         [
@@ -491,9 +591,10 @@ describe('Deck de atributos — recover e adjustDeck (e2e)', () => {
     await mount(party.id, (player) => {
       player.build = [
         { cardId: E, copies: 30 },
-        { cardId: S, copies: 31 },
+        { cardId: S, copies: 30 },
+        { cardId: X, copies: 1 },
       ]
-      player.deck.push(S)
+      player.deck.push(X)
     })
 
     const response = await act(party.id, {
@@ -504,7 +605,7 @@ describe('Deck de atributos — recover e adjustDeck (e2e)', () => {
     expect(response.body).toEqual(notAllowed({ reason: 'tcgFolderFull' }))
   })
 
-  it('REQ-68/D-70/D-79: save v3 inserido à mão é lido (pasta vazia, chaves novas nos padrões) e regravado como v9', async () => {
+  it('REQ-68/D-70/D-79: save v3 inserido à mão é lido e regravado como v11', async () => {
     await request(server())
       .patch('/lab/config')
       .send({ recoverHandSize: 10, tcgFolderCapacity: 50 })
@@ -521,6 +622,7 @@ describe('Deck de atributos — recover e adjustDeck (e2e)', () => {
     }
     const config: Record<string, number> = { ...state.config }
     removePostV6Config(config)
+    for (const key of Object.keys(AI_SIMULATION_LIMITS)) delete config[key]
     for (const key of Object.keys(NEW_KEYS)) delete config[key]
     delete config.inventoryCapacity
     delete config.purseCapacity

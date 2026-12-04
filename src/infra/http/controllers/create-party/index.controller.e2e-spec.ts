@@ -122,6 +122,18 @@ describe('POST /parties (e2e)', () => {
               { cardId: 'fixture.strength-basic', copies: 30 },
             ],
             buildSize: 60,
+            buildAvailability: {
+              adjustDeck: [
+                { cardId: 'fixture.dexterity-basic', maxCopies: null },
+                { cardId: 'fixture.endurance-basic', maxCopies: null },
+                { cardId: 'fixture.strength-basic', maxCopies: null },
+              ],
+              editBuild: [
+                { cardId: 'fixture.dexterity-basic', maxCopies: null },
+                { cardId: 'fixture.endurance-basic', maxCopies: null },
+                { cardId: 'fixture.strength-basic', maxCopies: null },
+              ],
+            },
             tcgFolder: [],
             tcgFolderCapacity: 30,
             inventory: [],

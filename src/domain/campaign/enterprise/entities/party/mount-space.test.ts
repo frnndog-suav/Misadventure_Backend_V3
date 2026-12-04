@@ -316,7 +316,13 @@ describe('Ajustar deck com a pasta extra (REQ-65, REQ-159)', () => {
         { cardId: STR.id, copies: 28 },
         { cardId: ATTR.id, copies: 2 },
       ],
-      { cards: [STR, ATTR], classes: [] },
+      {
+        cards: [
+          { ...STR, attributeArt: 'exclusive' },
+          { ...ATTR, attributeArt: 'exclusive' },
+        ],
+        classes: [],
+      },
       LATER
     )
     expect(result.isRight()).toBe(true)

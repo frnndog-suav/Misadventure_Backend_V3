@@ -589,7 +589,7 @@ describe('TakePartyActionUseCase', () => {
         { playerClass: 'warrior', deckLockMet: false },
       ])
       expect(stored?.members[0].player.tcgFolder).toEqual([
-        { cardId: S, copies: 25 },
+        { cardId: D, copies: 25 },
       ])
     })
 
@@ -669,21 +669,13 @@ describe('TakePartyActionUseCase', () => {
         { reason: 'buildBelowMinimum' },
       ],
       [
-        'notOwned',
-        [
-          { cardId: E, copies: 30 },
-          { cardId: S, copies: 31 },
-        ],
-        { reason: 'notOwned', cardId: S },
-      ],
-      [
-        'notOwned (carta que não tem)',
+        'notOwned (ID desconhecido)',
         [
           { cardId: E, copies: 30 },
           { cardId: S, copies: 30 },
-          { cardId: D, copies: 1 },
+          { cardId: 'fixture.unknown-attribute', copies: 1 },
         ],
-        { reason: 'notOwned', cardId: D },
+        { reason: 'notOwned', cardId: 'fixture.unknown-attribute' },
       ],
     ])(
       'REQ-66: %s → ACTION_NOT_ALLOWED com details; nada gravado',

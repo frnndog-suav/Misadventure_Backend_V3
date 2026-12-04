@@ -32,6 +32,8 @@ const S = 'fixture.strength-basic'
 const E = 'fixture.endurance-basic'
 const D = 'fixture.dexterity-basic'
 const Y = 'fixture.warrior-synergy'
+const X = 'fixture.strength-exclusive'
+const H = 'fixture.strength-enhanced'
 const P = 'fixture.healing-potion'
 const K = 'fixture.pickaxe'
 const B = 'fixture.blade-of-dusk'
@@ -43,6 +45,8 @@ const CARDS: TCard[] = [
   attribute(E, { attributes: ['endurance'] }),
   attribute(D, { attributes: ['dexterity'] }),
   attribute(Y, { attributeKind: 'synergy' }),
+  makeAttributeCard({ id: X, artAssetId: 'legacy-link' }),
+  attribute(H, { attributeKind: 'enhanced' }),
   makeItemCard({ id: P }),
   makeItemCard({ id: K, itemCategory: 'tool' }),
   makeEquipmentCard({ id: B }),
@@ -92,6 +96,85 @@ function partyOf(
 }
 const playerOf = (party: Party) => party.members[0].player
 const MEMBER = new UniqueEntityID('member-1')
+
+describe('REQ-221/REQ-222/REQ-224: disponibilidade e posse na build', () => {
+  const buildFor = (count: number) => [
+    entry(E, 30),
+    entry(S, 30 - count),
+    entry(X, count),
+  ]
+
+  it.each(['adjustDeck', 'editBuild'] as const)(
+    '%s aceita sete, recusa oito e preserva estoque legado',
+    (action) => {
+      const state: Partial<TPlayerState> =
+        action === 'adjustDeck'
+          ? {
+              tcgFolder: [entry(S, 2), entry(X, 3)],
+              mount: {
+                cardId: 'fixture.war-pony',
+                inventory: [],
+                tcgFolder: [entry(X, 4)],
+              },
+            }
+          : { vault: { slots: [slot(S, 2), slot(X, 7)], decks: [], gold: 0 } }
+      const party = partyOf(state)
+      const edit = (count: number) =>
+        action === 'adjustDeck'
+          ? party.adjustDeck(
+              buildFor(count),
+              {
+                cards: CARDS.filter(
+                  (card): card is TCard & TAttributeCard =>
+                    card.type === 'attribute'
+                ),
+                classes: [warrior],
+              },
+              LATER
+            )
+          : run(party, [{ operation: 'editBuild', build: buildFor(count) }])
+      expect(edit(8).value).toEqual({
+        reason: 'notOwned',
+        cardId: X,
+        ...(action === 'editBuild' && { operationIndex: 0 }),
+      })
+      expectUntouched(party, partyOf(state))
+      expect(edit(7).isRight()).toBe(true)
+      expect(playerOf(party).build).toEqual(buildFor(7))
+      expect(playerOf(party).tcgFolder).toEqual(
+        action === 'adjustDeck' ? [entry(S, 2)] : []
+      )
+      expect(playerOf(party).mount?.tcgFolder ?? []).toEqual([])
+      expect(playerOf(party).vault.slots).toEqual(
+        action === 'editBuild' ? [slot(S, 2)] : []
+      )
+    }
+  )
+
+  it.each([Y, H])(
+    'recusa a quinta cópia de %s e desfaz a transferência anterior',
+    (cardId) => {
+      const state = { tcgFolder: [entry(cardId, 5)] }
+      const party = partyOf(state)
+      const edit = (count: number) =>
+        run(party, [
+          { operation: 'store', cardId, quantity: 5 },
+          {
+            operation: 'editBuild',
+            build: [entry(E, 30), entry(S, 30 - count), entry(cardId, count)],
+          },
+        ])
+      expect(edit(5).value).toEqual({
+        reason: 'copyLimitExceeded',
+        cardId,
+        operationIndex: 1,
+      })
+      expectUntouched(party, partyOf(state))
+      expect(edit(4).isRight()).toBe(true)
+      expect(playerOf(party).vault.slots).toEqual([slot(cardId, 1)])
+    }
+  )
+})
 
 const run = (
   party: Party,
@@ -454,7 +537,7 @@ describe('Party.useVault — decks e build (REQ-87)', () => {
     ])
   })
 
-  it('REQ-87: cenário do contrato — store 4 da pasta e editBuild 30 + 32: buildSize 62, sobra no cofre, 7 na mão', () => {
+  it('REQ-87/REQ-221: store seguido de editBuild usa a oferta padrão e preserva o estoque transferido', () => {
     const party = partyOf({ tcgFolder: [entry(S, 4)] })
     const rng = SeededRng.fromState(party.rngState)
     const expected = shuffle(
@@ -473,7 +556,7 @@ describe('Party.useVault — decks e build (REQ-87)', () => {
     expect(result.isRight()).toBe(true)
     expect(playerOf(party).build).toEqual([entry(E, 30), entry(S, 32)])
     expect(playerOf(party).tcgFolder).toEqual([])
-    expect(playerOf(party).vault.slots).toEqual([slot(S, 2)])
+    expect(playerOf(party).vault.slots).toEqual([slot(S, 4)])
     expect(playerOf(party).hand).toEqual(expected.slice(0, 7))
     expect(playerOf(party).deck).toEqual(expected.slice(7))
     expect(party.turn.actionPoints).toBe(2)
@@ -487,9 +570,12 @@ describe('Party.useVault — decks e build (REQ-87)', () => {
     })
   })
 
-  it('REQ-87: editBuild — a build sai inteira das cartas do jogador; o que sobra da build antiga vai para o fim de vault.slots', () => {
+  it('REQ-87/REQ-221: editBuild devolve colecionáveis removidas da build para o fim do cofre', () => {
     const party = partyOf(
-      { vault: { slots: [slot(D, 10)], decks: [], gold: 0 } },
+      {
+        build: [entry(E, 30), entry(S, 29), entry(X, 1)],
+        vault: { slots: [slot(D, 10)], decks: [], gold: 0 },
+      },
       { minDeckSize: 40 }
     )
 
@@ -499,12 +585,11 @@ describe('Party.useVault — decks e build (REQ-87)', () => {
 
     expect(result.isRight()).toBe(true)
     expect(playerOf(party).build).toEqual([entry(D, 10), entry(E, 30)])
-    expect(playerOf(party).vault.slots).toEqual([slot(S, 30)])
+    expect(playerOf(party).vault.slots).toEqual([slot(D, 10), slot(X, 1)])
   })
 
   it('REQ-87: swapBuild e editBuild no mesmo lote → um único embaralhamento no fim', () => {
     const party = partyOf({
-      // A oferta ilimitada em editBuild entra na T-158.
       vault: {
         slots: [slot(E, 30)],
         decks: [[entry(D, 20), entry(S, 40)]],
@@ -763,17 +848,20 @@ describe('Party.useVault — recusas por operação (REQ-88 item 3)', () => {
   it('REQ-88: editBuild com cópias que o jogador não tem → notOwned com cardId; a pasta não entra no pool', () => {
     expect(
       refusal({}, [
-        { operation: 'editBuild', build: [entry(E, 31), entry(S, 30)] },
-      ])
-    ).toEqual({ reason: 'notOwned', operationIndex: 0, cardId: E })
-    expect(
-      refusal({ tcgFolder: [entry(D, 5)] }, [
         {
           operation: 'editBuild',
-          build: [entry(D, 5), entry(E, 30), entry(S, 25)],
+          build: [entry(X, 1), entry(E, 30), entry(S, 30)],
         },
       ])
-    ).toEqual({ reason: 'notOwned', operationIndex: 0, cardId: D })
+    ).toEqual({ reason: 'notOwned', operationIndex: 0, cardId: X })
+    expect(
+      refusal({ tcgFolder: [entry(X, 5)] }, [
+        {
+          operation: 'editBuild',
+          build: [entry(X, 5), entry(E, 30), entry(S, 25)],
+        },
+      ])
+    ).toEqual({ reason: 'notOwned', operationIndex: 0, cardId: X })
   })
 
   it('REQ-88: editBuild abaixo do mínimo → buildBelowMinimum; sobra que não cabe → vaultFull', () => {
@@ -781,10 +869,14 @@ describe('Party.useVault — recusas por operação (REQ-88 item 3)', () => {
       refusal({}, [{ operation: 'editBuild', build: [entry(E, 30)] }])
     ).toEqual({ reason: 'buildBelowMinimum', operationIndex: 0 })
     expect(
-      refusal({}, [{ operation: 'editBuild', build: [entry(E, 30)] }], {
-        minDeckSize: 10,
-        vaultCapacity: 0,
-      })
+      refusal(
+        { build: [entry(X, 1), entry(E, 30)] },
+        [{ operation: 'editBuild', build: [entry(E, 30)] }],
+        {
+          minDeckSize: 10,
+          vaultCapacity: 0,
+        }
+      )
     ).toEqual({ reason: 'vaultFull', operationIndex: 0 })
   })
 })

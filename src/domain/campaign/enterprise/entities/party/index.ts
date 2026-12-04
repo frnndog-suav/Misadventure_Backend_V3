@@ -33,7 +33,10 @@ import type {
   TZoneCard,
   TZoneQuestCard,
 } from '@/domain/catalog/enterprise/value-objects/card'
-import { EQUIPMENT_SLOTS } from '@/domain/catalog/enterprise/value-objects/card'
+import {
+  classifyAttributeArt,
+  EQUIPMENT_SLOTS,
+} from '@/domain/catalog/enterprise/value-objects/card'
 import type {
   TEffect,
   TTrigger,
@@ -7726,6 +7729,11 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     // REQ-159: o conjunto disponível inclui a pasta extra.
     const mount = player.mount ?? null
     const extraFolder = mount?.tcgFolder ?? []
+    const standardIds = new Set(
+      catalog.cards
+        .filter((card) => classifyAttributeArt(card) === 'standard')
+        .map(({ id }) => id)
+    )
     const pool = new Map<string, number>()
     for (const { cardId, copies } of [
       ...player.build,
@@ -7736,7 +7744,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     }
 
     for (const { cardId, copies } of build) {
-      if (copies > (pool.get(cardId) ?? 0)) {
+      if (!standardIds.has(cardId) && copies > (pool.get(cardId) ?? 0)) {
         return left({ reason: 'notOwned', cardId })
       }
     }
@@ -7757,10 +7765,10 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     }
 
     const spaces = adjustFolders({
-      oldBuild: player.build,
+      oldBuild: player.build.filter(({ cardId }) => !standardIds.has(cardId)),
       tcgFolder: player.tcgFolder,
       mountTcgFolder: mount === null ? null : extraFolder,
-      newBuild: build,
+      newBuild: build.filter(({ cardId }) => !standardIds.has(cardId)),
       capacities: receiveCapacitiesOf(config, player.expansions),
     })
     if (spaces === null) return left('tcgFolderFull')

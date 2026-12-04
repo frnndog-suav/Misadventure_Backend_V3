@@ -406,7 +406,7 @@ describe('Cofre e Vasculhar (e2e)', () => {
     const p = player(edited.body)
     expect(p.buildSize).toBe(62)
     expect(p.tcgFolder).toEqual([])
-    expect(p.vault.slots).toEqual([{ cardId: STR, quantity: 2 }])
+    expect(p.vault.slots).toEqual([{ cardId: STR, quantity: 4 }])
     expect(p.hand).toHaveLength(7)
     expect(edited.body.turn.actionPoints).toBe(2)
 
@@ -420,7 +420,7 @@ describe('Cofre e Vasculhar (e2e)', () => {
       [{ cardId: STR, copies: 2 }],
     ])
     expect(player(saved.body).vault.slots).toEqual([
-      { cardId: STR, quantity: 2 },
+      { cardId: STR, quantity: 4 },
     ])
 
     const swap = await act(

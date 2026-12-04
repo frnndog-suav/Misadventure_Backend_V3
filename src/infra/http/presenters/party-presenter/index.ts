@@ -79,7 +79,10 @@ import type {
   TModifier,
   TPlayerClass,
 } from '@/domain/catalog/enterprise/value-objects/card'
-import { EQUIPMENT_SLOTS } from '@/domain/catalog/enterprise/value-objects/card'
+import {
+  classifyAttributeArt,
+  EQUIPMENT_SLOTS,
+} from '@/domain/catalog/enterprise/value-objects/card'
 import type { TInventorySlot } from '@/domain/campaign/enterprise/inventory'
 
 /** Cartas do catálogo que o presenter precisa (D-80 b), por id. */
@@ -160,6 +163,10 @@ export interface TPlayerStateHttp {
   /** FEAT-09 (REQ-62, D-69). */
   build: TCardCopiesHttp[]
   buildSize: number
+  buildAvailability: {
+    adjustDeck: TBuildAvailabilityEntry[]
+    editBuild: TBuildAvailabilityEntry[]
+  }
   tcgFolder: TCardCopiesHttp[]
   tcgFolderCapacity: number
   /** FEAT-10 (REQ-70, REQ-71). */
@@ -356,6 +363,50 @@ function slotToHTTP(
   }
 }
 
+type TBuildAvailabilityEntry = { cardId: string; maxCopies: number | null }
+
+function buildAvailabilityToHTTP(
+  player: PartyMember['player'],
+  cards: TPartyCards,
+  maxCopiesPerCard: number
+): TPlayerStateHttp['buildAvailability'] {
+  const attributes = [...cards.values()]
+    .filter((card) => card.type === 'attribute')
+    .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
+  const available = (stock: readonly { cardId: string; copies: number }[]) => {
+    const counts = new Map<string, number>()
+    for (const { cardId, copies } of [...player.build, ...stock]) {
+      counts.set(cardId, (counts.get(cardId) ?? 0) + copies)
+    }
+    const entries: TBuildAvailabilityEntry[] = []
+    for (const card of attributes) {
+      if (classifyAttributeArt(card) === 'standard') {
+        entries.push({ cardId: card.id, maxCopies: null })
+        continue
+      }
+      const owned = counts.get(card.id) ?? 0
+      const maxCopies =
+        card.attributeKind === 'basic'
+          ? owned
+          : Math.min(owned, maxCopiesPerCard)
+      if (maxCopies > 0) entries.push({ cardId: card.id, maxCopies })
+    }
+    return entries
+  }
+  return {
+    adjustDeck: available([
+      ...player.tcgFolder,
+      ...(player.mount?.tcgFolder ?? []),
+    ]),
+    editBuild: available(
+      player.vault.slots.map(({ cardId, quantity }) => ({
+        cardId,
+        copies: quantity,
+      }))
+    ),
+  }
+}
+
 function playerToHTTP(
   party: Party,
   member: PartyMember,
@@ -498,6 +549,11 @@ function playerToHTTP(
       : [],
     build: copiesToHTTP(player.build),
     buildSize: player.build.reduce((sum, { copies }) => sum + copies, 0),
+    buildAvailability: buildAvailabilityToHTTP(
+      player,
+      cards,
+      party.config.maxCopiesPerCard
+    ),
     tcgFolder: copiesToHTTP(player.tcgFolder),
     tcgFolderCapacity: capacities.tcgFolder,
     inventory: player.inventory.map((slot) => slotToHTTP(slot, cards)),
@@ -601,6 +657,13 @@ export async function findPartyCards(
     for (const { cardId } of payment.handCards ?? []) cardIds.add(cardId)
   }
   for (const { id, player } of party.members) {
+    for (const { cardId } of [
+      ...player.build,
+      ...player.tcgFolder,
+      ...(player.mount?.tcgFolder ?? []),
+    ]) {
+      cardIds.add(cardId)
+    }
     if (party.turn.memberId.equals(id) || party.combatActor?.id.equals(id)) {
       for (const cardId of player.hand) cardIds.add(cardId)
     }
@@ -627,6 +690,16 @@ export async function findPartyCards(
       cardIds.add(questCardId)
   }
   const cards = new Map<string, TCard>()
+  for (const { id } of await catalog.listCollections()) {
+    for (const card of await catalog.listCards(id)) {
+      if (
+        card.type === 'attribute' &&
+        classifyAttributeArt(card) === 'standard'
+      ) {
+        cards.set(card.id, card)
+      }
+    }
+  }
   const dimension = await catalog.findCard(party.dimension.dimensionCardId)
   if (dimension) {
     cards.set(dimension.id, dimension)
@@ -663,6 +736,7 @@ export async function findPartyCards(
     }
   }
   for (const cardId of cardIds) {
+    if (cards.has(cardId)) continue
     const card = await catalog.findCard(cardId)
     if (card) cards.set(cardId, card)
   }

@@ -8,6 +8,7 @@ import {
 import type { TCard } from '@/domain/catalog/enterprise/value-objects/card'
 import { GAME_CONFIG_DEFAULTS } from '@/domain/lab/enterprise/value-objects/game-config/defaults'
 import {
+  makeAttributeCard,
   makeEquipmentCard,
   makeMountCard,
   makeWarPonyCard,
@@ -69,7 +70,8 @@ const swordState = {
 
 function present(
   overrides: Partial<TPlayerState> & { mount?: unknown },
-  config: Partial<typeof GAME_CONFIG_DEFAULTS> = {}
+  config: Partial<typeof GAME_CONFIG_DEFAULTS> = {},
+  cards = CARDS
 ) {
   const host = PartyMember.create(
     {
@@ -86,13 +88,65 @@ function present(
     turn: { round: 1, memberId: host.id, actionPoints: 3 },
     config: { ...GAME_CONFIG_DEFAULTS, ...config },
   })
-  return PartyPresenter.toHTTP(party, CARDS, []).members[0]
+  return PartyPresenter.toHTTP(party, cards, []).members[0]
     .player as ReturnType<
     typeof PartyPresenter.toHTTP
   >['members'][number]['player'] & {
     mount?: unknown
   }
 }
+
+it('REQ-221/REQ-224: projeta a oferta publicada e limita a posse por origem', () => {
+  const standard = makeAttributeCard({ id: 'standard' })
+  const exclusive = makeAttributeCard({
+    id: 'exclusive',
+    artAssetId: 'legacy-link',
+  })
+  const synergy = makeAttributeCard({ id: 'synergy', attributeKind: 'synergy' })
+  const enhanced = makeAttributeCard({
+    id: 'enhanced',
+    attributeKind: 'enhanced',
+  })
+  const cards = new Map(
+    [standard, exclusive, synergy, enhanced].map((card) => [card.id, card])
+  )
+  const player = present(
+    {
+      build: [{ cardId: exclusive.id, copies: 2 }],
+      tcgFolder: [
+        { cardId: exclusive.id, copies: 3 },
+        { cardId: synergy.id, copies: 5 },
+      ],
+      mount: {
+        cardId: PONY.id,
+        inventory: [],
+        tcgFolder: [{ cardId: exclusive.id, copies: 2 }],
+      },
+      vault: {
+        slots: [
+          { cardId: exclusive.id, quantity: 1 },
+          { cardId: enhanced.id, quantity: 5 },
+        ],
+        decks: [],
+        gold: 0,
+      },
+    },
+    { maxCopiesPerCard: 4 },
+    cards
+  )
+  expect(player.buildAvailability).toEqual({
+    adjustDeck: [
+      { cardId: exclusive.id, maxCopies: 7 },
+      { cardId: standard.id, maxCopies: null },
+      { cardId: synergy.id, maxCopies: 4 },
+    ],
+    editBuild: [
+      { cardId: enhanced.id, maxCopies: 4 },
+      { cardId: exclusive.id, maxCopies: 3 },
+      { cardId: standard.id, maxCopies: null },
+    ],
+  })
+})
 
 describe('PartyPresenter — MountState (REQ-157)', () => {
   it('REQ-157: sem montaria → mount: null', () => {

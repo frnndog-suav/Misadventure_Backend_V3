@@ -1036,7 +1036,13 @@ describe('Party', () => {
       attributes: ['strength', 'endurance'] as TAttributeCard['attributes'],
     }
     const catalog = {
-      cards: [...attributeCards, synergy],
+      cards: [
+        ...attributeCards.map((card) => ({
+          ...card,
+          attributeArt: 'exclusive' as const,
+        })),
+        synergy,
+      ],
       classes: [warrior],
     }
     const DEFAULT_MODIFIERS = {

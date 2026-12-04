@@ -719,7 +719,7 @@ export class TakePartyActionUseCase {
       case 'adjustDeck': {
         const adjusted = party.adjustDeck(
           action.build,
-          await this.findDeckCatalog(party),
+          await this.findDeckCatalog(party, action.build),
           this.clock.now()
         )
         if (adjusted.isLeft()) {
@@ -1471,7 +1471,8 @@ export class TakePartyActionUseCase {
    * mantém a trava).
    */
   private async findDeckCatalog(
-    party: Party
+    party: Party,
+    build: readonly { cardId: string }[]
   ): Promise<{ cards: TAttributeCard[]; classes: TClassDefinition[] }> {
     const actor = party.members.find((member) =>
       member.id.equals(party.turn.memberId)
@@ -1481,6 +1482,7 @@ export class TakePartyActionUseCase {
         ...(actor?.player.build ?? []),
         ...(actor?.player.tcgFolder ?? []),
         ...(actor?.player.mount?.tcgFolder ?? []),
+        ...build,
       ].map((entry) => entry.cardId)
     )
     const cards: TAttributeCard[] = []

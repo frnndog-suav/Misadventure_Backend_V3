@@ -28,6 +28,10 @@ import { TakePartyActionUseCase } from '.'
 const NOW = '2026-11-18T12:00:00.000Z'
 const P = makeItemCard({ id: 'fixture.healing-potion' })
 const S = makeAttributeCard({ id: 'fixture.strength-basic' })
+const X = makeAttributeCard({
+  id: 'fixture.strength-exclusive',
+  attributeArt: 'exclusive',
+})
 const E = makeAttributeCard({
   id: 'fixture.endurance-basic',
   attributes: ['endurance'],
@@ -59,7 +63,7 @@ describe('TakePartyActionUseCase — useVault', () => {
   beforeEach(() => {
     repository = new InMemoryPartiesRepository()
     const catalog = new InMemoryCardCatalog()
-    catalog.cards = [P, S, E, HARBOR, MINE]
+    catalog.cards = [P, S, E, X, HARBOR, MINE]
     catalog.classes = [
       makeClassDefinition({
         starterDeck: [
@@ -131,7 +135,9 @@ describe('TakePartyActionUseCase — useVault', () => {
       { cardId: E.id, copies: 30 },
       { cardId: S.id, copies: 32 },
     ])
-    expect(stored?.members[0].player.vault.slots).toEqual([])
+    expect(stored?.members[0].player.vault.slots).toEqual([
+      { cardId: S.id, quantity: 2 },
+    ])
     expect(stored?.members[0].player.hand).toHaveLength(7)
   })
 
@@ -249,14 +255,14 @@ describe('TakePartyActionUseCase — useVault', () => {
         operations: [
           {
             operation: 'editBuild',
-            build: [{ cardId: E.id, copies: 61 }],
+            build: [{ cardId: X.id, copies: 61 }],
           },
         ],
       },
     })
     expect((notOwned.value as ActionNotAllowedError).details).toEqual({
       reason: 'notOwned',
-      cardId: E.id,
+      cardId: X.id,
       operationIndex: 0,
     })
     expect(save).not.toHaveBeenCalled()

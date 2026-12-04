@@ -448,7 +448,10 @@ export function applyVaultOperations(input: {
           }
         }
         for (const { cardId, copies } of operation.build) {
-          if (copies > (pool.get(cardId) ?? 0)) {
+          if (
+            !isStandardAttribute(cardId) &&
+            copies > (pool.get(cardId) ?? 0)
+          ) {
             return refuse('notOwned', cardId)
           }
         }
@@ -461,12 +464,15 @@ export function applyVaultOperations(input: {
         const used = new Map(operation.build.map((e) => [e.cardId, e.copies]))
         // As de atributo do cofre ficam com a sobra no lugar; as que só estavam na build vão para o fim.
         let leftover: TSlots = slots.flatMap((slot) => {
-          if (!isAttribute(slot.cardId)) return [slot]
+          if (!isAttribute(slot.cardId) || isStandardAttribute(slot.cardId)) {
+            return [slot]
+          }
           const rest =
             (pool.get(slot.cardId) ?? 0) - (used.get(slot.cardId) ?? 0)
           return rest > 0 ? [{ cardId: slot.cardId, quantity: rest }] : []
         })
         for (const { cardId } of sortedByCardId(build)) {
+          if (isStandardAttribute(cardId)) continue
           if (slots.some((slot) => slot.cardId === cardId)) continue
           const rest = (pool.get(cardId) ?? 0) - (used.get(cardId) ?? 0)
           if (rest <= 0) continue
