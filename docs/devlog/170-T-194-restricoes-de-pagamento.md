@@ -56,3 +56,12 @@ Faça `GET /parties/{id}` antes de cada sequência e consulte `members[0].player
 | 9 — Antes e depois | `ea01935b-d46a-41ca-877f-83f565e8f82b` | Em `symbols`, `t194-h1` (Força e Sanidade) começa inelegível. Envie `giveUpEvent` com o encontro atual, `move` para `base.dwarven-deeps`, `startEvent` e `revealEvent` com o novo `encounterId`. No mesmo evento `t194-payment.two-requirements` na nova zona, `symbols` volta a listar `t194-h1` e Ouro segue bloqueado. |
 
 As recusas verificadas no backend preservaram a linha inteira dos saves, inclusive `rngState`, `savedAt` e o ledger no cenário 7. A saída sem PA e o descarte integral de controle retornaram 200. A validação da interface fica com o frontend. Mantenha o aditivo em `implementado (BE)` até receber a confirmação da T-194.
+
+## Reentrega para revalidação da interface
+
+- **Data** — 2026-12-04
+- **Horas** — a preencher pelo autor
+- **Ambiente** — PostgreSQL local e API em `http://localhost:3333`. O `GET /health` confirmou o CONTRATO v1.62.
+- **Restauração** — oito saves tinham avançado em ações aceitas. Os estados de entrada foram reconstituídos no PostgreSQL com apoio dos recibos de sessão, mantendo os 16 IDs da tabela. Os saves reconstituídos têm novas revisões e datas de gravação. Os recibos documentam a projeção inicial e não constituem snapshots integrais do estado interno.
+- **Verificação** — os 16 GETs retornaram 200, com `restrictPayment` ativo em 13 saves. Os oito percursos reconstituídos passaram pelos POSTs de sucesso da tabela e retornaram ao ponto de entrada. Em Preparar, uma cópia manteve o efeito indisponível. Duas cópias projetaram os índices 0 e 2 e a ativação gastou ambas.
+- **Arquivo** — este devlog. A API e o PostgreSQL precisam ficar disponíveis para a nova rodada com MSW desligado. A T-194 segue aberta e o aditivo aguarda a validação do frontend.
