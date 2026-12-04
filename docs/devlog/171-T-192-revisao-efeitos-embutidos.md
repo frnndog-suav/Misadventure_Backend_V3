@@ -25,3 +25,18 @@ Em habilidade contínua, a duração configurada na habilidade substitui a do ef
 - **Checks** — 327 testes passaram em quatro arquivos, cobrindo montaria, evento aleatório, regras de efeitos e schemas. O runner padrão parou antes dos testes por falha de cache do binding nativo do SWC no Windows. A bateria focada usou configuração temporária do Vitest com aliases do projeto e transformação padrão, removida após a execução. Nenhum E2E ou teste do frontend foi executado.
 - **Ponte** — A autoria guiada com MSW pode usar cura imediata no uso da montaria e no desfecho de evento aleatório. Cura em desfecho de combate deve ficar fora das opções executáveis. As demais combinações sem evidência do consumidor ou da expiração permanecem pendentes. Para conferir os três casos em partida, usar jogador ferido acima de zero PV e abaixo do teto e isolar o passo de cura da variação de Pico e do respawn.
 - **Commit sugerido** — `docs/review embedded effect execution (t-192)`.
+
+## Entrega dos saves para validação no frontend
+
+- **Data e horas** — 2026-12-04. Horas a preencher, duração `null`.
+- **Ambiente** — API em `http://localhost:3333`, com o laboratório habilitado e PostgreSQL local. `GET /health` retornou 200 com `contractVersion: "1.62"`.
+- **Dados** — A coleção descartável `content/t192-healing/` foi publicada pelo editor para esta rodada. A montaria `t192-healing.ponei` tem uma habilidade de cura imediata para si mesma, fora de combate. O evento `t192-healing.fonte` tem um passo de cura imediata em cada desfecho. Os três saves começam em 15/22 PV.
+
+| Cenário | ID do save | Ação e resultado verificado via HTTP |
+| --- | --- | --- |
+| Montaria | `4db80e65-e0d8-4d1f-b1f7-288cfde466ad` | Em Preparar, usar Descanso do Pônei. 15 → 17 PV, 3 PA preservados. |
+| Êxito | `44296dc7-7812-4865-b72a-751adf320928` | Resolver a Fonte da T-192 com o mínimo de 1 Vigor atendido. 15 → 18 PV, desfecho `success`. |
+| Revés | `4e01475f-5968-4dea-8d1f-ef690e1d8c47` | Desistir na Fonte da T-192. 15 → 16 PV, desfecho `setback` com causa `gaveUp`. |
+
+- **Verificações** — Os três POSTs passaram com HTTP 200. Após restaurar os estados iniciais dos saves descartáveis no PostgreSQL, os três GETs confirmaram 15/22 PV, a habilidade disponível na montaria e o encontro revelado nos dois saves de evento.
+- **Pendência** — Validar os três cenários na interface com MSW desligado e trazer o resultado da T-192. Manter o backend e o PostgreSQL disponíveis até o retorno.

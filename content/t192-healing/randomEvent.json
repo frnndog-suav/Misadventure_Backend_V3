@@ -1,0 +1,60 @@
+[
+  {
+    "id": "t192-healing.fonte",
+    "title": "Fonte da T-192",
+    "flavorText": null,
+    "requirements": [
+      {
+        "id": "vigor",
+        "text": "Tenha pelo menos 1 de Vigor.",
+        "kind": "minimum",
+        "stat": "vigor",
+        "value": 1
+      }
+    ],
+    "goodOutcome": {
+      "text": "A fonte recupera 3 PV.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Recupere 3 PV.",
+            "activation": [
+              {
+                "kind": "heal",
+                "amount": 3
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "A fonte recupera 1 PV.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Recupere 1 PV.",
+            "activation": [
+              {
+                "kind": "heal",
+                "amount": 1
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
+    "noEscape": false
+  }
+]

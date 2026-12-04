@@ -1,0 +1,46 @@
+[
+  {
+    "id": "t192-healing.ponei",
+    "name": "P?nei da T-192",
+    "flavorText": null,
+    "rarity": "common",
+    "mountTypes": ["beast"],
+    "creature": "P?nei",
+    "effects": [],
+    "abilities": [
+      {
+        "name": "Descanso do P?nei",
+        "text": "Recupere 2 PV.",
+        "id": "descanso",
+        "form": "targeted",
+        "element": null,
+        "cost": [],
+        "power": null,
+        "effects": [
+          {
+            "text": "Recupere 2 PV.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "heal",
+                "amount": 2
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        ],
+        "cooldown": 0,
+        "timing": "outsideCombat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": null,
+        "channel": null
+      }
+    ]
+  }
+]
