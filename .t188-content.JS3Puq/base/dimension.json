@@ -1,0 +1,1270 @@
+[
+  {
+    "id": "base.old-coast",
+    "name": "Costa Velha",
+    "flavorText": null,
+    "releaseOrder": 1,
+    "arrivalZoneTitle": "Vila do Porto",
+    "effects": [],
+    "rewardDecks": [
+      {
+        "zoneType": "urban",
+        "cards": [
+          {
+            "cardId": "base.red-potion",
+            "copies": 3
+          },
+          {
+            "cardId": "base.blue-tonic",
+            "copies": 2
+          },
+          {
+            "cardId": "base.montressor-iron",
+            "copies": 2
+          },
+          {
+            "cardId": "base.moonpetal",
+            "copies": 1
+          },
+          {
+            "cardId": "base.gilded-die",
+            "copies": 1
+          },
+          {
+            "cardId": "base.squire-longsword",
+            "copies": 1
+          },
+          {
+            "cardId": "base.chainmail",
+            "copies": 1
+          },
+          {
+            "cardId": "base.wanderer-boots",
+            "copies": 1
+          },
+          {
+            "cardId": "base.owl-hood",
+            "copies": 1
+          }
+        ]
+      },
+      {
+        "zoneType": "fortified",
+        "cards": [
+          {
+            "cardId": "base.red-potion",
+            "copies": 3
+          },
+          {
+            "cardId": "base.blue-tonic",
+            "copies": 2
+          },
+          {
+            "cardId": "base.montressor-iron",
+            "copies": 2
+          },
+          {
+            "cardId": "base.moonpetal",
+            "copies": 1
+          },
+          {
+            "cardId": "base.gilded-die",
+            "copies": 1
+          },
+          {
+            "cardId": "base.squire-longsword",
+            "copies": 1
+          },
+          {
+            "cardId": "base.chainmail",
+            "copies": 1
+          },
+          {
+            "cardId": "base.wanderer-boots",
+            "copies": 1
+          },
+          {
+            "cardId": "base.owl-hood",
+            "copies": 1
+          }
+        ]
+      },
+      {
+        "zoneType": "rural",
+        "cards": [
+          {
+            "cardId": "base.red-potion",
+            "copies": 3
+          },
+          {
+            "cardId": "base.blue-tonic",
+            "copies": 2
+          },
+          {
+            "cardId": "base.montressor-iron",
+            "copies": 2
+          },
+          {
+            "cardId": "base.moonpetal",
+            "copies": 1
+          },
+          {
+            "cardId": "base.gilded-die",
+            "copies": 1
+          },
+          {
+            "cardId": "base.squire-longsword",
+            "copies": 1
+          },
+          {
+            "cardId": "base.chainmail",
+            "copies": 1
+          },
+          {
+            "cardId": "base.wanderer-boots",
+            "copies": 1
+          },
+          {
+            "cardId": "base.owl-hood",
+            "copies": 1
+          }
+        ]
+      },
+      {
+        "zoneType": "forest",
+        "cards": [
+          {
+            "cardId": "base.red-potion",
+            "copies": 3
+          },
+          {
+            "cardId": "base.blue-tonic",
+            "copies": 2
+          },
+          {
+            "cardId": "base.montressor-iron",
+            "copies": 2
+          },
+          {
+            "cardId": "base.moonpetal",
+            "copies": 1
+          },
+          {
+            "cardId": "base.gilded-die",
+            "copies": 1
+          },
+          {
+            "cardId": "base.squire-longsword",
+            "copies": 1
+          },
+          {
+            "cardId": "base.chainmail",
+            "copies": 1
+          },
+          {
+            "cardId": "base.wanderer-boots",
+            "copies": 1
+          },
+          {
+            "cardId": "base.owl-hood",
+            "copies": 1
+          }
+        ]
+      },
+      {
+        "zoneType": "mountainous",
+        "cards": [
+          {
+            "cardId": "base.red-potion",
+            "copies": 3
+          },
+          {
+            "cardId": "base.blue-tonic",
+            "copies": 2
+          },
+          {
+            "cardId": "base.montressor-iron",
+            "copies": 2
+          },
+          {
+            "cardId": "base.moonpetal",
+            "copies": 1
+          },
+          {
+            "cardId": "base.gilded-die",
+            "copies": 1
+          },
+          {
+            "cardId": "base.squire-longsword",
+            "copies": 1
+          },
+          {
+            "cardId": "base.chainmail",
+            "copies": 1
+          },
+          {
+            "cardId": "base.wanderer-boots",
+            "copies": 1
+          },
+          {
+            "cardId": "base.owl-hood",
+            "copies": 1
+          }
+        ]
+      },
+      {
+        "zoneType": "underground",
+        "cards": [
+          {
+            "cardId": "base.red-potion",
+            "copies": 3
+          },
+          {
+            "cardId": "base.blue-tonic",
+            "copies": 2
+          },
+          {
+            "cardId": "base.montressor-iron",
+            "copies": 2
+          },
+          {
+            "cardId": "base.moonpetal",
+            "copies": 1
+          },
+          {
+            "cardId": "base.gilded-die",
+            "copies": 1
+          },
+          {
+            "cardId": "base.squire-longsword",
+            "copies": 1
+          },
+          {
+            "cardId": "base.chainmail",
+            "copies": 1
+          },
+          {
+            "cardId": "base.wanderer-boots",
+            "copies": 1
+          },
+          {
+            "cardId": "base.owl-hood",
+            "copies": 1
+          }
+        ]
+      },
+      {
+        "zoneType": "swamp",
+        "cards": [
+          {
+            "cardId": "base.red-potion",
+            "copies": 3
+          },
+          {
+            "cardId": "base.blue-tonic",
+            "copies": 2
+          },
+          {
+            "cardId": "base.montressor-iron",
+            "copies": 2
+          },
+          {
+            "cardId": "base.moonpetal",
+            "copies": 1
+          },
+          {
+            "cardId": "base.gilded-die",
+            "copies": 1
+          },
+          {
+            "cardId": "base.squire-longsword",
+            "copies": 1
+          },
+          {
+            "cardId": "base.chainmail",
+            "copies": 1
+          },
+          {
+            "cardId": "base.wanderer-boots",
+            "copies": 1
+          },
+          {
+            "cardId": "base.owl-hood",
+            "copies": 1
+          }
+        ]
+      },
+      {
+        "zoneType": "grassland",
+        "cards": [
+          {
+            "cardId": "base.red-potion",
+            "copies": 3
+          },
+          {
+            "cardId": "base.blue-tonic",
+            "copies": 2
+          },
+          {
+            "cardId": "base.montressor-iron",
+            "copies": 2
+          },
+          {
+            "cardId": "base.moonpetal",
+            "copies": 1
+          },
+          {
+            "cardId": "base.gilded-die",
+            "copies": 1
+          },
+          {
+            "cardId": "base.squire-longsword",
+            "copies": 1
+          },
+          {
+            "cardId": "base.chainmail",
+            "copies": 1
+          },
+          {
+            "cardId": "base.wanderer-boots",
+            "copies": 1
+          },
+          {
+            "cardId": "base.owl-hood",
+            "copies": 1
+          }
+        ]
+      },
+      {
+        "zoneType": "volcanic",
+        "cards": [
+          {
+            "cardId": "base.red-potion",
+            "copies": 3
+          },
+          {
+            "cardId": "base.blue-tonic",
+            "copies": 2
+          },
+          {
+            "cardId": "base.montressor-iron",
+            "copies": 2
+          },
+          {
+            "cardId": "base.moonpetal",
+            "copies": 1
+          },
+          {
+            "cardId": "base.gilded-die",
+            "copies": 1
+          },
+          {
+            "cardId": "base.squire-longsword",
+            "copies": 1
+          },
+          {
+            "cardId": "base.chainmail",
+            "copies": 1
+          },
+          {
+            "cardId": "base.wanderer-boots",
+            "copies": 1
+          },
+          {
+            "cardId": "base.owl-hood",
+            "copies": 1
+          }
+        ]
+      },
+      {
+        "zoneType": "lacustrine",
+        "cards": [
+          {
+            "cardId": "base.red-potion",
+            "copies": 3
+          },
+          {
+            "cardId": "base.blue-tonic",
+            "copies": 2
+          },
+          {
+            "cardId": "base.montressor-iron",
+            "copies": 2
+          },
+          {
+            "cardId": "base.moonpetal",
+            "copies": 1
+          },
+          {
+            "cardId": "base.gilded-die",
+            "copies": 1
+          },
+          {
+            "cardId": "base.squire-longsword",
+            "copies": 1
+          },
+          {
+            "cardId": "base.chainmail",
+            "copies": 1
+          },
+          {
+            "cardId": "base.wanderer-boots",
+            "copies": 1
+          },
+          {
+            "cardId": "base.owl-hood",
+            "copies": 1
+          }
+        ]
+      },
+      {
+        "zoneType": "fluvial",
+        "cards": [
+          {
+            "cardId": "base.red-potion",
+            "copies": 3
+          },
+          {
+            "cardId": "base.blue-tonic",
+            "copies": 2
+          },
+          {
+            "cardId": "base.montressor-iron",
+            "copies": 2
+          },
+          {
+            "cardId": "base.moonpetal",
+            "copies": 1
+          },
+          {
+            "cardId": "base.gilded-die",
+            "copies": 1
+          },
+          {
+            "cardId": "base.squire-longsword",
+            "copies": 1
+          },
+          {
+            "cardId": "base.chainmail",
+            "copies": 1
+          },
+          {
+            "cardId": "base.wanderer-boots",
+            "copies": 1
+          },
+          {
+            "cardId": "base.owl-hood",
+            "copies": 1
+          }
+        ]
+      },
+      {
+        "zoneType": "coastal",
+        "cards": [
+          {
+            "cardId": "base.red-potion",
+            "copies": 3
+          },
+          {
+            "cardId": "base.blue-tonic",
+            "copies": 2
+          },
+          {
+            "cardId": "base.montressor-iron",
+            "copies": 2
+          },
+          {
+            "cardId": "base.moonpetal",
+            "copies": 1
+          },
+          {
+            "cardId": "base.gilded-die",
+            "copies": 1
+          },
+          {
+            "cardId": "base.squire-longsword",
+            "copies": 1
+          },
+          {
+            "cardId": "base.chainmail",
+            "copies": 1
+          },
+          {
+            "cardId": "base.wanderer-boots",
+            "copies": 1
+          },
+          {
+            "cardId": "base.owl-hood",
+            "copies": 1
+          }
+        ]
+      },
+      {
+        "zoneType": "desert",
+        "cards": [
+          {
+            "cardId": "base.red-potion",
+            "copies": 3
+          },
+          {
+            "cardId": "base.blue-tonic",
+            "copies": 2
+          },
+          {
+            "cardId": "base.montressor-iron",
+            "copies": 2
+          },
+          {
+            "cardId": "base.moonpetal",
+            "copies": 1
+          },
+          {
+            "cardId": "base.gilded-die",
+            "copies": 1
+          },
+          {
+            "cardId": "base.squire-longsword",
+            "copies": 1
+          },
+          {
+            "cardId": "base.chainmail",
+            "copies": 1
+          },
+          {
+            "cardId": "base.wanderer-boots",
+            "copies": 1
+          },
+          {
+            "cardId": "base.owl-hood",
+            "copies": 1
+          }
+        ]
+      },
+      {
+        "zoneType": "religious",
+        "cards": [
+          {
+            "cardId": "base.red-potion",
+            "copies": 3
+          },
+          {
+            "cardId": "base.blue-tonic",
+            "copies": 2
+          },
+          {
+            "cardId": "base.montressor-iron",
+            "copies": 2
+          },
+          {
+            "cardId": "base.moonpetal",
+            "copies": 1
+          },
+          {
+            "cardId": "base.gilded-die",
+            "copies": 1
+          },
+          {
+            "cardId": "base.squire-longsword",
+            "copies": 1
+          },
+          {
+            "cardId": "base.chainmail",
+            "copies": 1
+          },
+          {
+            "cardId": "base.wanderer-boots",
+            "copies": 1
+          },
+          {
+            "cardId": "base.owl-hood",
+            "copies": 1
+          }
+        ]
+      },
+      {
+        "zoneType": "industrial",
+        "cards": [
+          {
+            "cardId": "base.red-potion",
+            "copies": 3
+          },
+          {
+            "cardId": "base.blue-tonic",
+            "copies": 2
+          },
+          {
+            "cardId": "base.montressor-iron",
+            "copies": 2
+          },
+          {
+            "cardId": "base.moonpetal",
+            "copies": 1
+          },
+          {
+            "cardId": "base.gilded-die",
+            "copies": 1
+          },
+          {
+            "cardId": "base.squire-longsword",
+            "copies": 1
+          },
+          {
+            "cardId": "base.chainmail",
+            "copies": 1
+          },
+          {
+            "cardId": "base.wanderer-boots",
+            "copies": 1
+          },
+          {
+            "cardId": "base.owl-hood",
+            "copies": 1
+          }
+        ]
+      },
+      {
+        "zoneType": "inhabited",
+        "cards": [
+          {
+            "cardId": "base.red-potion",
+            "copies": 3
+          },
+          {
+            "cardId": "base.blue-tonic",
+            "copies": 2
+          },
+          {
+            "cardId": "base.montressor-iron",
+            "copies": 2
+          },
+          {
+            "cardId": "base.moonpetal",
+            "copies": 1
+          },
+          {
+            "cardId": "base.gilded-die",
+            "copies": 1
+          },
+          {
+            "cardId": "base.squire-longsword",
+            "copies": 1
+          },
+          {
+            "cardId": "base.chainmail",
+            "copies": 1
+          },
+          {
+            "cardId": "base.wanderer-boots",
+            "copies": 1
+          },
+          {
+            "cardId": "base.owl-hood",
+            "copies": 1
+          }
+        ]
+      }
+    ],
+    "eventDecks": [
+      {
+        "zoneType": "urban",
+        "cards": [
+          {
+            "cardId": "base.abandoned-cart",
+            "copies": 1
+          },
+          {
+            "cardId": "base.goblin-ambush",
+            "copies": 1
+          },
+          {
+            "cardId": "base.wandering-bard",
+            "copies": 1
+          },
+          {
+            "cardId": "base.collapsed-bridge",
+            "copies": 1
+          },
+          {
+            "cardId": "base.whispering-shrine",
+            "copies": 1
+          },
+          {
+            "cardId": "base.riddle-sphinx",
+            "copies": 1
+          },
+          {
+            "cardId": "base.lost-merchant",
+            "copies": 1
+          },
+          {
+            "cardId": "base.goblin-raiders",
+            "copies": 1
+          },
+          {
+            "cardId": "base.crypt-skeletons",
+            "copies": 1
+          },
+          {
+            "cardId": "base.marsh-troll",
+            "copies": 1
+          }
+        ]
+      },
+      {
+        "zoneType": "fortified",
+        "cards": [
+          {
+            "cardId": "base.wandering-bard",
+            "copies": 1
+          },
+          {
+            "cardId": "base.collapsed-bridge",
+            "copies": 1
+          },
+          {
+            "cardId": "base.whispering-shrine",
+            "copies": 1
+          },
+          {
+            "cardId": "base.riddle-sphinx",
+            "copies": 1
+          },
+          {
+            "cardId": "base.lost-merchant",
+            "copies": 1
+          },
+          {
+            "cardId": "base.goblin-raiders",
+            "copies": 1
+          },
+          {
+            "cardId": "base.crypt-skeletons",
+            "copies": 1
+          },
+          {
+            "cardId": "base.marsh-troll",
+            "copies": 1
+          }
+        ]
+      },
+      {
+        "zoneType": "rural",
+        "cards": [
+          {
+            "cardId": "base.wandering-bard",
+            "copies": 1
+          },
+          {
+            "cardId": "base.collapsed-bridge",
+            "copies": 1
+          },
+          {
+            "cardId": "base.whispering-shrine",
+            "copies": 1
+          },
+          {
+            "cardId": "base.riddle-sphinx",
+            "copies": 1
+          },
+          {
+            "cardId": "base.lost-merchant",
+            "copies": 1
+          },
+          {
+            "cardId": "base.goblin-raiders",
+            "copies": 1
+          },
+          {
+            "cardId": "base.crypt-skeletons",
+            "copies": 1
+          },
+          {
+            "cardId": "base.marsh-troll",
+            "copies": 1
+          }
+        ]
+      },
+      {
+        "zoneType": "forest",
+        "cards": [
+          {
+            "cardId": "base.wandering-bard",
+            "copies": 1
+          },
+          {
+            "cardId": "base.collapsed-bridge",
+            "copies": 1
+          },
+          {
+            "cardId": "base.whispering-shrine",
+            "copies": 1
+          },
+          {
+            "cardId": "base.riddle-sphinx",
+            "copies": 1
+          },
+          {
+            "cardId": "base.lost-merchant",
+            "copies": 1
+          },
+          {
+            "cardId": "base.goblin-raiders",
+            "copies": 1
+          },
+          {
+            "cardId": "base.crypt-skeletons",
+            "copies": 1
+          },
+          {
+            "cardId": "base.marsh-troll",
+            "copies": 1
+          }
+        ]
+      },
+      {
+        "zoneType": "mountainous",
+        "cards": [
+          {
+            "cardId": "base.wandering-bard",
+            "copies": 1
+          },
+          {
+            "cardId": "base.collapsed-bridge",
+            "copies": 1
+          },
+          {
+            "cardId": "base.whispering-shrine",
+            "copies": 1
+          },
+          {
+            "cardId": "base.riddle-sphinx",
+            "copies": 1
+          },
+          {
+            "cardId": "base.lost-merchant",
+            "copies": 1
+          },
+          {
+            "cardId": "base.goblin-raiders",
+            "copies": 1
+          },
+          {
+            "cardId": "base.crypt-skeletons",
+            "copies": 1
+          },
+          {
+            "cardId": "base.marsh-troll",
+            "copies": 1
+          }
+        ]
+      },
+      {
+        "zoneType": "underground",
+        "cards": [
+          {
+            "cardId": "base.wandering-bard",
+            "copies": 1
+          },
+          {
+            "cardId": "base.collapsed-bridge",
+            "copies": 1
+          },
+          {
+            "cardId": "base.whispering-shrine",
+            "copies": 1
+          },
+          {
+            "cardId": "base.riddle-sphinx",
+            "copies": 1
+          },
+          {
+            "cardId": "base.lost-merchant",
+            "copies": 1
+          },
+          {
+            "cardId": "base.goblin-raiders",
+            "copies": 1
+          },
+          {
+            "cardId": "base.crypt-skeletons",
+            "copies": 1
+          },
+          {
+            "cardId": "base.marsh-troll",
+            "copies": 1
+          }
+        ]
+      },
+      {
+        "zoneType": "swamp",
+        "cards": [
+          {
+            "cardId": "base.wandering-bard",
+            "copies": 1
+          },
+          {
+            "cardId": "base.collapsed-bridge",
+            "copies": 1
+          },
+          {
+            "cardId": "base.whispering-shrine",
+            "copies": 1
+          },
+          {
+            "cardId": "base.riddle-sphinx",
+            "copies": 1
+          },
+          {
+            "cardId": "base.lost-merchant",
+            "copies": 1
+          },
+          {
+            "cardId": "base.goblin-raiders",
+            "copies": 1
+          },
+          {
+            "cardId": "base.crypt-skeletons",
+            "copies": 1
+          },
+          {
+            "cardId": "base.marsh-troll",
+            "copies": 1
+          }
+        ]
+      },
+      {
+        "zoneType": "grassland",
+        "cards": [
+          {
+            "cardId": "base.wandering-bard",
+            "copies": 1
+          },
+          {
+            "cardId": "base.collapsed-bridge",
+            "copies": 1
+          },
+          {
+            "cardId": "base.whispering-shrine",
+            "copies": 1
+          },
+          {
+            "cardId": "base.riddle-sphinx",
+            "copies": 1
+          },
+          {
+            "cardId": "base.lost-merchant",
+            "copies": 1
+          },
+          {
+            "cardId": "base.goblin-raiders",
+            "copies": 1
+          },
+          {
+            "cardId": "base.crypt-skeletons",
+            "copies": 1
+          },
+          {
+            "cardId": "base.marsh-troll",
+            "copies": 1
+          }
+        ]
+      },
+      {
+        "zoneType": "volcanic",
+        "cards": [
+          {
+            "cardId": "base.wandering-bard",
+            "copies": 1
+          },
+          {
+            "cardId": "base.collapsed-bridge",
+            "copies": 1
+          },
+          {
+            "cardId": "base.whispering-shrine",
+            "copies": 1
+          },
+          {
+            "cardId": "base.riddle-sphinx",
+            "copies": 1
+          },
+          {
+            "cardId": "base.lost-merchant",
+            "copies": 1
+          },
+          {
+            "cardId": "base.goblin-raiders",
+            "copies": 1
+          },
+          {
+            "cardId": "base.crypt-skeletons",
+            "copies": 1
+          },
+          {
+            "cardId": "base.marsh-troll",
+            "copies": 1
+          }
+        ]
+      },
+      {
+        "zoneType": "lacustrine",
+        "cards": [
+          {
+            "cardId": "base.wandering-bard",
+            "copies": 1
+          },
+          {
+            "cardId": "base.collapsed-bridge",
+            "copies": 1
+          },
+          {
+            "cardId": "base.whispering-shrine",
+            "copies": 1
+          },
+          {
+            "cardId": "base.riddle-sphinx",
+            "copies": 1
+          },
+          {
+            "cardId": "base.lost-merchant",
+            "copies": 1
+          },
+          {
+            "cardId": "base.goblin-raiders",
+            "copies": 1
+          },
+          {
+            "cardId": "base.crypt-skeletons",
+            "copies": 1
+          },
+          {
+            "cardId": "base.marsh-troll",
+            "copies": 1
+          }
+        ]
+      },
+      {
+        "zoneType": "fluvial",
+        "cards": [
+          {
+            "cardId": "base.wandering-bard",
+            "copies": 1
+          },
+          {
+            "cardId": "base.collapsed-bridge",
+            "copies": 1
+          },
+          {
+            "cardId": "base.whispering-shrine",
+            "copies": 1
+          },
+          {
+            "cardId": "base.riddle-sphinx",
+            "copies": 1
+          },
+          {
+            "cardId": "base.lost-merchant",
+            "copies": 1
+          },
+          {
+            "cardId": "base.goblin-raiders",
+            "copies": 1
+          },
+          {
+            "cardId": "base.crypt-skeletons",
+            "copies": 1
+          },
+          {
+            "cardId": "base.marsh-troll",
+            "copies": 1
+          }
+        ]
+      },
+      {
+        "zoneType": "coastal",
+        "cards": [
+          {
+            "cardId": "base.wandering-bard",
+            "copies": 1
+          },
+          {
+            "cardId": "base.collapsed-bridge",
+            "copies": 1
+          },
+          {
+            "cardId": "base.whispering-shrine",
+            "copies": 1
+          },
+          {
+            "cardId": "base.riddle-sphinx",
+            "copies": 1
+          },
+          {
+            "cardId": "base.lost-merchant",
+            "copies": 1
+          },
+          {
+            "cardId": "base.goblin-raiders",
+            "copies": 1
+          },
+          {
+            "cardId": "base.crypt-skeletons",
+            "copies": 1
+          },
+          {
+            "cardId": "base.marsh-troll",
+            "copies": 1
+          }
+        ]
+      },
+      {
+        "zoneType": "desert",
+        "cards": [
+          {
+            "cardId": "base.wandering-bard",
+            "copies": 1
+          },
+          {
+            "cardId": "base.collapsed-bridge",
+            "copies": 1
+          },
+          {
+            "cardId": "base.whispering-shrine",
+            "copies": 1
+          },
+          {
+            "cardId": "base.riddle-sphinx",
+            "copies": 1
+          },
+          {
+            "cardId": "base.lost-merchant",
+            "copies": 1
+          },
+          {
+            "cardId": "base.goblin-raiders",
+            "copies": 1
+          },
+          {
+            "cardId": "base.crypt-skeletons",
+            "copies": 1
+          },
+          {
+            "cardId": "base.marsh-troll",
+            "copies": 1
+          }
+        ]
+      },
+      {
+        "zoneType": "religious",
+        "cards": [
+          {
+            "cardId": "base.wandering-bard",
+            "copies": 1
+          },
+          {
+            "cardId": "base.collapsed-bridge",
+            "copies": 1
+          },
+          {
+            "cardId": "base.whispering-shrine",
+            "copies": 1
+          },
+          {
+            "cardId": "base.riddle-sphinx",
+            "copies": 1
+          },
+          {
+            "cardId": "base.lost-merchant",
+            "copies": 1
+          },
+          {
+            "cardId": "base.goblin-raiders",
+            "copies": 1
+          },
+          {
+            "cardId": "base.crypt-skeletons",
+            "copies": 1
+          },
+          {
+            "cardId": "base.marsh-troll",
+            "copies": 1
+          }
+        ]
+      },
+      {
+        "zoneType": "industrial",
+        "cards": [
+          {
+            "cardId": "base.wandering-bard",
+            "copies": 1
+          },
+          {
+            "cardId": "base.collapsed-bridge",
+            "copies": 1
+          },
+          {
+            "cardId": "base.whispering-shrine",
+            "copies": 1
+          },
+          {
+            "cardId": "base.riddle-sphinx",
+            "copies": 1
+          },
+          {
+            "cardId": "base.lost-merchant",
+            "copies": 1
+          },
+          {
+            "cardId": "base.goblin-raiders",
+            "copies": 1
+          },
+          {
+            "cardId": "base.crypt-skeletons",
+            "copies": 1
+          },
+          {
+            "cardId": "base.marsh-troll",
+            "copies": 1
+          }
+        ]
+      },
+      {
+        "zoneType": "inhabited",
+        "cards": [
+          {
+            "cardId": "base.wandering-bard",
+            "copies": 1
+          },
+          {
+            "cardId": "base.collapsed-bridge",
+            "copies": 1
+          },
+          {
+            "cardId": "base.whispering-shrine",
+            "copies": 1
+          },
+          {
+            "cardId": "base.riddle-sphinx",
+            "copies": 1
+          },
+          {
+            "cardId": "base.lost-merchant",
+            "copies": 1
+          },
+          {
+            "cardId": "base.goblin-raiders",
+            "copies": 1
+          },
+          {
+            "cardId": "base.crypt-skeletons",
+            "copies": 1
+          },
+          {
+            "cardId": "base.marsh-troll",
+            "copies": 1
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,326 @@
+[
+  {
+    "id": "base.abandoned-cart",
+    "title": "Carroça Abandonada",
+    "flavorText": "Há rodas quebradas e nenhum dono à vista.",
+    "requirements": [
+      {
+        "id": "inspect-cart",
+        "text": "Entregue 1 símbolo de Sabedoria.",
+        "kind": "attributes",
+        "specific": {
+          "wisdom": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "O grupo encontra provisões intactas.",
+      "steps": [
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "A carroça desaba e fere quem a vasculha.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 2 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 2
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "noEscape": false,
+    "escapeThreshold": null
+  },
+  {
+    "id": "base.wandering-bard",
+    "title": "O Bardo Errante",
+    "flavorText": "Uma canção conhecida ecoa na estrada.",
+    "requirements": [
+      {
+        "id": "sing-along",
+        "text": "Entregue 2 símbolos de Carisma.",
+        "kind": "attributes",
+        "specific": {
+          "charisma": 2
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "O bardo, encantado, divide suas moedas.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Ganhe 6 de ouro.",
+            "activation": [
+              {
+                "kind": "gainGold",
+                "amount": 6
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Você desafina e o bardo cobra pela lição.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 3 de ouro.",
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 3
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "noEscape": false,
+    "escapeThreshold": null
+  },
+  {
+    "id": "base.collapsed-bridge",
+    "title": "A Ponte Desabada",
+    "flavorText": "Tábuas podres pendem sobre o abismo.",
+    "requirements": [
+      {
+        "id": "cross",
+        "text": "Entregue 1 símbolo de Destreza e 1 de Força.",
+        "kind": "attributes",
+        "specific": {
+          "dexterity": 1,
+          "strength": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Você atravessa e encontra um baú do outro lado.",
+      "steps": [
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Uma tábua cede e você cai no riacho.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 3 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 3
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "noEscape": false,
+    "escapeThreshold": null
+  },
+  {
+    "id": "base.whispering-shrine",
+    "title": "O Santuário Sussurrante",
+    "flavorText": "Velas acendem sozinhas quando você se aproxima.",
+    "requirements": [
+      {
+        "id": "pray",
+        "text": "Entregue 1 símbolo de Espírito e 1 de Sabedoria.",
+        "kind": "attributes",
+        "specific": {
+          "spirit": 1,
+          "wisdom": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Uma bênção antiga recai sobre você.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Recupere 4 de vida.",
+            "activation": [
+              {
+                "kind": "heal",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Vozes perturbam sua mente.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 2 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 2
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "noEscape": false,
+    "escapeThreshold": null
+  },
+  {
+    "id": "base.riddle-sphinx",
+    "title": "O Enigma da Esfinge de Pedra",
+    "flavorText": "Olhos de pedra seguem cada passo.",
+    "requirements": [
+      {
+        "id": "answer",
+        "text": "Entregue 2 símbolos de Inteligência.",
+        "kind": "attributes",
+        "specific": {
+          "intelligence": 2
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "A esfinge sorri e revela um tesouro.",
+      "steps": [
+        {
+          "type": "drawRewards",
+          "count": 2
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "A resposta errada custa caro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 4 de ouro.",
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "noEscape": false,
+    "escapeThreshold": null
+  },
+  {
+    "id": "base.lost-merchant",
+    "title": "O Mercador Perdido",
+    "flavorText": "Uma carroça atolada e um homem desesperado.",
+    "requirements": [
+      {
+        "id": "help",
+        "text": "Entregue 2 símbolos quaisquer.",
+        "kind": "attributes",
+        "specific": {},
+        "any": 2
+      }
+    ],
+    "goodOutcome": {
+      "text": "Agradecido, ele paga pela ajuda.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Ganhe 5 de ouro.",
+            "activation": [
+              {
+                "kind": "gainGold",
+                "amount": 5
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "O esforço foi em vão e cansativo.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 1 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 1
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "noEscape": false,
+    "escapeThreshold": null
+  }
+]

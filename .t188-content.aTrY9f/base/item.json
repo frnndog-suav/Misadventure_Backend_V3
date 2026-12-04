@@ -1,0 +1,242 @@
+[
+  {
+    "id": "base.healing-herb",
+    "name": "Erva Medicinal",
+    "flavorText": "Cheira a campo depois da chuva.",
+    "rarity": "common",
+    "itemCategory": "consumable",
+    "tags": ["erva"],
+    "effects": [
+      {
+        "text": "Recupera 3 de vida.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "consumeSelf"
+          }
+        ],
+        "activation": [
+          {
+            "kind": "heal",
+            "amount": 3
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
+        "mark": null
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null
+  },
+  {
+    "id": "base.red-potion",
+    "name": "Poção Rubra",
+    "flavorText": null,
+    "rarity": "common",
+    "itemCategory": "consumable",
+    "tags": ["poção"],
+    "effects": [
+      {
+        "text": "Recupera 5 de vida.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "consumeSelf"
+          }
+        ],
+        "activation": [
+          {
+            "kind": "heal",
+            "amount": 5
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
+        "mark": null
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "stockPrice": 6
+  },
+  {
+    "id": "base.blue-tonic",
+    "name": "Tônico Azul",
+    "flavorText": null,
+    "rarity": "common",
+    "itemCategory": "consumable",
+    "tags": ["poção"],
+    "effects": [
+      {
+        "text": "Restaura 4 de Vigor.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "consumeSelf"
+          }
+        ],
+        "activation": [
+          {
+            "kind": "restoreVigor",
+            "amount": 4
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
+        "mark": null
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "stockPrice": 8
+  },
+  {
+    "id": "base.troll-blood-draught",
+    "name": "Gole de Sangue de Troll",
+    "flavorText": null,
+    "rarity": "uncommon",
+    "itemCategory": "consumable",
+    "tags": [],
+    "effects": [
+      {
+        "text": "+3 de Defesa durante 2 vezes suas.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "consumeSelf"
+          }
+        ],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "defense",
+                "amount": 3
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "forOwnTurns",
+          "turns": 2
+        },
+        "mark": "buff"
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "stockPrice": 14
+  },
+  {
+    "id": "base.montressor-iron",
+    "name": "Ferro de Montressor",
+    "flavorText": null,
+    "rarity": "common",
+    "itemCategory": "material",
+    "tags": ["minério"],
+    "effects": [],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": "pickaxe"
+  },
+  {
+    "id": "base.moonpetal",
+    "name": "Pétala Lunar",
+    "flavorText": null,
+    "rarity": "uncommon",
+    "itemCategory": "material",
+    "tags": ["erva"],
+    "effects": [],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null
+  },
+  {
+    "id": "base.dwarven-pickaxe",
+    "name": "Picareta Anã",
+    "flavorText": null,
+    "rarity": "common",
+    "itemCategory": "tool",
+    "tags": ["ferramenta"],
+    "effects": [],
+    "toolKind": "pickaxe",
+    "scavengeZoneTypes": ["underground", "mountainous"],
+    "scavengeTool": null,
+    "stockPrice": 18
+  },
+  {
+    "id": "base.gilded-die",
+    "name": "Dado Dourado",
+    "flavorText": "Sempre cai do lado que o dono deseja… quase sempre.",
+    "rarity": "rare",
+    "itemCategory": "treasure",
+    "tags": [],
+    "effects": [
+      {
+        "text": "Pague 4 moedas: some 2 ao resultado do dado até o fim do evento.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "payGold",
+            "amount": 4
+          }
+        ],
+        "activation": [
+          {
+            "kind": "diceResultModifier",
+            "amount": 2
+          }
+        ],
+        "duration": {
+          "kind": "untilEventEnd"
+        },
+        "mark": "buff"
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null
+  },
+  {
+    "id": "base.saint-relic",
+    "name": "Relíquia de Santa Aurélia",
+    "flavorText": null,
+    "rarity": "epic",
+    "itemCategory": "relic",
+    "tags": [],
+    "effects": [
+      {
+        "text": "Doe 3 de vida: compre 2 cartas.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "donateLife",
+            "amount": 3
+          }
+        ],
+        "activation": [
+          {
+            "kind": "drawCards",
+            "count": 2
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
+        "mark": null
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null
+  }
+]

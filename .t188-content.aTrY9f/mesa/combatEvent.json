@@ -1,0 +1,64 @@
+[
+  {
+    "id": "mesa.lobos",
+    "artAssetId": null,
+    "title": "Lobos",
+    "flavorText": "Ossos se erguem do pó.",
+    "enemies": [
+      {
+        "name": "Esqueleto Guardião",
+        "flavorText": null,
+        "count": 2,
+        "enemyTypes": ["beast"],
+        "creature": "Esqueleto",
+        "enemyCategory": "elite",
+        "element": null,
+        "health": 7,
+        "modifiers": {
+          "attack": 3,
+          "defense": 2,
+          "accuracy": 2,
+          "evasion": 1,
+          "celerity": 1,
+          "piercing": 0,
+          "reflection": 0
+        },
+        "vigor": null,
+        "abilities": [],
+        "behavior": "defensive"
+      }
+    ],
+    "noEscape": false,
+    "goodOutcome": {
+      "text": "Entre os ossos, algo brilha.",
+      "steps": [
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "O frio da morte penetra seus ossos.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 3 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 3
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "status": "draft"
+  }
+]

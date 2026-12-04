@@ -1,0 +1,51 @@
+[
+  {
+    "id": "mesa.espada",
+    "artAssetId": "b78a28269a30bb868511ae366143b5b3e44ca9cdcdf49567b1e2702681f806c1.png",
+    "name": "Espada",
+    "flavorText": null,
+    "rarity": "rare",
+    "slot": "weapon",
+    "tags": ["metal"],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 2
+      }
+    ],
+    "peakRequirement": null,
+    "classRestriction": ["warrior"],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [],
+    "refinement": null,
+    "enchantment": null,
+    "priceMultiplier": 1,
+    "scavengeTool": null
+  },
+  {
+    "id": "mesa.manto",
+    "artAssetId": null,
+    "name": "Manto",
+    "flavorText": null,
+    "rarity": "common",
+    "slot": "cape",
+    "tags": ["metal"],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 2
+      }
+    ],
+    "peakRequirement": null,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [],
+    "refinement": null,
+    "enchantment": null,
+    "priceMultiplier": 1,
+    "scavengeTool": null,
+    "status": "draft"
+  }
+]

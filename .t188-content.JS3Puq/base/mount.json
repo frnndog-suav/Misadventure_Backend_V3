@@ -1,0 +1,33 @@
+[
+  {
+    "id": "base.highland-pony",
+    "name": "Pônei das Terras Altas",
+    "flavorText": "Teimoso, mas nunca se perde.",
+    "rarity": "uncommon",
+    "mountTypes": ["beast"],
+    "creature": "Pônei",
+    "effects": [
+      {
+        "text": "Pague 2 de ouro: recupere 3 de vida.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "payGold",
+            "amount": 2
+          }
+        ],
+        "activation": [
+          {
+            "kind": "heal",
+            "amount": 3
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
+        "mark": null
+      }
+    ],
+    "abilities": []
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "base.t188-missao-reabertura",
+    "title": "T-188 Missao de reabertura",
+    "summary": "Rascunho para validar a reabertura do formulario.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Caldeira de Cinzas"
+        },
+        "text": "Investigue a carroca.",
+        "type": "randomEvent",
+        "eventCardId": "base.abandoned-cart"
+      }
+    ],
+    "rewards": [],
+    "status": "draft"
+  }
+]

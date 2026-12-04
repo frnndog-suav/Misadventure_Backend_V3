@@ -1,0 +1,126 @@
+[
+  {
+    "id": "base.charisma-basic",
+    "name": "Carisma",
+    "flavorText": null,
+    "rarity": "common",
+    "attributeKind": "basic",
+    "attributes": ["charisma"],
+    "effects": []
+  },
+  {
+    "id": "base.dexterity-basic",
+    "name": "Destreza",
+    "flavorText": null,
+    "rarity": "common",
+    "attributeKind": "basic",
+    "attributes": ["dexterity"],
+    "effects": []
+  },
+  {
+    "id": "base.endurance-basic",
+    "name": "Resistência",
+    "flavorText": null,
+    "rarity": "common",
+    "attributeKind": "basic",
+    "attributes": ["endurance"],
+    "effects": []
+  },
+  {
+    "id": "base.intelligence-basic",
+    "name": "Inteligência",
+    "flavorText": null,
+    "rarity": "common",
+    "attributeKind": "basic",
+    "attributes": ["intelligence"],
+    "effects": []
+  },
+  {
+    "id": "base.luck-basic",
+    "name": "Sorte",
+    "flavorText": null,
+    "rarity": "common",
+    "attributeKind": "basic",
+    "attributes": ["luck"],
+    "effects": []
+  },
+  {
+    "id": "base.sanity-basic",
+    "name": "Sanidade",
+    "flavorText": null,
+    "rarity": "common",
+    "attributeKind": "basic",
+    "attributes": ["sanity"],
+    "effects": []
+  },
+  {
+    "id": "base.spirit-basic",
+    "name": "Espírito",
+    "flavorText": null,
+    "rarity": "common",
+    "attributeKind": "basic",
+    "attributes": ["spirit"],
+    "effects": []
+  },
+  {
+    "id": "base.strength-basic",
+    "name": "Força",
+    "flavorText": null,
+    "rarity": "common",
+    "attributeKind": "basic",
+    "attributes": ["strength"],
+    "effects": []
+  },
+  {
+    "id": "base.wisdom-basic",
+    "name": "Sabedoria",
+    "flavorText": null,
+    "rarity": "common",
+    "attributeKind": "basic",
+    "attributes": ["wisdom"],
+    "effects": []
+  },
+  {
+    "id": "base.valor-and-guile",
+    "name": "Bravura e Astúcia",
+    "flavorText": "Nem todo golpe precisa ser honesto.",
+    "rarity": "uncommon",
+    "attributeKind": "synergy",
+    "attributes": ["strength", "dexterity"],
+    "effects": []
+  },
+  {
+    "id": "base.starlit-insight",
+    "name": "Intuição Estrelada",
+    "flavorText": "As constelações de Montressor sussurram respostas.",
+    "rarity": "rare",
+    "attributeKind": "synergy",
+    "attributes": ["wisdom", "spirit"],
+    "effects": []
+  },
+  {
+    "id": "base.iron-will",
+    "name": "Vontade de Ferro",
+    "flavorText": "Quem já viu a Cripta não teme mais nada.",
+    "rarity": "epic",
+    "attributeKind": "enhanced",
+    "attributes": ["sanity"],
+    "effects": [
+      {
+        "text": "Ao usar esta carta, recupere 2 de vida.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "heal",
+            "amount": 2
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
+        "mark": null
+      }
+    ]
+  }
+]

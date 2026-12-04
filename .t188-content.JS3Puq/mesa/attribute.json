@@ -1,0 +1,14 @@
+[
+  {
+    "id": "mesa.forca",
+    "artAssetId": null,
+    "name": "Força",
+    "flavorText": null,
+    "rarity": "common",
+    "attributeKind": "basic",
+    "attributes": ["charisma"],
+    "effects": [],
+    "priceMultiplier": 1,
+    "status": "draft"
+  }
+]
