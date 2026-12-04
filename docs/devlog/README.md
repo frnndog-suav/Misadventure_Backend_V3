@@ -197,3 +197,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 166 | T-160 | [Verificação real e entrega para a T-182](166-T-160-verificacao-e-entrega.md) | concluída |
 | 167 | T-185 (FE) | [Destino de missão no Editor](167-T-185-destino-de-missao-no-editor.md) | concluída |
 | 168 | T-188 (FE) | [Ambiente para revisão dos formulários do Editor](168-T-188-ambiente-formularios-editor.md) | ambiente verificado |
+| 169 | FEAT-11 / FEAT-37 | [Proposta de restrições de pagamento](169-FEAT-11-restricoes-de-pagamento.md) | aguardando acordo |

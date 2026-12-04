@@ -1,5 +1,43 @@
 [
   {
+    "id": "base.t188-integrada-1280-1796393424906",
+    "artAssetId": null,
+    "title": "T-188 integrada t188-integrada-1280-1796393424906",
+    "summary": "Validação integrada do rascunho.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Caldeira de Cinzas"
+        },
+        "text": "Confira a carroça abandonada.",
+        "type": "randomEvent",
+        "eventCardId": "base.abandoned-cart"
+      }
+    ],
+    "rewards": [],
+    "status": "draft"
+  },
+  {
+    "id": "base.t188-integrada-2560-1796393436057",
+    "artAssetId": null,
+    "title": "T-188 integrada t188-integrada-2560-1796393436057",
+    "summary": "Validação integrada do rascunho.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Caldeira de Cinzas"
+        },
+        "text": "Confira a carroça abandonada.",
+        "type": "randomEvent",
+        "eventCardId": "base.abandoned-cart"
+      }
+    ],
+    "rewards": [],
+    "status": "draft"
+  },
+  {
     "id": "base.t188-missao-reabertura",
     "title": "T-188 Missao de reabertura",
     "summary": "Rascunho para validar a reabertura do formulario.",
