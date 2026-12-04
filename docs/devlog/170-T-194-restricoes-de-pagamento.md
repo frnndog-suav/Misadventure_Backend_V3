@@ -65,3 +65,14 @@ As recusas verificadas no backend preservaram a linha inteira dos saves, inclusi
 - **Restauração** — oito saves tinham avançado em ações aceitas. Os estados de entrada foram reconstituídos no PostgreSQL com apoio dos recibos de sessão, mantendo os 16 IDs da tabela. Os saves reconstituídos têm novas revisões e datas de gravação. Os recibos documentam a projeção inicial e não constituem snapshots integrais do estado interno.
 - **Verificação** — os 16 GETs retornaram 200, com `restrictPayment` ativo em 13 saves. Os oito percursos reconstituídos passaram pelos POSTs de sucesso da tabela e retornaram ao ponto de entrada. Em Preparar, uma cópia manteve o efeito indisponível. Duas cópias projetaram os índices 0 e 2 e a ativação gastou ambas.
 - **Arquivo** — este devlog. A API e o PostgreSQL precisam ficar disponíveis para a nova rodada com MSW desligado. A T-194 segue aberta e o aditivo aguarda a validação do frontend.
+
+## Retorno da revalidação em partida
+
+- **Data** — 2026-12-04
+- **Horas** — a preencher pelo autor
+- **Referência** — devlog 239 do frontend, T-194, complemento FEAT-11 / FEAT-37 do CONTRATO v1.62.
+- **Ambiente e resultado** — Chromium com MSW desligado e API real em `http://localhost:3333`. Os 16 saves abriram pela interface, incluindo os 13 com `restrictPayment` ativo. Todos os cenários da reentrega passaram. A saída bloqueada com 3 e 0 PA foi confirmada na rodada anterior.
+- **Preparar** — a ficha separou instruções e candidatas nos índices 0 e 2. Cada cópia pagou um único custo. O POST com dois IDs iguais retornou 200 e esvaziou a mão. O teste de componente com IDs distintos confirmou a ordem 0 → 2. Com uma cópia, a ativação ficou indisponível.
+- **Persistência** — as recusas preservaram os dados retornados pelos GETs, inclusive `savedAt`. Oito saves descartáveis avançaram nas ações aceitas.
+- **Situação** — fluxo em partida validado. A autoria de restrições no Editor continua pendente na T-194. O aditivo permanece em `implementado (BE)` até o retorno dessa validação.
+- **Arquivo** — este devlog.
