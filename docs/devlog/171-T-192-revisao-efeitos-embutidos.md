@@ -207,3 +207,22 @@ Com o PostgreSQL disponível, subir a versão atual do backend com o laboratóri
 - **Dados de teste** — Publicada pelo Editor a montaria descartável `t192-healing.ponei-vantagem-agua` em `content/t192-healing/mount.json`. A habilidade `onda` é de Água, Área, Todos os oponentes e poder 16. Começa com um efeito legado composto de dano de efeito 2 e ganho de 1 ouro sob `onEnterThisZone`. O save descartável `7174cd08-50ad-4d8c-9315-4089398cfa35` está em Preparar com a montaria equipada e duas sentinelas de 60 PV, uma de Fogo e outra sem elemento. O save de origem permaneceu idêntico.
 - **Verificações** — PUT e GET confirmaram a preservação do efeito legado e o acréscimo de `onElementalAdvantageHit` com `effectDamage` de valor 4. O primeiro ensaio com 30 PV derrubou a sentinela de Fogo com o dano base. Com 60 PV iniciais, o POST de `useAbility` e o GET seguinte confirmaram Fogo 60 → 30 → 25 PV e neutra 60 → 36 PV. O relatório registrou um único dano de efeito, de 5 PV, no alvo de Fogo devido ao bônus elemental de 25%. Carta e save foram restaurados e conferidos por GET.
 - **Pendência** — Validar a autoria, a reabertura e o combate na interface conforme o devlog 257 do frontend. Manter PostgreSQL e backend disponíveis até o retorno.
+
+## Ambiente para validar a cura reativa a Fogo com ouro
+
+- **Data e horas** — 2026-12-05. Horas a preencher, duração `null`.
+- **Referências** — Devlog 258 do frontend, T-192 da FEAT-37 (REQ-194 do FE), REQ-119 do BE e CONTRATO v1.67, §2.16 e «Escolha de efeitos disparados» da FEAT-13.
+- **Ambiente** — API em `http://localhost:3333`, PostgreSQL disponível e Editor habilitado. O health informou contrato 1.66.
+- **Conteúdo** — `content/t192-healing/equipment.json`. A espada publicada e editável `t192-healing.espada-cura-fogo` começa com uma passiva própria de combate com apenas um efeito legado composto, disparado por dano de Terra e com cura de 2 PV e ganho de 1 ouro. A variante publicada `t192-healing.espada-cura-fogo-sem-custo` já inclui a cura automática de Fogo de 1 PV.
+- **Roteiro** — Salvar e reabrir a espada editável com cura imediata de Fogo de 1 PV, sem marca e com custo de 1 ouro no efeito. Conferir o efeito legado no GET. Os saves solo começam em Preparar com 20 PV. Encerrar o turno para disparar a habilidade inimiga de 2 PV de dano e, após eventual decisão, o ataque básico de 2 PV. O jogador tem Celeridade 20 e a sentinela 12 para que retorne um turno jogável após a sequência.
+
+| Cenário | Save | Resultado esperado |
+| --- | --- | --- |
+| Pagar | `9c344662-51bb-41aa-adc1-264fbae3730b` | Pausa em 18 PV e 10 de ouro. Após pagar, 17 PV e 9 de ouro. |
+| Recusar | `66425b1f-9b66-4ef6-9f0b-b3ddcdf562cd` | Pausa em 18 PV e 10 de ouro. Após recusar, 16 PV e 10 de ouro. |
+| Ouro insuficiente | `ea2f9faf-e9fb-4d33-bd16-4ad669ac290b` | Pausa em 18 PV, 0 ouro e `canPay: false`. Após recusar, 16 PV e 0 ouro. |
+| Sem custo | `9d0c0a11-6f88-4776-ad94-a15e85e64b82` | Cura automática, 17 PV e 10 de ouro. |
+| Outro elemento | `6b5d668a-48ac-4f7d-a7c6-64f46cf9e60f` | Água, sem ativação, 16 PV e 10 de ouro. |
+
+- **Verificações** — PUT e GET preservaram o efeito legado e o custo no efeito novo. As cinco sequências passaram via HTTP. O GET durante a pausa preservou a escolha e os IDs e expôs apenas `resolveTriggeredEffect` nas ações do jogador. Os estados finais retornaram ao turno do jogador sem escolha pendente. A carta editável foi restaurada ao efeito legado e os cinco saves voltaram a Preparar. O save de referência foi conferido por comparação com o snapshot original. O Vitest focado não iniciou porque o SWC não conseguiu carregar o módulo nativo neste ambiente.
+- **Pendência** — Validar o roteiro do devlog 258 no Chromium com MSW desligado. Manter PostgreSQL e backend disponíveis até o retorno. A cobertura mais ampla da T-192 segue aberta.

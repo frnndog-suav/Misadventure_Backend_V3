@@ -1,0 +1,140 @@
+[
+  {
+    "id": "t192-healing.espada-cura-fogo",
+    "artAssetId": null,
+    "name": "Espada de teste T-192 - Cura de Fogo",
+    "flavorText": "Toda lenda começa com uma lâmina modesta.",
+    "rarity": "common",
+    "slot": "weapon",
+    "tags": ["espada"],
+    "modifiers": [],
+    "peakRequirement": null,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Cura reativa",
+        "text": "Passiva de teste.",
+        "id": "cura-reativa",
+        "form": "passive",
+        "element": null,
+        "cost": [],
+        "power": null,
+        "effects": [
+          {
+            "text": "Efeito legado composto.",
+            "trigger": {
+              "kind": "onElementDamageTaken",
+              "element": "earth"
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "heal",
+                "amount": 2
+              },
+              {
+                "kind": "gainGold",
+                "amount": 1
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        ],
+        "cooldown": 0,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [],
+    "refinement": null,
+    "enchantment": null,
+    "priceMultiplier": 1,
+    "scavengeTool": null
+  },
+  {
+    "id": "t192-healing.espada-cura-fogo-sem-custo",
+    "artAssetId": null,
+    "name": "Espada de teste T-192 - Cura de Fogo sem custo",
+    "flavorText": "Toda lenda começa com uma lâmina modesta.",
+    "rarity": "common",
+    "slot": "weapon",
+    "tags": ["espada"],
+    "modifiers": [],
+    "peakRequirement": null,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Cura reativa",
+        "text": "Passiva de teste.",
+        "id": "cura-reativa",
+        "form": "passive",
+        "element": null,
+        "cost": [],
+        "power": null,
+        "effects": [
+          {
+            "text": "Efeito legado composto.",
+            "trigger": {
+              "kind": "onElementDamageTaken",
+              "element": "earth"
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "heal",
+                "amount": 2
+              },
+              {
+                "kind": "gainGold",
+                "amount": 1
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          },
+          {
+            "text": "Recupere 1 PV.",
+            "trigger": {
+              "kind": "onElementDamageTaken",
+              "element": "fire"
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "heal",
+                "amount": 1
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        ],
+        "cooldown": 0,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [],
+    "refinement": null,
+    "enchantment": null,
+    "priceMultiplier": 1,
+    "scavengeTool": null
+  }
+]

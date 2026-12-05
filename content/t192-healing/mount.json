@@ -348,6 +348,23 @@
               "kind": "immediate"
             },
             "mark": null
+          },
+          {
+            "text": "Causa dano de efeito ao acertar com vantagem elemental.",
+            "trigger": {
+              "kind": "onElementalAdvantageHit"
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "effectDamage",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
           }
         ],
         "cooldown": 0,
