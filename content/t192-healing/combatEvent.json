@@ -1,0 +1,185 @@
+[
+  {
+    "id": "t192-healing.agua-1",
+    "artAssetId": null,
+    "title": "T-192 agua-1",
+    "flavorText": null,
+    "enemies": [
+      {
+        "name": "Sentinela agua-1",
+        "flavorText": null,
+        "count": 1,
+        "enemyTypes": ["beast"],
+        "creature": "Lobo",
+        "enemyCategory": "common",
+        "element": null,
+        "health": 30,
+        "modifiers": {
+          "attack": 0,
+          "defense": 0,
+          "accuracy": 0,
+          "evasion": 0,
+          "celerity": 0,
+          "piercing": 30,
+          "reflection": 0
+        },
+        "vigor": null,
+        "abilities": [
+          {
+            "name": "Pulso elemental",
+            "text": "Causa dano elemental.",
+            "id": "pulso",
+            "form": "area",
+            "element": "water",
+            "cost": [],
+            "power": 1,
+            "effects": [],
+            "cooldown": 0,
+            "timing": "combat",
+            "classRestriction": [],
+            "usesPerTurn": 1,
+            "target": "allOpponents",
+            "duration": null,
+            "channel": null
+          }
+        ],
+        "behavior": "aggressive",
+        "combatRules": {
+          "abilityUsesPerTurn": 1,
+          "abilityPriority": ["highestPower"]
+        }
+      }
+    ],
+    "noEscape": false,
+    "goodOutcome": {
+      "text": "Vit?ria.",
+      "steps": []
+    },
+    "badOutcome": {
+      "text": "Derrota.",
+      "steps": []
+    }
+  },
+  {
+    "id": "t192-healing.agua-4",
+    "artAssetId": null,
+    "title": "T-192 agua-4",
+    "flavorText": null,
+    "enemies": [
+      {
+        "name": "Sentinela agua-4",
+        "flavorText": null,
+        "count": 1,
+        "enemyTypes": ["beast"],
+        "creature": "Lobo",
+        "enemyCategory": "common",
+        "element": null,
+        "health": 30,
+        "modifiers": {
+          "attack": 0,
+          "defense": 0,
+          "accuracy": 0,
+          "evasion": 0,
+          "celerity": 0,
+          "piercing": 30,
+          "reflection": 0
+        },
+        "vigor": null,
+        "abilities": [
+          {
+            "name": "Pulso elemental",
+            "text": "Causa dano elemental.",
+            "id": "pulso",
+            "form": "area",
+            "element": "water",
+            "cost": [],
+            "power": 4,
+            "effects": [],
+            "cooldown": 0,
+            "timing": "combat",
+            "classRestriction": [],
+            "usesPerTurn": 1,
+            "target": "allOpponents",
+            "duration": null,
+            "channel": null
+          }
+        ],
+        "behavior": "aggressive",
+        "combatRules": {
+          "abilityUsesPerTurn": 1,
+          "abilityPriority": ["highestPower"]
+        }
+      }
+    ],
+    "noEscape": false,
+    "goodOutcome": {
+      "text": "Vit?ria.",
+      "steps": []
+    },
+    "badOutcome": {
+      "text": "Derrota.",
+      "steps": []
+    }
+  },
+  {
+    "id": "t192-healing.fogo-4",
+    "artAssetId": null,
+    "title": "T-192 fogo-4",
+    "flavorText": null,
+    "enemies": [
+      {
+        "name": "Sentinela fogo-4",
+        "flavorText": null,
+        "count": 1,
+        "enemyTypes": ["beast"],
+        "creature": "Lobo",
+        "enemyCategory": "common",
+        "element": null,
+        "health": 30,
+        "modifiers": {
+          "attack": 0,
+          "defense": 0,
+          "accuracy": 0,
+          "evasion": 0,
+          "celerity": 0,
+          "piercing": 30,
+          "reflection": 0
+        },
+        "vigor": null,
+        "abilities": [
+          {
+            "name": "Pulso elemental",
+            "text": "Causa dano elemental.",
+            "id": "pulso",
+            "form": "area",
+            "element": "fire",
+            "cost": [],
+            "power": 4,
+            "effects": [],
+            "cooldown": 0,
+            "timing": "combat",
+            "classRestriction": [],
+            "usesPerTurn": 1,
+            "target": "allOpponents",
+            "duration": null,
+            "channel": null
+          }
+        ],
+        "behavior": "aggressive",
+        "combatRules": {
+          "abilityUsesPerTurn": 1,
+          "abilityPriority": ["highestPower"]
+        }
+      }
+    ],
+    "noEscape": false,
+    "goodOutcome": {
+      "text": "Vit?ria.",
+      "steps": []
+    },
+    "badOutcome": {
+      "text": "Derrota.",
+      "steps": []
+    }
+  }
+]

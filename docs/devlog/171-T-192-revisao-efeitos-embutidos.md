@@ -145,3 +145,18 @@ Com o PostgreSQL disponível, subir a versão atual do backend com o laboratóri
 - **Conteúdo** — Criada e publicada pelo Editor a montaria descartável `t192-healing.ponei-cura-agua` em `content/t192-healing/mount.json`. A passiva própria `cura-da-agua` recupera 2 PV imediatamente, sem custo, com `onElementDamageTaken` para `water`.
 - **Verificações** — `GET /health` em `http://localhost:3333` respondeu com `status: ok` e contrato 1.66. A publicação e a reabertura da carta pela API retornaram HTTP 200. O GET confirmou o estado `published` e os dados da passiva.
 - **Pendência** — Com MSW desligado, salvar e reabrir a carta no Editor e testar a montaria equipada em combate. Espera-se cura de 2 PV após dano de Água não letal, limitada aos PV máximos. Dano de outro elemento não deve disparar a cura. Manter PostgreSQL e backend disponíveis até o retorno do frontend.
+
+## Retorno do Editor e preparação dos combates
+
+- **Data e horas** — 2026-12-05. Horas a preencher, duração `null`.
+- **Editor** — O devlog 253 do frontend confirmou PUT e GET com HTTP 200, estado `published` e preservação do gatilho e da cura imediata de 2 PV sem custo, com MSW desligado e API 1.66.
+- **Dados de teste** — Três encontros publicados em `content/t192-healing/combatEvent.json`. Cada save tem a montaria de teste equipada, uma sentinela e o primeiro turno do jogador aberto. Encerrar o turno executa o Pulso elemental, seguido por um ataque básico que erra.
+
+| Save | Elemento e dano | PV iniciais/máximos | PV após dano e efeito |
+| --- | --- | --- | --- |
+| `869c8260-d302-4fae-9a16-2f80b52eff6d` | Água, 4 | 16/22 | 12 → 14 |
+| `f95519da-2707-4ff8-a233-735b4f4dba5a` | Água, 1 | 22/22 | 21 → 22 |
+| `a96af63c-9fe2-4ea8-8c44-cc442d318cfd` | Fogo, 4 | 16/22 | 12, sem cura |
+
+- **Verificações** — Os três POSTs de `endCombatTurn` retornaram HTTP 200, com ativação da passiva nos dois casos de Água e ausência de ativação no caso de Fogo. Os snapshots dos três saves foram restaurados e conferidos por GET no turno anterior ao ataque.
+- **Pendência** — Rodar os três cenários pela interface do frontend com MSW desligado. Manter PostgreSQL e backend disponíveis até o retorno.
