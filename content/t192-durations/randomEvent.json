@@ -1,0 +1,122 @@
+[
+  {
+    "id": "t192-durations.fonte",
+    "title": "Fonte das Durações T-192",
+    "flavorText": null,
+    "requirements": [
+      {
+        "id": "vigor",
+        "text": "Tenha pelo menos 1 de Vigor.",
+        "kind": "minimum",
+        "stat": "vigor",
+        "value": 1
+      }
+    ],
+    "escapeThreshold": 10,
+    "noEscape": false,
+    "goodOutcome": {
+      "text": "Êxito na fonte.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Aumente o ataque em 1.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "attack",
+                    "amount": 1
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "untilEventPhaseEnd"
+            },
+            "mark": "buff"
+          }
+        },
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Aumente a defesa em 1.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "defense",
+                    "amount": 1
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "untilEventEnd"
+            },
+            "mark": "buff"
+          }
+        },
+        {
+          "type": "grantReward",
+          "cardId": "base.red-potion",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Revés na fonte.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Aumente o ataque em 1.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "attack",
+                    "amount": 1
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "untilEventPhaseEnd"
+            },
+            "mark": "buff"
+          }
+        },
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Aumente a defesa em 1.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "defense",
+                    "amount": 1
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "untilEventEnd"
+            },
+            "mark": "buff"
+          }
+        },
+        {
+          "type": "grantReward",
+          "cardId": "base.red-potion",
+          "copies": 1
+        }
+      ]
+    }
+  }
+]

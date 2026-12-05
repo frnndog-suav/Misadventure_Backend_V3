@@ -144,6 +144,9 @@ export async function loadContent(
     }
   }
 
+  const draftCardIds = new Set(
+    cards.filter(({ status }) => status === 'draft').map(({ card }) => card.id)
+  )
   for (const issue of checkCatalogIntegrity({
     collections,
     cards: cards.map(({ card }) => card),
@@ -153,6 +156,13 @@ export async function loadContent(
       status,
     })),
   })) {
+    // A T-192 preserva a leitura do rascunho legado para correção no Editor.
+    if (
+      issue.reason === 'combatOutcomeEventDuration' &&
+      issue.cardId !== null &&
+      draftCardIds.has(issue.cardId)
+    )
+      continue
     if (issue.playerClass !== undefined) {
       problems.push({
         file: normalize(

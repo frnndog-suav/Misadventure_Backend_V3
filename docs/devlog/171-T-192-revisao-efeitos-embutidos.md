@@ -91,3 +91,26 @@ Com o PostgreSQL disponível, subir a versão atual do backend com o laboratóri
 
 - **Pendência** — Receber resultado do frontend por cenário, com caminho recebido e divergências. A validação integrada é o próximo passo da T-192.
 - **Commit sugerido** — `fix/reject event durations in combat outcomes (t-192)`.
+
+## Dados descartáveis para a validação das durações
+
+- **Data e horas** — 2026-12-04. Horas a preencher, duração `null`.
+- **Leitura de rascunho legado** — `load-content.ts` permite carregar do disco um rascunho com a duração vedada pela T-192 para correção no Editor. A exceção se limita ao motivo `combatOutcomeEventDuration` na leitura. Cartas publicadas com a ocorrência continuam impedindo a carga, e criação, edição, publicação e importação continuam aplicando a recusa. Em `load-content.test.ts`, o caso de rascunho falhou primeiro e passou após o ajuste. O controle de carta publicada passou em ambas as execuções.
+- **Conteúdo local** — `content/t192-durations/` guarda quatro rascunhos e o evento publicado `t192-durations.fonte`. Foi necessário reiniciar o backend depois da gravação dos JSONs para atualizar o catálogo em memória.
+
+| Rascunho | Duração | Caminho na recusa de publicação |
+| --- | --- | --- |
+| `t192-durations.vitoria-fim-fase` | `untilEventPhaseEnd` | `goodOutcome.steps.0.effect.duration` |
+| `t192-durations.vitoria-fim-evento` | `untilEventEnd` | `goodOutcome.steps.0.effect.duration` |
+| `t192-durations.derrota-fim-fase` | `untilEventPhaseEnd` | `badOutcome.steps.0.effect.duration` |
+| `t192-durations.derrota-fim-evento` | `untilEventEnd` | `badOutcome.steps.0.effect.duration` |
+
+| Save | Ação após revelar |
+| --- | --- |
+| `fa4f608c-d5d1-419a-935c-2262eb5ee629` | Resolver com o mínimo de 1 de Vigor atendido, fase `success`. |
+| `5a01f86c-159b-4ca2-8680-43cf90f2db55` | Desistir, fase `setback`. |
+
+- **Estado inicial** — Saves novos no PostgreSQL, com sessão ativa, evento na antecipação e inventário 1/1 ocupado por `base.healing-herb`. Em cada desfecho, o ganho marcado de Ataque usa `untilEventPhaseEnd` e o ganho marcado de Defesa usa `untilEventEnd`. Ambos antecedem a entrega fixa de `base.red-potion`, que abre a escolha de recompensa.
+- **Verificações na API real** — `GET /health` informou 1.66. Os quatro POSTs de publicação retornaram 400 com `CONTENT_INVALID` no caminho esperado. Os GETs antes e depois devolveram o mesmo rascunho. Nos dois saves, revelar, resolver ou desistir e deixar a recompensa retornaram 200. Os dois status apareceram durante a pausa, com a fase efetiva em `untilEventPhaseEnd`, e desapareceram ao encerrar o encontro. Os dois saves foram restaurados à antecipação e conferidos por GET.
+- **Checks locais** — 38 testes focados da T-192 passaram, assim como a carga do catálogo local completo, typecheck, ESLint e `git diff --check`. A bateria ampliada teve cinco falhas que esperam uma fixture de conteúdo com apenas a coleção `fixture`. A cópia local também contém `123teste`, `xxx-123` e `avatars.json`.
+- **Pendência** — O frontend confere os sete IDs contra a API real. Manter backend e PostgreSQL ligados até o retorno.

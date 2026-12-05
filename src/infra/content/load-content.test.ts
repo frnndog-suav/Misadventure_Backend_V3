@@ -63,6 +63,51 @@ function rel(path: string): string {
 }
 
 describe('loadContent', () => {
+  it.each(['draft', 'published'] as const)(
+    'T-192 / D-48: carrega duração legada somente no rascunho (%s)',
+    async (status) => {
+      await writeValidCollection()
+      const card = makeCombatEventCard({
+        goodOutcome: {
+          text: 'Vitória.',
+          steps: [
+            {
+              type: 'effect',
+              effect: {
+                text: 'Ataque aumentado.',
+                activation: [
+                  {
+                    kind: 'modifierFlat',
+                    changes: [{ modifier: 'attack', amount: 1 }],
+                  },
+                ],
+                duration: { kind: 'untilEventEnd' },
+                mark: 'buff',
+              },
+            },
+          ],
+        },
+      })
+      await write('fixture/combatEvent.json', [{ ...fileCard(card), status }])
+
+      const result = await loadContent(root)
+
+      if (status === 'draft') {
+        expect(result).toMatchObject({
+          ok: true,
+          content: { cards: expect.arrayContaining([{ card, status }]) },
+        })
+      } else {
+        expect(result).toMatchObject({
+          ok: false,
+          problems: [
+            { cardId: card.id, field: 'goodOutcome.steps.0.effect.duration' },
+          ],
+        })
+      }
+    }
+  )
+
   it('REQ-10: carrega coleções e cartas, derivando type e collectionId do caminho', async () => {
     await writeValidCollection()
 

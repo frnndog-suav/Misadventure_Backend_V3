@@ -1,0 +1,254 @@
+[
+  {
+    "id": "t192-durations.vitoria-fim-fase",
+    "title": "T-192 vitoria fim-fase",
+    "flavorText": null,
+    "enemies": [
+      {
+        "name": "Sentinela de teste",
+        "flavorText": null,
+        "count": 1,
+        "enemyTypes": [
+          "beast"
+        ],
+        "creature": "Lobo",
+        "enemyCategory": "common",
+        "element": null,
+        "health": 8,
+        "modifiers": {
+          "attack": 4,
+          "defense": 2,
+          "accuracy": 3,
+          "evasion": 2,
+          "celerity": 5,
+          "piercing": 0,
+          "reflection": 0
+        },
+        "vigor": null,
+        "abilities": [],
+        "behavior": "aggressive"
+      }
+    ],
+    "goodOutcome": {
+      "text": "Vitória.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Aumente o ataque em 1.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "attack",
+                    "amount": 1
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "untilEventPhaseEnd"
+            },
+            "mark": "buff"
+          }
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Derrota.",
+      "steps": []
+    },
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "t192-durations.vitoria-fim-evento",
+    "title": "T-192 vitoria fim-evento",
+    "flavorText": null,
+    "enemies": [
+      {
+        "name": "Sentinela de teste",
+        "flavorText": null,
+        "count": 1,
+        "enemyTypes": [
+          "beast"
+        ],
+        "creature": "Lobo",
+        "enemyCategory": "common",
+        "element": null,
+        "health": 8,
+        "modifiers": {
+          "attack": 4,
+          "defense": 2,
+          "accuracy": 3,
+          "evasion": 2,
+          "celerity": 5,
+          "piercing": 0,
+          "reflection": 0
+        },
+        "vigor": null,
+        "abilities": [],
+        "behavior": "aggressive"
+      }
+    ],
+    "goodOutcome": {
+      "text": "Vitória.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Aumente o ataque em 1.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "attack",
+                    "amount": 1
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "untilEventEnd"
+            },
+            "mark": "buff"
+          }
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Derrota.",
+      "steps": []
+    },
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "t192-durations.derrota-fim-fase",
+    "title": "T-192 derrota fim-fase",
+    "flavorText": null,
+    "enemies": [
+      {
+        "name": "Sentinela de teste",
+        "flavorText": null,
+        "count": 1,
+        "enemyTypes": [
+          "beast"
+        ],
+        "creature": "Lobo",
+        "enemyCategory": "common",
+        "element": null,
+        "health": 8,
+        "modifiers": {
+          "attack": 4,
+          "defense": 2,
+          "accuracy": 3,
+          "evasion": 2,
+          "celerity": 5,
+          "piercing": 0,
+          "reflection": 0
+        },
+        "vigor": null,
+        "abilities": [],
+        "behavior": "aggressive"
+      }
+    ],
+    "goodOutcome": {
+      "text": "Vitória.",
+      "steps": []
+    },
+    "badOutcome": {
+      "text": "Derrota.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Aumente o ataque em 1.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "attack",
+                    "amount": 1
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "untilEventPhaseEnd"
+            },
+            "mark": "buff"
+          }
+        }
+      ]
+    },
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "t192-durations.derrota-fim-evento",
+    "title": "T-192 derrota fim-evento",
+    "flavorText": null,
+    "enemies": [
+      {
+        "name": "Sentinela de teste",
+        "flavorText": null,
+        "count": 1,
+        "enemyTypes": [
+          "beast"
+        ],
+        "creature": "Lobo",
+        "enemyCategory": "common",
+        "element": null,
+        "health": 8,
+        "modifiers": {
+          "attack": 4,
+          "defense": 2,
+          "accuracy": 3,
+          "evasion": 2,
+          "celerity": 5,
+          "piercing": 0,
+          "reflection": 0
+        },
+        "vigor": null,
+        "abilities": [],
+        "behavior": "aggressive"
+      }
+    ],
+    "goodOutcome": {
+      "text": "Vitória.",
+      "steps": []
+    },
+    "badOutcome": {
+      "text": "Derrota.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Aumente o ataque em 1.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "attack",
+                    "amount": 1
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "untilEventEnd"
+            },
+            "mark": "buff"
+          }
+        }
+      ]
+    },
+    "noEscape": false,
+    "status": "draft"
+  }
+]
