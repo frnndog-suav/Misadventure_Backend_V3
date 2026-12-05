@@ -40,3 +40,20 @@ Em habilidade contínua, a duração configurada na habilidade substitui a do ef
 
 - **Verificações** — Os três POSTs passaram com HTTP 200. Após restaurar os estados iniciais dos saves descartáveis no PostgreSQL, os três GETs confirmaram 15/22 PV, a habilidade disponível na montaria e o encontro revelado nos dois saves de evento.
 - **Pendência** — Validar os três cenários na interface com MSW desligado e trazer o resultado da T-192. Manter o backend e o PostgreSQL disponíveis até o retorno.
+
+## Investigação das durações em desfechos de combate
+
+- **Data e horas** — 2026-12-04. Horas a preencher, duração `null`.
+- **Referências** — Devlog 245 do frontend, CONTRATO v1.63 (FEAT-12, FEAT-13 e FEAT-22), EFEITOS-CATALOGO §13.4 (durações atribuídas à FEAT-12) e SPEC-BACKEND D-109.
+- **Aceitação e criação** — O schema compartilhado dos passos aceita as duas durações. `checkEventOutcomeEffect` aceita ambas com marca e ativação válida. A reprodução usou dois passos `modifierFlat` em Defesa com marca `buff`. Cada status é criado quando o cursor alcança o passo. `untilEventPhaseEnd` recebe a fase executada (`success` ou `setback`); `untilEventEnd` é gravado sem fase. Passos com todas as ativações filtradas, como cura exclusiva em combate, não criam status.
+
+| Cenário | Criação observada | Remoção observada | Teste-base da reprodução temporária |
+| --- | --- | --- | --- |
+| Vitória solo | No jogador, antes da pausa de saque, inclusive com Reflexão fatal. Fase `success`. | Ambos permanecem depois da última escolha e do respawn. | `random-event.test.ts:811`, REQ-122/REQ-127. |
+| Derrota solo | No jogador caído, nos passos de revés que precedem o respawn. Fase `setback`. | Ambos permanecem depois do respawn e de encerrar a vez seguinte. | `random-event.test.ts:887`, REQ-122/REQ-126/REQ-127. |
+| Vitória em grupo | No destinatário corrente quando o cursor alcança os passos. No cenário com iniciador fugido, a humana recebe ambos antes da pausa; o outro sobrevivente recebe saque pelo rodízio e não recebe esses passos. Fase `success`. | Ambos permanecem na humana após a última escolha e `combatEnded`. | `combat-recruitment.test.ts:1067`, REQ-189. |
+| Derrota em grupo | Os passos de revés são aplicados aos nocauteados. No limite de ciclos, o ajudante caído recebe os dois status e o humano que sai como fugido não os recebe. Fase `setback`. | Ambos permanecem no ajudante após o respawn e o fechamento. | `combat-recruitment.test.ts:662`, derrota no limite em Sem fuga. |
+
+- **Caminho de remoção** — O fechamento de evento aleatório da FEAT-12 remove ambas as durações do participante. Os fechamentos de combate solo e em grupo preservam ambas, assim como a limpeza de fim de combate, o respawn e as transições de vez. Por leitura do código, um evento aleatório posterior do mesmo participante pode removê-las ao terminar. Essa remoção posterior não foi reproduzida nesta rodada.
+- **Esperado e observado** — Se as durações forem admitidas em combate com a semântica da FEAT-12, a fase de desfecho permanece aberta durante pausas de recompensa e ambos os status expiram ao concluir o desfecho. Nos quatro cenários, os dois status continuam presentes após o fechamento. A FEAT-13 compartilha a forma do passo e o fluxo de escolha, sem especificar essas duas durações para combate. A FEAT-22 define destinatários, saque e respawn, sem definir quando esses status expiram nem quem recebe um modificador genérico em vitória. A decisão pendente é se o contrato deve admitir e definir a expiração no combate ou restringir as durações ao evento aleatório.
+- **Verificações** — Cinco testes temporários passaram, um de aceitação no schema e validador de regras e quatro reproduções com asserções de status nos cenários acima. Os testes-base cobrem o fluxo de desfecho; suas versões permanentes não afirmam essas durações. O runner usou configuração temporária do Vitest com os aliases do projeto. Os arquivos temporários foram removidos. Somente este devlog foi alterado nesta etapa.
