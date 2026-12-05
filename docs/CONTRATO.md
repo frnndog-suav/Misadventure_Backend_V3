@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.63 · **Data:** 2026-12-04
+> **Versão do contrato:** 1.64 · **Data:** 2026-12-04
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -4140,6 +4140,19 @@ Propor transições públicas `combatInviteOpened`, `combatInviteAnswered`, `com
 
 Preparar URL, IDs de saves, catálogo, sementes, estado inicial e resultados por participante. T-109 começa após o acordo. T-112 usa API real, MSW desligado e os cenários acima.
 
+#### Aditivo FEAT-12 / FEAT-13 / FEAT-22 / FEAT-37 — Durações de desfecho — `proposto (BE)`
+
+Na T-192 do frontend, `untilEventPhaseEnd` e `untilEventEnd` só são admitidas em passos `effect` de desfechos de eventos aleatórios. O passo cria o status marcado ao executar. `untilEventPhaseEnd` usa a fase efetivamente executada (`success` ou `setback`). Durante uma pausa para escolha de recompensa, os status já criados permanecem. O fechamento do encontro remove ambos.
+
+Em cartas de combate, a restrição vale para vitória e derrota, em solo e em grupo. O Editor omite as duas durações na autoria guiada de desfechos de combate. Na criação, edição, publicação ou importação de uma carta de combate, o backend recusa essas durações com `CONTENT_INVALID` e aponta `goodOutcome.steps.<índice>.effect.duration` ou `badOutcome.steps.<índice>.effect.duration` em `details.fields[].path`. Na importação em lote, o erro segue o formato de resultado da unidade afetada da FEAT-37.
+
+| Cenário | Resultado esperado |
+| --- | --- |
+| Evento aleatório em êxito ou revés, com um passo marcado de cada duração antes de uma recompensa pendente | Carta aceita. Ambos os status aparecem durante a pausa e são removidos quando o encontro termina. |
+| Cada duração em vitória ou derrota de carta de combate | Opção ausente na autoria guiada. Entrada JSON recusada com `CONTENT_INVALID` no caminho do passo, inclusive na importação. |
+
+O tratamento de cartas legadas e status já gravados em saves requer acordo antes da implementação.
+
 ### FEAT-23 — Negociação — `validado`
 
 Base: README §§11.3–11.4, 23, 28.1 e II.7, ROADMAP v1.16 e SPEC-BACKEND v1.20 (REQ-192 a REQ-195, T-118). O escopo é a campanha com um humano e ajudantes de IA.
@@ -4954,3 +4967,4 @@ Se o filtro torna um sorteio impagável, projetar a indisponibilidade pelos camp
 | 1.61 | 2026-12-04 | BE | Aditivo FEAT-11 / FEAT-37 `acordado` após aceite do frontend da v1.60 para o REQ-195 e a T-194 do FE. |
 | 1.62 | 2026-12-04 | Aditivo FEAT-11 / FEAT-37 `implementado (BE)`. Critérios do REQ-195 e da T-194 do FE verificados no domínio, no mapper e em HTTP com PostgreSQL. Resultados no devlog 170. Aguarda validação do frontend. |
 | 1.63 | 2026-12-04 | BE | Aditivo FEAT-11 / FEAT-37 `validado`. A T-194 do FE confirmou o fluxo em partida e a autoria no Editor no Chromium, com MSW desligado e API real v1.62. Evidências nos devlogs 170 do BE e 239 do FE. |
+| 1.64 | 2026-12-04 | BE | Aditivo proposto para a T-192 do FE. Restringe as duas durações de desfecho aos eventos aleatórios e define a recusa em cartas de combate nas FEATs 12, 13, 22 e 37. |

@@ -57,3 +57,11 @@ Em habilidade contínua, a duração configurada na habilidade substitui a do ef
 - **Caminho de remoção** — O fechamento de evento aleatório da FEAT-12 remove ambas as durações do participante. Os fechamentos de combate solo e em grupo preservam ambas, assim como a limpeza de fim de combate, o respawn e as transições de vez. Por leitura do código, um evento aleatório posterior do mesmo participante pode removê-las ao terminar. Essa remoção posterior não foi reproduzida nesta rodada.
 - **Esperado e observado** — Se as durações forem admitidas em combate com a semântica da FEAT-12, a fase de desfecho permanece aberta durante pausas de recompensa e ambos os status expiram ao concluir o desfecho. Nos quatro cenários, os dois status continuam presentes após o fechamento. A FEAT-13 compartilha a forma do passo e o fluxo de escolha, sem especificar essas duas durações para combate. A FEAT-22 define destinatários, saque e respawn, sem definir quando esses status expiram nem quem recebe um modificador genérico em vitória. A decisão pendente é se o contrato deve admitir e definir a expiração no combate ou restringir as durações ao evento aleatório.
 - **Verificações** — Cinco testes temporários passaram, um de aceitação no schema e validador de regras e quatro reproduções com asserções de status nos cenários acima. Os testes-base cobrem o fluxo de desfecho; suas versões permanentes não afirmam essas durações. O runner usou configuração temporária do Vitest com os aliases do projeto. Os arquivos temporários foram removidos. Somente este devlog foi alterado nesta etapa.
+
+## Proposta de contrato
+
+- **Data e horas** — 2026-12-04. Horas a preencher, duração `null`.
+- **Decisão do autor** — Restringir `untilEventPhaseEnd` e `untilEventEnd` aos desfechos de eventos aleatórios.
+- **Arquivo** — CONTRATO v1.64, aditivo FEAT-12 / FEAT-13 / FEAT-22 / FEAT-37, situação `proposto (BE)`.
+- **Verificação** — Revisão documental dos critérios de aceitação e recusa. Nenhum teste executado nesta etapa de proposta.
+- **Pendências** — Obter acordo com o frontend e definir a compatibilidade para cartas legadas e status já gravados antes de implementar.
