@@ -65,3 +65,10 @@ Em habilidade contínua, a duração configurada na habilidade substitui a do ef
 - **Arquivo** — CONTRATO v1.64, aditivo FEAT-12 / FEAT-13 / FEAT-22 / FEAT-37, situação `proposto (BE)`.
 - **Verificação** — Revisão documental dos critérios de aceitação e recusa. Nenhum teste executado nesta etapa de proposta.
 - **Pendências** — Obter acordo com o frontend e definir a compatibilidade para cartas legadas e status já gravados antes de implementar.
+
+## Recebimento do acordo
+
+- **Data e horas** — 2026-12-04. Horas a preencher, duração `null`.
+- **Arquivo** — `docs/CONTRATO.md` v1.65, recebido integralmente do frontend. O aditivo FEAT-12 / FEAT-13 / FEAT-22 / FEAT-37 registra o acordo e o inventário sem ocorrências em quatro cartas publicadas, um rascunho e 657 saves do ambiente consultado.
+- **Verificação** — SHA-256 idêntico nas duas cópias. `git diff --check` passou.
+- **Retomada** — Implementar e verificar a recusa conforme os cenários do aditivo, incluindo prévia e gravação em lote nos modos `cards` e `collections`.
