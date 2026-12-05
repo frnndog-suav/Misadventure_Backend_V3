@@ -114,3 +114,11 @@ Com o PostgreSQL disponível, subir a versão atual do backend com o laboratóri
 - **Verificações na API real** — `GET /health` informou 1.66. Os quatro POSTs de publicação retornaram 400 com `CONTENT_INVALID` no caminho esperado. Os GETs antes e depois devolveram o mesmo rascunho. Nos dois saves, revelar, resolver ou desistir e deixar a recompensa retornaram 200. Os dois status apareceram durante a pausa, com a fase efetiva em `untilEventPhaseEnd`, e desapareceram ao encerrar o encontro. Os dois saves foram restaurados à antecipação e conferidos por GET.
 - **Checks locais** — 38 testes focados da T-192 passaram, assim como a carga do catálogo local completo, typecheck, ESLint e `git diff --check`. A bateria ampliada teve cinco falhas que esperam uma fixture de conteúdo com apenas a coleção `fixture`. A cópia local também contém `123teste`, `xxx-123` e `avatars.json`.
 - **Pendência** — O frontend confere os sete IDs contra a API real. Manter backend e PostgreSQL ligados até o retorno.
+
+## Retorno da validação integrada
+
+- **Data e horas** — 2026-12-04. Horas a preencher, duração `null`.
+- **Ambiente** — O autor trouxe o resultado do devlog 248 do frontend. A validação usou `http://localhost:3333` com MSW desligado e `GET /health` informando `contractVersion: "1.66"`.
+- **Publicação** — As quatro tentativas retornaram HTTP 400 `CONTENT_INVALID` com os caminhos da tabela acima. Os GETs anterior e posterior confirmaram a preservação do conteúdo e do estado `draft` de cada carta.
+- **Evento** — Com inventário 1/1 e `base.red-potion` pendente, os dois status permaneceram ativos. `untilEventPhaseEnd` ficou vinculado a `success` ao resolver e a `setback` ao desistir. Ao deixar a recompensa, o encontro encerrou, a recompensa saiu da fila e os dois status expiraram nos dois cenários.
+- **Situação** — Aditivo de durações da T-192 validado sem divergências. `CONTRATO.md` v1.67 registra o retorno. A etapa de validação está encerrada e o ambiente pode ser parado.

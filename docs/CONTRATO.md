@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.66 · **Data:** 2026-12-04
+> **Versão do contrato:** 1.67 · **Data:** 2026-12-04
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -4140,7 +4140,7 @@ Propor transições públicas `combatInviteOpened`, `combatInviteAnswered`, `com
 
 Preparar URL, IDs de saves, catálogo, sementes, estado inicial e resultados por participante. T-109 começa após o acordo. T-112 usa API real, MSW desligado e os cenários acima.
 
-#### Aditivo FEAT-12 / FEAT-13 / FEAT-22 / FEAT-37 — Durações de desfecho — `implementado (BE)`
+#### Aditivo FEAT-12 / FEAT-13 / FEAT-22 / FEAT-37 — Durações de desfecho — `validado`
 
 Na T-192 do frontend, a restrição deste aditivo aplica-se somente a passos `effect` de desfechos de cartas de combate. Em desfechos de eventos aleatórios, `untilEventPhaseEnd` e `untilEventEnd` continuam admitidas. O passo cria o status marcado ao executar. `untilEventPhaseEnd` usa a fase efetivamente executada (`success` ou `setback`). Durante uma pausa para escolha de recompensa, os status já criados permanecem. O fechamento do encontro remove ambos.
 
@@ -4151,7 +4151,7 @@ Em cartas de combate, a restrição vale para vitória e derrota, em solo e em g
 | Evento aleatório em êxito ou revés, com um passo marcado de cada duração antes de uma recompensa pendente | Carta aceita. Ambos os status aparecem durante a pausa e são removidos quando o encontro termina. |
 | Cada duração em vitória ou derrota de carta de combate | Opção ausente na autoria guiada. Entrada JSON recusada com `CONTENT_INVALID` no caminho do passo, inclusive na importação. |
 
-O inventário informado pelo backend abrangeu quatro cartas de combate publicadas, um rascunho e 657 saves, sem ocorrências afetadas. Esse ambiente dispensa migração. A recusa foi verificada no backend, incluindo as rotas HTTP do Editor. A validação do frontend com a API real está pendente.
+O inventário informado pelo backend abrangeu quatro cartas de combate publicadas, um rascunho e 657 saves, sem ocorrências afetadas. Esse ambiente dispensa migração. O frontend confirmou na API real v1.66, com MSW desligado, a recusa de publicação e a preservação dos quatro rascunhos descartáveis. Confirmou também os dois status durante a escolha de recompensa e a expiração ao fechar o encontro, no êxito e no revés. Evidências nos devlogs 171 do backend e 248 do frontend.
 
 ### FEAT-23 — Negociação — `validado`
 
@@ -4970,3 +4970,4 @@ Se o filtro torna um sorteio impagável, projetar a indisponibilidade pelos camp
 | 1.64 | 2026-12-04 | BE | Aditivo proposto para a T-192 do FE. Restringe as duas durações de desfecho aos eventos aleatórios e define a recusa em cartas de combate nas FEATs 12, 13, 22 e 37. |
 | 1.65 | 2026-12-04 | FE | Aditivo de durações da T-192 acordado. Restrição limitada aos passos de efeito de desfechos de combate, com inventário sem ocorrências e validação real pendente. |
 | 1.66 | 2026-12-04 | BE | Aditivo de durações da T-192 implementado e verificado no backend. Aguarda validação do frontend com a API real. |
+| 1.67 | 2026-12-04 | BE | Aditivo de durações da T-192 validado pelo frontend na API real v1.66, conforme devlog 248 do FE. |
