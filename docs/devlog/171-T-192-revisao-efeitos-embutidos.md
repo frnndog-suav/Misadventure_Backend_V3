@@ -160,3 +160,13 @@ Com o PostgreSQL disponível, subir a versão atual do backend com o laboratóri
 
 - **Verificações** — Os três POSTs de `endCombatTurn` retornaram HTTP 200, com ativação da passiva nos dois casos de Água e ausência de ativação no caso de Fogo. Os snapshots dos três saves foram restaurados e conferidos por GET no turno anterior ao ataque.
 - **Pendência** — Rodar os três cenários pela interface do frontend com MSW desligado. Manter PostgreSQL e backend disponíveis até o retorno.
+
+## Ambiente para validar a autoria de ativações de habilidade
+
+- **Data e horas** — 2026-12-05. Horas a preencher, duração `null`.
+- **Ambiente** — API real em `http://localhost:3333`, laboratório habilitado e PostgreSQL local. `GET /health` retornou 200 com contrato 1.66.
+- **Conteúdo** — Montaria publicada `t192-healing.ponei-ativacoes`, acrescentada pelo Editor a `content/t192-healing/mount.json`. `descanso` começa com cura de 2 PV e ganho de 1 ouro no mesmo efeito, sem custo. `investida` começa com dano de efeito de Fogo igual a 1 contra um oponente. Saves descartáveis clonados dos cenários de laboratório.
+- **Cura e conserto** — Save `8ff1b68e-4a8a-4804-9b7b-c455bd704a07`, em Preparar, com 15/22 PV e Escudo de Madeira equipado e quebrado. No Editor, alterar a cura para 3 e acrescentar conserto. A execução deve chegar a 18/22 PV, manter o ganho de 1 ouro e consertar o escudo com uma marca de reparo.
+- **Dano de efeito** — Save `04bae6b2-3567-4d06-8611-cc67822f1b44`, na preparação do turno do jogador, com sentinela viva a 30/30 PV. No Editor, alterar o dano para 2 e usar Investida. A sentinela deve ficar com 28/30 PV.
+- **Verificações** — PUT e GET confirmaram as duas habilidades editadas, incluindo o ganho de ouro preservado e o conserto acrescentado ao fim. Os dois POSTs de execução retornaram 200 com os resultados acima. A carta e os saves foram restaurados para a validação na interface. GET confirmou 15 PV, escudo quebrado e sentinela com 30 PV.
+- **Pendência** — Frontend validar o salvamento, a reabertura e os dois cenários com MSW desligado. Manter PostgreSQL e backend rodando até o retorno.
