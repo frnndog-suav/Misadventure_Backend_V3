@@ -170,3 +170,10 @@ Com o PostgreSQL disponível, subir a versão atual do backend com o laboratóri
 - **Dano de efeito** — Save `04bae6b2-3567-4d06-8611-cc67822f1b44`, na preparação do turno do jogador, com sentinela viva a 30/30 PV. No Editor, alterar o dano para 2 e usar Investida. A sentinela deve ficar com 28/30 PV.
 - **Verificações** — PUT e GET confirmaram as duas habilidades editadas, incluindo o ganho de ouro preservado e o conserto acrescentado ao fim. Os dois POSTs de execução retornaram 200 com os resultados acima. A carta e os saves foram restaurados para a validação na interface. GET confirmou 15 PV, escudo quebrado e sentinela com 30 PV.
 - **Pendência** — Frontend validar o salvamento, a reabertura e os dois cenários com MSW desligado. Manter PostgreSQL e backend rodando até o retorno.
+
+## Publicação da cura reativa criada pelo botão
+
+- **Data e horas** — 2026-12-05. Horas a preencher, duração `null`.
+- **Retorno do frontend** — O devlog 256 registra a publicação pelo Editor da montaria descartável `t192-healing.ponei-cura-agua-botao-2pv` com MSW desligado e API em `http://localhost:3333`. Os GETs do Editor e do catálogo retornaram 200. A montaria publicada tem uma única passiva própria de combate com um único efeito, criado pelo botão **Adicionar cura ao receber dano de Água** e ajustado para cura imediata de 2 PV.
+- **Preservação** — O frontend comparou os JSONs da montaria original e dos três saves antes e depois da publicação. Os quatro eram idênticos. O Vite foi encerrado após as consultas.
+- **Pendência** — Validar a nova montaria em combate usando saves descartáveis. Repetir os três cenários de referência: Água com 12 → 14 PV, Água com teto em 21 → 22 PV e Fogo com 12 PV, sem cura. A T-192 segue aberta.

@@ -75,11 +75,26 @@
             "activation": [
               {
                 "kind": "heal",
-                "amount": 2
+                "amount": 3
               },
               {
                 "kind": "gainGold",
-                "amount": 1
+                "amount": 2
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          },
+          {
+            "text": "Conserta os próprios equipamentos em uso.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "repairEquipment",
+                "target": "self"
               }
             ],
             "duration": {
@@ -112,7 +127,7 @@
             "activation": [
               {
                 "kind": "effectDamage",
-                "amount": 1
+                "amount": 2
               }
             ],
             "duration": {
@@ -178,5 +193,120 @@
         "channel": null
       }
     ]
+  },
+  {
+    "id": "t192-healing.ponei-cura-agua-botao-2pv",
+    "artAssetId": null,
+    "name": "Pônei da Cura de Água - teste do botão",
+    "flavorText": null,
+    "rarity": "common",
+    "mountTypes": ["beast"],
+    "creature": "Pônei",
+    "effects": [],
+    "abilities": [
+      {
+        "name": "Cura da Água",
+        "text": "Ao sofrer dano de Água, recupere 2 PV.",
+        "id": "cura-da-agua",
+        "form": "passive",
+        "element": null,
+        "cost": [],
+        "power": null,
+        "effects": [
+          {
+            "text": "Recupera pontos de vida.",
+            "trigger": {
+              "kind": "onElementDamageTaken",
+              "element": "water"
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "heal",
+                "amount": 2
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        ],
+        "cooldown": 0,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": null,
+        "channel": null
+      }
+    ]
+  },
+  {
+    "id": "t192-healing.ponei-cura-agua-copia",
+    "artAssetId": null,
+    "name": "Pônei da Cura de Água",
+    "flavorText": null,
+    "rarity": "common",
+    "mountTypes": ["beast"],
+    "creature": "Pônei",
+    "effects": [],
+    "abilities": [
+      {
+        "name": "Cura da Água",
+        "text": "Ao sofrer dano de Água, recupere 2 PV.",
+        "id": "cura-da-agua",
+        "form": "passive",
+        "element": null,
+        "cost": [],
+        "power": null,
+        "effects": [
+          {
+            "text": "Ao sofrer dano de Água, recupere 2 PV.",
+            "trigger": {
+              "kind": "onElementDamageTaken",
+              "element": "water"
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "heal",
+                "amount": 2
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          },
+          {
+            "text": "Recupera pontos de vida.",
+            "trigger": {
+              "kind": "onElementDamageTaken",
+              "element": "water"
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "heal",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        ],
+        "cooldown": 0,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "status": "draft"
   }
 ]
