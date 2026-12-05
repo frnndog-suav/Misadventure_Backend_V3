@@ -192,3 +192,10 @@ Com o PostgreSQL disponível, subir a versão atual do backend com o laboratóri
 
 - **Verificações** — Os três POSTs de `endCombatTurn` retornaram HTTP 200. Em Água, `combatEffectActivated` identificou a passiva da nova montaria após o dano. Em Fogo, a passiva ficou inativa. O ataque básico seguinte errou nos três cenários. GET confirmou os PV finais e, após a restauração das cópias, confirmou os PV iniciais, a montaria equipada e o turno em Preparar.
 - **Registro e pendência** — Alterado apenas este devlog. Validar os três saves pela interface com MSW desligado, encerrando o turno em cada um. Manter PostgreSQL e backend disponíveis até o retorno do frontend. A T-192 segue aberta.
+
+## Retorno da validação da cura reativa pela interface
+
+- **Data e horas** — 2026-12-05. Horas a preencher, duração `null`.
+- **Retorno do frontend** — O devlog 256 do frontend confirmou os três saves da tabela acima no Chromium, com MSW desligado e API real no contrato 1.66. O frontend encerrou um turno em Preparar por save. Os três POSTs retornaram HTTP 200 e os GETs confirmaram os PV finais.
+- **Resultados** — Água com 4 de dano: 16 → 12 → 14 PV. Água com 1 de dano: 22 → 21 → 22 PV, limitada ao máximo. Fogo com 4 de dano: 16 → 12 → 12 PV. O relatório exibiu a ativação da passiva `cura-da-agua` da montaria `t192-healing.ponei-cura-agua-botao-2pv` nos dois cenários de Água.
+- **Situação** — Este recorte da T-192 foi validado na interface, sem divergências. A T-192 mais ampla segue aberta. O Vite foi encerrado. PostgreSQL e backend podem ser parados ao fim desta validação.
