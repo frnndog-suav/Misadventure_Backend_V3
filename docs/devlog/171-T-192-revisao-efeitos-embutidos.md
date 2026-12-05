@@ -177,3 +177,18 @@ Com o PostgreSQL disponível, subir a versão atual do backend com o laboratóri
 - **Retorno do frontend** — O devlog 256 registra a publicação pelo Editor da montaria descartável `t192-healing.ponei-cura-agua-botao-2pv` com MSW desligado e API em `http://localhost:3333`. Os GETs do Editor e do catálogo retornaram 200. A montaria publicada tem uma única passiva própria de combate com um único efeito, criado pelo botão **Adicionar cura ao receber dano de Água** e ajustado para cura imediata de 2 PV.
 - **Preservação** — O frontend comparou os JSONs da montaria original e dos três saves antes e depois da publicação. Os quatro eram idênticos. O Vite foi encerrado após as consultas.
 - **Pendência** — Validar a nova montaria em combate usando saves descartáveis. Repetir os três cenários de referência: Água com 12 → 14 PV, Água com teto em 21 → 22 PV e Fogo com 12 PV, sem cura. A T-192 segue aberta.
+
+## Verificação em combate da cura criada pelo botão
+
+- **Data e horas** — 2026-12-05. Horas a preencher, duração `null`.
+- **Ambiente** — O autor confirmou PostgreSQL e backend disponíveis. `GET /health` retornou HTTP 200 em `http://localhost:3333`, contrato 1.66. O catálogo retornou HTTP 200 para `t192-healing.ponei-cura-agua-botao-2pv` e confirmou a passiva própria `cura-da-agua`, com gatilho de dano de Água e cura imediata de 2 PV.
+- **Preparação** — Os três saves de referência já estavam no segundo ciclo. Foram clonados em Preparar, com a nova montaria equipada e os PV iniciais ajustados apenas nas cópias. A consulta ao banco confirmou os três registros de referência idênticos antes e depois. O JSON da montaria original também permaneceu idêntico no catálogo.
+
+| Save descartável | Pulso elemental | PV iniciais | PV após o dano | PV finais |
+| --- | --- | --- | --- | --- |
+| `2c1b7cff-d9d1-47e9-b316-7c2fb4c58d5c` | Água, 4 | 16/22 | 12 | 14 |
+| `45f4ec48-251a-4bcb-9366-af6035338a10` | Água, 1 | 22/22 | 21 | 22 |
+| `e1833749-64f6-4f8a-92cd-433712f65aaa` | Fogo, 4 | 16/22 | 12 | 12, sem cura |
+
+- **Verificações** — Os três POSTs de `endCombatTurn` retornaram HTTP 200. Em Água, `combatEffectActivated` identificou a passiva da nova montaria após o dano. Em Fogo, a passiva ficou inativa. O ataque básico seguinte errou nos três cenários. GET confirmou os PV finais e, após a restauração das cópias, confirmou os PV iniciais, a montaria equipada e o turno em Preparar.
+- **Registro e pendência** — Alterado apenas este devlog. Validar os três saves pela interface com MSW desligado, encerrando o turno em cada um. Manter PostgreSQL e backend disponíveis até o retorno do frontend. A T-192 segue aberta.
