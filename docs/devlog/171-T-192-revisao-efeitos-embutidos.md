@@ -130,3 +130,18 @@ Com o PostgreSQL disponível, subir a versão atual do backend com o laboratóri
 - **Cenário** — O frontend salvou e reabriu o rascunho `t192-durations.guided-roundtrip-f1cc502f-e376-4b89-8a37-caee845fdacc`. O PUT e o novo GET retornaram HTTP 200 e mantiveram o estado `draft`. Na vitória, persistiram o efeito imediato de cura de 2 PV e ganho de 7 de ouro, seguido da compra de 2 cartas de recompensa. Na derrota, persistiu o efeito imediato de cura de 3 PV e ganho de 9 de ouro como passo único. A conferência cobriu a persistência no Editor.
 - **Limpeza** — O frontend recebeu HTTP 204 na exclusão do rascunho e 404 no GET seguinte. O backend confirmou via HTTP o 404 e a coleção com quatro rascunhos e uma carta publicada. A comparação dos objetos por ID com o Git confirmou os mesmos dados em `content/t192-durations/combatEvent.json`, que ficou com diferenças de ordem e formatação.
 - **Registro** — Esta entrada do devlog. Validação concluída sem divergências nem pendências. O backend e o PostgreSQL podem ser parados.
+
+## Ambiente para validar custos por efeito de habilidade
+
+- **Data e horas** — 2026-12-05. Horas a preencher, duração `null`.
+- **Ambiente** — O autor iniciou o PostgreSQL e o backend com o laboratório habilitado. `GET /health` em `http://localhost:3333` retornou 200 e informou o contrato 1.66.
+- **Verificações** — O Editor retornou 200 para a coleção descartável `t192-healing` e para a montaria publicada `t192-healing.ponei`. A habilidade `descanso` tem um efeito de cura de 2 PV e os dois campos de custo começam vazios.
+- **Save** — O save `4db80e65-e0d8-4d1f-b1f7-288cfde466ad` já tinha usado a habilidade na primeira rodada. O backend encerrou a vez via HTTP. O GET confirmou rodada 2, 17 PV, 10 de Vigor, 3 PA, a montaria equipada e a habilidade disponível em Preparar.
+- **Pendência** — Validar no frontend, com MSW desligado, o salvamento, a reabertura e a execução com Vigor suficiente e insuficiente. Manter o backend e o PostgreSQL rodando até o retorno.
+
+## Carta de teste para gatilhos de habilidade
+
+- **Data e horas** — 2026-12-05. Horas a preencher, duração `null`.
+- **Conteúdo** — Criada e publicada pelo Editor a montaria descartável `t192-healing.ponei-cura-agua` em `content/t192-healing/mount.json`. A passiva própria `cura-da-agua` recupera 2 PV imediatamente, sem custo, com `onElementDamageTaken` para `water`.
+- **Verificações** — `GET /health` em `http://localhost:3333` respondeu com `status: ok` e contrato 1.66. A publicação e a reabertura da carta pela API retornaram HTTP 200. O GET confirmou o estado `published` e os dados da passiva.
+- **Pendência** — Com MSW desligado, salvar e reabrir a carta no Editor e testar a montaria equipada em combate. Espera-se cura de 2 PV após dano de Água não letal, limitada aos PV máximos. Dano de outro elemento não deve disparar a cura. Manter PostgreSQL e backend disponíveis até o retorno do frontend.
