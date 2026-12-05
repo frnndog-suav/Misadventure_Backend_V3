@@ -72,3 +72,22 @@ Em habilidade contínua, a duração configurada na habilidade substitui a do ef
 - **Arquivo** — `docs/CONTRATO.md` v1.65, recebido integralmente do frontend. O aditivo FEAT-12 / FEAT-13 / FEAT-22 / FEAT-37 registra o acordo e o inventário sem ocorrências em quatro cartas publicadas, um rascunho e 657 saves do ambiente consultado.
 - **Verificação** — SHA-256 idêntico nas duas cópias. `git diff --check` passou.
 - **Retomada** — Implementar e verificar a recusa conforme os cenários do aditivo, incluindo prévia e gravação em lote nos modos `cards` e `collections`.
+
+## Implementação da recusa
+
+- **Data e horas** — 2026-12-04. Horas a preencher, duração `null`.
+- **Decisão** — Aplicar o aditivo acordado na v1.65 na validação de integridade de cartas `combatEvent`, compartilhada por criação, substituição, publicação de rascunho e importação. Reportar cada passo inválido em `goodOutcome.steps.N.effect.duration` ou `badOutcome.steps.N.effect.duration`. Os fluxos de importação acrescentam seus prefixos existentes. Os schemas compartilhados continuam reconhecendo as durações e o executor de partidas preserva a semântica dos saves existentes.
+- **Arquivos** — `catalog-integrity/index.ts` e `content-messages.ts` aplicam a regra e a mensagem em pt-BR. `t-192.test.ts`, `random-event.test.ts` e `import-collection/batch.e2e-spec.ts` cobrem operações, pausa de recompensa e respostas HTTP. `CONTRATO.md`, `contract-version.ts` e o E2E de saúde registram a v1.66.
+- **Checks** — Antes da implementação, 28 casos de recusa falharam como esperado e quatro controles passaram. A matriz final, com edição exercitada isoladamente, produziu 32 recusas ausentes e quatro controles aprovados contra o validador de `HEAD`. Com a implementação, 593 testes focados em 18 arquivos e 10 E2E HTTP do Editor passaram. Typecheck, ESLint dos arquivos alterados e `git diff --check` passaram. Os E2E do Editor usaram conteúdo temporário e um repositório de partidas em memória, sem serviços externos.
+- **Problemas** — O runner padrão encontrou a falha de cache do binding nativo do SWC no Windows. Configurações temporárias do Vitest usaram os aliases do projeto, com metadados de decorators via TypeScript no E2E. A bateria inicial ampliada também encontrou a falha do mapper de montaria ao ler o save v6, reproduzida com o validador de `HEAD`. O schema rejeita quatro chaves `aiSimulation/aiTarget` da fixture. O E2E de saúde do aplicativo completo e a validação do frontend ficam pendentes no ambiente real.
+
+### Validação no frontend com a API real
+
+Com o PostgreSQL disponível, subir a versão atual do backend com o laboratório habilitado. Usar `http://localhost:3333`, conferir `GET /health` com `contractVersion: "1.66"` e desligar o MSW. Usar conteúdo e saves descartáveis.
+
+1. No Editor, conferir as opções de duração dos passos de vitória e derrota. Forçar por JSON cada duração proibida em cada desfecho e conferir `400 CONTENT_INVALID` nas respostas de criação e edição, em `error.details.fields[].path`. Repetir na publicação com um rascunho legado previamente preparado no ambiente de teste. A carta editada conserva a revisão anterior e o rascunho legado mantém seu estado.
+2. Importar um arquivo de coleção contendo a carta inválida em `cards.1`. A importação avulsa retorna `400 CONTENT_INVALID` e o prefixo `cards.1.card.`. Na prévia e na gravação em lote, conferir HTTP 200 e `rejected` com `CONTENT_INVALID` em `items[].error`. Para o item inválido na segunda posição, o prefixo é `cards.1.` no modo `cards` e `collections.1.cards.1.card.` no modo `collections`. Incluir uma unidade válida para verificar `accepted` sem escrita na prévia e `imported` na gravação. Conferir que a coleção recusada inteira está ausente.
+3. Publicar um evento aleatório com um modificador marcado de cada duração antes de uma recompensa que exige escolha com inventário cheio. Usar uma partida para êxito e outra para revés por desistência. Conferir os dois status na pausa, a fase executada no vínculo de `untilEventPhaseEnd` e a remoção dos dois ao terminar a escolha. No Editor, conferir que os efeitos de item continuam aceitando as duas durações onde já eram válidas.
+
+- **Pendência** — Receber resultado do frontend por cenário, com caminho recebido e divergências. A validação integrada é o próximo passo da T-192.
+- **Commit sugerido** — `fix/reject event durations in combat outcomes (t-192)`.

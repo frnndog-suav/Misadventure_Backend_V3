@@ -21,6 +21,10 @@ import {
   makeSeededPng,
   pngAssetId,
 } from '../../../../../test/factories/make-asset-file'
+import {
+  makeCombatEventCard,
+  toCardInput,
+} from '../../../../../test/factories/make-card'
 import randomEvents from '../../../../../test/fixtures/content/fixture/randomEvent.json'
 import { InMemoryPartiesRepository } from '../../../../../test/repositories/in-memory-parties-repository'
 
@@ -116,6 +120,103 @@ describe('Importação de lotes pela API', () => {
   afterAll(async () => {
     await app?.close()
     if (root) await rm(root, { recursive: true, force: true })
+  })
+
+  it('T-192 / REQ-43, REQ-48, REQ-217 e REQ-218: expõe o caminho da duração recusada', async () => {
+    const combat = makeCombatEventCard({
+      id: 'fixture.t192',
+      goodOutcome: { text: 'Vitória.', steps: [] },
+      badOutcome: {
+        text: 'Derrota.',
+        steps: [
+          {
+            type: 'effect',
+            effect: {
+              text: 'Aumente seu ataque.',
+              activation: [
+                {
+                  kind: 'modifierFlat',
+                  changes: [{ modifier: 'attack', amount: 1 }],
+                },
+              ],
+              duration: { kind: 'untilEventEnd' },
+              mark: 'buff',
+            },
+          },
+        ],
+      },
+    })
+    const field = 'badOutcome.steps.0.effect.duration'
+    const invalid = {
+      code: 'CONTENT_INVALID',
+      details: { fields: [{ path: field, message: expect.any(String) }] },
+    }
+    const body = toCardInput(combat)
+    const cardUrl = '/lab/content/cards/' + combat.id
+    const store = app.get(ContentStore)
+    const created = await post('/lab/content/collections/fixture/cards')
+      .send(body)
+      .expect(400)
+    expect(created.body.error).toMatchObject(invalid)
+    expect(await store.findEditorCard(combat.id)).toBeNull()
+
+    // Simula um rascunho salvo antes da restrição.
+    await store.saveCard(combat, 'draft')
+    const published = await post(cardUrl + '/publish').expect(400)
+    expect(published.body.error).toMatchObject(invalid)
+    const edited = await request(app.getHttpServer())
+      .put(cardUrl)
+      .send(body)
+      .expect(400)
+    expect(edited.body.error).toMatchObject(invalid)
+    expect(await store.findEditorCard(combat.id)).toMatchObject({
+      status: 'draft',
+      card: combat,
+    })
+
+    const importedCard = {
+      ...combat,
+      id: 't192-import.t192',
+      collectionId: 't192-import',
+    }
+    const exported = file('t192-import', [
+      { status: 'published', card: importedCard },
+    ])
+    const imported = await post('/lab/content/import')
+      .send(exported)
+      .expect(400)
+    expect(imported.body.error).toMatchObject({
+      code: 'CONTENT_INVALID',
+      details: { fields: [{ path: 'cards.0.card.' + field }] },
+    })
+
+    for (const preview of [true, false]) {
+      const cardBatch = await send(
+        cards('fixture', { ...body, slug: 't192-batch' }),
+        preview
+      )
+      const collectionBatch = await send(collections(exported), preview)
+      expect(cardBatch.body.items).toMatchObject([
+        {
+          status: 'rejected',
+          error: {
+            code: 'CONTENT_INVALID',
+            fields: [{ path: 'cards.0.' + field }],
+          },
+        },
+      ])
+      expect(collectionBatch.body.items).toMatchObject([
+        {
+          status: 'rejected',
+          error: {
+            code: 'CONTENT_INVALID',
+            fields: [{ path: 'collections.0.cards.0.card.' + field }],
+          },
+        },
+      ])
+    }
+    expect(await store.findEditorCard('fixture.t192-batch')).toBeNull()
+    expect(await store.findCollection('t192-import')).toBeNull()
   })
 
   it.each(routes)(

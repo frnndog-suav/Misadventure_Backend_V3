@@ -88,6 +88,7 @@ export type TCatalogIssueReason =
   | 'notAnEventCard'
   | 'randomEventNotExecutable'
   | 'combatEventNotExecutable'
+  | 'combatOutcomeEventDuration'
   | 'questZoneTitleMissing'
   | 'questZoneTypeMissing'
   | 'questEventInvalid'
@@ -281,6 +282,20 @@ export function checkCatalogIntegrity({
         break
       case 'combatEvent':
         checkCombatEvent(card, report)
+        for (const field of ['goodOutcome', 'badOutcome'] as const) {
+          card[field].steps?.forEach((step, index) => {
+            if (
+              step.type === 'effect' &&
+              (step.effect.duration.kind === 'untilEventPhaseEnd' ||
+                step.effect.duration.kind === 'untilEventEnd')
+            ) {
+              report(
+                `${field}.steps.${index}.effect.duration`,
+                'combatOutcomeEventDuration'
+              )
+            }
+          })
+        }
         break
       case 'zoneQuest':
         checkZoneQuest(card, cardsById, report)

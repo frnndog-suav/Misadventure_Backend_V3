@@ -1003,6 +1003,61 @@ describe('TakePartyActionUseCase — recompensas de encontro (T-42)', () => {
     })
   })
 
+  it.each(['success', 'setback'] as const)(
+    'T-192 / REQ-114/REQ-115: mantém status de %s até concluir a recompensa',
+    async (phase) => {
+      const outcome = {
+        text: 'Aumente o ataque e receba minério.',
+        steps: [
+          ...(['untilEventPhaseEnd', 'untilEventEnd'] as const).map((kind) => ({
+            type: 'effect' as const,
+            effect: {
+              text: 'Aumente o ataque.',
+              activation: [
+                {
+                  kind: 'modifierFlat',
+                  changes: [{ modifier: 'attack', amount: 1 }],
+                },
+              ],
+              duration: { kind },
+              mark: 'buff',
+            } as const,
+          })),
+          { type: 'grantReward', cardId: ore.id, copies: 1 },
+        ],
+      } as const
+      const game = setup({
+        player: { inventory: [{ cardId: spare.id, quantity: 1 }] },
+        rewardConfig: { ...GAME_CONFIG_DEFAULTS, inventoryCapacity: 1 },
+        outcome,
+        badOutcome: outcome,
+      })
+      const encounterId = await game.reveal()
+      const paused = await game.accept({
+        type: phase === 'success' ? 'resolveEvent' : 'giveUpEvent',
+        encounterId,
+      })
+      expect(rewardState(paused)).toMatchObject({
+        randomEventEncounter: { phase },
+        pendingRewards: [{ cardId: ore.id }],
+      })
+      expect(game.playerState().statuses).toMatchObject([
+        { duration: { kind: 'untilEventPhaseEnd', phase } },
+        { duration: { kind: 'untilEventEnd' } },
+      ])
+      const resolved = await game.accept({
+        type: 'resolveReward',
+        rewardId: pendingRewardId(paused),
+        choice: 'leave',
+      })
+      expect(rewardState(resolved)).toMatchObject({
+        randomEventEncounter: null,
+        pendingRewards: [],
+      })
+      expect(game.playerState().statuses).toEqual([])
+    }
+  )
+
   it('REQ-114/REQ-115: pausa na primeira cópia, valida o descarte e retoma pela reserva uma vez', async () => {
     const inventory = [{ cardId: spare.id, quantity: 2 }]
     const heal = {

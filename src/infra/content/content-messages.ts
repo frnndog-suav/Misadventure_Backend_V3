@@ -69,6 +69,8 @@ const CATALOG_MESSAGES: Record<TCatalogIssueReason, string> = {
     'Informe regras executáveis para o evento aleatório.',
   combatEventNotExecutable:
     'Informe regras executáveis para o evento de combate.',
+  combatOutcomeEventDuration:
+    'Esta duração de desfecho é reservada a eventos aleatórios.',
   questZoneTitleMissing: 'Não há uma zona com esse título na coleção.',
   questZoneTypeMissing: 'Não há uma zona desse tipo na coleção.',
   questEventInvalid:
@@ -235,6 +237,7 @@ export function contentIssueMessage(issue: TContentIssue): string {
     case 'notAnEventCard':
     case 'randomEventNotExecutable':
     case 'combatEventNotExecutable':
+    case 'combatOutcomeEventDuration':
     case 'questZoneTitleMissing':
     case 'questZoneTypeMissing':
     case 'questEventInvalid':
