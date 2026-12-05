@@ -199,3 +199,11 @@ Com o PostgreSQL disponível, subir a versão atual do backend com o laboratóri
 - **Retorno do frontend** — O devlog 256 do frontend confirmou os três saves da tabela acima no Chromium, com MSW desligado e API real no contrato 1.66. O frontend encerrou um turno em Preparar por save. Os três POSTs retornaram HTTP 200 e os GETs confirmaram os PV finais.
 - **Resultados** — Água com 4 de dano: 16 → 12 → 14 PV. Água com 1 de dano: 22 → 21 → 22 PV, limitada ao máximo. Fogo com 4 de dano: 16 → 12 → 12 PV. O relatório exibiu a ativação da passiva `cura-da-agua` da montaria `t192-healing.ponei-cura-agua-botao-2pv` nos dois cenários de Água.
 - **Situação** — Este recorte da T-192 foi validado na interface, sem divergências. A T-192 mais ampla segue aberta. O Vite foi encerrado. PostgreSQL e backend podem ser parados ao fim desta validação.
+
+## Ambiente para validar dano por vantagem elemental
+
+- **Data e horas** — 2026-12-05. Horas a preencher, duração `null`.
+- **Ambiente** — O autor confirmou PostgreSQL e backend disponíveis. `GET /health` respondeu HTTP 200 em `http://localhost:3333`, contrato 1.66, e o Editor respondeu com o laboratório habilitado.
+- **Dados de teste** — Publicada pelo Editor a montaria descartável `t192-healing.ponei-vantagem-agua` em `content/t192-healing/mount.json`. A habilidade `onda` é de Água, Área, Todos os oponentes e poder 16. Começa com um efeito legado composto de dano de efeito 2 e ganho de 1 ouro sob `onEnterThisZone`. O save descartável `7174cd08-50ad-4d8c-9315-4089398cfa35` está em Preparar com a montaria equipada e duas sentinelas de 60 PV, uma de Fogo e outra sem elemento. O save de origem permaneceu idêntico.
+- **Verificações** — PUT e GET confirmaram a preservação do efeito legado e o acréscimo de `onElementalAdvantageHit` com `effectDamage` de valor 4. O primeiro ensaio com 30 PV derrubou a sentinela de Fogo com o dano base. Com 60 PV iniciais, o POST de `useAbility` e o GET seguinte confirmaram Fogo 60 → 30 → 25 PV e neutra 60 → 36 PV. O relatório registrou um único dano de efeito, de 5 PV, no alvo de Fogo devido ao bônus elemental de 25%. Carta e save foram restaurados e conferidos por GET.
+- **Pendência** — Validar a autoria, a reabertura e o combate na interface conforme o devlog 257 do frontend. Manter PostgreSQL e backend disponíveis até o retorno.

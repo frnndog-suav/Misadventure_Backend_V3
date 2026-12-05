@@ -308,5 +308,56 @@
       }
     ],
     "status": "draft"
+  },
+  {
+    "id": "t192-healing.ponei-vantagem-agua",
+    "artAssetId": null,
+    "name": "P?nei da Vantagem de ?gua",
+    "flavorText": null,
+    "rarity": "common",
+    "mountTypes": ["beast"],
+    "creature": "P?nei",
+    "effects": [],
+    "abilities": [
+      {
+        "name": "Onda",
+        "text": "Causa dano de ?gua em ?rea.",
+        "id": "onda",
+        "form": "area",
+        "element": "water",
+        "cost": [],
+        "power": 16,
+        "effects": [
+          {
+            "text": "Dano adicional importado.",
+            "trigger": {
+              "kind": "onEnterThisZone"
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "effectDamage",
+                "amount": 2
+              },
+              {
+                "kind": "gainGold",
+                "amount": 1
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        ],
+        "cooldown": 0,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "allOpponents",
+        "duration": null,
+        "channel": null
+      }
+    ]
   }
 ]
