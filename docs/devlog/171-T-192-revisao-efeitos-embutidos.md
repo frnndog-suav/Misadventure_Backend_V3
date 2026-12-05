@@ -122,3 +122,11 @@ Com o PostgreSQL disponível, subir a versão atual do backend com o laboratóri
 - **Publicação** — As quatro tentativas retornaram HTTP 400 `CONTENT_INVALID` com os caminhos da tabela acima. Os GETs anterior e posterior confirmaram a preservação do conteúdo e do estado `draft` de cada carta.
 - **Evento** — Com inventário 1/1 e `base.red-potion` pendente, os dois status permaneceram ativos. `untilEventPhaseEnd` ficou vinculado a `success` ao resolver e a `setback` ao desistir. Ao deixar a recompensa, o encontro encerrou, a recompensa saiu da fila e os dois status expiraram nos dois cenários.
 - **Situação** — Aditivo de durações da T-192 validado sem divergências. `CONTRATO.md` v1.67 registra o retorno. A etapa de validação está encerrada e o ambiente pode ser parado.
+
+## Salvamento e reabertura dos desfechos no Editor
+
+- **Data e horas** — 2026-12-05. Horas a preencher, duração `null`.
+- **Ambiente** — Chromium com MSW desligado, API real em `http://localhost:3333`, `contractVersion: "1.66"`. Retorno do devlog 250 do frontend.
+- **Cenário** — O frontend salvou e reabriu o rascunho `t192-durations.guided-roundtrip-f1cc502f-e376-4b89-8a37-caee845fdacc`. O PUT e o novo GET retornaram HTTP 200 e mantiveram o estado `draft`. Na vitória, persistiram o efeito imediato de cura de 2 PV e ganho de 7 de ouro, seguido da compra de 2 cartas de recompensa. Na derrota, persistiu o efeito imediato de cura de 3 PV e ganho de 9 de ouro como passo único. A conferência cobriu a persistência no Editor.
+- **Limpeza** — O frontend recebeu HTTP 204 na exclusão do rascunho e 404 no GET seguinte. O backend confirmou via HTTP o 404 e a coleção com quatro rascunhos e uma carta publicada. A comparação dos objetos por ID com o Git confirmou os mesmos dados em `content/t192-durations/combatEvent.json`, que ficou com diferenças de ordem e formatação.
+- **Registro** — Esta entrada do devlog. Validação concluída sem divergências nem pendências. O backend e o PostgreSQL podem ser parados.
