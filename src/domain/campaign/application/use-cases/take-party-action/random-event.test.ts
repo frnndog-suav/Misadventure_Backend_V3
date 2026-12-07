@@ -311,6 +311,7 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
         maxCombatCycles?: number
         actionPoints?: number
         combatCopies?: number
+        extraAbilities?: TExecutableAbility[]
       } = {}
     ) {
       const ability = executableAbility({
@@ -326,7 +327,10 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
           }),
         ],
       })
-      const weapon = makeEquipmentCard({ abilities: [ability], modifiers: [] })
+      const weapon = makeEquipmentCard({
+        abilities: [ability, ...(tune.extraAbilities ?? [])],
+        modifiers: [],
+      })
       const enemy = makeEnemy({ count: 1, health: enemyHealth })
       const player = makePlayerState()
       const game = setup({
@@ -1056,6 +1060,222 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
         expect(statuses()).toEqual([
           expect.objectContaining({ duration: combats, remaining: 1 }),
         ])
+      })
+    })
+
+    describe('por habilidade (untilAbilityUsed e forAbilitiesUsed)', () => {
+      const anyUse = { kind: 'untilAbilityUsed', element: null } as const
+      const fireUse = { kind: 'untilAbilityUsed', element: 'fire' } as const
+      const twoUses = { kind: 'forAbilitiesUsed', count: 2 } as const
+      const other = (id: string, element: 'fire' | 'water' | null) =>
+        executableAbility({ id, name: id, element })
+      const extras = [
+        other('fixture.plain', null),
+        other('fixture.water', 'water'),
+        other('fixture.fire', 'fire'),
+      ]
+      const defeat = {
+        enemy: { attack: 50, accuracy: 100 },
+        player: { defense: 0, evasion: 0 },
+        health: 1,
+      }
+
+      function setupArena(
+        duration: TDuration,
+        enemyHealth = 500,
+        tune: Parameters<typeof arena>[3] = {}
+      ) {
+        const a = arena(enemyHealth, 'attack', duration, {
+          enemy: { accuracy: 0 },
+          extraAbilities: extras,
+          ...tune,
+        })
+        const useOther = (abilityId: string) =>
+          a.game.accept({
+            type: 'useAbility',
+            ...a.turn(),
+            abilityId,
+            equipmentSlot: 'weapon',
+          })
+        const endTurn = () =>
+          a.game.accept({ type: 'endCombatTurn', ...a.turn() })
+        return { ...a, useOther, endTurn }
+      }
+
+      it.each([
+        { duration: anyUse, remaining: null },
+        { duration: fireUse, remaining: null },
+        { duration: twoUses, remaining: 2 },
+      ])(
+        'REQ-194: $duration.kind — o uso que cria o status não o consome; o fim da vez mantém o +2',
+        async ({ duration, remaining }) => {
+          const { game, value, statuses, use, endTurn } = setupArena(duration)
+          await game.reveal()
+          const base = value()!
+          await use()
+          expect(statuses()).toEqual([
+            expect.objectContaining({ mark: 'buff', duration, remaining }),
+          ])
+          expect(value()).toBe(base + 2)
+          await endTurn()
+          expect(game.party().combat).not.toBeNull()
+          expect(statuses()).toEqual([
+            expect.objectContaining({ duration, remaining }),
+          ])
+          expect(value()).toBe(base + 2)
+        }
+      )
+
+      it('REQ-194: untilAbilityUsed sem elemento — outra habilidade no mesmo turno remove o status', async () => {
+        const { game, value, statuses, use, useOther } = setupArena(anyUse)
+        await game.reveal()
+        const base = value()!
+        await use()
+        await useOther('fixture.plain')
+        expect(game.party().combat).not.toBeNull()
+        expect(statuses()).toEqual([])
+        expect(value()).toBe(base)
+      })
+
+      it('REQ-194: untilAbilityUsed sem elemento — a mesma habilidade no turno seguinte (recarga 0) remove o status e cria um novo', async () => {
+        const { game, value, statuses, use, endTurn } = setupArena(anyUse)
+        await game.reveal()
+        const base = value()!
+        await use()
+        const first = statuses()[0].statusId
+        await endTurn()
+        await use()
+        expect(statuses()).toHaveLength(1)
+        expect(statuses()[0].statusId).not.toBe(first)
+        expect(value()).toBe(base + 2)
+      })
+
+      it('REQ-194: untilAbilityUsed fogo — habilidade sem elemento e de Água mantêm o status; a de Fogo o remove', async () => {
+        const { game, value, statuses, use, useOther } = setupArena(fireUse)
+        await game.reveal()
+        const base = value()!
+        await use()
+        await useOther('fixture.plain')
+        expect(statuses()).toEqual([
+          expect.objectContaining({ duration: fireUse }),
+        ])
+        await useOther('fixture.water')
+        expect(statuses()).toEqual([
+          expect.objectContaining({ duration: fireUse }),
+        ])
+        expect(value()).toBe(base + 2)
+        await useOther('fixture.fire')
+        expect(game.party().combat).not.toBeNull()
+        expect(statuses()).toEqual([])
+        expect(value()).toBe(base)
+      })
+
+      it('REQ-194: forAbilitiesUsed 2 — o 1º uso seguinte deixa remaining 1 com o +2; o 2º remove o status', async () => {
+        const { game, value, statuses, use, useOther } = setupArena(twoUses)
+        await game.reveal()
+        const base = value()!
+        await use()
+        await useOther('fixture.plain')
+        expect(statuses()).toEqual([
+          expect.objectContaining({ duration: twoUses, remaining: 1 }),
+        ])
+        expect(value()).toBe(base + 2)
+        await useOther('fixture.water')
+        expect(game.party().combat).not.toBeNull()
+        expect(statuses()).toEqual([])
+        expect(value()).toBe(base)
+      })
+
+      it.each([
+        { duration: anyUse, remaining: null },
+        { duration: twoUses, remaining: 2 },
+      ])(
+        'REQ-194: $duration.kind — a vitória mantém o status, e o +2 vale fora do combate',
+        async ({ duration, remaining }) => {
+          const { game, statuses, use, attack, outside } = setupArena(
+            duration,
+            1,
+            { enemy: { accuracy: 0, evasion: 0, reflection: 0 } }
+          )
+          await game.reveal()
+          const outsideBase = outside()
+          await use()
+          await attack()
+          expect(game.party().lastCombatResult).toMatchObject({
+            resolution: 'victory',
+          })
+          expect(statuses()).toEqual([
+            expect.objectContaining({ duration, remaining }),
+          ])
+          expect(outside()).toBe(outsideBase + 2)
+        }
+      )
+
+      it.each([
+        { duration: anyUse, remaining: null },
+        { duration: twoUses, remaining: 2 },
+      ])(
+        'REQ-194: $duration.kind — fuga, derrota e limite de ciclos mantêm o status',
+        async ({ duration, remaining }) => {
+          const kept = [expect.objectContaining({ duration, remaining })]
+
+          const escape = setupArena(duration, 500, {
+            enemy: { accuracy: 0 },
+            card: { noEscape: false, escapeThreshold: 0 },
+            peak: 10,
+          })
+          await escape.game.reveal()
+          await escape.use()
+          await escape.game.accept({ type: 'escapeCombat', ...escape.turn() })
+          expect(escape.game.party().lastCombatResult).toMatchObject({
+            cause: 'escapeSucceeded',
+          })
+          expect(escape.statuses()).toEqual(kept)
+
+          const lost = setupArena(duration, 500, defeat)
+          await lost.game.reveal()
+          await lost.use()
+          await lost.endTurn()
+          expect(lost.game.party().lastCombatResult).toMatchObject({
+            resolution: 'defeat',
+          })
+          expect(lost.statuses()).toEqual(kept)
+
+          const limit = setupArena(duration, 500, {
+            enemy: { accuracy: 0 },
+            maxCombatCycles: 1,
+          })
+          await limit.game.reveal()
+          await limit.use()
+          await limit.endTurn()
+          expect(limit.game.party().lastCombatResult).toMatchObject({
+            cause: 'cycleLimit',
+          })
+          expect(limit.statuses()).toEqual(kept)
+        }
+      )
+
+      it('REQ-194: forAbilitiesUsed 2 — o status que sobra da vitória vale no combate seguinte e é consumido pelos usos nele', async () => {
+        const { game, value, statuses, use, attack, useOther, outside } =
+          setupArena(twoUses, 1, {
+            enemy: { accuracy: 0, evasion: 0, reflection: 0 },
+            actionPoints: 2,
+            combatCopies: 2,
+          })
+        await game.reveal()
+        const base = value()!
+        const outsideBase = outside()
+        await use()
+        await attack()
+        await game.reveal()
+        expect(statuses()).toEqual([
+          expect.objectContaining({ duration: twoUses, remaining: 2 }),
+        ])
+        expect(value()).toBeGreaterThan(base)
+        await useOther('fixture.plain')
+        await useOther('fixture.water')
+        expect(statuses()).toEqual([])
+        expect(outside()).toBe(outsideBase)
       })
     })
   })
