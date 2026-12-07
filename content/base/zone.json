@@ -1,319 +1,17 @@
 [
   {
-    "id": "base.harbor-town",
-    "title": "Vila do Porto",
-    "zoneType": "urban",
-    "location": "Costa Velha",
-    "connectionArrows": 4,
-    "arrowLayout": null,
-    "zoneActions": ["startEvent", "useVault", "saveRespawnPoint"],
-    "effects": []
-  },
-  {
-    "id": "base.misty-forest",
-    "title": "Floresta Nebulosa",
-    "zoneType": "forest",
-    "location": "Costa Velha",
-    "connectionArrows": 2,
-    "arrowLayout": "straight",
-    "zoneActions": ["startEvent"],
-    "effects": [
-      {
-        "text": "A névoa dificulta a visão: -1 de Precisão enquanto você estiver nesta zona.",
-        "trigger": null,
-        "cost": [],
-        "activation": [
-          {
-            "kind": "modifierFlat",
-            "changes": [
-              {
-                "modifier": "accuracy",
-                "amount": -1
-              }
-            ]
-          }
-        ],
-        "duration": {
-          "kind": "whileInThisZone"
-        },
-        "polarity": "negative"
-      }
-    ]
-  },
-  {
-    "id": "base.crown-city",
-    "title": "Cidade da Coroa",
-    "zoneType": "urban",
-    "location": "Coração de Montressor",
-    "connectionArrows": 4,
-    "arrowLayout": null,
-    "zoneActions": [
-      "startEvent",
-      "useVault",
-      "saveRespawnPoint",
-      "visitMarket",
-      "visitBlacksmith",
-      "scavenge"
-    ],
-    "effects": [],
-    "blacksmith": {
-      "enchantments": [
-        {
-          "id": "crown-flame",
-          "name": "Chama da Coroa",
-          "kind": "element",
-          "element": "fire",
-          "bonusPercent": 10,
-          "materials": [
-            {
-              "cardId": "base.moonpetal",
-              "quantity": 1
-            }
-          ]
-        }
-      ]
-    },
-    "market": {
-      "stock": [
-        "base.red-potion",
-        "base.blue-tonic",
-        "base.troll-blood-draught",
-        "base.dwarven-pickaxe"
-      ],
-      "singles": true,
-      "mounts": []
-    }
-  },
-  {
-    "id": "base.saltmere-port",
-    "title": "Porto de Salmar",
-    "zoneType": "urban",
-    "location": "Costa do Leste",
-    "connectionArrows": 4,
-    "arrowLayout": null,
-    "zoneActions": [
-      "startEvent",
-      "useVault",
-      "saveRespawnPoint",
-      "visitMarket"
-    ],
-    "effects": [],
-    "market": {
-      "stock": ["base.red-potion", "base.blue-tonic"],
-      "singles": false,
-      "mounts": []
-    }
-  },
-  {
-    "id": "base.ironhold",
-    "title": "Forte de Ferro",
-    "zoneType": "fortified",
-    "location": "Planaltos do Norte",
-    "connectionArrows": 3,
-    "arrowLayout": null,
-    "zoneActions": ["startEvent", "visitBlacksmith"],
-    "effects": [],
-    "blacksmith": {
-      "enchantments": []
-    }
-  },
-  {
-    "id": "base.greyfield-farms",
-    "title": "Fazendas de Campocinza",
-    "zoneType": "rural",
-    "location": "Marcas do Oeste",
-    "connectionArrows": 3,
-    "arrowLayout": null,
-    "zoneActions": ["startEvent", "visitMarket"],
-    "effects": [],
-    "market": {
-      "stock": [],
-      "singles": false,
-      "mounts": ["base.highland-pony"]
-    }
-  },
-  {
-    "id": "base.whispering-woods",
-    "title": "Bosque dos Sussurros",
-    "zoneType": "forest",
-    "location": "Coração de Montressor",
-    "connectionArrows": 2,
-    "arrowLayout": "corner",
-    "zoneActions": ["startEvent"],
-    "effects": []
-  },
-  {
-    "id": "base.elderoak-grove",
-    "title": "Clareira do Carvalho Ancião",
-    "zoneType": "forest",
-    "location": "Marcas do Oeste",
-    "connectionArrows": 2,
-    "arrowLayout": "straight",
-    "zoneActions": ["startEvent"],
-    "effects": [
-      {
-        "text": "A calma da clareira: +1 de Evasão nesta zona.",
-        "trigger": null,
-        "cost": [],
-        "activation": [
-          {
-            "kind": "modifierFlat",
-            "changes": [
-              {
-                "modifier": "evasion",
-                "amount": 1
-              }
-            ]
-          }
-        ],
-        "duration": {
-          "kind": "whileInThisZone"
-        },
-        "polarity": "positive"
-      }
-    ]
-  },
-  {
-    "id": "base.frostpeak",
-    "title": "Pico Gélido",
-    "zoneType": "mountainous",
-    "location": "Planaltos do Norte",
-    "connectionArrows": 2,
-    "arrowLayout": "corner",
-    "zoneActions": ["startEvent", "scavenge"],
-    "effects": [
-      {
-        "text": "O frio cortante: -1 de Celeridade nesta zona.",
-        "trigger": null,
-        "cost": [],
-        "activation": [
-          {
-            "kind": "modifierFlat",
-            "changes": [
-              {
-                "modifier": "celerity",
-                "amount": -1
-              }
-            ]
-          }
-        ],
-        "duration": {
-          "kind": "whileInThisZone"
-        },
-        "polarity": "negative"
-      }
-    ]
-  },
-  {
-    "id": "base.dwarven-deeps",
-    "title": "Profundezas Anãs",
-    "zoneType": "underground",
-    "location": "Planaltos do Norte",
-    "connectionArrows": 1,
-    "arrowLayout": null,
-    "zoneActions": ["startEvent", "scavenge"],
-    "effects": []
-  },
-  {
-    "id": "base.sunken-crypt",
-    "title": "Cripta Submersa",
-    "zoneType": "underground",
-    "location": "Pântanos do Sul",
-    "connectionArrows": 1,
-    "arrowLayout": null,
-    "zoneActions": ["startEvent"],
-    "effects": []
-  },
-  {
-    "id": "base.mirewater-bog",
-    "title": "Lodaçal de Águaturva",
-    "zoneType": "swamp",
-    "location": "Pântanos do Sul",
-    "connectionArrows": 2,
-    "arrowLayout": "straight",
-    "zoneActions": ["startEvent"],
-    "effects": [
-      {
-        "text": "A lama prende os pés: -1 de Evasão nesta zona.",
-        "trigger": null,
-        "cost": [],
-        "activation": [
-          {
-            "kind": "modifierFlat",
-            "changes": [
-              {
-                "modifier": "evasion",
-                "amount": -1
-              }
-            ]
-          }
-        ],
-        "duration": {
-          "kind": "whileInThisZone"
-        },
-        "polarity": "negative"
-      }
-    ]
-  },
-  {
-    "id": "base.golden-steppe",
-    "title": "Estepe Dourada",
-    "zoneType": "grassland",
-    "location": "Marcas do Oeste",
-    "connectionArrows": 3,
-    "arrowLayout": null,
-    "zoneActions": ["startEvent"],
-    "effects": []
-  },
-  {
     "id": "base.ashen-caldera",
+    "artAssetId": "069c27fb7f059b0ddecaa898accc79d43ebdc9f9fe8458e7d739d443414ee4f1.webp",
     "title": "Caldeira de Cinzas",
     "zoneType": "volcanic",
     "location": "Planaltos do Norte",
     "connectionArrows": 1,
     "arrowLayout": null,
     "zoneActions": ["startEvent"],
-    "effects": []
-  },
-  {
-    "id": "base.glassmere-lake",
-    "title": "Lago Vítreo",
-    "zoneType": "lacustrine",
-    "location": "Coração de Montressor",
-    "connectionArrows": 2,
-    "arrowLayout": "corner",
-    "zoneActions": ["startEvent"],
-    "effects": []
-  },
-  {
-    "id": "base.silver-river",
-    "title": "Rio de Prata",
-    "zoneType": "fluvial",
-    "location": "Coração de Montressor",
-    "connectionArrows": 2,
-    "arrowLayout": "straight",
-    "zoneActions": ["startEvent"],
-    "effects": []
-  },
-  {
-    "id": "base.stormbreak-cliffs",
-    "title": "Penhascos Quebra-Tormenta",
-    "zoneType": "coastal",
-    "location": "Costa do Leste",
-    "connectionArrows": 2,
-    "arrowLayout": "corner",
-    "zoneActions": ["startEvent"],
-    "effects": []
-  },
-  {
-    "id": "base.dune-sea",
-    "title": "Mar de Dunas",
-    "zoneType": "desert",
-    "location": "Pântanos do Sul",
-    "connectionArrows": 1,
-    "arrowLayout": null,
-    "zoneActions": ["startEvent"],
-    "effects": []
+    "questDeck": [],
+    "effects": [],
+    "market": null,
+    "blacksmith": null
   },
   {
     "id": "base.aurelian-abbey",
@@ -323,6 +21,7 @@
     "connectionArrows": 3,
     "arrowLayout": null,
     "zoneActions": ["startEvent"],
+    "questDeck": [],
     "effects": [
       {
         "text": "Solo sagrado: +1 de Defesa nesta zona.",
@@ -344,7 +43,114 @@
         },
         "polarity": "positive"
       }
-    ]
+    ],
+    "market": null,
+    "blacksmith": null
+  },
+  {
+    "id": "base.crown-city",
+    "title": "Cidade da Coroa",
+    "zoneType": "urban",
+    "location": "Coração de Montressor",
+    "connectionArrows": 4,
+    "arrowLayout": null,
+    "zoneActions": [
+      "startEvent",
+      "useVault",
+      "saveRespawnPoint",
+      "visitMarket",
+      "visitBlacksmith",
+      "scavenge"
+    ],
+    "questDeck": [],
+    "effects": [],
+    "market": {
+      "stock": [
+        "base.red-potion",
+        "base.blue-tonic",
+        "base.troll-blood-draught",
+        "base.dwarven-pickaxe"
+      ],
+      "singles": true,
+      "mounts": []
+    },
+    "blacksmith": {
+      "enchantments": [
+        {
+          "id": "crown-flame",
+          "name": "Chama da Coroa",
+          "materials": [
+            {
+              "cardId": "base.moonpetal",
+              "quantity": 1
+            }
+          ],
+          "kind": "element",
+          "element": "fire",
+          "bonusPercent": 10
+        }
+      ]
+    }
+  },
+  {
+    "id": "base.dune-sea",
+    "title": "Mar de Dunas",
+    "zoneType": "desert",
+    "location": "Pântanos do Sul",
+    "connectionArrows": 1,
+    "arrowLayout": null,
+    "zoneActions": ["startEvent"],
+    "questDeck": [],
+    "effects": [],
+    "market": null,
+    "blacksmith": null
+  },
+  {
+    "id": "base.dwarven-deeps",
+    "title": "Profundezas Anãs",
+    "zoneType": "underground",
+    "location": "Planaltos do Norte",
+    "connectionArrows": 1,
+    "arrowLayout": null,
+    "zoneActions": ["startEvent", "scavenge"],
+    "questDeck": [],
+    "effects": [],
+    "market": null,
+    "blacksmith": null
+  },
+  {
+    "id": "base.elderoak-grove",
+    "title": "Clareira do Carvalho Ancião",
+    "zoneType": "forest",
+    "location": "Marcas do Oeste",
+    "connectionArrows": 2,
+    "arrowLayout": "straight",
+    "zoneActions": ["startEvent"],
+    "questDeck": [],
+    "effects": [
+      {
+        "text": "A calma da clareira: +1 de Evasão nesta zona.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "evasion",
+                "amount": 1
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileInThisZone"
+        },
+        "polarity": "positive"
+      }
+    ],
+    "market": null,
+    "blacksmith": null
   },
   {
     "id": "base.foundry-ward",
@@ -354,7 +160,100 @@
     "connectionArrows": 2,
     "arrowLayout": "straight",
     "zoneActions": ["startEvent"],
-    "effects": []
+    "questDeck": [],
+    "effects": [],
+    "market": null,
+    "blacksmith": null
+  },
+  {
+    "id": "base.frostpeak",
+    "title": "Pico Gélido",
+    "zoneType": "mountainous",
+    "location": "Planaltos do Norte",
+    "connectionArrows": 2,
+    "arrowLayout": "corner",
+    "zoneActions": ["startEvent", "scavenge"],
+    "questDeck": [],
+    "effects": [
+      {
+        "text": "O frio cortante: -1 de Celeridade nesta zona.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "celerity",
+                "amount": -1
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileInThisZone"
+        },
+        "polarity": "negative"
+      }
+    ],
+    "market": null,
+    "blacksmith": null
+  },
+  {
+    "id": "base.glassmere-lake",
+    "title": "Lago Vítreo",
+    "zoneType": "lacustrine",
+    "location": "Coração de Montressor",
+    "connectionArrows": 2,
+    "arrowLayout": "corner",
+    "zoneActions": ["startEvent"],
+    "questDeck": [],
+    "effects": [],
+    "market": null,
+    "blacksmith": null
+  },
+  {
+    "id": "base.golden-steppe",
+    "title": "Estepe Dourada",
+    "zoneType": "grassland",
+    "location": "Marcas do Oeste",
+    "connectionArrows": 3,
+    "arrowLayout": null,
+    "zoneActions": ["startEvent"],
+    "questDeck": [],
+    "effects": [],
+    "market": null,
+    "blacksmith": null
+  },
+  {
+    "id": "base.greyfield-farms",
+    "title": "Fazendas de Campocinza",
+    "zoneType": "rural",
+    "location": "Marcas do Oeste",
+    "connectionArrows": 3,
+    "arrowLayout": null,
+    "zoneActions": ["startEvent", "visitMarket"],
+    "questDeck": [],
+    "effects": [],
+    "market": {
+      "stock": [],
+      "singles": false,
+      "mounts": ["base.highland-pony"]
+    },
+    "blacksmith": null
+  },
+  {
+    "id": "base.harbor-town",
+    "title": "Vila do Porto",
+    "zoneType": "urban",
+    "location": "Costa Velha",
+    "connectionArrows": 4,
+    "arrowLayout": null,
+    "zoneActions": ["startEvent", "useVault", "saveRespawnPoint"],
+    "questDeck": [],
+    "effects": [],
+    "market": null,
+    "blacksmith": null
   },
   {
     "id": "base.hollowmere-village",
@@ -364,7 +263,154 @@
     "connectionArrows": 3,
     "arrowLayout": null,
     "zoneActions": ["startEvent"],
-    "effects": []
+    "questDeck": [],
+    "effects": [],
+    "market": null,
+    "blacksmith": null
+  },
+  {
+    "id": "base.ironhold",
+    "title": "Forte de Ferro",
+    "zoneType": "fortified",
+    "location": "Planaltos do Norte",
+    "connectionArrows": 3,
+    "arrowLayout": null,
+    "zoneActions": ["startEvent", "visitBlacksmith"],
+    "questDeck": [],
+    "effects": [],
+    "market": null,
+    "blacksmith": {
+      "enchantments": []
+    }
+  },
+  {
+    "id": "base.mirewater-bog",
+    "title": "Lodaçal de Águaturva",
+    "zoneType": "swamp",
+    "location": "Pântanos do Sul",
+    "connectionArrows": 2,
+    "arrowLayout": "straight",
+    "zoneActions": ["startEvent"],
+    "questDeck": [],
+    "effects": [
+      {
+        "text": "A lama prende os pés: -1 de Evasão nesta zona.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "evasion",
+                "amount": -1
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileInThisZone"
+        },
+        "polarity": "negative"
+      }
+    ],
+    "market": null,
+    "blacksmith": null
+  },
+  {
+    "id": "base.misty-forest",
+    "title": "Floresta Nebulosa",
+    "zoneType": "forest",
+    "location": "Costa Velha",
+    "connectionArrows": 2,
+    "arrowLayout": "straight",
+    "zoneActions": ["startEvent"],
+    "questDeck": [],
+    "effects": [
+      {
+        "text": "A névoa dificulta a visão: -1 de Precisão enquanto você estiver nesta zona.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "accuracy",
+                "amount": -1
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileInThisZone"
+        },
+        "polarity": "negative"
+      }
+    ],
+    "market": null,
+    "blacksmith": null
+  },
+  {
+    "id": "base.saltmere-port",
+    "title": "Porto de Salmar",
+    "zoneType": "urban",
+    "location": "Costa do Leste",
+    "connectionArrows": 4,
+    "arrowLayout": null,
+    "zoneActions": [
+      "startEvent",
+      "useVault",
+      "saveRespawnPoint",
+      "visitMarket"
+    ],
+    "questDeck": [],
+    "effects": [],
+    "market": {
+      "stock": ["base.red-potion", "base.blue-tonic"],
+      "singles": false,
+      "mounts": []
+    },
+    "blacksmith": null
+  },
+  {
+    "id": "base.silver-river",
+    "title": "Rio de Prata",
+    "zoneType": "fluvial",
+    "location": "Coração de Montressor",
+    "connectionArrows": 2,
+    "arrowLayout": "straight",
+    "zoneActions": ["startEvent"],
+    "questDeck": [],
+    "effects": [],
+    "market": null,
+    "blacksmith": null
+  },
+  {
+    "id": "base.stormbreak-cliffs",
+    "title": "Penhascos Quebra-Tormenta",
+    "zoneType": "coastal",
+    "location": "Costa do Leste",
+    "connectionArrows": 2,
+    "arrowLayout": "corner",
+    "zoneActions": ["startEvent"],
+    "questDeck": [],
+    "effects": [],
+    "market": null,
+    "blacksmith": null
+  },
+  {
+    "id": "base.sunken-crypt",
+    "title": "Cripta Submersa",
+    "zoneType": "underground",
+    "location": "Pântanos do Sul",
+    "connectionArrows": 1,
+    "arrowLayout": null,
+    "zoneActions": ["startEvent"],
+    "questDeck": [],
+    "effects": [],
+    "market": null,
+    "blacksmith": null
   },
   {
     "id": "base.watchtower-ruins",
@@ -374,6 +420,22 @@
     "connectionArrows": 1,
     "arrowLayout": null,
     "zoneActions": ["startEvent"],
-    "effects": []
+    "questDeck": [],
+    "effects": [],
+    "market": null,
+    "blacksmith": null
+  },
+  {
+    "id": "base.whispering-woods",
+    "title": "Bosque dos Sussurros",
+    "zoneType": "forest",
+    "location": "Coração de Montressor",
+    "connectionArrows": 2,
+    "arrowLayout": "corner",
+    "zoneActions": ["startEvent"],
+    "questDeck": [],
+    "effects": [],
+    "market": null,
+    "blacksmith": null
   }
 ]

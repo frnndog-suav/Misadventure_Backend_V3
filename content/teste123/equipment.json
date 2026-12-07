@@ -1,0 +1,49 @@
+[
+  {
+    "id": "teste123.adaga-serrilhada-de-latao",
+    "artAssetId": "55bf5dff3fcb7072da042cad326e8cd351ca99b79b72869c057ca2ef9114ef3d.webp",
+    "name": "Adaga Serrilhada de Latão",
+    "flavorText": "Uma bela adaga serrilhada de latão.",
+    "rarity": "common",
+    "slot": "weapon",
+    "tags": ["Adaga", "Leve", "Curta"],
+    "modifiers": [
+      {
+        "modifier": "celerity",
+        "value": 4
+      },
+      {
+        "modifier": "attack",
+        "value": 6
+      }
+    ],
+    "peakRequirement": 10,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Golpe Rápido",
+        "text": "Direcionada, —, 10 Vigor, Poder +15, recarga 1, em combate",
+        "id": "golpe-rapido",
+        "form": "targeted",
+        "element": null,
+        "cost": [],
+        "power": 15,
+        "effects": [],
+        "cooldown": 1,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "opponent",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [],
+    "refinement": null,
+    "enchantment": null,
+    "priceMultiplier": 1,
+    "scavengeTool": null,
+    "status": "draft"
+  }
+]

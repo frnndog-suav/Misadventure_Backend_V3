@@ -293,6 +293,110 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
     }
   )
 
+  describe('REQ-194: efeito de habilidade com forOwnCombatTurns', () => {
+    const ability = executableAbility({
+      effects: [
+        makeEffect({
+          text: 'Ataque +2 por 2 turnos de combate.',
+          cost: [],
+          activation: [
+            {
+              kind: 'modifierFlat',
+              changes: [{ modifier: 'attack', amount: 2 }],
+            },
+          ],
+          duration: { kind: 'forOwnCombatTurns', turns: 2 },
+          mark: 'buff',
+        }),
+      ],
+    })
+    const weapon = makeEquipmentCard({ abilities: [ability], modifiers: [] })
+
+    function arena(enemyHealth: number) {
+      const enemy = makeEnemy({ count: 1, health: enemyHealth })
+      const player = makePlayerState()
+      const game = setup({
+        combatOnly: true,
+        combatCard: makeCombatEventCard({
+          goodOutcome: emptyOutcome,
+          badOutcome: emptyOutcome,
+          noEscape: true,
+          enemies: [
+            {
+              ...enemy,
+              modifiers: {
+                ...enemy.modifiers,
+                attack: 0,
+                defense: 0,
+                celerity: 0,
+              },
+            },
+          ],
+        }),
+        additionalCards: [weapon],
+        player: {
+          peak: 0,
+          equipment: { ...player.equipment, weapon: weapon.id },
+        },
+      })
+      const cards = new Map(game.catalog.cards.map((card) => [card.id, card]))
+      const attack = () => game.party().combatPlayerModifiers(cards)?.attack
+      const turn = () => {
+        const battle = game.party().combat!
+        return { combatId: battle.id, turnId: battle.turn.id }
+      }
+      const statuses = () =>
+        game.playerState().statuses.filter((s) => s.sourceCardId === weapon.id)
+      return { game, attack, turn, statuses }
+    }
+
+    it('REQ-194: cria o status com marca e remaining 2, soma +2 em dois turnos próprios e expira no fim do segundo', async () => {
+      const { game, attack, turn, statuses } = arena(500)
+      await game.reveal()
+      const base = attack()!
+      await game.accept({
+        type: 'useAbility',
+        ...turn(),
+        abilityId: ability.id,
+        equipmentSlot: 'weapon',
+      })
+      expect(statuses()).toEqual([
+        expect.objectContaining({
+          mark: 'buff',
+          duration: { kind: 'forOwnCombatTurns', turns: 2 },
+          remaining: 2,
+        }),
+      ])
+      expect(attack()).toBe(base + 2)
+
+      await game.accept({ type: 'endCombatTurn', ...turn() })
+      expect(game.party().combat).not.toBeNull()
+      expect(statuses()).toEqual([expect.objectContaining({ remaining: 1 })])
+      expect(attack()).toBe(base + 2)
+
+      await game.accept({ type: 'endCombatTurn', ...turn() })
+      expect(game.party().combat).not.toBeNull()
+      expect(statuses()).toEqual([])
+      expect(attack()).toBe(base)
+    })
+
+    it('REQ-194: o status some no fim do combate encerrado antes da expiração', async () => {
+      const { game, turn, statuses } = arena(1)
+      await game.reveal()
+      const enemyId = game.party().combat!.enemies[0].id
+      await game.accept({
+        type: 'useAbility',
+        ...turn(),
+        abilityId: ability.id,
+        equipmentSlot: 'weapon',
+      })
+      expect(statuses()).toEqual([expect.objectContaining({ remaining: 2 })])
+      await game.accept({ type: 'combatAttack', ...turn(), targetId: enemyId })
+      expect(game.party().combat).toBeNull()
+      expect(statuses()).toEqual([])
+    })
+  })
+
   it('REQ-119: valida o lote antes de cobrar e resolve gatilhos da dimensão, zona e jogador em ordem na antecipação', async () => {
     const ability = executableAbility({
       timing: 'outsideCombat',

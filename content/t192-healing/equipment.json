@@ -42,6 +42,29 @@
               "kind": "immediate"
             },
             "mark": null
+          },
+          {
+            "text": "Recupera pontos de vida.",
+            "trigger": {
+              "kind": "onElementDamageTaken",
+              "element": "fire"
+            },
+            "cost": [
+              {
+                "kind": "payGold",
+                "amount": 1
+              }
+            ],
+            "activation": [
+              {
+                "kind": "heal",
+                "amount": 1
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
           }
         ],
         "cooldown": 0,

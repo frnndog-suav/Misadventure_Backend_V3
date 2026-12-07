@@ -1,0 +1,74 @@
+[
+  {
+    "id": "t192-defense-mxamiv37.arma",
+    "artAssetId": null,
+    "name": "Arma de teste T192",
+    "flavorText": "Toda lenda começa com uma lâmina modesta.",
+    "rarity": "common",
+    "slot": "weapon",
+    "tags": ["espada"],
+    "modifiers": [],
+    "peakRequirement": null,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Onda de teste",
+        "text": "Ataque de Água em área.",
+        "id": "onda",
+        "form": "area",
+        "element": "water",
+        "cost": [],
+        "power": 16,
+        "effects": [
+          {
+            "text": "Dano por vantagem.",
+            "trigger": {
+              "kind": "onElementalAdvantageHit"
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "effectDamage",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        ],
+        "cooldown": 0,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "allOpponents",
+        "duration": null,
+        "channel": null
+      },
+      {
+        "name": "Golpe de teste",
+        "text": "Golpe no auxiliar.",
+        "id": "golpe",
+        "form": "targeted",
+        "element": null,
+        "cost": [],
+        "power": 16,
+        "effects": [],
+        "cooldown": 0,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "opponent",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [],
+    "refinement": null,
+    "enchantment": null,
+    "priceMultiplier": 1,
+    "scavengeTool": null
+  }
+]
