@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.54 · **Data:** 2026-12-06
+> **Versão da spec:** 1.55 · **Data:** 2026-12-06
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -1008,7 +1008,7 @@ Contrato necessário (seção FEAT-11, a propor pelo backend com `/contrato FEAT
 - [x] **T-124 — Configuração e HTTP (REQ-196, REQ-197, REQ-200).** Chaves na configuração do laboratório, parser do pedido, controller e presenter. e2e Supertest de config, simulação, erros e laboratório desligado. **Verificação:** `npm run test:e2e` dos controllers do laboratório.
 - [x] **T-126 — Desempenho da simulação (REQ-197, D-165).** Antes de otimizar: teste de regressão com os relatórios atuais congelados (`fixture.test-dimension`, semente 42; 2 e 6 IAs; inclusive teto 300 com poucas execuções) e perfil (`node --cpu-prof`) de uma simulação para achar o gargalo. Otimizar só o gargalo, sem mudar a ordem dos sorteios nem o formato. **Verificação:** regressão e unitários/e2e da simulação verdes; tempos de D-165(b) e (d) medidos com `curl` no backend do autor. Entra antes da T-125.
 - [x] **T-127 — Teto 300 de `aiSimulationMaxRounds` (REQ-196, D-159, D-165 d).** Alinha a T-124: `limits.aiSimulationMaxRounds = { min: 1, max: 300 }` na configuração do laboratório; e2e de `GET /lab/config` com o novo limite e de `PATCH { "aiSimulationMaxRounds": 301 }` → `400 LAB_CONFIG_INVALID` `outOfRange` (300 aceito). Sem migração de banco (a configuração guarda só valores). O teste de regressão da T-126 (`ai-simulation-regression.test.ts`) troca o caso de teto 1000 por 300. **Verificação:** unitários da configuração e e2e dos controllers do laboratório e da simulação. Entra antes de fechar a T-126.
-- [ ] **T-125 — Validação integrada.** Registrar `implementado (BE)` e entregar ao frontend URL, dimensão, sementes e relatório esperado; medir o tempo da resposta com os padrões e com os limites máximos (100 execuções × 300 rodadas, 6 IAs) e comparar com o timeout do cliente e da infraestrutura (pedido do frontend, 2026-11-29; primeira medição no devlog 135, refazer após a T-126); fechar após a confirmação.
+- [x] **T-125 — Validação integrada.** Registrar `implementado (BE)` e entregar ao frontend URL, dimensão, sementes e relatório esperado; medir o tempo da resposta com os padrões e com os limites máximos (100 execuções × 300 rodadas, 6 IAs) e comparar com o timeout do cliente e da infraestrutura (pedido do frontend, 2026-11-29; primeira medição no devlog 135, refazer após a T-126); fechar após a confirmação. Concluída em 2026-12-06: o frontend validou a FEAT-24 contra a API real (CONTRATO v1.33, 2026-11-30); 6 IAs × 100 × 300 em 34,1 s e o cliente não impõe timeout.
 
 ### FEAT-34 — HUD: composição dos modificadores e avatar
 
@@ -1220,3 +1220,4 @@ Contrato `acordado` no CONTRATO v1.46.
 | 1.52 | 2026-12-03 | T-160 concluída após verificação de REQ-219 a REQ-224 na API real. FEAT-38 `implementado (BE)` no CONTRATO v1.57. Entrega no devlog 166, aguardando validação da T-182. |
 | 1.53 | 2026-12-04 | Critérios do aditivo FEAT-11 / FEAT-37 incorporados conforme CONTRATO v1.61 (REQ-195 e T-194 do frontend). |
 | 1.54 | 2026-12-06 | README B.24 (§17.2 item 6): REQ-225 e T-161. O fim do combate remove `untilAttackMade`, `untilAttackMissed` e `untilDamageTaken`. Sem mudança de contrato. |
+| 1.55 | 2026-12-06 | T-125 concluída: FEAT-24 `validado` nos dois lados desde o CONTRATO v1.33 (2026-11-30); a tarefa ficara `[ ]` à espera da confirmação. Sem mudança de contrato. |

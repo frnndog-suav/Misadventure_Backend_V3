@@ -1,6 +1,6 @@
 # 135 — T-125: medição da simulação de IA (validação integrada, parte 1)
 
-- **ID** — T-125 · **Data** — 2026-11-30 · **Status** — aguardando validação do frontend · **Spec** — v1.24 · **Contrato** — v1.29 (sem mudança)
+- **ID** — T-125 · **Data** — 2026-11-30 · **Status** — concluída · **Spec** — v1.24 · **Contrato** — v1.29 (sem mudança)
 
 ## Objetivo
 Medir o tempo de `POST /lab/ai-simulations` com os padrões e com os limites máximos, comparar com os timeouts (pedido do frontend, 2026-11-29) e só então registrar `implementado (BE)`.
@@ -37,3 +37,7 @@ Perfilar e otimizar sem mudar o contrato, numa tarefa nova a planejar por `/muda
 - **Relatório esperado** (fixture, `fixture.test-dimension`, semente 42, config padrão; `test/fixtures/simulation/golden.json` e e2e): a dimensão da fixture nunca conclui, então toda execução tem `completed: false`, `rounds` = teto, `knockouts: 0`, `knockoutsPer100Rounds: 0`; `summary = { completionRate: 0, meanRoundsToComplete: null, knockoutsPer100Rounds: 0 }`; `targets.knockoutsPer100Rounds = { target: 10, value: 0, met: true }`; `targets.roundsToComplete = { target: 60, value: null, met: false }`.
 - **Corrigido:** `CONTRACT_VERSION` estava em 1.13; agora 1.32 (e o e2e de `/health`).
 - **Verificação:** e2e de `run-ai-simulation`, `health` e `lab.module` (20 testes) e regressão da simulação verdes.
+
+## Fechamento (2026-12-06)
+- O frontend validou a FEAT-24 contra a API real em 2026-11-30 (CONTRATO v1.33, devlog FE 162): 6 IAs × 100 × 300 em 34,1 s, sem timeout no cliente. T-125 marcada `[x]` na spec v1.55. Sem mudança de código nem de contrato.
+- **Commit sugerido:** `docs/close t-125 after frontend validation`
