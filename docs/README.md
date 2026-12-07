@@ -1,6 +1,6 @@
 # Misadventures
 
-> **Revisão do documento:** 2026-12-06, B.24 (durações «até receber dano» e «até errar um ataque» terminam com o combate). Antes: 2026-12-03, B.23. O Apêndice B registra a atualização das cartas de atributo, incluindo pré-pronto e decks guardados. A revisão de 2026-11-30 adia o executável Tauri (B.22), e a pausa obrigatória antes do multiplayer online (III.4) entrega a versão no navegador.
+> **Revisão do documento:** 2026-12-07, B.25 (renascer em outra zona conta como sair da zona). Antes: 2026-12-06, B.24 (durações «até receber dano» e «até errar um ataque» terminam com o combate); 2026-12-03, B.23. O Apêndice B registra a atualização das cartas de atributo, incluindo pré-pronto e decks guardados. A revisão de 2026-11-30 adia o executável Tauri (B.22), e a pausa obrigatória antes do multiplayer online (III.4) entrega a versão no navegador.
 
 > *Working title.* Jogo de cartas colecionáveis (TCG) para web, com frontend e backend, que mistura **TCG**, **RPG**, **jogo de tabuleiro**, **grind** e **interatividade em tempo real**.
 
@@ -1942,7 +1942,7 @@ O sistema controla os inimigos em combate. O campo **Comportamento** de cada ini
 ### 20.2 Nocaute
 
 Quando o jogador chega a **0 pontos de vida**, ele é **nocauteado**:
-1. Volta para o seu **ponto de respawn** com **10% da vida máxima** (calculada já com o novo Pico; arredondado para baixo, mínimo 1; ajustável no laboratório).
+1. Volta para o seu **ponto de respawn** com **10% da vida máxima** (calculada já com o novo Pico; arredondado para baixo, mínimo 1; ajustável no laboratório). Se o respawn fica em outra zona, isso conta como **sair da zona**: efeitos com duração «até sair desta zona» ou «enquanto estiver nesta zona» ([13.4](#134-duração)) terminam.
 2. Perde as **ações restantes** da vez e a sua **próxima vez**.
    - **Jogo solo:** jogando **sozinho**, a regra muda (veja o quadro abaixo). "Sozinho" = partida com **1 participante** (um grupo com [ajudantes de IA](#281-campanha) **não** conta como sozinho e segue a regra normal).
 3. Sofre as penalidades da coisa que o nocauteou, se houver (por exemplo, a coisa ruim da carta de evento de combate).
@@ -3047,6 +3047,12 @@ A lista completa de valores está no [Apêndice A](#apêndice-a--valores-ajustá
 | # | Tema | Decisão | Onde |
 |---|---|---|---|
 | Y1 | Durações de combate por dano e por erro | Efeitos com duração «até receber dano» ou «até errar um ataque» terminam junto com o combate, como as durações em turnos e ciclos. «Até atacar» já termina com o combate. | §17.2 (item 6) |
+
+### B.25 Vigésima quinta revisão (07/12/2026)
+
+| # | Tema | Decisão | Onde |
+|---|---|---|---|
+| Z1 | Renascimento e durações de zona | Renascer depois de um nocaute num ponto de respawn de outra zona conta como sair da zona. Efeitos com duração «até sair desta zona» terminam, como os de «enquanto estiver nesta zona». Renascer na mesma zona não os afeta. | §20.2 (item 1) |
 
 ### Melhorias para o futuro
 Essa sessão diz quais funcionalidades eu gostaria de ter no futuro. Elas não devem ser implementadas sem minha permissão. Você deve ignorar esta sessão na hora de implementar. Essa sessão é voltada apenas para o desenvolvedor.

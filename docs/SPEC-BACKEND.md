@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.57 · **Data:** 2026-12-06
+> **Versão da spec:** 1.58 · **Data:** 2026-12-07
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -1223,3 +1223,4 @@ Contrato `acordado` no CONTRATO v1.46.
 | 1.55 | 2026-12-06 | T-125 concluída: FEAT-24 `validado` nos dois lados desde o CONTRATO v1.33 (2026-11-30); a tarefa ficara `[ ]` à espera da confirmação. Sem mudança de contrato. |
 | 1.56 | 2026-12-06 | T-87 concluída: FEAT-33 `validado` nos dois lados desde o CONTRATO v1.04 (2026-11-26); a tarefa ficara `[ ]`. Sem mudança de contrato. |
 | 1.57 | 2026-12-06 | T-80 concluída: FEAT-18 `validado` nos dois lados desde o CONTRATO v0.94 (2026-11-25); a tarefa ficara `[ ]`. Sem mudança de contrato. |
+| 1.58 | 2026-12-07 | README B.25 (§20.2 item 1): o nocaute com respawn em outra zona encerra também `untilLeaveZone` (REQ-194, T-192 do FE). Sem mudança de contrato. |

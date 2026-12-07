@@ -7625,7 +7625,10 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       this.props.members[index] = this.updateStatuses(
         this.props.members[index],
         (status) =>
-          status.duration.kind === 'whileInThisZone' ? null : status,
+          status.duration.kind === 'whileInThisZone' ||
+          status.duration.kind === 'untilLeaveZone'
+            ? null
+            : status,
         at
       )
     }

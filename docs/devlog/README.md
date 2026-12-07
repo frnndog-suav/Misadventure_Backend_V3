@@ -211,3 +211,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 180 | T-192 (FE) | [untilAbilityUsed e forAbilitiesUsed em efeito de habilidade](180-T-192-duracoes-por-habilidade.md) | evidência de domínio |
 | 181 | T-192 (FE) | [Durações de vez e de rodada em efeito de habilidade](181-T-192-duracoes-de-vez-e-rodada.md) | evidência de domínio |
 | 182 | T-192 (FE) | [Durações de zona e de partida em efeito de habilidade](182-T-192-duracoes-de-zona-e-partida.md) | evidência de domínio |
+| 183 | T-192 (FE) | [Renascer em outra zona conta como sair da zona](183-T-192-renascer-em-outra-zona-sai-da-zona.md) | README B.25 |

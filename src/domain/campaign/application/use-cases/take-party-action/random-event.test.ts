@@ -1600,9 +1600,13 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
         }
       )
 
-      it.each(all)(
-        'REQ-194: $kind — comportamento atual: a derrota solo com renascimento em outra zona mantém o status (só whileInThisZone sai)',
-        async (duration) => {
+      it.each([
+        { duration: leaveZone, kept: false },
+        { duration: infinite, kept: true },
+        { duration: partyEnd, kept: true },
+      ])(
+        'REQ-194: $duration.kind — a derrota solo com renascimento em outra zona conta como sair da zona (README B.25; mantido: $kept)',
+        async ({ duration, kept }) => {
           const { game, statuses, use, turn } = arena(500, 'attack', duration, {
             ...defeat,
             state: { respawnZoneId: MINE },
@@ -1615,9 +1619,9 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
             resolution: 'defeat',
           })
           expect(game.playerState().zoneId).toBe(MINE)
-          expect(statuses()).toEqual([
-            expect.objectContaining({ duration, remaining: null }),
-          ])
+          expect(statuses()).toEqual(
+            kept ? [expect.objectContaining({ duration, remaining: null })] : []
+          )
         }
       )
 
