@@ -312,6 +312,10 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
         actionPoints?: number
         combatCopies?: number
         extraAbilities?: TExecutableAbility[]
+        state?: Partial<TPlayerState>
+        completion?: ReturnType<typeof makeDimensionCard>['completion']
+        cards?: TCard[]
+        publishedCollections?: string[]
       } = {}
     ) {
       const ability = executableAbility({
@@ -353,7 +357,9 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
             },
           ],
         }),
-        additionalCards: [weapon],
+        additionalCards: [weapon, ...(tune.cards ?? [])],
+        completion: tune.completion,
+        publishedCollections: tune.publishedCollections,
         ...(tune.actionPoints !== undefined && {
           actionPoints: tune.actionPoints,
         }),
@@ -361,6 +367,7 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
           combatCopies: tune.combatCopies,
         }),
         player: {
+          ...tune.state,
           peak: tune.peak ?? 0,
           equipment: { ...player.equipment, weapon: weapon.id },
           modifiers: { ...player.modifiers, ...tune.player },
@@ -1443,6 +1450,219 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
           })
           expect(game.party().turn.round).toBe(round + 2)
           expect(statuses()).toEqual([])
+        }
+      )
+    })
+
+    describe('de zona e de partida (untilLeaveZone, infinite, untilPartyEnd)', () => {
+      const leaveZone = { kind: 'untilLeaveZone' } as const
+      const infinite = { kind: 'infinite' } as const
+      const partyEnd = { kind: 'untilPartyEnd' } as const
+      const all = [leaveZone, infinite, partyEnd]
+      const MINE = 'fixture.old-mine'
+      const defeat = {
+        enemy: { attack: 50, accuracy: 100 },
+        player: { defense: 0, evasion: 0 },
+        health: 1,
+      }
+
+      it.each(all)(
+        'REQ-194: $kind — useAbility cria o status com remaining nulo; o fim da vez e do ciclo de combate o mantêm',
+        async (duration) => {
+          const { game, value, statuses, use, turn } = arena(
+            500,
+            'attack',
+            duration,
+            { enemy: { accuracy: 0 } }
+          )
+          await game.reveal()
+          const base = value()!
+          await use()
+          expect(statuses()).toEqual([
+            expect.objectContaining({
+              mark: 'buff',
+              duration,
+              remaining: null,
+            }),
+          ])
+          expect(value()).toBe(base + 2)
+          await game.accept({ type: 'endCombatTurn', ...turn() })
+          expect(statuses()).toEqual([
+            expect.objectContaining({ duration, remaining: null }),
+          ])
+          expect(value()).toBe(base + 2)
+        }
+      )
+
+      it.each(all)(
+        'REQ-194: $kind — a vitória e dois endTurn mantêm o status, com o +2 fora do combate',
+        async (duration) => {
+          const { game, outside, statuses, use, attack } = arena(
+            1,
+            'attack',
+            duration,
+            sure
+          )
+          await game.reveal()
+          const outsideBase = outside()
+          await use()
+          await attack()
+          expect(game.party().lastCombatResult).toMatchObject({
+            resolution: 'victory',
+          })
+          const kept = [expect.objectContaining({ duration, remaining: null })]
+          expect(statuses()).toEqual(kept)
+          expect(outside()).toBe(outsideBase + 2)
+          await game.accept({ type: 'endTurn' })
+          await game.accept({ type: 'endTurn' })
+          expect(statuses()).toEqual(kept)
+          expect(outside()).toBe(outsideBase + 2)
+        }
+      )
+
+      it.each(all)(
+        'REQ-194: $kind — fuga e limite de ciclos mantêm o status',
+        async (duration) => {
+          const kept = [expect.objectContaining({ duration, remaining: null })]
+
+          const escape = arena(500, 'attack', duration, {
+            enemy: { accuracy: 0 },
+            card: { noEscape: false, escapeThreshold: 0 },
+            peak: 10,
+          })
+          await escape.game.reveal()
+          await escape.use()
+          await escape.game.accept({ type: 'escapeCombat', ...escape.turn() })
+          expect(escape.game.party().lastCombatResult).toMatchObject({
+            cause: 'escapeSucceeded',
+          })
+          expect(escape.statuses()).toEqual(kept)
+
+          const limit = arena(500, 'attack', duration, {
+            enemy: { accuracy: 0 },
+            maxCombatCycles: 1,
+          })
+          await limit.game.reveal()
+          await limit.use()
+          await limit.game.accept({ type: 'endCombatTurn', ...limit.turn() })
+          expect(limit.game.party().lastCombatResult).toMatchObject({
+            cause: 'cycleLimit',
+          })
+          expect(limit.statuses()).toEqual(kept)
+        }
+      )
+
+      it.each([
+        { duration: leaveZone, kept: false },
+        { duration: infinite, kept: true },
+        { duration: partyEnd, kept: true },
+      ])(
+        'REQ-194: $duration.kind — Movimentar para a zona vizinha depois do combate (mantido: $kept)',
+        async ({ duration, kept }) => {
+          const { game, outside, statuses, use, attack } = arena(
+            1,
+            'attack',
+            duration,
+            sure
+          )
+          await game.reveal()
+          const outsideBase = outside()
+          await use()
+          await attack()
+          await game.accept({ type: 'endTurn' })
+          await game.accept({ type: 'move', zoneId: MINE })
+          expect(game.playerState().zoneId).toBe(MINE)
+          expect(statuses()).toHaveLength(kept ? 1 : 0)
+          expect(outside()).toBe(outsideBase + (kept ? 2 : 0))
+        }
+      )
+
+      it.each(all)(
+        'REQ-194: $kind — a derrota solo com renascimento na mesma zona mantém o status',
+        async (duration) => {
+          const { game, statuses, use, turn } = arena(
+            500,
+            'attack',
+            duration,
+            defeat
+          )
+          await game.reveal()
+          const zone = game.playerState().zoneId
+          await use()
+          await game.accept({ type: 'endCombatTurn', ...turn() })
+          expect(game.party().lastCombatResult).toMatchObject({
+            resolution: 'defeat',
+          })
+          expect(game.playerState().zoneId).toBe(zone)
+          expect(statuses()).toEqual([
+            expect.objectContaining({ duration, remaining: null }),
+          ])
+        }
+      )
+
+      it.each(all)(
+        'REQ-194: $kind — comportamento atual: a derrota solo com renascimento em outra zona mantém o status (só whileInThisZone sai)',
+        async (duration) => {
+          const { game, statuses, use, turn } = arena(500, 'attack', duration, {
+            ...defeat,
+            state: { respawnZoneId: MINE },
+          })
+          await game.reveal()
+          expect(game.playerState().zoneId).not.toBe(MINE)
+          await use()
+          await game.accept({ type: 'endCombatTurn', ...turn() })
+          expect(game.party().lastCombatResult).toMatchObject({
+            resolution: 'defeat',
+          })
+          expect(game.playerState().zoneId).toBe(MINE)
+          expect(statuses()).toEqual([
+            expect.objectContaining({ duration, remaining: null }),
+          ])
+        }
+      )
+
+      it.each([
+        { duration: leaveZone, kept: false },
+        { duration: infinite, kept: true },
+        { duration: partyEnd, kept: false },
+      ])(
+        'REQ-194: $duration.kind — a entrada na próxima dimensão (mantido: $kept)',
+        async ({ duration, kept }) => {
+          const shard = makeItemCard({
+            id: 'fixture.shard',
+            completionItem: true,
+          })
+          const next = makeDimensionCard({
+            id: 'fixture-next.dimension',
+            collectionId: 'fixture-next',
+            releaseOrder: 2,
+          })
+          const city = makeUrbanZoneCard({
+            id: 'fixture-next.city',
+            collectionId: next.collectionId,
+          })
+          const { game, statuses, use, attack } = arena(1, 'attack', duration, {
+            ...sure,
+            state: { completionItems: [{ cardId: shard.id, quantity: 1 }] },
+            completion: {
+              zoneTitle: harbor.title,
+              requirement: [{ cardId: shard.id, count: 1 }],
+              grandPrize: { cards: [], gold: 0 },
+              finalBoss: null,
+            },
+            cards: [shard, next, city],
+            publishedCollections: [next.collectionId],
+          })
+          await game.reveal()
+          await use()
+          await attack()
+          await game.accept({ type: 'endTurn' })
+          const advanced = await game.accept({ type: 'completeDimension' })
+          expect(advanced.dimension.dimensionCardId).toBe(next.id)
+          // O Pico da conclusão escala os modificadores; confere-se o status.
+          expect(statuses()).toEqual(
+            kept ? [expect.objectContaining({ duration, remaining: null })] : []
+          )
         }
       )
     })
