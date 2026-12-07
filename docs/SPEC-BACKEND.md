@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.59 · **Data:** 2026-12-07
+> **Versão da spec:** 1.60 · **Data:** 2026-12-07
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -909,7 +909,7 @@ Contrato necessário (seção FEAT-11, a propor pelo backend com `/contrato FEAT
 - [x] **T-48 — Desfechos e retorno à vez (REQ-122).** Verificar fuga, ataque livre, limite em Sem fuga, última derrota inimiga, recompensa com inventário cheio, Reflexão fatal e jogador caído após recarga. Concluída no devlog 057.
 - [x] **T-49 — Save, HTTP e validação (REQ-123).** Persistir e projetar o combate e integrar D-110 à gravação. Preparar restaurações determinísticas e entregar ao autor os testes e cenários HTTP. Validação BE registrada no devlog 058. O fechamento da FEAT aguarda retorno da integração.
 - [x] **T-161 — Fim do combate remove as durações por ataque e dano (REQ-225).** Incluir `untilAttackMade`, `untilAttackMissed` e `untilDamageTaken` na remoção de `combatStatusesAfterEnd`. Testes de domínio em combate solo no molde do devlog 175: vitória remove nas três durações; o consumo com o combate aberto continua; derrota e fuga também removem, inclusive `untilAttackMade` não consumido. Sem mudança de contrato (v1.67) nem de formato salvo.
-- [ ] **T-162 — Recusar `whileSourceActive` em habilidades (REQ-226, D-182).** Testes de domínio da validação: efeito de habilidade de arma, duração de habilidade Contínua e efeito de habilidade de inimigo recusados com o caminho; passivo da carta aceito. E2e (Supertest) no editor: criar, editar, publicar e importar a arma recusados com `400 CONTENT_INVALID` e o caminho; lote com a arma e uma carta válida, na prévia e na gravação, só a arma `rejected`. Conferir conteúdo e rascunhos existentes. Registrar o formato exato dos caminhos no contrato com `/contrato` ao marcar `implementado (BE)`. Sem formato salvo novo.
+- [x] **T-162 — Recusar `whileSourceActive` em habilidades (REQ-226, D-182).** Testes de domínio da validação: efeito de habilidade de arma, duração de habilidade Contínua e efeito de habilidade de inimigo recusados com o caminho; passivo da carta aceito. E2e (Supertest) no editor: criar, editar, publicar e importar a arma recusados com `400 CONTENT_INVALID` e o caminho; lote com a arma e uma carta válida, na prévia e na gravação, só a arma `rejected`. Conferir conteúdo e rascunhos existentes. Registrar o formato exato dos caminhos no contrato com `/contrato` ao marcar `implementado (BE)`. Sem formato salvo novo.
 
 ### FEAT-14 — Nocaute, spawn e respawn
 
@@ -1229,3 +1229,4 @@ Contrato `acordado` no CONTRATO v1.46.
 | 1.57 | 2026-12-06 | T-80 concluída: FEAT-18 `validado` nos dois lados desde o CONTRATO v0.94 (2026-11-25); a tarefa ficara `[ ]`. Sem mudança de contrato. |
 | 1.58 | 2026-12-07 | README B.25 (§20.2 item 1): o nocaute com respawn em outra zona encerra também `untilLeaveZone` (REQ-194, T-192 do FE). Sem mudança de contrato. |
 | 1.59 | 2026-12-07 | CONTRATO v1.69 (aditivo FEAT-11 / FEAT-37): REQ-226, D-182 e T-162. `whileSourceActive` recusada em efeitos de habilidade e na duração de habilidade Contínua (jogador e inimigo). |
+| 1.60 | 2026-12-07 | T-162 concluída: `checkAbilityDurations` recusa `whileSourceActive` nas habilidades; CONTRATO v1.70 `implementado (BE)`. Inventário de `content/` e `test/fixtures/content/` (inclui rascunhos do editor): nenhuma ocorrência. |

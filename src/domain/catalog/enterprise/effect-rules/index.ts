@@ -805,6 +805,26 @@ const COMBAT_DURATIONS = new Set([
   'untilPartyEnd',
 ])
 
+/**
+ * REQ-226, D-182: `whileSourceActive` só vale no passivo da carta. Na habilidade
+ * executável (do jogador ou do inimigo) a execução nunca cria o status, então a
+ * duração do efeito e a da habilidade Contínua são recusadas.
+ */
+export function checkAbilityDurations(
+  ability: TExecutableAbility,
+  path: string,
+  report: TEffectReport
+): void {
+  if (ability.duration?.kind === 'whileSourceActive') {
+    report(`${path}.duration`, 'unknownEffectKind')
+  }
+  ability.effects.forEach((effect, index) => {
+    if (effect.duration.kind === 'whileSourceActive') {
+      report(`${path}.effects[${index}].duration`, 'unknownEffectKind')
+    }
+  })
+}
+
 export function checkEnemyAbilityExecution(
   ability: TExecutableAbility,
   path: string,

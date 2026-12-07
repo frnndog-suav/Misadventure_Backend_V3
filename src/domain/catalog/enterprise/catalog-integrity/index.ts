@@ -7,6 +7,7 @@ import {
 import {
   checkEffects,
   checkEnemyAbilityExecution,
+  checkAbilityDurations,
   checkAbilityPaymentRestrictions,
   checkEventCost,
   checkEventOutcomeEffect,
@@ -1161,6 +1162,7 @@ function checkAbilities(
     if (ability.id === undefined) return
     const field = `${path}[${index}]`
     checkAbilityPaymentRestrictions(ability, field, report)
+    checkAbilityDurations(ability, field, report)
     if (ids.has(ability.id)) report(`${field}.id`, 'duplicateValue')
     ids.add(ability.id)
     if ((ability.form === 'channeled') !== (ability.channel !== null)) {

@@ -21,8 +21,11 @@ import {
   makeSeededPng,
   pngAssetId,
 } from '../../../../../test/factories/make-asset-file'
+import type { TExecutableAbility } from '@/domain/catalog/enterprise/value-objects/card'
 import {
   makeCombatEventCard,
+  makeEnemy,
+  makeEquipmentCard,
   toCardInput,
 } from '../../../../../test/factories/make-card'
 import randomEvents from '../../../../../test/fixtures/content/fixture/randomEvent.json'
@@ -217,6 +220,160 @@ describe('Importação de lotes pela API', () => {
     }
     expect(await store.findEditorCard('fixture.t192-batch')).toBeNull()
     expect(await store.findCollection('t192-import')).toBeNull()
+  })
+
+  it('T-162 / REQ-226: recusa whileSourceActive em habilidade na criação, edição, publicação, importação e lote', async () => {
+    const ability = (override: Record<string, unknown> = {}) => ({
+      id: 'stance',
+      name: 'Postura',
+      text: '+2 de Ataque.',
+      form: 'targeted',
+      element: null,
+      cost: [],
+      power: null,
+      effects: [
+        {
+          text: '+2 de Ataque.',
+          trigger: null,
+          cost: [],
+          activation: [
+            {
+              kind: 'modifierFlat',
+              changes: [{ modifier: 'attack', amount: 2 }],
+            },
+          ],
+          duration: { kind: 'whileSourceActive' },
+          mark: 'buff',
+        },
+      ],
+      cooldown: 0,
+      timing: 'both',
+      classRestriction: [],
+      usesPerTurn: 1,
+      target: 'self',
+      duration: null,
+      channel: null,
+      ...override,
+    })
+    const weapon = makeEquipmentCard({
+      id: 'fixture.t162',
+      abilities: [ability() as unknown as TExecutableAbility],
+    })
+    const field = 'abilities.0.effects.0.duration'
+    const invalidAt = (path: string) => ({
+      code: 'CONTENT_INVALID',
+      message: 'Conteúdo inválido.',
+      details: {
+        fields: expect.arrayContaining([
+          { path, message: 'Variação de efeito desconhecida.' },
+        ]),
+      },
+    })
+    const body = toCardInput(weapon)
+    const cardUrl = '/lab/content/cards/' + weapon.id
+    const collectionCards = '/lab/content/collections/fixture/cards'
+    const store = app.get(ContentStore)
+
+    const created = await post(collectionCards).send(body).expect(400)
+    expect(created.body.error).toMatchObject(invalidAt(field))
+    expect(await store.findEditorCard(weapon.id)).toBeNull()
+
+    // Habilidade Contínua: o caminho é o da duração da habilidade.
+    const continuous = await post(collectionCards)
+      .send({
+        ...body,
+        abilities: [
+          ability({
+            form: 'continuous',
+            duration: { kind: 'whileSourceActive' },
+            effects: [
+              { ...ability().effects[0], duration: { kind: 'infinite' } },
+            ],
+          }),
+        ],
+      })
+      .expect(400)
+    expect(continuous.body.error).toMatchObject(
+      invalidAt('abilities.0.duration')
+    )
+
+    // Inimigo: caminho dentro de enemies.N.abilities.N.
+    const enemyCombat = makeCombatEventCard({
+      id: 'fixture.t162-enemy',
+      enemies: [
+        makeEnemy({ abilities: [ability() as unknown as TExecutableAbility] }),
+      ],
+    })
+    const enemy = await post(collectionCards)
+      .send(toCardInput(enemyCombat))
+      .expect(400)
+    expect(enemy.body.error).toMatchObject(
+      invalidAt('enemies.0.abilities.0.effects.0.duration')
+    )
+
+    // Rascunho salvo antes da restrição: editar e publicar recusam.
+    await store.saveCard(weapon, 'draft')
+    const published = await post(cardUrl + '/publish').expect(400)
+    expect(published.body.error).toMatchObject(invalidAt(field))
+    const edited = await request(app.getHttpServer())
+      .put(cardUrl)
+      .send(body)
+      .expect(400)
+    expect(edited.body.error).toMatchObject(invalidAt(field))
+    expect(await store.findEditorCard(weapon.id)).toMatchObject({
+      status: 'draft',
+      card: weapon,
+    })
+
+    const importedCard = {
+      ...weapon,
+      id: 't162-import.t162',
+      collectionId: 't162-import',
+    }
+    const exported = file('t162-import', [
+      { status: 'published', card: importedCard },
+    ])
+    const imported = await post('/lab/content/import')
+      .send(exported)
+      .expect(400)
+    expect(imported.body.error).toMatchObject(
+      invalidAt('cards.0.card.' + field)
+    )
+
+    // Passivo da carta com whileSourceActive continua aceito.
+    await post(collectionCards)
+      .send({
+        ...body,
+        slug: 't162-passive',
+        abilities: [],
+        effects: [{ ...ability().effects[0], text: '+2 de Ataque em uso.' }],
+      })
+      .expect(201)
+
+    for (const preview of [true, false]) {
+      const valid = { ...FORCA_INPUT, slug: 't162-valid-' + preview }
+      const cardBatch = await send(
+        cards('fixture', { ...body, slug: 't162-batch' }, valid),
+        preview
+      )
+      expect(cardBatch.body.items).toMatchObject([
+        {
+          status: 'rejected',
+          error: {
+            code: 'CONTENT_INVALID',
+            fields: expect.arrayContaining([
+              expect.objectContaining({ path: 'cards.0.' + field }),
+            ]),
+          },
+        },
+        { status: preview ? 'accepted' : 'imported' },
+      ])
+    }
+    expect(await store.findEditorCard('fixture.t162-batch')).toBeNull()
+    expect(
+      await store.findEditorCard('fixture.t162-valid-false')
+    ).toMatchObject({ status: 'draft' })
+    expect(await store.findCollection('t162-import')).toBeNull()
   })
 
   it.each(routes)(
