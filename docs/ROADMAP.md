@@ -1,6 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
 
-> **Versão:** 1.50 · **Data:** 2026-12-03
+> **Versão:** 1.52 · **Data:** 2026-12-07
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -91,6 +91,8 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | FEAT-36 | Mesa de coleções no editor: lista de cartas do editor com a carta completa e filtros por raridade, sem arte, subtipo e restrição de classe (decisão do autor em 2026-12-02) | 27, II.6 | validado | validado |
 | FEAT-37 | Revisão do laboratório e do editor aprovada pelo autor durante a pausa. Backend verificado na T-155 e Editor validado na T-178 contra a API real (CONTRATO v1.53). | 27, II.6 | validado | validado |
 | FEAT-38 | Cartas de atributo: face e detalhe, arte exclusiva no Editor, oferta ilimitada de básicas padrão na build e controle de posse nas demais. T-182 validada contra a API real (CONTRATO v1.58). | 4.3, 4.4, 24.3 | validado | validado |
+| FEAT-39 | Novo jogo em etapas e personalização do jogador: textos e afinidades das classes, capa de coleção, build na criação do grupo, avatares e fundos do mapa enviados pelo jogador, preferências (revisão do autor de 2026-12-07; [CONTRATO v1.77](CONTRATO.md#feat-39--novo-jogo-em-etapas-e-personalização-do-jogador--acordado)) | 4.3, 4.4, 8, 27, 28.1 | em andamento | a fazer |
+| FEAT-40 | Miniaturas de imagens geradas no upload (revisão do autor de 2026-12-07; CONTRATO v1.77) | 27, II.6 | em andamento | a fazer |
 
 #### Pausa obrigatória para teste do autor
 
@@ -284,3 +286,5 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.48 | 2026-12-03 | FEAT-38 `acordado` (CONTRATO v1.56). T-180 e T-181 liberadas. T-182 aguarda entrega do backend. Próxima etapa do BE: planejar a FEAT-38 na SPEC-BACKEND. |
 | 1.49 | 2026-12-03 | FEAT-38 com backend `pronto` (T-160, CONTRATO v1.57). Dados e roteiro da T-182 no devlog 166 do backend. |
 | 1.50 | 2026-12-03 | FEAT-38 `validado` nos dois lados (T-182, CONTRATO v1.58). Os oito saves e os cenários do Editor passaram contra a API real. |
+| 1.51 | 2026-12-07 | FEAT-39 e FEAT-40 criadas no Momento 2 a partir da revisão do autor de 2026-12-07 (CONTRATO v1.76 `proposto (FE)`, spec FE v1.83). |
+| 1.52 | 2026-12-07 | FEAT-39 e FEAT-40 `acordado` (CONTRATO v1.77, ajustes do BE aprovados pelo autor; `sharp` autorizado). BE `a fazer` (planejar na SPEC-BACKEND). |
