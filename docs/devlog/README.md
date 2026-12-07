@@ -207,3 +207,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 176 | T-161 | [Fim do combate remove as durações por ataque e dano](176-T-161-fim-do-combate-remove-duracoes-por-ataque.md) | concluída |
 | 177 | etapa | [Correção das 17 falhas de teste preexistentes](177-falhas-preexistentes-mapper-e-vez.md) | aguardando revisão |
 | 178 | T-192 (FE) | [untilCombatWon em efeito de habilidade](178-T-192-ate-vencer-um-combate.md) | evidência de domínio |
+| 179 | T-192 (FE) | [untilNextCombatEnd e forCombats em efeito de habilidade](179-T-192-duracoes-entre-combates.md) | evidência de domínio |

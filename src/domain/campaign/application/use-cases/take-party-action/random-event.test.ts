@@ -864,6 +864,200 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
         expect(statuses()).toEqual([expect.objectContaining({ duration })])
       })
     })
+
+    describe('entre combates (untilNextCombatEnd e forCombats)', () => {
+      const nextEnd = { kind: 'untilNextCombatEnd' } as const
+      const combats = { kind: 'forCombats', count: 2 } as const
+      const defeat = {
+        enemy: { attack: 50, accuracy: 100 },
+        player: { defense: 0, evasion: 0 },
+        health: 1,
+      }
+
+      it.each([
+        { duration: nextEnd, remaining: null },
+        { duration: combats, remaining: 2 },
+      ])(
+        'REQ-194: $duration.kind — cria o status com a marca e mantém o +2 no fim da vez e do ciclo',
+        async ({ duration, remaining }) => {
+          const { game, value, statuses, use, turn } = arena(
+            500,
+            'attack',
+            duration,
+            { enemy: { accuracy: 0 } }
+          )
+          await game.reveal()
+          const base = value()!
+          const cycle = game.party().combat!.cycle
+          await use()
+          expect(statuses()).toEqual([
+            expect.objectContaining({ mark: 'buff', duration, remaining }),
+          ])
+          expect(value()).toBe(base + 2)
+
+          await game.accept({ type: 'endCombatTurn', ...turn() })
+          await game.accept({ type: 'endCombatTurn', ...turn() })
+          expect(game.party().combat!.cycle).toBe(cycle + 2)
+          expect(statuses()).toEqual([
+            expect.objectContaining({ duration, remaining }),
+          ])
+          expect(value()).toBe(base + 2)
+        }
+      )
+
+      it('REQ-194: untilNextCombatEnd — a vitória no combate em que foi aplicado remove o status', async () => {
+        const { game, statuses, use, attack, outside } = arena(
+          1,
+          'attack',
+          nextEnd,
+          sure
+        )
+        await game.reveal()
+        const outsideBase = outside()
+        await use()
+        await attack()
+        expect(game.party().lastCombatResult).toMatchObject({
+          resolution: 'victory',
+        })
+        expect(statuses()).toEqual([])
+        expect(outside()).toBe(outsideBase)
+      })
+
+      it('REQ-194: untilNextCombatEnd — a fuga remove o status', async () => {
+        const { game, statuses, use, turn } = arena(500, 'attack', nextEnd, {
+          card: { noEscape: false, escapeThreshold: 0 },
+          peak: 10,
+        })
+        await game.reveal()
+        await use()
+        await game.accept({ type: 'escapeCombat', ...turn() })
+        expect(game.party().lastCombatResult).toMatchObject({
+          resolution: 'escaped',
+          cause: 'escapeSucceeded',
+        })
+        expect(statuses()).toEqual([])
+      })
+
+      it('REQ-194: untilNextCombatEnd — a derrota remove o status', async () => {
+        const { game, statuses, use, turn } = arena(
+          500,
+          'attack',
+          nextEnd,
+          defeat
+        )
+        await game.reveal()
+        await use()
+        await game.accept({ type: 'endCombatTurn', ...turn() })
+        expect(game.party().lastCombatResult).toMatchObject({
+          resolution: 'defeat',
+        })
+        expect(statuses()).toEqual([])
+      })
+
+      it('REQ-194: untilNextCombatEnd — o limite de ciclos remove o status', async () => {
+        const { game, statuses, use, turn } = arena(500, 'attack', nextEnd, {
+          enemy: { accuracy: 0 },
+          maxCombatCycles: 1,
+        })
+        await game.reveal()
+        await use()
+        await game.accept({ type: 'endCombatTurn', ...turn() })
+        expect(game.party().lastCombatResult).toMatchObject({
+          resolution: 'escaped',
+          cause: 'cycleLimit',
+        })
+        expect(statuses()).toEqual([])
+      })
+
+      it('REQ-194: forCombats 2 — a vitória conta o combate atual (remaining 1), o +2 vale fora e no combate seguinte, e o fim dele remove o status', async () => {
+        const { game, value, outside, statuses, use, attack } = arena(
+          1,
+          'attack',
+          combats,
+          { ...sure, actionPoints: 2, combatCopies: 2 }
+        )
+        await game.reveal()
+        const base = value()!
+        const outsideBase = outside()
+        await use()
+        await attack()
+        expect(game.party().lastCombatResult).toMatchObject({
+          resolution: 'victory',
+        })
+        expect(statuses()).toEqual([
+          expect.objectContaining({
+            mark: 'buff',
+            duration: combats,
+            remaining: 1,
+          }),
+        ])
+        expect(outside()).toBe(outsideBase + 2)
+
+        await game.reveal()
+        expect(statuses()).toEqual([
+          expect.objectContaining({ duration: combats, remaining: 1 }),
+        ])
+        expect(value()).toBeGreaterThan(base)
+        await attack()
+        expect(game.party().lastCombatResult).toMatchObject({
+          resolution: 'victory',
+        })
+        expect(statuses()).toEqual([])
+        expect(outside()).toBe(outsideBase)
+      })
+
+      it('REQ-194: forCombats 2 — a fuga conta o combate atual (remaining 1)', async () => {
+        const { game, statuses, use, turn } = arena(500, 'attack', combats, {
+          card: { noEscape: false, escapeThreshold: 0 },
+          peak: 10,
+        })
+        await game.reveal()
+        await use()
+        await game.accept({ type: 'escapeCombat', ...turn() })
+        expect(game.party().lastCombatResult).toMatchObject({
+          resolution: 'escaped',
+          cause: 'escapeSucceeded',
+        })
+        expect(statuses()).toEqual([
+          expect.objectContaining({ duration: combats, remaining: 1 }),
+        ])
+      })
+
+      it('REQ-194: forCombats 2 — a derrota conta o combate atual (remaining 1)', async () => {
+        const { game, statuses, use, turn } = arena(
+          500,
+          'attack',
+          combats,
+          defeat
+        )
+        await game.reveal()
+        await use()
+        await game.accept({ type: 'endCombatTurn', ...turn() })
+        expect(game.party().lastCombatResult).toMatchObject({
+          resolution: 'defeat',
+        })
+        expect(statuses()).toEqual([
+          expect.objectContaining({ duration: combats, remaining: 1 }),
+        ])
+      })
+
+      it('REQ-194: forCombats 2 — o limite de ciclos conta o combate atual (remaining 1)', async () => {
+        const { game, statuses, use, turn } = arena(500, 'attack', combats, {
+          enemy: { accuracy: 0 },
+          maxCombatCycles: 1,
+        })
+        await game.reveal()
+        await use()
+        await game.accept({ type: 'endCombatTurn', ...turn() })
+        expect(game.party().lastCombatResult).toMatchObject({
+          resolution: 'escaped',
+          cause: 'cycleLimit',
+        })
+        expect(statuses()).toEqual([
+          expect.objectContaining({ duration: combats, remaining: 1 }),
+        ])
+      })
+    })
   })
 
   it('REQ-119: valida o lote antes de cobrar e resolve gatilhos da dimensão, zona e jogador em ordem na antecipação', async () => {
