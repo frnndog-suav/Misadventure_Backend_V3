@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.53 · **Data:** 2026-12-04
+> **Versão da spec:** 1.54 · **Data:** 2026-12-06
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -388,6 +388,7 @@ Escopo do ROADMAP v0.60. Base nas regras README §§7.3–7.4, 13, 15–18, 19.1
 - **REQ-122 — Desfechos:** dado um combate ativo, quando ocorrer vitória, derrota, fuga ou limite de ciclos, então congelar o resultado, resolver os passos da carta na ordem aplicável a esse resultado e descartar a carta uma vez ao concluir o desfecho. Vitória exige derrotar todos os inimigos e reutiliza as escolhas de recompensa da FEAT-12. Fuga voluntária usa §15; na falha, o próximo inimigo vivo na ordem circular faz um ataque básico extra, preservando seu turno normal. No limite, aplicar a perda de Pico de fuga sem custo de Vigor ou rolagem, inclusive em combate Sem fuga. Aplicar D-108 aos 0 PV. Durante combate ativo, recusar ações de aventura e encerramento da sessão.
 - **REQ-123 — Save e interface:** dado um save recarregado, quando consultar ou agir, então preservar inimigos, ordem, turno, janela, recargas, cargas, status, desfecho, recompensas e RNG. Validar o identificador do encontro e do turno antes das condições específicas. Uma ação recusada preserva estado, RNG e `savedAt`. O backend fornece valores efetivos, ações, alvos e pagamentos elegíveis. A gravação do novo formato mantém leitura v2–v8 e respeita D-110.
 
+- **REQ-225 — Durações por ataque e dano encerram com o combate (README §17.2 item 6, B.24):** dado um status do jogador com duração `untilAttackMade`, `untilAttackMissed` ou `untilDamageTaken` ainda ativo, quando o combate terminar por vitória, derrota, fuga ou limite de ciclos, então o status é removido. Com o combate aberto, o ataque (`untilAttackMade`), o ataque que erra (`untilAttackMissed`) e o golpe que causa dano (`untilDamageTaken`) continuam consumindo o status como hoje (devlog 175).
 ### FEAT-14 — Nocaute, spawn e respawn
 
 Base: README §§7.3–7.4, 12.2, 19.2, 19.5 e 20, CONTRATO v0.69, devlog 059 do backend e devlog 088 do frontend. Os REQ-63 a REQ-65 do frontend correspondem, respectivamente, aos REQ-124–125, REQ-126–129 e REQ-130 abaixo.
@@ -904,6 +905,7 @@ Contrato necessário (seção FEAT-11, a propor pelo backend com `/contrato FEAT
 - [x] **T-47 — Habilidades, efeitos e IA (REQ-119, REQ-121).** Implementar formas, pagamento, recargas, status, execução nos momentos autorizados e perfis. Verificar Canalizada após dano, apoio a aliado ferido e ordem dos gatilhos. Concluída no devlog 056.
 - [x] **T-48 — Desfechos e retorno à vez (REQ-122).** Verificar fuga, ataque livre, limite em Sem fuga, última derrota inimiga, recompensa com inventário cheio, Reflexão fatal e jogador caído após recarga. Concluída no devlog 057.
 - [x] **T-49 — Save, HTTP e validação (REQ-123).** Persistir e projetar o combate e integrar D-110 à gravação. Preparar restaurações determinísticas e entregar ao autor os testes e cenários HTTP. Validação BE registrada no devlog 058. O fechamento da FEAT aguarda retorno da integração.
+- [ ] **T-161 — Fim do combate remove as durações por ataque e dano (REQ-225).** Incluir `untilAttackMade`, `untilAttackMissed` e `untilDamageTaken` na remoção de `combatStatusesAfterEnd`. Testes de domínio em combate solo no molde do devlog 175: vitória remove nas três durações; o consumo com o combate aberto continua; derrota e fuga também removem, inclusive `untilAttackMade` não consumido. Sem mudança de contrato (v1.67) nem de formato salvo.
 
 ### FEAT-14 — Nocaute, spawn e respawn
 
@@ -1217,3 +1219,4 @@ Contrato `acordado` no CONTRATO v1.46.
 | 1.51 | 2026-12-03 | FEAT-38 planejada conforme CONTRATO v1.56 §3.38: REQ-219 a REQ-224 e T-156 a T-160. Próxima: T-156. |
 | 1.52 | 2026-12-03 | T-160 concluída após verificação de REQ-219 a REQ-224 na API real. FEAT-38 `implementado (BE)` no CONTRATO v1.57. Entrega no devlog 166, aguardando validação da T-182. |
 | 1.53 | 2026-12-04 | Critérios do aditivo FEAT-11 / FEAT-37 incorporados conforme CONTRATO v1.61 (REQ-195 e T-194 do frontend). |
+| 1.54 | 2026-12-06 | README B.24 (§17.2 item 6): REQ-225 e T-161. O fim do combate remove `untilAttackMade`, `untilAttackMissed` e `untilDamageTaken`. Sem mudança de contrato. |

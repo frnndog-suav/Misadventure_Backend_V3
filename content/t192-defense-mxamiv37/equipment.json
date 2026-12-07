@@ -70,5 +70,80 @@
     "enchantment": null,
     "priceMultiplier": 1,
     "scavengeTool": null
+  },
+  {
+    "id": "t192-defense-mxamiv37.furia",
+    "artAssetId": null,
+    "name": "Arma Fúria T192",
+    "flavorText": "Toda lenda começa com uma lâmina modesta.",
+    "rarity": "common",
+    "slot": "weapon",
+    "tags": ["espada"],
+    "modifiers": [],
+    "peakRequirement": null,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Fúria",
+        "text": "Ataque reforçado.",
+        "id": "furia",
+        "form": "targeted",
+        "element": null,
+        "cost": [],
+        "power": null,
+        "effects": [
+          {
+            "text": "Ataque +2 até fazer um ataque.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "attack",
+                    "amount": 2
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "untilAttackMade"
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 0,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": null,
+        "channel": null
+      },
+      {
+        "name": "Golpe de teste",
+        "text": "Golpe no auxiliar.",
+        "id": "golpe",
+        "form": "targeted",
+        "element": null,
+        "cost": [],
+        "power": 16,
+        "effects": [],
+        "cooldown": 0,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "opponent",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [],
+    "refinement": null,
+    "enchantment": null,
+    "priceMultiplier": 1,
+    "scavengeTool": null
   }
 ]

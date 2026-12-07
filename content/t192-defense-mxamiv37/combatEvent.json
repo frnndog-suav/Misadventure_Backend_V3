@@ -374,5 +374,127 @@
         }
       ]
     }
+  },
+  {
+    "id": "t192-defense-mxamiv37.furia-alvo",
+    "artAssetId": null,
+    "title": "T192 Fúria",
+    "flavorText": "Risadas e o tilintar de lâminas tortas.",
+    "enemies": [
+      {
+        "name": "Alvo neutro",
+        "flavorText": null,
+        "count": 1,
+        "enemyTypes": ["humanoid"],
+        "creature": "Goblin",
+        "enemyCategory": "common",
+        "element": null,
+        "health": 30,
+        "modifiers": {
+          "attack": 0,
+          "defense": 0,
+          "accuracy": 0,
+          "evasion": 0,
+          "celerity": 0,
+          "piercing": 0,
+          "reflection": 0
+        },
+        "vigor": null,
+        "abilities": [],
+        "behavior": "aggressive"
+      }
+    ],
+    "noEscape": false,
+    "goodOutcome": {
+      "text": "Os goblins fogem largando o butim.",
+      "steps": [
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Eles levam parte do seu ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 4 de ouro.",
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "t192-defense-mxamiv37.furia-borda",
+    "artAssetId": null,
+    "title": "T192 Fúria borda",
+    "flavorText": "Risadas e o tilintar de lâminas tortas.",
+    "enemies": [
+      {
+        "name": "Alvo neutro",
+        "flavorText": null,
+        "count": 1,
+        "enemyTypes": ["humanoid"],
+        "creature": "Goblin",
+        "enemyCategory": "common",
+        "element": null,
+        "health": 1,
+        "modifiers": {
+          "attack": 0,
+          "defense": 0,
+          "accuracy": 0,
+          "evasion": 0,
+          "celerity": 0,
+          "piercing": 0,
+          "reflection": 0
+        },
+        "vigor": null,
+        "abilities": [],
+        "behavior": "aggressive"
+      }
+    ],
+    "noEscape": false,
+    "goodOutcome": {
+      "text": "Os goblins fogem largando o butim.",
+      "steps": [
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Eles levam parte do seu ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 4 de ouro.",
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    }
   }
 ]

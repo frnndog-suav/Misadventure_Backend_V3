@@ -1,6 +1,6 @@
 # Misadventures
 
-> **Revisão do documento:** 2026-12-03, B.23. O Apêndice B registra a atualização das cartas de atributo, incluindo pré-pronto e decks guardados. A revisão de 2026-11-30 adia o executável Tauri (B.22), e a pausa obrigatória antes do multiplayer online (III.4) entrega a versão no navegador.
+> **Revisão do documento:** 2026-12-06, B.24 (durações «até receber dano» e «até errar um ataque» terminam com o combate). Antes: 2026-12-03, B.23. O Apêndice B registra a atualização das cartas de atributo, incluindo pré-pronto e decks guardados. A revisão de 2026-11-30 adia o executável Tauri (B.22), e a pausa obrigatória antes do multiplayer online (III.4) entrega a versão no navegador.
 
 > *Working title.* Jogo de cartas colecionáveis (TCG) para web, com frontend e backend, que mistura **TCG**, **RPG**, **jogo de tabuleiro**, **grind** e **interatividade em tempo real**.
 
@@ -1688,7 +1688,7 @@ A habilidade **não tem requisito de Pico próprio**: ela usa o **Requisito de P
 3. Habilidades que causam dano **não substituem** o ataque com a arma no fim do turno: elas causam um **dano extra**, e depois o jogador ainda tem direito ao seu ataque.
 4. **Dano de habilidade:** usa **o mesmo cálculo do ataque** ([19.2](#192-cálculo-do-dano)), somando o **Poder** ao Ataque, e rola acerto conforme a forma ([17.4](#174-detalhe-das-formas)). O elemento da habilidade define a efetividade. Efeitos da habilidade que causam dano à parte (ex.: veneno contínuo) são **dano de efeito** ([19.2](#192-cálculo-do-dano)).
 5. Habilidades de um equipamento **quebrado**, **anulado** ou com **Requisito de Pico** não cumprido não podem ser usadas.
-6. **Fim do combate:** quando o combate termina, todos os efeitos com duração em **turnos ou ciclos de combate** terminam junto, e as **recargas** de todas as habilidades **zeram** (fora do combate, a habilidade já pode ser usada de novo).
+6. **Fim do combate:** quando o combate termina, todos os efeitos com duração em **turnos ou ciclos de combate**, ou **até receber dano, até atacar ou até errar um ataque** ([13.4](#134-duração)), terminam junto, e as **recargas** de todas as habilidades **zeram** (fora do combate, a habilidade já pode ser usada de novo).
 7. **Início do combate:** ao começar um combate, as recargas também **zeram**; a contagem de recarga começa do zero dentro daquele combate. Uma recarga contada em vezes (fora do combate) **não** entra no combate.
 
 Classes **não têm habilidades**: só equipamentos (e inimigos) têm. Classes e especializações têm **efeitos**, que podem alterar habilidades (ex.: "suas habilidades de Fogo causam +10% de dano"). Nem todo equipamento com restrição de classe precisa ter habilidades que causam dano; só os que fazem sentido para aquelas classes.
@@ -3041,6 +3041,12 @@ A lista completa de valores está no [Apêndice A](#apêndice-a--valores-ajustá
 |---|---|---|---|
 | X1 | Cartas de atributo | Básicas padrão valem 1 e têm oferta ilimitada na montagem e edição da build. Básicas exclusivas, sinérgicas e aprimoradas têm arte de coleção e são adquiridas por unidade. Entre os atributos, boosters só entregam cartas exclusivas. | §4.3, §4.4, §24.3 |
 | X2 | Pré-pronto e decks guardados | O pré-pronto ocupa um slot como composição de básicas padrão. Guardar ou desmontar essas cartas não movimenta estoque. Os saves existentes preservam composições e estoques. | §4.4 |
+
+### B.24 Vigésima quarta revisão (06/12/2026)
+
+| # | Tema | Decisão | Onde |
+|---|---|---|---|
+| Y1 | Durações de combate por dano e por erro | Efeitos com duração «até receber dano» ou «até errar um ataque» terminam junto com o combate, como as durações em turnos e ciclos. «Até atacar» já termina com o combate. | §17.2 (item 6) |
 
 ### Melhorias para o futuro
 Essa sessão diz quais funcionalidades eu gostaria de ter no futuro. Elas não devem ser implementadas sem minha permissão. Você deve ignorar esta sessão na hora de implementar. Essa sessão é voltada apenas para o desenvolvedor.
