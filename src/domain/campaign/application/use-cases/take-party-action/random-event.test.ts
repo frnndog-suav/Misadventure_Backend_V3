@@ -300,7 +300,11 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
     function arena(
       enemyHealth: number,
       modifier: TModifier = 'attack',
-      duration: TDuration = { kind: 'forOwnCombatTurns', turns: 2 }
+      duration: TDuration = { kind: 'forOwnCombatTurns', turns: 2 },
+      tune: {
+        enemy?: Partial<TPlayerState['modifiers']>
+        player?: Partial<TPlayerState['modifiers']>
+      } = {}
     ) {
       const ability = executableAbility({
         effects: [
@@ -332,6 +336,7 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
                 attack: 0,
                 defense: 0,
                 celerity: 0,
+                ...tune.enemy,
               },
             },
           ],
@@ -340,6 +345,7 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
         player: {
           peak: 0,
           equipment: { ...player.equipment, weapon: weapon.id },
+          modifiers: { ...player.modifiers, ...tune.player },
         },
       })
       const cards = new Map(game.catalog.cards.map((card) => [card.id, card]))
@@ -350,7 +356,30 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
       }
       const statuses = () =>
         game.playerState().statuses.filter((s) => s.sourceCardId === weapon.id)
-      return { game, ability, value, turn, statuses }
+      const enemyLife = () => game.party().combat!.enemies[0].health
+      const use = () =>
+        game.accept({
+          type: 'useAbility',
+          ...turn(),
+          abilityId: ability.id,
+          equipmentSlot: 'weapon',
+        })
+      const attack = () =>
+        game.accept({
+          type: 'combatAttack',
+          ...turn(),
+          targetId: game.party().combat!.enemies[0].id,
+        })
+      return {
+        game,
+        ability,
+        value,
+        turn,
+        statuses,
+        enemyLife,
+        use,
+        attack,
+      }
     }
 
     it.each(MODIFIERS)(
@@ -482,6 +511,124 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
           ...turn(),
           targetId: enemyId,
         })
+        expect(game.party().combat).toBeNull()
+        expect(statuses()).toEqual([])
+      }
+    )
+
+    // Acerto garantido: Evasão 0 no alvo (roll < 1). Falha garantida: Precisão 0.
+    const sure = { enemy: { evasion: 0, reflection: 0 } }
+
+    it('REQ-194: untilAttackMade — o ataque básico seguinte usa o +2 e consome o status', async () => {
+      const duration = { kind: 'untilAttackMade' } as const
+      const { game, value, statuses, enemyLife, use, attack } = arena(
+        500,
+        'attack',
+        duration,
+        sure
+      )
+      await game.reveal()
+      const base = value()!
+      await use()
+      expect(statuses()).toEqual([
+        expect.objectContaining({ mark: 'buff', duration, remaining: null }),
+      ])
+      expect(value()).toBe(base + 2)
+
+      await attack()
+      expect(game.party().combat).not.toBeNull()
+      expect(enemyLife()).toBe(500 - (base + 2))
+      expect(statuses()).toEqual([])
+      expect(value()).toBe(base)
+    })
+
+    it('REQ-194: untilAttackMade — um ataque que erra também consome o status', async () => {
+      const duration = { kind: 'untilAttackMade' } as const
+      const { game, statuses, enemyLife, use, attack } = arena(
+        500,
+        'attack',
+        duration,
+        { ...sure, player: { accuracy: 0 } }
+      )
+      await game.reveal()
+      await use()
+      await attack()
+      expect(enemyLife()).toBe(500)
+      expect(statuses()).toEqual([])
+    })
+
+    it('REQ-194: untilAttackMissed — o acerto mantém o status e o erro o consome', async () => {
+      const duration = { kind: 'untilAttackMissed' } as const
+      const hit = arena(500, 'attack', duration, sure)
+      await hit.game.reveal()
+      const base = hit.value()!
+      await hit.use()
+      expect(hit.statuses()).toEqual([
+        expect.objectContaining({ mark: 'buff', duration, remaining: null }),
+      ])
+      await hit.attack()
+      expect(hit.enemyLife()).toBe(500 - (base + 2))
+      expect(hit.statuses()).toEqual([expect.objectContaining({ duration })])
+      expect(hit.value()).toBe(base + 2)
+
+      const miss = arena(500, 'attack', duration, {
+        ...sure,
+        player: { accuracy: 0 },
+      })
+      await miss.game.reveal()
+      await miss.use()
+      await miss.attack()
+      expect(miss.game.party().combat).not.toBeNull()
+      expect(miss.enemyLife()).toBe(500)
+      expect(miss.statuses()).toEqual([])
+      expect(miss.value()).toBe(base)
+    })
+
+    it('REQ-194: untilDamageTaken — golpe inimigo com dano 0 mantém o status e com dano o consome', async () => {
+      const duration = { kind: 'untilDamageTaken' } as const
+      const player = { defense: 0, evasion: 0 }
+      const zero = arena(500, 'attack', duration, {
+        enemy: { accuracy: 100 },
+        player,
+      })
+      await zero.game.reveal()
+      const base = zero.value()!
+      const health = zero.game.playerState().health
+      await zero.use()
+      expect(zero.statuses()).toEqual([
+        expect.objectContaining({ mark: 'buff', duration, remaining: null }),
+      ])
+      await zero.game.accept({ type: 'endCombatTurn', ...zero.turn() })
+      expect(zero.game.playerState().health).toBe(health)
+      expect(zero.statuses()).toEqual([expect.objectContaining({ duration })])
+      expect(zero.value()).toBe(base + 2)
+
+      const hurt = arena(500, 'attack', duration, {
+        enemy: { attack: 3, accuracy: 100 },
+        player,
+      })
+      await hurt.game.reveal()
+      await hurt.use()
+      await hurt.game.accept({ type: 'endCombatTurn', ...hurt.turn() })
+      expect(hurt.game.party().combat).not.toBeNull()
+      expect(hurt.game.playerState().health).toBe(health - 3)
+      expect(hurt.statuses()).toEqual([])
+      expect(hurt.value()).toBe(base)
+    })
+
+    it.each([{ kind: 'untilAttackMade' }] as const)(
+      'REQ-194: $kind — o ataque que vence o combate consome o status',
+      async (duration) => {
+        const { game, statuses, use, attack } = arena(
+          1,
+          'attack',
+          duration,
+          sure
+        )
+        await game.reveal()
+        await use()
+        expect(statuses()).toEqual([expect.objectContaining({ duration })])
+        await attack()
         expect(game.party().combat).toBeNull()
         expect(statuses()).toEqual([])
       }

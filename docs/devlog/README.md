@@ -203,3 +203,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 172 | T-192 (FE) | [Duração forOwnCombatTurns em efeito de habilidade](172-T-192-duracao-forowncombatturns.md) | evidência de domínio |
 | 173 | T-192 (FE) | [forOwnCombatTurns em todos os modificadores](173-T-192-forowncombatturns-todos-modificadores.md) | evidência de domínio |
 | 174 | T-192 (FE) | [forCombatCycles e untilOwnCombatTurnEnd em efeito de habilidade](174-T-192-duracoes-ciclos-e-fim-da-vez.md) | evidência de domínio |
+| 175 | T-192 (FE) | [untilAttackMade, untilAttackMissed e untilDamageTaken em efeito de habilidade](175-T-192-duracoes-por-ataque.md) | evidência de domínio; vitória não remove duas durações |
