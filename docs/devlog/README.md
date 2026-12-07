@@ -214,3 +214,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 183 | T-192 (FE) | [Renascer em outra zona conta como sair da zona](183-T-192-renascer-em-outra-zona-sai-da-zona.md) | README B.25 |
 | 184 | T-192 (FE) | [Durações «enquanto a habilidade ou a fonte estiver ativa»](184-T-192-enquanto-habilidade-ou-fonte-ativa.md) | REQ-194 |
 | 185 | T-162 | [`whileSourceActive` fora das habilidades](185-T-162-while-source-active-fora-das-habilidades.md) | REQ-226 |
+| 186 | T-163 | [Duração da habilidade Contínua](186-T-163-duracao-da-continua.md) | REQ-227 |

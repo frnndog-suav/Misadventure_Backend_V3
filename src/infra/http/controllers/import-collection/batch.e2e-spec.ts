@@ -376,6 +376,167 @@ describe('Importação de lotes pela API', () => {
     expect(await store.findCollection('t162-import')).toBeNull()
   })
 
+  it('T-163 / REQ-227: restringe a duração da Contínua na criação, edição, publicação, importação e lote', async () => {
+    const ability = (override: Record<string, unknown> = {}) => ({
+      id: 'stance',
+      name: 'Postura',
+      text: '+2 de Ataque.',
+      form: 'continuous',
+      element: null,
+      cost: [],
+      power: null,
+      effects: [
+        {
+          text: '+2 de Ataque.',
+          trigger: null,
+          cost: [],
+          activation: [
+            {
+              kind: 'modifierFlat',
+              changes: [{ modifier: 'attack', amount: 2 }],
+            },
+          ],
+          duration: { kind: 'infinite' },
+          mark: 'buff',
+        },
+      ],
+      cooldown: 0,
+      timing: 'both',
+      classRestriction: [],
+      usesPerTurn: 1,
+      target: 'self',
+      duration: { kind: 'immediate' },
+      channel: null,
+      ...override,
+    })
+    const asAbility = (override: Record<string, unknown> = {}) =>
+      ability(override) as unknown as TExecutableAbility
+    const weapon = makeEquipmentCard({
+      id: 'fixture.t163',
+      abilities: [asAbility()],
+    })
+    const field = 'abilities.0.duration'
+    const invalidAt = (path: string, message: string) => ({
+      code: 'CONTENT_INVALID',
+      message: 'Conteúdo inválido.',
+      details: { fields: expect.arrayContaining([{ path, message }]) },
+    })
+    const unknown = 'Variação de efeito desconhecida.'
+    const incompatible = 'O campo é incompatível com a habilidade.'
+    const body = toCardInput(weapon)
+    const cardUrl = '/lab/content/cards/' + weapon.id
+    const collectionCards = '/lab/content/collections/fixture/cards'
+    const store = app.get(ContentStore)
+
+    for (const duration of [
+      { kind: 'immediate' },
+      { kind: 'untilEndOfRound' },
+    ]) {
+      const created = await post(collectionCards)
+        .send({ ...body, abilities: [ability({ duration })] })
+        .expect(400)
+      expect(created.body.error).toMatchObject(invalidAt(field, unknown))
+    }
+    expect(await store.findEditorCard(weapon.id)).toBeNull()
+
+    const nullDuration = await post(collectionCards)
+      .send({ ...body, abilities: [ability({ duration: null })] })
+      .expect(400)
+    expect(nullDuration.body.error).toMatchObject(
+      invalidAt(field, incompatible)
+    )
+
+    const targeted = await post(collectionCards)
+      .send({
+        ...body,
+        abilities: [
+          ability({
+            form: 'targeted',
+            duration: { kind: 'forCombatCycles', cycles: 2 },
+          }),
+        ],
+      })
+      .expect(400)
+    expect(targeted.body.error).toMatchObject(invalidAt(field, incompatible))
+
+    const enemy = await post(collectionCards)
+      .send(
+        toCardInput(
+          makeCombatEventCard({
+            id: 'fixture.t163-enemy',
+            enemies: [makeEnemy({ abilities: [asAbility()] })],
+          })
+        )
+      )
+      .expect(400)
+    expect(enemy.body.error).toMatchObject(
+      invalidAt('enemies.0.abilities.0.duration', unknown)
+    )
+
+    // Durações aceitas.
+    for (const [slug, duration] of [
+      ['t163-turns', { kind: 'forOwnCombatTurns', turns: 2 }],
+      ['t163-cycles', { kind: 'forCombatCycles', cycles: 2 }],
+    ] as const) {
+      await post(collectionCards)
+        .send({ ...body, slug, abilities: [ability({ duration })] })
+        .expect(201)
+    }
+
+    // Rascunho salvo antes da restrição: editar e publicar recusam.
+    await store.saveCard(weapon, 'draft')
+    const published = await post(cardUrl + '/publish').expect(400)
+    expect(published.body.error).toMatchObject(invalidAt(field, unknown))
+    const edited = await request(app.getHttpServer())
+      .put(cardUrl)
+      .send(body)
+      .expect(400)
+    expect(edited.body.error).toMatchObject(invalidAt(field, unknown))
+    expect(await store.findEditorCard(weapon.id)).toMatchObject({
+      status: 'draft',
+      card: weapon,
+    })
+
+    const exported = file('t163-import', [
+      {
+        status: 'published',
+        card: {
+          ...weapon,
+          id: 't163-import.t163',
+          collectionId: 't163-import',
+        },
+      },
+    ])
+    const imported = await post('/lab/content/import')
+      .send(exported)
+      .expect(400)
+    expect(imported.body.error).toMatchObject(
+      invalidAt('cards.0.card.' + field, unknown)
+    )
+
+    for (const preview of [true, false]) {
+      const valid = { ...FORCA_INPUT, slug: 't163-valid-' + preview }
+      const cardBatch = await send(
+        cards('fixture', { ...body, slug: 't163-batch' }, valid),
+        preview
+      )
+      expect(cardBatch.body.items).toMatchObject([
+        {
+          status: 'rejected',
+          error: {
+            code: 'CONTENT_INVALID',
+            fields: expect.arrayContaining([
+              expect.objectContaining({ path: 'cards.0.' + field }),
+            ]),
+          },
+        },
+        { status: preview ? 'accepted' : 'imported' },
+      ])
+    }
+    expect(await store.findEditorCard('fixture.t163-batch')).toBeNull()
+    expect(await store.findCollection('t163-import')).toBeNull()
+  })
+
   it.each(routes)(
     'REQ-216: rejeita 501 posições, JSON inválido, alvo inválido e alvo inexistente em %s',
     async (url) => {

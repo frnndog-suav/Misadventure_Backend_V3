@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.73 · **Data:** 2026-12-07
+> **Versão do contrato:** 1.74 · **Data:** 2026-12-07
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -4786,7 +4786,7 @@ Na criação, edição, publicação e importação, o backend recusa a carta co
 
 Inventário: `content/base/` e `test/fixtures/content/` não têm habilidade com essa duração, então não há migração de conteúdo. A implementação também confere as cartas e os rascunhos do banco.
 
-### Aditivo FEAT-13 / FEAT-37 — Duração da habilidade Contínua — `acordado`
+### Aditivo FEAT-13 / FEAT-37 — Duração da habilidade Contínua — `implementado (BE)`
 
 Origem: devlog 274 do frontend (T-192, REQ-194). O editor precisa de um campo de duração para a Contínua, e o contrato só dizia «Contínua declara duração». Hoje a validação aceita quase qualquer `Duration`, mas o motor só mantém a habilidade ativa pelo tempo de `forOwnCombatTurns` e de `forCombatCycles`; com as demais, a habilidade termina em 1 ciclo e o status criado pelos efeitos pode durar outro tempo.
 
@@ -5021,3 +5021,4 @@ Para o editor: oferecer na Contínua só «Por N turnos seus» e «Por N ciclos 
 | 1.71 | 2026-12-07 | FE | Aditivo FEAT-11 / FEAT-37 de `whileSourceActive` em efeitos de habilidade `validado`: 14 conferências HTTP contra a API real (criar, editar, publicada, Contínua, inimigo, passivo aceito, import avulso e lotes `cards`/`collections` em prévia e gravação), caminhos e mensagem exatos (devlog FE 273). Sem mudança de formato. |
 | 1.72 | 2026-12-07 | BE | Aditivo FEAT-13 / FEAT-37 `proposto (BE)`: habilidade Contínua só com `forOwnCombatTurns` ou `forCombatCycles` (outras, inclusive `immediate`, recusadas com «Variação de efeito desconhecida.»); `null` na Contínua e duração em não-Contínua recusadas com «O campo é incompatível com a habilidade.». Origem: devlog FE 274. |
 | 1.73 | 2026-12-07 | FE | Aditivo FEAT-13 / FEAT-37 de duração da habilidade Contínua `acordado` sem mudanças. O Editor do FE passa a oferecer na Contínua só «Por N turnos seus» e «Por N ciclos de combate» e grava `duration: null` nas outras formas (alinhamento na T-192). |
+| 1.74 | 2026-12-07 | BE | Aditivo FEAT-13 / FEAT-37 de duração da habilidade Contínua `implementado (BE)` (T-163): só `forOwnCombatTurns` e `forCombatCycles` na Contínua; `null` na Contínua e duração fora dela recusadas com «O campo é incompatível com a habilidade.»; as demais, com «Variação de efeito desconhecida.». Sem migração de conteúdo (inventário vazio). |

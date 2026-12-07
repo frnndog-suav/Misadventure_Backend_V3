@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.61 · **Data:** 2026-12-07
+> **Versão da spec:** 1.62 · **Data:** 2026-12-07
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -912,7 +912,7 @@ Contrato necessário (seção FEAT-11, a propor pelo backend com `/contrato FEAT
 - [x] **T-49 — Save, HTTP e validação (REQ-123).** Persistir e projetar o combate e integrar D-110 à gravação. Preparar restaurações determinísticas e entregar ao autor os testes e cenários HTTP. Validação BE registrada no devlog 058. O fechamento da FEAT aguarda retorno da integração.
 - [x] **T-161 — Fim do combate remove as durações por ataque e dano (REQ-225).** Incluir `untilAttackMade`, `untilAttackMissed` e `untilDamageTaken` na remoção de `combatStatusesAfterEnd`. Testes de domínio em combate solo no molde do devlog 175: vitória remove nas três durações; o consumo com o combate aberto continua; derrota e fuga também removem, inclusive `untilAttackMade` não consumido. Sem mudança de contrato (v1.67) nem de formato salvo.
 - [x] **T-162 — Recusar `whileSourceActive` em habilidades (REQ-226, D-182).** Testes de domínio da validação: efeito de habilidade de arma, duração de habilidade Contínua e efeito de habilidade de inimigo recusados com o caminho; passivo da carta aceito. E2e (Supertest) no editor: criar, editar, publicar e importar a arma recusados com `400 CONTENT_INVALID` e o caminho; lote com a arma e uma carta válida, na prévia e na gravação, só a arma `rejected`. Conferir conteúdo e rascunhos existentes. Registrar o formato exato dos caminhos no contrato com `/contrato` ao marcar `implementado (BE)`. Sem formato salvo novo.
-- [ ] **T-163 — Restringir a duração da Contínua (REQ-227, D-183).** Inventário primeiro. Testes de domínio: Contínua de arma e de inimigo com `immediate` e `untilEndOfRound` recusadas; `forOwnCombatTurns` e `forCombatCycles` aceitas; `null` recusada; Direcionada com duração recusada. Teste do motor: `forCombatCycles` 2 cria o status e expira junto da janela ativa. E2e no editor (criar, editar, publicar, importar e lote). Sem formato salvo novo. Ao terminar, `/contrato` marca o aditivo `implementado (BE)`.
+- [x] **T-163 — Restringir a duração da Contínua (REQ-227, D-183).** Inventário primeiro. Testes de domínio: Contínua de arma e de inimigo com `immediate` e `untilEndOfRound` recusadas; `forOwnCombatTurns` e `forCombatCycles` aceitas; `null` recusada; Direcionada com duração recusada. Teste do motor: `forCombatCycles` 2 cria o status e expira junto da janela ativa. E2e no editor (criar, editar, publicar, importar e lote). Sem formato salvo novo. Ao terminar, `/contrato` marca o aditivo `implementado (BE)`. Concluída no devlog 186.
 
 ### FEAT-14 — Nocaute, spawn e respawn
 
@@ -1234,3 +1234,4 @@ Contrato `acordado` no CONTRATO v1.46.
 | 1.59 | 2026-12-07 | CONTRATO v1.69 (aditivo FEAT-11 / FEAT-37): REQ-226, D-182 e T-162. `whileSourceActive` recusada em efeitos de habilidade e na duração de habilidade Contínua (jogador e inimigo). |
 | 1.60 | 2026-12-07 | T-162 concluída: `checkAbilityDurations` recusa `whileSourceActive` nas habilidades; CONTRATO v1.70 `implementado (BE)`. Inventário de `content/` e `test/fixtures/content/` (inclui rascunhos do editor): nenhuma ocorrência. |
 | 1.61 | 2026-12-07 | CONTRATO v1.72 (aditivo FEAT-13 / FEAT-37): REQ-227, D-183 e T-163. Contínua só com `forOwnCombatTurns` ou `forCombatCycles`; não-Contínua sem duração. |
+| 1.62 | 2026-12-07 | T-163 concluída: duração da Contínua restrita (REQ-227, D-183). Inventário de `content/` e `test/fixtures/content/`: 0 ocorrências, sem migração. T-163 marcada `[x]`. |

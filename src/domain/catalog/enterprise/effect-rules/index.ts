@@ -805,17 +805,29 @@ const COMBAT_DURATIONS = new Set([
   'untilPartyEnd',
 ])
 
+/** REQ-227, D-183: as únicas durações que a janela ativa da Contínua executa. */
+const CONTINUOUS_DURATIONS: ReadonlySet<string> = new Set([
+  'forOwnCombatTurns',
+  'forCombatCycles',
+])
+
 /**
  * REQ-226, D-182: `whileSourceActive` só vale no passivo da carta. Na habilidade
  * executável (do jogador ou do inimigo) a execução nunca cria o status, então a
- * duração do efeito e a da habilidade Contínua são recusadas.
+ * duração do efeito é recusada. REQ-227, D-183: a duração da Contínua só pode
+ * ser `forOwnCombatTurns` ou `forCombatCycles`; a ausência dela e a duração
+ * fora da Contínua são regras de `checkAbilities` (integridade).
  */
 export function checkAbilityDurations(
   ability: TExecutableAbility,
   path: string,
   report: TEffectReport
 ): void {
-  if (ability.duration?.kind === 'whileSourceActive') {
+  if (
+    ability.form === 'continuous' &&
+    ability.duration !== null &&
+    !CONTINUOUS_DURATIONS.has(ability.duration.kind)
+  ) {
     report(`${path}.duration`, 'unknownEffectKind')
   }
   ability.effects.forEach((effect, index) => {

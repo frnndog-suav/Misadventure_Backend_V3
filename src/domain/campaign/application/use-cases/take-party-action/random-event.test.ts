@@ -508,6 +508,55 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
       expect(value()).toBe(base)
     })
 
+    it('REQ-227: Contínua com forCombatCycles 2 — o status dos efeitos herda a duração e expira junto da habilidade ativa', async () => {
+      const duration = { kind: 'forCombatCycles', cycles: 2 } as const
+      const continuous = executableAbility({
+        id: 'fixture.continuous-cycles',
+        form: 'continuous',
+        duration,
+        effects: [
+          makeEffect({
+            text: 'attack +2.',
+            cost: [],
+            activation: [
+              {
+                kind: 'modifierFlat',
+                changes: [{ modifier: 'attack', amount: 2 }],
+              },
+            ],
+            duration: { kind: 'infinite' },
+            mark: 'buff',
+          }),
+        ],
+      })
+      const { game, value, turn, statuses } = arena(
+        500,
+        'attack',
+        { kind: 'forOwnCombatTurns', turns: 2 },
+        { extraAbilities: [continuous] }
+      )
+      await game.reveal()
+      const base = value()!
+      await game.accept({
+        type: 'useAbility',
+        ...turn(),
+        abilityId: continuous.id,
+        equipmentSlot: 'weapon',
+      })
+      expect(statuses()).toEqual([
+        expect.objectContaining({ mark: 'buff', duration, remaining: 2 }),
+      ])
+      expect(value()).toBe(base + 2)
+
+      await game.accept({ type: 'endCombatTurn', ...turn() })
+      expect(statuses()).toEqual([expect.objectContaining({ remaining: 1 })])
+      expect(value()).toBe(base + 2)
+
+      await game.accept({ type: 'endCombatTurn', ...turn() })
+      expect(statuses()).toEqual([])
+      expect(value()).toBe(base)
+    })
+
     it('REQ-194: untilOwnCombatTurnEnd — cria o status sem remaining e expira no fim da vez própria', async () => {
       const duration = { kind: 'untilOwnCombatTurnEnd' } as const
       const { game, ability, value, turn, statuses } = arena(

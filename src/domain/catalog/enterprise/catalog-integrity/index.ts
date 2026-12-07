@@ -1168,7 +1168,7 @@ function checkAbilities(
     if ((ability.form === 'channeled') !== (ability.channel !== null)) {
       report(`${field}.channel`, 'invalidAbility')
     }
-    if (ability.form === 'continuous' && ability.duration === null) {
+    if ((ability.form === 'continuous') === (ability.duration === null)) {
       report(`${field}.duration`, 'invalidAbility')
     }
     if (ability.form === 'passive' && ability.cost.length > 0) {
