@@ -10,6 +10,7 @@ import {
   type TRandomEventRequirement,
   type TZoneQuestCard,
 } from '@/domain/catalog/enterprise/value-objects/card'
+import type { TDuration } from '@/domain/catalog/enterprise/value-objects/effect'
 import { GAME_CONFIG_DEFAULTS } from '@/domain/lab/enterprise/value-objects/game-config/defaults'
 import { availableActions } from '../../../enterprise/available-actions'
 import type { TAutomaticTurnEvent } from '../../../enterprise/ai-turn/public-events'
@@ -296,16 +297,20 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
   )
 
   describe('REQ-194: efeito de habilidade com forOwnCombatTurns', () => {
-    function arena(enemyHealth: number, modifier: TModifier = 'attack') {
+    function arena(
+      enemyHealth: number,
+      modifier: TModifier = 'attack',
+      duration: TDuration = { kind: 'forOwnCombatTurns', turns: 2 }
+    ) {
       const ability = executableAbility({
         effects: [
           makeEffect({
-            text: `${modifier} +2 por 2 turnos de combate.`,
+            text: `${modifier} +2 (${duration.kind}).`,
             cost: [],
             activation: [
               { kind: 'modifierFlat', changes: [{ modifier, amount: 2 }] },
             ],
-            duration: { kind: 'forOwnCombatTurns', turns: 2 },
+            duration,
             mark: 'buff',
           }),
         ],
@@ -396,6 +401,91 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
       expect(game.party().combat).toBeNull()
       expect(statuses()).toEqual([])
     })
+
+    it('REQ-194: forCombatCycles 2 — cria o status com remaining 2, mantém +2 no 1º ciclo e expira no fim do 2º', async () => {
+      const duration = { kind: 'forCombatCycles', cycles: 2 } as const
+      const { game, ability, value, turn, statuses } = arena(
+        500,
+        'attack',
+        duration
+      )
+      await game.reveal()
+      const base = value()!
+      const cycle = () => game.party().combat!.cycle
+      await game.accept({
+        type: 'useAbility',
+        ...turn(),
+        abilityId: ability.id,
+        equipmentSlot: 'weapon',
+      })
+      expect(statuses()).toEqual([
+        expect.objectContaining({ mark: 'buff', duration, remaining: 2 }),
+      ])
+      expect(value()).toBe(base + 2)
+
+      const first = cycle()
+      await game.accept({ type: 'endCombatTurn', ...turn() })
+      expect(cycle()).toBe(first + 1)
+      expect(statuses()).toEqual([expect.objectContaining({ remaining: 1 })])
+      expect(value()).toBe(base + 2)
+
+      await game.accept({ type: 'endCombatTurn', ...turn() })
+      expect(cycle()).toBe(first + 2)
+      expect(statuses()).toEqual([])
+      expect(value()).toBe(base)
+    })
+
+    it('REQ-194: untilOwnCombatTurnEnd — cria o status sem remaining e expira no fim da vez própria', async () => {
+      const duration = { kind: 'untilOwnCombatTurnEnd' } as const
+      const { game, ability, value, turn, statuses } = arena(
+        500,
+        'attack',
+        duration
+      )
+      await game.reveal()
+      const base = value()!
+      await game.accept({
+        type: 'useAbility',
+        ...turn(),
+        abilityId: ability.id,
+        equipmentSlot: 'weapon',
+      })
+      expect(statuses()).toEqual([
+        expect.objectContaining({ mark: 'buff', duration, remaining: null }),
+      ])
+      expect(value()).toBe(base + 2)
+
+      await game.accept({ type: 'endCombatTurn', ...turn() })
+      expect(game.party().combat).not.toBeNull()
+      expect(statuses()).toEqual([])
+      expect(value()).toBe(base)
+    })
+
+    it.each([
+      { kind: 'forCombatCycles', cycles: 2 },
+      { kind: 'untilOwnCombatTurnEnd' },
+    ] as const)(
+      'REQ-194: $kind — o status some no fim do combate encerrado antes da expiração',
+      async (duration) => {
+        const { game, ability, turn, statuses } = arena(1, 'attack', duration)
+        await game.reveal()
+        const enemyId = game.party().combat!.enemies[0].id
+        await game.accept({
+          type: 'useAbility',
+          ...turn(),
+          abilityId: ability.id,
+          equipmentSlot: 'weapon',
+        })
+        expect(statuses()).toEqual([expect.objectContaining({ duration })])
+        await game.accept({
+          type: 'combatAttack',
+          ...turn(),
+          targetId: enemyId,
+        })
+        expect(game.party().combat).toBeNull()
+        expect(statuses()).toEqual([])
+      }
+    )
   })
 
   it('REQ-119: valida o lote antes de cobrar e resolve gatilhos da dimensão, zona e jogador em ordem na antecipação', async () => {
