@@ -11,6 +11,7 @@ import {
   type TZoneQuestCard,
 } from '@/domain/catalog/enterprise/value-objects/card'
 import type { TDuration } from '@/domain/catalog/enterprise/value-objects/effect'
+import { effectiveModifiers } from '../../../enterprise/effective-modifiers'
 import { GAME_CONFIG_DEFAULTS } from '@/domain/lab/enterprise/value-objects/game-config/defaults'
 import { availableActions } from '../../../enterprise/available-actions'
 import type { TAutomaticTurnEvent } from '../../../enterprise/ai-turn/public-events'
@@ -308,6 +309,8 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
         peak?: number
         card?: { noEscape?: boolean; escapeThreshold?: number }
         maxCombatCycles?: number
+        actionPoints?: number
+        combatCopies?: number
       } = {}
     ) {
       const ability = executableAbility({
@@ -347,6 +350,12 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
           ],
         }),
         additionalCards: [weapon],
+        ...(tune.actionPoints !== undefined && {
+          actionPoints: tune.actionPoints,
+        }),
+        ...(tune.combatCopies !== undefined && {
+          combatCopies: tune.combatCopies,
+        }),
         player: {
           peak: tune.peak ?? 0,
           equipment: { ...player.equipment, weapon: weapon.id },
@@ -382,9 +391,20 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
           ...turn(),
           targetId: game.party().combat!.enemies[0].id,
         })
+      // Fora de combate: o mesmo cálculo do presenter (README 7.4).
+      const outside = () => {
+        const player = game.playerState()
+        return effectiveModifiers({
+          modifiers: player.modifiers,
+          peak: player.peak,
+          equipment: [weapon],
+          statuses: player.statuses,
+        })[modifier]
+      }
       return {
         game,
         ability,
+        outside,
         value,
         turn,
         statuses,
@@ -732,6 +752,118 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
         expect(statuses()).toEqual([])
       }
     )
+    describe('untilCombatWon', () => {
+      const duration = { kind: 'untilCombatWon' } as const
+
+      it('REQ-194: untilCombatWon — cria o status sem remaining e mantém o +2 no fim da vez e do ciclo', async () => {
+        const { game, value, statuses, use, turn } = arena(
+          500,
+          'attack',
+          duration,
+          { enemy: { accuracy: 0 } }
+        )
+        await game.reveal()
+        const base = value()!
+        const cycle = game.party().combat!.cycle
+        await use()
+        expect(statuses()).toEqual([
+          expect.objectContaining({ mark: 'buff', duration, remaining: null }),
+        ])
+        expect(value()).toBe(base + 2)
+
+        await game.accept({ type: 'endCombatTurn', ...turn() })
+        await game.accept({ type: 'endCombatTurn', ...turn() })
+        expect(game.party().combat!.cycle).toBe(cycle + 2)
+        expect(statuses()).toEqual([expect.objectContaining({ duration })])
+        expect(value()).toBe(base + 2)
+      })
+
+      it('REQ-194: untilCombatWon — a vitória remove o status', async () => {
+        const { game, statuses, use, attack } = arena(
+          1,
+          'attack',
+          duration,
+          sure
+        )
+        await game.reveal()
+        await use()
+        await attack()
+        expect(game.party().combat).toBeNull()
+        expect(game.party().lastCombatResult).toMatchObject({
+          resolution: 'victory',
+        })
+        expect(statuses()).toEqual([])
+      })
+
+      it('REQ-194: untilCombatWon — a fuga mantém o status, o +2 vale fora e no combate seguinte, e a vitória nele o remove', async () => {
+        const { game, value, outside, statuses, use, attack, turn } = arena(
+          1,
+          'attack',
+          duration,
+          {
+            ...sure,
+            card: { noEscape: false, escapeThreshold: 0 },
+            peak: 10,
+            actionPoints: 2,
+            combatCopies: 2,
+          }
+        )
+        await game.reveal()
+        const base = value()!
+        const outsideBase = outside()
+        await use()
+        await game.accept({ type: 'escapeCombat', ...turn() })
+        expect(game.party().combat).toBeNull()
+        expect(game.party().lastCombatResult).toMatchObject({
+          resolution: 'escaped',
+          cause: 'escapeSucceeded',
+        })
+        expect(statuses()).toEqual([
+          expect.objectContaining({ mark: 'buff', duration, remaining: null }),
+        ])
+        expect(outside()).toBeGreaterThan(outsideBase)
+
+        await game.reveal()
+        expect(statuses()).toEqual([expect.objectContaining({ duration })])
+        expect(value()).toBeGreaterThan(base)
+        await attack()
+        expect(game.party().lastCombatResult).toMatchObject({
+          resolution: 'victory',
+        })
+        expect(statuses()).toEqual([])
+        expect(outside()).toBe(outsideBase)
+      })
+
+      it('REQ-194: untilCombatWon — a derrota mantém o status', async () => {
+        const { game, statuses, use, turn } = arena(500, 'attack', duration, {
+          enemy: { attack: 50, accuracy: 100 },
+          player: { defense: 0, evasion: 0 },
+          health: 1,
+        })
+        await game.reveal()
+        await use()
+        await game.accept({ type: 'endCombatTurn', ...turn() })
+        expect(game.party().lastCombatResult).toMatchObject({
+          resolution: 'defeat',
+        })
+        expect(statuses()).toEqual([expect.objectContaining({ duration })])
+      })
+
+      it('REQ-194: untilCombatWon — o limite de ciclos mantém o status', async () => {
+        const { game, statuses, use, turn } = arena(500, 'attack', duration, {
+          enemy: { accuracy: 0 },
+          maxCombatCycles: 1,
+        })
+        await game.reveal()
+        await use()
+        await game.accept({ type: 'endCombatTurn', ...turn() })
+        expect(game.party().lastCombatResult).toMatchObject({
+          resolution: 'escaped',
+          cause: 'cycleLimit',
+        })
+        expect(statuses()).toEqual([expect.objectContaining({ duration })])
+      })
+    })
   })
 
   it('REQ-119: valida o lote antes de cobrar e resolve gatilhos da dimensão, zona e jogador em ordem na antecipação', async () => {
