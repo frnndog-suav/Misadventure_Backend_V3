@@ -114,7 +114,7 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 094 | T-77 | [Espaço da montaria e transferência](094-T-77-espaco-da-montaria.md) | concluída |
 | 095 | T-78 | [Movimentar com montaria](095-T-78-movimentar-com-montaria.md) | concluída |
 | 096 | T-79 | [Montaria como recompensa](096-T-79-montaria-como-recompensa.md) | aguardando revisão |
-| 097 | T-80 | [Campanhas da FEAT-18](097-T-80-campanhas-da-feat-18.md) | aguardando validação do FE |
+| 097 | T-80 | [Campanhas da FEAT-18](097-T-80-campanhas-da-feat-18.md) | concluída |
 | 098 | T-81 | [Conteúdo da conclusão e Pico no laboratório](098-T-81-conteudo-da-conclusao.md) | concluída |
 | 099 | T-82 | [Área de itens de conclusão](099-T-82-itens-de-conclusao.md) | concluída |
 | 100 | T-83 | [Elegibilidade e chefe final](100-T-83-elegibilidade-e-chefe-final.md) | concluída |

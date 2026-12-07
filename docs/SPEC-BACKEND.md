@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.56 · **Data:** 2026-12-06
+> **Versão da spec:** 1.57 · **Data:** 2026-12-06
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -951,7 +951,7 @@ Contrato necessário (seção FEAT-11, a propor pelo backend com `/contrato FEAT
 - [x] **T-77 — Espaço da montaria e transferência (REQ-159, REQ-160, D-143, D-144).** Destino automático em todas as chegadas, regras de espaço somadas (booster, singles, J1), Ajustar deck com a pasta extra, operação de transferência, `ReceiveSpace` em todas as saídas e `space` no descarte da recompensa pendente (D-148). Cobrir os cenários "Destino pronto" e "Descarte com montaria" e cada chegada com o espaço principal cheio e as recusas sem efeito. Concluída no devlog 094 (D-152).
 - [x] **T-78 — Movimentar com montaria (REQ-161, D-145).** Destinos a 2 travessias, zonas do meio na projeção, `viaZoneId`, `PlayerMoved`, recusas. Cobrir os dois caminhos possíveis e o padrão por `id`. Concluída no devlog 095 (D-153).
 - [x] **T-79 — Montaria como recompensa (REQ-162).** Conteúdo aceitando `mount` nas recompensas, entrega sem montaria, volta ao deck ou limbo com montaria. Concluída no devlog 096 (D-154).
-- [ ] **T-80 — Campanhas e validação integrada (REQ-155 a REQ-163).** Catálogo temporário e campanhas no padrão da T-73 (Estábulo em zona Rural, montaria com conteúdo para testar `mountNotEmpty`, inventário cheio para ver o transbordo, mapa com dois caminhos a 2 zonas). Depois das verificações do autor, `implementado (BE)`; `validado` após o retorno integrado. Preparador e campanhas no devlog 097 (FEAT-18 `implementado (BE)` no CONTRATO v0.93).
+- [x] **T-80 — Campanhas e validação integrada (REQ-155 a REQ-163).** Catálogo temporário e campanhas no padrão da T-73 (Estábulo em zona Rural, montaria com conteúdo para testar `mountNotEmpty`, inventário cheio para ver o transbordo, mapa com dois caminhos a 2 zonas). Depois das verificações do autor, `implementado (BE)`; `validado` após o retorno integrado. Preparador e campanhas no devlog 097 (FEAT-18 `implementado (BE)` no CONTRATO v0.93). Concluída: FEAT-18 `validado` nos dois lados no CONTRATO v0.94 (2026-11-25).
 
 ### FEAT-19 — Conclusão da dimensão, chefe final, passagem e save congelado
 
@@ -1222,3 +1222,4 @@ Contrato `acordado` no CONTRATO v1.46.
 | 1.54 | 2026-12-06 | README B.24 (§17.2 item 6): REQ-225 e T-161. O fim do combate remove `untilAttackMade`, `untilAttackMissed` e `untilDamageTaken`. Sem mudança de contrato. |
 | 1.55 | 2026-12-06 | T-125 concluída: FEAT-24 `validado` nos dois lados desde o CONTRATO v1.33 (2026-11-30); a tarefa ficara `[ ]` à espera da confirmação. Sem mudança de contrato. |
 | 1.56 | 2026-12-06 | T-87 concluída: FEAT-33 `validado` nos dois lados desde o CONTRATO v1.04 (2026-11-26); a tarefa ficara `[ ]`. Sem mudança de contrato. |
+| 1.57 | 2026-12-06 | T-80 concluída: FEAT-18 `validado` nos dois lados desde o CONTRATO v0.94 (2026-11-25); a tarefa ficara `[ ]`. Sem mudança de contrato. |
