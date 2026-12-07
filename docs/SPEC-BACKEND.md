@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.58 · **Data:** 2026-12-07
+> **Versão da spec:** 1.59 · **Data:** 2026-12-07
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -313,6 +313,8 @@ Regras de README 3.4 (deck de recompensas por tipo de zona; buscar e Vasculhar n
 ### FEAT-11 — Efeitos e status
 
 Os critérios Dado / Quando / Então do complemento “Restrições de pagamento” do CONTRATO v1.61 (REQ-195 e T-194 do frontend) prevalecem nos pontos que estendem a FEAT-11 e a FEAT-37. Isso inclui autoria e validação de `restrictPayment`, elegibilidade de todos os débitos, instruções por custo e alocação conjunta no REQ-101, vínculo e expiração por instância de zona no REQ-103 e precedência das recusas no REQ-105. A cobrança usa as restrições da origem, e uma recusa preserva o save, os pagamentos já aceitos e o RNG.
+
+- **REQ-226 — `whileSourceActive` fora das habilidades (README 13.4, 13; CONTRATO v1.69, aditivo FEAT-11 / FEAT-37):** dada uma carta com habilidade executável (equipamento, encantamento, montaria ou inimigo) cujo `abilities[].effects[].duration` ou, numa habilidade Contínua, cujo `abilities[].duration` tem `kind: 'whileSourceActive'`, quando criada, editada, publicada ou importada, então retorna `400 CONTENT_INVALID` com «Variação de efeito desconhecida.» e o caminho da duração em `details.fields[].path` (do efeito ou da habilidade, no formato que a validação de habilidades já usa, inclusive `enemies.N.abilities.N…`). Na prévia e na gravação do lote (REQ-216 a REQ-218), só a unidade afetada volta `rejected` com o caminho em `error.fields[].path`; uma carta válida independente do mesmo lote é aceita. Dado um passivo da carta (`effects[]` fora de `abilities`, sem gatilho e sem custo) com `whileSourceActive`, então continua aceito (REQ-102). `whileAbilityActive` não muda.
 
 Regras de README 13 (quatro partes; tabela gatilho × custo; "Usar um recurso"; momentos de uso; o que um efeito pode citar), 13.1 a 13.4 (variações), 13.6 (buff, debuff, marcação, remover), 5.2 ("Usar um item": consumível vai para o limbo), 6.5 (limbo), 7.3 (teto do Vigor; requisito de Pico desliga efeitos), 7.4 (pipeline, etapas 1, 3 e 5), 12.2 (Preparar, parte b) e III.3 (catálogo validado pelo autor). Escopo e modelo: D-95 a D-101. Formatos exatos: CONTRATO, seção FEAT-11 (a propor pelo backend **depois** da T-34). Fora: execução de gatilhos (13.1) e dos efeitos de zona, dimensão e cartas de atributo aprimoradas (as FEATs que trazem o momento de cada gatilho: 12 eventos, 13 combate e elementos, 14 nocaute, 15 missões e classes…); custos e ativações que dependem de combate, evento, dado ou outro jogador; habilidades (FEAT-13), requisitos e coisa boa/ruim de evento (FEAT-12), refino e encantamento (FEAT-17), que continuam `RuleText` (D-98); ordem de resolução de 13.5 (só existe com gatilhos); Exaustão no pipeline (FEAT-13).
 
@@ -785,6 +787,7 @@ Critérios do CONTRATO v1.56 §3.38 e regras do README §4.3, §4.4, §24.3 e B.
 
 - **D-180 — Metadados e descoberta de arte (FEAT-37).** Persistir o apelido no catálogo de assets em arquivo, com leitura legada como `null`. Reutilizar a leitura de referências do editor usada por `ContentAssetUsage` para incluir publicadas e rascunhos, consultando o estado atual. Manter `AssetFile` da FEAT-35 e preservar metadados na deduplicação por hash.
 - **D-181 — Avaliação e gravação do lote (FEAT-37).** Reutilizar a validação de cartas e de `CollectionExport` v1/v2, separando avaliação de efeitos de escrita. Usar a mesma avaliação nas duas rotas, com estado simulado na prévia e confirmação individual na gravação. Coordenar com as demais mutações do editor e dos assets para que validação e escrita da unidade usem o mesmo estado; as filas internas de `FileContentStore` e `FileAssetCatalog`, isoladamente, protegem apenas suas escritas. Na falha recuperável, restaurar os efeitos da unidade antes de avaliar a seguinte. Preservar o import avulso e seus modos vigentes.
+- **D-182 — Recusa de `whileSourceActive` em habilidades (2026-12-07).** (a) A recusa entra na regra de conteúdo do domínio que já valida habilidades (`effect-rules`/`catalog-integrity`), reaproveitando o motivo `unknownEffectKind`; nenhum código de erro nem mensagem novos. (b) `COMBAT_DURATIONS` segue com `whileSourceActive`, porque também serve aos passivos; a exclusão vale só no contexto de habilidade. (c) Sem migração: `content/base/` e `test/fixtures/content/` não têm habilidade com essa duração; a tarefa confere ainda as cartas publicadas e os rascunhos do banco do laboratório e relata o que achar, sem alterar dados. (d) A execução não muda (devlog 184): a duração nunca chegava a criar status.
 
 ## 4. Tarefas
 
@@ -906,6 +909,7 @@ Contrato necessário (seção FEAT-11, a propor pelo backend com `/contrato FEAT
 - [x] **T-48 — Desfechos e retorno à vez (REQ-122).** Verificar fuga, ataque livre, limite em Sem fuga, última derrota inimiga, recompensa com inventário cheio, Reflexão fatal e jogador caído após recarga. Concluída no devlog 057.
 - [x] **T-49 — Save, HTTP e validação (REQ-123).** Persistir e projetar o combate e integrar D-110 à gravação. Preparar restaurações determinísticas e entregar ao autor os testes e cenários HTTP. Validação BE registrada no devlog 058. O fechamento da FEAT aguarda retorno da integração.
 - [x] **T-161 — Fim do combate remove as durações por ataque e dano (REQ-225).** Incluir `untilAttackMade`, `untilAttackMissed` e `untilDamageTaken` na remoção de `combatStatusesAfterEnd`. Testes de domínio em combate solo no molde do devlog 175: vitória remove nas três durações; o consumo com o combate aberto continua; derrota e fuga também removem, inclusive `untilAttackMade` não consumido. Sem mudança de contrato (v1.67) nem de formato salvo.
+- [ ] **T-162 — Recusar `whileSourceActive` em habilidades (REQ-226, D-182).** Testes de domínio da validação: efeito de habilidade de arma, duração de habilidade Contínua e efeito de habilidade de inimigo recusados com o caminho; passivo da carta aceito. E2e (Supertest) no editor: criar, editar, publicar e importar a arma recusados com `400 CONTENT_INVALID` e o caminho; lote com a arma e uma carta válida, na prévia e na gravação, só a arma `rejected`. Conferir conteúdo e rascunhos existentes. Registrar o formato exato dos caminhos no contrato com `/contrato` ao marcar `implementado (BE)`. Sem formato salvo novo.
 
 ### FEAT-14 — Nocaute, spawn e respawn
 
@@ -1224,3 +1228,4 @@ Contrato `acordado` no CONTRATO v1.46.
 | 1.56 | 2026-12-06 | T-87 concluída: FEAT-33 `validado` nos dois lados desde o CONTRATO v1.04 (2026-11-26); a tarefa ficara `[ ]`. Sem mudança de contrato. |
 | 1.57 | 2026-12-06 | T-80 concluída: FEAT-18 `validado` nos dois lados desde o CONTRATO v0.94 (2026-11-25); a tarefa ficara `[ ]`. Sem mudança de contrato. |
 | 1.58 | 2026-12-07 | README B.25 (§20.2 item 1): o nocaute com respawn em outra zona encerra também `untilLeaveZone` (REQ-194, T-192 do FE). Sem mudança de contrato. |
+| 1.59 | 2026-12-07 | CONTRATO v1.69 (aditivo FEAT-11 / FEAT-37): REQ-226, D-182 e T-162. `whileSourceActive` recusada em efeitos de habilidade e na duração de habilidade Contínua (jogador e inimigo). |
