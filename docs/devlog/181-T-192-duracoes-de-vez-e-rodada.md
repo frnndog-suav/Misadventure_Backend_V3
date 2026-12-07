@@ -16,7 +16,7 @@ Só testes, em `src/domain/campaign/application/use-cases/take-party-action/rand
 6. (5) A derrota solo remove as cinco durações (ver ponto 3 abaixo).
 
 ## Respostas aos pontos do FE
-1. **A vez e a rodada do uso contam.** O comportamento é do código (`statusAfterTurn` desconta no fim de cada vez e de cada rodada, inclusive a do uso). Nenhum registro diz que isso foi feito de propósito: README §13.4, Apêndice B, spec e contrato não tratam um efeito criado no meio da vez. É a mesma situação de `forCombats` (devlog 179), em que o autor decidiu «contando este». **Decisão do autor pendente** («contando esta» no texto do modal, ou mudar o código).
+1. **A vez e a rodada do uso contam.** O comportamento é do código (`statusAfterTurn` desconta no fim de cada vez e de cada rodada, inclusive a do uso). Nenhum registro diz que isso foi feito de propósito: README §13.4, Apêndice B, spec e contrato não tratam um efeito criado no meio da vez. É a mesma situação de `forCombats` (devlog 179), em que o autor decidiu «contando este». **Decisão do autor (2026-12-07): manter.** O texto do modal diz «contando esta» (vez) e «contando esta rodada».
 2. **Em solo, a rodada avança a cada `endTurn`.** `advanceTurn` calcula a próxima posição em `turnOrder`; com um membro, ela volta a 0 e `round` sobe 1. Por isso, em solo, `untilEndOfTurn`, `untilStartOfNextTurn` e `untilEndOfRound` saem no mesmo `endTurn`, e `forOwnTurns` e `forRounds` se comportam igual.
 3. **Derrota.** O fim do combate não toca nessas durações. Mas o nocaute solo (`respawn`) encerra a vez e passa mais `soloKnockoutWaitRounds` rodadas (padrão 1). São duas viradas de vez já no `endCombatTurn` da derrota (`turn.round` + 2), e as cinco durações saem ali, inclusive `forOwnTurns` 2 e `forRounds` 2. Com `soloKnockoutWaitRounds` 0, `forOwnTurns`/`forRounds` 2 ficariam com `remaining` 1 (não testado).
 4. **Exposição.** `members[].player.statuses` expõe o status com `remaining` (2 → 1; nulo nas demais) entre o fim do combate e o `endTurn`, e `effectiveModifiers` fora do combate inclui o bônus (casos 2 e 5).
@@ -26,7 +26,7 @@ Só testes, em `src/domain/campaign/application/use-cases/take-party-action/rand
 - `tsc --noEmit`, ESLint e Prettier no arquivo: OK. Sem HTTP nem Docker.
 
 ## Ponte com o frontend
-As cinco durações têm evidência de execução em combate solo. Falta a decisão do autor sobre o ponto 1 antes do texto do modal. Em solo, a validação real não distingue `untilEndOfTurn`, `untilStartOfNextTurn` e `untilEndOfRound`.
+As cinco durações têm evidência de execução em combate solo. Liberadas para o modal, com «contando esta» em `forOwnTurns` e `forRounds`. Commit dos testes: `524b159`. Em solo, a validação real não distingue `untilEndOfTurn`, `untilStartOfNextTurn` e `untilEndOfRound`.
 
 ## Commit sugerido
 `test/prove turn and round ability durations (t-192)`
