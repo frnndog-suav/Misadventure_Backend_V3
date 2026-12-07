@@ -12,6 +12,7 @@ import {
 } from '@/domain/catalog/enterprise/value-objects/card'
 import type { TDuration } from '@/domain/catalog/enterprise/value-objects/effect'
 import { effectiveModifiers } from '../../../enterprise/effective-modifiers'
+import { abilityEffectDuration } from '../../../enterprise/combat/abilities'
 import { GAME_CONFIG_DEFAULTS } from '@/domain/lab/enterprise/value-objects/game-config/defaults'
 import { availableActions } from '../../../enterprise/available-actions'
 import type { TAutomaticTurnEvent } from '../../../enterprise/ai-turn/public-events'
@@ -1669,6 +1670,167 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
           )
         }
       )
+    })
+
+    describe('enquanto a habilidade ou a fonte estiver ativa (whileAbilityActive, whileSourceActive)', () => {
+      const WEAPON = 'fixture.blade-of-dusk'
+      const own = { kind: 'whileAbilityActive', cardId: WEAPON } as const
+      const continuous = executableAbility({
+        id: 'fixture.continuous',
+        form: 'continuous',
+        duration: { kind: 'forOwnCombatTurns', turns: 2 },
+      })
+      const keep = { enemy: { accuracy: 0 } }
+      const activate = (game: ReturnType<typeof arena>) =>
+        game.game.accept({
+          type: 'useAbility',
+          ...game.turn(),
+          abilityId: continuous.id,
+          equipmentSlot: 'weapon',
+        })
+
+      it('REQ-194: whileAbilityActive dentro da própria contínua — a duração da habilidade substitui a do efeito', async () => {
+        const game = arena(500, 'attack', own, keep)
+        const ability = {
+          ...game.ability,
+          form: 'continuous' as const,
+          duration: { kind: 'forOwnCombatTurns', turns: 2 } as const,
+        }
+        const effect = abilityEffectDuration(ability, ability.effects[0])
+        expect(effect.duration).toEqual({ kind: 'forOwnCombatTurns', turns: 2 })
+      })
+
+      it('REQ-194: whileAbilityActive (a própria arma) — vale enquanto a contínua da arma está ativa e sai na troca de turno em que ela termina', async () => {
+        const game = arena(500, 'attack', own, {
+          ...keep,
+          extraAbilities: [continuous],
+        })
+        await game.game.reveal()
+        const base = game.value()!
+        await activate(game)
+        await game.use()
+        expect(game.statuses()).toEqual([
+          expect.objectContaining({
+            mark: 'buff',
+            duration: own,
+            remaining: null,
+          }),
+        ])
+        expect(game.value()).toBe(base + 2)
+        await game.game.accept({ type: 'endCombatTurn', ...game.turn() })
+        expect(game.statuses()).toEqual([
+          expect.objectContaining({ duration: own }),
+        ])
+        expect(game.value()).toBe(base + 2)
+        await game.game.accept({ type: 'endCombatTurn', ...game.turn() })
+        expect(game.game.party().combat).not.toBeNull()
+        expect(game.statuses()).toEqual([])
+        expect(game.value()).toBe(base)
+      })
+
+      it('REQ-194: whileAbilityActive sem contínua ativa da carta — o status sai na primeira troca de turno', async () => {
+        const game = arena(500, 'attack', own, keep)
+        await game.game.reveal()
+        const base = game.value()!
+        await game.use()
+        expect(game.statuses()).toEqual([
+          expect.objectContaining({ duration: own }),
+        ])
+        expect(game.value()).toBe(base + 2)
+        await game.game.accept({ type: 'endCombatTurn', ...game.turn() })
+        expect(game.game.party().combat).not.toBeNull()
+        expect(game.statuses()).toEqual([])
+        expect(game.value()).toBe(base)
+      })
+
+      it('REQ-194: whileAbilityActive com carta não equipada — o status sai na primeira troca de turno', async () => {
+        const other = {
+          kind: 'whileAbilityActive',
+          cardId: 'fixture.other',
+        } as const
+        const game = arena(500, 'attack', other, {
+          ...keep,
+          extraAbilities: [continuous],
+        })
+        await game.game.reveal()
+        await activate(game)
+        await game.use()
+        expect(game.statuses()).toEqual([
+          expect.objectContaining({ duration: other }),
+        ])
+        await game.game.accept({ type: 'endCombatTurn', ...game.turn() })
+        expect(game.statuses()).toEqual([])
+      })
+
+      it('REQ-194: whileAbilityActive — vitória, fuga, limite de ciclos e derrota removem o status', async () => {
+        const victory = arena(1, 'attack', own, {
+          enemy: { evasion: 0, reflection: 0 },
+          extraAbilities: [continuous],
+        })
+        await victory.game.reveal()
+        const outsideBase = victory.outside()
+        await activate(victory)
+        await victory.use()
+        await victory.attack()
+        expect(victory.game.party().lastCombatResult).toMatchObject({
+          resolution: 'victory',
+        })
+        expect(victory.statuses()).toEqual([])
+        expect(victory.outside()).toBe(outsideBase)
+
+        const escape = arena(500, 'attack', own, {
+          ...keep,
+          extraAbilities: [continuous],
+          card: { noEscape: false, escapeThreshold: 0 },
+          peak: 10,
+        })
+        await escape.game.reveal()
+        await activate(escape)
+        await escape.use()
+        await escape.game.accept({ type: 'escapeCombat', ...escape.turn() })
+        expect(escape.game.party().lastCombatResult).toMatchObject({
+          cause: 'escapeSucceeded',
+        })
+        expect(escape.statuses()).toEqual([])
+
+        const limit = arena(500, 'attack', own, {
+          ...keep,
+          extraAbilities: [continuous],
+          maxCombatCycles: 1,
+        })
+        await limit.game.reveal()
+        await activate(limit)
+        await limit.use()
+        await limit.game.accept({ type: 'endCombatTurn', ...limit.turn() })
+        expect(limit.game.party().lastCombatResult).toMatchObject({
+          cause: 'cycleLimit',
+        })
+        expect(limit.statuses()).toEqual([])
+
+        const defeat = arena(500, 'attack', own, {
+          enemy: { attack: 50, accuracy: 100 },
+          player: { defense: 0, evasion: 0 },
+          health: 1,
+          extraAbilities: [continuous],
+        })
+        await defeat.game.reveal()
+        await activate(defeat)
+        await defeat.use()
+        await defeat.game.accept({ type: 'endCombatTurn', ...defeat.turn() })
+        expect(defeat.game.party().lastCombatResult).toMatchObject({
+          resolution: 'defeat',
+        })
+        expect(defeat.statuses()).toEqual([])
+      })
+
+      it('REQ-194: whileSourceActive num efeito de habilidade — nenhum status é criado e o modificador não muda', async () => {
+        const game = arena(500, 'attack', { kind: 'whileSourceActive' }, keep)
+        await game.game.reveal()
+        const base = game.value()!
+        await game.use()
+        expect(game.statuses()).toEqual([])
+        expect(game.value()).toBe(base)
+      })
     })
   })
 

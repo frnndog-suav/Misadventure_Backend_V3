@@ -212,3 +212,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 181 | T-192 (FE) | [Durações de vez e de rodada em efeito de habilidade](181-T-192-duracoes-de-vez-e-rodada.md) | evidência de domínio |
 | 182 | T-192 (FE) | [Durações de zona e de partida em efeito de habilidade](182-T-192-duracoes-de-zona-e-partida.md) | evidência de domínio |
 | 183 | T-192 (FE) | [Renascer em outra zona conta como sair da zona](183-T-192-renascer-em-outra-zona-sai-da-zona.md) | README B.25 |
+| 184 | T-192 (FE) | [Durações «enquanto a habilidade ou a fonte estiver ativa»](184-T-192-enquanto-habilidade-ou-fonte-ativa.md) | REQ-194 |
