@@ -1,4 +1,5 @@
 import {
+  AI_SIMULATION_LIMITS,
   BLACKSMITH_LIMITS,
   MOUNT_LIMITS,
   COMBAT_NUMERIC_LIMITS,
@@ -18,6 +19,7 @@ export function removePostV6Config(config: Record<string, unknown>): void {
     ...BLACKSMITH_LIMITS,
     ...MOUNT_LIMITS,
     ...COMPLETION_PEAK_LIMITS,
+    ...AI_SIMULATION_LIMITS,
   }))
     delete config[key]
   delete config.enemyAbilityPriorities

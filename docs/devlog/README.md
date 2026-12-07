@@ -204,4 +204,5 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 173 | T-192 (FE) | [forOwnCombatTurns em todos os modificadores](173-T-192-forowncombatturns-todos-modificadores.md) | evidência de domínio |
 | 174 | T-192 (FE) | [forCombatCycles e untilOwnCombatTurnEnd em efeito de habilidade](174-T-192-duracoes-ciclos-e-fim-da-vez.md) | evidência de domínio |
 | 175 | T-192 (FE) | [untilAttackMade, untilAttackMissed e untilDamageTaken em efeito de habilidade](175-T-192-duracoes-por-ataque.md) | evidência de domínio; vitória não remove duas durações |
-| 176 | T-161 | [Fim do combate remove as durações por ataque e dano](176-T-161-fim-do-combate-remove-duracoes-por-ataque.md) | aguardando revisão |
+| 176 | T-161 | [Fim do combate remove as durações por ataque e dano](176-T-161-fim-do-combate-remove-duracoes-por-ataque.md) | concluída |
+| 177 | etapa | [Correção das 17 falhas de teste preexistentes](177-falhas-preexistentes-mapper-e-vez.md) | aguardando revisão |

@@ -170,7 +170,11 @@ export class TakePartyActionUseCase {
       )
     ) {
       return left(new ActionNotAllowedError('combatDecisionExpired'))
-    } else if (!party.turn.memberId.equals(party.hostMemberId)) {
+    } else if (
+      party.members.some(
+        ({ id, kind }) => id.equals(party.turn.memberId) && kind === 'aiHelper'
+      )
+    ) {
       const stale = 'turnId' in action || action.type === 'resolveReward'
       return left(
         new ActionNotAllowedError(
