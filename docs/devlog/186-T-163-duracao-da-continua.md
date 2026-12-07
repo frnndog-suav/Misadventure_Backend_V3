@@ -23,3 +23,6 @@ Guarda, tipos, formatação e eslint dos arquivos alterados OK; 532 testes do ca
 
 ## Commit sugerido
 `feat/restrict continuous ability duration (t-163)`
+
+## Fechamento (2026-12-07)
+O frontend validou o aditivo contra a API real (devlog FE 275): 11 conferências HTTP, com caminhos e mensagens exatos. O CONTRATO v1.75 foi copiado do frontend, com a seção marcada `validado`. `CONTRACT_VERSION` do `/health` passou de 1.74 para 1.75, com o e2e de health ajustado e verde.
