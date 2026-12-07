@@ -201,3 +201,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 170 | T-194 (FE) | [Restrições de pagamento no backend](170-T-194-restricoes-de-pagamento.md) | validado |
 | 171 | T-192 (FE) | [Revisão dos efeitos embutidos](171-T-192-revisao-efeitos-embutidos.md) | aditivo de durações validado |
 | 172 | T-192 (FE) | [Duração forOwnCombatTurns em efeito de habilidade](172-T-192-duracao-forowncombatturns.md) | evidência de domínio |
+| 173 | T-192 (FE) | [forOwnCombatTurns em todos os modificadores](173-T-192-forowncombatturns-todos-modificadores.md) | evidência de domínio |

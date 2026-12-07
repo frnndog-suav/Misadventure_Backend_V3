@@ -2,11 +2,13 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { UniqueEntityID } from '@/core/entities/unique-entity-id'
 import { SeededRng, type RngState } from '@/core/rng/seeded-rng'
-import type {
-  TCard,
-  TExecutableAbility,
-  TRandomEventRequirement,
-  TZoneQuestCard,
+import {
+  MODIFIERS,
+  type TCard,
+  type TExecutableAbility,
+  type TModifier,
+  type TRandomEventRequirement,
+  type TZoneQuestCard,
 } from '@/domain/catalog/enterprise/value-objects/card'
 import { GAME_CONFIG_DEFAULTS } from '@/domain/lab/enterprise/value-objects/game-config/defaults'
 import { availableActions } from '../../../enterprise/available-actions'
@@ -294,25 +296,21 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
   )
 
   describe('REQ-194: efeito de habilidade com forOwnCombatTurns', () => {
-    const ability = executableAbility({
-      effects: [
-        makeEffect({
-          text: 'Ataque +2 por 2 turnos de combate.',
-          cost: [],
-          activation: [
-            {
-              kind: 'modifierFlat',
-              changes: [{ modifier: 'attack', amount: 2 }],
-            },
-          ],
-          duration: { kind: 'forOwnCombatTurns', turns: 2 },
-          mark: 'buff',
-        }),
-      ],
-    })
-    const weapon = makeEquipmentCard({ abilities: [ability], modifiers: [] })
-
-    function arena(enemyHealth: number) {
+    function arena(enemyHealth: number, modifier: TModifier = 'attack') {
+      const ability = executableAbility({
+        effects: [
+          makeEffect({
+            text: `${modifier} +2 por 2 turnos de combate.`,
+            cost: [],
+            activation: [
+              { kind: 'modifierFlat', changes: [{ modifier, amount: 2 }] },
+            ],
+            duration: { kind: 'forOwnCombatTurns', turns: 2 },
+            mark: 'buff',
+          }),
+        ],
+      })
+      const weapon = makeEquipmentCard({ abilities: [ability], modifiers: [] })
       const enemy = makeEnemy({ count: 1, health: enemyHealth })
       const player = makePlayerState()
       const game = setup({
@@ -340,48 +338,51 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
         },
       })
       const cards = new Map(game.catalog.cards.map((card) => [card.id, card]))
-      const attack = () => game.party().combatPlayerModifiers(cards)?.attack
+      const value = () => game.party().combatPlayerModifiers(cards)?.[modifier]
       const turn = () => {
         const battle = game.party().combat!
         return { combatId: battle.id, turnId: battle.turn.id }
       }
       const statuses = () =>
         game.playerState().statuses.filter((s) => s.sourceCardId === weapon.id)
-      return { game, attack, turn, statuses }
+      return { game, ability, value, turn, statuses }
     }
 
-    it('REQ-194: cria o status com marca e remaining 2, soma +2 em dois turnos próprios e expira no fim do segundo', async () => {
-      const { game, attack, turn, statuses } = arena(500)
-      await game.reveal()
-      const base = attack()!
-      await game.accept({
-        type: 'useAbility',
-        ...turn(),
-        abilityId: ability.id,
-        equipmentSlot: 'weapon',
-      })
-      expect(statuses()).toEqual([
-        expect.objectContaining({
-          mark: 'buff',
-          duration: { kind: 'forOwnCombatTurns', turns: 2 },
-          remaining: 2,
-        }),
-      ])
-      expect(attack()).toBe(base + 2)
+    it.each(MODIFIERS)(
+      'REQ-194: %s — cria o status com marca e remaining 2, soma +2 em dois turnos próprios e expira no fim do segundo',
+      async (modifier) => {
+        const { game, ability, value, turn, statuses } = arena(500, modifier)
+        await game.reveal()
+        const base = value()!
+        await game.accept({
+          type: 'useAbility',
+          ...turn(),
+          abilityId: ability.id,
+          equipmentSlot: 'weapon',
+        })
+        expect(statuses()).toEqual([
+          expect.objectContaining({
+            mark: 'buff',
+            duration: { kind: 'forOwnCombatTurns', turns: 2 },
+            remaining: 2,
+          }),
+        ])
+        expect(value()).toBe(base + 2)
 
-      await game.accept({ type: 'endCombatTurn', ...turn() })
-      expect(game.party().combat).not.toBeNull()
-      expect(statuses()).toEqual([expect.objectContaining({ remaining: 1 })])
-      expect(attack()).toBe(base + 2)
+        await game.accept({ type: 'endCombatTurn', ...turn() })
+        expect(game.party().combat).not.toBeNull()
+        expect(statuses()).toEqual([expect.objectContaining({ remaining: 1 })])
+        expect(value()).toBe(base + 2)
 
-      await game.accept({ type: 'endCombatTurn', ...turn() })
-      expect(game.party().combat).not.toBeNull()
-      expect(statuses()).toEqual([])
-      expect(attack()).toBe(base)
-    })
+        await game.accept({ type: 'endCombatTurn', ...turn() })
+        expect(game.party().combat).not.toBeNull()
+        expect(statuses()).toEqual([])
+        expect(value()).toBe(base)
+      }
+    )
 
     it('REQ-194: o status some no fim do combate encerrado antes da expiração', async () => {
-      const { game, turn, statuses } = arena(1)
+      const { game, ability, turn, statuses } = arena(1)
       await game.reveal()
       const enemyId = game.party().combat!.enemies[0].id
       await game.accept({
