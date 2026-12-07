@@ -21,7 +21,7 @@ Só testes, em `src/domain/campaign/application/use-cases/take-party-action/rand
 1. **Segundo uso:** os dois servem. Outra habilidade no mesmo turno ou a mesma no turno seguinte (recarga 0) consomem. `statusesAfterAbility` roda antes dos efeitos do uso, então o uso que cria o status não o consome.
 2. **Elemento diferente:** mantém (provado com sem elemento e Água).
 3. **`changeNextAbilityElement`:** fora do escopo, sem teste novo.
-4. **Fim do combate:** `combatStatusesAfterEnd` não cita as duas durações; elas **atravessam** o fim do combate por vitória, fuga, derrota e limite de ciclos, sem mudar `remaining`, e continuam valendo fora do combate e no combate seguinte até o consumo. **Não há decisão registrada** sobre isso (README §13.4, Apêndice B, spec e contrato). Diferente de `untilAttackMissed`/`untilDamageTaken` (B.24), o texto do README («até usar uma habilidade», «próximas N habilidades») não amarra a duração ao combate. Decisão pendente do autor: manter ou encerrar no fim do combate.
+4. **Fim do combate:** `combatStatusesAfterEnd` não cita as duas durações; elas **atravessam** o fim do combate por vitória, fuga, derrota e limite de ciclos, sem mudar `remaining`, e continuam valendo fora do combate e no combate seguinte até o consumo. **Não há decisão registrada** sobre isso (README §13.4, Apêndice B, spec e contrato). Diferente de `untilAttackMissed`/`untilDamageTaken` (B.24), o texto do README («até usar uma habilidade», «próximas N habilidades») não amarra a duração ao combate. **Decisão do autor (2026-12-07): manter.** As duas durações atravessam o fim do combate até serem consumidas.
 5. **Exposição:** `members[].player.statuses` traz o status com `remaining` (2 → 1 em `forAbilitiesUsed`; nulo em `untilAbilityUsed`) e `effectiveModifiers` fora do combate inclui o bônus (caso 6). Em Preparar, o consumo fora do combate (`statusesAfterAbility` na linha 3650 de `party/index.ts`) não foi testado aqui.
 
 ## Verificação
@@ -29,7 +29,7 @@ Só testes, em `src/domain/campaign/application/use-cases/take-party-action/rand
 - Guarda do domínio, `npm run typecheck`, ESLint e Prettier no arquivo: OK. Sem HTTP nem Docker.
 
 ## Ponte com o frontend
-As duas durações têm evidência de execução em combate solo. Falta só a decisão do autor sobre o fim do combate, que muda o texto do modal.
+As duas durações têm evidência de execução em combate solo. Liberadas para o modal; o texto não deve dizer que terminam com o combate. Commit dos testes: `78a8459`.
 
 ## Commit sugerido
 `test/prove ability use durations (t-192)`
