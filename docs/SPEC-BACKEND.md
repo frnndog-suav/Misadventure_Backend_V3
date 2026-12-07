@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.55 · **Data:** 2026-12-06
+> **Versão da spec:** 1.56 · **Data:** 2026-12-06
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -964,7 +964,7 @@ Contrato necessário (seção FEAT-11, a propor pelo backend com `/contrato FEAT
 
 ### FEAT-33 — Coleções estendidas e reprint
 
-- [ ] **T-87 — Implementação e campanhas para a T-99 (REQ-173 a REQ-177).** Entregar catálogo, editor, vigência persistida, mercado e compatibilidade. Preparar e verificar os seis cenários do CONTRATO v1.02. Entregar URL ativa, IDs, raridades, slots e resultados esperados e observados, incluindo a comparação de pool, estoques e RNG na recusa atômica.
+- [x] **T-87 — Implementação e campanhas para a T-99 (REQ-173 a REQ-177).** Entregar catálogo, editor, vigência persistida, mercado e compatibilidade. Preparar e verificar os seis cenários do CONTRATO v1.02. Entregar URL ativa, IDs, raridades, slots e resultados esperados e observados, incluindo a comparação de pool, estoques e RNG na recusa atômica. Concluída no devlog 104; FEAT-33 `validado` no CONTRATO v1.04 (devlog 105).
 
 ### FEAT-20 — Ajudantes de IA na campanha
 
@@ -1221,3 +1221,4 @@ Contrato `acordado` no CONTRATO v1.46.
 | 1.53 | 2026-12-04 | Critérios do aditivo FEAT-11 / FEAT-37 incorporados conforme CONTRATO v1.61 (REQ-195 e T-194 do frontend). |
 | 1.54 | 2026-12-06 | README B.24 (§17.2 item 6): REQ-225 e T-161. O fim do combate remove `untilAttackMade`, `untilAttackMissed` e `untilDamageTaken`. Sem mudança de contrato. |
 | 1.55 | 2026-12-06 | T-125 concluída: FEAT-24 `validado` nos dois lados desde o CONTRATO v1.33 (2026-11-30); a tarefa ficara `[ ]` à espera da confirmação. Sem mudança de contrato. |
+| 1.56 | 2026-12-06 | T-87 concluída: FEAT-33 `validado` nos dois lados desde o CONTRATO v1.04 (2026-11-26); a tarefa ficara `[ ]`. Sem mudança de contrato. |
