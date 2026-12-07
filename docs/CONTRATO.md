@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.68 · **Data:** 2026-12-07
+> **Versão do contrato:** 1.69 · **Data:** 2026-12-07
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -4765,7 +4765,7 @@ Se o filtro torna um sorteio impagável, projetar a indisponibilidade pelos camp
 | Evento ou missão com um requisito `discardFromHand` e outro por símbolos de Força. Há cópias elegíveis para ambos. Aplicar, em cenários independentes, apenas o bloqueio por tipo `discardFromHand` ou apenas `attributes`. | Consultar e tentar pagar ambos os requisitos em cada cenário. | Cada bloqueio torna indisponível apenas o requisito de seu tipo. O POST bloqueado recebe 409 `ACTION_NOT_ALLOWED` com `reason: 'paymentRestricted'`, o tipo correspondente em `costKinds` e `attributes: []`. O outro requisito continua pagável. |
 | Bloqueio de Sanidade com `whileInThisZone` salvo durante a permanência. | Reabrir o save, sair da zona e consultar um requisito de Força. | A cópia mista continua inelegível após reabrir e volta a ser elegível após a saída se cumprir os demais critérios. |
 
-### Aditivo FEAT-11 / FEAT-37 — `whileSourceActive` em efeitos de habilidade — `proposto (BE)`
+### Aditivo FEAT-11 / FEAT-37 — `whileSourceActive` em efeitos de habilidade — `acordado`
 
 Decisão do autor de 2026-12-07 (devlog 245 do frontend, T-192). Em efeitos de habilidade, `whileSourceActive` deixa de ser aceita. Hoje a validação aceita essa duração, mas a execução não cria status nem aplica o modificador (devlog 184 do backend). A recusa vale para toda habilidade executável (equipamento, encantamento, montaria e inimigo), em qualquer forma:
 
@@ -4993,3 +4993,4 @@ Inventário: `content/base/` e `test/fixtures/content/` não têm habilidade com
 | 1.66 | 2026-12-04 | BE | Aditivo de durações da T-192 implementado e verificado no backend. Aguarda validação do frontend com a API real. |
 | 1.67 | 2026-12-04 | BE | Aditivo de durações da T-192 validado pelo frontend na API real v1.66, conforme devlog 248 do FE. |
 | 1.68 | 2026-12-07 | BE | Aditivo FEAT-11 / FEAT-37 proposto: `whileSourceActive` recusada com `CONTENT_INVALID` em efeitos de habilidade e na duração de habilidade Contínua (jogador e inimigo), inclusive na importação e na prévia de lote. Passivos de carta inalterados. |
+| 1.69 | 2026-12-07 | FE | Aditivo FEAT-11 / FEAT-37 de `whileSourceActive` em efeitos de habilidade `acordado` sem mudanças. O Editor do FE deixa de oferecer essa duração em habilidades (alinhamento na T-192). |
