@@ -304,6 +304,10 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
       tune: {
         enemy?: Partial<TPlayerState['modifiers']>
         player?: Partial<TPlayerState['modifiers']>
+        health?: number
+        peak?: number
+        card?: { noEscape?: boolean; escapeThreshold?: number }
+        maxCombatCycles?: number
       } = {}
     ) {
       const ability = executableAbility({
@@ -328,6 +332,7 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
           goodOutcome: emptyOutcome,
           badOutcome: emptyOutcome,
           noEscape: true,
+          ...tune.card,
           enemies: [
             {
               ...enemy,
@@ -343,10 +348,17 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
         }),
         additionalCards: [weapon],
         player: {
-          peak: 0,
+          peak: tune.peak ?? 0,
           equipment: { ...player.equipment, weapon: weapon.id },
           modifiers: { ...player.modifiers, ...tune.player },
+          ...(tune.health !== undefined && { health: tune.health }),
         },
+        ...(tune.maxCombatCycles !== undefined && {
+          rewardConfig: {
+            ...GAME_CONFIG_DEFAULTS,
+            maxCombatCycles: tune.maxCombatCycles,
+          },
+        }),
       })
       const cards = new Map(game.catalog.cards.map((card) => [card.id, card]))
       const value = () => game.party().combatPlayerModifiers(cards)?.[modifier]
@@ -630,6 +642,93 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
         expect(statuses()).toEqual([expect.objectContaining({ duration })])
         await attack()
         expect(game.party().combat).toBeNull()
+        expect(statuses()).toEqual([])
+      }
+    )
+
+    const byAttackAndDamage = [
+      { kind: 'untilAttackMade' },
+      { kind: 'untilAttackMissed' },
+      { kind: 'untilDamageTaken' },
+    ] as const
+
+    it.each(byAttackAndDamage)(
+      'REQ-225: $kind — a vitória remove o status',
+      async (duration) => {
+        const { game, statuses, use, attack } = arena(
+          1,
+          'attack',
+          duration,
+          sure
+        )
+        await game.reveal()
+        await use()
+        expect(statuses()).toEqual([expect.objectContaining({ duration })])
+        await attack()
+        expect(game.party().combat).toBeNull()
+        expect(game.party().lastCombatResult).toMatchObject({
+          resolution: 'victory',
+        })
+        expect(statuses()).toEqual([])
+      }
+    )
+
+    it.each(byAttackAndDamage)(
+      'REQ-225: $kind — a derrota remove o status, sem ataque feito',
+      async (duration) => {
+        const { game, statuses, use, turn } = arena(500, 'attack', duration, {
+          enemy: { attack: 50, accuracy: 100 },
+          player: { defense: 0, evasion: 0 },
+          health: 1,
+        })
+        await game.reveal()
+        await use()
+        expect(statuses()).toEqual([expect.objectContaining({ duration })])
+        await game.accept({ type: 'endCombatTurn', ...turn() })
+        expect(game.party().combat).toBeNull()
+        expect(game.party().lastCombatResult).toMatchObject({
+          resolution: 'defeat',
+        })
+        expect(statuses()).toEqual([])
+      }
+    )
+
+    it.each(byAttackAndDamage)(
+      'REQ-225: $kind — a fuga remove o status, sem ataque feito',
+      async (duration) => {
+        const { game, statuses, use, turn } = arena(500, 'attack', duration, {
+          card: { noEscape: false, escapeThreshold: 0 },
+          peak: 10,
+        })
+        await game.reveal()
+        await use()
+        expect(statuses()).toEqual([expect.objectContaining({ duration })])
+        await game.accept({ type: 'escapeCombat', ...turn() })
+        expect(game.party().combat).toBeNull()
+        expect(game.party().lastCombatResult).toMatchObject({
+          resolution: 'escaped',
+          cause: 'escapeSucceeded',
+        })
+        expect(statuses()).toEqual([])
+      }
+    )
+
+    it.each(byAttackAndDamage)(
+      'REQ-225: $kind — o limite de ciclos remove o status',
+      async (duration) => {
+        const { game, statuses, use, turn } = arena(500, 'attack', duration, {
+          enemy: { accuracy: 0 },
+          maxCombatCycles: 1,
+        })
+        await game.reveal()
+        await use()
+        expect(statuses()).toEqual([expect.objectContaining({ duration })])
+        await game.accept({ type: 'endCombatTurn', ...turn() })
+        expect(game.party().combat).toBeNull()
+        expect(game.party().lastCombatResult).toMatchObject({
+          resolution: 'escaped',
+          cause: 'cycleLimit',
+        })
         expect(statuses()).toEqual([])
       }
     )

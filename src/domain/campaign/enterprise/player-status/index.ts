@@ -130,6 +130,9 @@ export function combatStatusesAfterEnd(
       case 'forCombatCycles':
       case 'untilNextCombatEnd':
       case 'whileAbilityActive':
+      case 'untilAttackMade':
+      case 'untilAttackMissed':
+      case 'untilDamageTaken':
         return []
       case 'untilCombatWon':
         return won ? [] : [status]
