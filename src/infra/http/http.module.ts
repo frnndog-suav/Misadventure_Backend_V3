@@ -4,13 +4,16 @@ import { AvatarCatalog } from '@/domain/catalog/application/repositories/avatar-
 import { CardCatalog } from '@/domain/catalog/application/repositories/card-catalog'
 import { GetCardUseCase } from '@/domain/catalog/application/use-cases/get-card'
 import { AssetCatalog } from '@/domain/catalog/application/repositories/asset-catalog'
+import { PlayerPreferencesRepository } from '@/domain/catalog/application/repositories/player-preferences-repository'
 import { PlayerUploadsRepository } from '@/domain/catalog/application/repositories/player-uploads-repository'
 import { Clock } from '@/core/ports/clock'
 import { IdGenerator } from '@/core/ports/id-generator'
 import { AssetStorage } from '@/core/ports/asset-storage'
 import { ContentHasher } from '@/core/ports/content-hasher'
 import { ListCatalogAvatarsUseCase } from '@/domain/catalog/application/use-cases/list-catalog-avatars'
+import { GetPlayerPreferencesUseCase } from '@/domain/catalog/application/use-cases/get-player-preferences'
 import { ListMapBackgroundsUseCase } from '@/domain/catalog/application/use-cases/list-map-backgrounds'
+import { UpdatePlayerPreferencesUseCase } from '@/domain/catalog/application/use-cases/update-player-preferences'
 import { UploadAssetUseCase } from '@/domain/catalog/application/use-cases/upload-asset'
 import { UploadPlayerImageUseCase } from '@/domain/catalog/application/use-cases/upload-player-image'
 import { ListClassesUseCase } from '@/domain/catalog/application/use-cases/list-classes'
@@ -20,6 +23,8 @@ import { SystemClock } from '../clock/system-clock'
 import { UuidIdGenerator } from '../ids/uuid-id-generator'
 import { CreateMapBackgroundController } from './controllers/create-map-background/index.controller'
 import { CreatePlayerAvatarController } from './controllers/create-player-avatar/index.controller'
+import { GetPlayerPreferencesController } from './controllers/get-player-preferences/index.controller'
+import { UpdatePlayerPreferencesController } from './controllers/update-player-preferences/index.controller'
 import { ListMapBackgroundsController } from './controllers/list-map-backgrounds/index.controller'
 import { GetCardController } from './controllers/get-card/index.controller'
 import { HealthController } from './controllers/health/index.controller'
@@ -40,6 +45,8 @@ import { AllExceptionsFilter } from './errors/all-exceptions-filter'
     CreatePlayerAvatarController,
     CreateMapBackgroundController,
     ListMapBackgroundsController,
+    GetPlayerPreferencesController,
+    UpdatePlayerPreferencesController,
   ],
   providers: [
     { provide: APP_FILTER, useClass: AllExceptionsFilter },
@@ -63,6 +70,22 @@ import { AllExceptionsFilter } from './errors/all-exceptions-filter'
       provide: ListClassesUseCase,
       inject: [CardCatalog],
       useFactory: (catalog: CardCatalog) => new ListClassesUseCase(catalog),
+    },
+    {
+      provide: GetPlayerPreferencesUseCase,
+      inject: [ListMapBackgroundsUseCase, PlayerPreferencesRepository],
+      useFactory: (
+        backgrounds: ListMapBackgroundsUseCase,
+        preferences: PlayerPreferencesRepository
+      ) => new GetPlayerPreferencesUseCase(backgrounds, preferences),
+    },
+    {
+      provide: UpdatePlayerPreferencesUseCase,
+      inject: [ListMapBackgroundsUseCase, PlayerPreferencesRepository],
+      useFactory: (
+        backgrounds: ListMapBackgroundsUseCase,
+        preferences: PlayerPreferencesRepository
+      ) => new UpdatePlayerPreferencesUseCase(backgrounds, preferences),
     },
     { provide: Clock, useClass: SystemClock },
     { provide: IdGenerator, useClass: UuidIdGenerator },

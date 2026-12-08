@@ -30,4 +30,5 @@ export const DOMAIN_ERROR_STATUS: Readonly<Record<string, HttpStatus>> = {
   ASSET_NOT_FOUND: HttpStatus.NOT_FOUND,
   AVATAR_NOT_FOUND: HttpStatus.NOT_FOUND,
   BUILD_INVALID: HttpStatus.BAD_REQUEST,
+  PREFERENCES_INVALID: HttpStatus.BAD_REQUEST,
 }

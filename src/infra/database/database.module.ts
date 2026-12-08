@@ -2,12 +2,14 @@ import { Global, Inject, Module, OnApplicationShutdown } from '@nestjs/common'
 import { drizzle } from 'drizzle-orm/node-postgres'
 import { Pool } from 'pg'
 import { PartiesRepository } from '@/domain/campaign/application/repositories/parties-repository'
+import { PlayerPreferencesRepository } from '@/domain/catalog/application/repositories/player-preferences-repository'
 import { PlayerUploadsRepository } from '@/domain/catalog/application/repositories/player-uploads-repository'
 import { GameConfigRepository } from '@/domain/lab/application/repositories/game-config-repository'
 import { EnvService } from '../env/env.service'
 import { type Database, DRIZZLE, PG_POOL } from './database.tokens'
 import { DrizzleGameConfigRepository } from './drizzle/repositories/drizzle-game-config-repository'
 import { DrizzlePartiesRepository } from './drizzle/repositories/drizzle-parties-repository'
+import { DrizzlePlayerPreferencesRepository } from './drizzle/repositories/drizzle-player-preferences-repository'
 import { DrizzlePlayerUploadsRepository } from './drizzle/repositories/drizzle-player-uploads-repository'
 
 @Global()
@@ -35,6 +37,10 @@ import { DrizzlePlayerUploadsRepository } from './drizzle/repositories/drizzle-p
       provide: PlayerUploadsRepository,
       useClass: DrizzlePlayerUploadsRepository,
     },
+    {
+      provide: PlayerPreferencesRepository,
+      useClass: DrizzlePlayerPreferencesRepository,
+    },
   ],
   exports: [
     DRIZZLE,
@@ -42,6 +48,7 @@ import { DrizzlePlayerUploadsRepository } from './drizzle/repositories/drizzle-p
     PartiesRepository,
     DrizzlePartiesRepository,
     PlayerUploadsRepository,
+    PlayerPreferencesRepository,
   ],
 })
 export class DatabaseModule implements OnApplicationShutdown {

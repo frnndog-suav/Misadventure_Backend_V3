@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.77 · **Data:** 2026-12-07
+> **Versão do contrato:** 1.78 · **Data:** 2026-12-08
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -4820,7 +4820,7 @@ Regras (equipamento, encantamento, montaria e inimigo):
 
 Para o editor: oferecer na Contínua só «Por N turnos seus» e «Por N ciclos de combate», com o número (inteiro ≥ 1); nas outras formas, gravar `duration: null`. Antes de implementar, o backend inventaria cartas, rascunhos e saves com outras durações e avisa se houver migração.
 
-### FEAT-39 — Novo jogo em etapas e personalização do jogador — `acordado`
+### FEAT-39 — Novo jogo em etapas e personalização do jogador — `implementado (BE)`
 
 Origem: revisão do autor de 2026-12-07 (spec FE REQ-209, REQ-212 a REQ-214, D-90; T-209 a T-212). README 4.3, 4.4, 8, 27 e 28.1. Decisões do autor em 2026-12-07: dados de apresentação das classes vêm do backend e são editados no Editor; afinidade em 4 níveis; a build do Novo jogo vai no `POST /parties`; avatares e fundos do mapa enviados pelo jogador ficam no backend e só o dono os usa, conferido a partir da FEAT-25 (até lá, há um único jogador local); a capa da coleção mais recente é o fundo padrão do mapa.
 
@@ -5182,3 +5182,4 @@ Origem: spec FE REQ-217 (revisão do autor de 2026-12-07). Muitas artes por tela
 | 1.75 | 2026-12-07 | FE | Aditivo FEAT-13 / FEAT-37 de duração da habilidade Contínua `validado`: 11 conferências HTTP contra a API real (health 1.74): `forOwnCombatTurns`/`forCombatCycles` aceitas; `immediate` e `untilEndOfRound` (criar e editar) e Contínua de inimigo recusadas com «Variação de efeito desconhecida.»; `null` na Contínua e duração na Direcionada com «O campo é incompatível com a habilidade.»; lote `cards` em prévia e gravação recusa só a unidade afetada (devlog FE 275). Sem mudança de formato. |
 | 1.76 | 2026-12-07 | FE | FEAT-39 (Novo jogo em etapas, dados de apresentação das classes, capa de coleção, build na criação do grupo, avatares e fundos do mapa enviados pelo jogador, preferências) e FEAT-40 (miniaturas de imagens) `proposto (FE)`. Origem: revisão do autor de 2026-12-07 (spec FE v1.83, REQ-209, REQ-212 a REQ-214, REQ-217). |
 | 1.77 | 2026-12-07 | BE | FEAT-39 e FEAT-40 `acordado` com ajustes do BE aprovados pelo autor: 9 atributos (não 10); capa em `CollectionSummary`/`EditorCollection*` e `coverAssetId` em `CollectionInput`/`CollectionPatch` (com `CONTENT_REFERENCED`); coleção mais recente = maior `releaseOrder` publicado; `standardBasics` parcial; `BuildInvalidDetails` e mensagens de `BUILD_INVALID`/`PREFERENCES_INVALID`; cenários de erro novos; glossário §2.22. FEAT-40: miniatura também no import; `sharp` autorizado. |
+| 1.78 | 2026-12-08 | BE | FEAT-39 `implementado (BE)`: classes com apresentação e afinidade, capa da coleção, `build-check` e `build` no `POST /parties`, uploads de avatar e fundo do mapa, `GET`/`PUT /player/preferences` (T-164 a T-169). Sem mudança de tipos ou cenários. FEAT-40 segue `acordado`. |
