@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.69 · **Data:** 2026-12-08
+> **Versão da spec:** 1.70 · **Data:** 2026-12-08
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -1113,7 +1113,7 @@ Contrato `acordado` no CONTRATO v1.77. Ordem: conteúdo, build, jogador, entrega
 ### FEAT-40 — Miniaturas de imagens
 
 - [ ] **T-170 — Miniaturas (REQ-236 a REQ-238, D-188).** Instalar `sharp` (autorizado); porta `ThumbnailGenerator`, adaptador, gravação no upload (laboratório e jogador) e no import v2; `thumbnailUrl`/`coverThumbnailUrl` em todos os presenters; `nginx` servindo `thumbs/`; script `assets:thumbnails`. Unitários com o fake e e2e com o `sharp` real (PNG 848×1264 → WebP com 384 px de altura).
-- [ ] **T-171 — Verificação e entrega para a T-212 do frontend (FEAT-39 e FEAT-40).** Conferir o Dockerfile com `sharp`; rodar os cenários das duas seções contra a API real; preparar dados reproduzíveis (coleção com capa, classe com arte, imagens de teste, saves); marcar as duas FEATs `implementado (BE)` pelo `/contrato`, com URL, `contractVersion` do `GET /health` e resultados. `validado` só com o retorno do frontend.
+- [ ] **T-171 — Verificação e entrega para o frontend (FEAT-40).** Conferir o Dockerfile com `sharp`; rodar o cenário da seção FEAT-40 contra a API real (PNG 848×1264 → `thumbnailUrl` em `image/webp`, ≤ 384 px, `Cache-Control` com `immutable`) e o comando `assets:thumbnails` sobre imagens anteriores; preparar dados reproduzíveis (imagens de teste, assets sem miniatura); marcar a FEAT-40 `implementado (BE)` pelo `/contrato`, com URL, `contractVersion` do `GET /health` e resultados. `validado` só com o retorno do frontend.
 
 ## 8. Histórico
 
@@ -1292,3 +1292,4 @@ Contrato `acordado` no CONTRATO v1.77. Ordem: conteúdo, build, jogador, entrega
 | 1.67 | 2026-12-08 | T-167 concluída: build no `POST /parties` (REQ-232, D-185 d). D-192. T-167 marcada `[x]`. |
 | 1.68 | 2026-12-08 | T-168 concluída: uploads do jogador (REQ-233, REQ-234, D-186). D-193. Migração `player_uploads`. T-168 marcada `[x]`. |
 | 1.69 | 2026-12-08 | T-169 concluída: preferências do jogador (REQ-235, D-186). D-194. Migração `player_preferences`. T-169 marcada `[x]`. |
+| 1.70 | 2026-12-08 | FEAT-40 revista antes de começar: T-171 cobre só a FEAT-40 (a FEAT-39 já foi validada, CONTRATO v1.80). REQ-236 a REQ-238, D-188 e T-170 sem mudança. |
