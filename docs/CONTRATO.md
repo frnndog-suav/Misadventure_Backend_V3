@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.78 · **Data:** 2026-12-08
+> **Versão do contrato:** 1.79 · **Data:** 2026-12-08
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -4931,6 +4931,11 @@ interface BuildInvalidDetails {
     reason: 'invalidBody' | 'required' | 'notArray' | 'invalidItem' | 'notString' | 'notNonNegativeInteger' | 'duplicateCard' | 'unknownKey'
   }[]
 }
+/** v1.79 (BE). `details` de PREFERENCES_INVALID: o corpo tem um só campo, então não há lista. */
+interface PreferencesInvalidDetails {
+  field: "mapBackgroundId"
+  reason: "unknownMapBackground" | "notString"
+}
 // Mensagens: `BUILD_INVALID` "Build inválida."; `PREFERENCES_INVALID` "Preferências inválidas.".
 ```
 
@@ -5183,3 +5188,4 @@ Origem: spec FE REQ-217 (revisão do autor de 2026-12-07). Muitas artes por tela
 | 1.76 | 2026-12-07 | FE | FEAT-39 (Novo jogo em etapas, dados de apresentação das classes, capa de coleção, build na criação do grupo, avatares e fundos do mapa enviados pelo jogador, preferências) e FEAT-40 (miniaturas de imagens) `proposto (FE)`. Origem: revisão do autor de 2026-12-07 (spec FE v1.83, REQ-209, REQ-212 a REQ-214, REQ-217). |
 | 1.77 | 2026-12-07 | BE | FEAT-39 e FEAT-40 `acordado` com ajustes do BE aprovados pelo autor: 9 atributos (não 10); capa em `CollectionSummary`/`EditorCollection*` e `coverAssetId` em `CollectionInput`/`CollectionPatch` (com `CONTENT_REFERENCED`); coleção mais recente = maior `releaseOrder` publicado; `standardBasics` parcial; `BuildInvalidDetails` e mensagens de `BUILD_INVALID`/`PREFERENCES_INVALID`; cenários de erro novos; glossário §2.22. FEAT-40: miniatura também no import; `sharp` autorizado. |
 | 1.78 | 2026-12-08 | BE | FEAT-39 `implementado (BE)`: classes com apresentação e afinidade, capa da coleção, `build-check` e `build` no `POST /parties`, uploads de avatar e fundo do mapa, `GET`/`PUT /player/preferences` (T-164 a T-169). Sem mudança de tipos ou cenários. FEAT-40 segue `acordado`. |
+| 1.79 | 2026-12-08 | BE | FEAT-39: `PreferencesInvalidDetails` = `{ field: "mapBackgroundId", reason }` (formato que o backend já devolve; o frontend apontou que faltava). Sem mudança de código. |
