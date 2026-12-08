@@ -223,3 +223,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 192 | T-169 | [Preferências do jogador](192-T-169-preferencias-do-jogador.md) | REQ-235 |
 | 193 | FEAT-39 | [FEAT-39 validada](193-FEAT-39-validado.md) | — |
 | 194 | T-170 | [Miniaturas](194-T-170-miniaturas.md) | REQ-236, REQ-237, REQ-238 |
+| 195 | T-171 | [Verificação e entrega da FEAT-40](195-T-171-entrega-feat-40.md) | REQ-236, REQ-237, REQ-238 |

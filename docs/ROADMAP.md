@@ -1,6 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
 
-> **Versão:** 1.54 · **Data:** 2026-12-08
+> **Versão:** 1.55 · **Data:** 2026-12-08
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -92,7 +92,7 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | FEAT-37 | Revisão do laboratório e do editor aprovada pelo autor durante a pausa. Backend verificado na T-155 e Editor validado na T-178 contra a API real (CONTRATO v1.53). | 27, II.6 | validado | validado |
 | FEAT-38 | Cartas de atributo: face e detalhe, arte exclusiva no Editor, oferta ilimitada de básicas padrão na build e controle de posse nas demais. T-182 validada contra a API real (CONTRATO v1.58). | 4.3, 4.4, 24.3 | validado | validado |
 | FEAT-39 | Novo jogo em etapas e personalização do jogador: textos e afinidades das classes, capa de coleção, build na criação do grupo, avatares e fundos do mapa enviados pelo jogador, preferências (revisão do autor de 2026-12-07; [CONTRATO v1.80](CONTRATO.md#feat-39--novo-jogo-em-etapas-e-personalização-do-jogador--validado)) | 4.3, 4.4, 8, 27, 28.1 | validado | validado |
-| FEAT-40 | Miniaturas de imagens geradas no upload (revisão do autor de 2026-12-07; CONTRATO v1.77) | 27, II.6 | em andamento | a fazer |
+| FEAT-40 | Miniaturas de imagens geradas no upload (revisão do autor de 2026-12-07; CONTRATO v1.77) | 27, II.6 | em andamento | pronto |
 
 #### Pausa obrigatória para teste do autor
 
@@ -290,3 +290,4 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.52 | 2026-12-07 | FEAT-39 e FEAT-40 `acordado` (CONTRATO v1.77, ajustes do BE aprovados pelo autor; `sharp` autorizado). BE `a fazer` (planejar na SPEC-BACKEND). |
 | 1.53 | 2026-12-08 | FEAT-39 BE `pronto` (`implementado (BE)`, CONTRATO v1.78); falta o frontend validar contra o backend real. |
 | 1.54 | 2026-12-08 | FEAT-39 `validado` (CONTRATO v1.80): cenários contra o backend real. |
+| 1.55 | 2026-12-08 | FEAT-40 BE `pronto` (`implementado (BE)`, CONTRATO v1.81); falta o frontend validar contra o backend real. |

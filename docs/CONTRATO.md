@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.80 · **Data:** 2026-12-08
+> **Versão do contrato:** 1.81 · **Data:** 2026-12-08
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -4958,7 +4958,7 @@ Regras do formato (o frontend não calcula):
 - (v1.77) Sem imagens enviadas, `GET /player/map-backgrounds` → só as capas (`origin: "collectionCover"`); com a fixture sem capa, `[]`.
 - (v1.77) `standardBasics` de `warrior` na fixture traz `strength: "fixture.strength-basic"`, `endurance: "fixture.endurance-basic"` e `dexterity: "fixture.dexterity-basic"`; atributos sem básica padrão publicada ficam de fora.
 
-### FEAT-40 — Miniaturas de imagens — `acordado`
+### FEAT-40 — Miniaturas de imagens — `implementado (BE)`
 
 Origem: spec FE REQ-217 (revisão do autor de 2026-12-07). Muitas artes por tela pesam no navegador; a ampliação precisa da original, as listas não.
 
@@ -5190,3 +5190,4 @@ Origem: spec FE REQ-217 (revisão do autor de 2026-12-07). Muitas artes por tela
 | 1.78 | 2026-12-08 | BE | FEAT-39 `implementado (BE)`: classes com apresentação e afinidade, capa da coleção, `build-check` e `build` no `POST /parties`, uploads de avatar e fundo do mapa, `GET`/`PUT /player/preferences` (T-164 a T-169). Sem mudança de tipos ou cenários. FEAT-40 segue `acordado`. |
 | 1.79 | 2026-12-08 | BE | FEAT-39: `PreferencesInvalidDetails` = `{ field: "mapBackgroundId", reason }` (formato que o backend já devolve; o frontend apontou que faltava). Sem mudança de código. |
 | 1.80 | 2026-12-08 | FE | FEAT-39 `validado`: os cenários da seção passaram com chamadas HTTP contra o backend real (`http://localhost:3333`, health 1.78, conteúdo de `test/prepare-feat-39.cjs`): afinidades e textos das classes e das 4 especializações do warrior, `build-check` (60, `deckTooSmall`, `notStandardBasic` com `fixture.strength-exclusive`, `BUILD_INVALID`, `404` da mage), `POST /parties` com build 60/40 e com avatar enviado, uploads de avatar e fundo (`ASSET_INVALID`), `GET`/`PUT /player/preferences` (capa da `fixture` como padrão, imagem enviada, `PREFERENCES_INVALID`) e `GET /player/map-backgrounds`. Não rodados: upload de 3 MB e o caso sem capas (exige outro conteúdo). Sem mudança de formato. |
+| 1.81 | 2026-12-08 | BE | FEAT-40 `implementado (BE)`: `thumbnailUrl`/`coverThumbnailUrl` em todas as respostas com imagem, miniatura no upload (laboratório e jogador) e no import, `npm run assets:thumbnails` para as imagens anteriores (T-170, T-171). Cenário verificado contra a API real: PNG 848×1264 → `image/webp` 258×384 com `Cache-Control` `immutable`. A URL da miniatura é `PUBLIC_ASSETS_URL/thumbs/<id do asset, com extensão>.webp` (ex.: `…/thumbs/<hash>.png.webp`). Sem mudança de formato. |
