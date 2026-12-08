@@ -18,7 +18,7 @@ export type TExportCollectionUseCaseResponse = Either<
 /**
  * REQ-48: todas as cartas, de todos os status, por id, e as classes da coleção
  * por `playerClass`. REQ-210: formato 2, com os assets citados pelas cartas
- * (D-178 a).
+ * (D-178 a). REQ-230 (D-190): a capa só sai quando existe e entra em `assets`.
  */
 export class ExportCollectionUseCase {
   constructor(
@@ -34,6 +34,17 @@ export class ExportCollectionUseCase {
     if (!collection) return left(new CollectionNotFoundError())
 
     const entries = await this.contentStore.listEditorCards(collectionId)
+    const classes = (await this.contentStore.listEditorClasses())
+      .filter(
+        ({ classDefinition }) => classDefinition.collectionId === collectionId
+      )
+      .sort((a, b) =>
+        a.classDefinition.playerClass < b.classDefinition.playerClass
+          ? -1
+          : a.classDefinition.playerClass > b.classDefinition.playerClass
+            ? 1
+            : 0
+      )
 
     return right({
       file: {
@@ -42,34 +53,37 @@ export class ExportCollectionUseCase {
           id: collection.id,
           name: collection.name,
           description: collection.description,
+          ...(collection.coverAssetId
+            ? { coverAssetId: collection.coverAssetId }
+            : {}),
         },
         cards: [...entries].sort((a, b) =>
           a.card.id < b.card.id ? -1 : a.card.id > b.card.id ? 1 : 0
         ),
-        classes: (await this.contentStore.listEditorClasses())
-          .filter(
-            ({ classDefinition }) =>
-              classDefinition.collectionId === collectionId
-          )
-          .sort((a, b) =>
-            a.classDefinition.playerClass < b.classDefinition.playerClass
-              ? -1
-              : a.classDefinition.playerClass > b.classDefinition.playerClass
-                ? 1
-                : 0
-          ),
-        assets: await this.citedAssets(entries),
+        classes,
+        assets: await this.citedAssets([
+          collection,
+          ...entries.map(({ card }) => card),
+          ...classes.map(({ classDefinition }) => classDefinition),
+        ]),
       },
     })
   }
 
   private async citedAssets(
-    entries: readonly { card: { artAssetId?: string | null } }[]
+    arts: readonly {
+      artAssetId?: string | null
+      coverAssetId?: string | null
+    }[]
   ): Promise<TExportedAsset[]> {
     if (!this.assetCatalog || !this.assetStorage) return []
 
     const ids = [
-      ...new Set(entries.flatMap(({ card }) => card.artAssetId ?? [])),
+      ...new Set(
+        arts.flatMap(({ artAssetId, coverAssetId }) =>
+          [artAssetId, coverAssetId].filter((id): id is string => !!id)
+        )
+      ),
     ].sort()
     const assets: TExportedAsset[] = []
     for (const id of ids) {

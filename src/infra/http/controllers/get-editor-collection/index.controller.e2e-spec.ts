@@ -23,6 +23,8 @@ describe('GET /lab/content/collections/:collectionId (e2e)', () => {
       id: 'fixture',
       name: 'Coleção de Teste',
       description: '',
+      coverAssetId: null,
+      coverImageUrl: null,
       publishedCount: 30,
       draftCount: 0,
       cardCounts: {

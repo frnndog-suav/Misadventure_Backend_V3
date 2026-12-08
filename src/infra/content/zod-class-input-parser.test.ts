@@ -52,4 +52,69 @@ describe('ZodClassInputParser', () => {
       ])
     )
   })
+
+  const AFFINITY = {
+    strength: 'low',
+    dexterity: 'low',
+    endurance: 'low',
+    intelligence: 'essential',
+    wisdom: 'medium',
+    charisma: 'low',
+    spirit: 'essential',
+    sanity: 'high',
+    luck: 'low',
+  }
+
+  it('REQ-229: aceita descrição, texto, afinidade e arte; ausentes ficam ausentes', () => {
+    const presentation = {
+      description: 'Conjura à distância.',
+      flavorText: null,
+      attributeAffinity: AFFINITY,
+      artAssetId: 'a.png',
+    }
+    expect(parser.parse({ ...MAGE, ...presentation }).value).toEqual({
+      ...MAGE,
+      ...presentation,
+      specializations: [],
+    })
+    expect(parser.parse(MAGE).value).not.toHaveProperty('attributeAffinity')
+  })
+
+  it('REQ-229: afinidade sem um dos 9 atributos ou com nível desconhecido → CONTENT_INVALID no campo', () => {
+    const { luck, ...missing } = AFFINITY
+    void luck
+    const result = parser.parse({
+      ...MAGE,
+      attributeAffinity: { ...missing, sanity: 'huge' },
+    })
+    expect(result.isLeft()).toBe(true)
+    const paths = (result.value as { path: string }[]).map(({ path }) => path)
+    expect(paths).toEqual(
+      expect.arrayContaining([
+        'attributeAffinity.luck',
+        'attributeAffinity.sanity',
+      ])
+    )
+  })
+
+  it('REQ-229: especialização aceita description e flavorText', () => {
+    const option = {
+      id: 'a',
+      name: 'A',
+      additionalAttributes: [],
+      reinforcedAttributes: [],
+      effects: [],
+      description: 'Texto.',
+      flavorText: 'Ambientação.',
+    }
+    expect(parser.parse({ ...MAGE, specializations: [option] }).isRight()).toBe(
+      true
+    )
+  })
+
+  it('REQ-228: imageUrl (só da resposta) é ignorada', () => {
+    expect(parser.parse({ ...MAGE, imageUrl: 'http://x/a.png' }).value).toEqual(
+      { ...MAGE, specializations: [] }
+    )
+  })
 })

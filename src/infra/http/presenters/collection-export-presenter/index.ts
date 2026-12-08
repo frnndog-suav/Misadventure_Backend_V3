@@ -11,7 +11,12 @@ import {
 /** CONTRATO FEAT-31 e FEAT-35, tipo `CollectionExport` (o export sai sempre na versão 2). */
 export interface TCollectionExportHttp {
   formatVersion: 2
-  collection: { id: string; name: string; description: string }
+  collection: {
+    id: string
+    name: string
+    description: string
+    coverAssetId?: string
+  }
   cards: TEditorCardHttp[]
   classes: TEditorClassHttp[]
   assets: TAssetFileHttp[]
@@ -35,11 +40,16 @@ export class CollectionExportPresenter {
         id: file.collection.id,
         name: file.collection.name,
         description: file.collection.description,
+        ...(file.collection.coverAssetId
+          ? { coverAssetId: file.collection.coverAssetId }
+          : {}),
       },
       cards: file.cards.map((entry) =>
         EditorCardPresenter.toHTTP(entry, publicUrl)
       ),
-      classes: file.classes.map((entry) => EditorClassPresenter.toHTTP(entry)),
+      classes: file.classes.map((entry) =>
+        EditorClassPresenter.toHTTP(entry, publicUrl)
+      ),
       assets: file.assets.map((asset) => ({
         id: asset.id,
         contentType: asset.contentType,

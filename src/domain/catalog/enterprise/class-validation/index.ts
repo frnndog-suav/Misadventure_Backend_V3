@@ -23,6 +23,8 @@ export type TValidateClassInput = Readonly<{
   others: readonly TEditorClass[]
   /** As cartas citadas no deck que existem (qualquer coleção e status). */
   cards: readonly TEditorCard[]
+  /** Ids dos assets existentes, para conferir `artAssetId` (REQ-229); ausente = não confere. */
+  assetIds?: ReadonlySet<string>
 }>
 
 /**
@@ -37,6 +39,7 @@ export function validateClassCandidate({
   status,
   others,
   cards,
+  assetIds,
 }: TValidateClassInput): TContentIssue[] {
   const classes: TClassEntry[] = [
     ...others.map((entry) => ({
@@ -50,6 +53,7 @@ export function validateClassCandidate({
     collections: [],
     cards: cards.map((entry) => entry.card),
     classes,
+    assetIds,
   })
     .filter(
       (issue) =>

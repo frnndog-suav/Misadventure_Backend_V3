@@ -177,6 +177,23 @@ export class ImportCollectionUseCase {
         )
       : []
 
+    const assetIds = withFileAssets(
+      await loadAssetIds(this.assetCatalog),
+      fileAssets,
+      simulatedAssets
+    )
+
+    if (
+      collection?.coverAssetId &&
+      assetIds &&
+      !assetIds.has(collection.coverAssetId)
+    ) {
+      issues.push({
+        path: 'collection.coverAssetId',
+        reason: 'assetNotFound',
+      })
+    }
+
     let parsedCards: TParsedCard[] = []
     if (!Array.isArray(body.cards)) {
       issues.push({ path: 'cards', reason: 'invalidFormat' })
@@ -187,11 +204,7 @@ export class ImportCollectionUseCase {
         issues,
         outside.map(({ card }) => card),
         (await contentStore.listCollections()).map(({ id }) => id),
-        withFileAssets(
-          await loadAssetIds(this.assetCatalog),
-          fileAssets,
-          simulatedAssets
-        )
+        assetIds
       )
       const editorCards = [
         ...outside,
@@ -238,7 +251,8 @@ export class ImportCollectionUseCase {
           contentStore,
           collection,
           parsedCards,
-          parsedClasses
+          parsedClasses,
+          assetIds
         ))
       )
     }
@@ -560,7 +574,10 @@ export class ImportCollectionUseCase {
 
       const parsed = this.classInputParser.parse(
         Object.fromEntries(
-          Object.entries(raw).filter(([key]) => key !== 'collectionId')
+          Object.entries(raw).filter(
+            // `imageUrl` só existe na resposta (REQ-229): o export a traz e o import a ignora.
+            ([key]) => key !== 'collectionId' && key !== 'imageUrl'
+          )
         )
       )
       if (parsed.isLeft()) {
@@ -597,7 +614,8 @@ export class ImportCollectionUseCase {
     contentStore: TContentReader,
     collection: TCollectionInput,
     parsedCards: readonly TParsedCard[],
-    parsedClasses: readonly TParsedClass[]
+    parsedClasses: readonly TParsedClass[],
+    assetIds: ReadonlySet<string> | undefined
   ): Promise<TContentIssue[]> {
     const issues: TContentIssue[] = []
     const fileCards = new Map<string, TEditorCard>(
@@ -648,6 +666,7 @@ export class ImportCollectionUseCase {
           status,
           others,
           cards,
+          assetIds,
         }),
         ...specializationCitationIssues(
           definition,

@@ -80,6 +80,18 @@ function withStore<T>(useCase: new (store: ContentStore) => T): Provider {
   }
 }
 
+/** Caso de uso que confere imagem contra o catálogo de assets (REQ-230). */
+function withStoreAndAssets<T>(
+  useCase: new (store: ContentStore, assets: AssetCatalog) => T
+): Provider {
+  return {
+    provide: useCase,
+    inject: [ContentStore, AssetCatalog],
+    useFactory: (store: ContentStore, assets: AssetCatalog) =>
+      new useCase(store, assets),
+  }
+}
+
 /**
  * Caso de uso que também recebe o corpo cru de uma carta (D-46) e confere a
  * arte contra o catálogo de assets (REQ-208).
@@ -104,13 +116,20 @@ function withStoreAndParser<T>(
 
 /** Caso de uso que recebe o corpo cru de uma classe (REQ-38). */
 function withStoreAndClassParser<T>(
-  useCase: new (store: ContentStore, parser: ClassInputParser) => T
+  useCase: new (
+    store: ContentStore,
+    parser: ClassInputParser,
+    assets: AssetCatalog
+  ) => T
 ): Provider {
   return {
     provide: useCase,
-    inject: [ContentStore, ClassInputParser],
-    useFactory: (store: ContentStore, parser: ClassInputParser) =>
-      new useCase(store, parser),
+    inject: [ContentStore, ClassInputParser, AssetCatalog],
+    useFactory: (
+      store: ContentStore,
+      parser: ClassInputParser,
+      assets: AssetCatalog
+    ) => new useCase(store, parser, assets),
   }
 }
 
@@ -239,9 +258,9 @@ const avatarProviders: Provider[] = [
       useFactory: (catalog: AvatarCatalog) => new ListAvatarsUseCase(catalog),
     },
     withStore(ListEditorCollectionsUseCase),
-    withStore(CreateCollectionUseCase),
+    withStoreAndAssets(CreateCollectionUseCase),
     withStore(GetEditorCollectionUseCase),
-    withStore(UpdateCollectionUseCase),
+    withStoreAndAssets(UpdateCollectionUseCase),
     withStoreAndParties(DeleteCollectionUseCase),
     withStore(ValidateDimensionUseCase),
     {
@@ -299,7 +318,12 @@ const avatarProviders: Provider[] = [
     withStoreAndClassParser(CreateClassUseCase),
     withStore(GetEditorClassUseCase),
     withStoreAndClassParser(ReplaceClassUseCase),
-    withStore(PublishClassUseCase),
+    {
+      provide: PublishClassUseCase,
+      inject: [ContentStore, AssetCatalog],
+      useFactory: (store: ContentStore, assets: AssetCatalog) =>
+        new PublishClassUseCase(store, assets),
+    },
     withStoreAndParties(DeleteClassUseCase),
   ],
 })

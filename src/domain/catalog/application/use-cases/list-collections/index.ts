@@ -10,6 +10,7 @@ import { sortById } from '../_shared/sort-by-id'
 export type TCollectionSummary = {
   id: string
   name: string
+  coverAssetId: string | null
   cardCounts: Record<TCardType, number>
 }
 
@@ -33,7 +34,12 @@ export class ListCollectionsUseCase {
       for (const card of await this.cardCatalog.listCards(collection.id)) {
         cardCounts[card.type] += 1
       }
-      summaries.push({ id: collection.id, name: collection.name, cardCounts })
+      summaries.push({
+        id: collection.id,
+        name: collection.name,
+        coverAssetId: collection.coverAssetId ?? null,
+        cardCounts,
+      })
     }
 
     return right({ collections: summaries })

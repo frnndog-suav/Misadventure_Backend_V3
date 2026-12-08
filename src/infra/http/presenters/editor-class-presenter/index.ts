@@ -19,10 +19,16 @@ export interface TEditorClassSummaryHttp {
 }
 
 export class EditorClassPresenter {
-  static toHTTP(editorClass: TEditorClass): TEditorClassHttp {
+  static toHTTP(
+    editorClass: TEditorClass,
+    publicUrl: string
+  ): TEditorClassHttp {
     return {
       status: editorClass.status,
-      classDefinition: ClassPresenter.toHTTP(editorClass.classDefinition),
+      classDefinition: ClassPresenter.toHTTP(
+        editorClass.classDefinition,
+        publicUrl
+      ),
     }
   }
 

@@ -18,6 +18,7 @@ import {
   isClassActive,
 } from '@/domain/catalog/enterprise/class-lock'
 import {
+  ATTRIBUTES,
   MODIFIERS,
   type TAbility,
   type TAttributeCard,
@@ -96,6 +97,8 @@ export type TCatalogIssueReason =
   | 'questCardInvalid'
   | 'questRewardEffectInvalid'
   | 'specializationCount'
+  // REQ-229
+  | 'affinityEssentialMismatch'
   | 'specializationReinforcementInvalid'
   | 'invalidAbility'
   | 'unknownAbility'
@@ -330,7 +333,7 @@ export function checkCatalogIntegrity({
     }
   }
 
-  checkClasses(classes, cards, issues)
+  checkClasses(classes, cards, issues, assetIds)
 
   return issues
 }
@@ -339,7 +342,8 @@ export function checkCatalogIntegrity({
 function checkClasses(
   classes: readonly TClassEntry[],
   cards: readonly TCard[],
-  issues: TCatalogIssue[]
+  issues: TCatalogIssue[],
+  assetIds: ReadonlySet<string> | undefined
 ): void {
   const cardsById = new Map(cards.map((card) => [card.id, card]))
   const playerClasses = new Set<string>()
@@ -391,6 +395,44 @@ function checkClasses(
 
     checkStarterDeck(definition, cardsById, essentialsValid, published, report)
     checkSpecializations(definition, report)
+    checkClassPresentation(definition, assetIds, report)
+  }
+}
+
+/** Limite de `description` (REQ-228). */
+const DESCRIPTION_MAX_LENGTH = 600
+
+/** REQ-229: textos, afinidade de atributos e arte da classe. */
+function checkClassPresentation(
+  definition: TClassDefinition,
+  assetIds: ReadonlySet<string> | undefined,
+  report: TReport
+): void {
+  if ((definition.description?.length ?? 0) > DESCRIPTION_MAX_LENGTH) {
+    report('description', 'outOfRange')
+  }
+  definition.specializations?.forEach((option, index) => {
+    if ((option.description?.length ?? 0) > DESCRIPTION_MAX_LENGTH) {
+      report(`specializations.${index}.description`, 'outOfRange')
+    }
+  })
+
+  if (definition.attributeAffinity) {
+    for (const attribute of ATTRIBUTES) {
+      const isEssential = definition.essentialAttributes.includes(attribute)
+      const isMarked = definition.attributeAffinity[attribute] === 'essential'
+      if (isEssential !== isMarked) {
+        report(`attributeAffinity.${attribute}`, 'affinityEssentialMismatch')
+      }
+    }
+  }
+
+  if (
+    assetIds &&
+    definition.artAssetId != null &&
+    !assetIds.has(definition.artAssetId)
+  ) {
+    report('artAssetId', 'assetNotFound')
   }
 }
 

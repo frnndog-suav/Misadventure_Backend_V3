@@ -401,11 +401,17 @@ function cardsOf(
     )
 }
 
-/** `collection.json`: `description` só quando não vazia (D-47). */
+/** `collection.json`: `description` só quando não vazia (D-47); `coverAssetId` só quando há capa (D-190). */
 function collectionFile(collection: TContentCollection): object {
-  return collection.description === ''
-    ? { name: collection.name }
-    : { name: collection.name, description: collection.description }
+  return {
+    name: collection.name,
+    ...(collection.description === ''
+      ? {}
+      : { description: collection.description }),
+    ...(collection.coverAssetId
+      ? { coverAssetId: collection.coverAssetId }
+      : {}),
+  }
 }
 
 /**

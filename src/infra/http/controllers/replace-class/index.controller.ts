@@ -1,5 +1,6 @@
 import { Body, Controller, Param, Put } from '@nestjs/common'
 import { ReplaceClassUseCase } from '@/domain/catalog/application/use-cases/replace-class'
+import { EnvService } from '../../../env/env.service'
 import { DomainErrorException } from '../../errors/domain-error-exception'
 import {
   EditorClassPresenter,
@@ -8,7 +9,10 @@ import {
 
 @Controller('lab/content/classes/:playerClass')
 export class ReplaceClassController {
-  constructor(private readonly replaceClass: ReplaceClassUseCase) {}
+  constructor(
+    private readonly replaceClass: ReplaceClassUseCase,
+    private readonly env: EnvService
+  ) {}
 
   // O corpo vai cru: toda a validação é do domínio (REQ-38).
   @Put()
@@ -20,6 +24,9 @@ export class ReplaceClassController {
     if (result.isLeft()) {
       throw new DomainErrorException(result.value)
     }
-    return EditorClassPresenter.toHTTP(result.value.editorClass)
+    return EditorClassPresenter.toHTTP(
+      result.value.editorClass,
+      this.env.get('PUBLIC_ASSETS_URL')
+    )
   }
 }

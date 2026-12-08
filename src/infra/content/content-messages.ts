@@ -83,6 +83,8 @@ const CATALOG_MESSAGES: Record<TCatalogIssueReason, string> = {
     'A classe deve ter quatro opções de especialização ou nenhuma.',
   specializationReinforcementInvalid:
     'Só é possível reforçar atributos essenciais da classe.',
+  affinityEssentialMismatch:
+    'A afinidade essencial vale exatamente para os atributos essenciais da classe.',
   invalidAbility: 'O campo é incompatível com a habilidade.',
   unknownAbility: 'A habilidade informada não existe neste bloco.',
   unknownEffectKind: 'Variação de efeito desconhecida.',
@@ -245,6 +247,7 @@ export function contentIssueMessage(issue: TContentIssue): string {
     case 'questRewardEffectInvalid':
     case 'specializationCount':
     case 'specializationReinforcementInvalid':
+    case 'affinityEssentialMismatch':
     case 'invalidAbility':
     case 'unknownAbility':
     case 'unknownEffectKind':

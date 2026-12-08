@@ -215,3 +215,5 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 184 | T-192 (FE) | [Durações «enquanto a habilidade ou a fonte estiver ativa»](184-T-192-enquanto-habilidade-ou-fonte-ativa.md) | REQ-194 |
 | 185 | T-162 | [`whileSourceActive` fora das habilidades](185-T-162-while-source-active-fora-das-habilidades.md) | REQ-226 |
 | 186 | T-163 | [Duração da habilidade Contínua](186-T-163-duracao-da-continua.md) | REQ-227 |
+| 187 | T-164 | [Apresentação das classes no catálogo e no Editor](187-T-164-apresentacao-das-classes.md) | REQ-228, REQ-229 |
+| 188 | T-165 | [Capa da coleção](188-T-165-capa-da-colecao.md) | REQ-230 |

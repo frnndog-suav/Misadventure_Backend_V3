@@ -16,12 +16,14 @@ import { loadAllCards } from './all-cards'
  * `replacedPlayerClass` = o `playerClass` que ela já tinha (fica fora das
  * outras classes). Com o `playerClass` já usado por outra classe, o nome
  * repetido não é problema à parte: a repetição vira 409 no caso de uso.
+ * `assetIds` = assets existentes, para conferir `artAssetId` (REQ-229).
  */
 export async function checkClassCandidate(
   contentStore: ContentStore,
   candidate: TClassDefinition,
   status: TContentStatus,
-  replacedPlayerClass?: string
+  replacedPlayerClass?: string,
+  assetIds?: ReadonlySet<string>
 ): Promise<TContentIssue[]> {
   const others = (await contentStore.listEditorClasses()).filter(
     ({ classDefinition }) =>
@@ -35,7 +37,13 @@ export async function checkClassCandidate(
     if (entry) cards.push(entry)
   }
 
-  const issues = validateClassCandidate({ candidate, status, others, cards })
+  const issues = validateClassCandidate({
+    candidate,
+    status,
+    others,
+    cards,
+    assetIds,
+  })
   if (candidate.specializations?.some((option) => option.effects.length > 0)) {
     issues.push(
       ...specializationCitationIssues(

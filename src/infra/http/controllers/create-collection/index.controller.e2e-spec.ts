@@ -40,6 +40,8 @@ describe('POST /lab/content/collections (e2e)', () => {
     expect(response.status).toBe(201)
     expect(response.body).toEqual({
       ...BOSQUE_INPUT,
+      coverAssetId: null,
+      coverImageUrl: null,
       publishedCount: 0,
       draftCount: 0,
       cardCounts: ZERO_TYPES,

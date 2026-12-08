@@ -13,7 +13,10 @@ import { toContentIssues, zodLocale } from './zod-card-input-parser'
 export class ZodClassInputParser extends ClassInputParser {
   parse(raw: unknown): Either<TContentIssue[], TClassInput> {
     if (!isRecord(raw)) return left([{ path: '', reason: 'notAnObject' }])
-    const parsed = classInputSchema.safeParse(raw, { error: zodLocale })
+    // `imageUrl` só existe na resposta (REQ-228): o GET a traz e o PUT a ignora.
+    const { imageUrl, ...fields } = raw
+    void imageUrl
+    const parsed = classInputSchema.safeParse(fields, { error: zodLocale })
     if (parsed.success) return right(parsed.data)
     return left(toContentIssues(parsed.error.issues))
   }

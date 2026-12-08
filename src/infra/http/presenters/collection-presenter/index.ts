@@ -5,14 +5,25 @@ import type { TCardType } from '@/domain/catalog/enterprise/value-objects/card'
 export interface TCollectionSummaryHttp {
   id: string
   name: string
+  coverAssetId: string | null
+  coverImageUrl: string | null
   cardCounts: Record<TCardType, number>
 }
 
 export class CollectionPresenter {
-  static toHTTP(summary: TCollectionSummary): TCollectionSummaryHttp {
+  /** `publicUrl` é `PUBLIC_ASSETS_URL` (sem barra final): o backend monta a URL (REQ-230). */
+  static toHTTP(
+    summary: TCollectionSummary,
+    publicUrl: string
+  ): TCollectionSummaryHttp {
     return {
       id: summary.id,
       name: summary.name,
+      coverAssetId: summary.coverAssetId,
+      coverImageUrl:
+        summary.coverAssetId === null
+          ? null
+          : `${publicUrl}/${summary.coverAssetId}`,
       cardCounts: { ...summary.cardCounts },
     }
   }

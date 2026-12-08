@@ -2,6 +2,20 @@
   {
     "playerClass": "rogue",
     "name": "Ladino",
+    "description": "Ataca primeiro e some antes da resposta, vivendo de precisão e esquiva.",
+    "flavorText": "Quem vê a lâmina já chegou tarde.",
+    "attributeAffinity": {
+      "strength": "medium",
+      "dexterity": "essential",
+      "endurance": "low",
+      "intelligence": "medium",
+      "wisdom": "low",
+      "charisma": "high",
+      "spirit": "low",
+      "sanity": "low",
+      "luck": "high"
+    },
+    "artAssetId": null,
     "essentialAttributes": ["dexterity"],
     "baseModifiers": {
       "attack": 5,
@@ -26,6 +40,20 @@
   {
     "playerClass": "warrior",
     "name": "Guerreiro",
+    "description": "Linha de frente que vence pelo desgaste e pela força.",
+    "flavorText": "Cada cicatriz é uma lição aprendida.",
+    "attributeAffinity": {
+      "strength": "essential",
+      "dexterity": "medium",
+      "endurance": "essential",
+      "intelligence": "low",
+      "wisdom": "low",
+      "charisma": "medium",
+      "spirit": "high",
+      "sanity": "medium",
+      "luck": "low"
+    },
+    "artAssetId": null,
     "essentialAttributes": ["strength", "endurance"],
     "baseModifiers": {
       "attack": 6,

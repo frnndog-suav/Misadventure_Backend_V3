@@ -1,9 +1,11 @@
 import { type Either, left, right } from '@/core/error/either'
+import { AssetCatalog } from '@/domain/catalog/application/repositories/asset-catalog'
 import { ClassInputParser } from '@/domain/catalog/application/repositories/class-input-parser'
 import { ContentStore } from '@/domain/catalog/application/repositories/content-store'
 import { CollectionNotFoundError } from '@/domain/catalog/application/use-cases/_errors/collection-not-found-error'
 import { ContentIdTakenError } from '@/domain/catalog/application/use-cases/_errors/content-id-taken-error'
 import { ContentInvalidError } from '@/domain/catalog/application/use-cases/_errors/content-invalid-error'
+import { loadAssetIds } from '@/domain/catalog/application/use-cases/_shared/asset-ids'
 import {
   checkClassCandidate,
   isPlayerClassTaken,
@@ -28,7 +30,8 @@ export type TCreateClassUseCaseResponse = Either<
 export class CreateClassUseCase {
   constructor(
     private readonly contentStore: ContentStore,
-    private readonly classInputParser: ClassInputParser
+    private readonly classInputParser: ClassInputParser,
+    private readonly assetCatalog?: AssetCatalog
   ) {}
 
   async execute({
@@ -47,7 +50,9 @@ export class CreateClassUseCase {
     const issues = await checkClassCandidate(
       this.contentStore,
       classDefinition,
-      'draft'
+      'draft',
+      undefined,
+      await loadAssetIds(this.assetCatalog)
     )
     if (issues.length > 0) return left(new ContentInvalidError(issues))
 

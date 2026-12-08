@@ -24,13 +24,19 @@ export type TContentCollection = Readonly<{
   id: string
   name: string
   description: string
+  /** Capa (REQ-230); ausente no conteúdo legado = `null`. */
+  coverAssetId?: string | null
 }>
 
 /** `CollectionInput` (o `id` é o slug e nunca muda, Apêndice B T1). */
 export type TCollectionInput = TContentCollection
 
 /** `CollectionPatch`: só o que muda. */
-export type TCollectionPatch = Readonly<{ name?: string; description?: string }>
+export type TCollectionPatch = Readonly<{
+  name?: string
+  description?: string
+  coverAssetId?: string | null
+}>
 
 type DistributiveOmit<T, K extends PropertyKey> = T extends unknown
   ? Omit<T, K>

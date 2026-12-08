@@ -26,6 +26,21 @@ describe('GET /catalog/classes (e2e)', () => {
       collectionId: 'fixture',
       name: 'Guerreiro',
       essentialAttributes: ['strength', 'endurance'],
+      description: 'Linha de frente que vence pelo desgaste e pela força.',
+      flavorText: 'Cada cicatriz é uma lição aprendida.',
+      attributeAffinity: {
+        strength: 'essential',
+        dexterity: 'medium',
+        endurance: 'essential',
+        intelligence: 'low',
+        wisdom: 'low',
+        charisma: 'medium',
+        spirit: 'high',
+        sanity: 'medium',
+        luck: 'low',
+      },
+      artAssetId: null,
+      imageUrl: null,
       specializations: [],
       baseModifiers: {
         attack: 6,
@@ -41,5 +56,19 @@ describe('GET /catalog/classes (e2e)', () => {
         { cardId: 'fixture.strength-basic', copies: 30 },
       ],
     })
+  })
+  it('REQ-228: cada classe traz os 9 atributos, com essential só nos essenciais', async () => {
+    const response = await request(app.getHttpServer()).get('/catalog/classes')
+
+    for (const entry of response.body as {
+      essentialAttributes: string[]
+      attributeAffinity: Record<string, string>
+    }[]) {
+      expect(Object.keys(entry.attributeAffinity)).toHaveLength(9)
+      const essential = Object.entries(entry.attributeAffinity)
+        .filter(([, level]) => level === 'essential')
+        .map(([attribute]) => attribute)
+      expect(essential.sort()).toEqual([...entry.essentialAttributes].sort())
+    }
   })
 })

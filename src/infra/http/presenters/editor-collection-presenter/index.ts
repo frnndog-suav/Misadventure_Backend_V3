@@ -12,6 +12,8 @@ export interface TEditorCollectionSummaryHttp {
   id: string
   name: string
   description: string
+  coverAssetId: string | null
+  coverImageUrl: string | null
   publishedCount: number
   draftCount: number
 }
@@ -24,21 +26,31 @@ export interface TEditorCollectionHttp extends TEditorCollectionSummaryHttp {
 }
 
 export class EditorCollectionPresenter {
+  /** `publicUrl` é `PUBLIC_ASSETS_URL` (sem barra final): o backend monta a URL (REQ-230). */
   static toSummaryHTTP(
-    summary: TEditorCollectionSummary
+    summary: TEditorCollectionSummary,
+    publicUrl: string
   ): TEditorCollectionSummaryHttp {
     return {
       id: summary.id,
       name: summary.name,
       description: summary.description,
+      coverAssetId: summary.coverAssetId,
+      coverImageUrl:
+        summary.coverAssetId === null
+          ? null
+          : `${publicUrl}/${summary.coverAssetId}`,
       publishedCount: summary.publishedCount,
       draftCount: summary.draftCount,
     }
   }
 
-  static toHTTP(collection: TEditorCollection): TEditorCollectionHttp {
+  static toHTTP(
+    collection: TEditorCollection,
+    publicUrl: string
+  ): TEditorCollectionHttp {
     return {
-      ...EditorCollectionPresenter.toSummaryHTTP(collection),
+      ...EditorCollectionPresenter.toSummaryHTTP(collection, publicUrl),
       cardCounts: { ...collection.cardCounts },
       rarityCounts: { ...collection.rarityCounts },
       tags: [...collection.tags],

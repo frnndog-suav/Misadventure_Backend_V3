@@ -132,6 +132,29 @@ describe('loadContent', () => {
     })
   })
 
+  it('REQ-230: coverAssetId do collection.json entra na coleção; ausente fica fora', async () => {
+    const cover = 'a'.repeat(64) + '.png'
+    await write('fixture/collection.json', {
+      name: 'Coleção de Teste',
+      coverAssetId: cover,
+    })
+    await write('other/collection.json', { name: 'Outra' })
+
+    const result = await loadContent(root)
+
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    expect(result.content.collections).toEqual([
+      {
+        id: 'fixture',
+        name: 'Coleção de Teste',
+        description: '',
+        coverAssetId: cover,
+      },
+      { id: 'other', name: 'Outra', description: '' },
+    ])
+  })
+
   it('REQ-41/D-47: status e description dos arquivos (ausentes = published e "")', async () => {
     await write('fixture/collection.json', {
       name: 'Coleção de Teste',

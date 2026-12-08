@@ -1,7 +1,9 @@
 import { type Either, left, right } from '@/core/error/either'
+import { AssetCatalog } from '@/domain/catalog/application/repositories/asset-catalog'
 import { ContentStore } from '@/domain/catalog/application/repositories/content-store'
 import { ClassNotFoundError } from '@/domain/catalog/application/use-cases/_errors/class-not-found-error'
 import { ContentInvalidError } from '@/domain/catalog/application/use-cases/_errors/content-invalid-error'
+import { loadAssetIds } from '@/domain/catalog/application/use-cases/_shared/asset-ids'
 import { checkClassCandidate } from '@/domain/catalog/application/use-cases/_shared/class-validation'
 import type { TEditorClass } from '@/domain/catalog/enterprise/value-objects/content'
 
@@ -18,7 +20,10 @@ export type TPublishClassUseCaseResponse = Either<
  * publicada = sem mudança.
  */
 export class PublishClassUseCase {
-  constructor(private readonly contentStore: ContentStore) {}
+  constructor(
+    private readonly contentStore: ContentStore,
+    private readonly assetCatalog?: AssetCatalog
+  ) {}
 
   async execute({
     playerClass,
@@ -32,7 +37,8 @@ export class PublishClassUseCase {
       this.contentStore,
       classDefinition,
       'published',
-      playerClass
+      playerClass,
+      await loadAssetIds(this.assetCatalog)
     )
     if (issues.length > 0) return left(new ContentInvalidError(issues))
 

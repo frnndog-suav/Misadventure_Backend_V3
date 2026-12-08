@@ -586,10 +586,30 @@ export function classifyAttributeArt(
   )
 }
 
-export type TCollection = Readonly<{ id: string; name: string }>
+export type TCollection = Readonly<{
+  id: string
+  name: string
+  /** Capa (REQ-230); ausente no conteúdo legado = `null`. */
+  coverAssetId?: string | null
+}>
 
 /** Classe com deck pré-pronto (README 8.5 a 8.7, 4.4; D-40). Não é carta. */
 export type TStarterDeckEntry = Readonly<{ cardId: string; copies: number }>
+
+/** REQ-228: níveis de afinidade de uma classe com um atributo (README 8). */
+export const ATTRIBUTE_AFFINITIES = [
+  'essential',
+  'high',
+  'medium',
+  'low',
+] as const
+export type TAttributeAffinity = (typeof ATTRIBUTE_AFFINITIES)[number]
+
+/** REQ-228: textos de apresentação; ausente = conteúdo legado (`null`). */
+export type TPresentationText = Readonly<{
+  description?: string | null
+  flavorText?: string | null
+}>
 
 export type TSpecializationDefinition = Readonly<{
   id: string
@@ -597,7 +617,8 @@ export type TSpecializationDefinition = Readonly<{
   additionalAttributes: readonly TAttribute[]
   reinforcedAttributes: readonly TAttribute[]
   effects: readonly TEffect[]
-}>
+}> &
+  TPresentationText
 
 export type TClassDefinition = Readonly<{
   playerClass: TPlayerClass
@@ -607,7 +628,32 @@ export type TClassDefinition = Readonly<{
   baseModifiers: Readonly<Record<TModifier, number>>
   starterDeck: readonly TStarterDeckEntry[]
   specializations?: readonly TSpecializationDefinition[]
-}>
+  /** REQ-228: os 9 atributos; ausente = essenciais `essential`, demais `low`. */
+  attributeAffinity?: Readonly<Record<TAttribute, TAttributeAffinity>>
+  /** REQ-228: id de um asset (D-168); ausente = sem arte. */
+  artAssetId?: string | null
+}> &
+  TPresentationText
+
+/** REQ-228: a afinidade da classe, com a leitura legada para quem não a tem. */
+export function resolveAttributeAffinity(
+  definition: Pick<
+    TClassDefinition,
+    'essentialAttributes' | 'attributeAffinity'
+  >
+): Record<TAttribute, TAttributeAffinity> {
+  return (
+    definition.attributeAffinity ??
+    (Object.fromEntries(
+      ATTRIBUTES.map((attribute) => [
+        attribute,
+        definition.essentialAttributes.includes(attribute)
+          ? 'essential'
+          : 'low',
+      ])
+    ) as Record<TAttribute, TAttributeAffinity>)
+  )
+}
 
 export function isCardType(value: unknown): value is TCardType {
   return (

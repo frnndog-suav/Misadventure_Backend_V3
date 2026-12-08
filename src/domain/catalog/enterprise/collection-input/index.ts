@@ -21,6 +21,12 @@ function checkDescription(value: unknown): TContentIssue | null {
     : { path: 'description', reason: 'required' }
 }
 
+function checkCoverAssetId(value: unknown): TContentIssue | null {
+  return value === null || typeof value === 'string'
+    ? null
+    : { path: 'coverAssetId', reason: 'invalidFormat' }
+}
+
 function unknownFields(
   body: Record<string, unknown>,
   known: readonly string[],
@@ -37,7 +43,8 @@ function unknownFields(
 /**
  * `CollectionInput` (REQ-42): todos os problemas juntos, na ordem `id`,
  * `name`, `description` e depois os campos desconhecidos. `name` e
- * `description` saem sem espaços nas pontas.
+ * `description` saem sem espaços nas pontas. `coverAssetId` (REQ-230): texto
+ * ou `null`; ausente = `null`. Se o asset existe é conferido no caso de uso.
  */
 export function parseCollectionInput(
   raw: unknown
@@ -52,7 +59,13 @@ export function parseCollectionInput(
   if (nameIssue) issues.push(nameIssue)
   const descriptionIssue = checkDescription(raw.description)
   if (descriptionIssue) issues.push(descriptionIssue)
-  issues.push(...unknownFields(raw, ['id', 'name', 'description']))
+  if ('coverAssetId' in raw) {
+    const issue = checkCoverAssetId(raw.coverAssetId)
+    if (issue) issues.push(issue)
+  }
+  issues.push(
+    ...unknownFields(raw, ['id', 'name', 'description', 'coverAssetId'])
+  )
 
   if (issues.length > 0) return left(issues)
 
@@ -60,11 +73,15 @@ export function parseCollectionInput(
     id: raw.id as string,
     name: (raw.name as string).trim(),
     description: (raw.description as string).trim(),
+    ...(typeof raw.coverAssetId === 'string'
+      ? { coverAssetId: raw.coverAssetId }
+      : {}),
   })
 }
 
 /**
- * `CollectionPatch` (REQ-42): `name` e/ou `description` com as mesmas regras;
+ * `CollectionPatch` (REQ-42, REQ-230): `name`, `description` e/ou
+ * `coverAssetId` com as mesmas regras;
  * `id` no corpo → `idImmutable`; qualquer outro campo → `unknownField`.
  */
 export function parseCollectionPatch(
@@ -81,7 +98,13 @@ export function parseCollectionPatch(
     const issue = checkDescription(raw.description)
     if (issue) issues.push(issue)
   }
-  issues.push(...unknownFields(raw, ['name', 'description'], ['id']))
+  if ('coverAssetId' in raw) {
+    const issue = checkCoverAssetId(raw.coverAssetId)
+    if (issue) issues.push(issue)
+  }
+  issues.push(
+    ...unknownFields(raw, ['name', 'description', 'coverAssetId'], ['id'])
+  )
 
   if (issues.length > 0) return left(issues)
 
@@ -89,6 +112,9 @@ export function parseCollectionPatch(
     ...('name' in raw ? { name: (raw.name as string).trim() } : {}),
     ...('description' in raw
       ? { description: (raw.description as string).trim() }
+      : {}),
+    ...('coverAssetId' in raw
+      ? { coverAssetId: raw.coverAssetId as string | null }
       : {}),
   })
 }

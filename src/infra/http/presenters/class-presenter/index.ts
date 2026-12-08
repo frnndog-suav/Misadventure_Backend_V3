@@ -1,12 +1,20 @@
-import type {
-  TAttribute,
-  TClassDefinition,
-  TModifier,
-  TPlayerClass,
-  TSpecializationDefinition,
+import {
+  resolveAttributeAffinity,
+  type TAttribute,
+  type TAttributeAffinity,
+  type TClassDefinition,
+  type TModifier,
+  type TPlayerClass,
+  type TSpecializationDefinition,
 } from '@/domain/catalog/enterprise/value-objects/card'
 
-/** CONTRATO FEAT-06, tipo `ClassDefinition`. */
+/** CONTRATO FEAT-06 e FEAT-39, tipo `SpecializationDefinition`: textos sempre presentes. */
+export type TSpecializationHttp = Omit<
+  TSpecializationDefinition,
+  'description' | 'flavorText'
+> & { description: string | null; flavorText: string | null }
+
+/** CONTRATO FEAT-06 e FEAT-39, tipo `ClassDefinition`. */
 export interface TClassDefinitionHttp {
   playerClass: TPlayerClass
   collectionId: string
@@ -14,18 +22,39 @@ export interface TClassDefinitionHttp {
   essentialAttributes: TAttribute[]
   baseModifiers: Record<TModifier, number>
   starterDeck: { cardId: string; copies: number }[]
-  specializations: readonly TSpecializationDefinition[]
+  specializations: TSpecializationHttp[]
+  description: string | null
+  flavorText: string | null
+  attributeAffinity: Record<TAttribute, TAttributeAffinity>
+  artAssetId: string | null
+  imageUrl: string | null
 }
 
 export class ClassPresenter {
-  static toHTTP(classDefinition: TClassDefinition): TClassDefinitionHttp {
+  /** `publicUrl` é `PUBLIC_ASSETS_URL` (sem barra final): o backend monta a URL (REQ-228). */
+  static toHTTP(
+    classDefinition: TClassDefinition,
+    publicUrl: string
+  ): TClassDefinitionHttp {
+    const artAssetId = classDefinition.artAssetId ?? null
     return {
       playerClass: classDefinition.playerClass,
       collectionId: classDefinition.collectionId,
       name: classDefinition.name,
       essentialAttributes: [...classDefinition.essentialAttributes],
       baseModifiers: { ...classDefinition.baseModifiers },
-      specializations: classDefinition.specializations ?? [],
+      description: classDefinition.description ?? null,
+      flavorText: classDefinition.flavorText ?? null,
+      attributeAffinity: { ...resolveAttributeAffinity(classDefinition) },
+      artAssetId,
+      imageUrl: artAssetId === null ? null : `${publicUrl}/${artAssetId}`,
+      specializations: (classDefinition.specializations ?? []).map(
+        (option) => ({
+          ...option,
+          description: option.description ?? null,
+          flavorText: option.flavorText ?? null,
+        })
+      ),
       starterDeck: classDefinition.starterDeck.map(({ cardId, copies }) => ({
         cardId,
         copies,

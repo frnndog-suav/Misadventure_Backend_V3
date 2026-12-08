@@ -196,6 +196,31 @@ describe('FileContentStore', () => {
     })
   })
 
+  it('REQ-230: a capa vai para o collection.json só quando existe e é relida', async () => {
+    const store = await open()
+    await store.createCollection({
+      id: 'bosque',
+      name: 'Bosque',
+      description: '',
+      coverAssetId: 'a'.repeat(64) + '.png',
+    })
+    expect(await readJson('bosque/collection.json')).toEqual({
+      name: 'Bosque',
+      coverAssetId: 'a'.repeat(64) + '.png',
+    })
+    expect(
+      (await (await reopen()).findCollection('bosque'))?.coverAssetId
+    ).toBe('a'.repeat(64) + '.png')
+
+    await store.updateCollection({
+      id: 'bosque',
+      name: 'Bosque',
+      description: '',
+      coverAssetId: null,
+    })
+    expect(await readJson('bosque/collection.json')).toEqual({ name: 'Bosque' })
+  })
+
   it('REQ-49: renomear um rascunho troca o id no arquivo', async () => {
     const store = await open()
     await store.saveCard(draft, 'draft')

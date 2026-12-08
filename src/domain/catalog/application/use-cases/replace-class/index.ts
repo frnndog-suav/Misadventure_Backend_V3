@@ -1,10 +1,12 @@
 import { type Either, left, right } from '@/core/error/either'
+import { AssetCatalog } from '@/domain/catalog/application/repositories/asset-catalog'
 import { ClassInputParser } from '@/domain/catalog/application/repositories/class-input-parser'
 import { ContentStore } from '@/domain/catalog/application/repositories/content-store'
 import { ClassNotFoundError } from '@/domain/catalog/application/use-cases/_errors/class-not-found-error'
 import { ContentIdTakenError } from '@/domain/catalog/application/use-cases/_errors/content-id-taken-error'
 import { ContentInvalidError } from '@/domain/catalog/application/use-cases/_errors/content-invalid-error'
 import { ContentLockedError } from '@/domain/catalog/application/use-cases/_errors/content-locked-error'
+import { loadAssetIds } from '@/domain/catalog/application/use-cases/_shared/asset-ids'
 import {
   checkClassCandidate,
   isPlayerClassTaken,
@@ -34,7 +36,8 @@ export type TReplaceClassUseCaseResponse = Either<
 export class ReplaceClassUseCase {
   constructor(
     private readonly contentStore: ContentStore,
-    private readonly classInputParser: ClassInputParser
+    private readonly classInputParser: ClassInputParser,
+    private readonly assetCatalog?: AssetCatalog
   ) {}
 
   async execute({
@@ -56,7 +59,8 @@ export class ReplaceClassUseCase {
       this.contentStore,
       classDefinition,
       current.status,
-      playerClass
+      playerClass,
+      await loadAssetIds(this.assetCatalog)
     )
     if (issues.length > 0) return left(new ContentInvalidError(issues))
 

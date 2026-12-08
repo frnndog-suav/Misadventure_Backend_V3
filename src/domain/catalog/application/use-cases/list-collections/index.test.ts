@@ -46,6 +46,7 @@ describe('ListCollectionsUseCase', () => {
       {
         id: 'fixture',
         name: 'Coleção de Teste',
+        coverAssetId: null,
         cardCounts: {
           zone: 1,
           attribute: 1,
@@ -61,6 +62,7 @@ describe('ListCollectionsUseCase', () => {
       {
         id: 'zeta',
         name: 'Zeta',
+        coverAssetId: null,
         cardCounts: {
           zone: 0,
           attribute: 0,

@@ -1,5 +1,6 @@
 import { Controller, Get, Param } from '@nestjs/common'
 import { GetEditorClassUseCase } from '@/domain/catalog/application/use-cases/get-editor-class'
+import { EnvService } from '../../../env/env.service'
 import { DomainErrorException } from '../../errors/domain-error-exception'
 import {
   EditorClassPresenter,
@@ -8,7 +9,10 @@ import {
 
 @Controller('lab/content/classes/:playerClass')
 export class GetEditorClassController {
-  constructor(private readonly getEditorClass: GetEditorClassUseCase) {}
+  constructor(
+    private readonly getEditorClass: GetEditorClassUseCase,
+    private readonly env: EnvService
+  ) {}
 
   @Get()
   async handle(
@@ -18,6 +22,9 @@ export class GetEditorClassController {
     if (result.isLeft()) {
       throw new DomainErrorException(result.value)
     }
-    return EditorClassPresenter.toHTTP(result.value.editorClass)
+    return EditorClassPresenter.toHTTP(
+      result.value.editorClass,
+      this.env.get('PUBLIC_ASSETS_URL')
+    )
   }
 }

@@ -127,6 +127,9 @@ export async function loadContent(
       id: collectionId,
       name: collection?.name ?? '',
       description: collection?.description ?? '',
+      ...(collection?.coverAssetId
+        ? { coverAssetId: collection.coverAssetId }
+        : {}),
     })
 
     for (const type of CARD_TYPES) {
@@ -261,7 +264,11 @@ export class InvalidContentError extends Error {
 async function readCollection(
   dir: string,
   problems: TContentProblem[]
-): Promise<{ name: string; description?: string } | null> {
+): Promise<{
+  name: string
+  description?: string
+  coverAssetId?: string
+} | null> {
   for (const entry of await sortedEntries(dir)) {
     const known =
       entry.name === COLLECTION_FILE ||

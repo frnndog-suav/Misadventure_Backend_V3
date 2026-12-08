@@ -70,6 +70,21 @@ describe('Classes no editor /lab/content (e2e)', () => {
         ...MAGE_INPUT,
         collectionId: 'bosque',
         specializations: [],
+        description: null,
+        flavorText: null,
+        attributeAffinity: {
+          strength: 'low',
+          dexterity: 'low',
+          endurance: 'low',
+          intelligence: 'essential',
+          wisdom: 'low',
+          charisma: 'low',
+          spirit: 'essential',
+          sanity: 'low',
+          luck: 'low',
+        },
+        artAssetId: null,
+        imageUrl: null,
       },
     })
   })
@@ -190,5 +205,53 @@ describe('Classes no editor /lab/content (e2e)', () => {
     expect(response.body).toEqual({
       error: { code: 'CLASS_NOT_FOUND', message: 'Classe não encontrada.' },
     })
+  })
+
+  it('REQ-229: afinidade com essencial fora dos essenciais → 400 CONTENT_INVALID em attributeAffinity.<atributo>', async () => {
+    const response = await request(ctx.app.getHttpServer())
+      .post('/lab/content/collections/bosque/classes')
+      .send({
+        ...MAGE_INPUT,
+        playerClass: 'druid',
+        name: 'Druida',
+        attributeAffinity: {
+          strength: 'essential',
+          dexterity: 'low',
+          endurance: 'low',
+          intelligence: 'essential',
+          wisdom: 'low',
+          charisma: 'low',
+          spirit: 'essential',
+          sanity: 'low',
+          luck: 'low',
+        },
+      })
+
+    expect(response.status).toBe(400)
+    expect(response.body.error).toMatchObject(CONTENT_INVALID)
+    expect(response.body.error.details.fields).toEqual([
+      {
+        path: 'attributeAffinity.strength',
+        message: expect.any(String),
+      },
+    ])
+  })
+
+  it('REQ-229: arte inexistente → 400 CONTENT_INVALID "Imagem não encontrada."; nada criado', async () => {
+    const server = ctx.app.getHttpServer()
+    const response = await request(server)
+      .post('/lab/content/collections/bosque/classes')
+      .send({
+        ...MAGE_INPUT,
+        playerClass: 'druid',
+        name: 'Druida',
+        artAssetId: 'nope.png',
+      })
+
+    expect(response.status).toBe(400)
+    expect(response.body.error.details.fields).toEqual([
+      { path: 'artAssetId', message: 'Imagem não encontrada.' },
+    ])
+    await request(server).get('/lab/content/classes/druid').expect(404)
   })
 })

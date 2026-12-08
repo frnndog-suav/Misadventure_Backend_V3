@@ -1,7 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 
 import type { PartiesRepository } from '@/domain/campaign/application/repositories/parties-repository'
-import { makeAttributeCard } from '../../../test/factories/make-card'
+import {
+  makeAttributeCard,
+  makeClassDefinition,
+} from '../../../test/factories/make-card'
 import { InMemoryContentStore } from '../../../test/fakes/in-memory-content-store'
 import { InMemoryAvatarCatalog } from '../../../test/repositories/in-memory-avatar-catalog'
 import { ContentAssetUsage } from './content-asset-usage'
@@ -13,6 +16,7 @@ describe('ContentAssetUsage (REQ-207, REQ-208, REQ-209)', () => {
   let avatars: InMemoryAvatarCatalog
   let cardIdsInUse: Set<string>
   let avatarIdsInUse: Set<string>
+  let playerClassesInUse: Set<string>
   let sut: ContentAssetUsage
 
   beforeEach(() => {
@@ -21,11 +25,12 @@ describe('ContentAssetUsage (REQ-207, REQ-208, REQ-209)', () => {
     avatars = new InMemoryAvatarCatalog()
     cardIdsInUse = new Set()
     avatarIdsInUse = new Set()
+    playerClassesInUse = new Set()
     const parties = {
       findContentInUse: async () => ({
         collectionIds: new Set<string>(),
         cardIds: cardIdsInUse,
-        playerClasses: new Set<string>(),
+        playerClasses: playerClassesInUse,
         avatarIds: avatarIdsInUse,
       }),
     } as unknown as PartiesRepository
@@ -107,6 +112,57 @@ describe('ContentAssetUsage (REQ-207, REQ-208, REQ-209)', () => {
       { id: 'bia', name: 'Bia', assetId: null },
     ]
     avatarIdsInUse.add('bia')
+    expect((await sut.findReferences(ART)).inSave).toBe(false)
+  })
+
+  const classCiting = (status: 'draft' | 'published') => [
+    {
+      status,
+      classDefinition: makeClassDefinition({ artAssetId: ART }),
+    },
+  ]
+
+  it('REQ-230: capa de coleção cita a imagem → inContent, não inSave', async () => {
+    store.collections = [
+      { id: 'fixture', name: 'C', description: '', coverAssetId: ART },
+    ]
+    expect(await sut.findReferences(ART)).toEqual({
+      inSave: false,
+      inContent: true,
+    })
+  })
+
+  it('REQ-230: coleção sem capa ou com outra capa não segura a imagem', async () => {
+    store.collections = [
+      { id: 'fixture', name: 'C', description: '', coverAssetId: null },
+      { id: 'other', name: 'O', description: '' },
+    ]
+    expect(await sut.findReferences(ART)).toEqual({
+      inSave: false,
+      inContent: false,
+    })
+  })
+
+  it('REQ-229: classe (rascunho) cita a arte → inContent, não inSave', async () => {
+    store.classes = classCiting('draft')
+    expect(await sut.findReferences(ART)).toEqual({
+      inSave: false,
+      inContent: true,
+    })
+  })
+
+  it('REQ-229: classe que cita a arte está num save → inSave e inContent', async () => {
+    store.classes = classCiting('published')
+    playerClassesInUse.add('warrior')
+    expect(await sut.findReferences(ART)).toEqual({
+      inSave: true,
+      inContent: true,
+    })
+  })
+
+  it('REQ-229: save que usa outra classe não segura esta imagem', async () => {
+    store.classes = classCiting('published')
+    playerClassesInUse.add('rogue')
     expect((await sut.findReferences(ART)).inSave).toBe(false)
   })
 })

@@ -10,6 +10,7 @@ import type {
 } from '@/domain/catalog/enterprise/value-objects/content'
 
 export type TEditorCollectionSummary = TContentCollection & {
+  coverAssetId: string | null
   publishedCount: number
   draftCount: number
 }
@@ -32,6 +33,7 @@ export function summarizeCollection(
     id: collection.id,
     name: collection.name,
     description: collection.description,
+    coverAssetId: collection.coverAssetId ?? null,
     publishedCount,
     draftCount: cards.length - publishedCount,
   }

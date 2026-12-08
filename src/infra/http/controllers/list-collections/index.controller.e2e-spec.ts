@@ -24,6 +24,8 @@ describe('GET /catalog/collections (e2e)', () => {
       {
         id: 'fixture',
         name: 'Coleção de Teste',
+        coverAssetId: null,
+        coverImageUrl: null,
         cardCounts: {
           zone: 4,
           attribute: 3,

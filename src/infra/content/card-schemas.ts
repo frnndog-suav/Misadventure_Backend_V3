@@ -6,6 +6,7 @@ import {
   ARROW_LAYOUTS,
   ATTRIBUTE_ART,
   ATTRIBUTE_KINDS,
+  ATTRIBUTE_AFFINITIES,
   ATTRIBUTES,
   ELEMENTS,
   ENCHANTMENT_KINDS,
@@ -20,6 +21,7 @@ import {
   RARITIES,
   ZONE_ACTIONS,
   ZONE_TYPES,
+  type TAttribute,
   type TCardType,
   type TModifier,
 } from '@/domain/catalog/enterprise/value-objects/card'
@@ -453,6 +455,26 @@ export const cardInputSchema = z.discriminatedUnion('type', [
   cardSchemas.mount.omit({ id: true }).extend(inputKeys('mount')),
 ])
 
+/** REQ-228: textos de apresentação; ausentes = legado (`null`). */
+const presentationText = {
+  description: z.string().nullable().optional(),
+  flavorText: flavorText.optional(),
+}
+
+/** REQ-228: os 9 atributos, cada um com um dos 4 níveis. */
+const affinityLevel = z.enum(ATTRIBUTE_AFFINITIES)
+const attributeAffinity = z.strictObject(
+  Object.fromEntries(
+    ATTRIBUTES.map((attribute) => [attribute, affinityLevel])
+  ) as Record<TAttribute, typeof affinityLevel>
+)
+
+const classPresentation = {
+  ...presentationText,
+  attributeAffinity: attributeAffinity.optional(),
+  artAssetId: z.string().min(1).nullable().optional(),
+}
+
 /**
  * Uma classe do `class.json` (D-40): sem `collectionId` (vem do caminho),
  * `status` opcional como nas cartas (D-47). Faixas, unicidade, deck e trava
@@ -461,6 +483,7 @@ export const cardInputSchema = z.discriminatedUnion('type', [
 /** `ClassInput` do editor (CONTRATO FEAT-06): a classe sem `collectionId`. */
 export const classInputSchema = z.strictObject({
   playerClass: z.enum(PLAYER_CLASSES),
+  ...classPresentation,
   name: text,
   essentialAttributes: z.array(z.enum(ATTRIBUTES)),
   baseModifiers: enemyModifiers,
@@ -473,6 +496,7 @@ export const classInputSchema = z.strictObject({
         additionalAttributes: z.array(z.enum(ATTRIBUTES)).max(2),
         reinforcedAttributes: z.array(z.enum(ATTRIBUTES)),
         effects: z.array(effectSchema),
+        ...presentationText,
       })
     )
     .default([]),
@@ -483,4 +507,5 @@ export const classFileSchema = classInputSchema.extend({ status })
 export const collectionFileSchema = z.strictObject({
   name: text,
   description: z.string().optional(),
+  coverAssetId: z.string().optional(),
 })
