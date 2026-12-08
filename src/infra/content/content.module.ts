@@ -2,6 +2,7 @@ import { Global, Module } from '@nestjs/common'
 
 import { AssetStorage } from '@/core/ports/asset-storage'
 import { ContentHasher } from '@/core/ports/content-hasher'
+import { ThumbnailGenerator } from '@/core/ports/thumbnail-generator'
 import { PartiesRepository } from '@/domain/campaign/application/repositories/parties-repository'
 import { AssetCatalog } from '@/domain/catalog/application/repositories/asset-catalog'
 import { AssetUsage } from '@/domain/catalog/application/repositories/asset-usage'
@@ -15,6 +16,7 @@ import { ContentStore } from '@/domain/catalog/application/repositories/content-
 import { FileAssetCatalog, loadAssets } from '../assets/file-asset-catalog'
 import { FileAssetStorage } from '../assets/file-asset-storage'
 import { NodeContentHasher } from '../assets/node-content-hasher'
+import { SharpThumbnailGenerator } from '../assets/sharp-thumbnail-generator'
 import { ContentAssetUsage } from '../assets/content-asset-usage'
 import { EnvService } from '../env/env.service'
 import { FileAvatarCatalog, loadAvatars } from './file-avatar-catalog'
@@ -67,6 +69,7 @@ import { ZodClassInputParser } from './zod-class-input-parser'
         new FileAssetStorage(env.get('CONTENT_DIR')),
     },
     { provide: ContentHasher, useClass: NodeContentHasher },
+    { provide: ThumbnailGenerator, useClass: SharpThumbnailGenerator },
     {
       provide: AssetUsage,
       inject: [
@@ -91,6 +94,7 @@ import { ZodClassInputParser } from './zod-class-input-parser'
     AssetCatalog,
     AssetStorage,
     ContentHasher,
+    ThumbnailGenerator,
     AssetUsage,
     CardCatalog,
     AvatarCatalog,

@@ -1,3 +1,4 @@
+import type { TAssetUrls } from '@/infra/assets/asset-urls'
 import type { TMapBackground } from '@/domain/catalog/application/use-cases/list-map-backgrounds'
 
 /** CONTRATO FEAT-39, tipo `MapBackgroundOption`. */
@@ -6,15 +7,23 @@ export type TMapBackgroundHttp = {
   origin: 'collectionCover' | 'uploaded'
   name: string
   imageUrl: string
+  thumbnailUrl: string
   ownerId: string | null
 }
 
 export class MapBackgroundPresenter {
-  /** `publicUrl` é `PUBLIC_ASSETS_URL` (sem barra final): o backend monta a URL. */
+  /** `urls` monta as URLs a partir de `PUBLIC_ASSETS_URL`: o backend monta a URL. */
   static toHTTP(
     { id, origin, name, assetId, ownerId }: TMapBackground,
-    publicUrl: string
+    urls: TAssetUrls
   ): TMapBackgroundHttp {
-    return { id, origin, name, imageUrl: `${publicUrl}/${assetId}`, ownerId }
+    return {
+      id,
+      origin,
+      name,
+      imageUrl: urls.image(assetId),
+      thumbnailUrl: urls.thumbnail(assetId),
+      ownerId,
+    }
   }
 }

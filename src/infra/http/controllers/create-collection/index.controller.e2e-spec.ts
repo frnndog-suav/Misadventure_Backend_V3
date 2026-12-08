@@ -42,6 +42,7 @@ describe('POST /lab/content/collections (e2e)', () => {
       ...BOSQUE_INPUT,
       coverAssetId: null,
       coverImageUrl: null,
+      coverThumbnailUrl: null,
       publishedCount: 0,
       draftCount: 0,
       cardCounts: ZERO_TYPES,

@@ -22,7 +22,7 @@ export class DuplicateCardController {
     }
     return EditorCardPresenter.toHTTP(
       result.value.editorCard,
-      this.env.get('PUBLIC_ASSETS_URL')
+      this.env.assetUrls()
     )
   }
 }

@@ -117,4 +117,10 @@ describe('ZodClassInputParser', () => {
       { ...MAGE, specializations: [] }
     )
   })
+
+  it('REQ-237: thumbnailUrl (só da resposta) é ignorada', () => {
+    const body = { ...MAGE, thumbnailUrl: 'http://x/thumbs/a.png.webp' }
+
+    expect(parser.parse(body).value).toEqual({ ...MAGE, specializations: [] })
+  })
 })

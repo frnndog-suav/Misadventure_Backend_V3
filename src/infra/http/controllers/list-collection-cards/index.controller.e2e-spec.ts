@@ -9,6 +9,7 @@ const STRENGTH_BASIC = {
   collectionId: 'fixture',
   artAssetId: null,
   imageUrl: null,
+  thumbnailUrl: null,
   name: 'Força',
   flavorText: null,
   rarity: 'common',

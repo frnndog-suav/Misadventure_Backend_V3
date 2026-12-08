@@ -26,7 +26,7 @@ export class CreateClassController {
     }
     return EditorClassPresenter.toHTTP(
       result.value.editorClass,
-      this.env.get('PUBLIC_ASSETS_URL')
+      this.env.assetUrls()
     )
   }
 }

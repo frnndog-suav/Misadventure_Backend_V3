@@ -1,5 +1,5 @@
 import { type Either, left, right } from '@/core/error/either'
-import { AssetStorage } from '@/core/ports/asset-storage'
+import { AssetStorage, thumbnailId } from '@/core/ports/asset-storage'
 import { AssetCatalog } from '@/domain/catalog/application/repositories/asset-catalog'
 import { AssetUsage } from '@/domain/catalog/application/repositories/asset-usage'
 import { AssetNotFoundError } from '@/domain/catalog/application/use-cases/_errors/asset-not-found-error'
@@ -40,6 +40,7 @@ export class DeleteAssetUseCase {
     }
 
     await this.assetStorage.delete(assetId)
+    await this.assetStorage.delete(thumbnailId(assetId))
     await this.assetCatalog.delete(assetId)
 
     return right(null)

@@ -23,7 +23,7 @@ export class CreateCollectionController {
     }
     return EditorCollectionPresenter.toHTTP(
       result.value.collection,
-      this.env.get('PUBLIC_ASSETS_URL')
+      this.env.assetUrls()
     )
   }
 }

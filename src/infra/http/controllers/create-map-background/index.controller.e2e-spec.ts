@@ -58,6 +58,7 @@ describe('/player/map-backgrounds e /player/avatars sem laboratório (e2e)', () 
       origin: 'uploaded',
       name: 'Imagem enviada',
       imageUrl: `${URL_BASE}/${RED_ID}`,
+      thumbnailUrl: `${URL_BASE}/thumbs/${RED_ID}.webp`,
       ownerId: null,
     })
     expect(second.status).toBe(201)

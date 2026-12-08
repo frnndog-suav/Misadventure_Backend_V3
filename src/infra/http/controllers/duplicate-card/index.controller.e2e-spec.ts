@@ -27,6 +27,7 @@ describe('POST /lab/content/cards/:cardId/duplicate (e2e)', () => {
         collectionId: 'fixture',
         artAssetId: null,
         imageUrl: null,
+        thumbnailUrl: null,
         name: 'Força',
         flavorText: null,
         rarity: 'common',

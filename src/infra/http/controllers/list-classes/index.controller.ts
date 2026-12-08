@@ -16,9 +16,9 @@ export class ListClassesController {
   @Get()
   async handle(): Promise<TClassDefinitionHttp[]> {
     const result = await this.listClasses.execute()
-    const publicUrl = this.env.get('PUBLIC_ASSETS_URL')
+    const urls = this.env.assetUrls()
     return result.value.classes.map((classDefinition) =>
-      ClassPresenter.toHTTP(classDefinition, publicUrl)
+      ClassPresenter.toHTTP(classDefinition, urls)
     )
   }
 }

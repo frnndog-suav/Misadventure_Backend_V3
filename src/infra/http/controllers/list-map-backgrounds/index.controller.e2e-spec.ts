@@ -47,6 +47,7 @@ describe('GET /player/map-backgrounds (e2e)', () => {
         origin: 'collectionCover',
         name: 'Coleção de Teste',
         imageUrl: `${URL_BASE}/${RED_ID}`,
+        thumbnailUrl: `${URL_BASE}/thumbs/${RED_ID}.webp`,
         ownerId: null,
       },
       {
@@ -54,6 +55,7 @@ describe('GET /player/map-backgrounds (e2e)', () => {
         origin: 'uploaded',
         name: 'Imagem enviada',
         imageUrl: `${URL_BASE}/${BLUE_ID}`,
+        thumbnailUrl: `${URL_BASE}/thumbs/${BLUE_ID}.webp`,
         ownerId: null,
       },
     ])

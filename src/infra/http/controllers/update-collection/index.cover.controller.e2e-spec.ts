@@ -48,6 +48,7 @@ describe('Capa da coleção (e2e)', () => {
     expect(editor.body).toMatchObject({
       coverAssetId: null,
       coverImageUrl: null,
+      coverThumbnailUrl: null,
     })
 
     const list = await request(server())
@@ -56,6 +57,7 @@ describe('Capa da coleção (e2e)', () => {
     expect(list.body[0]).toMatchObject({
       coverAssetId: null,
       coverImageUrl: null,
+      coverThumbnailUrl: null,
     })
 
     const catalog = await request(server()).get('/catalog/collections')
@@ -63,6 +65,7 @@ describe('Capa da coleção (e2e)', () => {
     expect(catalog.body[0]).toMatchObject({
       coverAssetId: null,
       coverImageUrl: null,
+      coverThumbnailUrl: null,
     })
   })
 
@@ -99,6 +102,7 @@ describe('Capa da coleção (e2e)', () => {
       id: 'bosque',
       coverAssetId: RED_ID,
       coverImageUrl: `${URL_BASE}/${RED_ID}`,
+      coverThumbnailUrl: `${URL_BASE}/thumbs/${RED_ID}.webp`,
     })
 
     const file = JSON.parse(
@@ -127,6 +131,7 @@ describe('Capa da coleção (e2e)', () => {
     ).toMatchObject({
       coverAssetId: RED_ID,
       coverImageUrl: `${URL_BASE}/${RED_ID}`,
+      coverThumbnailUrl: `${URL_BASE}/thumbs/${RED_ID}.webp`,
     })
   })
 
@@ -165,6 +170,7 @@ describe('Capa da coleção (e2e)', () => {
     expect(copy.body).toMatchObject({
       coverAssetId: RED_ID,
       coverImageUrl: `${URL_BASE}/${RED_ID}`,
+      coverThumbnailUrl: `${URL_BASE}/thumbs/${RED_ID}.webp`,
     })
   })
 
@@ -182,6 +188,7 @@ describe('Capa da coleção (e2e)', () => {
     expect(removed.body).toMatchObject({
       coverAssetId: null,
       coverImageUrl: null,
+      coverThumbnailUrl: null,
     })
     const file = JSON.parse(
       await readFile(join(ctx.root, 'bosque/collection.json'), 'utf8')

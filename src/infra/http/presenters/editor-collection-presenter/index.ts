@@ -1,3 +1,4 @@
+import type { TAssetUrls } from '@/infra/assets/asset-urls'
 import type {
   TEditorCollection,
   TEditorCollectionSummary,
@@ -14,6 +15,7 @@ export interface TEditorCollectionSummaryHttp {
   description: string
   coverAssetId: string | null
   coverImageUrl: string | null
+  coverThumbnailUrl: string | null
   publishedCount: number
   draftCount: number
 }
@@ -26,10 +28,10 @@ export interface TEditorCollectionHttp extends TEditorCollectionSummaryHttp {
 }
 
 export class EditorCollectionPresenter {
-  /** `publicUrl` é `PUBLIC_ASSETS_URL` (sem barra final): o backend monta a URL (REQ-230). */
+  /** `urls` monta as URLs a partir de `PUBLIC_ASSETS_URL`: o backend monta a URL (REQ-230, REQ-237). */
   static toSummaryHTTP(
     summary: TEditorCollectionSummary,
-    publicUrl: string
+    urls: TAssetUrls
   ): TEditorCollectionSummaryHttp {
     return {
       id: summary.id,
@@ -37,9 +39,11 @@ export class EditorCollectionPresenter {
       description: summary.description,
       coverAssetId: summary.coverAssetId,
       coverImageUrl:
+        summary.coverAssetId === null ? null : urls.image(summary.coverAssetId),
+      coverThumbnailUrl:
         summary.coverAssetId === null
           ? null
-          : `${publicUrl}/${summary.coverAssetId}`,
+          : urls.thumbnail(summary.coverAssetId),
       publishedCount: summary.publishedCount,
       draftCount: summary.draftCount,
     }
@@ -47,10 +51,10 @@ export class EditorCollectionPresenter {
 
   static toHTTP(
     collection: TEditorCollection,
-    publicUrl: string
+    urls: TAssetUrls
   ): TEditorCollectionHttp {
     return {
-      ...EditorCollectionPresenter.toSummaryHTTP(collection, publicUrl),
+      ...EditorCollectionPresenter.toSummaryHTTP(collection, urls),
       cardCounts: { ...collection.cardCounts },
       rarityCounts: { ...collection.rarityCounts },
       tags: [...collection.tags],

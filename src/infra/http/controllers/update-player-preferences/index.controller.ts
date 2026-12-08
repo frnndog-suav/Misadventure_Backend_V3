@@ -21,9 +21,6 @@ export class UpdatePlayerPreferencesController {
     const result = await this.updatePlayerPreferences.execute({ body })
     if (result.isLeft()) throw new DomainErrorException(result.value)
 
-    return PlayerPreferencesPresenter.toHTTP(
-      result.value,
-      this.env.get('PUBLIC_ASSETS_URL')
-    )
+    return PlayerPreferencesPresenter.toHTTP(result.value, this.env.assetUrls())
   }
 }

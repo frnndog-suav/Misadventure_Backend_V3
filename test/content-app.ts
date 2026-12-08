@@ -10,7 +10,8 @@ import { createApp } from './lab-app'
  * (`CONTENT_DIR` é lido quando o `app.module` é importado).
  */
 export async function createContentApp(
-  prepare?: (root: string) => Promise<void>
+  prepare?: (root: string) => Promise<void>,
+  options: { realThumbnails?: boolean } = {}
 ): Promise<{
   app: INestApplication
   root: string
@@ -23,7 +24,7 @@ export async function createContentApp(
   // Com --pool=vmForks o process.env é do processo: devolve o valor no close.
   const previousContentDir = process.env.CONTENT_DIR
   process.env.CONTENT_DIR = root
-  const app = await createApp(true)
+  const app = await createApp(true, options)
   return {
     app,
     root,

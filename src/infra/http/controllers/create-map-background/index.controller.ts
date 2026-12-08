@@ -51,7 +51,7 @@ export class CreateMapBackgroundController {
         assetId: upload.assetId,
         ownerId: upload.ownerId,
       },
-      this.env.get('PUBLIC_ASSETS_URL')
+      this.env.assetUrls()
     )
   }
 }

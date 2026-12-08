@@ -95,6 +95,7 @@ describe('POST /lab/content/cards/:cardId/publish (e2e)', () => {
       attributeArt: 'exclusive',
       artAssetId: null,
       imageUrl: null,
+      thumbnailUrl: null,
     })
 
     const rejected = await request(server).post(`${card}/publish`).expect(400)

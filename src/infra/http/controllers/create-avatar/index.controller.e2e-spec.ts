@@ -37,6 +37,7 @@ describe('POST /lab/content/avatars (e2e)', () => {
       name: 'Lia',
       assetId: RED_ID,
       imageUrl: `${URL_BASE}/${RED_ID}`,
+      thumbnailUrl: `${URL_BASE}/thumbs/${RED_ID}.webp`,
       origin: 'gallery',
       ownerId: null,
     })

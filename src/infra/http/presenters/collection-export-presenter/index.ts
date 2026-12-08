@@ -1,3 +1,4 @@
+import type { TAssetUrls } from '@/infra/assets/asset-urls'
 import type { TCollectionExport } from '@/domain/catalog/enterprise/value-objects/content'
 import {
   EditorClassPresenter,
@@ -32,7 +33,7 @@ export interface TAssetFileHttp {
 export class CollectionExportPresenter {
   static toHTTP(
     file: TCollectionExport,
-    publicUrl: string
+    urls: TAssetUrls
   ): TCollectionExportHttp {
     return {
       formatVersion: file.formatVersion,
@@ -44,11 +45,9 @@ export class CollectionExportPresenter {
           ? { coverAssetId: file.collection.coverAssetId }
           : {}),
       },
-      cards: file.cards.map((entry) =>
-        EditorCardPresenter.toHTTP(entry, publicUrl)
-      ),
+      cards: file.cards.map((entry) => EditorCardPresenter.toHTTP(entry, urls)),
       classes: file.classes.map((entry) =>
-        EditorClassPresenter.toHTTP(entry, publicUrl)
+        EditorClassPresenter.toHTTP(entry, urls)
       ),
       assets: file.assets.map((asset) => ({
         id: asset.id,

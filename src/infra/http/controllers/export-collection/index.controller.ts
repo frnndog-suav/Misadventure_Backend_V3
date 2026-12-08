@@ -24,7 +24,7 @@ export class ExportCollectionController {
     }
     return CollectionExportPresenter.toHTTP(
       result.value.file,
-      this.env.get('PUBLIC_ASSETS_URL')
+      this.env.assetUrls()
     )
   }
 }

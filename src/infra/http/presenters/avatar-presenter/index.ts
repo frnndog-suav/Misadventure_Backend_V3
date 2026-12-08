@@ -1,3 +1,4 @@
+import type { TAssetUrls } from '@/infra/assets/asset-urls'
 import type { TAvatarOption } from '@/domain/catalog/application/repositories/avatar-catalog'
 import type { TCatalogAvatar } from '@/domain/catalog/application/use-cases/list-catalog-avatars'
 
@@ -7,30 +8,32 @@ export type TAvatarOptionHttp = {
   name: string
   assetId: string | null
   imageUrl: string | null
+  thumbnailUrl: string | null
   origin: 'gallery' | 'uploaded'
   /** Reservado para a FEAT-25; `null` até lá. */
   ownerId: string | null
 }
 
 export class AvatarPresenter {
-  /** Avatar do `AvatarCatalog` (galeria do Editor): `origin: 'gallery'`. `publicUrl` é `PUBLIC_ASSETS_URL` (sem barra final). */
-  static toHTTP(avatar: TAvatarOption, publicUrl: string): TAvatarOptionHttp {
+  /** Avatar do `AvatarCatalog` (galeria do Editor): `origin: 'gallery'`. `urls` monta as URLs a partir de `PUBLIC_ASSETS_URL`. */
+  static toHTTP(avatar: TAvatarOption, urls: TAssetUrls): TAvatarOptionHttp {
     return AvatarPresenter.fromCatalog(
       { ...avatar, origin: 'gallery', ownerId: null },
-      publicUrl
+      urls
     )
   }
 
   /** Item de `GET /catalog/avatars`: galeria ou enviado pelo jogador. */
   static fromCatalog(
     { id, name, assetId, origin, ownerId }: TCatalogAvatar,
-    publicUrl: string
+    urls: TAssetUrls
   ): TAvatarOptionHttp {
     return {
       id,
       name,
       assetId,
-      imageUrl: assetId === null ? null : `${publicUrl}/${assetId}`,
+      imageUrl: assetId === null ? null : urls.image(assetId),
+      thumbnailUrl: assetId === null ? null : urls.thumbnail(assetId),
       origin,
       ownerId,
     }

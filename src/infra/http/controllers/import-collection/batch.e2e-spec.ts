@@ -31,6 +31,9 @@ import {
 import randomEvents from '../../../../../test/fixtures/content/fixture/randomEvent.json'
 import { InMemoryPartiesRepository } from '../../../../../test/repositories/in-memory-parties-repository'
 
+import { ThumbnailGenerator } from '@/core/ports/thumbnail-generator'
+import { FixedThumbnailGenerator } from '../../../../../test/fakes/fixed-thumbnail-generator'
+
 const path = '/lab/content/import/batch'
 const routes = [path, path + '/validate']
 const cards = (collectionId: string, ...cards: unknown[]) => ({
@@ -93,6 +96,8 @@ async function createApp(imports: (typeof ContentModule)[], root: string) {
     imports: [Dependencies, ...imports],
     providers: [{ provide: APP_FILTER, useClass: AllExceptionsFilter }],
   })
+    .overrideProvider(ThumbnailGenerator)
+    .useValue(new FixedThumbnailGenerator())
     .overrideProvider(EnvService)
     .useValue({
       get: (key: string) =>

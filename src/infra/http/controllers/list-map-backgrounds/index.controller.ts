@@ -17,9 +17,9 @@ export class ListMapBackgroundsController {
   @Get()
   async handle(): Promise<TMapBackgroundHttp[]> {
     const result = await this.listMapBackgrounds.execute()
-    const publicUrl = this.env.get('PUBLIC_ASSETS_URL')
+    const urls = this.env.assetUrls()
     return result.value.backgrounds.map((background) =>
-      MapBackgroundPresenter.toHTTP(background, publicUrl)
+      MapBackgroundPresenter.toHTTP(background, urls)
     )
   }
 }

@@ -17,9 +17,6 @@ export class GetCardController {
     if (result.isLeft()) {
       throw new DomainErrorException(result.value)
     }
-    return CardPresenter.toHTTP(
-      result.value.card,
-      this.env.get('PUBLIC_ASSETS_URL')
-    )
+    return CardPresenter.toHTTP(result.value.card, this.env.assetUrls())
   }
 }

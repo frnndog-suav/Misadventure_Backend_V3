@@ -1,3 +1,4 @@
+import type { TAssetUrls } from '@/infra/assets/asset-urls'
 import {
   resolveAttributeAffinity,
   type TAttribute,
@@ -28,13 +29,14 @@ export interface TClassDefinitionHttp {
   attributeAffinity: Record<TAttribute, TAttributeAffinity>
   artAssetId: string | null
   imageUrl: string | null
+  thumbnailUrl: string | null
 }
 
 export class ClassPresenter {
-  /** `publicUrl` é `PUBLIC_ASSETS_URL` (sem barra final): o backend monta a URL (REQ-228). */
+  /** `urls` monta as URLs a partir de `PUBLIC_ASSETS_URL`: o backend monta a URL (REQ-228, REQ-237). */
   static toHTTP(
     classDefinition: TClassDefinition,
-    publicUrl: string
+    urls: TAssetUrls
   ): TClassDefinitionHttp {
     const artAssetId = classDefinition.artAssetId ?? null
     return {
@@ -47,7 +49,8 @@ export class ClassPresenter {
       flavorText: classDefinition.flavorText ?? null,
       attributeAffinity: { ...resolveAttributeAffinity(classDefinition) },
       artAssetId,
-      imageUrl: artAssetId === null ? null : `${publicUrl}/${artAssetId}`,
+      imageUrl: artAssetId === null ? null : urls.image(artAssetId),
+      thumbnailUrl: artAssetId === null ? null : urls.thumbnail(artAssetId),
       specializations: (classDefinition.specializations ?? []).map(
         (option) => ({
           ...option,

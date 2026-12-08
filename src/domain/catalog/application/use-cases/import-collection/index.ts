@@ -1,6 +1,7 @@
 import { type Either, left, right } from '@/core/error/either'
-import { AssetStorage } from '@/core/ports/asset-storage'
+import { AssetStorage, thumbnailId } from '@/core/ports/asset-storage'
 import { ContentHasher } from '@/core/ports/content-hasher'
+import { ThumbnailGenerator } from '@/core/ports/thumbnail-generator'
 import { breaksCommercialCollectionReferences } from '@/domain/catalog/enterprise/commercial-collections'
 import { PartiesRepository } from '@/domain/campaign/application/repositories/parties-repository'
 import { AssetCatalog } from '@/domain/catalog/application/repositories/asset-catalog'
@@ -115,7 +116,8 @@ export class ImportCollectionUseCase {
     private readonly partiesRepository: PartiesRepository,
     private readonly assetCatalog?: AssetCatalog,
     private readonly assetStorage?: AssetStorage,
-    private readonly contentHasher?: ContentHasher
+    private readonly contentHasher?: ContentHasher,
+    private readonly thumbnailGenerator?: ThumbnailGenerator
   ) {}
 
   async execute(
@@ -168,7 +170,7 @@ export class ImportCollectionUseCase {
     }
 
     const collection = this.readCollection(body.collection, issues)
-    const fileAssets = this.readAssets(body.assets, issues)
+    const fileAssets = await this.readAssets(body.assets, issues)
 
     // REQ-82 (D-91): cartas das outras coleções citadas em `rewardDecks`.
     const outside = collection
@@ -334,11 +336,13 @@ export class ImportCollectionUseCase {
   /**
    * `assets` do arquivo (`assets.N`, REQ-210): só os válidos, sem repetir
    * `id`. Ausente = []. Sem as portas de armazenamento e hash, ignorados.
+   * REQ-236: o asset que ainda falta no servidor gera a miniatura aqui; se ela
+   * não sai, o item é `invalidAsset` (nada é gravado).
    */
-  private readAssets(
+  private async readAssets(
     raw: unknown,
     issues: TContentIssue[]
-  ): TParsedAssetFile[] {
+  ): Promise<TParsedAssetFile[]> {
     if (raw === undefined || !this.assetStorage || !this.contentHasher) {
       return []
     }
@@ -349,20 +353,37 @@ export class ImportCollectionUseCase {
 
     const hasher = this.contentHasher
     const parsed = new Map<string, TParsedAssetFile>()
-    raw.forEach((entry: unknown, index) => {
+    for (const [index, entry] of (raw as unknown[]).entries()) {
       const path = `assets.${index}`
       if (!isRecord(entry)) {
         issues.push({ path, reason: 'notAnObject' })
-        return
+        continue
       }
       const file = parseAssetFile(entry, (bytes) => hasher.sha256Hex(bytes))
       if (!file) {
         issues.push({ path, reason: 'invalidAsset' })
-        return
+        continue
       }
-      if (!parsed.has(file.asset.id)) parsed.set(file.asset.id, file)
-    })
+      if (parsed.has(file.asset.id)) continue
+      if (await this.isMissing(file.asset.id)) {
+        const thumbnail = await this.thumbnailGenerator?.generate(file.bytes)
+        if (thumbnail === null) {
+          issues.push({ path, reason: 'invalidAsset' })
+          continue
+        }
+        file.thumbnail = thumbnail
+      }
+      parsed.set(file.asset.id, file)
+    }
     return [...parsed.values()]
+  }
+
+  /** Falta o registro ou o arquivo do asset no servidor (precisa ser gravado). */
+  private async isMissing(id: string): Promise<boolean> {
+    return (
+      !(await this.assetCatalog?.find(id)) ||
+      !(await this.assetStorage?.exists(id))
+    )
   }
 
   /** Grava o arquivo e o registro dos que faltam; regrava o arquivo que sumiu do armazenamento. */
@@ -373,7 +394,7 @@ export class ImportCollectionUseCase {
     const catalog = this.assetCatalog
     const storage = this.assetStorage
     if (!catalog || !storage) return
-    for (const { asset, bytes } of files) {
+    for (const { asset, bytes, thumbnail } of files) {
       const existing = await catalog.find(asset.id)
       if (!existing || !(await storage.exists(asset.id))) {
         if (undo) {
@@ -385,6 +406,16 @@ export class ImportCollectionUseCase {
           )
         }
         await storage.put(asset.id, bytes)
+        if (thumbnail) {
+          const thumbId = thumbnailId(asset.id)
+          const previousThumb = undo ? await storage.get(thumbId) : null
+          undo?.push(() =>
+            previousThumb
+              ? storage.put(thumbId, previousThumb)
+              : storage.delete(thumbId)
+          )
+          await storage.put(thumbId, thumbnail)
+        }
       }
       if (!existing) {
         await catalog.save(asset)
@@ -575,8 +606,11 @@ export class ImportCollectionUseCase {
       const parsed = this.classInputParser.parse(
         Object.fromEntries(
           Object.entries(raw).filter(
-            // `imageUrl` só existe na resposta (REQ-229): o export a traz e o import a ignora.
-            ([key]) => key !== 'collectionId' && key !== 'imageUrl'
+            // `imageUrl` e `thumbnailUrl` só existem na resposta (REQ-229, REQ-237): o export as traz e o import as ignora.
+            ([key]) =>
+              key !== 'collectionId' &&
+              key !== 'imageUrl' &&
+              key !== 'thumbnailUrl'
           )
         )
       )
@@ -740,9 +774,12 @@ export class ImportCollectionUseCase {
       const parsed = this.cardInputParser.parse({
         ...Object.fromEntries(
           Object.entries(raw).filter(
-            // `imageUrl` só existe na resposta (REQ-208): o export a traz e o import a ignora.
+            // `imageUrl` e `thumbnailUrl` só existem na resposta (REQ-208, REQ-237): o export as traz e o import as ignora.
             ([key]) =>
-              key !== 'id' && key !== 'collectionId' && key !== 'imageUrl'
+              key !== 'id' &&
+              key !== 'collectionId' &&
+              key !== 'imageUrl' &&
+              key !== 'thumbnailUrl'
           )
         ),
         slug: id.slice(prefix.length),

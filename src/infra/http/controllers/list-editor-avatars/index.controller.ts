@@ -17,9 +17,9 @@ export class ListEditorAvatarsController {
   @Get()
   async handle(): Promise<TAvatarOptionHttp[]> {
     const result = await this.listAvatars.execute()
-    const publicUrl = this.env.get('PUBLIC_ASSETS_URL')
+    const urls = this.env.assetUrls()
     return result.value.avatars.map((avatar) =>
-      AvatarPresenter.toHTTP(avatar, publicUrl)
+      AvatarPresenter.toHTTP(avatar, urls)
     )
   }
 }

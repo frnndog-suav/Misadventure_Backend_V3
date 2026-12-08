@@ -1,13 +1,14 @@
 import { mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 
-import { AssetStorage } from '@/core/ports/asset-storage'
+import { AssetStorage, THUMBNAILS_PREFIX } from '@/core/ports/asset-storage'
 
 import { ASSETS_DIR } from './asset-paths'
 
 /**
  * Arquivos de imagem em `CONTENT_DIR/assets/<id>` (D-168). O `nginx` serve a
- * mesma pasta, só leitura (D-167). Id com separador de caminho é recusado.
+ * mesma pasta, só leitura (D-167). Id com separador de caminho é recusado,
+ * exceto `thumbs/<arquivo>` (miniaturas, D-188 b).
  */
 export class FileAssetStorage extends AssetStorage {
   private readonly dir: string
@@ -18,7 +19,10 @@ export class FileAssetStorage extends AssetStorage {
   }
 
   private pathOf(id: string): string {
-    if (id === '' || id === '..' || /[\\/]/.test(id)) {
+    const name = id.startsWith(THUMBNAILS_PREFIX)
+      ? id.slice(THUMBNAILS_PREFIX.length)
+      : id
+    if (name === '' || name === '..' || /[\\/]/.test(name)) {
       throw new Error(`Id de asset inválido: "${id}".`)
     }
     return join(this.dir, id)
@@ -26,7 +30,7 @@ export class FileAssetStorage extends AssetStorage {
 
   async put(id: string, bytes: Uint8Array): Promise<void> {
     const path = this.pathOf(id)
-    await mkdir(this.dir, { recursive: true })
+    await mkdir(dirname(path), { recursive: true })
     await writeFile(path, bytes)
   }
 

@@ -44,6 +44,28 @@ describe('FileAssetStorage (REQ-206, D-168)', () => {
     expect(await storage.exists('abc.png')).toBe(false)
   })
 
+  it('REQ-236: a miniatura vai em CONTENT_DIR/assets/thumbs/<id>.webp, criando a pasta', async () => {
+    await storage.put('thumbs/abc.png.webp', Uint8Array.from([7]))
+
+    expect([
+      ...(await readFile(join(root, 'assets', 'thumbs', 'abc.png.webp'))),
+    ]).toEqual([7])
+    expect(await storage.exists('thumbs/abc.png.webp')).toBe(true)
+    expect([...((await storage.get('thumbs/abc.png.webp')) ?? [])]).toEqual([7])
+    await storage.delete('thumbs/abc.png.webp')
+    expect(await storage.exists('thumbs/abc.png.webp')).toBe(false)
+  })
+
+  it.each([
+    'thumbs/../x.png',
+    'thumbs/a/b.webp',
+    'thumbs/',
+    'thumbs/..',
+    'other/a.webp',
+  ])('REQ-236: id %j fora de thumbs/<arquivo> é recusado', async (id) => {
+    await expect(storage.put(id, Uint8Array.from([1]))).rejects.toThrow()
+  })
+
   it.each(['../x.png', 'a/b.png', 'a\\b.png', '', '..'])(
     'REQ-206: id %j (fora da pasta) é recusado',
     async (id) => {

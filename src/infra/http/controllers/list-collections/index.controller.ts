@@ -16,9 +16,9 @@ export class ListCollectionsController {
   @Get()
   async handle(): Promise<TCollectionSummaryHttp[]> {
     const result = await this.listCollections.execute()
-    const publicUrl = this.env.get('PUBLIC_ASSETS_URL')
+    const urls = this.env.assetUrls()
     return result.value.collections.map((summary) =>
-      CollectionPresenter.toHTTP(summary, publicUrl)
+      CollectionPresenter.toHTTP(summary, urls)
     )
   }
 }

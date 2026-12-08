@@ -10,6 +10,7 @@ import { Clock } from '@/core/ports/clock'
 import { IdGenerator } from '@/core/ports/id-generator'
 import { AssetStorage } from '@/core/ports/asset-storage'
 import { ContentHasher } from '@/core/ports/content-hasher'
+import { ThumbnailGenerator } from '@/core/ports/thumbnail-generator'
 import { ListCatalogAvatarsUseCase } from '@/domain/catalog/application/use-cases/list-catalog-avatars'
 import { GetPlayerPreferencesUseCase } from '@/domain/catalog/application/use-cases/get-player-preferences'
 import { ListMapBackgroundsUseCase } from '@/domain/catalog/application/use-cases/list-map-backgrounds'
@@ -108,6 +109,7 @@ import { AllExceptionsFilter } from './errors/all-exceptions-filter'
         AssetStorage,
         AssetCatalog,
         ContentHasher,
+        ThumbnailGenerator,
         PlayerUploadsRepository,
         IdGenerator,
         Clock,
@@ -116,12 +118,13 @@ import { AllExceptionsFilter } from './errors/all-exceptions-filter'
         storage: AssetStorage,
         assets: AssetCatalog,
         hasher: ContentHasher,
+        thumbnails: ThumbnailGenerator,
         uploads: PlayerUploadsRepository,
         ids: IdGenerator,
         clock: Clock
       ) =>
         new UploadPlayerImageUseCase(
-          new UploadAssetUseCase(storage, assets, hasher),
+          new UploadAssetUseCase(storage, assets, hasher, thumbnails),
           uploads,
           ids,
           clock

@@ -24,4 +24,19 @@ describe('Servidor de imagens (REQ-211, D-167)', () => {
     expect(conf).toMatch(/limit_except GET HEAD \{\s*deny all;\s*\}/)
     expect(conf).toMatch(/autoindex off;/)
   })
+
+  it('REQ-237: o nginx serve /assets/thumbs/ com image/webp e o mesmo cache imutável', async () => {
+    const conf = await readFile('nginx/nginx.conf', 'utf8')
+
+    expect(conf).toMatch(/location \/assets\/thumbs\/ \{/)
+    expect(conf).toMatch(/alias \/srv\/assets\/thumbs\//)
+    expect(conf).toMatch(/default_type image\/webp;/)
+    const block = /location \/assets\/thumbs\/ \{[^}]*\{[^}]*\}[^}]*\}/.exec(
+      conf
+    )?.[0]
+    expect(block).toMatch(
+      /add_header Cache-Control "public, max-age=31536000, immutable" always;/
+    )
+    expect(block).toMatch(/autoindex off;/)
+  })
 })

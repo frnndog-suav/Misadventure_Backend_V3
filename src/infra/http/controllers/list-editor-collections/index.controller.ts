@@ -16,9 +16,9 @@ export class ListEditorCollectionsController {
   @Get()
   async handle(): Promise<TEditorCollectionSummaryHttp[]> {
     const result = await this.listEditorCollections.execute()
-    const publicUrl = this.env.get('PUBLIC_ASSETS_URL')
+    const urls = this.env.assetUrls()
     return result.value.collections.map((summary) =>
-      EditorCollectionPresenter.toSummaryHTTP(summary, publicUrl)
+      EditorCollectionPresenter.toSummaryHTTP(summary, urls)
     )
   }
 }

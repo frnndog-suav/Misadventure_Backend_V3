@@ -23,9 +23,6 @@ export class ReplaceAvatarController {
     const result = await this.replaceAvatar.execute({ avatarId, body })
     if (result.isLeft()) throw new DomainErrorException(result.value)
 
-    return AvatarPresenter.toHTTP(
-      result.value.avatar,
-      this.env.get('PUBLIC_ASSETS_URL')
-    )
+    return AvatarPresenter.toHTTP(result.value.avatar, this.env.assetUrls())
   }
 }

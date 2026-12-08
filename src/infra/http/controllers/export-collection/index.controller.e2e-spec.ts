@@ -52,6 +52,7 @@ describe('GET /lab/content/collections/:collectionId/export (e2e)', () => {
             collectionId: 'bosque',
             artAssetId: null,
             imageUrl: null,
+            thumbnailUrl: null,
             name: 'Força',
             flavorText: null,
             rarity: 'common',

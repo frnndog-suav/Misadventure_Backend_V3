@@ -40,6 +40,7 @@ describe('POST /lab/content/assets (e2e)', () => {
       id: RED_ID,
       nickname: null,
       url: `${URL_BASE}/${RED_ID}`,
+      thumbnailUrl: `${URL_BASE}/thumbs/${RED_ID}.webp`,
       contentType: 'image/png',
       bytes: (await readFile(RED)).length,
       width: 4,

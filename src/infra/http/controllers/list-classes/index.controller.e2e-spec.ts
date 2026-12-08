@@ -41,6 +41,7 @@ describe('GET /catalog/classes (e2e)', () => {
       },
       artAssetId: null,
       imageUrl: null,
+      thumbnailUrl: null,
       specializations: [],
       baseModifiers: {
         attack: 6,

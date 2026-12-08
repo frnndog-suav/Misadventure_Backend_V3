@@ -85,6 +85,7 @@ describe('Classes no editor /lab/content (e2e)', () => {
         },
         artAssetId: null,
         imageUrl: null,
+        thumbnailUrl: null,
       },
     })
   })

@@ -17,9 +17,6 @@ export class GetPlayerPreferencesController {
   @Get()
   async handle(): Promise<TPlayerPreferencesHttp> {
     const result = await this.getPlayerPreferences.execute()
-    return PlayerPreferencesPresenter.toHTTP(
-      result.value,
-      this.env.get('PUBLIC_ASSETS_URL')
-    )
+    return PlayerPreferencesPresenter.toHTTP(result.value, this.env.assetUrls())
   }
 }

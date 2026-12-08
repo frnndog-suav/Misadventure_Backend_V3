@@ -27,6 +27,7 @@ describe('GET /lab/content/cards/:cardId (e2e)', () => {
         collectionId: 'fixture',
         artAssetId: null,
         imageUrl: null,
+        thumbnailUrl: null,
         name: 'Força',
         flavorText: null,
         rarity: 'common',

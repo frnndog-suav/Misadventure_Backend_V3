@@ -41,9 +41,6 @@ export class CreateAssetController {
     const result = await this.uploadAsset.execute({ bytes: file.buffer })
     if (result.isLeft()) throw new DomainErrorException(result.value)
 
-    return AssetPresenter.toHTTP(
-      result.value.asset,
-      this.env.get('PUBLIC_ASSETS_URL')
-    )
+    return AssetPresenter.toHTTP(result.value.asset, this.env.assetUrls())
   }
 }

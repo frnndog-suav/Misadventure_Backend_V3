@@ -47,9 +47,9 @@ export class ListEditorCardsController {
     if (result.isLeft()) {
       throw new DomainErrorException(result.value)
     }
-    const publicUrl = this.env.get('PUBLIC_ASSETS_URL')
+    const urls = this.env.assetUrls()
     return result.value.cards.map((card) =>
-      EditorCardPresenter.toHTTP(card, publicUrl)
+      EditorCardPresenter.toHTTP(card, urls)
     )
   }
 }

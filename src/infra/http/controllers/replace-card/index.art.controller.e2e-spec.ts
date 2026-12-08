@@ -33,6 +33,7 @@ describe('Arte das cartas (e2e)', () => {
       unknown
     > & { id: string; collectionId: string }
     delete rest.imageUrl // só na resposta (CONTRATO FEAT-35)
+    delete rest.thumbnailUrl
     return { ...rest, slug: id.slice(collectionId.length + 1) }
   }
 
@@ -72,6 +73,7 @@ describe('Arte das cartas (e2e)', () => {
     expect(put.body.card).toMatchObject({
       artAssetId: RED_ID,
       imageUrl: `${URL_BASE}/${RED_ID}`,
+      thumbnailUrl: `${URL_BASE}/thumbs/${RED_ID}.webp`,
     })
 
     const catalog = await request(server())
@@ -80,6 +82,7 @@ describe('Arte das cartas (e2e)', () => {
     expect(catalog.body).toMatchObject({
       artAssetId: RED_ID,
       imageUrl: `${URL_BASE}/${RED_ID}`,
+      thumbnailUrl: `${URL_BASE}/thumbs/${RED_ID}.webp`,
     })
 
     const listed = await request(server())

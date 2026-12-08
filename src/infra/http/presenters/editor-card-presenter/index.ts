@@ -1,3 +1,4 @@
+import type { TAssetUrls } from '@/infra/assets/asset-urls'
 import type {
   TContentStatus,
   TEditorCard,
@@ -11,10 +12,10 @@ export interface TEditorCardHttp {
 }
 
 export class EditorCardPresenter {
-  static toHTTP(editorCard: TEditorCard, publicUrl: string): TEditorCardHttp {
+  static toHTTP(editorCard: TEditorCard, urls: TAssetUrls): TEditorCardHttp {
     return {
       status: editorCard.status,
-      card: CardPresenter.toHTTP(editorCard.card, publicUrl),
+      card: CardPresenter.toHTTP(editorCard.card, urls),
     }
   }
 }

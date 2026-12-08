@@ -1,3 +1,4 @@
+import type { TAssetUrls } from '@/infra/assets/asset-urls'
 import type {
   TContentStatus,
   TEditorClass,
@@ -19,16 +20,10 @@ export interface TEditorClassSummaryHttp {
 }
 
 export class EditorClassPresenter {
-  static toHTTP(
-    editorClass: TEditorClass,
-    publicUrl: string
-  ): TEditorClassHttp {
+  static toHTTP(editorClass: TEditorClass, urls: TAssetUrls): TEditorClassHttp {
     return {
       status: editorClass.status,
-      classDefinition: ClassPresenter.toHTTP(
-        editorClass.classDefinition,
-        publicUrl
-      ),
+      classDefinition: ClassPresenter.toHTTP(editorClass.classDefinition, urls),
     }
   }
 

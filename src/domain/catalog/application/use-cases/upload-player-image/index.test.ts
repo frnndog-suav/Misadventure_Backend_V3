@@ -5,6 +5,7 @@ import { AssetTooLargeError } from '@/domain/catalog/application/use-cases/_erro
 import { UploadAssetUseCase } from '@/domain/catalog/application/use-cases/upload-asset'
 import { makePng } from '../../../../../../test/factories/make-image'
 import { fixedClock } from '../../../../../../test/fakes/fixed-clock'
+import { FixedThumbnailGenerator } from '../../../../../../test/fakes/fixed-thumbnail-generator'
 import { InMemoryAssetStorage } from '../../../../../../test/fakes/in-memory-asset-storage'
 import { sequentialIds } from '../../../../../../test/fakes/sequential-ids'
 import { Sha256Hasher } from '../../../../../../test/fakes/sha256-hasher'
@@ -24,7 +25,12 @@ describe('UploadPlayerImageUseCase', () => {
     assets = new InMemoryAssetCatalog()
     uploads = new InMemoryPlayerUploadsRepository()
     sut = new UploadPlayerImageUseCase(
-      new UploadAssetUseCase(storage, assets, new Sha256Hasher()),
+      new UploadAssetUseCase(
+        storage,
+        assets,
+        new Sha256Hasher(),
+        new FixedThumbnailGenerator()
+      ),
       uploads,
       sequentialIds('uuid'),
       fixedClock()
@@ -47,6 +53,7 @@ describe('UploadPlayerImageUseCase', () => {
       createdAt: fixedClock().now(),
     })
     expect(await storage.exists(assetId)).toBe(true)
+    expect(await storage.exists(`thumbs/${assetId}.webp`)).toBe(true) // REQ-236
     expect(await assets.find(assetId)).not.toBeNull()
     expect(await uploads.list()).toEqual([result.value.upload])
   })

@@ -2,6 +2,7 @@ import { Module, type Provider } from '@nestjs/common'
 import { APP_INTERCEPTOR } from '@nestjs/core'
 import { AssetStorage } from '@/core/ports/asset-storage'
 import { ContentHasher } from '@/core/ports/content-hasher'
+import { ThumbnailGenerator } from '@/core/ports/thumbnail-generator'
 import { PartiesRepository } from '@/domain/campaign/application/repositories/parties-repository'
 import { AssetCatalog } from '@/domain/catalog/application/repositories/asset-catalog'
 import { AssetUsage } from '@/domain/catalog/application/repositories/asset-usage'
@@ -149,12 +150,13 @@ function withStoreAndParties<T>(
 const assetProviders: Provider[] = [
   {
     provide: UploadAssetUseCase,
-    inject: [AssetStorage, AssetCatalog, ContentHasher],
+    inject: [AssetStorage, AssetCatalog, ContentHasher, ThumbnailGenerator],
     useFactory: (
       storage: AssetStorage,
       catalog: AssetCatalog,
-      hasher: ContentHasher
-    ) => new UploadAssetUseCase(storage, catalog, hasher),
+      hasher: ContentHasher,
+      thumbnails: ThumbnailGenerator
+    ) => new UploadAssetUseCase(storage, catalog, hasher, thumbnails),
   },
   {
     provide: ListAssetsUseCase,
@@ -282,6 +284,7 @@ const avatarProviders: Provider[] = [
         AssetCatalog,
         AssetStorage,
         ContentHasher,
+        ThumbnailGenerator,
       ],
       useFactory: (
         store: ContentStore,
@@ -290,7 +293,8 @@ const avatarProviders: Provider[] = [
         parties: PartiesRepository,
         assets: AssetCatalog,
         storage: AssetStorage,
-        hasher: ContentHasher
+        hasher: ContentHasher,
+        thumbnails: ThumbnailGenerator
       ) =>
         new ImportCollectionUseCase(
           store,
@@ -299,7 +303,8 @@ const avatarProviders: Provider[] = [
           parties,
           assets,
           storage,
-          hasher
+          hasher,
+          thumbnails
         ),
     },
     withStore(ListEditorCardsUseCase),

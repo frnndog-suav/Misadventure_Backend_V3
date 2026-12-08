@@ -21,9 +21,6 @@ export class CreateAvatarController {
     const result = await this.createAvatar.execute({ body })
     if (result.isLeft()) throw new DomainErrorException(result.value)
 
-    return AvatarPresenter.toHTTP(
-      result.value.avatar,
-      this.env.get('PUBLIC_ASSETS_URL')
-    )
+    return AvatarPresenter.toHTTP(result.value.avatar, this.env.assetUrls())
   }
 }

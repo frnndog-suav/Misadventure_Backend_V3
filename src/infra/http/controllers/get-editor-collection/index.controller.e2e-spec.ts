@@ -25,6 +25,7 @@ describe('GET /lab/content/collections/:collectionId (e2e)', () => {
       description: '',
       coverAssetId: null,
       coverImageUrl: null,
+      coverThumbnailUrl: null,
       publishedCount: 30,
       draftCount: 0,
       cardCounts: {

@@ -7,7 +7,12 @@ import {
   type TAssetContentType,
 } from '@/domain/catalog/enterprise/asset-header'
 
-export type TParsedAssetFile = { asset: TAsset; bytes: Uint8Array }
+/** `thumbnail` (REQ-236) é preenchida pelo import quando o asset ainda falta no servidor. */
+export type TParsedAssetFile = {
+  asset: TAsset
+  bytes: Uint8Array
+  thumbnail?: Uint8Array
+}
 
 const isAssetContentType = (value: unknown): value is TAssetContentType =>
   value === 'image/png' || value === 'image/jpeg' || value === 'image/webp'

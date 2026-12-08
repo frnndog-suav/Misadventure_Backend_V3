@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.70 · **Data:** 2026-12-08
+> **Versão da spec:** 1.71 · **Data:** 2026-12-08
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -824,6 +824,7 @@ Planejamento de 2026-12-08. Base: CONTRATO v1.77, seção FEAT-40 `acordado`; RE
 - **D-186 — Imagens e preferências do jogador (FEAT-39, proposta para o autor).** (a) Avatares e fundos enviados são assets comuns (`AssetStorage` e catálogo de assets da FEAT-35) mais um registro do jogador: tabela nova `player_uploads` (`id`, `kind` `avatar`/`mapBackground`, `assetId`, `ownerId` nulo, `createdAt`) e tabela `player_preferences` com uma linha por dono (`ownerId` nulo até a FEAT-25). **Migração do Drizzle nova.** Recusado guardar em `CONTENT_DIR`: são dados do jogador, não conteúdo versionado. (b) Porta `PlayerUploadsRepository` e `PlayerPreferencesRepository` com versões em memória para os testes. (c) O id do avatar enviado é `upload-<uuid>` (porta `IdGenerator`), para não colidir com ids da galeria (kebab). (d) `ownerId` fica `null` e não é conferido até a FEAT-25 (bloqueada): todos os envios são do jogador local. (e) Proteção de uso: asset de upload citado por um save (avatar escolhido) → `CONTENT_IN_USE` na exclusão pelo laboratório; não há rota de exclusão de upload pelo jogador nesta FEAT.
 - **D-187 — Fora do escopo (FEAT-39).** Excluir ou renomear imagens enviadas; trocar avatar ou fundo de um save existente; dono por usuário (FEAT-25); fundo por save (a preferência é do jogador).
 - **D-188 — Miniaturas (FEAT-40).** (a) Porta `ThumbnailGenerator` (`generate(bytes) → bytes`) em `core/ports/`, adaptador `sharp` no infra e fake em `test/fakes/` (devolve bytes fixos), para o domínio seguir puro. (b) A miniatura é gravada pelo `AssetStorage` com o id `thumbs/<id>.webp` (o adaptador de disco aceita só esse subcaminho; D-175 f continua para os demais). (c) Ordem: validar, gerar a miniatura, gravar original e miniatura, registrar no catálogo; falha na geração não grava nada. (d) `sharp` entra como dependência de produção; o Dockerfile do backend precisa da variante compatível (conferir na T-171). (e) O comando de REQ-238 é um script do infra (`src/infra/scripts/`), não rota.
+- **D-195 — Miniaturas: bordas (T-170, 2026-12-08).** (a) `ThumbnailGenerator.generate` devolve `null` quando não lê a imagem (erro como valor). (b) Os presenters recebem `TAssetUrls` (`image`, `thumbnail`), montado por `EnvService.assetUrls()`; a existência da miniatura é conferida no disco a cada resposta, para que as geradas por `assets:thumbnails` (outro processo) valham sem reiniciar. (c) Import v2: a miniatura é gerada na validação, só para o asset que falta no servidor; falha → `assets.N` `invalidAsset`. Upload de asset já catalogado não gera de novo. (d) `DELETE` do asset remove também a miniatura. (e) `thumbnailUrl` é ignorada como `imageUrl` no import e no `ClassInput`. (f) O adaptador aplica a orientação EXIF (`rotate()`). (g) Os e2e usam o fake por padrão (as imagens de teste só têm cabeçalho); `createApp(..., { realThumbnails: true })` usa o `sharp`. (h) REQ-219 "URL pública ausente" deixou de existir: `PUBLIC_ASSETS_URL` tem padrão.
 
 ## 4. Tarefas
 
@@ -1112,7 +1113,7 @@ Contrato `acordado` no CONTRATO v1.77. Ordem: conteúdo, build, jogador, entrega
 
 ### FEAT-40 — Miniaturas de imagens
 
-- [ ] **T-170 — Miniaturas (REQ-236 a REQ-238, D-188).** Instalar `sharp` (autorizado); porta `ThumbnailGenerator`, adaptador, gravação no upload (laboratório e jogador) e no import v2; `thumbnailUrl`/`coverThumbnailUrl` em todos os presenters; `nginx` servindo `thumbs/`; script `assets:thumbnails`. Unitários com o fake e e2e com o `sharp` real (PNG 848×1264 → WebP com 384 px de altura).
+- [x] **T-170 — Miniaturas (REQ-236 a REQ-238, D-188).** Instalar `sharp` (autorizado); porta `ThumbnailGenerator`, adaptador, gravação no upload (laboratório e jogador) e no import v2; `thumbnailUrl`/`coverThumbnailUrl` em todos os presenters; `nginx` servindo `thumbs/`; script `assets:thumbnails`. Unitários com o fake e e2e com o `sharp` real (PNG 848×1264 → WebP com 384 px de altura).
 - [ ] **T-171 — Verificação e entrega para o frontend (FEAT-40).** Conferir o Dockerfile com `sharp`; rodar o cenário da seção FEAT-40 contra a API real (PNG 848×1264 → `thumbnailUrl` em `image/webp`, ≤ 384 px, `Cache-Control` com `immutable`) e o comando `assets:thumbnails` sobre imagens anteriores; preparar dados reproduzíveis (imagens de teste, assets sem miniatura); marcar a FEAT-40 `implementado (BE)` pelo `/contrato`, com URL, `contractVersion` do `GET /health` e resultados. `validado` só com o retorno do frontend.
 
 ## 8. Histórico
@@ -1293,3 +1294,4 @@ Contrato `acordado` no CONTRATO v1.77. Ordem: conteúdo, build, jogador, entrega
 | 1.68 | 2026-12-08 | T-168 concluída: uploads do jogador (REQ-233, REQ-234, D-186). D-193. Migração `player_uploads`. T-168 marcada `[x]`. |
 | 1.69 | 2026-12-08 | T-169 concluída: preferências do jogador (REQ-235, D-186). D-194. Migração `player_preferences`. T-169 marcada `[x]`. |
 | 1.70 | 2026-12-08 | FEAT-40 revista antes de começar: T-171 cobre só a FEAT-40 (a FEAT-39 já foi validada, CONTRATO v1.80). REQ-236 a REQ-238, D-188 e T-170 sem mudança. |
+| 1.71 | 2026-12-08 | T-170 concluída: miniaturas (REQ-236 a REQ-238). D-195. `sharp` instalado; `npm run assets:thumbnails`. T-170 marcada `[x]`. |

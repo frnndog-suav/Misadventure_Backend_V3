@@ -51,7 +51,7 @@ export class CreatePlayerAvatarController {
         origin: 'uploaded',
         ownerId: upload.ownerId,
       },
-      this.env.get('PUBLIC_ASSETS_URL')
+      this.env.assetUrls()
     )
   }
 }

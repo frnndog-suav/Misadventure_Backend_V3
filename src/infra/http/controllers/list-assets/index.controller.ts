@@ -18,9 +18,9 @@ export class ListAssetsController {
   async handle(@Query('include') include: unknown): Promise<TAssetHttp[]> {
     const result = await this.listAssets.execute(include)
     if (result.isLeft()) throw new DomainErrorException(result.value)
-    const publicUrl = this.env.get('PUBLIC_ASSETS_URL')
+    const urls = this.env.assetUrls()
     return result.value.assets.map((asset) =>
-      AssetPresenter.toHTTP(asset, publicUrl)
+      AssetPresenter.toHTTP(asset, urls)
     )
   }
 }

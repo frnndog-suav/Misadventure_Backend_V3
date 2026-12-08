@@ -36,6 +36,7 @@ describe('POST /player/avatars (e2e)', () => {
       name: 'Imagem enviada',
       assetId: RED_ID,
       imageUrl: `${URL_BASE}/${RED_ID}`,
+      thumbnailUrl: `${URL_BASE}/thumbs/${RED_ID}.webp`,
       origin: 'uploaded',
       ownerId: null,
     })

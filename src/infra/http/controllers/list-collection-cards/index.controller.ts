@@ -24,9 +24,7 @@ export class ListCollectionCardsController {
     if (result.isLeft()) {
       throw new DomainErrorException(result.value)
     }
-    const publicUrl = this.env.get('PUBLIC_ASSETS_URL')
-    return result.value.cards.map((card) =>
-      CardPresenter.toHTTP(card, publicUrl)
-    )
+    const urls = this.env.assetUrls()
+    return result.value.cards.map((card) => CardPresenter.toHTTP(card, urls))
   }
 }

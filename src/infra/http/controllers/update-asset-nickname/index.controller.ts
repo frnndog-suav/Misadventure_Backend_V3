@@ -22,9 +22,6 @@ export class UpdateAssetNicknameController {
     const result = await this.updateAssetNickname.execute({ assetId, body })
     if (result.isLeft()) throw new DomainErrorException(result.value)
 
-    return AssetPresenter.toHTTP(
-      result.value,
-      this.env.get('PUBLIC_ASSETS_URL')
-    )
+    return AssetPresenter.toHTTP(result.value, this.env.assetUrls())
   }
 }

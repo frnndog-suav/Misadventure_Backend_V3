@@ -36,6 +36,7 @@ describe('PUT /lab/content/avatars/:avatarId (e2e)', () => {
       name: 'Alfa',
       assetId: RED_ID,
       imageUrl: `${URL_BASE}/${RED_ID}`,
+      thumbnailUrl: `${URL_BASE}/thumbs/${RED_ID}.webp`,
       origin: 'gallery',
       ownerId: null,
     })

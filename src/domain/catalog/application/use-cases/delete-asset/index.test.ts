@@ -28,6 +28,7 @@ describe('DeleteAssetUseCase', () => {
       height: 2,
     })
     await storage.put('red.png', new Uint8Array([1, 2, 3]))
+    await storage.put('thumbs/red.png.webp', new Uint8Array([4]))
     sut = new DeleteAssetUseCase(storage, catalog, usage)
   })
 
@@ -37,6 +38,12 @@ describe('DeleteAssetUseCase', () => {
     expect(result.isRight()).toBe(true)
     expect(await catalog.find('red.png')).toBeNull()
     expect(await storage.exists('red.png')).toBe(false)
+  })
+
+  it('REQ-236: remove também a miniatura', async () => {
+    await sut.execute({ assetId: 'red.png' })
+
+    expect(storage.files.size).toBe(0)
   })
 
   it('REQ-207: inexistente → ASSET_NOT_FOUND', async () => {

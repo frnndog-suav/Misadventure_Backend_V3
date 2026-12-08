@@ -131,6 +131,7 @@ describe('POST /lab/content/import (e2e)', () => {
           },
           artAssetId: null,
           imageUrl: null,
+          thumbnailUrl: null,
         },
       },
     ])

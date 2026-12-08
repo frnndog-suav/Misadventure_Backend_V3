@@ -26,6 +26,7 @@ describe('GET /lab/content/collections/:collectionId/cards — mesa (e2e)', () =
     delete rest.id
     delete rest.collectionId
     delete rest.imageUrl // só na resposta (CONTRATO FEAT-35)
+    delete rest.thumbnailUrl
     return rest
   }
 
@@ -119,6 +120,7 @@ describe('GET /lab/content/collections/:collectionId/cards — mesa (e2e)', () =
     expect(response.body[0].card).toMatchObject({
       artAssetId: RED_ID,
       imageUrl: `${URL_BASE}/${RED_ID}`,
+      thumbnailUrl: `${URL_BASE}/thumbs/${RED_ID}.webp`,
     })
   })
 

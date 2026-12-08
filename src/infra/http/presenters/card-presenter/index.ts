@@ -1,3 +1,4 @@
+import type { TAssetUrls } from '@/infra/assets/asset-urls'
 import {
   classifyAttributeArt,
   type TCard,
@@ -11,28 +12,37 @@ import {
 export type TCardHttp = TCard & {
   artAssetId: string | null
   imageUrl: string | null
+  thumbnailUrl: string | null
 }
 
 export class CardPresenter {
-  /** `publicUrl` é `PUBLIC_ASSETS_URL` (sem barra final): o backend monta a URL (REQ-208). */
-  static toHTTP(card: TCard, publicUrl: string): TCardHttp {
+  /** `urls` monta as URLs a partir de `PUBLIC_ASSETS_URL`: o backend monta a URL (REQ-208, REQ-237). */
+  static toHTTP(card: TCard, urls: TAssetUrls): TCardHttp {
     if (card.type === 'attribute') {
       const attributeArt = classifyAttributeArt(card)
       if (attributeArt === 'standard')
-        return { ...card, attributeArt, artAssetId: null, imageUrl: null }
+        return {
+          ...card,
+          attributeArt,
+          artAssetId: null,
+          imageUrl: null,
+          thumbnailUrl: null,
+        }
 
       const artAssetId = card.artAssetId ?? null
       return {
         ...card,
         attributeArt,
         artAssetId,
-        imageUrl: artAssetId && publicUrl ? `${publicUrl}/${artAssetId}` : null,
+        imageUrl: artAssetId ? urls.image(artAssetId) : null,
+        thumbnailUrl: artAssetId ? urls.thumbnail(artAssetId) : null,
       }
     }
     const artAssetId = card.artAssetId ?? null
     const art = {
       artAssetId,
-      imageUrl: artAssetId === null ? null : `${publicUrl}/${artAssetId}`,
+      imageUrl: artAssetId === null ? null : urls.image(artAssetId),
+      thumbnailUrl: artAssetId === null ? null : urls.thumbnail(artAssetId),
     }
     if (card.type === 'zone')
       return { ...card, questDeck: card.questDeck ?? [], ...art }

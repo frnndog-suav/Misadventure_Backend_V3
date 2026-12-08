@@ -28,6 +28,7 @@ describe('Montaria no catálogo e no editor (e2e)', () => {
     }
     const { id, collectionId, ...rest } = card
     delete rest.imageUrl // só na resposta (CONTRATO FEAT-35)
+    delete rest.thumbnailUrl
     return { ...rest, slug: id.slice(collectionId.length + 1) }
   }
 
@@ -41,6 +42,7 @@ describe('Montaria no catálogo e no editor (e2e)', () => {
       collectionId: 'fixture',
       artAssetId: null,
       imageUrl: null,
+      thumbnailUrl: null,
       name: 'Cavalo de Arado',
       flavorText: null,
       rarity: 'rare',

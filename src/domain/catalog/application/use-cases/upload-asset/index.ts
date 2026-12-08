@@ -1,6 +1,7 @@
 import { type Either, left, right } from '@/core/error/either'
-import { AssetStorage } from '@/core/ports/asset-storage'
+import { AssetStorage, thumbnailId } from '@/core/ports/asset-storage'
 import { ContentHasher } from '@/core/ports/content-hasher'
+import { ThumbnailGenerator } from '@/core/ports/thumbnail-generator'
 import { AssetCatalog } from '@/domain/catalog/application/repositories/asset-catalog'
 import { AssetInvalidError } from '@/domain/catalog/application/use-cases/_errors/asset-invalid-error'
 import { AssetTooLargeError } from '@/domain/catalog/application/use-cases/_errors/asset-too-large-error'
@@ -23,13 +24,15 @@ export type TUploadAssetUseCaseResponse = Either<
 /**
  * REQ-206. Ordem: acima do limite (`ASSET_TOO_LARGE`), tipo e dimensões pelos
  * *magic bytes* (`ASSET_INVALID`), id = SHA-256 + extensão. O mesmo arquivo
- * devolve o mesmo asset, sem duplicar.
+ * devolve o mesmo asset, sem duplicar. REQ-236 (D-188 c): asset novo gera a
+ * miniatura antes de gravar; se ela não sai, `ASSET_INVALID` e nada é gravado.
  */
 export class UploadAssetUseCase {
   constructor(
     private readonly assetStorage: AssetStorage,
     private readonly assetCatalog: AssetCatalog,
-    private readonly contentHasher: ContentHasher
+    private readonly contentHasher: ContentHasher,
+    private readonly thumbnailGenerator: ThumbnailGenerator
   ) {}
 
   async execute({
@@ -61,7 +64,12 @@ export class UploadAssetUseCase {
       width: header.width,
       height: header.height,
     }
+    const thumbnail = await this.thumbnailGenerator.generate(bytes)
+    if (!thumbnail) {
+      return left(new AssetInvalidError())
+    }
     await this.assetStorage.put(id, bytes)
+    await this.assetStorage.put(thumbnailId(id), thumbnail)
     return right({ asset: await this.assetCatalog.save(asset) })
   }
 }
