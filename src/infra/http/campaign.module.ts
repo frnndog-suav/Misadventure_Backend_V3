@@ -7,6 +7,7 @@ import { PartiesRepository } from '@/domain/campaign/application/repositories/pa
 import { AbandonPartyUseCase } from '@/domain/campaign/application/use-cases/abandon-party'
 import { CreatePartyUseCase } from '@/domain/campaign/application/use-cases/create-party'
 import { CardCatalog } from '@/domain/catalog/application/repositories/card-catalog'
+import { CheckBuildUseCase } from '@/domain/catalog/application/use-cases/check-build'
 import { EndSessionUseCase } from '@/domain/campaign/application/use-cases/end-session'
 import { GetPartyUseCase } from '@/domain/campaign/application/use-cases/get-party'
 import { ResumeLegacyKnockout } from '@/domain/campaign/application/use-cases/resume-legacy-knockout'
@@ -19,6 +20,7 @@ import { SystemClock } from '../clock/system-clock'
 import { UuidIdGenerator } from '../ids/uuid-id-generator'
 import { CryptoSeedGenerator } from '../rng/crypto-seed-generator'
 import { AbandonPartyController } from './controllers/abandon-party/index.controller'
+import { CheckBuildController } from './controllers/check-build/index.controller'
 import { CreatePartyController } from './controllers/create-party/index.controller'
 import { EndSessionController } from './controllers/end-session/index.controller'
 import { GetPartyController } from './controllers/get-party/index.controller'
@@ -31,6 +33,7 @@ import { PartyAdvanceService } from './party-advance.service'
 // enquanto a campanha é o único consumidor (D-34).
 @Module({
   controllers: [
+    CheckBuildController,
     CreatePartyController,
     ListPartiesController,
     GetPartyController,
@@ -50,6 +53,13 @@ import { PartyAdvanceService } from './party-advance.service'
       inject: [GameConfigRepository],
       useFactory: (repo: GameConfigRepository) =>
         new GetGameConfigUseCase(repo),
+    },
+    {
+      // Rota de /catalog; mora aqui porque precisa da config, que só este módulo sempre liga.
+      provide: CheckBuildUseCase,
+      inject: [CardCatalog, GetGameConfigUseCase],
+      useFactory: (catalog: CardCatalog, getGameConfig: GetGameConfigUseCase) =>
+        new CheckBuildUseCase(catalog, getGameConfig),
     },
     {
       provide: CreatePartyUseCase,
