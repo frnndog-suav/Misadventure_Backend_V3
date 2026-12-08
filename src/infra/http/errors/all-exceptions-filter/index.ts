@@ -35,6 +35,9 @@ type TInvalidBody =
     }
 
 const ASSETS_PATH = '/lab/content/assets'
+/** Rotas de upload do jogador (REQ-233, REQ-234): as mesmas regras de REQ-206. */
+const PLAYER_UPLOAD_PATHS = ['/player/avatars', '/player/map-backgrounds']
+const UPLOAD_PATHS = [ASSETS_PATH, ...PLAYER_UPLOAD_PATHS]
 
 const ASSET_INVALID: TErrorBody = {
   error: {
@@ -90,7 +93,7 @@ const INVALID_BODY_BY_PATH: readonly {
   body: TInvalidBody
 }[] = [
   // Multipart malformado ou campo inesperado no upload (FEAT-35).
-  { prefix: ASSETS_PATH, body: ASSET_INVALID },
+  ...UPLOAD_PATHS.map((prefix) => ({ prefix, body: ASSET_INVALID })),
   {
     prefix: '/lab/content',
     body: {
@@ -216,8 +219,9 @@ export class AllExceptionsFilter implements ExceptionFilter {
     // D-171: o multer recusou o arquivo acima do limite (`LIMIT_FILE_SIZE`).
     if (
       exception instanceof PayloadTooLargeException &&
-      String(httpAdapter.getRequestUrl(http.getRequest())).split('?')[0] ===
-        ASSETS_PATH
+      UPLOAD_PATHS.includes(
+        String(httpAdapter.getRequestUrl(http.getRequest())).split('?')[0] ?? ''
+      )
     ) {
       httpAdapter.reply(response, ASSET_TOO_LARGE, HttpStatus.PAYLOAD_TOO_LARGE)
       return

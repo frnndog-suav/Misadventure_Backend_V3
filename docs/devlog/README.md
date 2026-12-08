@@ -219,3 +219,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 188 | T-165 | [Capa da coleção](188-T-165-capa-da-colecao.md) | REQ-230 |
 | 189 | T-166 | [Conferência da build](189-T-166-conferencia-da-build.md) | REQ-231 |
 | 190 | T-167 | [Build no POST /parties](190-T-167-build-no-post-parties.md) | REQ-232 |
+| 191 | T-168 | [Uploads do jogador](191-T-168-uploads-do-jogador.md) | REQ-233, REQ-234 |

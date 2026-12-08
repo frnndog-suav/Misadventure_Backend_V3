@@ -37,6 +37,8 @@ describe('POST /lab/content/avatars (e2e)', () => {
       name: 'Lia',
       assetId: RED_ID,
       imageUrl: `${URL_BASE}/${RED_ID}`,
+      origin: 'gallery',
+      ownerId: null,
     })
 
     const catalog = await request(server()).get('/catalog/avatars').expect(200)

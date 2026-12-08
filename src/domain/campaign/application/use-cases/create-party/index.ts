@@ -9,6 +9,7 @@ import { marketCandidatesOf } from '@/domain/campaign/enterprise/markets'
 import { listMarketCards } from '@/domain/campaign/application/market-catalog'
 import { commercialCollectionsOf } from '@/domain/catalog/enterprise/commercial-collections'
 import { AvatarCatalog } from '@/domain/catalog/application/repositories/avatar-catalog'
+import { PlayerUploadsRepository } from '@/domain/catalog/application/repositories/player-uploads-repository'
 import { CardCatalog } from '@/domain/catalog/application/repositories/card-catalog'
 import type {
   TCard,
@@ -44,7 +45,8 @@ export class CreatePartyUseCase {
     private readonly clock: Clock,
     private readonly ids: IdGenerator,
     private readonly seeds: SeedGenerator,
-    private readonly avatarCatalog: AvatarCatalog
+    private readonly avatarCatalog: AvatarCatalog,
+    private readonly playerUploads: PlayerUploadsRepository
   ) {}
 
   async execute({
@@ -85,7 +87,10 @@ export class CreatePartyUseCase {
           body.build === undefined ? undefined : await this.listAllCards(),
         avatarIds:
           typeof body.avatarId === 'string'
-            ? (await this.avatarCatalog.list()).map(({ id }) => id)
+            ? [
+                ...(await this.avatarCatalog.list()),
+                ...(await this.playerUploads.list('avatar')),
+              ].map(({ id }) => id)
             : [],
         aiHelperCount: count,
         helperClasses,

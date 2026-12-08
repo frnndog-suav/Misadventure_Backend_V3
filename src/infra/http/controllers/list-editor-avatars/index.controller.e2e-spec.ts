@@ -21,8 +21,22 @@ describe('GET /lab/content/avatars (e2e)', () => {
 
     expect(editor.status).toBe(200)
     expect(editor.body).toEqual([
-      { id: 'test-avatar-a', name: 'Avatar A', assetId: null, imageUrl: null },
-      { id: 'test-avatar-b', name: 'Avatar B', assetId: null, imageUrl: null },
+      {
+        id: 'test-avatar-a',
+        name: 'Avatar A',
+        assetId: null,
+        imageUrl: null,
+        origin: 'gallery',
+        ownerId: null,
+      },
+      {
+        id: 'test-avatar-b',
+        name: 'Avatar B',
+        assetId: null,
+        imageUrl: null,
+        origin: 'gallery',
+        ownerId: null,
+      },
     ])
     expect(editor.body).toEqual(catalog.body)
   })

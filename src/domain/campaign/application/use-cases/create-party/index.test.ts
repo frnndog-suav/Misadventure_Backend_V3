@@ -21,6 +21,7 @@ import { InMemoryContentStore } from '../../../../../../test/fakes/in-memory-con
 import { sequentialIds } from '../../../../../../test/fakes/sequential-ids'
 import { InMemoryGameConfigRepository } from '../../../../../../test/repositories/in-memory-game-config-repository'
 import { InMemoryPartiesRepository } from '../../../../../../test/repositories/in-memory-parties-repository'
+import { InMemoryPlayerUploadsRepository } from '../../../../../../test/repositories/in-memory-player-uploads-repository'
 import { InMemoryAvatarCatalog } from '../../../../../../test/repositories/in-memory-avatar-catalog'
 
 import { DimensionInvalidError } from '../_errors/dimension-invalid-error'
@@ -37,6 +38,7 @@ const BODY = {
 let parties: InMemoryPartiesRepository
 let configs: InMemoryGameConfigRepository
 let catalog: InMemoryCardCatalog
+let uploads: InMemoryPlayerUploadsRepository
 let sut: CreatePartyUseCase
 
 describe('CreatePartyUseCase', () => {
@@ -44,6 +46,7 @@ describe('CreatePartyUseCase', () => {
     parties = new InMemoryPartiesRepository()
     configs = new InMemoryGameConfigRepository()
     catalog = new InMemoryCardCatalog()
+    uploads = new InMemoryPlayerUploadsRepository()
     const fixture = makeFixtureContent()
     catalog.collections = fixture.collections
     catalog.cards = fixture.cards
@@ -55,7 +58,8 @@ describe('CreatePartyUseCase', () => {
       fixedClock(NOW),
       sequentialIds('p'),
       fixedSeed(42),
-      new InMemoryAvatarCatalog()
+      new InMemoryAvatarCatalog(),
+      uploads
     )
   })
 
@@ -429,6 +433,47 @@ describe('CreatePartyUseCase', () => {
     expect(stored?.members[0]?.avatarId).toBe('test-avatar-b')
   })
 
+  it('REQ-233: avatarId de um avatar enviado vale como os da galeria', async () => {
+    uploads.items = [
+      {
+        id: 'upload-1',
+        kind: 'avatar',
+        assetId: 'a.png',
+        ownerId: null,
+        createdAt: fixedClock(NOW).now(),
+      },
+    ]
+
+    const result = await sut.execute({
+      body: { ...BODY, avatarId: 'upload-1' },
+    })
+
+    if (!result.isRight()) throw new Error('esperava sucesso')
+    expect(result.value.party.members[0]?.avatarId).toBe('upload-1')
+  })
+
+  it('REQ-233: o id de um fundo do mapa enviado não vale como avatar', async () => {
+    uploads.items = [
+      {
+        id: 'upload-map',
+        kind: 'mapBackground',
+        assetId: 'm.png',
+        ownerId: null,
+        createdAt: fixedClock(NOW).now(),
+      },
+    ]
+
+    const result = await sut.execute({
+      body: { ...BODY, avatarId: 'upload-map' },
+    })
+
+    expect(result.isLeft()).toBe(true)
+    if (!(result.value instanceof PartyInvalidError)) return
+    expect(result.value.details.fields).toEqual([
+      { field: 'avatarId', reason: 'unknownAvatar' },
+    ])
+  })
+
   it('REQ-202: sem avatarId → null', async () => {
     const result = await sut.execute({ body: BODY })
 
@@ -501,7 +546,8 @@ describe('CreatePartyUseCase — mercados (REQ-138)', () => {
       fixedClock(NOW),
       sequentialIds('p'),
       fixedSeed(42),
-      new InMemoryAvatarCatalog()
+      new InMemoryAvatarCatalog(),
+      new InMemoryPlayerUploadsRepository()
     )
 
     const result = await sut.execute({ body: BODY })
@@ -537,7 +583,8 @@ describe('CreatePartyUseCase — build escolhida (REQ-232)', () => {
       fixedClock(NOW),
       sequentialIds('p'),
       fixedSeed(42),
-      new InMemoryAvatarCatalog()
+      new InMemoryAvatarCatalog(),
+      new InMemoryPlayerUploadsRepository()
     )
   })
 

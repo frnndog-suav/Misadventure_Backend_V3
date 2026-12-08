@@ -5,6 +5,7 @@ import {
   type TAssetReferences,
 } from '@/domain/catalog/application/repositories/asset-usage'
 import { AvatarCatalog } from '@/domain/catalog/application/repositories/avatar-catalog'
+import { PlayerUploadsRepository } from '@/domain/catalog/application/repositories/player-uploads-repository'
 import { ContentStore } from '@/domain/catalog/application/repositories/content-store'
 import { loadAllCards } from '@/domain/catalog/application/use-cases/_shared/all-cards'
 
@@ -14,12 +15,16 @@ import { loadAllCards } from '@/domain/catalog/application/use-cases/_shared/all
  * algum save (`inSave`, REQ-229, D-184 c). Capa de coleção conta só como
  * `inContent` (REQ-230, D-184 c). Avatar da galeria que cita a imagem conta como `inContent`; se
  * algum save escolheu esse avatar, também como `inSave` (REQ-209, D-177).
+ * Imagem enviada pelo jogador (avatar ou fundo do mapa) conta como `inContent`,
+ * para a exclusão não deixar o registro sem arquivo; avatar enviado escolhido
+ * por um save também conta como `inSave` (REQ-233, REQ-234, D-193).
  */
 export class ContentAssetUsage extends AssetUsage {
   constructor(
     private readonly contentStore: ContentStore,
     private readonly partiesRepository: PartiesRepository,
-    private readonly avatarCatalog: AvatarCatalog
+    private readonly avatarCatalog: AvatarCatalog,
+    private readonly playerUploads: PlayerUploadsRepository
   ) {
     super()
   }
@@ -51,9 +56,13 @@ export class ContentAssetUsage extends AssetUsage {
     const citingClasses = (await this.contentStore.listEditorClasses()).filter(
       ({ classDefinition }) => classDefinition.artAssetId === assetId
     )
-    const citingAvatars = (await this.avatarCatalog.list()).filter(
-      (avatar) => avatar.assetId === assetId
-    )
+    const citingAvatars = [
+      ...(await this.avatarCatalog.list()),
+      ...(await this.playerUploads.list('avatar')),
+    ].filter((avatar) => avatar.assetId === assetId)
+    const citingMapBackgrounds = (
+      await this.playerUploads.list('mapBackground')
+    ).filter((upload) => upload.assetId === assetId)
     const citingCollections = (
       await this.contentStore.listCollections()
     ).filter((collection) => collection.coverAssetId === assetId)
@@ -61,7 +70,8 @@ export class ContentAssetUsage extends AssetUsage {
       citingCollections.length === 0 &&
       citingCards.length === 0 &&
       citingClasses.length === 0 &&
-      citingAvatars.length === 0
+      citingAvatars.length === 0 &&
+      citingMapBackgrounds.length === 0
     ) {
       return { inSave: false, inContent: false }
     }

@@ -6,6 +6,7 @@ import { PartiesRepository } from '@/domain/campaign/application/repositories/pa
 import { AssetCatalog } from '@/domain/catalog/application/repositories/asset-catalog'
 import { AssetUsage } from '@/domain/catalog/application/repositories/asset-usage'
 import { AvatarCatalog } from '@/domain/catalog/application/repositories/avatar-catalog'
+import { PlayerUploadsRepository } from '@/domain/catalog/application/repositories/player-uploads-repository'
 import { CardCatalog } from '@/domain/catalog/application/repositories/card-catalog'
 import { CardInputParser } from '@/domain/catalog/application/repositories/card-input-parser'
 import { ClassInputParser } from '@/domain/catalog/application/repositories/class-input-parser'
@@ -68,12 +69,18 @@ import { ZodClassInputParser } from './zod-class-input-parser'
     { provide: ContentHasher, useClass: NodeContentHasher },
     {
       provide: AssetUsage,
-      inject: [FileContentStore, PartiesRepository, AvatarCatalog],
+      inject: [
+        FileContentStore,
+        PartiesRepository,
+        AvatarCatalog,
+        PlayerUploadsRepository,
+      ],
       useFactory: (
         store: FileContentStore,
         parties: PartiesRepository,
-        avatars: AvatarCatalog
-      ) => new ContentAssetUsage(store, parties, avatars),
+        avatars: AvatarCatalog,
+        uploads: PlayerUploadsRepository
+      ) => new ContentAssetUsage(store, parties, avatars, uploads),
     },
     { provide: CardCatalog, useExisting: FileContentStore },
     { provide: ContentStore, useExisting: FileContentStore },

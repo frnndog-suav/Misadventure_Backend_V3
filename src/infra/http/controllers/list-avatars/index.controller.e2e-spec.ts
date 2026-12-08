@@ -4,8 +4,22 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { createApp } from '../../../../../test/lab-app'
 
 const EXPECTED = [
-  { id: 'test-avatar-a', name: 'Avatar A', assetId: null, imageUrl: null },
-  { id: 'test-avatar-b', name: 'Avatar B', assetId: null, imageUrl: null },
+  {
+    id: 'test-avatar-a',
+    name: 'Avatar A',
+    assetId: null,
+    imageUrl: null,
+    origin: 'gallery',
+    ownerId: null,
+  },
+  {
+    id: 'test-avatar-b',
+    name: 'Avatar B',
+    assetId: null,
+    imageUrl: null,
+    origin: 'gallery',
+    ownerId: null,
+  },
 ]
 
 describe('GET /catalog/avatars (e2e)', () => {

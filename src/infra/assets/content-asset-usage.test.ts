@@ -6,6 +6,7 @@ import {
   makeClassDefinition,
 } from '../../../test/factories/make-card'
 import { InMemoryContentStore } from '../../../test/fakes/in-memory-content-store'
+import { InMemoryPlayerUploadsRepository } from '../../../test/repositories/in-memory-player-uploads-repository'
 import { InMemoryAvatarCatalog } from '../../../test/repositories/in-memory-avatar-catalog'
 import { ContentAssetUsage } from './content-asset-usage'
 
@@ -14,6 +15,7 @@ const ART = `${'a'.repeat(64)}.png`
 describe('ContentAssetUsage (REQ-207, REQ-208, REQ-209)', () => {
   let store: InMemoryContentStore
   let avatars: InMemoryAvatarCatalog
+  let uploads: InMemoryPlayerUploadsRepository
   let cardIdsInUse: Set<string>
   let avatarIdsInUse: Set<string>
   let playerClassesInUse: Set<string>
@@ -34,7 +36,8 @@ describe('ContentAssetUsage (REQ-207, REQ-208, REQ-209)', () => {
         avatarIds: avatarIdsInUse,
       }),
     } as unknown as PartiesRepository
-    sut = new ContentAssetUsage(store, parties, avatars)
+    uploads = new InMemoryPlayerUploadsRepository()
+    sut = new ContentAssetUsage(store, parties, avatars, uploads)
   })
 
   it('REQ-215: agrupa cartas publicadas e rascunhos em ordem de ID e rele o estado', async () => {
@@ -113,6 +116,40 @@ describe('ContentAssetUsage (REQ-207, REQ-208, REQ-209)', () => {
     ]
     avatarIdsInUse.add('bia')
     expect((await sut.findReferences(ART)).inSave).toBe(false)
+  })
+
+  const upload = (id: string, kind: 'avatar' | 'mapBackground') => ({
+    id,
+    kind,
+    assetId: ART,
+    ownerId: null,
+    createdAt: new Date('2026-12-08T00:00:00.000Z'),
+  })
+
+  it('REQ-233: avatar enviado cita a imagem → inContent, não inSave', async () => {
+    uploads.items = [upload('upload-1', 'avatar')]
+    expect(await sut.findReferences(ART)).toEqual({
+      inSave: false,
+      inContent: true,
+    })
+  })
+
+  it('REQ-233: avatar enviado escolhido por um save → inSave e inContent', async () => {
+    uploads.items = [upload('upload-1', 'avatar')]
+    avatarIdsInUse.add('upload-1')
+    expect(await sut.findReferences(ART)).toEqual({
+      inSave: true,
+      inContent: true,
+    })
+  })
+
+  it('REQ-234: fundo do mapa enviado cita a imagem → inContent, nunca inSave', async () => {
+    uploads.items = [upload('upload-2', 'mapBackground')]
+    avatarIdsInUse.add('upload-2')
+    expect(await sut.findReferences(ART)).toEqual({
+      inSave: false,
+      inContent: true,
+    })
   })
 
   const classCiting = (status: 'draft' | 'published') => [

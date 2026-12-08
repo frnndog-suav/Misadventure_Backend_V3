@@ -1,4 +1,5 @@
 import { AvatarCatalog } from '@/domain/catalog/application/repositories/avatar-catalog'
+import { PlayerUploadsRepository } from '@/domain/catalog/application/repositories/player-uploads-repository'
 import { Module } from '@nestjs/common'
 import { Clock } from '@/core/ports/clock'
 import { IdGenerator } from '@/core/ports/id-generator'
@@ -71,6 +72,7 @@ import { PartyAdvanceService } from './party-advance.service'
         IdGenerator,
         SeedGenerator,
         AvatarCatalog,
+        PlayerUploadsRepository,
       ],
       useFactory: (
         parties: PartiesRepository,
@@ -79,7 +81,8 @@ import { PartyAdvanceService } from './party-advance.service'
         clock: Clock,
         ids: IdGenerator,
         seeds: SeedGenerator,
-        avatars: AvatarCatalog
+        avatars: AvatarCatalog,
+        uploads: PlayerUploadsRepository
       ) =>
         new CreatePartyUseCase(
           parties,
@@ -88,7 +91,8 @@ import { PartyAdvanceService } from './party-advance.service'
           clock,
           ids,
           seeds,
-          avatars
+          avatars,
+          uploads
         ),
     },
     {

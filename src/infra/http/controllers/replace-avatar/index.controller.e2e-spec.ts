@@ -36,6 +36,8 @@ describe('PUT /lab/content/avatars/:avatarId (e2e)', () => {
       name: 'Alfa',
       assetId: RED_ID,
       imageUrl: `${URL_BASE}/${RED_ID}`,
+      origin: 'gallery',
+      ownerId: null,
     })
     const catalog = await request(server()).get('/catalog/avatars').expect(200)
     expect(catalog.body.map((a: { id: string }) => a.id)).toEqual([

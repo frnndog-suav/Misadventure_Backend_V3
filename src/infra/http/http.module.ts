@@ -3,10 +3,24 @@ import { APP_FILTER } from '@nestjs/core'
 import { AvatarCatalog } from '@/domain/catalog/application/repositories/avatar-catalog'
 import { CardCatalog } from '@/domain/catalog/application/repositories/card-catalog'
 import { GetCardUseCase } from '@/domain/catalog/application/use-cases/get-card'
-import { ListAvatarsUseCase } from '@/domain/catalog/application/use-cases/list-avatars'
+import { AssetCatalog } from '@/domain/catalog/application/repositories/asset-catalog'
+import { PlayerUploadsRepository } from '@/domain/catalog/application/repositories/player-uploads-repository'
+import { Clock } from '@/core/ports/clock'
+import { IdGenerator } from '@/core/ports/id-generator'
+import { AssetStorage } from '@/core/ports/asset-storage'
+import { ContentHasher } from '@/core/ports/content-hasher'
+import { ListCatalogAvatarsUseCase } from '@/domain/catalog/application/use-cases/list-catalog-avatars'
+import { ListMapBackgroundsUseCase } from '@/domain/catalog/application/use-cases/list-map-backgrounds'
+import { UploadAssetUseCase } from '@/domain/catalog/application/use-cases/upload-asset'
+import { UploadPlayerImageUseCase } from '@/domain/catalog/application/use-cases/upload-player-image'
 import { ListClassesUseCase } from '@/domain/catalog/application/use-cases/list-classes'
 import { ListCollectionCardsUseCase } from '@/domain/catalog/application/use-cases/list-collection-cards'
 import { ListCollectionsUseCase } from '@/domain/catalog/application/use-cases/list-collections'
+import { SystemClock } from '../clock/system-clock'
+import { UuidIdGenerator } from '../ids/uuid-id-generator'
+import { CreateMapBackgroundController } from './controllers/create-map-background/index.controller'
+import { CreatePlayerAvatarController } from './controllers/create-player-avatar/index.controller'
+import { ListMapBackgroundsController } from './controllers/list-map-backgrounds/index.controller'
 import { GetCardController } from './controllers/get-card/index.controller'
 import { HealthController } from './controllers/health/index.controller'
 import { ListAvatarsController } from './controllers/list-avatars/index.controller'
@@ -23,6 +37,9 @@ import { AllExceptionsFilter } from './errors/all-exceptions-filter'
     GetCardController,
     ListClassesController,
     ListAvatarsController,
+    CreatePlayerAvatarController,
+    CreateMapBackgroundController,
+    ListMapBackgroundsController,
   ],
   providers: [
     { provide: APP_FILTER, useClass: AllExceptionsFilter },
@@ -47,10 +64,45 @@ import { AllExceptionsFilter } from './errors/all-exceptions-filter'
       inject: [CardCatalog],
       useFactory: (catalog: CardCatalog) => new ListClassesUseCase(catalog),
     },
+    { provide: Clock, useClass: SystemClock },
+    { provide: IdGenerator, useClass: UuidIdGenerator },
     {
-      provide: ListAvatarsUseCase,
-      inject: [AvatarCatalog],
-      useFactory: (catalog: AvatarCatalog) => new ListAvatarsUseCase(catalog),
+      provide: ListCatalogAvatarsUseCase,
+      inject: [AvatarCatalog, PlayerUploadsRepository],
+      useFactory: (catalog: AvatarCatalog, uploads: PlayerUploadsRepository) =>
+        new ListCatalogAvatarsUseCase(catalog, uploads),
+    },
+    {
+      provide: ListMapBackgroundsUseCase,
+      inject: [CardCatalog, PlayerUploadsRepository],
+      useFactory: (catalog: CardCatalog, uploads: PlayerUploadsRepository) =>
+        new ListMapBackgroundsUseCase(catalog, uploads),
+    },
+    {
+      // Rotas /player/* não dependem do laboratório (REQ-233): o upload é montado aqui.
+      provide: UploadPlayerImageUseCase,
+      inject: [
+        AssetStorage,
+        AssetCatalog,
+        ContentHasher,
+        PlayerUploadsRepository,
+        IdGenerator,
+        Clock,
+      ],
+      useFactory: (
+        storage: AssetStorage,
+        assets: AssetCatalog,
+        hasher: ContentHasher,
+        uploads: PlayerUploadsRepository,
+        ids: IdGenerator,
+        clock: Clock
+      ) =>
+        new UploadPlayerImageUseCase(
+          new UploadAssetUseCase(storage, assets, hasher),
+          uploads,
+          ids,
+          clock
+        ),
     },
   ],
 })

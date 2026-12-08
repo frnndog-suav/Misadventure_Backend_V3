@@ -36,6 +36,13 @@
       "when": 1795780800000,
       "tag": "0004_feat21_revisions_and_receipts",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796751706153,
+      "tag": "0005_player_uploads",
+      "breakpoints": true
     }
   ]
 }

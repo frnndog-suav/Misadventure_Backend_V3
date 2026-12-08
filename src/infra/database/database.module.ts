@@ -2,11 +2,13 @@ import { Global, Inject, Module, OnApplicationShutdown } from '@nestjs/common'
 import { drizzle } from 'drizzle-orm/node-postgres'
 import { Pool } from 'pg'
 import { PartiesRepository } from '@/domain/campaign/application/repositories/parties-repository'
+import { PlayerUploadsRepository } from '@/domain/catalog/application/repositories/player-uploads-repository'
 import { GameConfigRepository } from '@/domain/lab/application/repositories/game-config-repository'
 import { EnvService } from '../env/env.service'
 import { type Database, DRIZZLE, PG_POOL } from './database.tokens'
 import { DrizzleGameConfigRepository } from './drizzle/repositories/drizzle-game-config-repository'
 import { DrizzlePartiesRepository } from './drizzle/repositories/drizzle-parties-repository'
+import { DrizzlePlayerUploadsRepository } from './drizzle/repositories/drizzle-player-uploads-repository'
 
 @Global()
 @Module({
@@ -29,12 +31,17 @@ import { DrizzlePartiesRepository } from './drizzle/repositories/drizzle-parties
     { provide: GameConfigRepository, useClass: DrizzleGameConfigRepository },
     DrizzlePartiesRepository,
     { provide: PartiesRepository, useExisting: DrizzlePartiesRepository },
+    {
+      provide: PlayerUploadsRepository,
+      useClass: DrizzlePlayerUploadsRepository,
+    },
   ],
   exports: [
     DRIZZLE,
     GameConfigRepository,
     PartiesRepository,
     DrizzlePartiesRepository,
+    PlayerUploadsRepository,
   ],
 })
 export class DatabaseModule implements OnApplicationShutdown {

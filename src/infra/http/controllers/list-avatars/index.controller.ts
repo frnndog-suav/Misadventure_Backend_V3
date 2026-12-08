@@ -1,5 +1,5 @@
 import { Controller, Get } from '@nestjs/common'
-import { ListAvatarsUseCase } from '@/domain/catalog/application/use-cases/list-avatars'
+import { ListCatalogAvatarsUseCase } from '@/domain/catalog/application/use-cases/list-catalog-avatars'
 import { EnvService } from '../../../env/env.service'
 import {
   AvatarPresenter,
@@ -9,7 +9,7 @@ import {
 @Controller('catalog/avatars')
 export class ListAvatarsController {
   constructor(
-    private readonly listAvatars: ListAvatarsUseCase,
+    private readonly listAvatars: ListCatalogAvatarsUseCase,
     private readonly env: EnvService
   ) {}
 
@@ -18,7 +18,7 @@ export class ListAvatarsController {
     const result = await this.listAvatars.execute()
     const publicUrl = this.env.get('PUBLIC_ASSETS_URL')
     return result.value.avatars.map((avatar) =>
-      AvatarPresenter.toHTTP(avatar, publicUrl)
+      AvatarPresenter.fromCatalog(avatar, publicUrl)
     )
   }
 }
