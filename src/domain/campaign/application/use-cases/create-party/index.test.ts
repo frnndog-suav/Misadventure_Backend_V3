@@ -518,3 +518,163 @@ describe('CreatePartyUseCase — mercados (REQ-138)', () => {
     ])
   })
 })
+
+describe('CreatePartyUseCase — build escolhida (REQ-232)', () => {
+  let parties: InMemoryPartiesRepository
+  let sut: CreatePartyUseCase
+
+  beforeEach(() => {
+    parties = new InMemoryPartiesRepository()
+    const catalog = new InMemoryCardCatalog()
+    const fixture = makeFixtureContent()
+    catalog.collections = fixture.collections
+    catalog.cards = fixture.cards
+    catalog.classes = fixture.classes
+    sut = new CreatePartyUseCase(
+      parties,
+      new GetGameConfigUseCase(new InMemoryGameConfigRepository()),
+      catalog,
+      fixedClock(NOW),
+      sequentialIds('p'),
+      fixedSeed(42),
+      new InMemoryAvatarCatalog()
+    )
+  })
+
+  const S = 'fixture.strength-basic'
+  const E = 'fixture.endurance-basic'
+  const run = async (build: unknown, extra: object = {}) =>
+    sut.execute({ body: { ...BODY, build, ...extra } })
+
+  it('REQ-232: build de 60 → o deck é a build (embaralhado), mão + deck = 60, trava cumprida e guardada', async () => {
+    const result = await run([
+      { cardId: S, copies: 35 },
+      { cardId: E, copies: 25 },
+      { cardId: 'fixture.dexterity-basic', copies: 0 },
+    ])
+
+    if (!result.isRight()) throw new Error('esperava sucesso')
+    const { player } = result.value.party.members[0]!
+    expect(player.build).toEqual([
+      { cardId: E, copies: 25 },
+      { cardId: S, copies: 35 },
+    ])
+    expect(player.deck.length + player.hand.length).toBe(60)
+    const all = [...player.deck, ...player.hand]
+    expect(all.filter((id) => id === S)).toHaveLength(35)
+    expect(all.filter((id) => id === E)).toHaveLength(25)
+    expect(player.playerClasses).toEqual([
+      { playerClass: 'warrior', deckLockMet: true },
+    ])
+    expect(player.vault.decks).toEqual([player.build])
+    expect(parties.items).toHaveLength(1)
+  })
+
+  it('REQ-232: ajudantes de IA continuam com o pré-pronto da classe', async () => {
+    const result = await run(
+      [
+        { cardId: S, copies: 35 },
+        { cardId: E, copies: 25 },
+      ],
+      { aiHelperCount: 1 }
+    )
+
+    if (!result.isRight()) throw new Error('esperava sucesso')
+    const [human, helper] = result.value.party.members
+    const total = helper!.player.build.reduce((n, e) => n + e.copies, 0)
+    expect(total).toBe(60)
+    expect(helper!.player.build).not.toEqual(human!.player.build)
+  })
+
+  it('REQ-232: build de 40 → PARTY_INVALID deckTooSmall e nada é gravado', async () => {
+    const result = await run([
+      { cardId: S, copies: 20 },
+      { cardId: E, copies: 20 },
+    ])
+
+    if (!(result.value instanceof PartyInvalidError)) {
+      throw new Error('esperava PARTY_INVALID')
+    }
+    expect(result.value.details.fields).toEqual([
+      { field: 'build', reason: 'deckTooSmall' },
+    ])
+    expect(parties.items).toHaveLength(0)
+  })
+
+  it('REQ-232: um item por motivo, na ordem unknownCard, notStandardBasic, deckTooSmall, deckLockNotMet', async () => {
+    const result = await run([
+      { cardId: 'nope', copies: 1 },
+      { cardId: 'fixture.gray-harbor', copies: 1 },
+    ])
+
+    if (!(result.value instanceof PartyInvalidError)) {
+      throw new Error('esperava PARTY_INVALID')
+    }
+    expect(result.value.details.fields).toEqual([
+      { field: 'build', reason: 'unknownCard' },
+      { field: 'build', reason: 'notStandardBasic' },
+      { field: 'build', reason: 'deckTooSmall' },
+      { field: 'build', reason: 'deckLockNotMet' },
+    ])
+  })
+
+  it('REQ-232: forma inválida → field/reason de BuildInvalidDetails dentro de PARTY_INVALID', async () => {
+    const result = await run([{ cardId: S, copies: -1, extra: 1 }, 3])
+
+    if (!(result.value instanceof PartyInvalidError)) {
+      throw new Error('esperava PARTY_INVALID')
+    }
+    expect(result.value.details.fields).toEqual([
+      { field: 'build.0.copies', reason: 'notNonNegativeInteger' },
+      { field: 'build.0.extra', reason: 'unknownKey' },
+      { field: 'build.1', reason: 'invalidItem' },
+    ])
+    expect(parties.items).toHaveLength(0)
+  })
+
+  it.each([
+    [3, 'notArray'],
+    [null, 'notArray'],
+  ])('REQ-232: build %j → build %s', async (build, reason) => {
+    const result = await run(build)
+
+    if (!(result.value instanceof PartyInvalidError)) {
+      throw new Error('esperava PARTY_INVALID')
+    }
+    expect(result.value.details.fields).toEqual([{ field: 'build', reason }])
+  })
+
+  it('REQ-232: ordem de fields: name, characterName, avatarId, build, aiHelperCount', async () => {
+    const result = await sut.execute({
+      body: {
+        name: '',
+        characterName: '',
+        playerClass: 'warrior',
+        avatarId: 'nope',
+        build: 3,
+        aiHelperCount: -1,
+      },
+    })
+
+    if (!(result.value instanceof PartyInvalidError)) {
+      throw new Error('esperava PARTY_INVALID')
+    }
+    expect(result.value.details.fields.map(({ field }) => field)).toEqual([
+      'name',
+      'characterName',
+      'avatarId',
+      'build',
+      'aiHelperCount',
+    ])
+  })
+
+  it('REQ-232: sem build, o grupo nasce com o starterDeck da classe (REQ-220)', async () => {
+    const result = await sut.execute({ body: BODY })
+
+    if (!result.isRight()) throw new Error('esperava sucesso')
+    expect(result.value.party.members[0]!.player.build).toEqual([
+      { cardId: E, copies: 30 },
+      { cardId: S, copies: 30 },
+    ])
+  })
+})

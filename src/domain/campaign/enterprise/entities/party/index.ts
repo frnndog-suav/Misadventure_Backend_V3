@@ -4,6 +4,15 @@ import { type Either, left, right } from '@/core/error/either'
 import { AggregateRoot } from '@/core/pattern/aggregate-root'
 import type { IdGenerator } from '@/core/ports/id-generator'
 import { type RngState, SeededRng } from '@/core/rng/seeded-rng'
+import {
+  parseBuild,
+  type TBuildEntry,
+  type TBuildFieldReason,
+} from '@/domain/catalog/enterprise/build-input'
+import {
+  checkStartingBuild,
+  type TBuildIssueReason,
+} from '@/domain/catalog/enterprise/check-starting-build'
 import { commercialCollectionsOf } from '@/domain/catalog/enterprise/commercial-collections'
 import {
   isClassActive,
@@ -256,6 +265,11 @@ export type TPartyIssue =
     }
   | { field: 'playerClass'; reason: 'required' | 'notString' | 'unknownClass' }
   | { field: 'avatarId'; reason: 'notString' | 'unknownAvatar' }
+  /** FEAT-39: `build` ou `build.N.campo` (a forma, de `parseBuild`) e `build` (as regras). */
+  | {
+      field: string
+      reason: TBuildFieldReason | TBuildIssueReason
+    }
   | {
       field: 'aiHelperCount'
       reason:
@@ -626,6 +640,10 @@ export interface TCreatePartyInput {
   classDefinition: TClassDefinition | null
   /** Cartas de atributo do `starterDeck` da classe. */
   attributeCards: readonly TAttributeCard[]
+  /** Ainda não validada; ausente = o `starterDeck` da classe (REQ-232). */
+  build?: unknown
+  /** Todo o conteúdo publicado, para conferir `build` (REQ-232). */
+  buildCards?: readonly TCard[]
   /** Ainda não validado; ausente = sem avatar (REQ-202). */
   avatarId?: unknown
   /** Ids da galeria de avatares (REQ-201); sem lista, nenhum id é aceito. */
@@ -7029,7 +7047,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
   /**
    * Grupo de 1 com o host, já preparado (README 10.1; REQ-16, REQ-17, REQ-31
    * a REQ-36). Primeiro os dados do pedido (problemas na ordem `name`,
-   * `characterName`, `playerClass`, `avatarId`, `members`), depois a dimensão. Os ids só
+   * `characterName`, `playerClass`, `avatarId`, `build`, `members`), depois a dimensão. Os ids só
    * são gerados quando tudo é válido. Sorteios na ordem: mapa, deck de cada
    * membro, ordem dos jogadores e, por último, os decks de recompensas
    * (REQ-89, D-87: não mudam os anteriores).
@@ -7057,6 +7075,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         avatarId = input.avatarId
       }
     }
+    const starterBuild = checkBuild(input, classDefinition, issues)
     const helperCount =
       input.aiHelperCount === undefined ? 0 : input.aiHelperCount
     if (typeof helperCount !== 'number' || !Number.isInteger(helperCount)) {
@@ -7082,7 +7101,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     return Party.assemble(
       input,
       name,
-      { characterName, classDefinition, avatarId },
+      { characterName, classDefinition, avatarId, starterBuild },
       helperCount,
       input.helperClasses?.length
         ? input.helperClasses
@@ -7140,6 +7159,11 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       characterName: string
       classDefinition: TClassDefinition
       avatarId: string | null
+      /** A build escolhida e validada (REQ-232); `null` = o `starterDeck`. */
+      starterBuild: {
+        entries: readonly TBuildEntry[]
+        attributeCards: readonly TAttributeCard[]
+      } | null
     } | null,
     helperCount: number,
     helperClasses: NonNullable<TCreatePartyInput['helperClasses']>,
@@ -7181,7 +7205,9 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
           player: createStartingPlayer({
             config: input.config,
             classDefinition: human.classDefinition,
-            attributeCards: input.attributeCards ?? [],
+            attributeCards:
+              human.starterBuild?.attributeCards ?? input.attributeCards ?? [],
+            starterDeck: human.starterBuild?.entries,
             startingCityZoneId,
             rng,
           }),
@@ -9184,6 +9210,52 @@ function rebuildPlayerDeck(
     hand,
     discard: [],
     modifiers,
+  }
+}
+
+/**
+ * A build escolhida (REQ-232, D-185): a forma por `parseBuild` e as regras
+ * por `checkStartingBuild`, a mesma conferência do `build-check`. Cada
+ * problema vira um item em `issues`; `null` quando não há build ou ela falha.
+ */
+function checkBuild(
+  input: TCreatePartyInput,
+  classDefinition: TClassDefinition | null,
+  issues: TPartyIssue[]
+): { entries: TBuildEntry[]; attributeCards: TAttributeCard[] } | null {
+  if (input.build === undefined) return null
+
+  const parsed = parseBuild(input.build)
+  if (parsed.isLeft()) {
+    for (const { field, reason } of parsed.value) {
+      issues.push({ field: field ?? 'build', reason })
+    }
+    return null
+  }
+  if (classDefinition === null) return null
+
+  const cards = input.buildCards ?? []
+  const check = checkStartingBuild({
+    build: parsed.value,
+    cards,
+    classDefinition,
+    config: input.config,
+  })
+  if (check.issues.length > 0) {
+    for (const { reason } of check.issues) {
+      issues.push({ field: 'build', reason })
+    }
+    return null
+  }
+
+  const entries = parsed.value.filter(({ copies }) => copies > 0)
+  const ids = new Set(entries.map(({ cardId }) => cardId))
+  return {
+    entries,
+    attributeCards: cards.filter(
+      (card): card is TAttributeCard & TCard =>
+        card.type === 'attribute' && ids.has(card.id)
+    ),
   }
 }
 

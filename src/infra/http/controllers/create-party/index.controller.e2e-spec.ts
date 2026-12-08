@@ -565,4 +565,69 @@ describe('POST /parties (e2e)', () => {
       expect(list.body).toEqual([])
     }
   )
+
+  describe('FEAT-39: build escolhida', () => {
+    const S = 'fixture.strength-basic'
+    const E = 'fixture.endurance-basic'
+
+    it('REQ-232: build de 60 → 201 e deck + mão = 60', async () => {
+      const response = await request(app.getHttpServer())
+        .post('/parties')
+        .send({
+          ...WARRIOR,
+          build: [
+            { cardId: S, copies: 35 },
+            { cardId: E, copies: 25 },
+          ],
+        })
+
+      expect(response.status).toBe(201)
+      const player = response.body.members[0].player
+      expect(player.attributeDeckCount + player.hand.length).toBe(60)
+      expect(player.playerClasses).toEqual([
+        { playerClass: 'warrior', deckLockMet: true },
+      ])
+      const list = await request(app.getHttpServer()).get('/parties')
+      expect(list.body).toHaveLength(1)
+    })
+
+    it('REQ-232: build de 40 → 400 PARTY_INVALID deckTooSmall e nada é gravado', async () => {
+      const response = await request(app.getHttpServer())
+        .post('/parties')
+        .send({
+          ...WARRIOR,
+          build: [
+            { cardId: S, copies: 20 },
+            { cardId: E, copies: 20 },
+          ],
+        })
+
+      expect(response.status).toBe(400)
+      expect(response.body).toEqual(
+        invalid([{ field: 'build', reason: 'deckTooSmall' }])
+      )
+      const list = await request(app.getHttpServer()).get('/parties')
+      expect(list.body).toEqual([])
+    })
+
+    it('REQ-232: forma inválida → 400 com field/reason de BuildInvalidDetails', async () => {
+      const response = await request(app.getHttpServer())
+        .post('/parties')
+        .send({ ...WARRIOR, build: [{ cardId: S, copies: -1 }] })
+
+      expect(response.status).toBe(400)
+      expect(response.body).toEqual(
+        invalid([{ field: 'build.0.copies', reason: 'notNonNegativeInteger' }])
+      )
+    })
+
+    it('REQ-232: sem build, igual a hoje (53 no deck, mão de 7)', async () => {
+      const response = await request(app.getHttpServer())
+        .post('/parties')
+        .send(WARRIOR)
+
+      expect(response.status).toBe(201)
+      expect(response.body.members[0].player.attributeDeckCount).toBe(53)
+    })
+  })
 })

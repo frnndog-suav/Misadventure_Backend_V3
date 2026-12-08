@@ -22,6 +22,8 @@ export type TStartingPlayerInput = Readonly<{
   classDefinition: TClassDefinition
   /** Cartas de atributo do `starterDeck` (as que não vierem não contam na trava). */
   attributeCards: readonly TAttributeCard[]
+  /** A build escolhida no Novo jogo (REQ-232); ausente = o `starterDeck` da classe. */
+  starterDeck?: readonly { cardId: string; copies: number }[]
   startingCityZoneId: string
   rng: SeededRng
 }>
@@ -50,11 +52,12 @@ export function createStartingPlayer({
   config,
   classDefinition,
   attributeCards,
+  starterDeck = classDefinition.starterDeck,
   startingCityZoneId,
   rng,
 }: TStartingPlayerInput): TPlayerState {
   // O sorteio expande na ordem do `starterDeck`; a build guardada vai em ordem de `cardId` (REQ-62).
-  const starter = classDefinition.starterDeck.map(({ cardId, copies }) => ({
+  const starter = starterDeck.map(({ cardId, copies }) => ({
     cardId,
     copies,
   }))

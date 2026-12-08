@@ -80,6 +80,9 @@ export class CreatePartyUseCase {
         characterName: body.characterName,
         playerClass: body.playerClass,
         avatarId: body.avatarId,
+        build: body.build,
+        buildCards:
+          body.build === undefined ? undefined : await this.listAllCards(),
         avatarIds:
           typeof body.avatarId === 'string'
             ? (await this.avatarCatalog.list()).map(({ id }) => id)
@@ -127,6 +130,14 @@ export class CreatePartyUseCase {
     await this.partiesRepository.create(result.value)
 
     return right({ party: result.value })
+  }
+
+  private async listAllCards(): Promise<TCard[]> {
+    const cards: TCard[] = []
+    for (const collection of await this.cardCatalog.listCollections()) {
+      cards.push(...(await this.cardCatalog.listCards(collection.id)))
+    }
+    return cards
   }
 
   /** A dimensão de menor `releaseOrder` (README 28.1) e as zonas da sua coleção (README 27). */

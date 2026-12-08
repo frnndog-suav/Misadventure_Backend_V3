@@ -218,3 +218,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 187 | T-164 | [Apresentação das classes no catálogo e no Editor](187-T-164-apresentacao-das-classes.md) | REQ-228, REQ-229 |
 | 188 | T-165 | [Capa da coleção](188-T-165-capa-da-colecao.md) | REQ-230 |
 | 189 | T-166 | [Conferência da build](189-T-166-conferencia-da-build.md) | REQ-231 |
+| 190 | T-167 | [Build no POST /parties](190-T-167-build-no-post-parties.md) | REQ-232 |
