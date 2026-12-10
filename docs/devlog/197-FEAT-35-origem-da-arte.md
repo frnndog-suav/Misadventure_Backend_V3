@@ -17,3 +17,8 @@
 ## Ponte com o frontend
 
 - Levar o CONTRATO v1.88 integral ao frontend. A T-235 pode seguir com MSW. A implementação do backend fica para etapa própria e a conferência contra a API real depende dessa entrega.
+
+## Retorno da T-235
+
+- O frontend confirmou a cópia integral do CONTRATO v1.88 por hash e concluiu o recorte com MSW em 2026-12-10. O devlog FE 329 relata 332 testes Vitest, três cenários Chromium, typecheck, ESLint, Prettier e `git diff --check` com sucesso.
+- A etapa seguinte é planejar e implementar o aditivo no backend. Ao entregar, marcar `implementado (BE)` e fornecer a URL do laboratório e os dados de teste. O frontend vai validar com MSW desligado, incluindo reinício, reutilização, reenvio, importação e concorrência com um pedido sem origem.
