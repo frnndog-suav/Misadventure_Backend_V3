@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.72 · **Data:** 2026-12-08
+> **Versão da spec:** 1.73 · **Data:** 2026-12-09
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -590,6 +590,13 @@ Planejamento de 2026-12-08. Base: CONTRATO v1.77, seção FEAT-40 `acordado`; RE
 - **REQ-237 — URL da miniatura.** Dado qualquer resposta com `imageUrl` (cartas, avatares, classes, fundos do mapa, `Asset.url`) ou `coverImageUrl`, então ela traz também `thumbnailUrl` (ou `coverThumbnailUrl`) = `PUBLIC_ASSETS_URL` + `/thumbs/` + id + `.webp`, ou `null` sem imagem. O servidor de imagens (REQ-211) serve a miniatura com `image/webp` e o mesmo `Cache-Control` imutável.
 - **REQ-238 — Imagens existentes.** Dado um asset sem miniatura (anterior à FEAT-40), então `thumbnailUrl` repete `imageUrl` até a miniatura existir. O comando `npm run assets:thumbnails` gera as que faltam, sem tocar nas existentes, e informa quantas gerou e quais falharam.
 
+### Aditivo FEAT-06 / FEAT-31 — Lados das setas de conexão
+
+Planejamento de 2026-12-09. Base: CONTRATO v1.84, seção "Aditivo FEAT-06 / FEAT-31 — Lados das setas de conexão" (`acordado`); README 3.4, 3.5 (o gerador continua girando a carta). Decisões: D-196.
+
+- **REQ-239 — Lados gravados e validados.** Dada uma carta de zona, quando criada, editada, publicada ou importada (avulsa ou em lote), então `arrowSides: Direction[]` é obrigatório e volta igual nas leituras do catálogo e do Editor. Recusas com `400 CONTENT_INVALID`, no caminho `arrowSides` (import avulso `cards.N.card.arrowSides`; lote `cards.N.arrowSides` ou `collections.N.cards.N.card.arrowSides`, só a unidade afetada `rejected`): tamanho ≠ `connectionArrows` → «Marque um lado para cada seta.»; lado desconhecido, repetido ou fora da ordem `north`, `east`, `south`, `west` → «Use norte, leste, sul e oeste, sem repetir e nessa ordem.»; `urban` com menos de 4 lados → «Zona Urbana tem setas nos quatro lados.»; `arrowLayout` diferente do derivado (2 opostos → `straight`, 2 vizinhos → `corner`, 1/3/4 → `null`) → «A forma das setas não combina com os lados marcados.». Ex.: 2 setas, `["east","west"]`, `straight` → `201`; `["east","south"]`, `straight` → `400`.
+- **REQ-240 — Conteúdo e arquivos sem lados.** Dada uma zona gravada ou importada sem `arrowSides` (conteúdo, rascunhos e `CollectionExport` anteriores), quando lida, então recebe: 1 seta → `["north"]`; 2 `straight` → `["north","south"]`; 2 `corner` → `["north","east"]`; 3 → `["north","east","west"]`; 4 → os quatro. O export sempre traz `arrowSides`. Na `fixture`: `fixture.stone-bend` `["north","east"]`, `fixture.whispering-grove` `["north","south"]`, `fixture.old-mine` `["north"]`, `fixture.gray-harbor` os quatro. Saves não mudam (o mapa guarda as direções já giradas).
+
 ## Decisões
 
 - **D-111 — Persistência da FEAT-15.** Salvar quadro, deck de origem, missões e etapas, vínculo de tentativa, concessões e entrega pendente pelas portas existentes. Usar IDs e RNG pelas portas, com transições atômicas e ordem estável. Recusas preservam save, decks e RNG. GET e reabertura não reaplicam progresso e preservam a retomada do nocaute da FEAT-14.
@@ -826,6 +833,7 @@ Planejamento de 2026-12-08. Base: CONTRATO v1.77, seção FEAT-40 `acordado`; RE
 - **D-188 — Miniaturas (FEAT-40).** (a) Porta `ThumbnailGenerator` (`generate(bytes) → bytes`) em `core/ports/`, adaptador `sharp` no infra e fake em `test/fakes/` (devolve bytes fixos), para o domínio seguir puro. (b) A miniatura é gravada pelo `AssetStorage` com o id `thumbs/<id>.webp` (o adaptador de disco aceita só esse subcaminho; D-175 f continua para os demais). (c) Ordem: validar, gerar a miniatura, gravar original e miniatura, registrar no catálogo; falha na geração não grava nada. (d) `sharp` entra como dependência de produção; o Dockerfile do backend precisa da variante compatível (conferir na T-171). (e) O comando de REQ-238 é um script do infra (`src/infra/scripts/`), não rota.
 - **D-195 — Miniaturas: bordas (T-170, 2026-12-08).** (a) `ThumbnailGenerator.generate` devolve `null` quando não lê a imagem (erro como valor). (b) Os presenters recebem `TAssetUrls` (`image`, `thumbnail`), montado por `EnvService.assetUrls()`; a existência da miniatura é conferida no disco a cada resposta, para que as geradas por `assets:thumbnails` (outro processo) valham sem reiniciar. (c) Import v2: a miniatura é gerada na validação, só para o asset que falta no servidor; falha → `assets.N` `invalidAsset`. Upload de asset já catalogado não gera de novo. (d) `DELETE` do asset remove também a miniatura. (e) `thumbnailUrl` é ignorada como `imageUrl` no import e no `ClassInput`. (f) O adaptador aplica a orientação EXIF (`rotate()`). (g) Os e2e usam o fake por padrão (as imagens de teste só têm cabeçalho); `createApp(..., { realThumbnails: true })` usa o `sharp`. (h) REQ-219 "URL pública ausente" deixou de existir: `PUBLIC_ASSETS_URL` tem padrão.
 
+- **D-196 — Lados das setas (aditivo FEAT-06/31, 2026-12-09).** (a) `arrowSides` entra no tipo `ZoneCard` do domínio; `arrowLayout` continua (contrato) e é conferido contra o derivado, sem ser recalculado em silêncio. (b) A validação fica em `checkCatalogIntegrity` (motivos novos, textos em `content-messages.ts`), para valer no boot, no editor e nos imports. (c) O preenchimento de REQ-240 é feito na leitura (schema Zod com padrão derivado de `connectionArrows`/`arrowLayout`), e os arquivos de `content/base` e da `fixture` são regravados com o campo; sem migração do Drizzle (cartas vivem em arquivo). (d) Ordem dos motivos: tamanho → lado/ordem → Urbana → forma. (e) O gerador do mapa (`map-assembly`) não muda.
 ## 4. Tarefas
 
 A entrega do Momento 2 termina com a pausa obrigatória do ROADMAP §3. O autor testa a versão com um humano e ajudantes de IA antes de autorizar explicitamente o Momento 3. A FEAT-25 a FEAT-28 e seus trabalhos preparatórios ficam bloqueados até essa autorização.
@@ -1116,6 +1124,10 @@ Contrato `acordado` no CONTRATO v1.77. Ordem: conteúdo, build, jogador, entrega
 - [x] **T-170 — Miniaturas (REQ-236 a REQ-238, D-188).** Instalar `sharp` (autorizado); porta `ThumbnailGenerator`, adaptador, gravação no upload (laboratório e jogador) e no import v2; `thumbnailUrl`/`coverThumbnailUrl` em todos os presenters; `nginx` servindo `thumbs/`; script `assets:thumbnails`. Unitários com o fake e e2e com o `sharp` real (PNG 848×1264 → WebP com 384 px de altura).
 - [x] **T-171 — Verificação e entrega para o frontend (FEAT-40).** Conferir o Dockerfile com `sharp`; rodar o cenário da seção FEAT-40 contra a API real (PNG 848×1264 → `thumbnailUrl` em `image/webp`, ≤ 384 px, `Cache-Control` com `immutable`) e o comando `assets:thumbnails` sobre imagens anteriores; preparar dados reproduzíveis (imagens de teste, assets sem miniatura); marcar a FEAT-40 `implementado (BE)` pelo `/contrato`, com URL, `contractVersion` do `GET /health` e resultados. `validado` só com o retorno do frontend.
 
+### Aditivo FEAT-06 / FEAT-31 — Lados das setas
+
+- [ ] **T-172 — Lados das setas de conexão (REQ-239, REQ-240, D-196).** TDD: unitários de `checkCatalogIntegrity` (um por mensagem e o caso válido) e do preenchimento legado; e2e de criar/editar/publicar, import avulso e em lote, leitura do catálogo (`fixture`) e import antigo. Tipo e schema, mensagens, `content/base` e `fixture` regravadas (`content-author`), `client.http`. **Verificação:** `validate:content` limpo; testes afetados verdes; `curl` dos cenários. Ao final: `/contrato` marca o aditivo `implementado (BE)`.
+
 ## 8. Histórico
 
 | Versão | Data | Mudança |
@@ -1296,3 +1308,4 @@ Contrato `acordado` no CONTRATO v1.77. Ordem: conteúdo, build, jogador, entrega
 | 1.70 | 2026-12-08 | FEAT-40 revista antes de começar: T-171 cobre só a FEAT-40 (a FEAT-39 já foi validada, CONTRATO v1.80). REQ-236 a REQ-238, D-188 e T-170 sem mudança. |
 | 1.71 | 2026-12-08 | T-170 concluída: miniaturas (REQ-236 a REQ-238). D-195. `sharp` instalado; `npm run assets:thumbnails`. T-170 marcada `[x]`. |
 | 1.72 | 2026-12-08 | T-171 concluída: Dockerfile sem mudança (`node:22-alpine` + `@img/sharp-linuxmusl-*` no lock); cenário da FEAT-40 e `assets:thumbnails` verificados contra a API real; imagem de teste `test/fixtures/assets/card-848x1264.png`. T-171 marcada `[x]`. |
+| 1.73 | 2026-12-09 | Planejamento do aditivo FEAT-06 / FEAT-31 de lados das setas (CONTRATO v1.84 `acordado`): REQ-239, REQ-240, D-196 e T-172. Sem migração do Drizzle. |
