@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import type {
   TCard,
   TClassDefinition,
+  TZoneCard,
 } from '@/domain/catalog/enterprise/value-objects/card'
 import {
   makeAttributeCard,
@@ -26,6 +27,13 @@ function fileCard(card: TCard): Record<string, unknown> {
   delete rest.type
   delete rest.collectionId
   return rest
+}
+
+/** REQ-240: a zona como era gravada antes do campo. */
+function withoutArrowSides(card: object): Record<string, unknown> {
+  const copy: Record<string, unknown> = { ...card }
+  delete copy.arrowSides
+  return copy
 }
 
 let root: string
@@ -431,9 +439,11 @@ describe('loadContent', () => {
 
     it('regra de integridade (REQ-15) com arquivo, carta, campo e motivo em pt-BR', async () => {
       await write('fixture/collection.json', { name: 'Coleção de Teste' })
-      await write('fixture/zone.json', [
-        fileCard(makeUrbanZoneCard({ connectionArrows: 3 })),
-      ])
+      // sem arrowSides: lido com os lados legados (REQ-240), 3 lados
+      const urban = withoutArrowSides(
+        fileCard(makeUrbanZoneCard({ connectionArrows: 3 }))
+      )
+      await write('fixture/zone.json', [urban])
 
       const result = await loadContent(root)
 
@@ -444,7 +454,65 @@ describe('loadContent', () => {
           field: 'connectionArrows',
           message: 'Zona urbana precisa de exatamente 4 setas de conexão.',
         },
+        {
+          file: rel('fixture/zone.json'),
+          cardId: makeUrbanZoneCard().id,
+          field: 'arrowSides',
+          message: 'Zona Urbana tem setas nos quatro lados.',
+        },
       ])
+    })
+
+    it('REQ-240: zona sem arrowSides é lida com os lados legados; REQ-239: lados gravados voltam iguais', async () => {
+      await write('fixture/collection.json', { name: 'Coleção de Teste' })
+      const legacy = (
+        id: string,
+        connectionArrows: number,
+        arrowLayout: string | null
+      ) => {
+        return withoutArrowSides(
+          fileCard(
+            makeZoneCard({
+              id,
+              title: id,
+              connectionArrows,
+              arrowLayout: arrowLayout as TZoneCard['arrowLayout'],
+            })
+          )
+        )
+      }
+      await write('fixture/zone.json', [
+        legacy('fixture.a', 1, null),
+        legacy('fixture.b', 2, 'straight'),
+        legacy('fixture.c', 2, 'corner'),
+        legacy('fixture.d', 3, null),
+        fileCard(
+          makeZoneCard({
+            id: 'fixture.e',
+            title: 'fixture.e',
+            arrowSides: ['east', 'west'],
+          })
+        ),
+      ])
+
+      const result = await loadContent(root)
+
+      expect(result.ok ? [] : result.problems).toEqual([])
+      const sides = result.ok
+        ? Object.fromEntries(
+            result.content.cards
+              .map(({ card }) => card)
+              .filter((card) => card.type === 'zone')
+              .map((card) => [card.id, card.arrowSides])
+          )
+        : {}
+      expect(sides).toEqual({
+        'fixture.a': ['north'],
+        'fixture.b': ['north', 'south'],
+        'fixture.c': ['north', 'east'],
+        'fixture.d': ['north', 'east', 'west'],
+        'fixture.e': ['east', 'west'],
+      })
     })
 
     it('pasta de coleção fora de kebab-case (D-22)', async () => {

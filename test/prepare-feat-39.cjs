@@ -49,15 +49,38 @@ async function prepareContent() {
       effects: [],
     })
     warrior.specializations = [
-      option('knight', 'Cavaleiro', ['dexterity'], ['endurance'],
+      option(
+        'knight',
+        'Cavaleiro',
+        ['dexterity'],
+        ['endurance'],
         'Protege os aliados e aguenta a linha de frente.',
-        'O escudo vem antes da espada.'),
-      option('guardian', 'Guardião', [], ['endurance'],
-        'Resiste a tudo e não recua.', 'A muralha também respira.'),
-      option('berserker', 'Berserker', [], ['strength'],
-        'Troca defesa por golpes cada vez mais fortes.', 'A dor é combustível.'),
-      option('duelist', 'Duelista', ['dexterity'], [],
-        'Vence um inimigo por vez com precisão.', 'Um passo, um corte.'),
+        'O escudo vem antes da espada.'
+      ),
+      option(
+        'guardian',
+        'Guardião',
+        [],
+        ['endurance'],
+        'Resiste a tudo e não recua.',
+        'A muralha também respira.'
+      ),
+      option(
+        'berserker',
+        'Berserker',
+        [],
+        ['strength'],
+        'Troca defesa por golpes cada vez mais fortes.',
+        'A dor é combustível.'
+      ),
+      option(
+        'duelist',
+        'Duelista',
+        ['dexterity'],
+        [],
+        'Vence um inimigo por vez com precisão.',
+        'Um passo, um corte.'
+      ),
     ]
   })
   await edit('collection.json', (collection) => {

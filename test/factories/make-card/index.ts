@@ -64,6 +64,7 @@ export function makeZoneCard(override: Partial<TZoneCard> = {}): TZoneCard {
     location: 'Bosque',
     connectionArrows: 2,
     arrowLayout: 'straight',
+    arrowSides: ['north', 'south'],
     zoneActions: ['startEvent', 'scavenge'],
     effects: [],
     market: null,
@@ -82,6 +83,7 @@ export function makeUrbanZoneCard(
     location: 'Cidade',
     connectionArrows: 4,
     arrowLayout: null,
+    arrowSides: ['north', 'east', 'south', 'west'],
     zoneActions: [
       'startEvent',
       'useVault',
@@ -312,12 +314,14 @@ export function makeFixtureContent(): {
         id: 'fixture.stone-bend',
         title: 'Curva de Pedra',
         arrowLayout: 'corner',
+        arrowSides: ['north', 'east'],
       }),
       makeZoneCard({
         id: 'fixture.old-mine',
         title: 'Mina Velha',
         connectionArrows: 1,
         arrowLayout: null,
+        arrowSides: ['north'],
       }),
       makeDimensionCard({
         id: 'fixture.test-dimension',

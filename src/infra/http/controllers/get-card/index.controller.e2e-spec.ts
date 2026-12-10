@@ -132,6 +132,27 @@ describe('GET /catalog/cards/:cardId (e2e)', () => {
     expect(harbor.body).toMatchObject({ arrowLayout: null })
   })
 
+  it.each([
+    ['fixture.stone-bend', 2, 'corner', ['north', 'east']],
+    ['fixture.whispering-grove', 2, 'straight', ['north', 'south']],
+    ['fixture.old-mine', 1, null, ['north']],
+    ['fixture.gray-harbor', 4, null, ['north', 'east', 'south', 'west']],
+  ])(
+    'REQ-239/REQ-240: %s traz connectionArrows, arrowLayout e arrowSides',
+    async (id, connectionArrows, arrowLayout, arrowSides) => {
+      const response = await request(app.getHttpServer()).get(
+        '/catalog/cards/' + id
+      )
+
+      expect(response.status).toBe(200)
+      expect(response.body).toMatchObject({
+        connectionArrows,
+        arrowLayout,
+        arrowSides,
+      })
+    }
+  )
+
   it('REQ-14: carta inexistente responde 404 CARD_NOT_FOUND', async () => {
     const response = await request(app.getHttpServer()).get(
       '/catalog/cards/fixture.nope'

@@ -253,6 +253,31 @@ export type TAbility =
 export const ARROW_LAYOUTS = ['straight', 'corner'] as const
 export type TArrowLayout = (typeof ARROW_LAYOUTS)[number]
 
+/** REQ-239: lados da carta onde ficam as setas, na ordem em que são gravados. */
+export const ARROW_SIDES = ['north', 'east', 'south', 'west'] as const
+export type TArrowSide = (typeof ARROW_SIDES)[number]
+
+/** REQ-239: forma derivada dos lados (2 opostos = `straight`, 2 vizinhos = `corner`; senão `null`). */
+export function deriveArrowLayout(
+  sides: readonly TArrowSide[]
+): TArrowLayout | null {
+  if (sides.length !== 2) return null
+  const [first, second] = sides.map((side) => ARROW_SIDES.indexOf(side))
+  return Math.abs(first - second) === 2 ? 'straight' : 'corner'
+}
+
+/** REQ-240: lados de uma zona gravada sem `arrowSides` (orientação que o frontend usava). */
+export function legacyArrowSides(
+  connectionArrows: number,
+  arrowLayout: TArrowLayout | null
+): TArrowSide[] {
+  if (connectionArrows === 2) {
+    return arrowLayout === 'corner' ? ['north', 'east'] : ['north', 'south']
+  }
+  if (connectionArrows === 3) return ['north', 'east', 'west']
+  return ARROW_SIDES.slice(0, Math.max(0, Math.min(4, connectionArrows)))
+}
+
 /** REQ-145, D-129: material e quantidade, sem repetir `cardId` na lista. */
 export type TMaterialRequirement = Readonly<{
   cardId: string
@@ -288,6 +313,8 @@ export type TZoneCard = Readonly<{
   connectionArrows: number
   /** Só com 2 setas (D-37); `null` com 1, 3 ou 4. */
   arrowLayout: TArrowLayout | null
+  /** REQ-239: um lado por seta, na ordem N, L, S, O; o gerador do mapa gira a carta (README 3.5). */
+  arrowSides: readonly TArrowSide[]
   zoneActions: readonly TZoneAction[]
   questDeck?: readonly string[]
   effects: readonly TZoneEffect[]

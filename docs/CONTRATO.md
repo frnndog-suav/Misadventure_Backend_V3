@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.84 · **Data:** 2026-12-09
+> **Versão do contrato:** 1.85 · **Data:** 2026-12-09
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -4972,7 +4972,7 @@ Origem: spec FE REQ-217 (revisão do autor de 2026-12-07). Muitas artes por tela
 - Imagens existentes ganham a miniatura numa migração; enquanto ela não existir, `thumbnailUrl` repete `imageUrl`.
 - Cenário: depois de `POST /lab/content/assets` com um PNG de 848×1264, a resposta traz `thumbnailUrl`; `GET` nela devolve `image/webp` com no máximo 384 px de altura e `Cache-Control` com `immutable`.
 
-### Aditivo FEAT-06 / FEAT-31 — Lados das setas de conexão — `acordado`
+### Aditivo FEAT-06 / FEAT-31 — Lados das setas de conexão — `implementado (BE)`
 
 Origem: decisão do autor de 2026-12-09 (spec do frontend D-117 (1), T-228). Hoje o contrato só diz **quantas** setas a zona tem e, com 2, a **forma** (`arrowLayout`); o editor deixa o autor marcar os lados (Norte, Leste, Sul, Oeste) e a escolha se perde ao salvar. O autor quer que os lados escolhidos sejam gravados, e que a prévia e o editor os mostrem. O gerador do mapa continua girando a carta (README 3.5): os lados são só a orientação do desenho.
 
@@ -5226,3 +5226,4 @@ Para o editor: um botão por lado (já existe), gravando `arrowSides` na ordem f
 | 1.82 | 2026-12-08 | FE | FEAT-40 `validado`: o cenário passou contra o backend real (`http://localhost:3333`, health 1.81): `POST /lab/content/assets` com PNG 848×1264 → `thumbnailUrl` em `/assets/thumbs/<id>.webp`; `GET` nela → `200` `image/webp` 258×384, `Cache-Control: public, max-age=31536000, immutable`. As respostas reais de `/catalog/collections` (`coverThumbnailUrl`), `/lab/content/assets` e `/player/map-backgrounds` (`thumbnailUrl`) passam nos schemas do frontend. Imagem de teste apagada no fim (`204`). Sem mudança de formato. |
 | 1.83 | 2026-12-09 | FE | Aditivo FEAT-06 / FEAT-31 `proposto (FE)`: `ZoneCard.arrowSides: Direction[]` (lados das setas gravados; `arrowLayout` passa a ser derivado), migração do conteúdo existente, cenários e glossário §2.10 (spec FE D-117 (1), T-228). |
 | 1.84 | 2026-12-09 | BE | Aditivo FEAT-06 / FEAT-31 de lados das setas `acordado`, sem mudança de formato; acrescentadas as quatro mensagens pt-BR de `CONTENT_INVALID` em `arrowSides`. |
+| 1.85 | 2026-12-09 | BE | Aditivo FEAT-06 / FEAT-31 de lados das setas `implementado (BE)` (T-172): `arrowSides` gravado e validado em criar, editar, publicar e importar; zonas sem o campo preenchidas pela migração; `content/base` e `fixture` regravadas. Sem mudança de formato. |

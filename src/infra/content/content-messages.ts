@@ -43,6 +43,11 @@ const CATALOG_MESSAGES: Record<TCatalogIssueReason, string> = {
   arrowLayoutRequired:
     'Zona com 2 setas precisa da forma das setas (straight ou corner).',
   arrowLayoutNotAllowed: 'Forma das setas só existe em zona com 2 setas.',
+  arrowSidesCount: 'Marque um lado para cada seta.',
+  arrowSidesInvalid:
+    'Use norte, leste, sul e oeste, sem repetir e nessa ordem.',
+  urbanZoneRequiresFourSides: 'Zona Urbana tem setas nos quatro lados.',
+  arrowLayoutMismatch: 'A forma das setas não combina com os lados marcados.',
   tooManyDimensions: 'A coleção tem no máximo 1 Carta de Dimensão.',
   duplicateName: 'Nome repetido no catálogo.',
   essentialAttributeCount: 'A classe tem 1 ou 2 atributos essenciais.',
@@ -222,6 +227,10 @@ export function contentIssueMessage(issue: TContentIssue): string {
     case 'onlyForWeapons':
     case 'arrowLayoutRequired':
     case 'arrowLayoutNotAllowed':
+    case 'arrowSidesCount':
+    case 'arrowSidesInvalid':
+    case 'urbanZoneRequiresFourSides':
+    case 'arrowLayoutMismatch':
     case 'tooManyDimensions':
     case 'duplicateName':
     case 'essentialAttributeCount':

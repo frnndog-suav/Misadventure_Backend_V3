@@ -530,3 +530,24 @@ POST {{baseUrl}}/parties/{{effectsParty.response.body.id}}/actions
 Content-Type: application/json
 
 {"type":"endTurn"}
+
+### T-172 — criar coleção de teste dos lados das setas (201)
+POST {{baseUrl}}/lab/content/collections
+Content-Type: application/json
+
+{"id":"t172-setas","name":"T-172 Setas","description":""}
+
+### T-172 — zona com 2 setas leste/oeste reta (201; arrowSides volta igual)
+POST {{baseUrl}}/lab/content/collections/t172-setas/cards
+Content-Type: application/json
+
+{"type":"zone","slug":"travessia","title":"Travessia","zoneType":"forest","location":"Bosque","connectionArrows":2,"arrowLayout":"straight","arrowSides":["east","west"],"zoneActions":["startEvent"],"effects":[]}
+
+### T-172 — lados vizinhos com forma reta (400 CONTENT_INVALID em arrowSides)
+POST {{baseUrl}}/lab/content/collections/t172-setas/cards
+Content-Type: application/json
+
+{"type":"zone","slug":"curva","title":"Curva","zoneType":"forest","location":"Bosque","connectionArrows":2,"arrowLayout":"straight","arrowSides":["east","south"],"zoneActions":["startEvent"],"effects":[]}
+
+### T-172 — apagar a coleção de teste (204)
+DELETE {{baseUrl}}/lab/content/collections/t172-setas

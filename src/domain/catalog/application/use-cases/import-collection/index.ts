@@ -771,19 +771,22 @@ export class ImportCollectionUseCase {
       }
       seenIds.add(id)
 
-      const parsed = this.cardInputParser.parse({
-        ...Object.fromEntries(
-          Object.entries(raw).filter(
-            // `imageUrl` e `thumbnailUrl` só existem na resposta (REQ-208, REQ-237): o export as traz e o import as ignora.
-            ([key]) =>
-              key !== 'id' &&
-              key !== 'collectionId' &&
-              key !== 'imageUrl' &&
-              key !== 'thumbnailUrl'
-          )
-        ),
-        slug: id.slice(prefix.length),
-      })
+      const parsed = this.cardInputParser.parse(
+        {
+          ...Object.fromEntries(
+            Object.entries(raw).filter(
+              // `imageUrl` e `thumbnailUrl` só existem na resposta (REQ-208, REQ-237): o export as traz e o import as ignora.
+              ([key]) =>
+                key !== 'id' &&
+                key !== 'collectionId' &&
+                key !== 'imageUrl' &&
+                key !== 'thumbnailUrl'
+            )
+          ),
+          slug: id.slice(prefix.length),
+        },
+        { legacyArrowSides: true }
+      )
       if (parsed.isLeft()) {
         issues.push(
           ...parsed.value.map((issue) => ({

@@ -16,6 +16,7 @@ import {
   ENEMY_TYPES,
   EQUIPMENT_SLOTS,
   ITEM_CATEGORIES,
+  legacyArrowSides,
   MODIFIERS,
   PLAYER_CLASSES,
   RARITIES,
@@ -251,6 +252,8 @@ const cardSchemas = {
     location: text,
     connectionArrows: z.number(),
     arrowLayout: z.enum(ARROW_LAYOUTS).nullable(),
+    // REQ-239: texto livre aqui; lado desconhecido é recusado pela integridade (arrowSidesInvalid), com a mensagem do contrato.
+    arrowSides: z.array(z.string()),
     zoneActions: z.array(z.enum(ZONE_ACTIONS)),
     questDeck: z.array(text).default([]),
     effects: z.array(zoneEffectSchema),
@@ -432,6 +435,32 @@ export function withLegacyBlacksmith(raw: unknown): unknown {
   return Array.isArray(zoneActions) && zoneActions.includes('visitBlacksmith')
     ? { ...raw, blacksmith: { enchantments: [] } }
     : raw
+}
+
+/**
+ * REQ-240, D-196 (c): zona sem `arrowSides` (conteúdo, rascunho ou arquivo
+ * anterior à FEAT-06/31) é lida com os lados derivados de
+ * `connectionArrows`/`arrowLayout`; só a ausência (campo presente fica como veio).
+ */
+export function withLegacyArrowSides(raw: unknown): unknown {
+  if (
+    typeof raw !== 'object' ||
+    raw === null ||
+    Object.hasOwn(raw, 'arrowSides')
+  ) {
+    return raw
+  }
+  const { connectionArrows, arrowLayout } = raw as Record<string, unknown>
+  if (
+    typeof connectionArrows !== 'number' ||
+    !Number.isInteger(connectionArrows) ||
+    (arrowLayout !== null &&
+      arrowLayout !== 'straight' &&
+      arrowLayout !== 'corner')
+  ) {
+    return raw
+  }
+  return { ...raw, arrowSides: legacyArrowSides(connectionArrows, arrowLayout) }
 }
 
 function inputKeys<T extends TCardType>(type: T) {

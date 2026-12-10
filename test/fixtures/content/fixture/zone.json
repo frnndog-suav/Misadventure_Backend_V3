@@ -6,6 +6,7 @@
     "location": "Costa Cinzenta",
     "connectionArrows": 4,
     "arrowLayout": null,
+    "arrowSides": ["north", "east", "south", "west"],
     "zoneActions": [
       "startEvent",
       "scavenge",
@@ -49,6 +50,7 @@
     "location": "Terras Selvagens",
     "connectionArrows": 1,
     "arrowLayout": null,
+    "arrowSides": ["north"],
     "zoneActions": ["startEvent", "visitMarket"],
     "effects": [],
     "market": {
@@ -64,6 +66,7 @@
     "location": "Terras Selvagens",
     "connectionArrows": 2,
     "arrowLayout": "corner",
+    "arrowSides": ["north", "east"],
     "zoneActions": ["startEvent"],
     "effects": []
   },
@@ -74,6 +77,7 @@
     "location": "Terras Selvagens",
     "connectionArrows": 2,
     "arrowLayout": "straight",
+    "arrowSides": ["north", "south"],
     "zoneActions": ["startEvent"],
     "effects": []
   }

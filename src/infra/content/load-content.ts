@@ -18,6 +18,7 @@ import type {
 
 import {
   cardFileSchemas,
+  withLegacyArrowSides,
   withLegacyBlacksmith,
   classFileSchema,
   collectionFileSchema,
@@ -315,7 +316,7 @@ async function readCards(
   const cards: TEditorCard[] = []
   json.forEach((raw: unknown, index) => {
     const parsed = cardFileSchemas[type].safeParse(
-      type === 'zone' ? withLegacyBlacksmith(raw) : raw,
+      type === 'zone' ? withLegacyArrowSides(withLegacyBlacksmith(raw)) : raw,
       { error: zodLocale }
     )
     if (parsed.success) {

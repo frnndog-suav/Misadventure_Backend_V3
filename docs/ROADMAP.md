@@ -1,6 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
 
-> **Versão:** 1.58 · **Data:** 2026-12-09
+> **Versão:** 1.60 · **Data:** 2026-12-09
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -294,3 +294,4 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.56 | 2026-12-08 | FEAT-40 `validado` (CONTRATO v1.82): cenário contra o backend real. |
 | 1.57 | 2026-12-09 | Aditivo FEAT-06 / FEAT-31 proposto pelo FE (CONTRATO v1.83): lados das setas de conexão gravados em `ZoneCard.arrowSides`. BE `a fazer`. |
 | 1.58 | 2026-12-09 | Aditivo FEAT-06 / FEAT-31 de lados das setas `acordado` (CONTRATO v1.84, mensagens do BE). FE e BE `a fazer`. |
+| 1.60 | 2026-12-09 | Aditivo FEAT-06 / FEAT-31 de lados das setas: BE `pronto` (CONTRATO v1.85 `implementado (BE)`, T-172). |

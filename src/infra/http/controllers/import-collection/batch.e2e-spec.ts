@@ -15,20 +15,27 @@ import { ContentModule } from '@/infra/content/content.module'
 import { EnvService } from '@/infra/env/env.service'
 import { ContentEditorModule } from '@/infra/http/content-editor.module'
 import { AllExceptionsFilter } from '@/infra/http/errors/all-exceptions-filter'
+import { AssetUrls } from '@/infra/assets/asset-urls'
 import { useImportBodyLimit } from '@/infra/http/import-body-limit'
 import { FORCA_INPUT } from '../../../../../test/content-app'
 import {
   makeSeededPng,
   pngAssetId,
 } from '../../../../../test/factories/make-asset-file'
-import type { TExecutableAbility } from '@/domain/catalog/enterprise/value-objects/card'
+import type {
+  TExecutableAbility,
+  TZoneCard,
+} from '@/domain/catalog/enterprise/value-objects/card'
 import {
   makeCombatEventCard,
   makeEnemy,
   makeEquipmentCard,
+  makeZoneCard,
   toCardInput,
 } from '../../../../../test/factories/make-card'
 import randomEvents from '../../../../../test/fixtures/content/fixture/randomEvent.json'
+import { PlayerUploadsRepository } from '@/domain/catalog/application/repositories/player-uploads-repository'
+import { InMemoryPlayerUploadsRepository } from '../../../../../test/repositories/in-memory-player-uploads-repository'
 import { InMemoryPartiesRepository } from '../../../../../test/repositories/in-memory-parties-repository'
 
 import { ThumbnailGenerator } from '@/core/ports/thumbnail-generator'
@@ -81,13 +88,24 @@ const booster = (id: string, target: string) => ({
   },
 })
 
+/** REQ-240: a zona como era gravada antes do campo. */
+function withoutArrowSides(card: object): Record<string, unknown> {
+  const copy: Record<string, unknown> = { ...card }
+  delete copy.arrowSides
+  return copy
+}
+
 @Global()
 @Module({
   providers: [
     { provide: EnvService, useValue: {} },
     { provide: PartiesRepository, useClass: InMemoryPartiesRepository },
+    {
+      provide: PlayerUploadsRepository,
+      useClass: InMemoryPlayerUploadsRepository,
+    },
   ],
-  exports: [EnvService, PartiesRepository],
+  exports: [EnvService, PartiesRepository, PlayerUploadsRepository],
 })
 class Dependencies {}
 
@@ -102,6 +120,7 @@ async function createApp(imports: (typeof ContentModule)[], root: string) {
     .useValue({
       get: (key: string) =>
         key === 'CONTENT_DIR' ? root : 'http://localhost/assets',
+      assetUrls: () => new AssetUrls('http://localhost/assets', root),
     })
     .compile()
   const app = ref.createNestApplication<NestExpressApplication>()
@@ -225,6 +244,193 @@ describe('Importação de lotes pela API', () => {
     }
     expect(await store.findEditorCard('fixture.t192-batch')).toBeNull()
     expect(await store.findCollection('t192-import')).toBeNull()
+  })
+
+  describe('T-172 / REQ-239 e REQ-240: lados das setas', () => {
+    const zone = (override: Partial<TZoneCard> = {}) =>
+      makeZoneCard({
+        id: 'fixture.t172',
+        title: 'Encruzilhada T-172',
+        ...override,
+      })
+    const invalid = (path: string, message: string) => ({
+      code: 'CONTENT_INVALID',
+      details: { fields: expect.arrayContaining([{ path, message }]) },
+    })
+    const cases: [string, Partial<TZoneCard>, string, string][] = [
+      [
+        'tamanho',
+        {
+          connectionArrows: 3,
+          arrowLayout: null,
+          arrowSides: ['east', 'west'],
+        },
+        'arrowSides',
+        'Marque um lado para cada seta.',
+      ],
+      [
+        'ordem',
+        { arrowSides: ['west', 'east'] },
+        'arrowSides',
+        'Use norte, leste, sul e oeste, sem repetir e nessa ordem.',
+      ],
+      [
+        'Urbana',
+        {
+          zoneType: 'urban',
+          connectionArrows: 2,
+          arrowSides: ['north', 'south'],
+          zoneActions: ['startEvent', 'useVault', 'saveRespawnPoint'],
+        },
+        'arrowSides',
+        'Zona Urbana tem setas nos quatro lados.',
+      ],
+      [
+        'forma',
+        { arrowSides: ['east', 'south'], arrowLayout: 'straight' },
+        'arrowSides',
+        'A forma das setas não combina com os lados marcados.',
+      ],
+    ]
+
+    it('REQ-239: cria com os lados e a leitura devolve os mesmos (201)', async () => {
+      const card = zone({
+        id: 'fixture.t172-ok',
+        title: 'Encruzilhada válida',
+        arrowSides: ['east', 'west'],
+        arrowLayout: 'straight',
+      })
+      const created = await post('/lab/content/collections/fixture/cards')
+        .send(toCardInput(card))
+        .expect(201)
+      expect(created.body.card.arrowSides).toEqual(['east', 'west'])
+      const read = await request(app.getHttpServer())
+        .get('/lab/content/cards/' + card.id)
+        .expect(200)
+      expect(read.body.card).toMatchObject({
+        arrowSides: ['east', 'west'],
+        arrowLayout: 'straight',
+      })
+    })
+
+    it('REQ-239: criar sem arrowSides → 400 em arrowSides', async () => {
+      const body = withoutArrowSides(
+        toCardInput(zone({ id: 'fixture.t172-sem' }))
+      )
+      const created = await post('/lab/content/collections/fixture/cards')
+        .send(body)
+        .expect(400)
+      expect(created.body.error).toMatchObject({
+        code: 'CONTENT_INVALID',
+        details: { fields: [{ path: 'arrowSides' }] },
+      })
+    })
+
+    it.each(cases)(
+      'REQ-239: %s recusado na criação, publicação, edição, importação e lote',
+      async (_name, override, field, message) => {
+        const card = zone(override)
+        const body = toCardInput(card)
+        const cardUrl = '/lab/content/cards/' + card.id
+        const store = app.get(ContentStore)
+
+        const created = await post('/lab/content/collections/fixture/cards')
+          .send(body)
+          .expect(400)
+        expect(created.body.error).toMatchObject(invalid(field, message))
+        expect(await store.findEditorCard(card.id)).toBeNull()
+
+        // Simula um rascunho salvo antes da regra.
+        await store.saveCard(card, 'draft')
+        const published = await post(cardUrl + '/publish').expect(400)
+        expect(published.body.error).toMatchObject(invalid(field, message))
+        const edited = await request(app.getHttpServer())
+          .put(cardUrl)
+          .send(body)
+          .expect(400)
+        expect(edited.body.error).toMatchObject(invalid(field, message))
+        await store.deleteCard(card.id)
+
+        const exported = file('t172-import', [
+          {
+            status: 'published',
+            card: {
+              ...card,
+              id: 't172-import.t172',
+              collectionId: 't172-import',
+            },
+          },
+        ])
+        const imported = await post('/lab/content/import')
+          .send(exported)
+          .expect(400)
+        expect(imported.body.error).toMatchObject(
+          invalid('cards.0.card.' + field, message)
+        )
+
+        for (const preview of [true, false]) {
+          const cardBatch = await send(
+            cards('fixture', { ...body, slug: 't172-batch' }),
+            preview
+          )
+          const collectionBatch = await send(collections(exported), preview)
+          expect(cardBatch.body.items).toMatchObject([
+            {
+              status: 'rejected',
+              error: {
+                code: 'CONTENT_INVALID',
+                fields: expect.arrayContaining([
+                  { path: 'cards.0.' + field, message },
+                ]),
+              },
+            },
+          ])
+          expect(collectionBatch.body.items).toMatchObject([
+            {
+              status: 'rejected',
+              error: {
+                code: 'CONTENT_INVALID',
+                fields: expect.arrayContaining([
+                  { path: 'collections.0.cards.0.card.' + field, message },
+                ]),
+              },
+            },
+          ])
+        }
+        expect(await store.findEditorCard('fixture.t172-batch')).toBeNull()
+        expect(await store.findCollection('t172-import')).toBeNull()
+      }
+    )
+
+    it('REQ-240: importar arquivo antigo (2 setas corner, sem arrowSides) aceita e exporta com ["north","east"]', async () => {
+      const legacy = withoutArrowSides(
+        zone({
+          id: 't172-legacy.bend',
+          collectionId: 't172-legacy',
+          arrowLayout: 'corner',
+        })
+      )
+      const exported = file('t172-legacy', [
+        { status: 'published', card: legacy },
+      ])
+
+      const preview = await send(collections(exported), true)
+      expect(preview.body.items).toMatchObject([{ status: 'accepted' }])
+
+      await post('/lab/content/import').send(exported).expect(201)
+      const read = await request(app.getHttpServer())
+        .get('/lab/content/cards/t172-legacy.bend')
+        .expect(200)
+      expect(read.body.card).toMatchObject({
+        connectionArrows: 2,
+        arrowLayout: 'corner',
+        arrowSides: ['north', 'east'],
+      })
+      const out = await request(app.getHttpServer())
+        .get('/lab/content/collections/t172-legacy/export')
+        .expect(200)
+      expect(out.body.cards[0].card.arrowSides).toEqual(['north', 'east'])
+    })
   })
 
   it('T-162 / REQ-226: recusa whileSourceActive em habilidade na criação, edição, publicação, importação e lote', async () => {

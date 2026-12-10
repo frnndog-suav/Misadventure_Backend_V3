@@ -8,7 +8,11 @@ import {
   type TContentIssue,
 } from '@/domain/catalog/enterprise/value-objects/content'
 
-import { cardInputSchema, withLegacyBlacksmith } from './card-schemas'
+import {
+  cardInputSchema,
+  withLegacyArrowSides,
+  withLegacyBlacksmith,
+} from './card-schemas'
 
 export const zodLocale = z.locales.ptBR().localeError
 
@@ -22,11 +26,14 @@ function joinPath(segments: readonly PropertyKey[]): string {
  * problema no próprio campo, como na coleção (REQ-42).
  */
 export class ZodCardInputParser extends CardInputParser {
-  parse(raw: unknown): Either<TContentIssue[], TCardInput> {
+  parse(
+    raw: unknown,
+    options?: { legacyArrowSides?: boolean }
+  ): Either<TContentIssue[], TCardInput> {
     if (!isRecord(raw)) return left([{ path: '', reason: 'notAnObject' }])
 
     const parsed = cardInputSchema.safeParse(
-      raw.type === 'zone' ? withLegacyBlacksmith(raw) : raw,
+      raw.type === 'zone' ? withLegacy(raw, options) : raw,
       { error: zodLocale }
     )
     // O schema espelha `TCardInput` (sem `id`/`collectionId`, com `slug`).
@@ -34,6 +41,16 @@ export class ZodCardInputParser extends CardInputParser {
 
     return left(toContentIssues(parsed.error.issues))
   }
+}
+
+function withLegacy(
+  raw: unknown,
+  options?: { legacyArrowSides?: boolean }
+): unknown {
+  const withBlacksmith = withLegacyBlacksmith(raw)
+  return options?.legacyArrowSides
+    ? withLegacyArrowSides(withBlacksmith)
+    : withBlacksmith
 }
 
 /** Problemas do Zod → `TContentIssue` (campo desconhecido no próprio campo). */

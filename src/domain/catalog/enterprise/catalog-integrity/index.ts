@@ -18,7 +18,9 @@ import {
   isClassActive,
 } from '@/domain/catalog/enterprise/class-lock'
 import {
+  ARROW_SIDES,
   ATTRIBUTES,
+  deriveArrowLayout,
   MODIFIERS,
   type TAbility,
   type TAttributeCard,
@@ -70,6 +72,11 @@ export type TCatalogIssueReason =
   // REQ-26
   | 'arrowLayoutRequired'
   | 'arrowLayoutNotAllowed'
+  // REQ-239
+  | 'arrowSidesCount'
+  | 'arrowSidesInvalid'
+  | 'urbanZoneRequiresFourSides'
+  | 'arrowLayoutMismatch'
   | 'tooManyDimensions'
   | 'duplicateName'
   | 'essentialAttributeCount'
@@ -547,6 +554,37 @@ function checkStarterDeck(
   }
 }
 
+/**
+ * REQ-239, D-196 (d): tamanho → lado/ordem → Urbana → forma; cada passo só
+ * com o anterior válido. Devolve se os lados estão bem formados: então a
+ * forma é conferida aqui, contra a derivada (D-196 h).
+ */
+function checkArrowSides(
+  card: TZoneCard,
+  isUrban: boolean,
+  report: TReport
+): boolean {
+  const sides = card.arrowSides
+  if (sides.length !== card.connectionArrows) {
+    report('arrowSides', 'arrowSidesCount')
+    return false
+  }
+  const indexes = sides.map((side) => ARROW_SIDES.indexOf(side))
+  if (
+    indexes.some((index, i) => index < 0 || (i > 0 && index <= indexes[i - 1]))
+  ) {
+    report('arrowSides', 'arrowSidesInvalid')
+    return false
+  }
+  if (isUrban && sides.length < 4) {
+    report('arrowSides', 'urbanZoneRequiresFourSides')
+  }
+  if (card.arrowLayout !== deriveArrowLayout(sides)) {
+    report('arrowSides', 'arrowLayoutMismatch')
+  }
+  return true
+}
+
 /** README 3.4 */
 function checkZone(card: TZoneCard, report: TReport): void {
   const isUrban = card.zoneType === 'urban'
@@ -557,8 +595,12 @@ function checkZone(card: TZoneCard, report: TReport): void {
     if (isUrban && card.connectionArrows !== 4) {
       report('connectionArrows', 'urbanZoneRequiresFourArrows')
     }
-    // D-37: só conferida com as setas na faixa (`outOfRange` tem precedência).
-    if (card.connectionArrows === 2 && card.arrowLayout === null) {
+    // D-37: só conferida com as setas na faixa (`outOfRange` tem precedência);
+    // com os lados bem formados, a forma já saiu em arrowSides (D-196 h).
+    const sidesValid = checkArrowSides(card, isUrban, report)
+    if (sidesValid) {
+      // forma conferida contra os lados
+    } else if (card.connectionArrows === 2 && card.arrowLayout === null) {
       report('arrowLayout', 'arrowLayoutRequired')
     } else if (card.connectionArrows !== 2 && card.arrowLayout !== null) {
       report('arrowLayout', 'arrowLayoutNotAllowed')

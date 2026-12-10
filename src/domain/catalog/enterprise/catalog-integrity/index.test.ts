@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
 
+import {
+  deriveArrowLayout,
+  legacyArrowSides,
+} from '@/domain/catalog/enterprise/value-objects/card'
 import type {
   TCard,
   TClassDefinition,
@@ -228,14 +232,19 @@ describe('checkCatalogIntegrity', () => {
     })
 
     it('REQ-15: zona urbana sem as 4 setas', () => {
-      expect(check([makeUrbanZoneCard({ connectionArrows: 3 })])).toEqual([
-        {
-          collectionId: 'fixture',
-          cardId: 'fixture.gray-harbor',
-          field: 'connectionArrows',
-          reason: 'urbanZoneRequiresFourArrows',
-        },
-      ])
+      expect(
+        check([
+          makeUrbanZoneCard({
+            connectionArrows: 3,
+            arrowSides: ['north', 'east', 'south'],
+          }),
+        ])
+      ).toContainEqual({
+        collectionId: 'fixture',
+        cardId: 'fixture.gray-harbor',
+        field: 'connectionArrows',
+        reason: 'urbanZoneRequiresFourArrows',
+      })
     })
 
     it('REQ-15: zona sem Iniciar evento', () => {
@@ -524,15 +533,36 @@ describe('checkCatalogIntegrity', () => {
     })
 
     it('REQ-26: zona de 2 setas sem arrowLayout', () => {
+      // D-196 (h): com lados válidos, a forma sai em arrowSides.
       expect(check([makeZoneCard({ arrowLayout: null })])).toEqual([
+        { ...zoneIssue('arrowLayoutMismatch'), field: 'arrowSides' },
+      ])
+      // Com lados malformados, vale o motivo de D-37.
+      expect(
+        check([makeZoneCard({ arrowLayout: null, arrowSides: ['north'] })])
+      ).toEqual([
+        { ...zoneIssue('arrowSidesCount'), field: 'arrowSides' },
         zoneIssue('arrowLayoutRequired'),
       ])
-      expect(check([makeZoneCard({ arrowLayout: 'corner' })])).toEqual([])
+      expect(
+        check([
+          makeZoneCard({
+            arrowLayout: 'corner',
+            arrowSides: ['north', 'east'],
+          }),
+        ])
+      ).toEqual([])
     })
 
     it('REQ-26: setas fora da faixa ocultam a regra de arrowLayout (D-56)', () => {
       expect(
-        check([makeZoneCard({ connectionArrows: 5, arrowLayout: 'straight' })])
+        check([
+          makeZoneCard({
+            connectionArrows: 5,
+            arrowLayout: 'straight',
+            arrowSides: ['north', 'east', 'south', 'west'],
+          }),
+        ])
       ).toEqual([
         {
           collectionId: 'fixture',
@@ -543,15 +573,193 @@ describe('checkCatalogIntegrity', () => {
       ])
     })
 
+    const sidesOf = (count: number) => legacyArrowSides(count, null)
+
     it('REQ-26: arrowLayout presente com 1, 3 ou 4 setas', () => {
       for (const connectionArrows of [1, 3, 4]) {
         expect(
-          check([makeZoneCard({ connectionArrows, arrowLayout: 'straight' })])
-        ).toEqual([zoneIssue('arrowLayoutNotAllowed')])
+          check([
+            makeZoneCard({
+              connectionArrows,
+              arrowLayout: 'straight',
+              arrowSides: sidesOf(connectionArrows),
+            }),
+          ])
+        ).toEqual([
+          {
+            ...{
+              collectionId: 'fixture',
+              cardId: 'fixture.whispering-grove',
+              field: 'arrowSides',
+              reason: 'arrowLayoutMismatch',
+            },
+          },
+        ])
         expect(
-          check([makeZoneCard({ connectionArrows, arrowLayout: null })])
+          check([
+            makeZoneCard({
+              connectionArrows,
+              arrowLayout: null,
+              arrowSides: sidesOf(connectionArrows),
+            }),
+          ])
         ).toEqual([])
       }
+    })
+  })
+
+  describe('REQ-239: zona — lados das setas (D-196)', () => {
+    const sidesIssue = (
+      reason: string,
+      cardId = 'fixture.whispering-grove'
+    ) => ({
+      collectionId: 'fixture',
+      cardId,
+      field: 'arrowSides',
+      reason,
+    })
+
+    it('REQ-239: lados coerentes não têm problemas', () => {
+      expect(
+        check([
+          makeZoneCard({
+            arrowSides: ['east', 'west'],
+            arrowLayout: 'straight',
+          }),
+        ])
+      ).toEqual([])
+      expect(
+        check([
+          makeZoneCard({
+            arrowSides: ['east', 'south'],
+            arrowLayout: 'corner',
+          }),
+        ])
+      ).toEqual([])
+      expect(
+        check([
+          makeZoneCard({
+            connectionArrows: 3,
+            arrowLayout: null,
+            arrowSides: ['north', 'south', 'west'],
+          }),
+        ])
+      ).toEqual([])
+    })
+
+    it('REQ-239: quantidade de lados diferente de connectionArrows', () => {
+      expect(
+        check([
+          makeZoneCard({
+            connectionArrows: 3,
+            arrowLayout: null,
+            arrowSides: ['north', 'south'],
+          }),
+        ])
+      ).toEqual([sidesIssue('arrowSidesCount')])
+      expect(check([makeZoneCard({ arrowSides: [] })])).toEqual([
+        sidesIssue('arrowSidesCount'),
+      ])
+    })
+
+    it('REQ-239: lado repetido ou fora da ordem', () => {
+      expect(check([makeZoneCard({ arrowSides: ['north', 'north'] })])).toEqual(
+        [sidesIssue('arrowSidesInvalid')]
+      )
+      expect(
+        check([
+          makeZoneCard({
+            arrowSides: ['south', 'north'],
+            arrowLayout: 'straight',
+          }),
+        ])
+      ).toEqual([sidesIssue('arrowSidesInvalid')])
+    })
+
+    it('REQ-239: lado desconhecido', () => {
+      expect(
+        check([
+          makeZoneCard({
+            arrowSides: ['north', 'up'] as unknown as TZoneCard['arrowSides'],
+          }),
+        ])
+      ).toEqual([sidesIssue('arrowSidesInvalid')])
+    })
+
+    it('REQ-239: zona urban com menos de 4 lados', () => {
+      const issues = check([
+        makeUrbanZoneCard({
+          connectionArrows: 3,
+          arrowSides: ['north', 'east', 'south'],
+        }),
+      ])
+      expect(issues).toContainEqual(
+        sidesIssue('urbanZoneRequiresFourSides', 'fixture.gray-harbor')
+      )
+    })
+
+    it('REQ-239: arrowLayout diferente do derivado', () => {
+      expect(
+        check([
+          makeZoneCard({
+            arrowSides: ['east', 'south'],
+            arrowLayout: 'straight',
+          }),
+        ])
+      ).toEqual([
+        {
+          collectionId: 'fixture',
+          cardId: 'fixture.whispering-grove',
+          field: 'arrowSides',
+          reason: 'arrowLayoutMismatch',
+        },
+      ])
+      expect(
+        check([
+          makeZoneCard({
+            arrowSides: ['north', 'south'],
+            arrowLayout: 'corner',
+          }),
+        ])
+      ).toEqual([
+        {
+          collectionId: 'fixture',
+          cardId: 'fixture.whispering-grove',
+          field: 'arrowSides',
+          reason: 'arrowLayoutMismatch',
+        },
+      ])
+    })
+
+    it('REQ-239: a ordem dos motivos é tamanho, lado, Urbana, forma', () => {
+      // tamanho errado: só o motivo de tamanho (os seguintes dependem de lados válidos).
+      expect(
+        check([makeZoneCard({ arrowSides: ['south', 'north', 'west'] })]).map(
+          (issue) => issue.reason
+        )
+      ).toEqual(['arrowSidesCount'])
+    })
+
+    it('REQ-239: deriveArrowLayout', () => {
+      expect(deriveArrowLayout(['north', 'south'])).toBe('straight')
+      expect(deriveArrowLayout(['east', 'west'])).toBe('straight')
+      expect(deriveArrowLayout(['north', 'east'])).toBe('corner')
+      expect(deriveArrowLayout(['north', 'west'])).toBe('corner')
+      expect(deriveArrowLayout(['north'])).toBeNull()
+      expect(deriveArrowLayout(['north', 'east', 'south'])).toBeNull()
+    })
+
+    it('REQ-240: legacyArrowSides preenche pela quantidade e pela forma', () => {
+      expect(legacyArrowSides(1, null)).toEqual(['north'])
+      expect(legacyArrowSides(2, 'straight')).toEqual(['north', 'south'])
+      expect(legacyArrowSides(2, 'corner')).toEqual(['north', 'east'])
+      expect(legacyArrowSides(3, null)).toEqual(['north', 'east', 'west'])
+      expect(legacyArrowSides(4, null)).toEqual([
+        'north',
+        'east',
+        'south',
+        'west',
+      ])
     })
   })
 

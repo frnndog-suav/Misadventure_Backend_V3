@@ -35,6 +35,7 @@ const farm = makeZoneCard({
   zoneType: 'rural',
   connectionArrows: 1,
   arrowLayout: null,
+  arrowSides: ['north'],
   zoneActions: ['startEvent', 'visitMarket'],
   market: { stock: [], singles: false, mounts: [horse.id] },
 })

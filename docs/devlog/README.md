@@ -224,3 +224,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 193 | FEAT-39 | [FEAT-39 validada](193-FEAT-39-validado.md) | — |
 | 194 | T-170 | [Miniaturas](194-T-170-miniaturas.md) | REQ-236, REQ-237, REQ-238 |
 | 195 | T-171 | [Verificação e entrega da FEAT-40](195-T-171-entrega-feat-40.md) | REQ-236, REQ-237, REQ-238 |
+| 196 | T-172 | [Lados das setas de conexão](196-T-172-lados-das-setas.md) | REQ-239, REQ-240 |

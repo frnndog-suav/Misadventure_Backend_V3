@@ -86,6 +86,7 @@ describe('POST /lab/content/collections/:collectionId/cards (e2e)', () => {
         location: 'Bosque',
         connectionArrows: 2,
         arrowLayout: 'corner',
+        arrowSides: ['north', 'east'],
         zoneActions: ['startEvent'],
         effects: [],
       })

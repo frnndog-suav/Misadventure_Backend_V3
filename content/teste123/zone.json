@@ -7,6 +7,7 @@
     "location": "Abismo",
     "connectionArrows": 1,
     "arrowLayout": null,
+    "arrowSides": ["north"],
     "zoneActions": [
       "move",
       "abandonQuest",
@@ -28,6 +29,7 @@
     "location": "Acampamento",
     "connectionArrows": 3,
     "arrowLayout": null,
+    "arrowSides": ["north", "east", "west"],
     "zoneActions": [
       "move",
       "recover",
@@ -51,6 +53,7 @@
     "location": "Aldeia",
     "connectionArrows": 3,
     "arrowLayout": null,
+    "arrowSides": ["north", "east", "west"],
     "zoneActions": [
       "move",
       "abandonQuest",
@@ -75,6 +78,7 @@
     "location": "Cidade",
     "connectionArrows": 4,
     "arrowLayout": null,
+    "arrowSides": ["north", "east", "south", "west"],
     "zoneActions": [
       "move",
       "recover",
@@ -113,6 +117,7 @@
     "location": "Bosque",
     "connectionArrows": 2,
     "arrowLayout": "straight",
+    "arrowSides": ["north", "south"],
     "zoneActions": [
       "move",
       "abandonQuest",
@@ -136,6 +141,7 @@
     "location": "Brejo",
     "connectionArrows": 2,
     "arrowLayout": "corner",
+    "arrowSides": ["north", "east"],
     "zoneActions": ["move", "startEvent", "scavenge"],
     "questDeck": [],
     "effects": [],
@@ -151,6 +157,7 @@
     "location": "Cachoeira",
     "connectionArrows": 3,
     "arrowLayout": null,
+    "arrowSides": ["north", "east", "west"],
     "zoneActions": [
       "move",
       "startEvent",
@@ -173,6 +180,7 @@
     "location": "Campo de Lava",
     "connectionArrows": 2,
     "arrowLayout": "straight",
+    "arrowSides": ["north", "south"],
     "zoneActions": [
       "move",
       "abandonQuest",
@@ -196,6 +204,7 @@
     "location": "Plantação",
     "connectionArrows": 1,
     "arrowLayout": null,
+    "arrowSides": ["north"],
     "zoneActions": [
       "move",
       "recover",
@@ -225,6 +234,7 @@
     "location": "Castelo",
     "connectionArrows": 1,
     "arrowLayout": null,
+    "arrowSides": ["north"],
     "zoneActions": [
       "move",
       "abandonQuest",
@@ -250,6 +260,7 @@
     "location": "Caverna",
     "connectionArrows": 2,
     "arrowLayout": "straight",
+    "arrowSides": ["north", "south"],
     "zoneActions": [
       "move",
       "abandonQuest",
@@ -274,6 +285,7 @@
     "location": "Mata",
     "connectionArrows": 4,
     "arrowLayout": null,
+    "arrowSides": ["north", "east", "south", "west"],
     "zoneActions": [
       "move",
       "prepare",
@@ -300,6 +312,7 @@
     "location": "Cratera",
     "connectionArrows": 2,
     "arrowLayout": "corner",
+    "arrowSides": ["north", "east"],
     "zoneActions": [
       "move",
       "startEvent",
@@ -322,6 +335,7 @@
     "location": "Deserto",
     "connectionArrows": 2,
     "arrowLayout": "corner",
+    "arrowSides": ["north", "east"],
     "zoneActions": [
       "move",
       "prepare",
@@ -348,6 +362,7 @@
     "location": "Duna",
     "connectionArrows": 2,
     "arrowLayout": "straight",
+    "arrowSides": ["north", "south"],
     "zoneActions": [
       "move",
       "adjustDeck",
@@ -372,6 +387,7 @@
     "location": "Montanha",
     "connectionArrows": 2,
     "arrowLayout": "straight",
+    "arrowSides": ["north", "south"],
     "zoneActions": [
       "move",
       "prepare",
@@ -401,6 +417,7 @@
     "location": "Enseada",
     "connectionArrows": 1,
     "arrowLayout": null,
+    "arrowSides": ["north"],
     "zoneActions": [
       "move",
       "recover",
@@ -429,6 +446,7 @@
     "location": "Falésia",
     "connectionArrows": 1,
     "arrowLayout": null,
+    "arrowSides": ["north"],
     "zoneActions": [
       "move",
       "recover",
@@ -458,6 +476,7 @@
     "location": "Fazenda",
     "connectionArrows": 3,
     "arrowLayout": null,
+    "arrowSides": ["north", "east", "west"],
     "zoneActions": [
       "move",
       "recover",
@@ -486,6 +505,7 @@
     "location": "Floresta",
     "connectionArrows": 2,
     "arrowLayout": "straight",
+    "arrowSides": ["north", "south"],
     "zoneActions": [
       "move",
       "abandonQuest",
@@ -510,6 +530,7 @@
     "location": "Oficina",
     "connectionArrows": 1,
     "arrowLayout": null,
+    "arrowSides": ["north"],
     "zoneActions": [
       "move",
       "abandonQuest",
@@ -536,6 +557,7 @@
     "location": "Fortaleza",
     "connectionArrows": 4,
     "arrowLayout": null,
+    "arrowSides": ["north", "east", "south", "west"],
     "zoneActions": [
       "move",
       "recover",
@@ -565,6 +587,7 @@
     "location": "Lago",
     "connectionArrows": 1,
     "arrowLayout": null,
+    "arrowSides": ["north"],
     "zoneActions": [
       "move",
       "prepare",
@@ -591,6 +614,7 @@
     "location": "Lagoa",
     "connectionArrows": 1,
     "arrowLayout": null,
+    "arrowSides": ["north"],
     "zoneActions": [
       "move",
       "recover",
@@ -617,6 +641,7 @@
     "location": "Manguezal",
     "connectionArrows": 3,
     "arrowLayout": null,
+    "arrowSides": ["north", "east", "west"],
     "zoneActions": [
       "move",
       "adjustDeck",
@@ -641,6 +666,7 @@
     "location": "Mina",
     "connectionArrows": 1,
     "arrowLayout": null,
+    "arrowSides": ["north"],
     "zoneActions": [
       "move",
       "adjustDeck",
@@ -669,6 +695,7 @@
     "location": "Oasis",
     "connectionArrows": 1,
     "arrowLayout": null,
+    "arrowSides": ["north"],
     "zoneActions": [
       "move",
       "recover",
@@ -698,6 +725,7 @@
     "location": "Pântano",
     "connectionArrows": 3,
     "arrowLayout": null,
+    "arrowSides": ["north", "east", "west"],
     "zoneActions": [
       "move",
       "abandonQuest",
@@ -721,6 +749,7 @@
     "location": "Vale",
     "connectionArrows": 3,
     "arrowLayout": null,
+    "arrowSides": ["north", "east", "west"],
     "zoneActions": [
       "move",
       "startEvent",
@@ -745,6 +774,7 @@
     "location": "Metrópole",
     "connectionArrows": 4,
     "arrowLayout": null,
+    "arrowSides": ["north", "east", "south", "west"],
     "zoneActions": [
       "move",
       "recover",
@@ -786,6 +816,7 @@
     "location": "Pico",
     "connectionArrows": 1,
     "arrowLayout": null,
+    "arrowSides": ["north"],
     "zoneActions": [
       "move",
       "adjustDeck",
@@ -811,6 +842,7 @@
     "location": "Planíce",
     "connectionArrows": 3,
     "arrowLayout": null,
+    "arrowSides": ["north", "east", "west"],
     "zoneActions": [
       "move",
       "recover",
@@ -840,6 +872,7 @@
     "location": "Cidade",
     "connectionArrows": 4,
     "arrowLayout": null,
+    "arrowSides": ["north", "east", "south", "west"],
     "zoneActions": [
       "move",
       "recover",
@@ -880,6 +913,7 @@
     "location": "Pradaria",
     "connectionArrows": 2,
     "arrowLayout": "corner",
+    "arrowSides": ["north", "east"],
     "zoneActions": [
       "move",
       "recover",
@@ -908,6 +942,7 @@
     "location": "Praia",
     "connectionArrows": 2,
     "arrowLayout": "corner",
+    "arrowSides": ["north", "east"],
     "zoneActions": [
       "move",
       "recover",
@@ -937,6 +972,7 @@
     "location": "Rio",
     "connectionArrows": 3,
     "arrowLayout": null,
+    "arrowSides": ["north", "east", "west"],
     "zoneActions": [
       "move",
       "recover",
@@ -965,6 +1001,7 @@
     "location": "Santuário",
     "connectionArrows": 2,
     "arrowLayout": "corner",
+    "arrowSides": ["north", "east"],
     "zoneActions": [
       "move",
       "recover",
@@ -994,6 +1031,7 @@
     "location": "Templo",
     "connectionArrows": 3,
     "arrowLayout": null,
+    "arrowSides": ["north", "east", "west"],
     "zoneActions": [
       "move",
       "startEvent",
@@ -1018,6 +1056,7 @@
     "location": "Cidade",
     "connectionArrows": 4,
     "arrowLayout": null,
+    "arrowSides": ["north", "east", "south", "west"],
     "zoneActions": [
       "move",
       "recover",
@@ -1058,6 +1097,7 @@
     "location": "Vila",
     "connectionArrows": 3,
     "arrowLayout": null,
+    "arrowSides": ["north", "east", "west"],
     "zoneActions": [
       "move",
       "recover",
