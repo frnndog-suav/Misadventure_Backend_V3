@@ -46,6 +46,8 @@ describe('REQ-208: arte da carta nos casos de uso', () => {
     await assets.save({
       id: ART,
       nickname: null,
+      originAlias: null,
+      originId: null,
       contentType: 'image/png',
       bytes: 10,
       width: 4,
@@ -217,6 +219,8 @@ describe('REQ-219: publicação da arte exclusiva', () => {
       await assets.save({
         id: ART,
         nickname: null,
+        originAlias: null,
+        originId: null,
         contentType: 'image/png',
         bytes: 10,
         width: 4,

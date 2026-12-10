@@ -226,3 +226,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 195 | T-171 | [Verificação e entrega da FEAT-40](195-T-171-entrega-feat-40.md) | REQ-236, REQ-237, REQ-238 |
 | 196 | T-172 | [Lados das setas de conexão](196-T-172-lados-das-setas.md) | REQ-239, REQ-240 |
 | 197 | FEAT-35 / FEAT-37 | [Acordo de origem da arte](197-FEAT-35-origem-da-arte.md) | REQ-241 / T-235 (FE) |
+| 198 | FEAT-35 / FEAT-37 | [Implementação da origem da arte](198-FEAT-35-implementar-origem-da-arte.md) | REQ-241 / T-235 (FE) |

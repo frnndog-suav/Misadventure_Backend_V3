@@ -4,6 +4,8 @@ export type TAssetContentType = 'image/png' | 'image/jpeg' | 'image/webp'
 export type TAsset = {
   id: string
   nickname: string | null
+  originAlias: string | null
+  originId: string | null
   contentType: TAssetContentType
   bytes: number
   width: number

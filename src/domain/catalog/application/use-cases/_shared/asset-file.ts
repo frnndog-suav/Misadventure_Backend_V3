@@ -48,6 +48,8 @@ export function parseAssetFile(
     asset: {
       id,
       nickname: null,
+      originAlias: null,
+      originId: null,
       contentType,
       bytes: bytes.length,
       width: header.width,

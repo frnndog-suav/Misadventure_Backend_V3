@@ -199,6 +199,8 @@ export function contentIssueMessage(issue: TContentIssue): string {
       return 'Use true ou false.'
     case 'invalidAsset':
       return 'Imagem inválida ou corrompida.'
+    case 'invalidAssetOrigin':
+      return 'Envie este campo uma única vez, com texto não vazio, junto com o outro campo de origem.'
     case 'invalidNickname':
       return 'Informe um apelido de 1 a 80 caracteres ou null para limpá-lo.'
     case 'invalidFormat':

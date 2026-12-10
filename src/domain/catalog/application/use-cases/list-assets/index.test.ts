@@ -17,6 +17,8 @@ describe('ListAssetsUseCase', () => {
   it('REQ-207: lista todos em ordem de id', async () => {
     const base = {
       nickname: null,
+      originAlias: null,
+      originId: null,
       contentType: 'image/png',
       bytes: 10,
       width: 1,

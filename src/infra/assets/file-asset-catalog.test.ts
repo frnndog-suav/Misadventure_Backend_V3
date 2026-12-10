@@ -20,6 +20,8 @@ afterEach(async () => {
 const asset = (id: string): TAsset => ({
   id,
   nickname: null,
+  originAlias: null,
+  originId: null,
   contentType: 'image/png',
   bytes: 10,
   width: 4,
@@ -80,16 +82,41 @@ describe('FileAssetCatalog (REQ-206, REQ-207)', () => {
     await writeFile(join(root, 'assets.json'), JSON.stringify([image]))
     const loaded = await loadAssets(root)
     if (!loaded.ok) throw new Error('Catálogo inválido')
-    expect(loaded.assets[0]).toEqual({ ...image, nickname: null })
+    const legacyOrigin = { originAlias: null, originId: null }
+    expect(loaded.assets[0]).toEqual({
+      ...image,
+      ...legacyOrigin,
+      nickname: null,
+    })
 
     const catalog = new FileAssetCatalog(root, loaded.assets)
     await expect(catalog.updateNickname(image.id, 'Arte')).resolves.toEqual({
       ...image,
+      ...legacyOrigin,
       nickname: 'Arte',
     })
     expect(await loadAssets(root)).toEqual({
       ok: true,
-      assets: [{ ...image, nickname: 'Arte' }],
+      assets: [{ ...image, ...legacyOrigin, nickname: 'Arte' }],
+    })
+  })
+
+  it('REQ-241: reabre o catálogo com o par da primeira criação', async () => {
+    const image = {
+      ...asset('a.png'),
+      originAlias: 'Bosque',
+      originId: 'bosque',
+    }
+    const catalog = new FileAssetCatalog(root, [])
+    await catalog.save(image)
+    await catalog.updateNickname(image.id, 'Arte')
+
+    const loaded = await loadAssets(root)
+    if (!loaded.ok) throw new Error('Catálogo inválido')
+    const reopened = new FileAssetCatalog(root, loaded.assets)
+    await expect(reopened.save(asset(image.id))).resolves.toEqual({
+      ...image,
+      nickname: 'Arte',
     })
   })
 

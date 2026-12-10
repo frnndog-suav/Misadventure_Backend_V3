@@ -1,4 +1,4 @@
-import { access, readFile } from 'node:fs/promises'
+import { access, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import request from 'supertest'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
@@ -15,7 +15,9 @@ describe('POST /lab/content/assets (e2e)', () => {
 
   beforeAll(async () => {
     process.env.PUBLIC_ASSETS_URL = URL_BASE
-    ctx = await createContentApp()
+    ctx = await createContentApp((root) =>
+      writeFile(join(root, 'assets.json'), '[]')
+    )
   })
 
   afterAll(async () => {
@@ -39,6 +41,8 @@ describe('POST /lab/content/assets (e2e)', () => {
     expect(response.body).toEqual({
       id: RED_ID,
       nickname: null,
+      originAlias: null,
+      originId: null,
       url: `${URL_BASE}/${RED_ID}`,
       thumbnailUrl: `${URL_BASE}/thumbs/${RED_ID}.webp`,
       contentType: 'image/png',

@@ -1,4 +1,5 @@
 import {
+  Body,
   Controller,
   HttpCode,
   HttpStatus,
@@ -12,6 +13,8 @@ import {
   UploadAssetUseCase,
 } from '@/domain/catalog/application/use-cases/upload-asset'
 import { AssetInvalidError } from '@/domain/catalog/application/use-cases/_errors/asset-invalid-error'
+import { ContentInvalidError } from '@/domain/catalog/application/use-cases/_errors/content-invalid-error'
+import type { TContentIssue } from '@/domain/catalog/enterprise/value-objects/content'
 import { EnvService } from '../../../env/env.service'
 import { DomainErrorException } from '../../errors/domain-error-exception'
 import {
@@ -34,13 +37,32 @@ export class CreateAssetController {
     FileInterceptor('file', { limits: { fileSize: MAX_ASSET_BYTES, files: 1 } })
   )
   async handle(
-    @UploadedFile() file: Express.Multer.File | undefined
+    @UploadedFile() file: Express.Multer.File | undefined,
+    @Body() body: Record<string, unknown>
   ): Promise<TAssetHttp> {
     if (!file) throw new DomainErrorException(new AssetInvalidError())
 
-    const result = await this.uploadAsset.execute({ bytes: file.buffer })
+    const origin = parseOrigin(body)
+    const result = await this.uploadAsset.execute({
+      bytes: file.buffer,
+      origin,
+    })
     if (result.isLeft()) throw new DomainErrorException(result.value)
 
     return AssetPresenter.toHTTP(result.value.asset, this.env.assetUrls())
   }
+}
+
+function parseOrigin({ originAlias, originId }: Record<string, unknown>) {
+  if (originAlias === undefined && originId === undefined) return undefined
+
+  // O Multer representa partes repetidas como arrays.
+  const alias = typeof originAlias === 'string' ? originAlias.trim() : ''
+  const id = typeof originId === 'string' ? originId.trim() : ''
+  if (alias && id) return { originAlias: alias, originId: id }
+
+  const fields: TContentIssue[] = []
+  if (!alias) fields.push({ path: 'originAlias', reason: 'invalidAssetOrigin' })
+  if (!id) fields.push({ path: 'originId', reason: 'invalidAssetOrigin' })
+  throw new DomainErrorException(new ContentInvalidError(fields))
 }

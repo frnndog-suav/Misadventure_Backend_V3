@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import request from 'supertest'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
@@ -9,6 +9,7 @@ import {
 } from '../../../../../test/content-app'
 
 const RED = 'test/fixtures/assets/red-4x2.png'
+const ORIGIN = { originAlias: 'Bosque', originId: 'bosque' }
 
 type TExport = {
   formatVersion: number
@@ -34,9 +35,12 @@ describe('POST /lab/content/import — imagens (e2e, REQ-210)', () => {
 
   beforeAll(async () => {
     process.env.PUBLIC_ASSETS_URL = 'http://localhost:8080/assets'
-    ctx = await createContentApp()
+    ctx = await createContentApp((root) =>
+      writeFile(join(root, 'assets.json'), '[]')
+    )
     const uploaded = await request(server())
       .post('/lab/content/assets')
+      .field(ORIGIN)
       .attach('file', RED)
     redId = (uploaded.body as { id: string }).id
     await request(server()).post('/lab/content/collections').send(BOSQUE_INPUT)
@@ -56,9 +60,26 @@ describe('POST /lab/content/import — imagens (e2e, REQ-210)', () => {
     await ctx.close()
   })
 
-  it('REQ-210: o export v2 entra num servidor sem a imagem → 201, a imagem aparece e a carta volta com imageUrl', async () => {
+  it('REQ-210 / REQ-241: importa o export v2 com origem nula para hash novo e preserva a origem existente', async () => {
     expect(exported.formatVersion).toBe(2)
     expect(exported.assets.map(({ id }) => id)).toEqual([redId])
+    expect(Object.keys(exported.assets[0]).sort()).toEqual([
+      'base64',
+      'contentType',
+      'id',
+    ])
+
+    await request(server())
+      .post('/lab/content/import?replace=true')
+      .send(exported)
+      .expect(201)
+    const existing = await request(server())
+      .get('/lab/content/assets?include=linkedCards')
+      .expect(200)
+    expect(existing.body).toEqual([
+      expect.objectContaining({ id: redId, ...ORIGIN }),
+    ])
+
     await clear()
     expect(await ids('/lab/content/assets')).toEqual([])
 
@@ -73,6 +94,12 @@ describe('POST /lab/content/import — imagens (e2e, REQ-210)', () => {
       classCount: 0,
     })
     expect(await ids('/lab/content/assets')).toEqual([redId])
+    const created = await request(server())
+      .get('/lab/content/assets')
+      .expect(200)
+    expect(created.body).toEqual([
+      expect.objectContaining({ id: redId, originAlias: null, originId: null }),
+    ])
     expect(await readFile(join(ctx.root, 'assets', redId))).toEqual(
       await readFile(RED)
     )

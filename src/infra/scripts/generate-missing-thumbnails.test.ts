@@ -12,6 +12,8 @@ import { generateMissingThumbnails } from './generate-missing-thumbnails'
 const asset = (id: string) => ({
   id,
   nickname: null,
+  originAlias: null,
+  originId: null,
   contentType: 'image/png' as const,
   bytes: 3,
   width: 4,

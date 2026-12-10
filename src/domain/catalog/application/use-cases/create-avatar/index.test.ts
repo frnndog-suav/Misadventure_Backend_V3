@@ -18,6 +18,8 @@ describe('CreateAvatarUseCase (REQ-209)', () => {
     await assets.save({
       id: 'red.png',
       nickname: null,
+      originAlias: null,
+      originId: null,
       contentType: 'image/png',
       bytes: 3,
       width: 4,

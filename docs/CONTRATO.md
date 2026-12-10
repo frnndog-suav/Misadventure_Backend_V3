@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.88 · **Data:** 2026-12-10
+> **Versão do contrato:** 1.90 · **Data:** 2026-12-10
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -5001,7 +5001,7 @@ Mudanças:
 
 Para o editor: um botão por lado (já existe), gravando `arrowSides` na ordem fixa; a forma de 2 setas passa a ser só consequência dos lados. A prévia desenha as setas nos lados gravados.
 
-### Aditivo FEAT-35 / FEAT-37 — Origem da arte — `acordado`
+### Aditivo FEAT-35 / FEAT-37 — Origem da arte — `validado`
 
 Origem da proposta — SPEC-FRONTEND v2.21, REQ-241 / T-235, retomada do devlog FE 327.
 
@@ -5249,3 +5249,5 @@ Origem da proposta — SPEC-FRONTEND v2.21, REQ-241 / T-235, retomada do devlog 
 | 1.86 | 2026-12-09 | FE | Aditivo FEAT-06 / FEAT-31 de lados das setas `validado`: com chamadas HTTP contra o backend real (health 1.85, `fixture`): as 4 zonas da fixture com os lados esperados; criar com `["east","west"]`/`straight` → 201 e leitura igual; forma incoerente (inclusive `null` com 2 lados), quantidade errada, repetição, ordem, Urbana com 3 lados e campo ausente → 400 em `arrowSides` com as mensagens do contrato; export com `arrowSides`; import antigo `corner` sem o campo → `["north","east"]`. Coleções temporárias apagadas. Sem mudança de formato. |
 | 1.87 | 2026-12-10 | FE | Aditivo FEAT-35 / FEAT-37 de origem da arte `proposto (FE)` para REQ-241 / T-235: alias e ID de origem no upload, preservação por hash e resolução de uploads concorrentes. |
 | 1.88 | 2026-12-10 | BE | Aditivo FEAT-35 / FEAT-37 de origem da arte `acordado` para REQ-241 / T-235 do frontend. Aceita a proposta v1.87, incluindo validação multipart, compatibilidade legada e preservação da primeira origem por hash em uploads concorrentes. |
+| 1.89 | 2026-12-10 | BE | Aditivo FEAT-35 / FEAT-37 de origem da arte `implementado (BE)` para REQ-241 / T-235. Validação multipart, persistência, compatibilidade legada, importação e concorrência verificadas nos E2E do backend. |
+| 1.90 | 2026-12-10 | FE | Aditivo FEAT-35 / FEAT-37 de origem da arte `validado` na T-235 com MSW desligado e API real (health 1.89). Verificados legado, multipart, concorrência, persistência, busca, vínculo, apelido e importação com hash existente e recriado. Evidências no devlog FE 329. |

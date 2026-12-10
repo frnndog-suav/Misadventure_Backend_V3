@@ -1,3 +1,5 @@
+import { writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
 import request from 'supertest'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import {
@@ -15,7 +17,9 @@ describe('GET /lab/content/assets (e2e)', () => {
 
   beforeAll(async () => {
     process.env.PUBLIC_ASSETS_URL = 'http://localhost:8080/assets'
-    ctx = await createContentApp()
+    ctx = await createContentApp((root) =>
+      writeFile(join(root, 'assets.json'), '[]')
+    )
   })
 
   afterAll(async () => {
@@ -43,11 +47,15 @@ describe('GET /lab/content/assets (e2e)', () => {
     expect(response.body[0]).toEqual({
       id: '86be52bdb7547413cafb3ed175a806a798c65de98b40849e0b974c47d187de65.webp',
       url: 'http://localhost:8080/assets/86be52bdb7547413cafb3ed175a806a798c65de98b40849e0b974c47d187de65.webp',
+      thumbnailUrl:
+        'http://localhost:8080/assets/thumbs/86be52bdb7547413cafb3ed175a806a798c65de98b40849e0b974c47d187de65.webp.webp',
       contentType: 'image/webp',
       bytes: 34,
       width: 1,
       height: 1,
       nickname: null,
+      originAlias: null,
+      originId: null,
     })
     for (const { id } of response.body as { id: string }[]) {
       await request(server).delete(`${ASSETS}/${id}`).expect(204)
@@ -149,6 +157,8 @@ describe('GET /lab/content/assets (e2e)', () => {
     await api.patch(edit).send({ nickname: null }).expect(200)
     expect((await expanded()).body[1]).toMatchObject({
       nickname: null,
+      originAlias: null,
+      originId: null,
       linkedCards: [expect.any(Object), expect.any(Object)],
     })
     expect((await api.get(ASSETS).expect(200)).body[1]).not.toHaveProperty(

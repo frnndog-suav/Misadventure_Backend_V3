@@ -15,6 +15,7 @@ export async function createContentApp(
 ): Promise<{
   app: INestApplication
   root: string
+  restart: () => Promise<void>
   close: () => Promise<void>
 }> {
   const root = await mkdtemp(join(tmpdir(), 'content-e2e-'))
@@ -25,15 +26,20 @@ export async function createContentApp(
   const previousContentDir = process.env.CONTENT_DIR
   process.env.CONTENT_DIR = root
   const app = await createApp(true, options)
-  return {
+  const context = {
     app,
     root,
+    restart: async () => {
+      await context.app.close()
+      context.app = await createApp(true, options)
+    },
     close: async () => {
-      await app.close()
+      await context.app.close()
       process.env.CONTENT_DIR = previousContentDir
       await rm(root, { recursive: true, force: true })
     },
   }
+  return context
 }
 
 /** Corpo do cenário do contrato (FEAT-31): carta de atributo básica. */

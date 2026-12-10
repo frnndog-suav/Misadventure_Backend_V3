@@ -102,6 +102,7 @@ export type TContentIssueReason =
   | 'invalidFormat'
   | 'invalidAsset'
   | 'invalidNickname'
+  | 'invalidAssetOrigin'
 
 /**
  * Problema de conteúdo. `path` com pontos e índices (`enemies.0.health`);

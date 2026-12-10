@@ -37,6 +37,8 @@ async function seedAsset() {
   await assets.save({
     id: COVER,
     nickname: null,
+    originAlias: null,
+    originId: null,
     contentType: 'image/png',
     bytes: IMAGE.length,
     width: 4,

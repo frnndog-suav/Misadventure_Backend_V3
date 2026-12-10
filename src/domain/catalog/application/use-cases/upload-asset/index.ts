@@ -14,7 +14,10 @@ import {
 /** Limite do upload (CONTRATO FEAT-35, D-170): 2 MB. */
 export const MAX_ASSET_BYTES = 2 * 1024 * 1024
 
-export type TUploadAssetUseCaseRequest = { bytes: Uint8Array }
+export type TUploadAssetUseCaseRequest = {
+  bytes: Uint8Array
+  origin?: { originAlias: string; originId: string }
+}
 
 export type TUploadAssetUseCaseResponse = Either<
   AssetInvalidError | AssetTooLargeError,
@@ -37,6 +40,7 @@ export class UploadAssetUseCase {
 
   async execute({
     bytes,
+    origin,
   }: TUploadAssetUseCaseRequest): Promise<TUploadAssetUseCaseResponse> {
     if (bytes.length > MAX_ASSET_BYTES) {
       return left(new AssetTooLargeError())
@@ -59,6 +63,8 @@ export class UploadAssetUseCase {
     const asset: TAsset = {
       id,
       nickname: null,
+      originAlias: origin?.originAlias ?? null,
+      originId: origin?.originId ?? null,
       contentType: header.contentType,
       bytes: bytes.length,
       width: header.width,

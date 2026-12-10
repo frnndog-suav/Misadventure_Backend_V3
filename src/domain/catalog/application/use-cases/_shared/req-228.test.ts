@@ -188,6 +188,8 @@ describe('REQ-229: casos de uso do editor de classes', () => {
     await assets.save({
       id: ART,
       nickname: null,
+      originAlias: null,
+      originId: null,
       contentType: 'image/png',
       bytes: IMAGE.length,
       width: 4,

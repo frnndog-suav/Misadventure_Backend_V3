@@ -9,14 +9,21 @@ import type { TContentProblem } from '../content/load-content'
 import { ASSETS_FILE } from './asset-paths'
 
 const assetListSchema = z.array(
-  z.object({
-    id: z.string().min(1),
-    nickname: z.string().nullable().default(null),
-    contentType: z.enum(['image/png', 'image/jpeg', 'image/webp']),
-    bytes: z.number().int().positive(),
-    width: z.number().int().positive(),
-    height: z.number().int().positive(),
-  })
+  z
+    .object({
+      id: z.string().min(1),
+      nickname: z.string().nullable().default(null),
+      originAlias: z.string().min(1).nullable().default(null),
+      originId: z.string().min(1).nullable().default(null),
+      contentType: z.enum(['image/png', 'image/jpeg', 'image/webp']),
+      bytes: z.number().int().positive(),
+      width: z.number().int().positive(),
+      height: z.number().int().positive(),
+    })
+    .refine(
+      ({ originAlias, originId }) =>
+        (originAlias === null) === (originId === null)
+    )
 )
 
 export type TLoadAssetsResult =

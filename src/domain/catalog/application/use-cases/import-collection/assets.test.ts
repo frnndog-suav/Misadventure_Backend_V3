@@ -91,6 +91,8 @@ describe('ImportCollectionUseCase — assets do arquivo (REQ-210)', () => {
       {
         id: ID,
         nickname: null,
+        originAlias: null,
+        originId: null,
         contentType: 'image/png',
         bytes: IMAGE.length,
         width: 4,
@@ -229,10 +231,12 @@ describe('ImportCollectionUseCase — assets do arquivo (REQ-210)', () => {
     expect(storage.files.size).toBe(0)
   })
 
-  it('REQ-210: asset que já existe não duplica; arquivo que sumiu do armazenamento é regravado; repetido no arquivo grava uma vez', async () => {
+  it('REQ-210 / REQ-241: import restaura o arquivo ausente e preserva a origem do hash existente', async () => {
+    const origin = { originAlias: 'Bosque', originId: 'bosque' }
     await catalog.save({
       id: ID,
       nickname: null,
+      ...origin,
       contentType: 'image/png',
       bytes: IMAGE.length,
       width: 4,
@@ -245,6 +249,7 @@ describe('ImportCollectionUseCase — assets do arquivo (REQ-210)', () => {
 
     expect(result.isRight()).toBe(true)
     expect(catalog.items).toHaveLength(1)
+    expect(catalog.items[0]).toMatchObject(origin)
     expect(storage.files.get(ID)).toEqual(IMAGE)
   })
 

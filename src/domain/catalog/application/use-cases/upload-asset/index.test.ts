@@ -33,6 +33,19 @@ describe('UploadAssetUseCase', () => {
     sut = new UploadAssetUseCase(storage, catalog, hasher, thumbnails)
   })
 
+  it('REQ-241: preserves the entire first origin for a hash', async () => {
+    const bytes = makePng(4, 2)
+    const origin = { originAlias: 'Bosque', originId: 'bosque' }
+    const first = await sut.execute({ bytes, origin })
+    const second = await sut.execute({
+      bytes,
+      origin: { originAlias: 'Ruínas', originId: 'ruinas' },
+    })
+    expect(first.isRight()).toBe(true)
+    expect(first.value).toMatchObject({ asset: origin })
+    expect(second).toEqual(first)
+  })
+
   it('REQ-206: PNG válido → id = SHA-256 + extensão, arquivo gravado e registro no catálogo', async () => {
     const bytes = makePng(4, 2, 30)
 
@@ -44,6 +57,8 @@ describe('UploadAssetUseCase', () => {
     expect(result.value.asset).toEqual({
       id,
       nickname: null,
+      originAlias: null,
+      originId: null,
       contentType: 'image/png',
       bytes: bytes.length,
       width: 4,
