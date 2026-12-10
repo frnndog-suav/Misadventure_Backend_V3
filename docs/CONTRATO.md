@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.81 · **Data:** 2026-12-08
+> **Versão do contrato:** 1.84 · **Data:** 2026-12-09
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -207,6 +207,7 @@ Base dos nomes no código dos dois lados e dos termos com destaque e tooltip (RE
 | Ordem de lançamento / zona de chegada | `releaseOrder` / `arrivalZoneTitle` |
 | Forma das 2 setas: opostas / vizinhas | `arrowLayout` (`straight`, `corner`) |
 | Direção na mesa (norte, leste, sul, oeste) | `direction` (`north`, `east`, `south`, `west`) |
+| Lados das setas de conexão de uma zona | `arrowSides` (lista de `direction`) |
 | Definição de classe / deck pré-pronto | `classDefinition` / `starterDeck` |
 | Atributos essenciais / modificadores base | `essentialAttributes` / `baseModifiers` |
 | Trava cumprida | `deckLockMet` |
@@ -632,6 +633,8 @@ interface ZoneCard {
   connectionArrows: number
   /** FEAT-06. Só com 2 setas: `straight` = lados opostos, `corner` = lados vizinhos. `null` com 1, 3 ou 4 setas (só há uma forma; a carta gira). */
   arrowLayout: 'straight' | 'corner' | null
+  /** Aditivo FEAT-06 / FEAT-31 (`proposto (FE)`). Os lados da carta onde ficam as setas, na orientação do desenho (o gerador do mapa gira a carta, README 3.5). Sem repetição, na ordem `north`, `east`, `south`, `west`; tamanho = `connectionArrows`; `urban` sempre os quatro. Com 2 lados, `arrowLayout` é derivado: opostos = `straight`, vizinhos = `corner`. */
+  arrowSides: Direction[]
   /** Sempre tem `startEvent`; `urban` sempre tem `useVault` e `saveRespawnPoint`, e só `urban` tem `saveRespawnPoint`. */
   zoneActions: ZoneAction[]
   effects: (RuleText & { polarity: 'positive' | 'negative' })[]
@@ -4958,7 +4961,7 @@ Regras do formato (o frontend não calcula):
 - (v1.77) Sem imagens enviadas, `GET /player/map-backgrounds` → só as capas (`origin: "collectionCover"`); com a fixture sem capa, `[]`.
 - (v1.77) `standardBasics` de `warrior` na fixture traz `strength: "fixture.strength-basic"`, `endurance: "fixture.endurance-basic"` e `dexterity: "fixture.dexterity-basic"`; atributos sem básica padrão publicada ficam de fora.
 
-### FEAT-40 — Miniaturas de imagens — `implementado (BE)`
+### FEAT-40 — Miniaturas de imagens — `validado`
 
 Origem: spec FE REQ-217 (revisão do autor de 2026-12-07). Muitas artes por tela pesam no navegador; a ampliação precisa da original, as listas não.
 
@@ -4968,6 +4971,35 @@ Origem: spec FE REQ-217 (revisão do autor de 2026-12-07). Muitas artes por tela
 - Imagens importadas (`AssetFile`, FEAT-35) também ganham a miniatura. O backend gera com a biblioteca `sharp` (autorizada pelo autor em 2026-12-07).
 - Imagens existentes ganham a miniatura numa migração; enquanto ela não existir, `thumbnailUrl` repete `imageUrl`.
 - Cenário: depois de `POST /lab/content/assets` com um PNG de 848×1264, a resposta traz `thumbnailUrl`; `GET` nela devolve `image/webp` com no máximo 384 px de altura e `Cache-Control` com `immutable`.
+
+### Aditivo FEAT-06 / FEAT-31 — Lados das setas de conexão — `acordado`
+
+Origem: decisão do autor de 2026-12-09 (spec do frontend D-117 (1), T-228). Hoje o contrato só diz **quantas** setas a zona tem e, com 2, a **forma** (`arrowLayout`); o editor deixa o autor marcar os lados (Norte, Leste, Sul, Oeste) e a escolha se perde ao salvar. O autor quer que os lados escolhidos sejam gravados, e que a prévia e o editor os mostrem. O gerador do mapa continua girando a carta (README 3.5): os lados são só a orientação do desenho.
+
+Mudanças:
+
+- `ZoneCard.arrowSides: Direction[]` (tipo `Direction` da FEAT-06), obrigatório em toda zona, na resposta e no `CardInput` (que é o `Card`).
+- Regras: sem repetição; na ordem `north`, `east`, `south`, `west`; `arrowSides.length === connectionArrows`; zona `urban` sempre com os quatro lados; mínimo 1.
+- `arrowLayout` continua e é **derivado** dos lados: 2 lados opostos (`north`+`south` ou `east`+`west`) → `straight`; 2 lados vizinhos → `corner`; 1, 3 ou 4 lados → `null`. O frontend envia os dois; o backend recusa a combinação incoerente.
+- Recusa (criar, editar, publicar, importar): `400 CONTENT_INVALID`, com o caminho em `details.fields[].path` (`arrowSides`, ou `cards.N.card.arrowSides` na importação, como nos outros aditivos) e a mensagem pronta em pt-BR do backend. Na prévia e na gravação em lote, só a unidade afetada volta `rejected`.
+- **Migração do conteúdo existente** (sem `arrowSides` gravado), para a prévia não mudar: 1 seta → `['north']`; 2 `straight` → `['north', 'south']`; 2 `corner` → `['north', 'east']`; 3 → `['north', 'east', 'west']`; 4 → os quatro. É a orientação que o frontend usa hoje.
+- Mensagens (v1.84, BE), todas em `arrowSides`: quantidade de lados diferente de `connectionArrows` → «Marque um lado para cada seta.»; lado desconhecido, repetido ou fora da ordem → «Use norte, leste, sul e oeste, sem repetir e nessa ordem.»; zona `urban` com menos de 4 lados → «Zona Urbana tem setas nos quatro lados.»; `arrowLayout` incoerente com os lados → «A forma das setas não combina com os lados marcados.».
+- `CollectionExport` e a importação aceitam arquivos antigos sem `arrowSides` (preenchido pela migração acima) e exportam sempre com ele.
+
+| Cenário | Resultado esperado |
+| --- | --- |
+| `GET /catalog/cards/fixture.stone-bend` | `200` com `connectionArrows: 2`, `arrowLayout: "corner"` e `arrowSides: ["north", "east"]` |
+| `GET /catalog/cards/fixture.whispering-grove` | `arrowLayout: "straight"` e `arrowSides: ["north", "south"]` |
+| `GET /catalog/cards/fixture.old-mine` | `connectionArrows: 1`, `arrowLayout: null` e `arrowSides: ["north"]` |
+| `GET /catalog/cards/fixture.gray-harbor` | `arrowLayout: null` e `arrowSides: ["north", "east", "south", "west"]` |
+| Criar zona com `connectionArrows: 2`, `arrowSides: ["east", "west"]`, `arrowLayout: "straight"` | `201`; a leitura devolve os mesmos lados |
+| Criar zona com `connectionArrows: 2`, `arrowSides: ["east", "south"]`, `arrowLayout: "straight"` | `400 CONTENT_INVALID` em `arrowSides` (forma incoerente com os lados) |
+| Criar zona com `connectionArrows: 3` e 2 lados | `400 CONTENT_INVALID` em `arrowSides` |
+| Criar zona com lados repetidos ou fora de ordem | `400 CONTENT_INVALID` em `arrowSides` |
+| Criar zona `urban` com menos de 4 lados | `400 CONTENT_INVALID` em `arrowSides` |
+| Importar arquivo antigo (zona de 2 setas `corner`, sem `arrowSides`) | Aceita; a zona sai com `["north", "east"]` |
+
+Para o editor: um botão por lado (já existe), gravando `arrowSides` na ordem fixa; a forma de 2 setas passa a ser só consequência dos lados. A prévia desenha as setas nos lados gravados.
 
 ## 4. Códigos de erro
 
@@ -5191,3 +5223,6 @@ Origem: spec FE REQ-217 (revisão do autor de 2026-12-07). Muitas artes por tela
 | 1.79 | 2026-12-08 | BE | FEAT-39: `PreferencesInvalidDetails` = `{ field: "mapBackgroundId", reason }` (formato que o backend já devolve; o frontend apontou que faltava). Sem mudança de código. |
 | 1.80 | 2026-12-08 | FE | FEAT-39 `validado`: os cenários da seção passaram com chamadas HTTP contra o backend real (`http://localhost:3333`, health 1.78, conteúdo de `test/prepare-feat-39.cjs`): afinidades e textos das classes e das 4 especializações do warrior, `build-check` (60, `deckTooSmall`, `notStandardBasic` com `fixture.strength-exclusive`, `BUILD_INVALID`, `404` da mage), `POST /parties` com build 60/40 e com avatar enviado, uploads de avatar e fundo (`ASSET_INVALID`), `GET`/`PUT /player/preferences` (capa da `fixture` como padrão, imagem enviada, `PREFERENCES_INVALID`) e `GET /player/map-backgrounds`. Não rodados: upload de 3 MB e o caso sem capas (exige outro conteúdo). Sem mudança de formato. |
 | 1.81 | 2026-12-08 | BE | FEAT-40 `implementado (BE)`: `thumbnailUrl`/`coverThumbnailUrl` em todas as respostas com imagem, miniatura no upload (laboratório e jogador) e no import, `npm run assets:thumbnails` para as imagens anteriores (T-170, T-171). Cenário verificado contra a API real: PNG 848×1264 → `image/webp` 258×384 com `Cache-Control` `immutable`. A URL da miniatura é `PUBLIC_ASSETS_URL/thumbs/<id do asset, com extensão>.webp` (ex.: `…/thumbs/<hash>.png.webp`). Sem mudança de formato. |
+| 1.82 | 2026-12-08 | FE | FEAT-40 `validado`: o cenário passou contra o backend real (`http://localhost:3333`, health 1.81): `POST /lab/content/assets` com PNG 848×1264 → `thumbnailUrl` em `/assets/thumbs/<id>.webp`; `GET` nela → `200` `image/webp` 258×384, `Cache-Control: public, max-age=31536000, immutable`. As respostas reais de `/catalog/collections` (`coverThumbnailUrl`), `/lab/content/assets` e `/player/map-backgrounds` (`thumbnailUrl`) passam nos schemas do frontend. Imagem de teste apagada no fim (`204`). Sem mudança de formato. |
+| 1.83 | 2026-12-09 | FE | Aditivo FEAT-06 / FEAT-31 `proposto (FE)`: `ZoneCard.arrowSides: Direction[]` (lados das setas gravados; `arrowLayout` passa a ser derivado), migração do conteúdo existente, cenários e glossário §2.10 (spec FE D-117 (1), T-228). |
+| 1.84 | 2026-12-09 | BE | Aditivo FEAT-06 / FEAT-31 de lados das setas `acordado`, sem mudança de formato; acrescentadas as quatro mensagens pt-BR de `CONTENT_INVALID` em `arrowSides`. |
