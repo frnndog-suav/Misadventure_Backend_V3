@@ -2,6 +2,8 @@
   {
     "id": "0074e73f05376a79713007d24622f38a10745b3bdf5fd0c06dc36365709cb43c.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 133162,
     "width": 848,
@@ -10,78 +12,238 @@
   {
     "id": "04dde2e9aee2aef2a00dfbf0850ccbae45a08fb16d02145193202fb541cf3fc2.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 129316,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "06616efd49cff9beff4cc0177b10e523f928a1dc070f7c11ce73bed830aef42c.webp",
+    "nickname": null,
+    "originAlias": "Mola de Aço",
+    "originId": "123-123-123.mola-de-aco",
+    "contentType": "image/webp",
+    "bytes": 6242,
+    "width": 83,
+    "height": 153
+  },
+  {
     "id": "069c27fb7f059b0ddecaa898accc79d43ebdc9f9fe8458e7d739d443414ee4f1.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 95782,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "079b60e82abe59fb569dcb2cfd759e1fd8667c1f98d5e9a10895e1bc03f7628f.webp",
+    "nickname": null,
+    "originAlias": "Banha Curada",
+    "originId": "123-123-123.banha-curada",
+    "contentType": "image/webp",
+    "bytes": 3536,
+    "width": 164,
+    "height": 246
+  },
+  {
+    "id": "08be9819a1308bc176da512f2550279ac2106201f507c48ab0949af856e5fa7c.webp",
+    "nickname": null,
+    "originAlias": "Fio de Seda",
+    "originId": "123-123-123.fio-de-seda",
+    "contentType": "image/webp",
+    "bytes": 5226,
+    "width": 266,
+    "height": 399
+  },
+  {
+    "id": "08f2479a6be5cbd9a2c2195d7732cee218d3d10afc41096f5296d119fd33ebbf.webp",
+    "nickname": null,
+    "originAlias": "Musgo Brilhante",
+    "originId": "123-123-123.musgo-brilhante",
+    "contentType": "image/webp",
+    "bytes": 6562,
+    "width": 266,
+    "height": 399
+  },
+  {
     "id": "099b4fc10d17e7b2cafc9107a947bd0e61ff0ea71e1e80f5c17797944d10ac0c.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 109304,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "0a39575b548da92eff6a298beac608c0b3f9fa7c159c57b3a907d87af87e67b5.webp",
+    "nickname": null,
+    "originAlias": "Pele de Lobo",
+    "originId": "123-123-123.pele-de-lobo",
+    "contentType": "image/webp",
+    "bytes": 6130,
+    "width": 240,
+    "height": 181
+  },
+  {
     "id": "0ab09e5f91ac90758d7823fd58b81d345a4714e4c20ee4e9c71b9a099c68224b.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 53172,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "0b466e32413d140e9e0d2c022e2f97a397f471e832a4dc371d7c1e1a6c2ea729.jpg",
+    "nickname": null,
+    "originAlias": "Concurso de Queijo Curado",
+    "originId": "123-123-123.concurso-de-queijo-curado",
+    "contentType": "image/jpeg",
+    "bytes": 744682,
+    "width": 832,
+    "height": 1248
+  },
+  {
     "id": "0c6727e4484d0316b3526b79d1c2bf833646d323e037bce2fb20b02cd656b5b8.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 811666,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "0d7c3657a764ed30e6181bc4d2495c3369fd0bf06a73e0eb522dd7ad306a48a6.webp",
+    "nickname": null,
+    "originAlias": "Madeira Nobre",
+    "originId": "123-123-123.madeira-nobre",
+    "contentType": "image/webp",
+    "bytes": 3202,
+    "width": 164,
+    "height": 246
+  },
+  {
     "id": "1220c7d3dccf0fb8fca573713cc8cc29605294e40a3253dfd562c8eaebb4dbea.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 68084,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "127977f5f115b0676dbadda10ebfc223d09821200a9bc68d11d76e8810432069.webp",
+    "nickname": null,
+    "originAlias": "Essência Sombria",
+    "originId": "123-123-123.essencia-sombria",
+    "contentType": "image/webp",
+    "bytes": 4624,
+    "width": 164,
+    "height": 246
+  },
+  {
     "id": "161a7213aa0c5150dd52cc947991f97015c7d15cdce24710c49a22bb84d4946f.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 156604,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "1747459337802ecf5e271e2438943b22f788cec3090058f1f2e9468c0364dc5f.webp",
+    "nickname": null,
+    "originAlias": "Papelão Reforçado",
+    "originId": "123-123-123.papelao-reforcado",
+    "contentType": "image/webp",
+    "bytes": 5272,
+    "width": 215,
+    "height": 171
+  },
+  {
+    "id": "1870ff64a5f421d71b1c415c73567a9cceb985c62e711d59f87186b4e3602ca5.webp",
+    "nickname": null,
+    "originAlias": "Ventosa",
+    "originId": "123-123-123.ventosa",
+    "contentType": "image/webp",
+    "bytes": 3088,
+    "width": 164,
+    "height": 246
+  },
+  {
     "id": "1d5ec3e6feaa7d400b02a68660367ae350b4341ae191249d64b6890f47872995.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 147100,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "1e0304c244aa3d0aba5c60cb28d7b033a9040c12db63df09f19f2beb7895b830.jpg",
+    "nickname": null,
+    "originAlias": "Beco dos Sussurros Trocados",
+    "originId": "123-123-123.beco-dos-sussurros-trocados",
+    "contentType": "image/jpeg",
+    "bytes": 669048,
+    "width": 832,
+    "height": 1248
+  },
+  {
     "id": "1e9c92dbb7fc2551eba83c8163d5251485ff330a21d884203a9116ab0531a933.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 1003342,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "203b3cc390955b16bdf4ed5a30a89eff5f88aa0a354369aed704de9a407e626f.webp",
+    "nickname": null,
+    "originAlias": "Remendo de Borracha",
+    "originId": "123-123-123.remendo-de-borracha",
+    "contentType": "image/webp",
+    "bytes": 7242,
+    "width": 266,
+    "height": 399
+  },
+  {
+    "id": "210cd93685dffb06d5b03f0868765f307d36375142a73976bcf16b94ce4aeb34.webp",
+    "nickname": null,
+    "originAlias": "Fio de Éter",
+    "originId": "123-123-123.fio-de-eter",
+    "contentType": "image/webp",
+    "bytes": 4790,
+    "width": 164,
+    "height": 246
+  },
+  {
+    "id": "2253869edc7b3f30be93d4f94cf307fcb9b3a4844561aa18333073bb35501b9e.webp",
+    "nickname": null,
+    "originAlias": "Bloco de Basalto",
+    "originId": "123-123-123.bloco-de-basalto",
+    "contentType": "image/webp",
+    "bytes": 7916,
+    "width": 266,
+    "height": 399
+  },
+  {
     "id": "2258a1e85f60437ff1dc5455fc7805aac33bc9a3cc36a40210bff8106b5f087e.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 75962,
     "width": 848,
@@ -90,38 +252,198 @@
   {
     "id": "24b17b1e62dcbfaf32fefdb2545af361a62198145cb3c4310f25abe1fd858a66.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 110964,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "263f4bd7e81fc6a980bb24639d977874ec07c99911ae449c0e6d963f5272eee3.jpg",
+    "nickname": null,
+    "originAlias": "Colheita de Algodão Tardio",
+    "originId": "123-123-123.colheita-de-algodao-tardio",
+    "contentType": "image/jpeg",
+    "bytes": 685739,
+    "width": 832,
+    "height": 1248
+  },
+  {
+    "id": "2849a336ebf48700874b6ae812a01c0f3dcc17a89e6d502c4b33f2b680f87dda.webp",
+    "nickname": null,
+    "originAlias": "Tecido Impermeável",
+    "originId": "123-123-123.tecido-impermeavel",
+    "contentType": "image/webp",
+    "bytes": 5904,
+    "width": 266,
+    "height": 399
+  },
+  {
+    "id": "298d96462cbe1c578f0faf69786fd3f6a7adf7cf9b66449872b75f6af53488b2.webp",
+    "nickname": null,
+    "originAlias": "Cristal Puro",
+    "originId": "123-123-123.cristal-puro",
+    "contentType": "image/webp",
+    "bytes": 2606,
+    "width": 164,
+    "height": 246
+  },
+  {
     "id": "2d25ca790e5d472fe211c27e42549b25ec880f4d89869ba3479b80a8c6be9483.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 39140,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "30e99dda728635f690330d5d73ff1d7a6583100190dfcc1faaa92486d2353cd7.webp",
+    "nickname": null,
+    "originAlias": "Núcleo Criogênico",
+    "originId": "123-123-123.nucleo-criogenico",
+    "contentType": "image/webp",
+    "bytes": 10022,
+    "width": 186,
+    "height": 191
+  },
+  {
+    "id": "363b9d11b0dee69f1fc11bbe1945d552b393c91d81c0f358e41e2db81b637ac6.jpg",
+    "nickname": null,
+    "originAlias": "Leilão da Caixa Misteriosa",
+    "originId": "123-123-123.leilao-da-caixa-misteriosa",
+    "contentType": "image/jpeg",
+    "bytes": 712699,
+    "width": 832,
+    "height": 1248
+  },
+  {
     "id": "37e8a7a17ad28b5a4962ff1dcb97e8d811e2137025a2368d2d97f0f20fab64ed.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 129892,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "38c4d7dd2c9a534606ce88cb4601bdd44fc36469a35d46ae4732e5609ad3ba71.webp",
+    "nickname": null,
+    "originAlias": "Carvão Mineral",
+    "originId": "123-123-123.carvao-mineral",
+    "contentType": "image/webp",
+    "bytes": 5178,
+    "width": 266,
+    "height": 399
+  },
+  {
+    "id": "3a96071a10655811558d0950d9b8d8f94356fa6ebff200d05ad012ee25c5aac8.webp",
+    "nickname": null,
+    "originAlias": "Madeira Petrificada",
+    "originId": "123-123-123.madeira-petrificada",
+    "contentType": "image/webp",
+    "bytes": 6564,
+    "width": 229,
+    "height": 204
+  },
+  {
+    "id": "3b291f74e60e06d158a37a2379e49858b06a51f52382670e142a28c0b6eca610.webp",
+    "nickname": null,
+    "originAlias": "Fita Adesiva Mágica",
+    "originId": "123-123-123.fita-adesiva-magica",
+    "contentType": "image/webp",
+    "bytes": 8486,
+    "width": 266,
+    "height": 399
+  },
+  {
+    "id": "3dd2a9c981cb15f2b46198a5b564c3eec9bdf3c432b0390d26df8613cf8e4214.webp",
+    "nickname": null,
+    "originAlias": "Pergaminho Antigo",
+    "originId": "123-123-123.pergaminho-antigo",
+    "contentType": "image/webp",
+    "bytes": 4414,
+    "width": 266,
+    "height": 399
+  },
+  {
+    "id": "3e7a22f971490c8225e041d675c103c28014c440fe84d13a2b1511f6e619311f.webp",
+    "nickname": null,
+    "originAlias": "Lingote de Prata",
+    "originId": "123-123-123.lingote-de-prata",
+    "contentType": "image/webp",
+    "bytes": 1920,
+    "width": 122,
+    "height": 89
+  },
+  {
+    "id": "405e67e2e39f1a95086bafc5bcec7cca854dd44d231740ef6fb30944c340da6b.webp",
+    "nickname": null,
+    "originAlias": "Tábua de Carvalho",
+    "originId": "123-123-123.tabua-de-carvalho",
+    "contentType": "image/webp",
+    "bytes": 6448,
+    "width": 266,
+    "height": 399
+  },
+  {
+    "id": "4108bd4a23bf5affb5b4ec12c32af85cb42a149de4f7094cfa32d85df28c21ca.webp",
+    "nickname": null,
+    "originAlias": "Pistão de Ferro",
+    "originId": "123-123-123.pistao-de-ferro",
+    "contentType": "image/webp",
+    "bytes": 4834,
+    "width": 266,
+    "height": 399
+  },
+  {
+    "id": "45cfe19054e037a1044a2a86dee81bb7a833c8c7dd2a91cc8f09f3834cf56f23.webp",
+    "nickname": null,
+    "originAlias": "Coração de Golem",
+    "originId": "123-123-123.coracao-de-golem",
+    "contentType": "image/webp",
+    "bytes": 9112,
+    "width": 266,
+    "height": 399
+  },
+  {
+    "id": "4643e725f94bf76a17b2584fec828ab97960b2ecbf66c332e66d27c1f4cc0ccc.png",
+    "nickname": null,
+    "originAlias": "Fragmento Estelar",
+    "originId": "123-123-123.fragmento-estelar",
+    "contentType": "image/png",
+    "bytes": 46827,
+    "width": 266,
+    "height": 399
+  },
+  {
     "id": "469528f881c03bd5e32320caeed5810d7d39f66ed3650fd95e13d1df351fd1d2.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 53740,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "46c68449d6bcad26d7e1ddfd244b4b3d4cd868debe902c0df38aad6508530288.jpg",
+    "nickname": null,
+    "originAlias": "Santuário do Sapo Coaxante",
+    "originId": "123-123-123.santuario-do-sapo-coaxante",
+    "contentType": "image/jpeg",
+    "bytes": 636255,
+    "width": 832,
+    "height": 1248
+  },
+  {
     "id": "4738899b42b4c8b5c46308542a2d0dccf7c55dc65dc03b493a325ed032235535.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 883258,
     "width": 848,
@@ -130,22 +452,58 @@
   {
     "id": "484ff40e692d60095d2a74c106d62fc8b444d590b88c0e9f201d6b5f712e9979.jpg",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/jpeg",
     "bytes": 686321,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "4b911038e2895c645970c70c43538d98251f7b05adbee3e878f822b84c32bc51.webp",
+    "nickname": null,
+    "originAlias": "Vidro Reforçado",
+    "originId": "123-123-123.vidro-reforcado",
+    "contentType": "image/webp",
+    "bytes": 7752,
+    "width": 266,
+    "height": 399
+  },
+  {
     "id": "4f4a23bb10ed412ed4f7d144be22e92f02088a5173cf0bd37936a42c5bbf1037.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 88128,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "50eb80e8a94a3f13d54c36c14dcfd6d2c9a552de36bd0e088c308676d3f456e1.webp",
+    "nickname": null,
+    "originAlias": "Borracha Verde",
+    "originId": "123-123-123.borracha-verde",
+    "contentType": "image/webp",
+    "bytes": 2792,
+    "width": 164,
+    "height": 246
+  },
+  {
+    "id": "54795f88bbe68c065246c0326d17986aee695bca378afb0ab024520f6d7c3b38.webp",
+    "nickname": null,
+    "originAlias": "Pó Arcano",
+    "originId": "123-123-123.po-arcano",
+    "contentType": "image/webp",
+    "bytes": 5122,
+    "width": 266,
+    "height": 399
+  },
+  {
     "id": "55bf5dff3fcb7072da042cad326e8cd351ca99b79b72869c057ca2ef9114ef3d.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 800968,
     "width": 848,
@@ -154,6 +512,8 @@
   {
     "id": "56c70c76be9bb2b3efad0870e8433dd8059dcb8512ba4e32ab39e6a4cbf97b3f.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 117770,
     "width": 848,
@@ -162,94 +522,448 @@
   {
     "id": "572a3750b6e421dc1e73d3868760701ffe09cfabb88b5d66a7549c4aea1dfaa3.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 66592,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "5c376700249fc216e6add7aebbb108fa8207618fbeb4dfdf0eb29fd33655ddff.webp",
+    "nickname": null,
+    "originAlias": "Madeira Viva",
+    "originId": "123-123-123.madeira-viva",
+    "contentType": "image/webp",
+    "bytes": 10736,
+    "width": 266,
+    "height": 399
+  },
+  {
     "id": "5c606942473d65f8332c54bbc24d69f31e40ae0ed2c179589751961881e2fa0a.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 140260,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "5d8507c74f9aea9dbf5803877844f053f66bde0d854b40525aa2bc282069ea67.webp",
+    "nickname": null,
+    "originAlias": "Tábua de Pinho",
+    "originId": "123-123-123.tabua-de-pinho",
+    "contentType": "image/webp",
+    "bytes": 5900,
+    "width": 266,
+    "height": 399
+  },
+  {
+    "id": "5dcab088680b630f2426244940cdc0d32651ee028bf49af4fc42b4bcb4ef4992.webp",
+    "nickname": null,
+    "originAlias": "Tubo de Latão",
+    "originId": "123-123-123.tubo-de-latao",
+    "contentType": "image/webp",
+    "bytes": 2474,
+    "width": 164,
+    "height": 246
+  },
+  {
+    "id": "5ec6d6eb05687b94c47ef11495aa08cefe9731fff8d08d043a8f8c1b1412c80f.webp",
+    "nickname": null,
+    "originAlias": "Sucata Plástica",
+    "originId": "123-123-123.sucata-plastica",
+    "contentType": "image/webp",
+    "bytes": 4776,
+    "width": 164,
+    "height": 246
+  },
+  {
+    "id": "5eda5da970fc73850bd642ef3cdb69d040757d14efbfbdd10baf7c8e3c5232fa.webp",
+    "nickname": null,
+    "originAlias": "Tecido Ignífugo",
+    "originId": "123-123-123.tecido-ignifugo",
+    "contentType": "image/webp",
+    "bytes": 3754,
+    "width": 164,
+    "height": 246
+  },
+  {
     "id": "63d0fb1b57d25feff0b87e9d51ac3c9d673a27dcf6a0a470516e44a6cee033da.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 135962,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "689b6f2d360d4a2acc4f42b584f7bdf835aa664e7bd5c89e270794efd3f50cdb.webp",
+    "nickname": null,
+    "originAlias": "Caixa de Papelão Astral",
+    "originId": "123-123-123.caixa-de-papelao-astral",
+    "contentType": "image/webp",
+    "bytes": 7184,
+    "width": 266,
+    "height": 399
+  },
+  {
+    "id": "6b4049c23c32d923a05432d4e7b08128469856ac3ff759959d519cd2c72e5482.webp",
+    "nickname": null,
+    "originAlias": "Fragmento de Obsidiana",
+    "originId": "123-123-123.fragmento-de-obsidiana",
+    "contentType": "image/webp",
+    "bytes": 5652,
+    "width": 266,
+    "height": 399
+  },
+  {
+    "id": "713888bae6ecb3073b89f8cc444b96e10ed590593827872ac32b9e7df8d146bd.webp",
+    "nickname": null,
+    "originAlias": "Lingote de Mithril",
+    "originId": "123-123-123.lingote-de-mithril",
+    "contentType": "image/webp",
+    "bytes": 4522,
+    "width": 266,
+    "height": 399
+  },
+  {
+    "id": "72f9a221229502f5462f859825ae045a48cdd906273133b1faf5b7db1390e8a1.jpg",
+    "nickname": null,
+    "originAlias": "Poço dos Desejos Entupido",
+    "originId": "123-123-123.poco-dos-desejos-entupido",
+    "contentType": "image/jpeg",
+    "bytes": 678616,
+    "width": 832,
+    "height": 1248
+  },
+  {
+    "id": "7809008caf37e7b08a7f791a901334ea9ce1af7c678a9a4dd5e0449778d02d25.webp",
+    "nickname": null,
+    "originAlias": "Lingote de Latão",
+    "originId": "123-123-123.lingote-de-latao",
+    "contentType": "image/webp",
+    "bytes": 3566,
+    "width": 181,
+    "height": 139
+  },
+  {
+    "id": "7a3ebeef08fdde14119d3aa887181c44ba9a8c03cf29ac0789c6b1c573640bed.webp",
+    "nickname": null,
+    "originAlias": "Roda de Queijo Curado",
+    "originId": "123-123-123.roda-de-queijo-curado",
+    "contentType": "image/webp",
+    "bytes": 5720,
+    "width": 266,
+    "height": 399
+  },
+  {
+    "id": "7be86946cc715691ec4b1cbb59c297b1e31a47fb30b545d882b02afef3521c8f.jpg",
+    "nickname": null,
+    "originAlias": "Fiscal do Cone Sagrado",
+    "originId": "123-123-123.fiscal-do-cone-sagrado",
+    "contentType": "image/jpeg",
+    "bytes": 663095,
+    "width": 832,
+    "height": 1248
+  },
+  {
     "id": "7cea1760ad7572c8a4863300e33dc060dc4e302922bc3de473a6c0a35b48ebaa.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 123906,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "7ced11ac7f23dc50924bfa9eaa741bfbe7bc0a45e649dd8ce938e856c2d0c384.webp",
+    "nickname": null,
+    "originAlias": "Lona Encerada",
+    "originId": "123-123-123.lona-encerada",
+    "contentType": "image/webp",
+    "bytes": 5094,
+    "width": 217,
+    "height": 165
+  },
+  {
+    "id": "7d5d440ee080ecb9d83af7ea82d57666df98a1178a567cc3310360c3c0730aeb.jpg",
+    "nickname": null,
+    "originAlias": "Armadilha de Caça Enferrujada",
+    "originId": "123-123-123.armadilha-de-caca-enferrujada",
+    "contentType": "image/jpeg",
+    "bytes": 740646,
+    "width": 832,
+    "height": 1248
+  },
+  {
+    "id": "7e86fb48ea6499e137bb183ad0ec83a7f26e19513082695ecea66166fd2bf782.webp",
+    "nickname": null,
+    "originAlias": "Retalho de Algodão",
+    "originId": "123-123-123.retalho-de-algodao",
+    "contentType": "image/webp",
+    "bytes": 6452,
+    "width": 266,
+    "height": 399
+  },
+  {
+    "id": "80db2c001ef991df5fc4439dc54d40bb10fda26358acb039876dd3659ed150e0.webp",
+    "nickname": null,
+    "originAlias": "Madeira de Teixo",
+    "originId": "123-123-123.madeira-de-teixo",
+    "contentType": "image/webp",
+    "bytes": 3168,
+    "width": 126,
+    "height": 109
+  },
+  {
+    "id": "8198b02d41d4f5d6d7003d9b07f6b8e54ccb79dc7c35faaebc89e061692c6f3f.webp",
+    "nickname": null,
+    "originAlias": "Cabo de Vassoura",
+    "originId": "123-123-123.cabo-de-vassoura",
+    "contentType": "image/webp",
+    "bytes": 3000,
+    "width": 164,
+    "height": 246
+  },
+  {
     "id": "8223b9975499dad85dfff5014d9444913cb914b24fefc5bfe55d1a076338cc05.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 167150,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "83743c6a7557e5230d51604d55fd8df40249234121718e8831344f82cd3954bb.webp",
+    "nickname": null,
+    "originAlias": "Rolo de Linho",
+    "originId": "123-123-123.rolo-de-linho",
+    "contentType": "image/webp",
+    "bytes": 5436,
+    "width": 266,
+    "height": 399
+  },
+  {
+    "id": "845abc281fc5f1c3dc0b2ad89c2cc3b076fab23720ab8af7177c68980311af72.webp",
+    "nickname": null,
+    "originAlias": "Tira de Borracha",
+    "originId": "123-123-123.tira-de-borracha",
+    "contentType": "image/webp",
+    "bytes": 5676,
+    "width": 164,
+    "height": 246
+  },
+  {
+    "id": "883ea3d4308ac0570da5a18e846cd6f4be505b5857125a171a1533777e5e99d5.webp",
+    "nickname": null,
+    "originAlias": "Núcleo de Magma",
+    "originId": "123-123-123.nucleo-de-magma",
+    "contentType": "image/webp",
+    "bytes": 14088,
+    "width": 201,
+    "height": 249
+  },
+  {
+    "id": "8b7686d5d712206058f4ccf802a9784ffabbd12cff61252600e877bd944b2bf4.webp",
+    "nickname": null,
+    "originAlias": "Tecido Astral",
+    "originId": "123-123-123.tecido-astral",
+    "contentType": "image/webp",
+    "bytes": 3840,
+    "width": 164,
+    "height": 246
+  },
+  {
     "id": "91e5c1affd47c559c0d2fc5121f2611322f5047fd27811bec00ecdaca89bd582.jpg",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/jpeg",
     "bytes": 545964,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "920cba32eb08326fcc21bf71562d3a1c953efee9dd4c50ca2fe5e59a03353a8e.jpg",
+    "nickname": null,
+    "originAlias": "Espantalho de Palha Arcana",
+    "originId": "123-123-123.espantalho-de-palha-arcana",
+    "contentType": "image/jpeg",
+    "bytes": 651208,
+    "width": 832,
+    "height": 1248
+  },
+  {
+    "id": "944267bd4133aad52241d666ee22591bfa93a49a3176cf3c25f8bc54d9498ca3.webp",
+    "nickname": null,
+    "originAlias": "Palha Encantada",
+    "originId": "123-123-123.palha-encantada",
+    "contentType": "image/webp",
+    "bytes": 11114,
+    "width": 199,
+    "height": 298
+  },
+  {
     "id": "9449b84ccbc39da29243d16d438601dce0b6030eca998fa15fd8978e6bb62679.jpg",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/jpeg",
     "bytes": 546558,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "94550387fb7ec7786c969c1b9e693f3329beb4961b0b7e1a1a5001fc89476ae4.webp",
+    "nickname": null,
+    "originAlias": "Fio de Prata",
+    "originId": "123-123-123.fio-de-prata",
+    "contentType": "image/webp",
+    "bytes": 6178,
+    "width": 266,
+    "height": 399
+  },
+  {
+    "id": "94c7354bb7f391f9bf5cb71d4959b3d58a6e1db330f2b62a5b3641c628c37e90.webp",
+    "nickname": null,
+    "originAlias": "Rolo de Lã Grossa",
+    "originId": "123-123-123.rolo-de-la-grossa",
+    "contentType": "image/webp",
+    "bytes": 6086,
+    "width": 266,
+    "height": 399
+  },
+  {
     "id": "98bb49c78696c898acdea637eb8a6b3779e69c68d2033fabc3c6993d066a7812.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 108780,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "9ad2d34e8aeb1e6e853bc38ee5045814bf5a09465cb466130a88088c5e68386d.webp",
+    "nickname": null,
+    "originAlias": "Pluma Ígnea",
+    "originId": "123-123-123.pluma-ignea",
+    "contentType": "image/webp",
+    "bytes": 6978,
+    "width": 266,
+    "height": 399
+  },
+  {
     "id": "9d3c6ff29f366a4a42d232a91e9d91d4d9617f8909eb815d32b058cfeb7e49a0.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 124824,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "9de133ca4a83528917651aa2d579a4ceecf0fdd44ab14203f09216e5c8ad35f9.webp",
+    "nickname": null,
+    "originAlias": "Lingote de Ferro",
+    "originId": "123-123-123.lingote-de-ferro",
+    "contentType": "image/webp",
+    "bytes": 3574,
+    "width": 199,
+    "height": 139
+  },
+  {
     "id": "a1081558fa15ea701010d96503da87ec6024d3acfabdad3444bd1b7f5f98a364.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 111132,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "a2129c71cfa06081fa505cd8f0ef71ea19078fe359a1409a7bfac995f941fc56.webp",
+    "nickname": null,
+    "originAlias": "Pena Chamuscada",
+    "originId": "123-123-123.pena-chamuscada",
+    "contentType": "image/webp",
+    "bytes": 8254,
+    "width": 266,
+    "height": 399
+  },
+  {
     "id": "a33248b75164a713f69075b0c4a03f44c871c38f0eb5c5c03612397ae3f256e1.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 97788,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "a48a43e2dabecac6728d6ee1d14ec9ef9405ba5e84627d9dd75261921ff66a49.webp",
+    "nickname": null,
+    "originAlias": "Prego de Ferro",
+    "originId": "123-123-123.prego-de-ferro",
+    "contentType": "image/webp",
+    "bytes": 3198,
+    "width": 266,
+    "height": 399
+  },
+  {
+    "id": "a5158b784b9e54326f69b9fdbea2c96bc80ab7956f9122f5227e670e70927476.webp",
+    "nickname": null,
+    "originAlias": "Osso Antigo",
+    "originId": "123-123-123.osso-antigo",
+    "contentType": "image/webp",
+    "bytes": 5268,
+    "width": 209,
+    "height": 230
+  },
+  {
+    "id": "a580bfda654ff10c0559dd9926de04c95652093bc6a08f0fa1930372b0992e91.webp",
+    "nickname": null,
+    "originAlias": "Minério de Ferro",
+    "originId": "123-123-123.minerio-de-ferro",
+    "contentType": "image/webp",
+    "bytes": 4758,
+    "width": 160,
+    "height": 140
+  },
+  {
+    "id": "aba7e50e276cc9f1066149bc3e38cfeb53e0f54906936e44d0078ecb7c3aad99.webp",
+    "nickname": null,
+    "originAlias": "Couro Curtido",
+    "originId": "123-123-123.couro-curtido",
+    "contentType": "image/webp",
+    "bytes": 5972,
+    "width": 266,
+    "height": 399
+  },
+  {
+    "id": "ac801a565eba39017ff0d65aa0ba0c1fdca7be42d326cd5cb8d7763617fb7707.jpg",
+    "nickname": null,
+    "originAlias": "Galinheiro em Fuga",
+    "originId": "123-123-123.galinheiro-em-fuga",
+    "contentType": "image/jpeg",
+    "bytes": 888465,
+    "width": 832,
+    "height": 1248
+  },
+  {
     "id": "aca55e07c4533e84b05901bd1575f997a9f4b1b29729549796278de9893206d9.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 87020,
     "width": 848,
@@ -258,22 +972,78 @@
   {
     "id": "ae84930ca1e0a966ef0f2e4ae518657ec24d488657edc9b2fb99b4e03c664e0c.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 186872,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "b3924a0587d800bda9a8faf1fe1e44cc2abd55d7cc2af9bcba5b0813655f99a9.jpg",
+    "nickname": null,
+    "originAlias": "Extração de Seiva Venenosa",
+    "originId": "123-123-123.extracao-de-seiva-venenosa",
+    "contentType": "image/jpeg",
+    "bytes": 617880,
+    "width": 832,
+    "height": 1248
+  },
+  {
+    "id": "b5e36f29e314efbb12e3d60d183354b42b15c1613834f473d317023ffd04acc4.webp",
+    "nickname": null,
+    "originAlias": "Camarão Fresco",
+    "originId": "123-123-123.camarao-fresco",
+    "contentType": "image/webp",
+    "bytes": 3130,
+    "width": 164,
+    "height": 246
+  },
+  {
     "id": "b78a28269a30bb868511ae366143b5b3e44ca9cdcdf49567b1e2702681f806c1.png",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/png",
     "bytes": 73,
     "width": 4,
     "height": 2
   },
   {
+    "id": "b79cb4f3c6c13a013723dc22adf5ac24744385b73a5ce16b2b6c7407b29a6f2c.webp",
+    "nickname": null,
+    "originAlias": "Escama Dracônica",
+    "originId": "123-123-123.escama-draconica",
+    "contentType": "image/webp",
+    "bytes": 7404,
+    "width": 266,
+    "height": 399
+  },
+  {
+    "id": "bb568760e4bece7640780cdb71d14898bb5e5ebc2c812514c9f0a7c192c87566.webp",
+    "nickname": null,
+    "originAlias": "Corda Encerada",
+    "originId": "123-123-123.corda-encerada",
+    "contentType": "image/webp",
+    "bytes": 3654,
+    "width": 164,
+    "height": 246
+  },
+  {
+    "id": "bf2655986718ca500dd229912cf50ccda330e2add71a7fd3fb6c3a96dc04383a.webp",
+    "nickname": null,
+    "originAlias": "Algodão Macio",
+    "originId": "123-123-123.algodao-macio",
+    "contentType": "image/webp",
+    "bytes": 87896,
+    "width": 832,
+    "height": 1248
+  },
+  {
     "id": "bfeb4c2304f21a68cb43649a012719f08fa8b9620977a90c2eeada8057ced4f1.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 1157058,
     "width": 848,
@@ -282,6 +1052,8 @@
   {
     "id": "c2ee8c0663bd6e801fdc2df2eebcc0e473083f55e1bbca437da8854fcc1e2d87.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 72194,
     "width": 848,
@@ -290,38 +1062,138 @@
   {
     "id": "c3330fc0fa59defe57c56ace612e725e831647b1fd8b5177827d28756012b207.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 145950,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "c3bb25a697c2a44b4cedfde42f9ba893e9c40d665be53cbb3cef25716464a0d7.webp",
+    "nickname": null,
+    "originAlias": "Lágrima Solar",
+    "originId": "123-123-123.lagrima-solar",
+    "contentType": "image/webp",
+    "bytes": 12032,
+    "width": 203,
+    "height": 234
+  },
+  {
+    "id": "c43375cd69e54ee152fd1977137681ddae5d2df17d443258d671d57338886be5.webp",
+    "nickname": null,
+    "originAlias": "Seda Polar",
+    "originId": "123-123-123.seda-polar",
+    "contentType": "image/webp",
+    "bytes": 2848,
+    "width": 164,
+    "height": 246
+  },
+  {
+    "id": "c54a64966d2cea7c85b0d68e2b266a430cd6543d9195bc837847748aa8332a50.webp",
+    "nickname": null,
+    "originAlias": "Fita Adesiva",
+    "originId": "123-123-123.fita-adesiva",
+    "contentType": "image/webp",
+    "bytes": 5674,
+    "width": 266,
+    "height": 399
+  },
+  {
+    "id": "c6d1fb1c4bffd6ec71419ac7e7817afe27e812761f3057911a62d749d4ff31d0.webp",
+    "nickname": null,
+    "originAlias": "Tábua Podre",
+    "originId": "123-123-123.tabua-podre",
+    "contentType": "image/webp",
+    "bytes": 2996,
+    "width": 164,
+    "height": 246
+  },
+  {
     "id": "c891d1fcacd61766a5cff2fb12e7743f580135ab56aad219e67b613bdd6aac6c.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 101812,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "c912869e9fde7ae9925a59c5c3aeecf9ac7cfbfabc827884f71b57f37c6cf582.webp",
+    "nickname": null,
+    "originAlias": "Núcleo de Terra",
+    "originId": "123-123-123.nucleo-de-terra",
+    "contentType": "image/webp",
+    "bytes": 7322,
+    "width": 187,
+    "height": 192
+  },
+  {
+    "id": "c9978f4166d2ad1be18b60999f1cf830393fd0cc3667e1d8ce82e46e8d5bdd6a.webp",
+    "nickname": null,
+    "originAlias": "Rubi Solar",
+    "originId": "123-123-123.rubi-solar",
+    "contentType": "image/webp",
+    "bytes": 5538,
+    "width": 164,
+    "height": 246
+  },
+  {
     "id": "ca52030073a9e57167ce7484a2ccfaaf33d3d29ae3b2cf8d2b52ab959b2ddfd6.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 57374,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "ca555034aa104b7107f15a98473804cae5cea9c51d9b97291fc131e2952dc3a8.webp",
+    "nickname": null,
+    "originAlias": "Lingote de Bronze",
+    "originId": "123-123-123.lingote-de-bronze",
+    "contentType": "image/webp",
+    "bytes": 3788,
+    "width": 190,
+    "height": 144
+  },
+  {
+    "id": "caab750dd4775cebff843ddfa8abb979f20edcc8fefcdde5d391f637f8955780.jpg",
+    "nickname": null,
+    "originAlias": "Tronco Oco de Teixo",
+    "originId": "123-123-123.tronco-oco-de-teixo",
+    "contentType": "image/jpeg",
+    "bytes": 807025,
+    "width": 832,
+    "height": 1248
+  },
+  {
     "id": "cb28b73c5d75066a521257f2d47820460717c25467a60338bdc5274b20744b07.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 149512,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "cbc4925e4a6e5de6f2151b65a34e603f43cdebe7a624be98a2b18b439e0769aa.jpg",
+    "nickname": null,
+    "originAlias": "Fogo-Fátuo do Brejo",
+    "originId": "123-123-123.fogo-fatuo-do-brejo",
+    "contentType": "image/jpeg",
+    "bytes": 578810,
+    "width": 832,
+    "height": 1248
+  },
+  {
     "id": "cdefa334f645dee707ba7d34b5ba957e5b5759cdbb57266cfcaf8012400fb879.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 77810,
     "width": 848,
@@ -330,14 +1202,48 @@
   {
     "id": "ce23f7567dd940497b0214cbfd06a79ac8fb46a15c2c06f76031eca9f3eb3051.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 82622,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "ceaf462f7bdfa210e7e28ae462897cfd4daeef4f2b6ce6466e9b0246df942a4d.webp",
+    "nickname": null,
+    "originAlias": "Pedra de Sal",
+    "originId": "123-123-123.pedra-de-sal",
+    "contentType": "image/webp",
+    "bytes": 3858,
+    "width": 171,
+    "height": 148
+  },
+  {
+    "id": "cef7fc446fe17fdf37d4cf9653a6d2afb43f7aa3f354a381f650e708cccdb977.webp",
+    "nickname": null,
+    "originAlias": "Aro Enferrujado",
+    "originId": "123-123-123.aro-enferrujado",
+    "contentType": "image/webp",
+    "bytes": 9190,
+    "width": 266,
+    "height": 399
+  },
+  {
+    "id": "d02683d43603096b90798ef0a909dd938b75c989ef85e29282ef2d99913f3e8a.webp",
+    "nickname": null,
+    "originAlias": "Semente Estelar",
+    "originId": "123-123-123.semente-estelar",
+    "contentType": "image/webp",
+    "bytes": 3062,
+    "width": 164,
+    "height": 246
+  },
+  {
     "id": "d05266816556606b3b90a19410a2d8ac69960486914c50d562414eedf143ee58.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 795676,
     "width": 848,
@@ -346,6 +1252,8 @@
   {
     "id": "d068277886204e1f249414ab3a05b3cf9436bf0e213c11fef96b06b6b127043b.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 65752,
     "width": 848,
@@ -354,14 +1262,28 @@
   {
     "id": "d1e98d1c960ea0fda281523e932e04d840fff76a45b8e85df36dc3805b5671b3.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 64492,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "d2e0279f3d69511bed498ba1d4a25e84e3aee2fa0ffc782bcff3221a14dd1021.webp",
+    "nickname": null,
+    "originAlias": "Ectoplasma",
+    "originId": "123-123-123.ectoplasma",
+    "contentType": "image/webp",
+    "bytes": 7192,
+    "width": 266,
+    "height": 399
+  },
+  {
     "id": "d31d8d8f9d00cc187aa55a5f64edb6abbebe652628f44cb7d22c29ec0a42ae04.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 113612,
     "width": 848,
@@ -370,6 +1292,8 @@
   {
     "id": "d3a47f6581ae8d212dd61038c006ba2d64e9e8eb4d0f14915eaf12e3eb75508e.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 81658,
     "width": 848,
@@ -378,6 +1302,8 @@
   {
     "id": "d4109d02468218260df7709e233088bd5ad55aad828668616c317b0cc0a0c8fd.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 48934,
     "width": 848,
@@ -386,6 +1312,8 @@
   {
     "id": "d55b3cc51123540dca1c7413f2545eebcd514042201537ec62e7cc5eb534195a.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 75714,
     "width": 848,
@@ -394,30 +1322,108 @@
   {
     "id": "d60ceb316a959b0f8240ed28ff2795db743b500da765b592dda8eb3d96ea23f4.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 76680,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "d6220f32076f1041a9e91f7b0036cb1d29506ecc721a3d7efeafa522dcad8116.webp",
+    "nickname": null,
+    "originAlias": "Couro Fino",
+    "originId": "123-123-123.couro-fino",
+    "contentType": "image/webp",
+    "bytes": 2932,
+    "width": 164,
+    "height": 246
+  },
+  {
+    "id": "d63c4f646d4df5ddb9ac157168f5dfa9ee1072573cd00f370979a6214676e2f2.webp",
+    "nickname": null,
+    "originAlias": "Barra de Aço",
+    "originId": "123-123-123.barra-de-aco",
+    "contentType": "image/webp",
+    "bytes": 2774,
+    "width": 164,
+    "height": 246
+  },
+  {
+    "id": "d713c55866da48016023fed1a851c811315e491cf14932d7dca91984d3c69d05.webp",
+    "nickname": null,
+    "originAlias": "Gema Bruta",
+    "originId": "123-123-123.gema-bruta",
+    "contentType": "image/webp",
+    "bytes": 6454,
+    "width": 179,
+    "height": 190
+  },
+  {
     "id": "d72bc3e76cd844adb5016328066ccfe8a9935500b2ba846f6bac5101359f9582.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 158994,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "db5e2e8a5658ebf0a46db6213a62862689111713d7be682279451924af7b1bfd.webp",
+    "nickname": null,
+    "originAlias": "Barra de Ouro Sacro",
+    "originId": "123-123-123.barra-de-ouro-sacro",
+    "contentType": "image/webp",
+    "bytes": 5956,
+    "width": 266,
+    "height": 399
+  },
+  {
+    "id": "dc3d551be9f69bced57eee2e56ae72793dc9df5abb6b8355c8a6fbf266779901.webp",
+    "nickname": null,
+    "originAlias": "Placa de Circuito",
+    "originId": "123-123-123.placa-de-circuito",
+    "contentType": "image/webp",
+    "bytes": 12688,
+    "width": 208,
+    "height": 191
+  },
+  {
+    "id": "df11759521e3c1286a80e85d69c4dcea31a54ec68ffc938141f1819e78d0f5a8.jpg",
+    "nickname": null,
+    "originAlias": "Troca na Estalagem Torta",
+    "originId": "123-123-123.troca-na-estalagem-torta",
+    "contentType": "image/jpeg",
+    "bytes": 631188,
+    "width": 832,
+    "height": 1248
+  },
+  {
     "id": "df3cf756de16179a93c85d51877af8f778a3670eb6338088d65a15a01bd9caea.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 80040,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "dfdb2b8c4356f3cc818c6945dc702f4b5293355bdc44f54d6a6d78a02d03201a.webp",
+    "nickname": null,
+    "originAlias": "Couro Sombrio",
+    "originId": "123-123-123.couro-sombrio",
+    "contentType": "image/webp",
+    "bytes": 5842,
+    "width": 266,
+    "height": 399
+  },
+  {
     "id": "e5ad8a5bda77f557937d2940ae8134ef45f7c92fec0749a63578bb12e29c6f22.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 67244,
     "width": 848,
@@ -426,22 +1432,68 @@
   {
     "id": "e71939b5c6e02c9a6c3564822684fdbaf626778428cf4977022fec6d9ae95500.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 46588,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "e977df520b3b653b3a803b59237f17b1ae5ddfaf6ccae01624b454a57824710c.jpg",
+    "nickname": null,
+    "originAlias": "Clareira do Musgo Fosforescente",
+    "originId": "123-123-123.clareira-do-musgo-fosforescente",
+    "contentType": "image/jpeg",
+    "bytes": 639119,
+    "width": 832,
+    "height": 1248
+  },
+  {
     "id": "e9bf7c06dac1693fed92edd79249ddc3b57973bde19f79a0de30e6a587d539bd.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 93652,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "eb3ac938fa46bfa71ac9b849b32918e6dc34a503c3227ad8d1cd037762c778c1.webp",
+    "nickname": null,
+    "originAlias": "Madeira Reforçada",
+    "originId": "123-123-123.madeira-reforcada",
+    "contentType": "image/webp",
+    "bytes": 8154,
+    "width": 266,
+    "height": 399
+  },
+  {
+    "id": "ed25d406e2c4ccf2f2397ba9ebca759902aee64239ddca8868711f3258c96107.webp",
+    "nickname": null,
+    "originAlias": "Abotoadura de Safira",
+    "originId": "123-123-123.abotoadura-de-safira",
+    "contentType": "image/webp",
+    "bytes": 26726,
+    "width": 266,
+    "height": 399
+  },
+  {
+    "id": "efb39198bfa01f681591e9ad975b0d216e88bb9ef7247448a4fdfed29c5f25a3.webp",
+    "nickname": null,
+    "originAlias": "Seiva Tóxica",
+    "originId": "123-123-123.seiva-toxica",
+    "contentType": "image/webp",
+    "bytes": 6480,
+    "width": 266,
+    "height": 399
+  },
+  {
     "id": "f0aac030aa8c1cd9220658bca0bbeabae12be66bb418d9d1db7808cd1a9cdcb0.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 52654,
     "width": 848,
@@ -450,6 +1502,8 @@
   {
     "id": "f4156ae12e937eced0c25efb8fc87106931b3c5aac8dd911468b058d0d961916.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 122566,
     "width": 848,
@@ -458,22 +1512,88 @@
   {
     "id": "f52162b787d0b374763c36189e8e02925c8746b6ffa438a72a7afbccd8d54142.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 63592,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "f573bd6236eda9a38dd2f9205d60b9dfb2c886af2990c2a3a0f4bcade727425d.webp",
+    "nickname": null,
+    "originAlias": "Chapa Esmaltada",
+    "originId": "123-123-123.chapa-esmaltada",
+    "contentType": "image/webp",
+    "bytes": 7528,
+    "width": 266,
+    "height": 399
+  },
+  {
+    "id": "f6e9318f4d047f3bb121dfdef9da6064f5f617a9ce5cb545b67ce0f9765ef16b.webp",
+    "nickname": null,
+    "originAlias": "Fecho de Ouro",
+    "originId": "123-123-123.fecho-de-ouro",
+    "contentType": "image/webp",
+    "bytes": 8374,
+    "width": 266,
+    "height": 399
+  },
+  {
+    "id": "f6f184678a74b34f144b6381b6318e31e77b4f103c8e74788a452e0b89070091.webp",
+    "nickname": null,
+    "originAlias": "Argola de Plástico",
+    "originId": "123-123-123.argola-de-plastico",
+    "contentType": "image/webp",
+    "bytes": 9048,
+    "width": 266,
+    "height": 399
+  },
+  {
     "id": "f82367afb75ff802dc99506169925087e79024d9372ecba43654333eb07b9643.png",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/png",
     "bytes": 17007,
     "width": 848,
     "height": 1264
   },
   {
+    "id": "f86fde689ffcced9a88d8893e9a5d411d504d338a6fb2f5d89273f7a63f69f45.webp",
+    "nickname": null,
+    "originAlias": "Pólvora Prismática",
+    "originId": "123-123-123.polvora-prismatica",
+    "contentType": "image/webp",
+    "bytes": 6178,
+    "width": 266,
+    "height": 399
+  },
+  {
+    "id": "fa5151da54c354cc383bed5f36f0d0df42e5c92bfe89e427338b65317e3c2c5f.webp",
+    "nickname": null,
+    "originAlias": "Madeira de Freixo",
+    "originId": "123-123-123.madeira-de-freixo",
+    "contentType": "image/webp",
+    "bytes": 4980,
+    "width": 216,
+    "height": 177
+  },
+  {
+    "id": "fcc86510da910bc05075a080e43814a31e6156a6ead857c205c29c2797dc2728.webp",
+    "nickname": null,
+    "originAlias": "Presa Afiada",
+    "originId": "123-123-123.presa-afiada",
+    "contentType": "image/webp",
+    "bytes": 2454,
+    "width": 164,
+    "height": 246
+  },
+  {
     "id": "ff9e1e6ca38695bc86192c14ead7a954ea39d7db68f10b0038a18ff71d9f1b95.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 83350,
     "width": 848,
@@ -482,6 +1602,8 @@
   {
     "id": "ffcfb00b7b7dd61736bc4a9db620b27b7c8b5636fb348e0d1a69179b69d83751.webp",
     "nickname": null,
+    "originAlias": null,
+    "originId": null,
     "contentType": "image/webp",
     "bytes": 71274,
     "width": 848,

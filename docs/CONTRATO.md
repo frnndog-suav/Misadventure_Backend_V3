@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.90 · **Data:** 2026-12-10
+> **Versão do contrato:** 1.91 · **Data:** 2026-12-15
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -160,6 +160,7 @@ Base dos nomes no código dos dois lados e dos termos com destaque e tooltip (RE
 | Estado do equipamento / quebrado / marca de reparo / encantamento ligado | `equipmentState` / `broken` / `repairMarks` / `active` |
 | Receita / lista de encantamentos do ferreiro / encantamento extra (Ferreiro Arcano) | `recipe` / `blacksmith.enchantments` / `extra` |
 | Requisitos de resolução / Sem fuga | `requirements` / `noEscape` |
+| Limiar de fuga | `escapeThreshold` |
 | Tipo / criatura / categoria / comportamento do inimigo | `enemyTypes` / `creature` / `enemyCategory` / `behavior` |
 
 **Tipos de zona** (`zoneType`, README 3.3): Montanhosa `mountainous`, Florestal `forest`, Costeira `coastal`, Lacustre `lacustrine`, Pantanosa `swamp`, Campestre `grassland`, Desértica `desert`, Vulcânica `volcanic`, Fluvial `fluvial`, Subterrânea `underground`, Urbana `urban`, Rural `rural`, Habitada `inhabited`, Fortificada `fortified`, Religiosa `religious`, Industrial `industrial`.
@@ -5251,3 +5252,4 @@ Origem da proposta — SPEC-FRONTEND v2.21, REQ-241 / T-235, retomada do devlog 
 | 1.88 | 2026-12-10 | BE | Aditivo FEAT-35 / FEAT-37 de origem da arte `acordado` para REQ-241 / T-235 do frontend. Aceita a proposta v1.87, incluindo validação multipart, compatibilidade legada e preservação da primeira origem por hash em uploads concorrentes. |
 | 1.89 | 2026-12-10 | BE | Aditivo FEAT-35 / FEAT-37 de origem da arte `implementado (BE)` para REQ-241 / T-235. Validação multipart, persistência, compatibilidade legada, importação e concorrência verificadas nos E2E do backend. |
 | 1.90 | 2026-12-10 | FE | Aditivo FEAT-35 / FEAT-37 de origem da arte `validado` na T-235 com MSW desligado e API real (health 1.89). Verificados legado, multipart, concorrência, persistência, busca, vínculo, apelido e importação com hash existente e recriado. Evidências no devlog FE 329. |
+| 1.91 | 2026-12-15 | FE | Glossário §2.7: "Limiar de fuga" → `escapeThreshold` (só documentação; campo já existente). Base do destaque com tooltip do REQ-250 do frontend. |

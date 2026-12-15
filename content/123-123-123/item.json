@@ -1,9 +1,9 @@
 [
   {
     "id": "123-123-123.abotoadura-de-safira",
-    "artAssetId": null,
+    "artAssetId": "ed25d406e2c4ccf2f2397ba9ebca759902aee64239ddca8868711f3258c96107.webp",
     "name": "Abotoadura de Safira",
-    "flavorText": null,
+    "flavorText": "Que legal",
     "rarity": "rare",
     "itemCategory": "material",
     "completionItem": false,
@@ -21,9 +21,9 @@
   },
   {
     "id": "123-123-123.algodao-macio",
-    "artAssetId": null,
+    "artAssetId": "bf2655986718ca500dd229912cf50ccda330e2add71a7fd3fb6c3a96dc04383a.webp",
     "name": "Algodão Macio",
-    "flavorText": null,
+    "flavorText": "Arbeit macht frei",
     "rarity": "common",
     "itemCategory": "material",
     "completionItem": false,
@@ -41,7 +41,7 @@
   },
   {
     "id": "123-123-123.argola-de-plastico",
-    "artAssetId": null,
+    "artAssetId": "f6f184678a74b34f144b6381b6318e31e77b4f103c8e74788a452e0b89070091.webp",
     "name": "Argola de Plástico",
     "flavorText": null,
     "rarity": "common",
@@ -61,7 +61,7 @@
   },
   {
     "id": "123-123-123.aro-enferrujado",
-    "artAssetId": null,
+    "artAssetId": "cef7fc446fe17fdf37d4cf9653a6d2afb43f7aa3f354a381f650e708cccdb977.webp",
     "name": "Aro Enferrujado",
     "flavorText": null,
     "rarity": "common",
@@ -81,7 +81,7 @@
   },
   {
     "id": "123-123-123.banha-curada",
-    "artAssetId": null,
+    "artAssetId": "079b60e82abe59fb569dcb2cfd759e1fd8667c1f98d5e9a10895e1bc03f7628f.webp",
     "name": "Banha Curada",
     "flavorText": null,
     "rarity": "common",
@@ -101,7 +101,7 @@
   },
   {
     "id": "123-123-123.barra-de-aco",
-    "artAssetId": null,
+    "artAssetId": "d63c4f646d4df5ddb9ac157168f5dfa9ee1072573cd00f370979a6214676e2f2.webp",
     "name": "Barra de Aço",
     "flavorText": null,
     "rarity": "uncommon",
@@ -121,7 +121,7 @@
   },
   {
     "id": "123-123-123.barra-de-ouro-sacro",
-    "artAssetId": null,
+    "artAssetId": "db5e2e8a5658ebf0a46db6213a62862689111713d7be682279451924af7b1bfd.webp",
     "name": "Barra de Ouro Sacro",
     "flavorText": null,
     "rarity": "epic",
@@ -141,7 +141,7 @@
   },
   {
     "id": "123-123-123.bloco-de-basalto",
-    "artAssetId": null,
+    "artAssetId": "2253869edc7b3f30be93d4f94cf307fcb9b3a4844561aa18333073bb35501b9e.webp",
     "name": "Bloco de Basalto",
     "flavorText": null,
     "rarity": "rare",
@@ -161,7 +161,7 @@
   },
   {
     "id": "123-123-123.borracha-verde",
-    "artAssetId": null,
+    "artAssetId": "50eb80e8a94a3f13d54c36c14dcfd6d2c9a552de36bd0e088c308676d3f456e1.webp",
     "name": "Borracha Verde",
     "flavorText": null,
     "rarity": "common",
@@ -181,7 +181,7 @@
   },
   {
     "id": "123-123-123.cabo-de-vassoura",
-    "artAssetId": null,
+    "artAssetId": "8198b02d41d4f5d6d7003d9b07f6b8e54ccb79dc7c35faaebc89e061692c6f3f.webp",
     "name": "Cabo de Vassoura",
     "flavorText": null,
     "rarity": "common",
@@ -201,7 +201,7 @@
   },
   {
     "id": "123-123-123.caixa-de-papelao-astral",
-    "artAssetId": null,
+    "artAssetId": "689b6f2d360d4a2acc4f42b584f7bdf835aa664e7bd5c89e270794efd3f50cdb.webp",
     "name": "Caixa de Papelão Astral",
     "flavorText": null,
     "rarity": "epic",
@@ -221,7 +221,7 @@
   },
   {
     "id": "123-123-123.camarao-fresco",
-    "artAssetId": null,
+    "artAssetId": "b5e36f29e314efbb12e3d60d183354b42b15c1613834f473d317023ffd04acc4.webp",
     "name": "Camarão Fresco",
     "flavorText": null,
     "rarity": "common",
@@ -241,7 +241,7 @@
   },
   {
     "id": "123-123-123.carvao-mineral",
-    "artAssetId": null,
+    "artAssetId": "38c4d7dd2c9a534606ce88cb4601bdd44fc36469a35d46ae4732e5609ad3ba71.webp",
     "name": "Carvão Mineral",
     "flavorText": null,
     "rarity": "common",
@@ -261,7 +261,7 @@
   },
   {
     "id": "123-123-123.chapa-esmaltada",
-    "artAssetId": null,
+    "artAssetId": "f573bd6236eda9a38dd2f9205d60b9dfb2c886af2990c2a3a0f4bcade727425d.webp",
     "name": "Chapa Esmaltada",
     "flavorText": null,
     "rarity": "uncommon",
@@ -281,7 +281,7 @@
   },
   {
     "id": "123-123-123.coracao-de-golem",
-    "artAssetId": null,
+    "artAssetId": "45cfe19054e037a1044a2a86dee81bb7a833c8c7dd2a91cc8f09f3834cf56f23.webp",
     "name": "Coração de Golem",
     "flavorText": null,
     "rarity": "epic",
@@ -301,7 +301,7 @@
   },
   {
     "id": "123-123-123.corda-encerada",
-    "artAssetId": null,
+    "artAssetId": "bb568760e4bece7640780cdb71d14898bb5e5ebc2c812514c9f0a7c192c87566.webp",
     "name": "Corda Encerada",
     "flavorText": null,
     "rarity": "common",
@@ -321,7 +321,7 @@
   },
   {
     "id": "123-123-123.couro-curtido",
-    "artAssetId": null,
+    "artAssetId": "aba7e50e276cc9f1066149bc3e38cfeb53e0f54906936e44d0078ecb7c3aad99.webp",
     "name": "Couro Curtido",
     "flavorText": null,
     "rarity": "common",
@@ -341,7 +341,7 @@
   },
   {
     "id": "123-123-123.couro-fino",
-    "artAssetId": null,
+    "artAssetId": "d6220f32076f1041a9e91f7b0036cb1d29506ecc721a3d7efeafa522dcad8116.webp",
     "name": "Couro Fino",
     "flavorText": null,
     "rarity": "uncommon",
@@ -361,7 +361,7 @@
   },
   {
     "id": "123-123-123.couro-sombrio",
-    "artAssetId": null,
+    "artAssetId": "dfdb2b8c4356f3cc818c6945dc702f4b5293355bdc44f54d6a6d78a02d03201a.webp",
     "name": "Couro Sombrio",
     "flavorText": null,
     "rarity": "rare",
@@ -381,7 +381,7 @@
   },
   {
     "id": "123-123-123.cristal-puro",
-    "artAssetId": null,
+    "artAssetId": "298d96462cbe1c578f0faf69786fd3f6a7adf7cf9b66449872b75f6af53488b2.webp",
     "name": "Cristal Puro",
     "flavorText": null,
     "rarity": "rare",
@@ -401,7 +401,7 @@
   },
   {
     "id": "123-123-123.ectoplasma",
-    "artAssetId": null,
+    "artAssetId": "d2e0279f3d69511bed498ba1d4a25e84e3aee2fa0ffc782bcff3221a14dd1021.webp",
     "name": "Ectoplasma",
     "flavorText": null,
     "rarity": "rare",
@@ -421,7 +421,7 @@
   },
   {
     "id": "123-123-123.escama-draconica",
-    "artAssetId": null,
+    "artAssetId": "b79cb4f3c6c13a013723dc22adf5ac24744385b73a5ce16b2b6c7407b29a6f2c.webp",
     "name": "Escama Dracônica",
     "flavorText": null,
     "rarity": "epic",
@@ -441,7 +441,7 @@
   },
   {
     "id": "123-123-123.essencia-sombria",
-    "artAssetId": null,
+    "artAssetId": "127977f5f115b0676dbadda10ebfc223d09821200a9bc68d11d76e8810432069.webp",
     "name": "Essência Sombria",
     "flavorText": null,
     "rarity": "rare",
@@ -461,7 +461,7 @@
   },
   {
     "id": "123-123-123.fecho-de-ouro",
-    "artAssetId": null,
+    "artAssetId": "f6e9318f4d047f3bb121dfdef9da6064f5f617a9ce5cb545b67ce0f9765ef16b.webp",
     "name": "Fecho de Ouro",
     "flavorText": null,
     "rarity": "rare",
@@ -481,7 +481,7 @@
   },
   {
     "id": "123-123-123.fio-de-eter",
-    "artAssetId": null,
+    "artAssetId": "210cd93685dffb06d5b03f0868765f307d36375142a73976bcf16b94ce4aeb34.webp",
     "name": "Fio de Éter",
     "flavorText": null,
     "rarity": "epic",
@@ -501,7 +501,7 @@
   },
   {
     "id": "123-123-123.fio-de-prata",
-    "artAssetId": null,
+    "artAssetId": "94550387fb7ec7786c969c1b9e693f3329beb4961b0b7e1a1a5001fc89476ae4.webp",
     "name": "Fio de Prata",
     "flavorText": null,
     "rarity": "uncommon",
@@ -521,7 +521,7 @@
   },
   {
     "id": "123-123-123.fio-de-seda",
-    "artAssetId": null,
+    "artAssetId": "08be9819a1308bc176da512f2550279ac2106201f507c48ab0949af856e5fa7c.webp",
     "name": "Fio de Seda",
     "flavorText": null,
     "rarity": "uncommon",
@@ -541,7 +541,7 @@
   },
   {
     "id": "123-123-123.fita-adesiva",
-    "artAssetId": null,
+    "artAssetId": "c54a64966d2cea7c85b0d68e2b266a430cd6543d9195bc837847748aa8332a50.webp",
     "name": "Fita Adesiva",
     "flavorText": null,
     "rarity": "common",
@@ -561,7 +561,7 @@
   },
   {
     "id": "123-123-123.fita-adesiva-magica",
-    "artAssetId": null,
+    "artAssetId": "3b291f74e60e06d158a37a2379e49858b06a51f52382670e142a28c0b6eca610.webp",
     "name": "Fita Adesiva Mágica",
     "flavorText": null,
     "rarity": "rare",
@@ -581,7 +581,7 @@
   },
   {
     "id": "123-123-123.fragmento-de-obsidiana",
-    "artAssetId": null,
+    "artAssetId": "6b4049c23c32d923a05432d4e7b08128469856ac3ff759959d519cd2c72e5482.webp",
     "name": "Fragmento de Obsidiana",
     "flavorText": null,
     "rarity": "rare",
@@ -601,7 +601,7 @@
   },
   {
     "id": "123-123-123.fragmento-estelar",
-    "artAssetId": null,
+    "artAssetId": "4643e725f94bf76a17b2584fec828ab97960b2ecbf66c332e66d27c1f4cc0ccc.png",
     "name": "Fragmento Estelar",
     "flavorText": null,
     "rarity": "epic",
@@ -621,7 +621,7 @@
   },
   {
     "id": "123-123-123.gema-bruta",
-    "artAssetId": null,
+    "artAssetId": "d713c55866da48016023fed1a851c811315e491cf14932d7dca91984d3c69d05.webp",
     "name": "Gema Bruta",
     "flavorText": null,
     "rarity": "uncommon",
@@ -641,7 +641,7 @@
   },
   {
     "id": "123-123-123.lagrima-solar",
-    "artAssetId": null,
+    "artAssetId": "c3bb25a697c2a44b4cedfde42f9ba893e9c40d665be53cbb3cef25716464a0d7.webp",
     "name": "Lágrima Solar",
     "flavorText": null,
     "rarity": "epic",
@@ -661,7 +661,7 @@
   },
   {
     "id": "123-123-123.lingote-de-bronze",
-    "artAssetId": null,
+    "artAssetId": "ca555034aa104b7107f15a98473804cae5cea9c51d9b97291fc131e2952dc3a8.webp",
     "name": "Lingote de Bronze",
     "flavorText": null,
     "rarity": "common",
@@ -681,7 +681,7 @@
   },
   {
     "id": "123-123-123.lingote-de-ferro",
-    "artAssetId": null,
+    "artAssetId": "9de133ca4a83528917651aa2d579a4ceecf0fdd44ab14203f09216e5c8ad35f9.webp",
     "name": "Lingote de Ferro",
     "flavorText": null,
     "rarity": "common",
@@ -701,7 +701,7 @@
   },
   {
     "id": "123-123-123.lingote-de-latao",
-    "artAssetId": null,
+    "artAssetId": "7809008caf37e7b08a7f791a901334ea9ce1af7c678a9a4dd5e0449778d02d25.webp",
     "name": "Lingote de Latão",
     "flavorText": null,
     "rarity": "common",
@@ -721,7 +721,7 @@
   },
   {
     "id": "123-123-123.lingote-de-mithril",
-    "artAssetId": null,
+    "artAssetId": "713888bae6ecb3073b89f8cc444b96e10ed590593827872ac32b9e7df8d146bd.webp",
     "name": "Lingote de Mithril",
     "flavorText": null,
     "rarity": "rare",
@@ -741,7 +741,7 @@
   },
   {
     "id": "123-123-123.lingote-de-ouro",
-    "artAssetId": null,
+    "artAssetId": "db5e2e8a5658ebf0a46db6213a62862689111713d7be682279451924af7b1bfd.webp",
     "name": "Lingote de Ouro",
     "flavorText": null,
     "rarity": "rare",
@@ -761,7 +761,7 @@
   },
   {
     "id": "123-123-123.lingote-de-prata",
-    "artAssetId": null,
+    "artAssetId": "3e7a22f971490c8225e041d675c103c28014c440fe84d13a2b1511f6e619311f.webp",
     "name": "Lingote de Prata",
     "flavorText": null,
     "rarity": "uncommon",
@@ -781,7 +781,7 @@
   },
   {
     "id": "123-123-123.lona-encerada",
-    "artAssetId": null,
+    "artAssetId": "7ced11ac7f23dc50924bfa9eaa741bfbe7bc0a45e649dd8ce938e856c2d0c384.webp",
     "name": "Lona Encerada",
     "flavorText": null,
     "rarity": "common",
@@ -801,7 +801,7 @@
   },
   {
     "id": "123-123-123.madeira-de-freixo",
-    "artAssetId": null,
+    "artAssetId": "fa5151da54c354cc383bed5f36f0d0df42e5c92bfe89e427338b65317e3c2c5f.webp",
     "name": "Madeira de Freixo",
     "flavorText": null,
     "rarity": "common",
@@ -821,7 +821,7 @@
   },
   {
     "id": "123-123-123.madeira-de-teixo",
-    "artAssetId": null,
+    "artAssetId": "80db2c001ef991df5fc4439dc54d40bb10fda26358acb039876dd3659ed150e0.webp",
     "name": "Madeira de Teixo",
     "flavorText": null,
     "rarity": "uncommon",
@@ -841,7 +841,7 @@
   },
   {
     "id": "123-123-123.madeira-nobre",
-    "artAssetId": null,
+    "artAssetId": "0d7c3657a764ed30e6181bc4d2495c3369fd0bf06a73e0eb522dd7ad306a48a6.webp",
     "name": "Madeira Nobre",
     "flavorText": null,
     "rarity": "uncommon",
@@ -861,7 +861,7 @@
   },
   {
     "id": "123-123-123.madeira-petrificada",
-    "artAssetId": null,
+    "artAssetId": "3a96071a10655811558d0950d9b8d8f94356fa6ebff200d05ad012ee25c5aac8.webp",
     "name": "Madeira Petrificada",
     "flavorText": null,
     "rarity": "rare",
@@ -881,7 +881,7 @@
   },
   {
     "id": "123-123-123.madeira-reforcada",
-    "artAssetId": null,
+    "artAssetId": "eb3ac938fa46bfa71ac9b849b32918e6dc34a503c3227ad8d1cd037762c778c1.webp",
     "name": "Madeira Reforçada",
     "flavorText": null,
     "rarity": "uncommon",
@@ -901,7 +901,7 @@
   },
   {
     "id": "123-123-123.madeira-viva",
-    "artAssetId": null,
+    "artAssetId": "5c376700249fc216e6add7aebbb108fa8207618fbeb4dfdf0eb29fd33655ddff.webp",
     "name": "Madeira Viva",
     "flavorText": null,
     "rarity": "epic",
@@ -921,7 +921,7 @@
   },
   {
     "id": "123-123-123.minerio-de-ferro",
-    "artAssetId": null,
+    "artAssetId": "a580bfda654ff10c0559dd9926de04c95652093bc6a08f0fa1930372b0992e91.webp",
     "name": "Minério de Ferro",
     "flavorText": null,
     "rarity": "common",
@@ -941,7 +941,7 @@
   },
   {
     "id": "123-123-123.mola-de-aco",
-    "artAssetId": null,
+    "artAssetId": "06616efd49cff9beff4cc0177b10e523f928a1dc070f7c11ce73bed830aef42c.webp",
     "name": "Mola de Aço",
     "flavorText": null,
     "rarity": "uncommon",
@@ -961,7 +961,7 @@
   },
   {
     "id": "123-123-123.musgo-brilhante",
-    "artAssetId": null,
+    "artAssetId": "08f2479a6be5cbd9a2c2195d7732cee218d3d10afc41096f5296d119fd33ebbf.webp",
     "name": "Musgo Brilhante",
     "flavorText": null,
     "rarity": "uncommon",
@@ -981,7 +981,7 @@
   },
   {
     "id": "123-123-123.nucleo-criogenico",
-    "artAssetId": null,
+    "artAssetId": "30e99dda728635f690330d5d73ff1d7a6583100190dfcc1faaa92486d2353cd7.webp",
     "name": "Núcleo Criogênico",
     "flavorText": null,
     "rarity": "epic",
@@ -1001,7 +1001,7 @@
   },
   {
     "id": "123-123-123.nucleo-de-magma",
-    "artAssetId": null,
+    "artAssetId": "883ea3d4308ac0570da5a18e846cd6f4be505b5857125a171a1533777e5e99d5.webp",
     "name": "Núcleo de Magma",
     "flavorText": null,
     "rarity": "epic",
@@ -1021,7 +1021,7 @@
   },
   {
     "id": "123-123-123.nucleo-de-terra",
-    "artAssetId": null,
+    "artAssetId": "c912869e9fde7ae9925a59c5c3aeecf9ac7cfbfabc827884f71b57f37c6cf582.webp",
     "name": "Núcleo de Terra",
     "flavorText": null,
     "rarity": "epic",
@@ -1041,7 +1041,7 @@
   },
   {
     "id": "123-123-123.osso-antigo",
-    "artAssetId": null,
+    "artAssetId": "a5158b784b9e54326f69b9fdbea2c96bc80ab7956f9122f5227e670e70927476.webp",
     "name": "Osso Antigo",
     "flavorText": null,
     "rarity": "uncommon",
@@ -1061,7 +1061,7 @@
   },
   {
     "id": "123-123-123.palha-encantada",
-    "artAssetId": null,
+    "artAssetId": "944267bd4133aad52241d666ee22591bfa93a49a3176cf3c25f8bc54d9498ca3.webp",
     "name": "Palha Encantada",
     "flavorText": null,
     "rarity": "rare",
@@ -1081,7 +1081,7 @@
   },
   {
     "id": "123-123-123.papelao-reforcado",
-    "artAssetId": null,
+    "artAssetId": "1747459337802ecf5e271e2438943b22f788cec3090058f1f2e9468c0364dc5f.webp",
     "name": "Papelão Reforçado",
     "flavorText": null,
     "rarity": "common",
@@ -1101,7 +1101,7 @@
   },
   {
     "id": "123-123-123.pedra-de-sal",
-    "artAssetId": null,
+    "artAssetId": "ceaf462f7bdfa210e7e28ae462897cfd4daeef4f2b6ce6466e9b0246df942a4d.webp",
     "name": "Pedra de Sal",
     "flavorText": null,
     "rarity": "common",
@@ -1121,7 +1121,7 @@
   },
   {
     "id": "123-123-123.pele-de-lobo",
-    "artAssetId": null,
+    "artAssetId": "0a39575b548da92eff6a298beac608c0b3f9fa7c159c57b3a907d87af87e67b5.webp",
     "name": "Pele de Lobo",
     "flavorText": null,
     "rarity": "uncommon",
@@ -1141,7 +1141,7 @@
   },
   {
     "id": "123-123-123.pena-chamuscada",
-    "artAssetId": null,
+    "artAssetId": "a2129c71cfa06081fa505cd8f0ef71ea19078fe359a1409a7bfac995f941fc56.webp",
     "name": "Pena Chamuscada",
     "flavorText": null,
     "rarity": "uncommon",
@@ -1181,7 +1181,7 @@
   },
   {
     "id": "123-123-123.pergaminho-antigo",
-    "artAssetId": null,
+    "artAssetId": "3dd2a9c981cb15f2b46198a5b564c3eec9bdf3c432b0390d26df8613cf8e4214.webp",
     "name": "Pergaminho Antigo",
     "flavorText": null,
     "rarity": "uncommon",
@@ -1201,7 +1201,7 @@
   },
   {
     "id": "123-123-123.pistao-de-ferro",
-    "artAssetId": null,
+    "artAssetId": "4108bd4a23bf5affb5b4ec12c32af85cb42a149de4f7094cfa32d85df28c21ca.webp",
     "name": "Pistão de Ferro",
     "flavorText": null,
     "rarity": "uncommon",
@@ -1221,7 +1221,7 @@
   },
   {
     "id": "123-123-123.placa-de-circuito",
-    "artAssetId": null,
+    "artAssetId": "dc3d551be9f69bced57eee2e56ae72793dc9df5abb6b8355c8a6fbf266779901.webp",
     "name": "Placa de Circuito",
     "flavorText": null,
     "rarity": "rare",
@@ -1241,7 +1241,7 @@
   },
   {
     "id": "123-123-123.pluma-ignea",
-    "artAssetId": null,
+    "artAssetId": "9ad2d34e8aeb1e6e853bc38ee5045814bf5a09465cb466130a88088c5e68386d.webp",
     "name": "Pluma Ígnea",
     "flavorText": null,
     "rarity": "epic",
@@ -1261,7 +1261,7 @@
   },
   {
     "id": "123-123-123.po-arcano",
-    "artAssetId": null,
+    "artAssetId": "54795f88bbe68c065246c0326d17986aee695bca378afb0ab024520f6d7c3b38.webp",
     "name": "Pó Arcano",
     "flavorText": null,
     "rarity": "uncommon",
@@ -1281,7 +1281,7 @@
   },
   {
     "id": "123-123-123.polvora-prismatica",
-    "artAssetId": null,
+    "artAssetId": "f86fde689ffcced9a88d8893e9a5d411d504d338a6fb2f5d89273f7a63f69f45.webp",
     "name": "Pólvora Prismática",
     "flavorText": null,
     "rarity": "rare",
@@ -1301,7 +1301,7 @@
   },
   {
     "id": "123-123-123.prego-de-ferro",
-    "artAssetId": null,
+    "artAssetId": "a48a43e2dabecac6728d6ee1d14ec9ef9405ba5e84627d9dd75261921ff66a49.webp",
     "name": "Prego de Ferro",
     "flavorText": null,
     "rarity": "common",
@@ -1321,7 +1321,7 @@
   },
   {
     "id": "123-123-123.presa-afiada",
-    "artAssetId": null,
+    "artAssetId": "fcc86510da910bc05075a080e43814a31e6156a6ead857c205c29c2797dc2728.webp",
     "name": "Presa Afiada",
     "flavorText": null,
     "rarity": "uncommon",
@@ -1341,7 +1341,7 @@
   },
   {
     "id": "123-123-123.remendo-de-borracha",
-    "artAssetId": null,
+    "artAssetId": "203b3cc390955b16bdf4ed5a30a89eff5f88aa0a354369aed704de9a407e626f.webp",
     "name": "Remendo de Borracha",
     "flavorText": null,
     "rarity": "common",
@@ -1361,7 +1361,7 @@
   },
   {
     "id": "123-123-123.retalho-de-algodao",
-    "artAssetId": null,
+    "artAssetId": "7e86fb48ea6499e137bb183ad0ec83a7f26e19513082695ecea66166fd2bf782.webp",
     "name": "Retalho de Algodão",
     "flavorText": null,
     "rarity": "common",
@@ -1381,7 +1381,7 @@
   },
   {
     "id": "123-123-123.roda-de-queijo-curado",
-    "artAssetId": null,
+    "artAssetId": "7a3ebeef08fdde14119d3aa887181c44ba9a8c03cf29ac0789c6b1c573640bed.webp",
     "name": "Roda de Queijo Curado",
     "flavorText": null,
     "rarity": "uncommon",
@@ -1401,7 +1401,7 @@
   },
   {
     "id": "123-123-123.rolo-de-la-grossa",
-    "artAssetId": null,
+    "artAssetId": "94c7354bb7f391f9bf5cb71d4959b3d58a6e1db330f2b62a5b3641c628c37e90.webp",
     "name": "Rolo de Lã Grossa",
     "flavorText": null,
     "rarity": "common",
@@ -1421,7 +1421,7 @@
   },
   {
     "id": "123-123-123.rolo-de-linho",
-    "artAssetId": null,
+    "artAssetId": "83743c6a7557e5230d51604d55fd8df40249234121718e8831344f82cd3954bb.webp",
     "name": "Rolo de Linho",
     "flavorText": null,
     "rarity": "common",
@@ -1441,7 +1441,7 @@
   },
   {
     "id": "123-123-123.rubi-solar",
-    "artAssetId": null,
+    "artAssetId": "c9978f4166d2ad1be18b60999f1cf830393fd0cc3667e1d8ce82e46e8d5bdd6a.webp",
     "name": "Rubi Solar",
     "flavorText": null,
     "rarity": "epic",
@@ -1461,7 +1461,7 @@
   },
   {
     "id": "123-123-123.seda-polar",
-    "artAssetId": null,
+    "artAssetId": "c43375cd69e54ee152fd1977137681ddae5d2df17d443258d671d57338886be5.webp",
     "name": "Seda Polar",
     "flavorText": null,
     "rarity": "epic",
@@ -1481,7 +1481,7 @@
   },
   {
     "id": "123-123-123.seiva-toxica",
-    "artAssetId": null,
+    "artAssetId": "efb39198bfa01f681591e9ad975b0d216e88bb9ef7247448a4fdfed29c5f25a3.webp",
     "name": "Seiva Tóxica",
     "flavorText": null,
     "rarity": "uncommon",
@@ -1501,7 +1501,7 @@
   },
   {
     "id": "123-123-123.semente-estelar",
-    "artAssetId": null,
+    "artAssetId": "d02683d43603096b90798ef0a909dd938b75c989ef85e29282ef2d99913f3e8a.webp",
     "name": "Semente Estelar",
     "flavorText": null,
     "rarity": "epic",
@@ -1521,7 +1521,7 @@
   },
   {
     "id": "123-123-123.sucata-plastica",
-    "artAssetId": null,
+    "artAssetId": "5ec6d6eb05687b94c47ef11495aa08cefe9731fff8d08d043a8f8c1b1412c80f.webp",
     "name": "Sucata Plástica",
     "flavorText": null,
     "rarity": "common",
@@ -1541,7 +1541,7 @@
   },
   {
     "id": "123-123-123.tabua-de-carvalho",
-    "artAssetId": null,
+    "artAssetId": "405e67e2e39f1a95086bafc5bcec7cca854dd44d231740ef6fb30944c340da6b.webp",
     "name": "Tábua de Carvalho",
     "flavorText": null,
     "rarity": "common",
@@ -1561,7 +1561,7 @@
   },
   {
     "id": "123-123-123.tabua-de-pinho",
-    "artAssetId": null,
+    "artAssetId": "5d8507c74f9aea9dbf5803877844f053f66bde0d854b40525aa2bc282069ea67.webp",
     "name": "Tábua de Pinho",
     "flavorText": null,
     "rarity": "common",
@@ -1581,7 +1581,7 @@
   },
   {
     "id": "123-123-123.tabua-podre",
-    "artAssetId": null,
+    "artAssetId": "c6d1fb1c4bffd6ec71419ac7e7817afe27e812761f3057911a62d749d4ff31d0.webp",
     "name": "Tábua Podre",
     "flavorText": null,
     "rarity": "common",
@@ -1601,7 +1601,7 @@
   },
   {
     "id": "123-123-123.tecido-astral",
-    "artAssetId": null,
+    "artAssetId": "8b7686d5d712206058f4ccf802a9784ffabbd12cff61252600e877bd944b2bf4.webp",
     "name": "Tecido Astral",
     "flavorText": null,
     "rarity": "epic",
@@ -1621,7 +1621,7 @@
   },
   {
     "id": "123-123-123.tecido-ignifugo",
-    "artAssetId": null,
+    "artAssetId": "5eda5da970fc73850bd642ef3cdb69d040757d14efbfbdd10baf7c8e3c5232fa.webp",
     "name": "Tecido Ignífugo",
     "flavorText": null,
     "rarity": "rare",
@@ -1641,7 +1641,7 @@
   },
   {
     "id": "123-123-123.tecido-impermeavel",
-    "artAssetId": null,
+    "artAssetId": "2849a336ebf48700874b6ae812a01c0f3dcc17a89e6d502c4b33f2b680f87dda.webp",
     "name": "Tecido Impermeável",
     "flavorText": null,
     "rarity": "uncommon",
@@ -1661,7 +1661,7 @@
   },
   {
     "id": "123-123-123.tira-de-borracha",
-    "artAssetId": null,
+    "artAssetId": "845abc281fc5f1c3dc0b2ad89c2cc3b076fab23720ab8af7177c68980311af72.webp",
     "name": "Tira de Borracha",
     "flavorText": null,
     "rarity": "common",
@@ -1681,7 +1681,7 @@
   },
   {
     "id": "123-123-123.tubo-de-latao",
-    "artAssetId": null,
+    "artAssetId": "5dcab088680b630f2426244940cdc0d32651ee028bf49af4fc42b4bcb4ef4992.webp",
     "name": "Tubo de Latão",
     "flavorText": null,
     "rarity": "uncommon",
@@ -1701,7 +1701,7 @@
   },
   {
     "id": "123-123-123.ventosa",
-    "artAssetId": null,
+    "artAssetId": "1870ff64a5f421d71b1c415c73567a9cceb985c62e711d59f87186b4e3602ca5.webp",
     "name": "Ventosa",
     "flavorText": null,
     "rarity": "common",
@@ -1721,7 +1721,7 @@
   },
   {
     "id": "123-123-123.vidro-reforcado",
-    "artAssetId": null,
+    "artAssetId": "4b911038e2895c645970c70c43538d98251f7b05adbee3e878f822b84c32bc51.webp",
     "name": "Vidro Reforçado",
     "flavorText": null,
     "rarity": "uncommon",

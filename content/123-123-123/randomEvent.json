@@ -1,0 +1,2939 @@
+[
+  {
+    "id": "123-123-123.altar-do-desentupidor-sagrado",
+    "title": "Altar do Desentupidor Sagrado",
+    "flavorText": "Sobre um pedestal de mármore iluminado por vitrais, repousa uma relíquia de borracha e madeira.",
+    "requirements": [
+      {
+        "id": "reverencia",
+        "text": "Pague 1 Espírito + 1 Sabedoria.",
+        "kind": "attributes",
+        "specific": {
+          "spirit": 1,
+          "wisdom": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Cabo de Vassoura, 1 Ventosa e remova seus debuffs.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.cabo-de-vassoura",
+          "copies": 1
+        },
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.ventosa",
+          "copies": 1
+        },
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Remova seus debuffs.",
+            "activation": [
+              {
+                "kind": "removeDebuffs",
+                "target": "self"
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 4 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 4 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.ampulheta-enterrada-na-duna",
+    "title": "Ampulheta Enterrada na Duna",
+    "flavorText": "Sob a areia escaldante, um relógio de vidro soprado guarda areia que sobe ao contrário.",
+    "requirements": [
+      {
+        "id": "desenterrar",
+        "text": "Pague 1 Sabedoria + 1 Sorte.",
+        "kind": "attributes",
+        "specific": {
+          "wisdom": 1,
+          "luck": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Vidro Reforçado e ganhe +3 de Celeridade durante 2 rodadas.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.vidro-reforcado",
+          "copies": 1
+        },
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Ganhe +3 de Celeridade durante 2 rodadas.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "celerity",
+                    "amount": 3
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forRounds",
+              "rounds": 2
+            },
+            "mark": "buff"
+          }
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 5 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 5 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 5
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 12,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.armadilha-de-caca-enferrujada",
+    "artAssetId": "7d5d440ee080ecb9d83af7ea82d57666df98a1178a567cc3310360c3c0730aeb.jpg",
+    "title": "Armadilha de Caça Enferrujada",
+    "flavorText": "Mandíbulas de ferro ocultas sob folhas secas estalam a um palmo da sua bota.",
+    "requirements": [
+      {
+        "id": "desarmar",
+        "text": "Pague 1 Destreza + 1 Sorte.",
+        "kind": "attributes",
+        "specific": {
+          "dexterity": 1,
+          "luck": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Aro Enferrujado e 1 Pele de Lobo.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.aro-enferrujado",
+          "copies": 1
+        },
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.pele-de-lobo",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 6 de vida e ganhe -2 de Celeridade durante 2 rodadas.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 6 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 6
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        },
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Ganhe -2 de Celeridade durante 2 rodadas.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "celerity",
+                    "amount": -2
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forRounds",
+              "rounds": 2
+            },
+            "mark": "debuff"
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 12,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.arsenal-da-muralha-esquecida",
+    "title": "Arsenal da Muralha Esquecida",
+    "flavorText": "Atrás de uma grade emperrada repousam lingotes de aço marcados com o brasão da guarda.",
+    "requirements": [
+      {
+        "id": "forcar-grade",
+        "text": "Pague 2 Força.",
+        "kind": "attributes",
+        "specific": {
+          "strength": 2
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Barra de Aço e 1 Madeira Reforçada.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.barra-de-aco",
+          "copies": 1
+        },
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.madeira-reforcada",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 4 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 4 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 11,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.avalanche-de-pedras-soltas",
+    "title": "Avalanche de Pedras Soltas",
+    "flavorText": "O eco de um passo desprende blocos angulares que rolam pela encosta estreita.",
+    "requirements": [
+      {
+        "id": "esquiva-pedras",
+        "text": "Pague 1 Destreza + 1 Força.",
+        "kind": "attributes",
+        "specific": {
+          "dexterity": 1,
+          "strength": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Evita a coisa ruim e compre 1 recompensa da zona.",
+      "steps": [
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 6 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 6 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 6
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 11,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.balsa-de-tabuas-podres",
+    "title": "Balsa de Tábuas Podres",
+    "flavorText": "Uma jangada improvisada com tábuas furadas e aros enferrujados oferece travessia duvidosa.",
+    "requirements": [
+      {
+        "id": "conduzir-balsa",
+        "text": "Pague 1 Destreza + 1 Inteligência.",
+        "kind": "attributes",
+        "specific": {
+          "dexterity": 1,
+          "intelligence": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Ganhe +3 de Celeridade até o fim da vez e receba 1 Tábua Podre.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Ganhe +3 de Celeridade até o fim da vez.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "celerity",
+                    "amount": 3
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "untilEndOfTurn"
+            },
+            "mark": "buff"
+          }
+        },
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.tabua-podre",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 4 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 4 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.banco-de-camaroes-na-mare-baixa",
+    "title": "Banco de Camarões na Maré Baixa",
+    "flavorText": "Na poça entre as pedras, camarões rosados parecem organizar uma assembleia séria.",
+    "requirements": [
+      {
+        "id": "pescar-camarao",
+        "text": "Pague 1 Destreza + 1 Sorte.",
+        "kind": "attributes",
+        "specific": {
+          "dexterity": 1,
+          "luck": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Camarão Fresco e 1 Pedra de Sal.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.camarao-fresco",
+          "copies": 1
+        },
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.pedra-de-sal",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 3 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 3 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 3
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.beco-dos-sussurros-trocados",
+    "artAssetId": "1e0304c244aa3d0aba5c60cb28d7b033a9040c12db63df09f19f2beb7895b830.jpg",
+    "title": "Beco dos Sussurros Trocados",
+    "flavorText": "Sombras sem dono oferecem segredos da cidade em troca de uma lembrança fresca.",
+    "requirements": [
+      {
+        "id": "mente-firme",
+        "text": "Pague 1 Sabedoria + 1 Sanidade.",
+        "kind": "attributes",
+        "specific": {
+          "wisdom": 1,
+          "sanity": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Compre 2 cartas do deck de atributos e ganhe +3 de Esquiva até o fim da próxima rodada.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Compre 2 cartas do deck de atributos.",
+            "activation": [
+              {
+                "kind": "drawCards",
+                "count": 2
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        },
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Ganhe +3 de Esquiva até o fim da próxima rodada.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "evasion",
+                    "amount": 3
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forRounds",
+              "rounds": 1
+            },
+            "mark": "buff"
+          }
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 4 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 4 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 12,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.boia-de-flamingo-a-deriva",
+    "title": "Boia de Flamingo à Deriva",
+    "flavorText": "Uma boia rosa-choque em forma de flamingo flutua solenemente no meio do lago silencioso.",
+    "requirements": [
+      {
+        "id": "resgatar-boia",
+        "text": "Pague 1 Sorte + 1 Destreza.",
+        "kind": "attributes",
+        "specific": {
+          "luck": 1,
+          "dexterity": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Remendo de Borracha e 1 Sucata Plástica.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.remendo-de-borracha",
+          "copies": 1
+        },
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.sucata-plastica",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 3 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 3 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 3
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.caldeira-de-pressao-critica",
+    "title": "Caldeira de Pressão Crítica",
+    "flavorText": "O ponteiro do manômetro treme no vermelho enquanto rebites saltam das chapas quentes.",
+    "requirements": [
+      {
+        "id": "aliviar-valvula",
+        "text": "Pague 1 Inteligência + 1 Resistência.",
+        "kind": "attributes",
+        "specific": {
+          "intelligence": 1,
+          "endurance": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Lingote de Ferro e ganhe 6 de ouro.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.lingote-de-ferro",
+          "copies": 1
+        },
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Ganhe 6 de ouro.",
+            "activation": [
+              {
+                "kind": "gainGold",
+                "amount": 6
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 7 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 7 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 7
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 13,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.caravana-do-batedor-sedento",
+    "title": "Caravana do Batedor Sedento",
+    "flavorText": "Um mercador das dunas troca tecidos leves e couro curtido por água ou moedas.",
+    "requirements": [
+      {
+        "id": "barganhar-duna",
+        "text": "Pague 1 Carisma + 1 qualquer.",
+        "kind": "attributes",
+        "specific": {
+          "charisma": 1
+        },
+        "any": 1
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Couro Fino e 1 Rolo de Linho.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.couro-fino",
+          "copies": 1
+        },
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.rolo-de-linho",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 4 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 4 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.cascata-do-veu-prateado",
+    "title": "Cascata do Véu Prateado",
+    "flavorText": "Atrás da cortina d'água gelada esconde-se um altar onde repousam fios metálicos reluzentes.",
+    "requirements": [
+      {
+        "id": "atravessar-veu",
+        "text": "Pague 1 Espírito + 1 Resistência.",
+        "kind": "attributes",
+        "specific": {
+          "spirit": 1,
+          "endurance": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Fio de Prata e cure 5 de vida.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.fio-de-prata",
+          "copies": 1
+        },
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Cure 5 de vida.",
+            "activation": [
+              {
+                "kind": "heal",
+                "amount": 5
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 5 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 5 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 5
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 11,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.catapulta-de-aves-improvisada",
+    "title": "Catapulta de Aves Improvisada",
+    "flavorText": "Engenheiros da guarnição testam um lançador de molas que dispara galinhas de pano em chamas.",
+    "requirements": [
+      {
+        "id": "calibrar-mola",
+        "text": "Pague 1 Inteligência + 1 Sorte.",
+        "kind": "attributes",
+        "specific": {
+          "intelligence": 1,
+          "luck": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Mola de Aço e 1 Pena Chamuscada.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.mola-de-aco",
+          "copies": 1
+        },
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.pena-chamuscada",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 5 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 5 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 5
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.cinzas-do-sudario-antigo",
+    "title": "Cinzas do Sudário Antigo",
+    "flavorText": "Um manto carbonizado intacto repousa sobre pedras fumegantes sem jamais pegar fogo.",
+    "requirements": [
+      {
+        "id": "recuperar-manto",
+        "text": "Pague 1 Espírito + 1 Sabedoria.",
+        "kind": "attributes",
+        "specific": {
+          "spirit": 1,
+          "wisdom": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Tecido Ignífugo.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.tecido-ignifugo",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 6 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 6 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 6
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 12,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.clareira-do-musgo-fosforescente",
+    "artAssetId": "e977df520b3b653b3a803b59237f17b1ae5ddfaf6ccae01624b454a57824710c.jpg",
+    "title": "Clareira do Musgo Fosforescente",
+    "flavorText": "Esporos azulados flutuam sobre raízes cobertas de musgo que pulsa como um coração lento.",
+    "requirements": [
+      {
+        "id": "coleta-musgo",
+        "text": "Pague 1 Sanidade + 1 Inteligência.",
+        "kind": "attributes",
+        "specific": {
+          "sanity": 1,
+          "intelligence": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Musgo Brilhante e restaure 4 de Vigor.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.musgo-brilhante",
+          "copies": 1
+        },
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Restaure 4 de Vigor.",
+            "activation": [
+              {
+                "kind": "restoreVigor",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 4 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 4 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 11,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.colheita-de-algodao-tardio",
+    "artAssetId": "263f4bd7e81fc6a980bb24639d977874ec07c99911ae449c0e6d963f5272eee3.jpg",
+    "title": "Colheita de Algodão Tardio",
+    "flavorText": "Um lavrador idoso oferece metade dos fardos se você ajudar a recolher antes da chuva.",
+    "requirements": [
+      {
+        "id": "colheita",
+        "text": "Pague 1 Resistência + 1 qualquer.",
+        "kind": "attributes",
+        "specific": {
+          "endurance": 1
+        },
+        "any": 1
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Algodão Macio e 1 Retalho de Algodão.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.algodao-macio",
+          "copies": 1
+        },
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.retalho-de-algodao",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 3 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 3 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 3
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.concurso-de-queijo-curado",
+    "artAssetId": "0b466e32413d140e9e0d2c022e2f97a397f471e832a4dc371d7c1e1a6c2ea729.jpg",
+    "title": "Concurso de Queijo Curado",
+    "flavorText": "Aldeões disputam quem aguenta o aroma de uma roda de queijo petrificada há séculos.",
+    "requirements": [
+      {
+        "id": "resistencia",
+        "text": "Pague 1 Resistência + 1 qualquer.",
+        "kind": "attributes",
+        "specific": {
+          "endurance": 1
+        },
+        "any": 1
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Roda de Queijo Curado.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.roda-de-queijo-curado",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 4 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 4 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.confessionario-das-mascaras-frias",
+    "title": "Confessionário das Máscaras Frias",
+    "flavorText": "Uma voz detrás da grade de pedra pede que você abandone um segredo para seguir em paz.",
+    "requirements": [
+      {
+        "kind": "discardFromHand",
+        "requirements": [
+          {
+            "attribute": "any",
+            "count": 2
+          }
+        ],
+        "excludeAttributes": [],
+        "constraint": "none",
+        "random": false,
+        "id": "descarte",
+        "text": "Descarte 2 cartas quaisquer da mão."
+      }
+    ],
+    "goodOutcome": {
+      "text": "Cure 8 de vida e ganhe +3 de Reflexão durante 2 rodadas.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Cure 8 de vida.",
+            "activation": [
+              {
+                "kind": "heal",
+                "amount": 8
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        },
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Ganhe +3 de Reflexão durante 2 rodadas.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "reflection",
+                    "amount": 3
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forRounds",
+              "rounds": 2
+            },
+            "mark": "buff"
+          }
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 6 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 6 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 6
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 12,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.corrente-de-ar-gelido",
+    "title": "Corrente de Ar Gélido",
+    "flavorText": "Um sopro congelante sobe de uma fenda sem fundo, cobrindo o chão de geada azul.",
+    "requirements": [
+      {
+        "id": "suportar-frio",
+        "text": "Pague 1 Resistência + 1 Espírito.",
+        "kind": "attributes",
+        "specific": {
+          "endurance": 1,
+          "spirit": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Ganhe +4 de Defesa até sair desta zona e compre 1 recompensa da zona.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Ganhe +4 de Defesa até sair desta zona.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "defense",
+                    "amount": 4
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "untilLeaveZone"
+            },
+            "mark": "buff"
+          }
+        },
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 5 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 5 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 5
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 11,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.espantalho-de-palha-arcana",
+    "artAssetId": "920cba32eb08326fcc21bf71562d3a1c953efee9dd4c50ca2fe5e59a03353a8e.jpg",
+    "title": "Espantalho de Palha Arcana",
+    "flavorText": "No meio da lavoura abandonada, um espantalho gira a cabeça e sussurra enigmas de colheita.",
+    "requirements": [
+      {
+        "id": "enigma",
+        "text": "Pague 1 Inteligência + 1 Espírito.",
+        "kind": "attributes",
+        "specific": {
+          "intelligence": 1,
+          "spirit": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Palha Encantada.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.palha-encantada",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 4 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 4 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.espelho-dagua-hipnotico",
+    "title": "Espelho d'Água Hipnótico",
+    "flavorText": "A superfície imóvel do lago mostra uma versão sua que não imita seus movimentos.",
+    "requirements": [
+      {
+        "id": "foco-espelho",
+        "text": "Pague 1 Sanidade + 1 Espírito.",
+        "kind": "attributes",
+        "specific": {
+          "sanity": 1,
+          "spirit": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Vidro Reforçado e ganhe +3 de Precisão durante 2 rodadas.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.vidro-reforcado",
+          "copies": 1
+        },
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Ganhe +3 de Precisão durante 2 rodadas.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "accuracy",
+                    "amount": 3
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forRounds",
+              "rounds": 2
+            },
+            "mark": "buff"
+          }
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 5 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 5 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 5
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 12,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.extracao-de-seiva-venenosa",
+    "artAssetId": "b3924a0587d800bda9a8faf1fe1e44cc2abd55d7cc2af9bcba5b0813655f99a9.jpg",
+    "title": "Extração de Seiva Venenosa",
+    "flavorText": "Árvores retorcidas vertem uma resina esmeralda espessa que corrói a casca e ferve na lama.",
+    "requirements": [
+      {
+        "id": "extracao",
+        "text": "Pague 1 Inteligência + 1 Destreza.",
+        "kind": "attributes",
+        "specific": {
+          "intelligence": 1,
+          "dexterity": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Seiva Tóxica.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.seiva-toxica",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 6 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 6 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 6
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 12,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.fiscal-do-cone-sagrado",
+    "artAssetId": "7be86946cc715691ec4b1cbb59c297b1e31a47fb30b545d882b02afef3521c8f.jpg",
+    "title": "Fiscal do Cone Sagrado",
+    "flavorText": "Um guarda de capacete laranja bloqueia a viela exigindo licença para transitar com equipamento suspeito.",
+    "requirements": [
+      {
+        "id": "labia",
+        "text": "Pague 1 Carisma + 1 qualquer.",
+        "kind": "attributes",
+        "specific": {
+          "charisma": 1
+        },
+        "any": 1
+      }
+    ],
+    "goodOutcome": {
+      "text": "Compre 1 recompensa da zona.",
+      "steps": [
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 4 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 4 de ouro.",
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.fissura-de-obsidiana-viva",
+    "title": "Fissura de Obsidiana Viva",
+    "flavorText": "Magma resfriado formou lâminas negras afiadas como vidro nas bordas da cratera.",
+    "requirements": [
+      {
+        "id": "extrair-obsidiana",
+        "text": "Pague 1 Força + 1 Resistência + 1 Destreza.",
+        "kind": "attributes",
+        "specific": {
+          "strength": 1,
+          "endurance": 1,
+          "dexterity": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Fragmento de Obsidiana.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.fragmento-de-obsidiana",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 7 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 7 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 7
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 13,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.fogo-fatuo-do-brejo",
+    "artAssetId": "cbc4925e4a6e5de6f2151b65a34e603f43cdebe7a624be98a2b18b439e0769aa.jpg",
+    "title": "Fogo-Fátuo do Brejo",
+    "flavorText": "Luzes pálidas dançam sobre o atoleiro conduzindo viajantes até restos afundados.",
+    "requirements": [
+      {
+        "id": "resistir-luz",
+        "text": "Pague 1 Sanidade + 1 Sabedoria.",
+        "kind": "attributes",
+        "specific": {
+          "sanity": 1,
+          "wisdom": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Ectoplasma.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.ectoplasma",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 5 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 5 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 5
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 13,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.galinheiro-em-fuga",
+    "artAssetId": "ac801a565eba39017ff0d65aa0ba0c1fdca7be42d326cd5cb8d7763617fb7707.jpg",
+    "title": "Galinheiro em Fuga",
+    "flavorText": "Aves enfurecidas com penas chamuscadas escaparam do cercado e espalham faíscas pelo milharal.",
+    "requirements": [
+      {
+        "id": "captura",
+        "text": "Pague 2 Destreza.",
+        "kind": "attributes",
+        "specific": {
+          "dexterity": 2
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Pena Chamuscada e 1 Rolo de Linho.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.pena-chamuscada",
+          "copies": 1
+        },
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.rolo-de-linho",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 5 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 5 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 5
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.geiser-de-vapor-sulfuroso",
+    "title": "Gêiser de Vapor Sulfuroso",
+    "flavorText": "O chão treme e expele jatos escaldantes entre depósitos amarelos de enxofre e carvão.",
+    "requirements": [
+      {
+        "id": "desviar-vapor",
+        "text": "Pague 1 Destreza + 1 Resistência.",
+        "kind": "attributes",
+        "specific": {
+          "dexterity": 1,
+          "endurance": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Carvão Mineral e compre 1 recompensa da zona.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.carvao-mineral",
+          "copies": 1
+        },
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 6 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 6 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 6
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 12,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.geodo-na-galeria-escura",
+    "title": "Geodo na Galeria Escura",
+    "flavorText": "Uma cavidade na rocha úmida reflete a luz em facetas violetas e cristalinas.",
+    "requirements": [
+      {
+        "id": "quebrar-geodo",
+        "text": "Pague 1 Força + 1 Inteligência.",
+        "kind": "attributes",
+        "specific": {
+          "strength": 1,
+          "intelligence": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Gema Bruta e 1 Pedra de Sal.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.gema-bruta",
+          "copies": 1
+        },
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.pedra-de-sal",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 4 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 4 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.inspecao-do-inquisidor-cego",
+    "title": "Inspeção do Inquisidor Cego",
+    "flavorText": "Uma armadura vazia ressoa na guarita e exige prova de retidão antes de abrir o portão.",
+    "requirements": [
+      {
+        "id": "juramento",
+        "text": "Pague 1 Espírito + 1 Carisma.",
+        "kind": "attributes",
+        "specific": {
+          "spirit": 1,
+          "charisma": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Ganhe +4 de Defesa durante 3 rodadas e compre 1 recompensa da zona.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Ganhe +4 de Defesa durante 3 rodadas.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "defense",
+                    "amount": 4
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forRounds",
+              "rounds": 3
+            },
+            "mark": "buff"
+          }
+        },
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 5 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 5 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 5
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 12,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.junco-trancado-da-margem",
+    "title": "Junco Trançado da Margem",
+    "flavorText": "Fibras longas e resistentes crescem na margem rasa, ideais para cordame e costura.",
+    "requirements": [
+      {
+        "id": "colher-junco",
+        "text": "Pague 1 Sabedoria + 1 qualquer.",
+        "kind": "attributes",
+        "specific": {
+          "wisdom": 1
+        },
+        "any": 1
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Corda Encerada e 1 Rolo de Linho.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.corda-encerada",
+          "copies": 1
+        },
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.rolo-de-linho",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 3 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 3 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 3
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.leilao-da-caixa-misteriosa",
+    "artAssetId": "363b9d11b0dee69f1fc11bbe1945d552b393c91d81c0f358e41e2db81b637ac6.jpg",
+    "title": "Leilão da Caixa Misteriosa",
+    "flavorText": "Um mercador apregoa uma caixa de papelão selada com fita prateada que vibra sozinha sobre o caixote.",
+    "requirements": [
+      {
+        "id": "palpite",
+        "text": "Pague 1 Sorte + 1 Inteligência.",
+        "kind": "attributes",
+        "specific": {
+          "luck": 1,
+          "intelligence": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Fita Adesiva e 1 Papelão Reforçado.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.fita-adesiva",
+          "copies": 1
+        },
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.papelao-reforcado",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 4 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 4 de ouro.",
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.linha-de-montagem-emperrada",
+    "artAssetId": null,
+    "title": "Linha de Montagem Emperrada",
+    "flavorText": "Engrenagens e pistões de ferro rangem sob vapor enquanto uma prensa ameaça esmagar peças boas.",
+    "requirements": [
+      {
+        "id": "destravar-prensa",
+        "text": "Pague 1 Inteligência + 1 Destreza.",
+        "kind": "attributes",
+        "specific": {
+          "intelligence": 1,
+          "dexterity": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Pistão de Ferro e 1 Tubo de Latão.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.pistao-de-ferro",
+          "copies": 1
+        },
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.tubo-de-latao",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 6 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 6 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 6
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 12,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.mare-subita-nas-falesias",
+    "title": "Maré Súbita nas Falésias",
+    "flavorText": "Ondas espumantes avançam rápido contra o paredão estreito onde você caminha.",
+    "requirements": [
+      {
+        "id": "escalar-falesia",
+        "text": "Pague 1 Destreza + 1 Resistência.",
+        "kind": "attributes",
+        "specific": {
+          "dexterity": 1,
+          "endurance": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Evita a coisa ruim e ganhe 4 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Ganhe 4 de ouro.",
+            "activation": [
+              {
+                "kind": "gainGold",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 5 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 5 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 5
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 11,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.monolito-de-pedra-antiga",
+    "title": "Monólito de Pedra Antiga",
+    "flavorText": "Um pilar solitário no meio da planície vibra com símbolos indecifráveis ao toque.",
+    "requirements": [
+      {
+        "id": "decifrar-monolito",
+        "text": "Pague 1 Espírito + 1 Inteligência.",
+        "kind": "attributes",
+        "specific": {
+          "spirit": 1,
+          "intelligence": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Pó Arcano e compre 1 carta do deck de atributos.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.po-arcano",
+          "copies": 1
+        },
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Compre 1 carta do deck de atributos.",
+            "activation": [
+              {
+                "kind": "drawCards",
+                "count": 1
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 4 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 4 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 11,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.naufragio-da-lona-salgada",
+    "title": "Naufrágio da Lona Salgada",
+    "flavorText": "O casco partido de um barco encalhado ainda guarda velas enceradas e pregos aproveitáveis.",
+    "requirements": [
+      {
+        "id": "vasculhar-casco",
+        "text": "Pague 1 Força + 1 qualquer.",
+        "kind": "attributes",
+        "specific": {
+          "strength": 1
+        },
+        "any": 1
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Lona Encerada e 1 Prego de Ferro.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.lona-encerada",
+          "copies": 1
+        },
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.prego-de-ferro",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 4 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 4 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.ninho-no-penhasco-ventoso",
+    "title": "Ninho no Penhasco Ventoso",
+    "flavorText": "Entre galhos petrificados no topo da escarpa, brilha uma pena prateada maior que uma espada.",
+    "requirements": [
+      {
+        "id": "escalada",
+        "text": "Pague 1 Destreza + 1 Resistência + 1 Sorte.",
+        "kind": "attributes",
+        "specific": {
+          "dexterity": 1,
+          "endurance": 1,
+          "luck": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Pena de Grifo.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.pena-de-grifo",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 7 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 7 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 7
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 12,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.ossario-do-arauto-esquecido",
+    "title": "Ossário do Arauto Esquecido",
+    "flavorText": "Restos calcificados repousam num nicho subterrâneo guardando um frasco de névoa negra.",
+    "requirements": [
+      {
+        "id": "prece-ossario",
+        "text": "Pague 1 Espírito + 1 Sanidade.",
+        "kind": "attributes",
+        "specific": {
+          "spirit": 1,
+          "sanity": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Osso Antigo e 1 Essência Sombria.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.osso-antigo",
+          "copies": 1
+        },
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.essencia-sombria",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 6 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 6 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 6
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 13,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.pepitas-na-corredeira",
+    "title": "Pepitas na Corredeira",
+    "flavorText": "Um brilho metálico cintila entre os seixos do riacho de correnteza rápida.",
+    "requirements": [
+      {
+        "id": "peneirar",
+        "text": "Pague 1 Sorte + 1 Destreza.",
+        "kind": "attributes",
+        "specific": {
+          "luck": 1,
+          "dexterity": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Ganhe 7 de ouro e receba 1 Lingote de Latão.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Ganhe 7 de ouro.",
+            "activation": [
+              {
+                "kind": "gainGold",
+                "amount": 7
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        },
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.lingote-de-latao",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 4 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 4 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.piquenique-abandonado-na-colina",
+    "title": "Piquenique Abandonado na Colina",
+    "flavorText": "Alguém fugiu às pressas deixando uma toalha quadriculada e provisões intocadas na grama.",
+    "requirements": [
+      {
+        "id": "vasculhar-cesta",
+        "text": "Pague 1 Sorte + 1 qualquer.",
+        "kind": "attributes",
+        "specific": {
+          "luck": 1
+        },
+        "any": 1
+      }
+    ],
+    "goodOutcome": {
+      "text": "Cure 6 de vida e ganhe 4 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Cure 6 de vida.",
+            "activation": [
+              {
+                "kind": "heal",
+                "amount": 6
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        },
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Ganhe 4 de ouro.",
+            "activation": [
+              {
+                "kind": "gainGold",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 4 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 4 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.poco-dos-desejos-entupido",
+    "artAssetId": "72f9a221229502f5462f859825ae045a48cdd906273133b1faf5b7db1390e8a1.jpg",
+    "title": "Poço dos Desejos Entupido",
+    "flavorText": "Ninguém sabe o que trancou o poço da vila, mas um cabo de madeira e uma ventosa repousam na borda.",
+    "requirements": [
+      {
+        "id": "desentupir",
+        "text": "Pague 1 Força + 1 Espírito.",
+        "kind": "attributes",
+        "specific": {
+          "strength": 1,
+          "spirit": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Ganhe 8 de ouro e receba 1 Ventosa.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Ganhe 8 de ouro.",
+            "activation": [
+              {
+                "kind": "gainGold",
+                "amount": 8
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        },
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.ventosa",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 4 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 4 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.rebanho-de-la-grossa",
+    "title": "Rebanho de Lã Grossa",
+    "flavorText": "Ovelhas cúbicas pastam tranquilamente e deixam tufos espessos presos nos arbustos.",
+    "requirements": [
+      {
+        "id": "tosquiar",
+        "text": "Pague 1 Sabedoria + 1 Carisma.",
+        "kind": "attributes",
+        "specific": {
+          "wisdom": 1,
+          "charisma": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Rolo de Lã Grossa e 1 Banha Curada.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.rolo-de-la-grossa",
+          "copies": 1
+        },
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.banha-curada",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 3 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 3 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 3
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.relicario-do-sol-poente",
+    "title": "Relicário do Sol Poente",
+    "flavorText": "O último raio dourado do dia atravessa a cúpula e cristaliza sobre o cálice de pedra.",
+    "requirements": [
+      {
+        "id": "ritual-poente",
+        "text": "Pague 2 Espírito + 1 Sabedoria.",
+        "kind": "attributes",
+        "specific": {
+          "spirit": 2,
+          "wisdom": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Pergaminho Antigo e 1 Lingote de Prata.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.pergaminho-antigo",
+          "copies": 1
+        },
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.lingote-de-prata",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 5 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 5 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 5
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 12,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.santuario-do-sapo-coaxante",
+    "artAssetId": "46c68449d6bcad26d7e1ddfd244b4b3d4cd868debe902c0df38aad6508530288.jpg",
+    "title": "Santuário do Sapo Coaxante",
+    "flavorText": "Um sapo gigante sobre um tronco musgoso só libera a passagem para quem imitar seu coaxar grave.",
+    "requirements": [
+      {
+        "id": "coaxar",
+        "text": "Pague 1 Carisma + 1 Espírito.",
+        "kind": "attributes",
+        "specific": {
+          "charisma": 1,
+          "spirit": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Borracha Verde e 1 Tira de Borracha.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.borracha-verde",
+          "copies": 1
+        },
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.tira-de-borracha",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 4 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 4 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.sucata-da-geladeira-arcana",
+    "title": "Sucata da Geladeira Arcana",
+    "flavorText": "Entre pilhas de chapas esmaltadas e circuitos queimados, uma porta branca ainda solta ar gelado.",
+    "requirements": [
+      {
+        "id": "desmontar-sucata",
+        "text": "Pague 1 Força + 1 Inteligência.",
+        "kind": "attributes",
+        "specific": {
+          "strength": 1,
+          "intelligence": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Chapa Esmaltada e 1 Placa de Circuito.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.chapa-esmaltada",
+          "copies": 1
+        },
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.placa-de-circuito",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 4 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 4 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.tempestade-de-areia-cortante",
+    "title": "Tempestade de Areia Cortante",
+    "flavorText": "Uma parede ocre de vento e grãos engole o horizonte e cega qualquer passo apressado.",
+    "requirements": [
+      {
+        "id": "abrigar-se",
+        "text": "Pague 1 Resistência + 1 Sabedoria.",
+        "kind": "attributes",
+        "specific": {
+          "endurance": 1,
+          "wisdom": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Evita a coisa ruim e compre 1 recompensa da zona.",
+      "steps": [
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 6 de vida e ganhe -3 de Precisão durante 2 rodadas.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 6 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 6
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        },
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Ganhe -3 de Precisão durante 2 rodadas.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "accuracy",
+                    "amount": -3
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forRounds",
+              "rounds": 2
+            },
+            "mark": "debuff"
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 12,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.troca-na-estalagem-torta",
+    "artAssetId": "df11759521e3c1286a80e85d69c4dcea31a54ec68ffc938141f1819e78d0f5a8.jpg",
+    "title": "Troca na Estalagem Torta",
+    "flavorText": "Um viajante encapuzado precisa de suprimentos básicos para seguir viagem antes do anoitecer.",
+    "requirements": [
+      {
+        "id": "negociacao",
+        "text": "Pague 1 Carisma + 1 Sabedoria.",
+        "kind": "attributes",
+        "specific": {
+          "charisma": 1,
+          "wisdom": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Couro Curtido e 1 Corda Encerada.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.couro-curtido",
+          "copies": 1
+        },
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.corda-encerada",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 3 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 3 de ouro.",
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 3
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.tronco-oco-de-teixo",
+    "artAssetId": "caab750dd4775cebff843ddfa8abb979f20edcc8fefcdde5d391f637f8955780.jpg",
+    "title": "Tronco Oco de Teixo",
+    "flavorText": "Uma árvore antiga partida por um raio expõe seu cerne escuro e flexível.",
+    "requirements": [
+      {
+        "id": "corte",
+        "text": "Pague 1 Força + 1 Sabedoria.",
+        "kind": "attributes",
+        "specific": {
+          "strength": 1,
+          "wisdom": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Madeira de Teixo e 1 Madeira de Freixo.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.madeira-de-teixo",
+          "copies": 1
+        },
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.madeira-de-freixo",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 4 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 4 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.veio-de-ferro-exposto",
+    "title": "Veio de Ferro Exposto",
+    "flavorText": "Um deslizamento recente revelou um filão escuro de metal encravado no paredão de pedra.",
+    "requirements": [
+      {
+        "id": "minerar",
+        "text": "Pague 2 Força.",
+        "kind": "attributes",
+        "specific": {
+          "strength": 2
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Minério de Ferro e 1 Carvão Mineral.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.minerio-de-ferro",
+          "copies": 1
+        },
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.carvao-mineral",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 4 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 4 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
+    "noEscape": false,
+    "status": "draft"
+  }
+]
