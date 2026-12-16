@@ -18,6 +18,7 @@ REQ-241 (todo nocaute remove os status `buff`) e REQ-242 (desfechos vazios no `c
 - `src/infra/content/card-schemas.ts` (+ `zod-card-input-parser.test.ts`)
 - `src/domain/campaign/application/use-cases/take-party-action/random-event.test.ts`
 - `src/infra/http/controllers/create-card/outcomes.controller.e2e-spec.ts` (novo)
+- `content/123-123-123/combatEvent.json`
 
 ## Como verificar
 `npx vitest run src/domain/campaign/enterprise/entities/party/knockout.test.ts src/infra/content/zod-card-input-parser.test.ts`; `npx vitest run --config vitest.config.e2e.ts src/infra/http/controllers/create-card/outcomes`.
@@ -25,7 +26,7 @@ REQ-241 (todo nocaute remove os status `buff`) e REQ-242 (desfechos vazios no `c
 ## Problemas
 - Pré-existentes, sem relação com a tarefa: 6 unitários em `src/infra/content` (REQ-206, REQ-10/100, REQ-41, REQ-49) e 17 e2e (create-card REQ-98/101, import REQ-217/218, take-party-action REQ-50 a 57, 124/125, 183 a 191). As mesmas falhas aparecem com as mudanças guardadas no `git stash`.
 - `npm run lint` geral acusa `test/prepare-feat-*.cjs` (pré-existente); os arquivos tocados estão limpos.
-- `content/123-123-123/combatEvent.json` (coleção do autor) ainda tem `removeBuffs` em coisa ruim; não alterado (fora da D-197d).
+- `content/123-123-123/combatEvent.json` (coleção do autor): a pedido do autor, removido o passo `removeBuffs` das 33 coisas ruins e a frase "Remova seus efeitos positivos." do texto; 21 ficaram `{ "text": "", "steps": [] }`, 12 mantêm os outros passos. `validate:content` limpo.
 
 ## Checks
 Unitários: 2495 passam, 6 falham (as pré-existentes). E2E afetados: os 5 novos passam, 17 falham (as pré-existentes). `tsc`, `format:check`, `domain-guard` e `validate:content` limpos.
