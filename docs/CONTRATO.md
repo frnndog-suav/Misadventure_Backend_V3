@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.91 · **Data:** 2026-12-15
+> **Versão do contrato:** 1.93 · **Data:** 2026-12-16
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -5058,6 +5058,26 @@ Origem da proposta — SPEC-FRONTEND v2.21, REQ-241 / T-235, retomada do devlog 
 | `BUILD_INVALID` | Corpo de `build-check` malformado (400). | FEAT-39 |
 | `PREFERENCES_INVALID` | Preferência com forma ou id inválido (400). | FEAT-39 |
 
+### Aditivo FEAT-13 / FEAT-20 — Nocaute encerra buffs temporários e desfechos opcionais no combate — `acordado`
+
+Decisão do autor de 2026-12-16 (README B.26, AA1 e AA2).
+
+**Nocaute (README 20.2, item 4).** Todo nocaute do jogador, de qualquer origem (combate solo ou em grupo, `loseLife` de evento, zona ou missão, pagamento fatal), remove de `PlayerState.statuses` as entradas com `mark: 'buff'`. Isso acontece depois dos passos de `badOutcome` (quando houver) e antes da perda de Pico. Ficam as entradas com `mark: 'debuff'`, inclusive as criadas pela própria `badOutcome`. Passivos de equipamento em uso (`whileSourceActive`), efeitos de classe e de especialização, efeitos de zona e de dimensão e estados de regra não estão em `statuses` e não mudam. `effectiveModifiers` volta já recalculado. Nenhum campo novo: `lastKnockout` e `CombatResult` não mudam de forma. No combate em grupo, a remoção acontece no respawn de cada nocauteado, inclusive quando o grupo vence.
+
+**Desfechos opcionais no combate (README 14.1).** Em `CombatEventCard`, `goodOutcome` e `badOutcome` continuam presentes. Um desfecho com `text: ""` e sem passos (`steps: []` ou sem a chave) significa **sem desfecho**: vencer só encerra o combate; o nocaute aplica só a regra de 20.2. O backend aceita essa forma ao criar, editar, publicar e importar cartas de combate. `text` vazio com passos (`steps` não vazio) continua `CONTENT_INVALID`, com o caminho `goodOutcome.text` ou `badOutcome.text`. `RandomEventCard` não muda: os dois desfechos continuam com `text` não vazio. O frontend não mostra o bloco de um desfecho vazio.
+
+**Conteúdo.** As coisas ruins de evento de combate deixam de usar `removeBuffs`: nos desfechos com outros passos, o passo sai; nos desfechos só com ele, o desfecho fica vazio. `removeBuffs` continua válido nos demais lugares.
+
+| Cenário | Resultado esperado |
+| --- | --- |
+| Jogador com um status `buff` (Tônico de Força, `forOwnTurns` 2) e um status `debuff`, nocauteado num combate cuja `badOutcome` aplica outro `debuff` | Depois do respawn, `statuses` tem só os dois debuffs; `effectiveModifiers` sem o +3 de Ataque |
+| Jogador com a Armadura do Guardião em uso (passivo +20% de Defesa) e um status `buff`, nocauteado por `loseLife` de evento aleatório | O status `buff` sai; o +20% de Defesa continua em `effectiveModifiers` |
+| Combate em grupo vencido com um membro nocauteado que tinha um `buff` | No respawn, o `buff` do nocauteado sai; os membros de pé mantêm os seus |
+| Carta de combate com `badOutcome: { "text": "", "steps": [] }` criada, publicada e importada; jogador nocauteado nela | Aceita; nocaute sem passos de coisa ruim, com perda de buffs e de Pico normais |
+| Carta de combate com `goodOutcome: { "text": "", "steps": [] }`; jogador vence | Aceita; combate encerra sem ouro, recompensa nem passos |
+| Carta de combate com `badOutcome: { "text": "", "steps": [<passo válido>] }` | `400 CONTENT_INVALID` com `path` `badOutcome.text` |
+| Evento aleatório com `badOutcome.text` vazio | `400 CONTENT_INVALID`, como hoje |
+
 ## 5. Histórico
 
 | Versão | Data | Lado | Mudança |
@@ -5253,3 +5273,5 @@ Origem da proposta — SPEC-FRONTEND v2.21, REQ-241 / T-235, retomada do devlog 
 | 1.89 | 2026-12-10 | BE | Aditivo FEAT-35 / FEAT-37 de origem da arte `implementado (BE)` para REQ-241 / T-235. Validação multipart, persistência, compatibilidade legada, importação e concorrência verificadas nos E2E do backend. |
 | 1.90 | 2026-12-10 | FE | Aditivo FEAT-35 / FEAT-37 de origem da arte `validado` na T-235 com MSW desligado e API real (health 1.89). Verificados legado, multipart, concorrência, persistência, busca, vínculo, apelido e importação com hash existente e recriado. Evidências no devlog FE 329. |
 | 1.91 | 2026-12-15 | FE | Glossário §2.7: "Limiar de fuga" → `escapeThreshold` (só documentação; campo já existente). Base do destaque com tooltip do REQ-250 do frontend. |
+| 1.92 | 2026-12-16 | FE | Aditivo FEAT-13 / FEAT-20 `proposto`: todo nocaute remove os `statuses` `buff` (README B.26 AA1); desfechos vazios aceitos no evento de combate (AA2); conteúdo de combate sem `removeBuffs` na coisa ruim. |
+| 1.93 | 2026-12-16 | BE | Aditivo FEAT-13 / FEAT-20 (nocaute encerra buffs temporários; desfechos opcionais no combate) `acordado`, sem mudança de formato. `content/base` e `test/fixtures/content` não têm `removeBuffs` em coisa ruim de combate: nada a migrar. |

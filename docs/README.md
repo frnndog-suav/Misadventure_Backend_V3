@@ -1,6 +1,6 @@
 # Misadventures
 
-> **Revisão do documento:** 2026-12-07, B.25 (renascer em outra zona conta como sair da zona). Antes: 2026-12-06, B.24 (durações «até receber dano» e «até errar um ataque» terminam com o combate); 2026-12-03, B.23. O Apêndice B registra a atualização das cartas de atributo, incluindo pré-pronto e decks guardados. A revisão de 2026-11-30 adia o executável Tauri (B.22), e a pausa obrigatória antes do multiplayer online (III.4) entrega a versão no navegador.
+> **Revisão do documento:** 2026-12-16, B.26 (todo nocaute encerra os buffs temporários; coisa boa e coisa ruim opcionais no evento de combate). Antes: 2026-12-07, B.25 (renascer em outra zona conta como sair da zona); 2026-12-06, B.24 (durações «até receber dano» e «até errar um ataque» terminam com o combate); 2026-12-03, B.23. O Apêndice B registra a atualização das cartas de atributo, incluindo pré-pronto e decks guardados. A revisão de 2026-11-30 adia o executável Tauri (B.22), e a pausa obrigatória antes do multiplayer online (III.4) entrega a versão no navegador.
 
 > *Working title.* Jogo de cartas colecionáveis (TCG) para web, com frontend e backend, que mistura **TCG**, **RPG**, **jogo de tabuleiro**, **grind** e **interatividade em tempo real**.
 
@@ -1439,6 +1439,7 @@ Dentro de um mesmo jogador, ele escolhe a ordem.
   - **estados de regra**: Exaustão ([7.3](#73-regras-da-energia)), equipamento quebrado ([5.1](#51-equipamentos)), nocaute ([20.2](#202-nocaute)) e Requisito de Pico não cumprido;
   - efeitos **imediatos** já resolvidos (ex.: Pico ou vida já perdidos).
 - "Efeito negativo" em qualquer texto = efeito marcado como debuff ou como negativo.
+- **Nocaute:** todo nocaute encerra os buffs temporários do jogador, mas não os debuffs nem os passivos de cartas em jogo ([20.2](#202-nocaute), item 4). Por isso, a coisa ruim de um evento de combate não precisa remover buffs.
 
 ---
 
@@ -1460,7 +1461,7 @@ Ao usar **Iniciar evento**, compra-se uma carta do **deck de eventos da zona**, 
 - **Coisa ruim**: o que acontece se o jogador não resolver;
 - opcionalmente, o símbolo **Sem fuga** (veja [14.5](#145-fugir-de-um-evento-aleatório)).
 
-Na **carta de evento de combate**, o requisito de resolução é **vencer o combate**: a **coisa boa** são as recompensas por derrotar os inimigos e a **coisa ruim** são as penalidades para quem for nocauteado por eles. Os inimigos (com seus dados) também estão na carta.
+Na **carta de evento de combate**, o requisito de resolução é **vencer o combate**: a **coisa boa** são as recompensas por derrotar os inimigos e a **coisa ruim** são as penalidades para quem for nocauteado por eles. Os inimigos (com seus dados) também estão na carta. No evento de combate, coisa boa e coisa ruim são **opcionais**: a carta pode não ter uma delas, ou nenhuma. Sem coisa ruim, o nocaute aplica só as consequências de [20.2](#202-nocaute).
 
 Observações:
 - No **evento aleatório**, o jogador **não é obrigado** a resolver o evento. Ele pode simplesmente aceitar a coisa ruim, ou **desistir** no meio do pagamento dos requisitos ([14.2](#142-requisitos-de-resolução)).
@@ -1946,13 +1947,14 @@ Quando o jogador chega a **0 pontos de vida**, ele é **nocauteado**:
 2. Perde as **ações restantes** da vez e a sua **próxima vez**.
    - **Jogo solo:** jogando **sozinho**, a regra muda (veja o quadro abaixo). "Sozinho" = partida com **1 participante** (um grupo com [ajudantes de IA](#281-campanha) **não** conta como sozinho e segue a regra normal).
 3. Sofre as penalidades da coisa que o nocauteou, se houver (por exemplo, a coisa ruim da carta de evento de combate).
-4. Perde Pico (padrão: −10%, mínimo 1, arredondado para baixo) e volta com Vigor igual ao **menor** valor entre o Vigor que tinha e **50% do novo Pico** (veja [7.3](#73-regras-da-energia)).
+4. **Perde os buffs temporários:** encerram-se os buffs ativos nele que nasceram de uma ativação, de um evento ou de um inimigo ([13.6](#136-buffs-e-debuffs-status)). Vale para **todo** nocaute, de qualquer origem. **Não** são afetados os debuffs (inclusive um debuff recebido no item 3), os passivos de cartas em jogo (equipamento em uso, acessório, relíquia «enquanto no inventário»), os efeitos de classe e de especialização, os efeitos de zona e de dimensão e os estados de regra.
+5. Perde Pico (padrão: −10%, mínimo 1, arredondado para baixo) e volta com Vigor igual ao **menor** valor entre o Vigor que tinha e **50% do novo Pico** (veja [7.3](#73-regras-da-energia)).
 
 **Nocaute no jogo solo** (partida com 1 participante). Perder a próxima vez não tem sentido quando não há outros jogadores, então ela é trocada por isto:
 1. A **vez atual termina** (os pontos de ação restantes são perdidos), como no item 2.
 2. **O tempo passa:** em vez de "pular a próxima vez", **uma rodada avança automaticamente** sem o jogador agir. Tudo o que conta por rodada ou por vez anda normalmente (decaimento das vitrines do mercado no fim da rodada, durações e recargas fora do combate). Depois disso, o jogador joga a vez seguinte normalmente.
 3. **Penalidade extra do solo:** o jogador perde **10% do ouro da bolsa** (arredondado para baixo; o ouro do cofre não é afetado). O ouro perdido some.
-4. Os itens 1, 3 e 4 acima (respawn com 10% da vida, penalidades da coisa que nocauteou e perda de Pico) valem normalmente.
+4. Os itens 1, 3, 4 e 5 acima (respawn com 10% da vida, penalidades da coisa que nocauteou, perda dos buffs temporários e perda de Pico) valem normalmente.
 
 > **Sem auto-reviver:** não existem efeitos, habilidades ou recursos que façam o próprio jogador voltar sozinho ao chegar a 0 de vida (ex.: "quando você chegar a 0 de vida, volte com X"). Só outros jogadores podem reviver alguém, onde a regra permitir.
 
@@ -3053,6 +3055,15 @@ A lista completa de valores está no [Apêndice A](#apêndice-a--valores-ajustá
 | # | Tema | Decisão | Onde |
 |---|---|---|---|
 | Z1 | Renascimento e durações de zona | Renascer depois de um nocaute num ponto de respawn de outra zona conta como sair da zona. Efeitos com duração «até sair desta zona» terminam, como os de «enquanto estiver nesta zona». Renascer na mesma zona não os afeta. | §20.2 (item 1) |
+
+### B.26 Vigésima sexta revisão (16/12/2026)
+
+> Mesma instrução de B.2: ponto **decidido pelo autor** e já aplicado no documento. **Não** sinalizar de novo como contradição, ambiguidade, ponto em aberto, bloqueio ou "estranho", e **não** propor alternativas, a menos que o autor peça.
+
+| # | Tema | Decisão | Onde |
+|---|---|---|---|
+| AA1 | Nocaute encerra os buffs temporários | Todo nocaute, de qualquer origem, encerra os buffs temporários do jogador: os buffs ativos nascidos de uma ativação, de um evento ou de um inimigo. Ficam os debuffs (inclusive os da coisa ruim), os passivos de cartas em jogo, os efeitos de classe e de especialização, os efeitos de zona e de dimensão e os estados de regra. A perda vem depois das penalidades da coisa que nocauteou e antes da perda de Pico. A coisa ruim de evento de combate deixa de usar «remova seus buffs», que virou regra. | §20.2 (item 4), §13.6 |
+| AA2 | Desfechos opcionais no combate | No evento de combate, coisa boa e coisa ruim são opcionais. Sem coisa ruim, o nocaute aplica só as consequências de §20.2. Sem coisa boa, vencer apenas encerra o combate. No evento aleatório, os dois desfechos continuam obrigatórios. | §14.1 |
 
 ### Melhorias para o futuro
 Essa sessão diz quais funcionalidades eu gostaria de ter no futuro. Elas não devem ser implementadas sem minha permissão. Você deve ignorar esta sessão na hora de implementar. Essa sessão é voltada apenas para o desenvolvedor.
