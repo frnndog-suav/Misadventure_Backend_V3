@@ -230,3 +230,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 199 | T-195 | [Nocaute encerra buffs e desfecho vazio no combate](199-T-195-nocaute-buffs-desfecho-vazio.md) | REQ-241, REQ-242 |
 | 200 | T-196 | [Testes de ponta a ponta do aditivo B.26](200-T-196-testes-b26.md) | REQ-241, REQ-242 |
 | 201 | FEAT-13 / FEAT-20 | [Aditivo B.26 validado](201-B26-validado.md) | REQ-241, REQ-242 |
+| 202 | 123-123-123 | [Coisa Ruim nos combates](202-123-123-123-combates.md) | REQ-163, REQ-241 |

@@ -74,8 +74,26 @@
       ]
     },
     "badOutcome": {
-      "text": "",
-      "steps": []
+      "text": "A dificuldade de fuga aumenta em 2 por 2 vezes suas.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "A dificuldade de fuga aumenta em 2 por 2 vezes suas.",
+            "activation": [
+              {
+                "kind": "fleeTargetModifier",
+                "amount": 2
+              }
+            ],
+            "duration": {
+              "kind": "forOwnTurns",
+              "turns": 2
+            },
+            "mark": "debuff"
+          }
+        }
+      ]
     },
     "status": "draft"
   },
@@ -163,8 +181,41 @@
       ]
     },
     "badOutcome": {
-      "text": "",
-      "steps": []
+      "text": "Perca a montaria em uso. A dificuldade de fuga aumenta em 1 por 2 vezes suas.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca a montaria em uso.",
+            "activation": [
+              {
+                "kind": "loseMount"
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        },
+        {
+          "type": "effect",
+          "effect": {
+            "text": "A dificuldade de fuga aumenta em 1 por 2 vezes suas.",
+            "activation": [
+              {
+                "kind": "fleeTargetModifier",
+                "amount": 1
+              }
+            ],
+            "duration": {
+              "kind": "forOwnTurns",
+              "turns": 2
+            },
+            "mark": "debuff"
+          }
+        }
+      ]
     },
     "status": "draft"
   },
@@ -264,7 +315,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -387,7 +438,7 @@
             "duration": {
               "kind": "untilLeaveZone"
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -473,8 +524,47 @@
       ]
     },
     "badOutcome": {
-      "text": "",
-      "steps": []
+      "text": "-2 de Celeridade por 2 vezes suas. Perca 2 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "-2 de Celeridade por 2 vezes suas.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "celerity",
+                    "amount": -2
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forOwnTurns",
+              "turns": 2
+            },
+            "mark": "debuff"
+          }
+        },
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 2 de ouro.",
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 2
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
     },
     "status": "draft"
   },
@@ -557,8 +647,53 @@
       ]
     },
     "badOutcome": {
-      "text": "",
-      "steps": []
+      "text": "-2 de Defesa por 2 vezes suas. -2 de Esquiva por 2 vezes suas.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "-2 de Defesa por 2 vezes suas.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "defense",
+                    "amount": -2
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forOwnTurns",
+              "turns": 2
+            },
+            "mark": "debuff"
+          }
+        },
+        {
+          "type": "effect",
+          "effect": {
+            "text": "-2 de Esquiva por 2 vezes suas.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "evasion",
+                    "amount": -2
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forOwnTurns",
+              "turns": 2
+            },
+            "mark": "debuff"
+          }
+        }
+      ]
     },
     "status": "draft"
   },
@@ -658,7 +793,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -781,7 +916,7 @@
             "duration": {
               "kind": "untilLeaveZone"
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -906,7 +1041,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -992,7 +1127,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 1 de ouro.",
+      "text": "Perca 1 de ouro. -2 de Precisão por 2 vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -1008,6 +1143,28 @@
               "kind": "immediate"
             },
             "mark": null
+          }
+        },
+        {
+          "type": "effect",
+          "effect": {
+            "text": "-2 de Precisão por 2 vezes suas.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "accuracy",
+                    "amount": -2
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forOwnTurns",
+              "turns": 2
+            },
+            "mark": "debuff"
           }
         }
       ]
@@ -1110,7 +1267,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -1196,7 +1353,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 1 de ouro.",
+      "text": "Perca 1 de ouro. A dificuldade de fuga aumenta em 1 por 2 vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -1212,6 +1369,23 @@
               "kind": "immediate"
             },
             "mark": null
+          }
+        },
+        {
+          "type": "effect",
+          "effect": {
+            "text": "A dificuldade de fuga aumenta em 1 por 2 vezes suas.",
+            "activation": [
+              {
+                "kind": "fleeTargetModifier",
+                "amount": 1
+              }
+            ],
+            "duration": {
+              "kind": "forOwnTurns",
+              "turns": 2
+            },
+            "mark": "debuff"
           }
         }
       ]
@@ -1379,7 +1553,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -1514,7 +1688,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -1672,7 +1846,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -1759,8 +1933,25 @@
       ]
     },
     "badOutcome": {
-      "text": "",
-      "steps": []
+      "text": "Perca 2 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 2 de ouro.",
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 2
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
     },
     "status": "draft"
   },
@@ -1860,7 +2051,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -2109,7 +2300,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -2218,7 +2409,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -2327,7 +2518,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -2434,7 +2625,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -2520,7 +2711,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 1 de ouro.",
+      "text": "Perca 1 de ouro. -2 de Celeridade por 2 vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -2536,6 +2727,28 @@
               "kind": "immediate"
             },
             "mark": null
+          }
+        },
+        {
+          "type": "effect",
+          "effect": {
+            "text": "-2 de Celeridade por 2 vezes suas.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "celerity",
+                    "amount": -2
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forOwnTurns",
+              "turns": 2
+            },
+            "mark": "debuff"
           }
         }
       ]
@@ -2617,8 +2830,31 @@
       ]
     },
     "badOutcome": {
-      "text": "",
-      "steps": []
+      "text": "-2 de Defesa por 2 vezes suas.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "-2 de Defesa por 2 vezes suas.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "defense",
+                    "amount": -2
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forOwnTurns",
+              "turns": 2
+            },
+            "mark": "debuff"
+          }
+        }
+      ]
     },
     "status": "draft"
   },
@@ -2707,7 +2943,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 1 de ouro.",
+      "text": "Perca 1 de ouro. -2 de Ataque por 2 vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -2723,6 +2959,28 @@
               "kind": "immediate"
             },
             "mark": null
+          }
+        },
+        {
+          "type": "effect",
+          "effect": {
+            "text": "-2 de Ataque por 2 vezes suas.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "attack",
+                    "amount": -2
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forOwnTurns",
+              "turns": 2
+            },
+            "mark": "debuff"
           }
         }
       ]
@@ -2865,7 +3123,7 @@
             "duration": {
               "kind": "untilLeaveZone"
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -2963,8 +3221,25 @@
       ]
     },
     "badOutcome": {
-      "text": "",
-      "steps": []
+      "text": "Perca 2 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 2 de ouro.",
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 2
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
     },
     "status": "draft"
   },
@@ -3049,8 +3324,46 @@
       ]
     },
     "badOutcome": {
-      "text": "",
-      "steps": []
+      "text": "Perca a montaria em uso. -1 de Celeridade por 2 vezes suas.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca a montaria em uso.",
+            "activation": [
+              {
+                "kind": "loseMount"
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        },
+        {
+          "type": "effect",
+          "effect": {
+            "text": "-1 de Celeridade por 2 vezes suas.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "celerity",
+                    "amount": -1
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forOwnTurns",
+              "turns": 2
+            },
+            "mark": "debuff"
+          }
+        }
+      ]
     },
     "status": "draft"
   },
@@ -3169,7 +3482,7 @@
             "duration": {
               "kind": "untilLeaveZone"
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -3251,8 +3564,31 @@
       ]
     },
     "badOutcome": {
-      "text": "",
-      "steps": []
+      "text": "-2 de Defesa por 2 vezes suas.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "-2 de Defesa por 2 vezes suas.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "defense",
+                    "amount": -2
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forOwnTurns",
+              "turns": 2
+            },
+            "mark": "debuff"
+          }
+        }
+      ]
     },
     "status": "draft"
   },
@@ -3335,7 +3671,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 3 de ouro. -3 de Precisão até sair da zona.",
+      "text": "Perca 3 de ouro. -3 de Precisão até sair da zona. Perca a montaria em uso.",
       "steps": [
         {
           "type": "effect",
@@ -3370,6 +3706,21 @@
             ],
             "duration": {
               "kind": "untilLeaveZone"
+            },
+            "mark": "debuff"
+          }
+        },
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca a montaria em uso.",
+            "activation": [
+              {
+                "kind": "loseMount"
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
             },
             "mark": null
           }
@@ -3474,7 +3825,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -3560,7 +3911,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 1 de ouro.",
+      "text": "Perca 1 de ouro. A dificuldade de fuga aumenta em 2 por 2 vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -3576,6 +3927,23 @@
               "kind": "immediate"
             },
             "mark": null
+          }
+        },
+        {
+          "type": "effect",
+          "effect": {
+            "text": "A dificuldade de fuga aumenta em 2 por 2 vezes suas.",
+            "activation": [
+              {
+                "kind": "fleeTargetModifier",
+                "amount": 2
+              }
+            ],
+            "duration": {
+              "kind": "forOwnTurns",
+              "turns": 2
+            },
+            "mark": "debuff"
           }
         }
       ]
@@ -3684,7 +4052,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -3836,7 +4204,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -3973,7 +4341,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 1 de ouro.",
+      "text": "Perca 1 de ouro. -2 de Perfuração por 2 vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -3989,6 +4357,28 @@
               "kind": "immediate"
             },
             "mark": null
+          }
+        },
+        {
+          "type": "effect",
+          "effect": {
+            "text": "-2 de Perfuração por 2 vezes suas.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "piercing",
+                    "amount": -2
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forOwnTurns",
+              "turns": 2
+            },
+            "mark": "debuff"
           }
         }
       ]
@@ -4107,7 +4497,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -4195,8 +4585,31 @@
       ]
     },
     "badOutcome": {
-      "text": "",
-      "steps": []
+      "text": "-2 de Perfuração por 2 vezes suas.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "-2 de Perfuração por 2 vezes suas.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "piercing",
+                    "amount": -2
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forOwnTurns",
+              "turns": 2
+            },
+            "mark": "debuff"
+          }
+        }
+      ]
     },
     "status": "draft"
   },
@@ -4413,7 +4826,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -4495,8 +4908,31 @@
       ]
     },
     "badOutcome": {
-      "text": "",
-      "steps": []
+      "text": "-2 de Precisão por 2 vezes suas.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "-2 de Precisão por 2 vezes suas.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "accuracy",
+                    "amount": -2
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forOwnTurns",
+              "turns": 2
+            },
+            "mark": "debuff"
+          }
+        }
+      ]
     },
     "status": "draft"
   },
@@ -4602,7 +5038,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -4720,7 +5156,7 @@
             "duration": {
               "kind": "untilLeaveZone"
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -4806,7 +5242,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 1 de ouro.",
+      "text": "Perca 1 de ouro. -2 de Esquiva por 2 vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -4822,6 +5258,28 @@
               "kind": "immediate"
             },
             "mark": null
+          }
+        },
+        {
+          "type": "effect",
+          "effect": {
+            "text": "-2 de Esquiva por 2 vezes suas.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "evasion",
+                    "amount": -2
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forOwnTurns",
+              "turns": 2
+            },
+            "mark": "debuff"
           }
         }
       ]
@@ -4952,8 +5410,26 @@
       ]
     },
     "badOutcome": {
-      "text": "",
-      "steps": []
+      "text": "A dificuldade de fuga aumenta em 1 por 2 vezes suas.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "A dificuldade de fuga aumenta em 1 por 2 vezes suas.",
+            "activation": [
+              {
+                "kind": "fleeTargetModifier",
+                "amount": 1
+              }
+            ],
+            "duration": {
+              "kind": "forOwnTurns",
+              "turns": 2
+            },
+            "mark": "debuff"
+          }
+        }
+      ]
     },
     "status": "draft"
   },
@@ -5059,7 +5535,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -5178,7 +5654,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -5301,7 +5777,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -5409,7 +5885,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-2 de Ataque por 2 vezes suas.",
+      "text": "-2 de Ataque por 2 vezes suas. Perca a montaria em uso.",
       "steps": [
         {
           "type": "effect",
@@ -5429,6 +5905,21 @@
             "duration": {
               "kind": "forOwnTurns",
               "turns": 2
+            },
+            "mark": "debuff"
+          }
+        },
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca a montaria em uso.",
+            "activation": [
+              {
+                "kind": "loseMount"
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
             },
             "mark": null
           }
@@ -5517,8 +6008,31 @@
       ]
     },
     "badOutcome": {
-      "text": "",
-      "steps": []
+      "text": "-2 de Celeridade por 2 vezes suas.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "-2 de Celeridade por 2 vezes suas.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "celerity",
+                    "amount": -2
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forOwnTurns",
+              "turns": 2
+            },
+            "mark": "debuff"
+          }
+        }
+      ]
     },
     "status": "draft"
   },
@@ -5708,7 +6222,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 1 de ouro.",
+      "text": "Perca 1 de ouro. -2 de Defesa por 2 vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -5724,6 +6238,28 @@
               "kind": "immediate"
             },
             "mark": null
+          }
+        },
+        {
+          "type": "effect",
+          "effect": {
+            "text": "-2 de Defesa por 2 vezes suas.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "defense",
+                    "amount": -2
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forOwnTurns",
+              "turns": 2
+            },
+            "mark": "debuff"
           }
         }
       ]
@@ -6008,7 +6544,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -6126,7 +6662,7 @@
             "duration": {
               "kind": "untilLeaveZone"
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -6218,7 +6754,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 1 de ouro.",
+      "text": "Perca 1 de ouro. -2 de Celeridade por 2 vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -6234,6 +6770,28 @@
               "kind": "immediate"
             },
             "mark": null
+          }
+        },
+        {
+          "type": "effect",
+          "effect": {
+            "text": "-2 de Celeridade por 2 vezes suas.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "celerity",
+                    "amount": -2
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forOwnTurns",
+              "turns": 2
+            },
+            "mark": "debuff"
           }
         }
       ]
@@ -6336,7 +6894,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -6438,7 +6996,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 1 de ouro.",
+      "text": "Perca 1 de ouro. A dificuldade de fuga aumenta em 1 por 2 vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -6454,6 +7012,23 @@
               "kind": "immediate"
             },
             "mark": null
+          }
+        },
+        {
+          "type": "effect",
+          "effect": {
+            "text": "A dificuldade de fuga aumenta em 1 por 2 vezes suas.",
+            "activation": [
+              {
+                "kind": "fleeTargetModifier",
+                "amount": 1
+              }
+            ],
+            "duration": {
+              "kind": "forOwnTurns",
+              "turns": 2
+            },
+            "mark": "debuff"
           }
         }
       ]
@@ -6575,7 +7150,7 @@
             "duration": {
               "kind": "untilLeaveZone"
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -6688,7 +7263,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -6790,7 +7365,7 @@
             "duration": {
               "kind": "untilLeaveZone"
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -6872,8 +7447,26 @@
       ]
     },
     "badOutcome": {
-      "text": "",
-      "steps": []
+      "text": "A dificuldade de fuga aumenta em 2 por 2 vezes suas.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "A dificuldade de fuga aumenta em 2 por 2 vezes suas.",
+            "activation": [
+              {
+                "kind": "fleeTargetModifier",
+                "amount": 2
+              }
+            ],
+            "duration": {
+              "kind": "forOwnTurns",
+              "turns": 2
+            },
+            "mark": "debuff"
+          }
+        }
+      ]
     },
     "status": "draft"
   },
@@ -6981,7 +7574,7 @@
             "duration": {
               "kind": "untilLeaveZone"
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -7106,7 +7699,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -7224,7 +7817,7 @@
             "duration": {
               "kind": "untilLeaveZone"
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -7382,7 +7975,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -7468,7 +8061,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 1 de ouro.",
+      "text": "Perca 1 de ouro. -2 de Defesa por 2 vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -7484,6 +8077,28 @@
               "kind": "immediate"
             },
             "mark": null
+          }
+        },
+        {
+          "type": "effect",
+          "effect": {
+            "text": "-2 de Defesa por 2 vezes suas.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "defense",
+                    "amount": -2
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forOwnTurns",
+              "turns": 2
+            },
+            "mark": "debuff"
           }
         }
       ]
@@ -7651,7 +8266,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -7803,7 +8418,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -7921,7 +8536,7 @@
             "duration": {
               "kind": "untilLeaveZone"
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -8024,7 +8639,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -8133,7 +8748,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -8236,7 +8851,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -8367,7 +8982,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 1 de ouro.",
+      "text": "Perca 1 de ouro. -2 de Precisão por 2 vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -8383,6 +8998,28 @@
               "kind": "immediate"
             },
             "mark": null
+          }
+        },
+        {
+          "type": "effect",
+          "effect": {
+            "text": "-2 de Precisão por 2 vezes suas.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "accuracy",
+                    "amount": -2
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forOwnTurns",
+              "turns": 2
+            },
+            "mark": "debuff"
           }
         }
       ]
@@ -8602,7 +9239,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -8684,8 +9321,31 @@
       ]
     },
     "badOutcome": {
-      "text": "",
-      "steps": []
+      "text": "-2 de Ataque por 2 vezes suas.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "-2 de Ataque por 2 vezes suas.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "attack",
+                    "amount": -2
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forOwnTurns",
+              "turns": 2
+            },
+            "mark": "debuff"
+          }
+        }
+      ]
     },
     "status": "draft"
   },
@@ -8834,7 +9494,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -9002,7 +9662,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -9125,7 +9785,7 @@
             "duration": {
               "kind": "untilLeaveZone"
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -9234,7 +9894,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -9371,8 +10031,31 @@
       ]
     },
     "badOutcome": {
-      "text": "",
-      "steps": []
+      "text": "-2 de Precisão por 2 vezes suas.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "-2 de Precisão por 2 vezes suas.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "accuracy",
+                    "amount": -2
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forOwnTurns",
+              "turns": 2
+            },
+            "mark": "debuff"
+          }
+        }
+      ]
     },
     "status": "draft"
   },
@@ -9467,8 +10150,25 @@
       ]
     },
     "badOutcome": {
-      "text": "",
-      "steps": []
+      "text": "Perca 4 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 4 de ouro.",
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
     },
     "status": "draft"
   },
@@ -9602,8 +10302,31 @@
       ]
     },
     "badOutcome": {
-      "text": "",
-      "steps": []
+      "text": "-2 de Esquiva por 2 vezes suas.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "-2 de Esquiva por 2 vezes suas.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "evasion",
+                    "amount": -2
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forOwnTurns",
+              "turns": 2
+            },
+            "mark": "debuff"
+          }
+        }
+      ]
     },
     "status": "draft"
   },
@@ -9734,7 +10457,7 @@
             "duration": {
               "kind": "untilLeaveZone"
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -9966,8 +10689,25 @@
       ]
     },
     "badOutcome": {
-      "text": "",
-      "steps": []
+      "text": "Perca 3 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 3 de ouro.",
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 3
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
     },
     "status": "draft"
   },
@@ -10067,7 +10807,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -10170,7 +10910,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -10289,7 +11029,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -10396,7 +11136,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -10499,7 +11239,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -10602,7 +11342,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
@@ -10684,8 +11424,47 @@
       ]
     },
     "badOutcome": {
-      "text": "",
-      "steps": []
+      "text": "-2 de Precisão por 2 vezes suas. Perca 1 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "-2 de Precisão por 2 vezes suas.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "accuracy",
+                    "amount": -2
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forOwnTurns",
+              "turns": 2
+            },
+            "mark": "debuff"
+          }
+        },
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 1 de ouro.",
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 1
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
     },
     "status": "draft"
   },
@@ -10774,7 +11553,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 1 de ouro.",
+      "text": "Perca 1 de ouro. -2 de Esquiva por 2 vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -10790,6 +11569,28 @@
               "kind": "immediate"
             },
             "mark": null
+          }
+        },
+        {
+          "type": "effect",
+          "effect": {
+            "text": "-2 de Esquiva por 2 vezes suas.",
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "evasion",
+                    "amount": -2
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forOwnTurns",
+              "turns": 2
+            },
+            "mark": "debuff"
           }
         }
       ]
@@ -10892,7 +11693,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "debuff"
           }
         }
       ]
