@@ -228,3 +228,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 197 | FEAT-35 / FEAT-37 | [Acordo de origem da arte](197-FEAT-35-origem-da-arte.md) | REQ-241 / T-235 (FE) |
 | 198 | FEAT-35 / FEAT-37 | [Implementação da origem da arte](198-FEAT-35-implementar-origem-da-arte.md) | REQ-241 / T-235 (FE) |
 | 199 | T-195 | [Nocaute encerra buffs e desfecho vazio no combate](199-T-195-nocaute-buffs-desfecho-vazio.md) | REQ-241, REQ-242 |
+| 200 | T-196 | [Testes de ponta a ponta do aditivo B.26](200-T-196-testes-b26.md) | REQ-241, REQ-242 |

@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.77 · **Data:** 2026-12-16
+> **Versão da spec:** 1.78 · **Data:** 2026-12-16
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -1140,7 +1140,7 @@ Contrato `acordado` no CONTRATO v1.77. Ordem: conteúdo, build, jogador, entrega
 ### Aditivo FEAT-13 / FEAT-20 — Nocaute e desfechos opcionais
 
 - [x] **T-195 — Nocaute encerra buffs e desfecho vazio no combate (REQ-241, REQ-242, D-197).** TDD: unitários da resolução do nocaute (buff sai, debuff fica, passivo fica, ordem com a coisa ruim e com `keepPeakOnKnockout`, grupo com revivido) e do schema/integridade de `combatEvent`; e2e do nocaute por combate e por `loseLife` de evento, e de criar/publicar/importar com desfecho vazio e com texto vazio + passos. **Verificação:** `validate:content` limpo; testes afetados verdes; `curl` dos cenários. Ao final: `/contrato` marca o aditivo `implementado (BE)`.
-- [ ] **T-196 — Testes de ponta a ponta do aditivo B.26 (REQ-241, REQ-242).** Só testes, sem mudança de comportamento: a T-195 cobriu o nocaute só chamando `completeKnockout` direto e o desfecho vazio só no conteúdo. Acrescentar: (a) combate solo com `goodOutcome` `{ "text": "", "steps": [] }` vencido → combate encerra, ouro, `pendingRewards` e inventário iguais, sem passos executados (REQ-242); (b) nocaute em combate com Tônico de Força (`buff`, +3 Ataque), um `debuff` e a Armadura do Guardião em uso → depois do respawn, `statuses` só com o debuff, Ataque sem o +3 e o +20% de Defesa mantido em `effectiveModifiers` (REQ-241); (c) o mesmo por `loseLife` de evento aleatório. Pelo caso de uso `take-party-action` com repositórios em memória e fakes fixos (sem Docker). Se algum teste falhar, pare e avise (é bug da T-195). **Verificação:** os testes novos e os afetados verdes.
+- [x] **T-196 — Testes de ponta a ponta do aditivo B.26 (REQ-241, REQ-242).** Só testes, sem mudança de comportamento: a T-195 cobriu o nocaute só chamando `completeKnockout` direto e o desfecho vazio só no conteúdo. Acrescentar: (a) combate solo com `goodOutcome` `{ "text": "", "steps": [] }` vencido → combate encerra, ouro, `pendingRewards` e inventário iguais, sem passos executados (REQ-242); (b) nocaute em combate com Tônico de Força (`buff`, +3 Ataque), um `debuff` e a Armadura do Guardião em uso → depois do respawn, `statuses` só com o debuff, Ataque sem o +3 e o +20% de Defesa mantido em `effectiveModifiers` (REQ-241); (c) o mesmo por `loseLife` de evento aleatório. Pelo caso de uso `take-party-action` com repositórios em memória e fakes fixos (sem Docker). Se algum teste falhar, pare e avise (é bug da T-195). **Verificação:** os testes novos e os afetados verdes.
 
 ## 8. Histórico
 
@@ -1327,3 +1327,4 @@ Contrato `acordado` no CONTRATO v1.77. Ordem: conteúdo, build, jogador, entrega
 | 1.75 | 2026-12-16 | Planejamento do aditivo FEAT-13 / FEAT-20 (CONTRATO v1.93 `acordado`, README B.26): REQ-241, REQ-242, D-197 e T-195. Sem migração do Drizzle. |
 | 1.76 | 2026-12-16 | T-195 concluída: `Party.respawn` remove os status `buff` depois de ler `keepPeakOnKnockout`; schema de `combatEvent` aceita desfecho vazio. Testes do REQ-194 que esperavam o buff após a derrota alinhados ao REQ-241 (README B.26). CONTRATO v1.94 `implementado (BE)`. |
 | 1.77 | 2026-12-16 | T-196 planejada: testes de ponta a ponta dos cenários 2 e 5 do aditivo B.26 (pedido do frontend, que não consegue montar esses estados). `/health` corrigido para 1.94. Sem mudança de comportamento, contrato ou banco. |
+| 1.78 | 2026-12-16 | T-196 concluída: `take-party-action/knockout-b26.test.ts` cobre pelo caso de uso o combate vencido com desfecho vazio e o nocaute (combate e `loseLife` de evento) com Tônico de Força, debuff e Armadura do Guardião. Todos passaram sem mudar código de produção. |
