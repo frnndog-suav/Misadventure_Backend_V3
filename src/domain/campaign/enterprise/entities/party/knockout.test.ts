@@ -157,3 +157,82 @@ describe('Contagem de nocautes (REQ-198, D-161)', () => {
     ).toEqual([])
   })
 })
+
+describe('Nocaute encerra os buffs (REQ-241, D-197)', () => {
+  const tonic: TPlayerStatus = {
+    ...protection,
+    statusId: 'tonic',
+    sourceCardId: 'fixture.strength-tonic',
+    text: '+3 de Ataque.',
+    activation: [
+      { kind: 'modifierFlat', changes: [{ modifier: 'attack', amount: 3 }] },
+    ],
+    duration: { kind: 'forOwnTurns', turns: 9 },
+    remaining: 9,
+  }
+  const curse: TPlayerStatus = {
+    ...tonic,
+    statusId: 'curse',
+    text: '-1 de Defesa.',
+    mark: 'debuff',
+    activation: [
+      { kind: 'modifierFlat', changes: [{ modifier: 'defense', amount: -1 }] },
+    ],
+  }
+
+  it('REQ-241: o buff sai no respawn e o debuff fica', () => {
+    const fallen = member('member-1', {
+      down: true,
+      health: 0,
+      statuses: [tonic, curse],
+    })
+    const party = makeParty({ status: 'inSession', members: [fallen] })
+
+    party.completeKnockout()
+
+    expect(party.members[0].player.statuses.map((s) => s.statusId)).toEqual([
+      'curse',
+    ])
+  })
+
+  it('REQ-241/D-197: buff que protege o Pico protege este nocaute e depois sai', () => {
+    const guard: TPlayerStatus = {
+      ...protection,
+      duration: { kind: 'forOwnTurns', turns: 9 },
+      remaining: 9,
+    }
+    const fallen = member('member-1', {
+      down: true,
+      health: 0,
+      peak: 19,
+      statuses: [guard, curse],
+    })
+    const party = makeParty({ status: 'inSession', members: [fallen] })
+
+    party.completeKnockout()
+
+    const player = party.members[0].player
+    expect(player.peak).toBe(19)
+    expect(player.statuses.map((s) => s.statusId)).toEqual(['curse'])
+  })
+
+  it('REQ-241: em grupo, só o nocauteado perde os buffs', () => {
+    const standing = member('member-1', { statuses: [tonic] })
+    const fallen = member('member-2', {
+      down: true,
+      health: 0,
+      statuses: [tonic],
+    })
+    const party = makeParty({
+      status: 'inSession',
+      members: [standing, fallen],
+      turnOrder: [standing.id, fallen.id],
+      turn: { round: 1, memberId: fallen.id, actionPoints: 1 },
+    })
+
+    party.completeKnockout()
+
+    expect(party.members[0].player.statuses).toHaveLength(1)
+    expect(party.members[1].player.statuses).toEqual([])
+  })
+})

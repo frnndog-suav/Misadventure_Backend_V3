@@ -895,7 +895,7 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
         expect(outside()).toBe(outsideBase)
       })
 
-      it('REQ-194: untilCombatWon — a derrota mantém o status', async () => {
+      it('REQ-194/REQ-241: untilCombatWon — a derrota remove o buff (README B.26)', async () => {
         const { game, statuses, use, turn } = arena(500, 'attack', duration, {
           enemy: { attack: 50, accuracy: 100 },
           player: { defense: 0, evasion: 0 },
@@ -907,7 +907,7 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
         expect(game.party().lastCombatResult).toMatchObject({
           resolution: 'defeat',
         })
-        expect(statuses()).toEqual([expect.objectContaining({ duration })])
+        expect(statuses()).toEqual([])
       })
 
       it('REQ-194: untilCombatWon — o limite de ciclos mantém o status', async () => {
@@ -1084,7 +1084,7 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
         ])
       })
 
-      it('REQ-194: forCombats 2 — a derrota conta o combate atual (remaining 1)', async () => {
+      it('REQ-194/REQ-241: forCombats 2 — a derrota remove o buff (README B.26)', async () => {
         const { game, statuses, use, turn } = arena(
           500,
           'attack',
@@ -1097,9 +1097,7 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
         expect(game.party().lastCombatResult).toMatchObject({
           resolution: 'defeat',
         })
-        expect(statuses()).toEqual([
-          expect.objectContaining({ duration: combats, remaining: 1 }),
-        ])
+        expect(statuses()).toEqual([])
       })
 
       it('REQ-194: forCombats 2 — o limite de ciclos conta o combate atual (remaining 1)', async () => {
@@ -1272,7 +1270,7 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
         { duration: anyUse, remaining: null },
         { duration: twoUses, remaining: 2 },
       ])(
-        'REQ-194: $duration.kind — fuga, derrota e limite de ciclos mantêm o status',
+        'REQ-194/REQ-241: $duration.kind — fuga e limite de ciclos mantêm o status; a derrota remove o buff',
         async ({ duration, remaining }) => {
           const kept = [expect.objectContaining({ duration, remaining })]
 
@@ -1296,7 +1294,7 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
           expect(lost.game.party().lastCombatResult).toMatchObject({
             resolution: 'defeat',
           })
-          expect(lost.statuses()).toEqual(kept)
+          expect(lost.statuses()).toEqual([])
 
           const limit = setupArena(duration, 500, {
             enemy: { accuracy: 0 },
@@ -1628,7 +1626,7 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
       )
 
       it.each(all)(
-        'REQ-194: $kind — a derrota solo com renascimento na mesma zona mantém o status',
+        'REQ-194/REQ-241: $kind — a derrota solo com renascimento na mesma zona remove o buff',
         async (duration) => {
           const { game, statuses, use, turn } = arena(
             500,
@@ -1644,19 +1642,13 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
             resolution: 'defeat',
           })
           expect(game.playerState().zoneId).toBe(zone)
-          expect(statuses()).toEqual([
-            expect.objectContaining({ duration, remaining: null }),
-          ])
+          expect(statuses()).toEqual([])
         }
       )
 
-      it.each([
-        { duration: leaveZone, kept: false },
-        { duration: infinite, kept: true },
-        { duration: partyEnd, kept: true },
-      ])(
-        'REQ-194: $duration.kind — a derrota solo com renascimento em outra zona conta como sair da zona (README B.25; mantido: $kept)',
-        async ({ duration, kept }) => {
+      it.each(all)(
+        'REQ-194/REQ-241: $kind — a derrota solo com renascimento em outra zona remove o buff (README B.25 e B.26)',
+        async (duration) => {
           const { game, statuses, use, turn } = arena(500, 'attack', duration, {
             ...defeat,
             state: { respawnZoneId: MINE },
@@ -1669,9 +1661,7 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
             resolution: 'defeat',
           })
           expect(game.playerState().zoneId).toBe(MINE)
-          expect(statuses()).toEqual(
-            kept ? [expect.objectContaining({ duration, remaining: null })] : []
-          )
+          expect(statuses()).toEqual([])
         }
       )
 

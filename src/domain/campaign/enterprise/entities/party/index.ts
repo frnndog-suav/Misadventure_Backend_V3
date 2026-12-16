@@ -7604,7 +7604,11 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       )
     this.props.members[index] = this.updateStatuses(
       this.props.members[index],
-      (status) => (status.duration.kind === 'untilKnockout' ? null : status),
+      // REQ-241: todo nocaute encerra os buffs; `peakProtected` já foi lido acima (D-197).
+      (status) =>
+        status.duration.kind === 'untilKnockout' || status.mark === 'buff'
+          ? null
+          : status,
       at
     )
     player = this.props.members[index].player

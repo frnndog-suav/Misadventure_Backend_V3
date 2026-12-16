@@ -27,7 +27,7 @@ import {
   makeZoneCard,
 } from '../../../../../test/factories/make-card'
 
-import { checkCatalogIntegrity } from '.'
+import { checkCatalogIntegrity, isExecutableCombatEvent } from '.'
 
 function check(
   cards: TCard[],
@@ -457,6 +457,21 @@ describe('checkCatalogIntegrity', () => {
           reason: 'empty',
         },
       ])
+    })
+
+    it('REQ-242: desfechos vazios (text "" sem passos) são executáveis', () => {
+      const empty = { text: '', steps: [] }
+      const card = makeCombatEventCard({
+        goodOutcome: empty,
+        badOutcome: { text: '' },
+      })
+      expect(check([card])).toEqual([])
+      expect(isExecutableCombatEvent(card)).toBe(true)
+    })
+
+    it('REQ-242: desfecho legado só com texto continua não executável', () => {
+      const card = makeCombatEventCard({ badOutcome: { text: 'Foge.' } })
+      expect(isExecutableCombatEvent(card)).toBe(false)
     })
 
     it('REQ-15: evento de combate sem inimigo', () => {

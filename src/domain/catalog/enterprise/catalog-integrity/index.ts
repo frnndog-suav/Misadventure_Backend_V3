@@ -927,7 +927,8 @@ export function combatExecutionFields(
   for (const field of ['goodOutcome', 'badOutcome'] as const) {
     const outcome = card[field]
     if (outcome.steps === undefined) {
-      fields.add(field)
+      // REQ-242: `text` vazio sem passos é «sem desfecho»; só texto é legado.
+      if (outcome.text !== '') fields.add(field)
       continue
     }
     outcome.steps.forEach((step, index) => {

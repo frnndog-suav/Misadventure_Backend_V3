@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.75 · **Data:** 2026-12-16
+> **Versão da spec:** 1.76 · **Data:** 2026-12-16
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -1139,7 +1139,7 @@ Contrato `acordado` no CONTRATO v1.77. Ordem: conteúdo, build, jogador, entrega
 
 ### Aditivo FEAT-13 / FEAT-20 — Nocaute e desfechos opcionais
 
-- [ ] **T-195 — Nocaute encerra buffs e desfecho vazio no combate (REQ-241, REQ-242, D-197).** TDD: unitários da resolução do nocaute (buff sai, debuff fica, passivo fica, ordem com a coisa ruim e com `keepPeakOnKnockout`, grupo com revivido) e do schema/integridade de `combatEvent`; e2e do nocaute por combate e por `loseLife` de evento, e de criar/publicar/importar com desfecho vazio e com texto vazio + passos. **Verificação:** `validate:content` limpo; testes afetados verdes; `curl` dos cenários. Ao final: `/contrato` marca o aditivo `implementado (BE)`.
+- [x] **T-195 — Nocaute encerra buffs e desfecho vazio no combate (REQ-241, REQ-242, D-197).** TDD: unitários da resolução do nocaute (buff sai, debuff fica, passivo fica, ordem com a coisa ruim e com `keepPeakOnKnockout`, grupo com revivido) e do schema/integridade de `combatEvent`; e2e do nocaute por combate e por `loseLife` de evento, e de criar/publicar/importar com desfecho vazio e com texto vazio + passos. **Verificação:** `validate:content` limpo; testes afetados verdes; `curl` dos cenários. Ao final: `/contrato` marca o aditivo `implementado (BE)`.
 
 ## 8. Histórico
 
@@ -1324,3 +1324,4 @@ Contrato `acordado` no CONTRATO v1.77. Ordem: conteúdo, build, jogador, entrega
 | 1.73 | 2026-12-09 | Planejamento do aditivo FEAT-06 / FEAT-31 de lados das setas (CONTRATO v1.84 `acordado`): REQ-239, REQ-240, D-196 e T-172. Sem migração do Drizzle. |
 | 1.74 | 2026-12-09 | T-172 concluída: `arrowSides` no tipo, no schema e na integridade (4 motivos); preenchimento legado na leitura e no import; `content/base`, `content/teste123` e `fixture` regravadas; D-196 (f)–(i). T-172 marcada `[x]`. |
 | 1.75 | 2026-12-16 | Planejamento do aditivo FEAT-13 / FEAT-20 (CONTRATO v1.93 `acordado`, README B.26): REQ-241, REQ-242, D-197 e T-195. Sem migração do Drizzle. |
+| 1.76 | 2026-12-16 | T-195 concluída: `Party.respawn` remove os status `buff` depois de ler `keepPeakOnKnockout`; schema de `combatEvent` aceita desfecho vazio. Testes do REQ-194 que esperavam o buff após a derrota alinhados ao REQ-241 (README B.26). CONTRATO v1.94 `implementado (BE)`. |

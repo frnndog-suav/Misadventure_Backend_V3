@@ -153,24 +153,37 @@ const eventEffect = effectSchema.omit({ trigger: true, cost: true }).extend({
     z.strictObject({ kind: z.enum(['untilEventPhaseEnd', 'untilEventEnd']) }),
   ]),
 })
-export const eventOutcome = z.strictObject({
-  text,
-  steps: z
-    .discriminatedUnion('type', [
-      z.strictObject({ type: z.literal('effect'), effect: eventEffect }),
-      z.strictObject({
-        type: z.literal('drawRewards'),
-        count: z.number().int().positive(),
-      }),
-      z.strictObject({ type: z.literal('searchReward'), cardId: text }),
-      z.strictObject({
-        type: z.literal('grantReward'),
-        cardId: text,
-        copies: z.number().int().positive(),
-      }),
-    ])
-    .array(),
-})
+const outcomeSteps = z
+  .discriminatedUnion('type', [
+    z.strictObject({ type: z.literal('effect'), effect: eventEffect }),
+    z.strictObject({
+      type: z.literal('drawRewards'),
+      count: z.number().int().positive(),
+    }),
+    z.strictObject({ type: z.literal('searchReward'), cardId: text }),
+    z.strictObject({
+      type: z.literal('grantReward'),
+      cardId: text,
+      copies: z.number().int().positive(),
+    }),
+  ])
+  .array()
+export const eventOutcome = z.strictObject({ text, steps: outcomeSteps })
+/**
+ * REQ-242: desfecho do evento de combate. `text` vazio sem passos = sem desfecho;
+ * `text` vazio com passos é recusado em `.text`. Sem `steps` é o formato legado.
+ */
+const combatOutcome = z
+  .strictObject({ text: z.string(), steps: outcomeSteps.optional() })
+  .superRefine((outcome, ctx) => {
+    if (outcome.text === '' && (outcome.steps?.length ?? 0) > 0) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['text'],
+        message: 'Texto obrigatório quando há passos.',
+      })
+    }
+  })
 const zoneDeck = z.strictObject({
   zoneType: z.enum(ZONE_TYPES),
   cards: z.array(z.strictObject({ cardId: text, copies: z.number() })),
@@ -350,8 +363,8 @@ const cardSchemas = {
     title: text,
     flavorText,
     ...combatFields,
-    goodOutcome: z.union([ruleText, eventOutcome]),
-    badOutcome: z.union([ruleText, eventOutcome]),
+    goodOutcome: combatOutcome,
+    badOutcome: combatOutcome,
   }),
   zoneQuest: z.strictObject({
     id,

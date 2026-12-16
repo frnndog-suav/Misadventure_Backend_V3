@@ -4,6 +4,7 @@ import {
   makeAttributeCard,
   makeCombatEventCard,
   makeEnemy,
+  makeRandomEventCard,
   makeZoneCard,
   toCardInput,
 } from '../../../test/factories/make-card'
@@ -175,5 +176,50 @@ describe('ZodCardInputParser (D-46)', () => {
       { path: 'id', reason: 'unknownField' },
       { path: 'status', reason: 'unknownField' },
     ])
+  })
+
+  describe('REQ-242: desfechos opcionais no evento de combate', () => {
+    const base = () => toCardInput(makeCombatEventCard())
+    const step = { type: 'drawRewards', count: 1 }
+
+    it.each(['goodOutcome', 'badOutcome'])(
+      'REQ-242: %s com text vazio e steps [] é aceito',
+      (field) => {
+        const input = { ...base(), [field]: { text: '', steps: [] } }
+        const result = parser.parse(input)
+        expect(result.isRight()).toBe(true)
+        expect(result.value).toEqual(input)
+      }
+    )
+
+    it('REQ-242: text vazio sem a chave steps é aceito', () => {
+      const result = parser.parse({ ...base(), badOutcome: { text: '' } })
+      expect(result.isRight()).toBe(true)
+    })
+
+    it.each(['goodOutcome', 'badOutcome'])(
+      'REQ-242: %s com text vazio e passos → CONTENT_INVALID no caminho .text',
+      (field) => {
+        const result = parser.parse({
+          ...base(),
+          [field]: { text: '', steps: [step] },
+        })
+        expect(result.isLeft()).toBe(true)
+        expect(result.value).toEqual(
+          expect.arrayContaining([
+            expect.objectContaining({ path: `${field}.text` }),
+          ])
+        )
+      }
+    )
+
+    it('REQ-242: evento aleatório continua exigindo texto no desfecho', () => {
+      const card = makeRandomEventCard()
+      const result = parser.parse({
+        ...toCardInput(card),
+        badOutcome: { text: '', steps: [] },
+      })
+      expect(result.isLeft()).toBe(true)
+    })
   })
 })
