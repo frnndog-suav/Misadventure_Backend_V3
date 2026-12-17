@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.103 · **Data:** 2026-12-17
+> **Versão do contrato:** 1.104 · **Data:** 2026-12-17
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -5130,7 +5130,7 @@ Contra a `fixture` da FEAT-17. `B` = `fixture.blade-of-dusk` (arma, +3 Ataque, +
 
 Só nos e2e do backend: rolagens exatas com `fixedRng` e limiar padrão; `skipped` (realinhar depois de um refino que falhou e quebrou no mesmo lote); `repair` + `realign` no mesmo lote; principal negativo no `effectiveModifiers`; cópia realinhada no cofre (slot próprio) e na venda (preço igual); saves anteriores.
 
-### FEAT-42 — Amplificar habilidades — `proposto (BE)`
+### FEAT-42 — Amplificar habilidades — `acordado`
 
 Regras: README 17.1 e 17.2 (regra 8, Amplificar), 13 (custos `discardFromHand`, `donateLife`, `payGold`), 6.5 (destino das cartas descartadas); Apêndice B AC1 e AC2 (B.28, 2026-12-17). Estende a FEAT-13 (`validado`), a FEAT-18 (habilidade da montaria) e o editor de conteúdo (FEAT-04, FEAT-37) sem mudar o que eles já entregam. Detalhes aprovados pelo autor em 2026-12-17 (ROADMAP §4, P-03 a P-06; README B.28, AC3 a AC6).
 
@@ -5479,3 +5479,4 @@ Decisão do autor de 2026-12-16 (README B.26, AA1 e AA2).
 | 1.101 | 2026-12-17 | FE | FEAT-42 `proposto` (README B.28, AC1): `ExecutableAbility.amplify`, `AbilityAmplifyOption` nas opções de habilidade, `amplify` em `useAbility` (combate e Preparar), `combatAbilityUsed.amplifiedUnits`, motivos `notAmplifiable`, `amplifyUnitsExceeded`, `notEnoughAmplifyCost`, validação do conteúdo e cenários com `fixture.rune-axe`. Pontos P-03 a P-06 (ROADMAP §4) em proposta. Aguarda aceite do BE. |
 | 1.102 | 2026-12-17 | FE | FEAT-42 continua `proposto`: P-03 a P-06 aprovadas pelo autor (README B.28, AC3 a AC6); marcações de proposta removidas. Sem mudança de formato. |
 | 1.103 | 2026-12-17 | BE | FEAT-42 `proposto (BE)`, três ajustes: (1) `amount` fixo em `donateLife`/`payGold` do `unitCost` (`basis: 'fixed'` não existia em `Quantity`); (2) `effectsPerUnit` com `trigger: null` e `cost: []`; (3) `amplify` opcional na entrada (ausente = `null`), para não recusar habilidades já publicadas. Caminhos de `CONTENT_INVALID` novos. Aguarda aceite do FE. |
+| 1.104 | 2026-12-17 | FE | FEAT-42 `acordado`: os três ajustes da v1.103 aceitos sem mudança. |
