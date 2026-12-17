@@ -2078,6 +2078,126 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
     }
   )
 
+  const resistance = 'elementResistance'
+  const immunity = 'elementImmunity'
+  const vulnerability = 'elementVulnerability'
+  it.each([
+    ['equipment', resistance, null, 4],
+    ['equipment', immunity, null, 0],
+    ['equipment', vulnerability, null, 10],
+    ['ability', resistance, null, 4],
+    ['ability', immunity, null, 0],
+    ['ability', vulnerability, null, 10],
+    ['removed', resistance, resistance, 4],
+    ['removed', immunity, immunity, 0],
+    ['removed', vulnerability, vulnerability, 10],
+    ['removed', vulnerability, null, 8],
+    ['equipment', resistance, resistance, 4],
+    ['ability', vulnerability, vulnerability, 10],
+    ['equipment', resistance, vulnerability, 5],
+    ['ability', immunity, vulnerability, 0],
+    ['neutral', resistance, null, 8],
+    ['other', immunity, null, 8],
+    ['effect', resistance, null, 6],
+    ['reflection', vulnerability, null, 8],
+    ['broken', immunity, null, 8],
+    ['break', immunity, resistance, 2],
+  ] as const)(
+    'REQ-120 AB3: %s %s com status %s recebe %i',
+    async (source, kind, status, damage) => {
+      const effect = makeEffect({
+        cost: [],
+        duration: {
+          kind: source === 'ability' ? 'infinite' : 'whileSourceActive',
+        },
+        activation: [{ kind, element: source === 'other' ? 'water' : 'fire' }],
+      })
+      const weapon = makeEquipmentCard({
+        modifiers: [],
+        effects: source === 'ability' ? [] : [effect],
+        abilities:
+          source === 'ability'
+            ? [executableAbility({ form: 'passive', effects: [effect] })]
+            : [],
+      })
+      const enemy = makeEnemy({ count: 1, health: 30 })
+      const combatCard = makeCombatEventCard({
+        goodOutcome: emptyOutcome,
+        badOutcome: emptyOutcome,
+        enemies: [
+          {
+            ...enemy,
+            abilities: [
+              executableAbility({
+                target: 'opponent',
+                element: source === 'neutral' ? null : 'fire',
+                power: 8,
+                effects:
+                  source === 'effect' || source === 'break'
+                    ? [
+                        makeEffect({
+                          cost: [],
+                          activation:
+                            source === 'break'
+                              ? [
+                                  { kind: 'breakEquipment', slots: ['weapon'] },
+                                  { kind: 'effectDamage', amount: 4 },
+                                ]
+                              : [{ kind: 'effectDamage', amount: 4 }],
+                        }),
+                      ]
+                    : [],
+              }),
+            ],
+            combatRules: { abilityPriority: ['highestPower'] },
+            modifiers: { ...enemy.modifiers, attack: 0, celerity: 12 },
+          },
+        ],
+      })
+      const player = makePlayerState()
+      const statuses = status
+        ? [
+            {
+              statusId: 'active',
+              sourceCardId: 'fixture.status',
+              effectIndex: 0,
+              text: 'Status',
+              mark: 'buff' as const,
+              activation: [{ kind: status, element: 'fire' as const }],
+              duration: { kind: 'infinite' as const },
+              remaining: null,
+            },
+          ]
+        : []
+      const game = setup({
+        combatOnly: true,
+        combatCard,
+        additionalCards: [weapon],
+        player: {
+          peak: 0,
+          health: 20,
+          statuses,
+          brokenEquipment: source === 'broken' ? ['weapon'] : [],
+          equipment: {
+            ...player.equipment,
+            weapon: source === 'removed' ? null : weapon.id,
+          },
+          modifiers: {
+            ...player.modifiers,
+            defense: 0,
+            evasion: 0,
+            reflection: source === 'reflection' ? 2 : 0,
+          },
+        },
+      })
+      await game.reveal()
+      expect(game.playerState().health).toBe(20 - damage)
+      expect(game.playerState().statuses).toEqual(statuses)
+      if (source === 'reflection')
+        expect(game.party().combat!.enemies[0].health).toBe(28)
+    }
+  )
+
   it('REQ-119: escolha de efeito disparado pausa e retoma o turno inimigo', async () => {
     const passive = executableAbility({
       form: 'passive',

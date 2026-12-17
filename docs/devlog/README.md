@@ -236,3 +236,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 205 | T-198 | [Operação Realinhar (FEAT-41)](205-T-198-operacao-realinhar.md) | REQ-245, REQ-246, REQ-247, REQ-248 |
 | 206 | 123-123-123 | [Textos das habilidades de equipamento](206-123-123-123-textos-de-habilidades.md) | Conteúdo |
 | 207 | equipamentos | [Textos de habilidades e efeitos de equipamento (§5 do guia de cartas) e AB3](207-equipamentos-textos-e-ab3.md) | Conteúdo |
+| 208 | AB3 | [Defesas elementais passivas do jogador](208-AB3-defesas-elementais.md) | REQ-120 |

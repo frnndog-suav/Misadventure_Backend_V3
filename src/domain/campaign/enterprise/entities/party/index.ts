@@ -2798,9 +2798,38 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     battle: TCombatState | null | undefined = this.props.combat
   ): Parameters<typeof resolveCombatTurn>[1] {
     const equipment = this.combatEquipment(player, cards)
+    const sources = this.abilityTriggerSources(
+      player,
+      cards,
+      battle ?? undefined
+    )
     const conditional = battle
-      ? this.conditionalCombatStatuses(player, cards, battle)
+      ? this.conditionalCombatStatuses(player, cards, battle, sources)
       : []
+    const passiveDefenses = sources.flatMap(
+      ({ origin, effects, passiveAbility }) => {
+        if (
+          !passiveAbility &&
+          origin?.type !== 'equipment' &&
+          origin?.type !== 'mount'
+        )
+          return []
+        return effects.flatMap((effect) => {
+          if (
+            effect.trigger !== null ||
+            effect.cost.length ||
+            (!passiveAbility && effect.duration.kind !== 'whileSourceActive')
+          )
+            return []
+          return effect.activation.filter(
+            ({ kind }) =>
+              kind === 'elementResistance' ||
+              kind === 'elementImmunity' ||
+              kind === 'elementVulnerability'
+          )
+        })
+      }
+    )
     return {
       health: player.health,
       snapshot: player,
@@ -2809,6 +2838,10 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       withSnapshot: (state) =>
         this.combatPlayer(state, cards, power, projectile, battle),
       statuses: player.statuses,
+      passiveDefenses: [
+        ...passiveDefenses,
+        ...conditional.flatMap(({ activation }) => activation),
+      ],
       projectileAccuracyIncluded: projectile,
       brokenEquipment: player.brokenEquipment,
       elementBonuses: elementBonusesOf(
@@ -2906,7 +2939,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
   private conditionalCombatStatuses(
     player: TPlayerState,
     cards: ReadonlyMap<string, TCard>,
-    state: TCombatState
+    state: TCombatState,
+    sources = this.abilityTriggerSources(player, cards, state)
   ) {
     const living = state.enemies.filter(({ health }) => health > 0).length
     const used =
@@ -2917,7 +2951,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       first !== undefined &&
       first !== null &&
       used.every(({ element }) => element === first)
-    return this.abilityTriggerSources(player, cards, state).flatMap((origin) =>
+    return sources.flatMap((origin) =>
       origin.effects.flatMap((effect, index) => {
         const trigger = effect.trigger
         if (!trigger || effect.cost.length !== 0) return []
@@ -4216,6 +4250,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     key: string
     effects: (TZoneCard | TEquipmentCard)['effects']
     origin?: TriggerSourceOrigin
+    passiveAbility?: boolean
   }[] {
     const zone = foundZone ?? cards.get(player.zoneId)
     const dimension =
@@ -4270,6 +4305,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
           return [
             {
               id: equipped.id,
+              passiveAbility: ability.form === 'passive',
               key: `${slot}:${equipped.id}:${ability.id}`,
               effects: ability.effects,
               origin: {
@@ -4337,6 +4373,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       return [
         {
           id: mount.id,
+          passiveAbility: ability.form === 'passive',
           key: `mount:${mount.id}:${ability.id}`,
           effects: ability.effects,
           origin: {

@@ -377,6 +377,7 @@ type CombatPlayer = {
   health: number
   modifiers: Readonly<Record<TModifier, number>>
   shield?: boolean
+  passiveDefenses?: TEffect['activation']
   projectileAccuracyIncluded?: boolean
   statuses?: readonly TPlayerStatus[]
   brokenEquipment?: readonly TEquipmentSlot[]
@@ -851,9 +852,12 @@ function damageEnemy(
 
 function elementalDefense(
   statuses: readonly TPlayerStatus[],
-  element: TElement | null
+  element: TElement | null,
+  passive: TEffect['activation'] = []
 ) {
-  const activations = statuses.flatMap(({ activation }) => activation)
+  const activations = statuses
+    .flatMap(({ activation }) => activation)
+    .concat(passive)
   return {
     resistant: activations.some(
       (item) => item.kind === 'elementResistance' && item.element === element
@@ -1476,7 +1480,7 @@ function resolveEnemyAbilities(
         id: memberId,
         health,
         element: null,
-        ...elementalDefense(player.statuses ?? [], ability.element),
+        ...elementalDefense(statuses, ability.element, player.passiveDefenses),
         defense: player.modifiers.defense,
         evasion: player.modifiers.evasion,
         reflection: player.modifiers.reflection,
@@ -1561,7 +1565,22 @@ function resolveEnemyAbilities(
             element: ability.element,
             config,
             roll,
-            targets: [{ ...target, health }],
+            targets: [
+              {
+                ...target,
+                health,
+                // Uma ativação anterior pode ter quebrado a fonte passiva.
+                // Os status ativos mantêm o recorte original do golpe.
+                ...elementalDefense(
+                  fighter.statuses ?? [],
+                  ability.element,
+                  (
+                    player.refresh?.(health, statuses, brokenEquipment) ??
+                    player
+                  ).passiveDefenses
+                ),
+              },
+            ],
             elemental: elementalRules(actor.statuses),
           })
           health = Math.max(0, health - result.damage)
