@@ -1,8 +1,9 @@
 [
   {
     "id": "123-123-123.a-capa-uiva",
+    "artAssetId": null,
     "title": "A Capa Uiva",
-    "flavorText": "A pele pendurada no galho fareja o caminho de volta.",
+    "flavorText": "A pele pendurada no galho alto balança sem vento e fareja o ar, rastreando o caminho de volta até você. O Lobo sem Sombra desliza entre as árvores como um espírito noturno pronto para a caça.",
     "enemies": [
       {
         "name": "Lobo sem Sombra",
@@ -53,7 +54,7 @@
     "escapeThreshold": 6,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Ganhe 5 de ouro.",
+      "text": "Quando o uivo se dissipa na neblina, você encontra moedas de ouro abandonadas na raiz da árvore.",
       "steps": [
         {
           "type": "effect",
@@ -74,7 +75,7 @@
       ]
     },
     "badOutcome": {
-      "text": "A dificuldade de fuga aumenta em 2 por 2 vezes suas.",
+      "text": "O sopro gelado do espírito atravessa seu peito, dissipando imediatamente seus efeitos positivos.",
       "steps": [
         {
           "type": "effect",
@@ -99,8 +100,9 @@
   },
   {
     "id": "123-123-123.a-casa-sobre-patas",
+    "artAssetId": null,
     "title": "A Casa sobre Patas",
-    "flavorText": "O alpendre dobra os joelhos para dar passagem à dona.",
+    "flavorText": "A madeira podre range alto enquanto o alpendre dobra os joelhos gigantes para dar passagem à sua dona. A Bruxa do Mangue desce os degraus com um caldeirão tóxico fumegante, fechando qualquer rota de fuga.",
     "enemies": [
       {
         "name": "Bruxa do Mangue",
@@ -151,7 +153,7 @@
     "escapeThreshold": null,
     "noEscape": true,
     "goodOutcome": {
-      "text": "Compre 2 recompensas da zona. +20% de Celeridade até sair da zona.",
+      "text": "Vencida a dona do mangue, você saqueia duas recompensas da cabana e ganha celeridade extra nesta zona. ",
       "steps": [
         {
           "type": "drawRewards",
@@ -181,7 +183,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca a montaria em uso. A dificuldade de fuga aumenta em 1 por 2 vezes suas.",
+      "text": "O vapor amargo do caldeirão envolve seus ombros e dissipa todos os seus efeitos positivos.",
       "steps": [
         {
           "type": "effect",
@@ -221,8 +223,9 @@
   },
   {
     "id": "123-123-123.a-casca-do-campeao",
+    "artAssetId": null,
     "title": "A Casca do Campeão",
-    "flavorText": "Os furos do queijo suíço se abrem para espiar a banca rival.",
+    "flavorText": "Os furos amarelados do queijo suíço se abrem como olhos vigilantes para espiar a banca rival da praça. O Queijo de Guarda rola pesadamente entre as barracas, defendendo seu território com uma crosta impenetrável.",
     "enemies": [
       {
         "name": "Queijo de Guarda",
@@ -273,7 +276,7 @@
     "escapeThreshold": null,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Ganhe 5 de ouro.",
+      "text": "Vencida a rodada livre, você recolhe as moedas apostadas na banca e embolsa um prêmio em ouro.",
       "steps": [
         {
           "type": "effect",
@@ -294,7 +297,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-2 de Reflexão por 2 vezes suas.",
+      "text": "A superfície elástica rebate seu próprio golpe com força inesperada, reduzindo sua reflexão nos próximos turnos.",
       "steps": [
         {
           "type": "effect",
@@ -325,7 +328,7 @@
   {
     "id": "123-123-123.a-conta-da-casa",
     "title": "A Conta da Casa",
-    "flavorText": "A cerveja cruza o salão sem derramar o caneco.",
+    "flavorText": "O aroma de malte cruza o salão enquanto uma caneca espumante desliza sem derramar uma única gota. O Caneco de Espuma parte para o ataque, decidido a cobrar um brinde forçado de cada viajante.",
     "enemies": [
       {
         "name": "Caneco de Espuma",
@@ -376,7 +379,7 @@
     "escapeThreshold": 7,
     "noEscape": false,
     "goodOutcome": {
-      "text": "+20% de Perfuração até sair da zona.",
+      "text": "Ao esvaziar o caneco rebelde, você sente um vigor renovado que afia seus golpes e aumenta sua perfuração nesta zona.",
       "steps": [
         {
           "type": "effect",
@@ -402,7 +405,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 3 de ouro. -20% de Precisão até sair da zona.",
+      "text": "A espuma gelada respinga no seu rosto enquanto a conta é cobrada à força, custando ouro e prejudicando sua precisão.",
       "steps": [
         {
           "type": "effect",
@@ -448,7 +451,7 @@
   {
     "id": "123-123-123.a-margem-que-respira",
     "title": "A Margem que Respira",
-    "flavorText": "O cais inteiro repousa sobre uma folha que se fecha ao anoitecer.",
+    "flavorText": "Todo o cais de madeira repousa sobre uma folha colossal que começa a se fechar ao cair da noite. A Vitória-Régia Abissal desperta sob a superfície escura, revelando seu jardim submerso.",
     "enemies": [
       {
         "name": "Vitória-Régia Abissal",
@@ -499,7 +502,7 @@
     "escapeThreshold": 17,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 2 recompensas da zona. Recupere 9 de Vigor.",
+      "text": "Vencida a guardiã do lago, você obtém duas recompensas e restaura boa parte do seu vigor.",
       "steps": [
         {
           "type": "drawRewards",
@@ -524,7 +527,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-2 de Celeridade por 2 vezes suas. Perca 2 de ouro.",
+      "text": "O fechar lento das pétalas sombrias dissipa todos os seus efeitos positivos.",
       "steps": [
         {
           "type": "effect",
@@ -571,7 +574,7 @@
   {
     "id": "123-123-123.a-montanha-troca-de-pele",
     "title": "A Montanha Troca de Pele",
-    "flavorText": "Uma escama dracônica cai sobre a aldeia e cobre a praça.",
+    "flavorText": "Uma escama dracônica gigantesca se solta do pico e cobre a praça inteira com fumaça. A Matriarca da Caldeira desperta com uma erupção ancestral pronta para varrer o local.",
     "enemies": [
       {
         "name": "Matriarca da Caldeira",
@@ -622,7 +625,7 @@
     "escapeThreshold": 16,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 2 recompensas da zona. Ganhe 4 de ouro.",
+      "text": "Após o embate vulcânico, você conquista duas recompensas e embolsa ouro.",
       "steps": [
         {
           "type": "drawRewards",
@@ -647,7 +650,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-2 de Defesa por 2 vezes suas. -2 de Esquiva por 2 vezes suas.",
+      "text": "As cinzas espessas da erupção dissipam todos os seus efeitos positivos.",
       "steps": [
         {
           "type": "effect",
@@ -700,7 +703,7 @@
   {
     "id": "123-123-123.a-ronda-dos-invisiveis",
     "title": "A Ronda dos Invisíveis",
-    "flavorText": "Só o fecho de ouro denuncia a capa que vem pelo beco.",
+    "flavorText": "Apenas o brilho metálico do fecho de ouro denuncia a capa vazia que desliza silenciosamente pelo beco. O Fecho Fugitivo avança como um espírito arcano, pronto para apertar um nó cego em quem cruzar seu caminho.",
     "enemies": [
       {
         "name": "Fecho Fugitivo",
@@ -751,7 +754,7 @@
     "escapeThreshold": 9,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 1 carta.",
+      "text": "Ao desvendar o truque espiritual do fecho, você encontra uma nova estratégia entre seus pertences e compra uma carta com calma.",
       "steps": [
         {
           "type": "effect",
@@ -772,7 +775,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-3 de Esquiva por 2 vezes suas.",
+      "text": "O tecido invisível se enrosca em seus passos, dificultando seus reflexos e reduzindo sua esquiva temporariamente.",
       "steps": [
         {
           "type": "effect",
@@ -803,7 +806,7 @@
   {
     "id": "123-123-123.ameias-de-papelao",
     "title": "Ameias de Papelão",
-    "flavorText": "A fortificação avança sempre que a sentinela pisca.",
+    "flavorText": "A fortificação improvisada avança silenciosamente toda vez que a sentinela pisca os olhos. A Caixa Tática realiza uma dobra militar, pronta para surpreender o invasor.",
     "enemies": [
       {
         "name": "Caixa Tática",
@@ -854,7 +857,7 @@
     "escapeThreshold": 12,
     "noEscape": false,
     "goodOutcome": {
-      "text": "+25% de Ataque até sair da zona.",
+      "text": "Desmontada a caixa, você sente a confiança crescer e aumenta seu ataque nesta zona.",
       "steps": [
         {
           "type": "effect",
@@ -880,7 +883,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 3 de ouro. -25% de Celeridade até sair da zona.",
+      "text": "O truque tático custa parte do seu ouro e reduz sua celeridade até deixar a fortaleza.",
       "steps": [
         {
           "type": "effect",
@@ -926,7 +929,7 @@
   {
     "id": "123-123-123.areia-emprestada",
     "title": "Areia Emprestada",
-    "flavorText": "A cauda atravessa o vidro no último grão.",
+    "flavorText": "O tempo parece congelar quando a cauda curva atravessa o vidro no exato último grão. O Escorpião da Ampulheta avança com precisão arcana sobre as dunas quentes.",
     "enemies": [
       {
         "name": "Escorpião da Ampulheta",
@@ -977,7 +980,7 @@
     "escapeThreshold": null,
     "noEscape": false,
     "goodOutcome": {
-      "text": "+3 de Reflexão por 2 vezes suas.",
+      "text": "Parada a ampulheta, você se sente mais focado e aumenta sua reflexão nos próximos turnos.",
       "steps": [
         {
           "type": "effect",
@@ -1004,7 +1007,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 3 de ouro. -3 de Esquiva por 2 vezes suas.",
+      "text": "Os grãos perdidos drenam parte do seu ouro e reduzem sua esquiva temporariamente.",
       "steps": [
         {
           "type": "effect",
@@ -1051,7 +1054,7 @@
   {
     "id": "123-123-123.aves-de-cerco",
     "title": "Aves de Cerco",
-    "flavorText": "O poleiro recua até a corda ficar tensa.",
+    "flavorText": "O poleiro de madeira recua devagar até a corda grossa da catapulta ficar totalmente tensa. Dois Galos de Catapulta preparam seu voo balístico por cima das muralhas.",
     "enemies": [
       {
         "name": "Galo de Catapulta",
@@ -1102,7 +1105,7 @@
     "escapeThreshold": 5,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 1 recompensa da zona. Compre 1 carta.",
+      "text": "Evitado o bombardeio de penas, você recolhe uma recompensa e compra uma nova carta.",
       "steps": [
         {
           "type": "drawRewards",
@@ -1127,7 +1130,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 1 de ouro. -2 de Precisão por 2 vezes suas.",
+      "text": "A confusão nas ameias faz você perder uma moeda de ouro durante a esquiva.",
       "steps": [
         {
           "type": "effect",
@@ -1174,7 +1177,7 @@
   {
     "id": "123-123-123.bafo-da-galeria",
     "title": "Bafo da Galeria",
-    "flavorText": "As gotas congelam antes de tocar o chão.",
+    "flavorText": "As gotas que escorrem do teto da mina congelam no ar antes mesmo de tocar o chão de pedra. Dois Morcegos de Geada voam em círculos, espalhando ecos frios pela galeria estreita.",
     "enemies": [
       {
         "name": "Morcego de Geada",
@@ -1225,7 +1228,7 @@
     "escapeThreshold": 13,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Recupere 4 de Vigor.",
+      "text": "Superado o frio cortante, você encontra abrigo seco atrás de uma viga e restaura parte do seu vigor.",
       "steps": [
         {
           "type": "effect",
@@ -1246,7 +1249,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-10% de Esquiva por 2 vezes suas.",
+      "text": "O gelo fino sob suas botas reduz sua esquiva durante os próximos turnos.",
       "steps": [
         {
           "type": "effect",
@@ -1277,7 +1280,7 @@
   {
     "id": "123-123-123.balde-ao-fundo",
     "title": "Balde ao Fundo",
-    "flavorText": "O balde furado sobe cheio de mãos.",
+    "flavorText": "As tábuas do poço rangem enquanto o balde furado sobe lentamente, transbordando mãos pálidas e úmidas. Dois Oráculos Afogados emergem da água turva, murmurando presságios líquidos contra quem se aproxima.",
     "enemies": [
       {
         "name": "Oráculo Afogado",
@@ -1328,7 +1331,7 @@
     "escapeThreshold": 10,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 1 recompensa da zona. Compre 1 carta.",
+      "text": "Silenciadas as vozes do poço, você resgata uma recompensa do fundo e encontra um novo recurso para sua mão.",
       "steps": [
         {
           "type": "drawRewards",
@@ -1353,7 +1356,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 1 de ouro. A dificuldade de fuga aumenta em 1 por 2 vezes suas.",
+      "text": "Uma mão úmida roça sua bolsa antes de afundar de volta, levando consigo uma moeda de ouro.",
       "steps": [
         {
           "type": "effect",
@@ -1395,7 +1398,7 @@
   {
     "id": "123-123-123.bandeira-no-pico",
     "title": "Bandeira no Pico",
-    "flavorText": "O pano aponta para baixo e a neve sobe.",
+    "flavorText": "O pano esfarrapado aponta para o chão enquanto a neve sobe desafiando a gravidade da serra. O Porta-Estandarte do Vendaval e o Grifo de Rajada defendem o cume com ventos cortantes.",
     "enemies": [
       {
         "name": "Porta-Estandarte do Vendaval",
@@ -1491,7 +1494,7 @@
     "escapeThreshold": 9,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 1 recompensa da zona. Remova seus efeitos negativos. Ganhe 8 de ouro.",
+      "text": "Fincada a sua vitória no pico, você obtém uma recompensa, remove seus efeitos negativos e embolsa ouro.",
       "steps": [
         {
           "type": "drawRewards",
@@ -1532,7 +1535,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-2 de Reflexão por 2 vezes suas.",
+      "text": "O vento inverso desequilibra sua postura, reduzindo sua reflexão nos próximos turnos.",
       "steps": [
         {
           "type": "effect",
@@ -1563,7 +1566,7 @@
   {
     "id": "123-123-123.banho-de-enxofre",
     "title": "Banho de Enxofre",
-    "flavorText": "A placa recomenda fechar os olhos e correr.",
+    "flavorText": "A velha placa de aviso recomenda fechar os olhos imediatamente e correr sem olhar para trás. Dois Gêiseres Malcriados entram em erupção sincronizada, disparando jatos amarelos.",
     "enemies": [
       {
         "name": "Gêiser Malcriado",
@@ -1614,7 +1617,7 @@
     "escapeThreshold": 7,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Remova seus efeitos negativos. Ganhe 8 de ouro.",
+      "text": "Superada a névoa sulfurosa, você remove seus efeitos negativos e embolsa moedas de ouro.",
       "steps": [
         {
           "type": "effect",
@@ -1651,7 +1654,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 3 de ouro. -2 de Celeridade por 2 vezes suas.",
+      "text": "O vapor denso leva parte do seu ouro e reduz sua celeridade nos próximos turnos.",
       "steps": [
         {
           "type": "effect",
@@ -1698,7 +1701,7 @@
   {
     "id": "123-123-123.banquete-frio",
     "title": "Banquete Frio",
-    "flavorText": "Há um lugar vazio à mesa e gelo no seu prato.",
+    "flavorText": "A mesa da pensão está posta com um lugar vazio e uma fina camada de gelo cobrindo o seu prato. O Cozinheiro do Além e o Colchão Faminto servem uma refeição macabra onde o prato principal é você.",
     "enemies": [
       {
         "name": "Cozinheiro do Além",
@@ -1794,7 +1797,7 @@
     "escapeThreshold": 14,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 1 recompensa da zona. +2 de Reflexão por 2 vezes suas.",
+      "text": "Encerrado o jantar sombrio, você reivindica uma recompensa da cozinha e se sente mais preparado para refletir ataques.",
       "steps": [
         {
           "type": "drawRewards",
@@ -1825,7 +1828,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-2 de Esquiva por 2 vezes suas.",
+      "text": "O frio cortante da sala entorpece suas pernas, dificultando sua capacidade de desviar por algumas vezes.",
       "steps": [
         {
           "type": "effect",
@@ -1856,7 +1859,7 @@
   {
     "id": "123-123-123.boia-a-vista",
     "title": "Boia à Vista",
-    "flavorText": "O bico inflável fura o bote de resgate.",
+    "flavorText": "O bico inflável avança flutuando rapidamente e fura o casco do bote de resgate em um segundo. O Flamingo Blindado desliza sobre a rebentação, preparando um mergulho rosa implacável.",
     "enemies": [
       {
         "name": "Flamingo Blindado",
@@ -1907,7 +1910,7 @@
     "escapeThreshold": 11,
     "noEscape": false,
     "goodOutcome": {
-      "text": "+2 de Reflexão até sair da zona.",
+      "text": "Após desinflar a ameaça costeira, você se sente mais alerta e aumenta sua reflexão nesta zona.",
       "steps": [
         {
           "type": "effect",
@@ -1933,7 +1936,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 2 de ouro.",
+      "text": "Um choque d'água inesperado apaga sua guarda e dissipa seus efeitos positivos.",
       "steps": [
         {
           "type": "effect",
@@ -1958,7 +1961,7 @@
   {
     "id": "123-123-123.botas-na-lama",
     "title": "Botas na Lama",
-    "flavorText": "O barro já aprendeu a dar o primeiro passo.",
+    "flavorText": "O barro escuro se agita em uma silhueta grossa e dá o primeiro passo pesado na sua direção. O Lodo Sapateiro avança pela margem, determinado a prender seus pés no fundo do mangue.",
     "enemies": [
       {
         "name": "Lodo Sapateiro",
@@ -2009,7 +2012,7 @@
     "escapeThreshold": 14,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Recupere 9 de Vida.",
+      "text": "Livre da lama traidora, você encontra terreno firme para respirar e recuperar uma boa quantidade de vida.",
       "steps": [
         {
           "type": "effect",
@@ -2030,7 +2033,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-3 de Reflexão por 2 vezes suas.",
+      "text": "A sujeira espessa se agarra ao seu equipamento, reduzindo sua reflexão por algumas vezes.",
       "steps": [
         {
           "type": "effect",
@@ -2061,7 +2064,7 @@
   {
     "id": "123-123-123.caca-ao-milho",
     "title": "Caça ao Milho",
-    "flavorText": "O bico risca faíscas entre as espigas secas.",
+    "flavorText": "O bico metálico risca faíscas elétricas entre as espigas secas enquanto o céu escurece de fumaça. O Corvo de Lata e a Galinha de Estopim protegem o milharal com bicadas estáticas e estouros incendiários.",
     "enemies": [
       {
         "name": "Corvo de Lata",
@@ -2157,7 +2160,7 @@
     "escapeThreshold": 5,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 1 recompensa da zona. Ganhe 5 de ouro.",
+      "text": "Com o milharal calmo novamente, você recolhe uma recompensa entre os caules e encontra ouro perdido no celeiro.",
       "steps": [
         {
           "type": "drawRewards",
@@ -2182,7 +2185,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 1 de ouro.",
+      "text": "Entre faíscas e fumaça, uma moeda escorrega da sua bolsa e se perde no meio das folhas secas.",
       "steps": [
         {
           "type": "effect",
@@ -2207,7 +2210,7 @@
   {
     "id": "123-123-123.cantis-vazios",
     "title": "Cantis Vazios",
-    "flavorText": "A caravana vende a mesma gota em seis tendas.",
+    "flavorText": "A caravana desonesta vende exatamente a mesma gota de água em seis tendas diferentes. O Batedor da Miragem surge entre os tecidos com um corte de siroco.",
     "enemies": [
       {
         "name": "Batedor da Miragem",
@@ -2258,7 +2261,7 @@
     "escapeThreshold": 9,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Ganhe 4 de ouro.",
+      "text": "Desmascarada a fraude do deserto, você recupera algumas moedas de ouro esquecidas na tenda.",
       "steps": [
         {
           "type": "effect",
@@ -2279,7 +2282,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-20% de Celeridade por 2 vezes suas.",
+      "text": "O calor seco da miragem reduz sua celeridade pelos próximos turnos.",
       "steps": [
         {
           "type": "effect",
@@ -2310,7 +2313,7 @@
   {
     "id": "123-123-123.capulhos-abertos",
     "title": "Capulhos Abertos",
-    "flavorText": "Cada tufo branco guarda uma fileira de dentes de leite.",
+    "flavorText": "A plantação parece macia à distância, mas cada tufo branco guarda uma fileira de dentes de leite afiados. Dois tufos de Algodão Carnívoro saltam dos galhos, disparando fios orgânicos em sua direção.",
     "enemies": [
       {
         "name": "Algodão Carnívoro",
@@ -2361,7 +2364,7 @@
     "escapeThreshold": 8,
     "noEscape": false,
     "goodOutcome": {
-      "text": "+15% de Esquiva por 2 vezes suas.",
+      "text": "Superado o abraço espinhoso, você se movimenta com mais leveza entre os arbustos, ganhando esquiva temporária.",
       "steps": [
         {
           "type": "effect",
@@ -2388,7 +2391,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-15% de Ataque por 2 vezes suas.",
+      "text": "Os fios pegajosos se prendem em seus braços, reduzindo a força do seu ataque por algumas vezes.",
       "steps": [
         {
           "type": "effect",
@@ -2419,7 +2422,7 @@
   {
     "id": "123-123-123.casco-de-porcelana",
     "title": "Casco de Porcelana",
-    "flavorText": "O casco emerge com a louça desaparecida da vila.",
+    "flavorText": "O casco reluzente emerge devagar da água levando colada toda a louça desaparecida da vila vizinha. O Cágado Esmaltado gira sobre a lama para desferir uma pratada certeira.",
     "enemies": [
       {
         "name": "Cágado Esmaltado",
@@ -2470,7 +2473,7 @@
     "escapeThreshold": 9,
     "noEscape": false,
     "goodOutcome": {
-      "text": "+3 de Perfuração por 2 vezes suas.",
+      "text": "Recolhidos os cacos finos, você sente seus movimentos mais agudos e ganha perfuração.",
       "steps": [
         {
           "type": "effect",
@@ -2497,7 +2500,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-3 de Precisão por 2 vezes suas.",
+      "text": "O brilho da porcelana molhada ofusca sua visão, reduzindo sua precisão temporariamente.",
       "steps": [
         {
           "type": "effect",
@@ -2528,7 +2531,7 @@
   {
     "id": "123-123-123.cerco-pelo-avesso",
     "title": "Cerco pelo Avesso",
-    "flavorText": "A ponte levadiça sobe dos dois lados do fosso.",
+    "flavorText": "A ponte levadiça sobe ao mesmo tempo dos dois lados do fosso, trancando todos lá dentro. O Castelão de Mithril protege o portão de prata em um duelo inevitável.",
     "enemies": [
       {
         "name": "Castelão de Mithril",
@@ -2579,7 +2582,7 @@
     "escapeThreshold": null,
     "noEscape": true,
     "goodOutcome": {
-      "text": "Compre 2 recompensas da zona. Ganhe 5 de ouro.",
+      "text": "Vencido o senhor do castelo, você saqueia duas recompensas e embolsa ouro.",
       "steps": [
         {
           "type": "drawRewards",
@@ -2604,7 +2607,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-2 de Reflexão por 2 vezes suas.",
+      "text": "A energia do portão dissipa seus efeitos positivos e reduz sua reflexão por alguns turnos.",
       "steps": [
         {
           "type": "effect",
@@ -2635,7 +2638,7 @@
   {
     "id": "123-123-123.conselho-das-raizes",
     "title": "Conselho das Raízes",
-    "flavorText": "A mata votou por unanimidade pela expulsão dos bípedes.",
+    "flavorText": "O murmúrio das copas se transforma em sentença quando a mata vota por unanimidade pela expulsão dos bípedes. O Ancião de Freixo ergue seus galhos maciços para aplicar o abraço do bosque.",
     "enemies": [
       {
         "name": "Ancião de Freixo",
@@ -2686,7 +2689,7 @@
     "escapeThreshold": 19,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 2 recompensas da zona. Recupere 7 de Vigor.",
+      "text": "Respeitado pela floresta após o duelo, você recebe duas recompensas e restaura parte do seu vigor.",
       "steps": [
         {
           "type": "drawRewards",
@@ -2711,7 +2714,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 1 de ouro. -2 de Celeridade por 2 vezes suas.",
+      "text": "As raízes severas dissipam seus efeitos positivos e exigem uma pequena taxa de ouro pela invasão.",
       "steps": [
         {
           "type": "effect",
@@ -2758,7 +2761,7 @@
   {
     "id": "123-123-123.controle-de-qualidade",
     "title": "Controle de Qualidade",
-    "flavorText": "Sobrou uma bolha no plástico antiestresse e ninguém quer ceder.",
+    "flavorText": "Sobrou exatamente uma bolha intacta no plástico antiestresse e ninguém quer ceder. O Inspetor de Bolhas avança disparando um estalo seco de energia sônica.",
     "enemies": [
       {
         "name": "Inspetor de Bolhas",
@@ -2809,7 +2812,7 @@
     "escapeThreshold": 11,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Ganhe 5 de ouro.",
+      "text": "Aprovado na inspeção rígida, você recebe uma pequena gratificação em ouro.",
       "steps": [
         {
           "type": "effect",
@@ -2830,7 +2833,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-2 de Defesa por 2 vezes suas.",
+      "text": "O estalo repetitivo tira seu foco e remove todos os seus efeitos positivos.",
       "steps": [
         {
           "type": "effect",
@@ -2861,7 +2864,7 @@
   {
     "id": "123-123-123.coro-do-brejo",
     "title": "Coro do Brejo",
-    "flavorText": "O primeiro coaxo racha a pedra do altar.",
+    "flavorText": "A água parada borbulha antes do primeiro coaxo estrondoso rachar a pedra antiga do altar afundado. O Sapo Sacristão infla o papo ressonante para entoar um salmo sônico por todo o brejo.",
     "enemies": [
       {
         "name": "Sapo Sacristão",
@@ -2912,7 +2915,7 @@
     "escapeThreshold": null,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 1 recompensa da zona. +25% de Reflexão por 2 vezes suas.",
+      "text": "Com o silêncio devolvido às águas, você encontra uma recompensa submersa e fortalece sua reflexão.",
       "steps": [
         {
           "type": "drawRewards",
@@ -2943,7 +2946,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 1 de ouro. -2 de Ataque por 2 vezes suas.",
+      "text": "O eco sônico abala sua bolsa e faz uma moeda de ouro escapar para dentro da lama.",
       "steps": [
         {
           "type": "effect",
@@ -2990,7 +2993,7 @@
   {
     "id": "123-123-123.coroa-no-escuro",
     "title": "Coroa no Escuro",
-    "flavorText": "Cada joia da coroa de ossos abre uma pupila.",
+    "flavorText": "Nas profundezas das catacumbas, cada joia da coroa de ossos abre uma pupila sombria fixa em você. O Rei das Catacumbas ergue seu cetro, impondo uma sentença do abismo sem direito a fuga.",
     "enemies": [
       {
         "name": "Rei das Catacumbas",
@@ -3041,7 +3044,7 @@
     "escapeThreshold": null,
     "noEscape": true,
     "goodOutcome": {
-      "text": "Compre 2 recompensas da zona. +3 de Precisão até sair da zona. Ganhe 1 de Pico.",
+      "text": "Derrubado o monarca das sombras, você conquista duas recompensas, aumenta sua precisão e ganha 1 de Pico.",
       "steps": [
         {
           "type": "drawRewards",
@@ -3087,7 +3090,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 3 de ouro. -3 de Reflexão até sair da zona.",
+      "text": "O peso da coroa anula seus efeitos positivos, consome parte do seu ouro e reduz sua reflexão na zona.",
       "steps": [
         {
           "type": "effect",
@@ -3133,7 +3136,7 @@
   {
     "id": "123-123-123.debaixo-da-falesia",
     "title": "Debaixo da Falésia",
-    "flavorText": "A pérola vibra a cada recuo do mar.",
+    "flavorText": "A pérola brilhante vibra com frequência crescente a cada recuo violento das ondas contra a rocha. Duas Ostras de Pressão estalam suas conchas pesadas em disparos sônicos.",
     "enemies": [
       {
         "name": "Ostra de Pressão",
@@ -3184,7 +3187,7 @@
     "escapeThreshold": 11,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Remova seus efeitos negativos. Ganhe 8 de ouro.",
+      "text": "Terminada a maré sonora, você limpa seus efeitos negativos e recolhe moedas brilhantes entre as pedras.",
       "steps": [
         {
           "type": "effect",
@@ -3221,7 +3224,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 2 de ouro.",
+      "text": "A vibração aguda na caverna costeira remove imediatamente todos os seus efeitos positivos.",
       "steps": [
         {
           "type": "effect",
@@ -3246,7 +3249,7 @@
   {
     "id": "123-123-123.dentes-na-trilha",
     "title": "Dentes na Trilha",
-    "flavorText": "As pegadas de aço terminam debaixo da sua bota.",
+    "flavorText": "As pegadas de aço enferrujado avançam sozinhas pela terra úmida e terminam exatamente debaixo da sua bota. Duas Armadilhas Andantes fecham suas mandíbulas metálicas em um bote sincronizado.",
     "enemies": [
       {
         "name": "Armadilha Andante",
@@ -3297,7 +3300,7 @@
     "escapeThreshold": 6,
     "noEscape": false,
     "goodOutcome": {
-      "text": "+2 de Precisão por 2 vezes suas.",
+      "text": "Ao travar os mecanismos de ferrugem, você aguça sua atenção no terreno e melhora sua precisão.",
       "steps": [
         {
           "type": "effect",
@@ -3324,7 +3327,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca a montaria em uso. -1 de Celeridade por 2 vezes suas.",
+      "text": "O estalo súbito do metal quebra sua concentração e remove todos os seus efeitos positivos.",
       "steps": [
         {
           "type": "effect",
@@ -3370,7 +3373,7 @@
   {
     "id": "123-123-123.dizimo-da-horta",
     "title": "Dízimo da Horta",
-    "flavorText": "A cerca cede sob o peso de uma colheita de treze anos.",
+    "flavorText": "A cerca de madeira cede sob o peso colossal de uma colheita que fermentou por treze anos. A Abóbora de Aluguel estende suas raízes sombrias para cobrar o atraso diretamente dos seus bolsos.",
     "enemies": [
       {
         "name": "Abóbora de Aluguel",
@@ -3421,7 +3424,7 @@
     "escapeThreshold": 19,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 2 recompensas da zona. Recupere 11 de Vida.",
+      "text": "Derrubada a gigante da horta, você colhe duas recompensas da plantação e recupera uma boa quantia de vida.",
       "steps": [
         {
           "type": "drawRewards",
@@ -3446,7 +3449,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 3 de ouro. -3 de Esquiva até sair da zona.",
+      "text": "As raízes de cobrança arrancam seus buffs, levam parte do seu ouro e deixam sua esquiva comprometida na zona.",
       "steps": [
         {
           "type": "effect",
@@ -3492,7 +3495,7 @@
   {
     "id": "123-123-123.duna-de-navalhas",
     "title": "Duna de Navalhas",
-    "flavorText": "Uma barbatana risca o deserto de ponta a ponta.",
+    "flavorText": "Uma barbatana afiada risca o mar de areia dourada de ponta a ponta em velocidade constante. Duas Raias de Areia emergem em um mergulho seco pronto para cercar sua passagem.",
     "enemies": [
       {
         "name": "Raia de Areia",
@@ -3543,7 +3546,7 @@
     "escapeThreshold": 6,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Ganhe 5 de ouro.",
+      "text": "Com as dunas novamente tranquilas, você encontra ouro antigo exposto pelo vento.",
       "steps": [
         {
           "type": "effect",
@@ -3564,7 +3567,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-2 de Defesa por 2 vezes suas.",
+      "text": "A tempestade de areia leve dissipa imediatamente todos os seus efeitos positivos.",
       "steps": [
         {
           "type": "effect",
@@ -3595,7 +3598,7 @@
   {
     "id": "123-123-123.estouro-da-manada",
     "title": "Estouro da Manada",
-    "flavorText": "O chão treme e uma montanha de pelo passa pela porteira.",
+    "flavorText": "O chão inteiro começa a tremer e uma montanha cinzenta de pelo atravessa a porteira de madeira. O Bisão de Basalto dispara em chifrada de pedra sem deixar qualquer rota de fuga.",
     "enemies": [
       {
         "name": "Bisão de Basalto",
@@ -3646,7 +3649,7 @@
     "escapeThreshold": null,
     "noEscape": true,
     "goodOutcome": {
-      "text": "Compre 2 recompensas da zona. Compre 1 carta.",
+      "text": "Encerrada a corrida selvagem, você recebe duas recompensas e compra uma nova carta.",
       "steps": [
         {
           "type": "drawRewards",
@@ -3671,7 +3674,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 3 de ouro. -3 de Precisão até sair da zona. Perca a montaria em uso.",
+      "text": "A poeira pesada remove seus efeitos positivos, custa ouro e reduz sua precisão na zona.",
       "steps": [
         {
           "type": "effect",
@@ -3732,7 +3735,7 @@
   {
     "id": "123-123-123.farofa-em-perigo",
     "title": "Farofa em Perigo",
-    "flavorText": "O último farelo segue para a colina sob escolta.",
+    "flavorText": "O último farelo da merenda segue rapidamente para a colina sob escolta militar organizada. Duas Formigas de Piquenique avançam em marcha de migalhas para reivindicar o lanche.",
     "enemies": [
       {
         "name": "Formiga de Piquenique",
@@ -3783,7 +3786,7 @@
     "escapeThreshold": 8,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Ganhe 4 de ouro.",
+      "text": "Salvo o piquenique no campo, você recolhe moedas de ouro caídas sobre a toalha xadrez.",
       "steps": [
         {
           "type": "effect",
@@ -3804,7 +3807,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-25% de Reflexão por 2 vezes suas.",
+      "text": "As mordidas rápidas atrapalham sua concentração e reduzem sua reflexão por alguns turnos.",
       "steps": [
         {
           "type": "effect",
@@ -3835,7 +3838,7 @@
   {
     "id": "123-123-123.farol-a-deriva",
     "title": "Farol à Deriva",
-    "flavorText": "Os barcos seguem a luz até os tentáculos.",
+    "flavorText": "Os barcos da enseada seguem fielmente o facho elétrico que gira na água até dar de cara com tentáculos. A Medusa de Tempestade flutua em meio à neblina marinha, iluminando o perigo.",
     "enemies": [
       {
         "name": "Medusa de Tempestade",
@@ -3886,7 +3889,7 @@
     "escapeThreshold": 18,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 2 recompensas da zona. Ganhe 4 de ouro.",
+      "text": "Afastada a tempestade flutuante, você recolhe duas recompensas na praia e encontra ouro perdido.",
       "steps": [
         {
           "type": "drawRewards",
@@ -3911,7 +3914,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 1 de ouro. A dificuldade de fuga aumenta em 2 por 2 vezes suas.",
+      "text": "A descarga elétrica estala na superfície, removendo seus efeitos positivos e custando ouro.",
       "steps": [
         {
           "type": "effect",
@@ -3953,7 +3956,7 @@
   {
     "id": "123-123-123.ferro-nervoso",
     "title": "Ferro Nervoso",
-    "flavorText": "Os pregos da ponte saltam para os chifres.",
+    "flavorText": "Os pregos soltos da ponte vibram com força e saltam diretamente para se prender nos chifres retorcidos. O Cabrito Magnético abaixa a cabeça, carregado de eletricidade estática entre as pedras.",
     "enemies": [
       {
         "name": "Cabrito Magnético",
@@ -4004,7 +4007,7 @@
     "escapeThreshold": null,
     "noEscape": false,
     "goodOutcome": {
-      "text": "+2 de Perfuração por 2 vezes suas.",
+      "text": "Descarregada a tensão elétrica, você aproveita o metal magnetizado para aumentar sua perfuração.",
       "steps": [
         {
           "type": "effect",
@@ -4031,7 +4034,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-2 de Precisão por 2 vezes suas.",
+      "text": "O campo magnético desvia ligeiramente seus movimentos, reduzindo sua precisão por alguns turnos.",
       "steps": [
         {
           "type": "effect",
@@ -4062,7 +4065,7 @@
   {
     "id": "123-123-123.flor-do-oasis",
     "title": "Flor do Oásis",
-    "flavorText": "Uma fita macia esconde uma centena de espinhos.",
+    "flavorText": "Uma fita macia e colorida balança na brisa escondendo uma centena de espinhos venenosos. O Cacto de Seda e o Batedor da Miragem protegem a borda do oásis.",
     "enemies": [
       {
         "name": "Cacto de Seda",
@@ -4158,7 +4161,7 @@
     "escapeThreshold": 13,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 1 recompensa da zona. Compre 1 carta.",
+      "text": "Superada a emboscada florida, você coleta uma recompensa e compra uma nova carta.",
       "steps": [
         {
           "type": "drawRewards",
@@ -4183,7 +4186,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-3 de Ataque por 2 vezes suas.",
+      "text": "Os espinhos tóxicos entorpecem seus braços, reduzindo seu ataque por alguns turnos.",
       "steps": [
         {
           "type": "effect",
@@ -4214,7 +4217,7 @@
   {
     "id": "123-123-123.fome-de-carvao",
     "title": "Fome de Carvão",
-    "flavorText": "A última brasa corre para dentro de uma fenda.",
+    "flavorText": "A última brasa viva da fornalha abandona as cinzas e corre rapidamente para dentro de uma fenda na rocha. A Salamandra de Fornalha e o Arauto Desossado emboscam quem segue o rastro incandescente.",
     "enemies": [
       {
         "name": "Salamandra de Fornalha",
@@ -4310,7 +4313,7 @@
     "escapeThreshold": 10,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 1 recompensa da zona. +2 de Defesa por 2 vezes suas.",
+      "text": "Vencida a emboscada subterrânea, você encontra uma recompensa e reforça sua defesa temporariamente.",
       "steps": [
         {
           "type": "drawRewards",
@@ -4341,7 +4344,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 1 de ouro. -2 de Perfuração por 2 vezes suas.",
+      "text": "Um respingo de cinzas obriga você a recuar, perdendo uma moeda de ouro no processo.",
       "steps": [
         {
           "type": "effect",
@@ -4388,7 +4391,7 @@
   {
     "id": "123-123-123.garimpo-a-dente",
     "title": "Garimpo a Dente",
-    "flavorText": "A pepita falsa vem com uma garantia de duas mordidas.",
+    "flavorText": "A pepita dourada que brilha no cascalho vem acompanhada de uma garantia imediata de duas mordidas. A Lontra de Pirita salta da corredeira, defendendo seu falso tesouro com garras firmes.",
     "enemies": [
       {
         "name": "Lontra de Pirita",
@@ -4439,7 +4442,7 @@
     "escapeThreshold": null,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Remova seus efeitos negativos. Ganhe 8 de ouro.",
+      "text": "Superada a confusão no riacho, você limpa seus efeitos negativos e recolhe ouro verdadeiro.",
       "steps": [
         {
           "type": "effect",
@@ -4476,7 +4479,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-2 de Perfuração por 2 vezes suas.",
+      "text": "Uma mordida no seu equipamento entorta a ponta da arma, reduzindo sua perfuração.",
       "steps": [
         {
           "type": "effect",
@@ -4507,7 +4510,7 @@
   {
     "id": "123-123-123.geodo-com-pulso",
     "title": "Geodo com Pulso",
-    "flavorText": "O veio roxo se dobra em oito pernas.",
+    "flavorText": "O veio brilhante de ametista pulsa como um coração e se dobra rapidamente em oito pernas pontiagudas. A Aranha de Ametista dispara teias prismáticas que cintilam na escuridão da caverna.",
     "enemies": [
       {
         "name": "Aranha de Ametista",
@@ -4558,7 +4561,7 @@
     "escapeThreshold": null,
     "noEscape": false,
     "goodOutcome": {
-      "text": "+3 de Celeridade por 2 vezes suas.",
+      "text": "Despedaçada a carapaça cristalina, você se move com mais leveza pelo túnel, ganhando celeridade.",
       "steps": [
         {
           "type": "effect",
@@ -4585,7 +4588,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-2 de Perfuração por 2 vezes suas.",
+      "text": "O brilho intenso do geodo quebra sua concentração e remove seus efeitos positivos.",
       "steps": [
         {
           "type": "effect",
@@ -4616,7 +4619,7 @@
   {
     "id": "123-123-123.interdicao-da-viela",
     "title": "Interdição da Viela",
-    "flavorText": "O cone baixa a viseira e apita por dentro.",
+    "flavorText": "No estreito beco de paralelepípedos, um cone de trânsito embuído de fé baixa a viseira metálica e apita por dentro com autoridade sagrada. O Paladino do Cone ergue sua aura celestial para barrar qualquer passagem sem permissão oficial.",
     "enemies": [
       {
         "name": "Paladino do Cone",
@@ -4667,7 +4670,7 @@
     "escapeThreshold": null,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 1 recompensa da zona. Ganhe 4 de ouro.",
+      "text": "Com o selo da viela quebrado e a ordem restabelecida, você vasculha a guarita e encontra suprimentos esquecidos junto a algumas moedas de ouro.",
       "steps": [
         {
           "type": "drawRewards",
@@ -4692,7 +4695,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 1 de ouro.",
+      "text": "O apito estridente ecoa na sua mente enquanto uma multa automática escorrega da sua bolsa, levando parte do seu ouro.",
       "steps": [
         {
           "type": "effect",
@@ -4717,7 +4720,7 @@
   {
     "id": "123-123-123.julgamento-as-cegas",
     "title": "Julgamento às Cegas",
-    "flavorText": "O veredito já veio gravado na couraça de placas.",
+    "flavorText": "O veredito final já veio gravado a martelo diretamente na couraça de placas fechadas. O Inquisidor Velado ergue a luz da sentença com rigor implacável.",
     "enemies": [
       {
         "name": "Inquisidor Velado",
@@ -4768,7 +4771,7 @@
     "escapeThreshold": 8,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Remova seus efeitos negativos. Ganhe 8 de ouro.",
+      "text": "Anulada a acusação, você remove seus efeitos negativos e recebe ouro como indenização.",
       "steps": [
         {
           "type": "effect",
@@ -4805,7 +4808,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-2 de Precisão por 2 vezes suas.",
+      "text": "A luz ofuscante do julgamento prejudica sua mira, reduzindo sua precisão.",
       "steps": [
         {
           "type": "effect",
@@ -4836,7 +4839,7 @@
   {
     "id": "123-123-123.la-em-pe",
     "title": "Lã em Pé",
-    "flavorText": "A lã grossa atrai o primeiro raio do verão.",
+    "flavorText": "A lã grossa e arrepiada se carrega com o vento seco e atrai o primeiro raio do verão. O Carneiro de Faísca baixa a cabeça elétrica, soltando estalos pelo pasto.",
     "enemies": [
       {
         "name": "Carneiro de Faísca",
@@ -4887,7 +4890,7 @@
     "escapeThreshold": null,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 1 carta.",
+      "text": "Descarregada a nuvem do campo, você aproveita o tempo aberto para comprar uma nova carta.",
       "steps": [
         {
           "type": "effect",
@@ -4908,7 +4911,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-2 de Precisão por 2 vezes suas.",
+      "text": "O choque estático arrepia seus cabelos e remove todos os seus efeitos positivos.",
       "steps": [
         {
           "type": "effect",
@@ -4939,7 +4942,7 @@
   {
     "id": "123-123-123.lampiao-sem-dono",
     "title": "Lampião sem Dono",
-    "flavorText": "A chama sopra de volta quando tentam apagá-la.",
+    "flavorText": "A chama solitária flutua sobre o lodo e sopra de volta com violência toda vez que alguém tenta apagá-la. Dois Fogos-Fátuos Gulosos cercam o caminho, crepitando com pavio curto e fome de luz.",
     "enemies": [
       {
         "name": "Fogo-Fátuo Guloso",
@@ -4990,7 +4993,7 @@
     "escapeThreshold": 14,
     "noEscape": false,
     "goodOutcome": {
-      "text": "+3 de Defesa por 2 vezes suas.",
+      "text": "Com os fogos finalmente apagados, você aproveita o calor residual para firmar sua defesa temporariamente.",
       "steps": [
         {
           "type": "effect",
@@ -5017,7 +5020,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-3 de Perfuração por 2 vezes suas.",
+      "text": "O clarão repentino das chamas atrapalha seus golpes, reduzindo sua perfuração por alguns turnos.",
       "steps": [
         {
           "type": "effect",
@@ -5048,7 +5051,7 @@
   {
     "id": "123-123-123.lance-de-dentro",
     "title": "Lance de Dentro",
-    "flavorText": "A caixa arremata o leiloeiro na terceira batida.",
+    "flavorText": "No fundo da sala de leilões, a própria caixa de madeira bate o martelo e arremata o leiloeiro na terceira batida. O Baú de Pregão tranca as dobradiças arcanas e se prepara para cobrar o preço de quem ousa encarar seu inventário.",
     "enemies": [
       {
         "name": "Baú de Pregão",
@@ -5099,7 +5102,7 @@
     "escapeThreshold": 12,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Ganhe 5 de ouro.",
+      "text": "Ao arrombar as trancas mágicas do baú, moedas de lances antigos transbordam pelo chão, rendendo um bom lucro imediato.",
       "steps": [
         {
           "type": "effect",
@@ -5120,7 +5123,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 3 de ouro. -2 de Defesa até sair da zona.",
+      "text": "O baú bate a tampa com força, confiscando parte do seu ouro e deixando suas defesas abaladas sob o peso da dívida.",
       "steps": [
         {
           "type": "effect",
@@ -5166,7 +5169,7 @@
   {
     "id": "123-123-123.lascas-vivas",
     "title": "Lascas Vivas",
-    "flavorText": "O chão se desfaz em escamas a cada passada.",
+    "flavorText": "O chão negro se desfaz em escamas afiadas e quentes a cada passada cautelosa. O Lagarto de Obsidiana chicoteia sua cauda cortante entre as pedras vulcânicas.",
     "enemies": [
       {
         "name": "Lagarto de Obsidiana",
@@ -5217,7 +5220,7 @@
     "escapeThreshold": null,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 1 recompensa da zona. Ganhe 4 de ouro.",
+      "text": "Passado o perigo das lascas, você coleta uma recompensa e encontra ouro reluzente nas fendas.",
       "steps": [
         {
           "type": "drawRewards",
@@ -5242,7 +5245,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 1 de ouro. -2 de Esquiva por 2 vezes suas.",
+      "text": "O calor excessivo desgasta sua bolsa, fazendo você perder uma moeda de ouro.",
       "steps": [
         {
           "type": "effect",
@@ -5289,7 +5292,7 @@
   {
     "id": "123-123-123.luar-no-fundo",
     "title": "Luar no Fundo",
-    "flavorText": "Um fio luminoso costura a lua ao fundo do lago.",
+    "flavorText": "Um fio luminoso de éter costura o reflexo da lua diretamente no fundo escuro do lago. A Enguia de Éter e o Junco Tecelão transformam as águas calmas em uma armadilha brilhante.",
     "enemies": [
       {
         "name": "Enguia de Éter",
@@ -5385,7 +5388,7 @@
     "escapeThreshold": 6,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 1 recompensa da zona. Ganhe 4 de ouro.",
+      "text": "Cortado o fio luminoso, você resgata uma recompensa na margem e embolsa algumas moedas de ouro.",
       "steps": [
         {
           "type": "drawRewards",
@@ -5410,7 +5413,7 @@
       ]
     },
     "badOutcome": {
-      "text": "A dificuldade de fuga aumenta em 1 por 2 vezes suas.",
+      "text": "A luz fria da água dissolve rapidamente todos os seus efeitos positivos.",
       "steps": [
         {
           "type": "effect",
@@ -5436,7 +5439,7 @@
   {
     "id": "123-123-123.luzes-no-musgo",
     "title": "Luzes no Musgo",
-    "flavorText": "A clareira pisca no ritmo das asas.",
+    "flavorText": "A clareira inteira pisca suavemente no ritmo hipnótico de asas translúcidas cobertas de pó brilhante. A Mariposa de Lume flutua diante de você, preparando um clarão celestial capaz de ofuscar qualquer viajante.",
     "enemies": [
       {
         "name": "Mariposa de Lume",
@@ -5487,7 +5490,7 @@
     "escapeThreshold": 9,
     "noEscape": false,
     "goodOutcome": {
-      "text": "+10% de Defesa por 2 vezes suas.",
+      "text": "Acostumado ao brilho sutil da mata, você assume uma postura mais firme e reforça sua defesa temporariamente.",
       "steps": [
         {
           "type": "effect",
@@ -5514,7 +5517,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-10% de Perfuração por 2 vezes suas.",
+      "text": "O clarão de pó dourado turva sua mira, reduzindo sua perfuração nas próximas investidas.",
       "steps": [
         {
           "type": "effect",
@@ -5545,7 +5548,7 @@
   {
     "id": "123-123-123.mare-de-pincas",
     "title": "Maré de Pinças",
-    "flavorText": "A espuma desenha um ringue na areia.",
+    "flavorText": "A espuma branca das ondas desenha um ringue perfeito na areia molhada sob o sol da tarde. O Camarão Pugilista ergue suas pinças pesadas, pronto para disparar um gancho salgado.",
     "enemies": [
       {
         "name": "Camarão Pugilista",
@@ -5596,7 +5599,7 @@
     "escapeThreshold": null,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Recupere 6 de Vida.",
+      "text": "Vencido o round na beira da praia, você lava o sal do rosto e recupera parte da sua vida.",
       "steps": [
         {
           "type": "effect",
@@ -5617,7 +5620,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 3 de ouro. -3 de Ataque por 2 vezes suas.",
+      "text": "Um golpe certeiro derruba parte do seu ouro na areia e reduz seu ataque temporariamente.",
       "steps": [
         {
           "type": "effect",
@@ -5664,7 +5667,7 @@
   {
     "id": "123-123-123.o-coracao-da-fabrica",
     "title": "O Coração da Fábrica",
-    "flavorText": "O coração de golem bate o ponto e todas as máquinas se levantam.",
+    "flavorText": "O coração mecânico do golem bate o ponto com um estrondo e todas as máquinas se levantam. O Golem de Três Turnos inicia uma sobrecarga geral sem permitir qualquer fuga.",
     "enemies": [
       {
         "name": "Golem de Três Turnos",
@@ -5715,7 +5718,7 @@
     "escapeThreshold": null,
     "noEscape": true,
     "goodOutcome": {
-      "text": "Compre 2 recompensas da zona. Compre 1 carta. Ganhe 1 de Pico.",
+      "text": "Com a fábrica finalmente desligada, você recebe duas recompensas, compra 1 carta e ganha 1 de Pico.",
       "steps": [
         {
           "type": "drawRewards",
@@ -5756,7 +5759,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-3 de Celeridade por 2 vezes suas.",
+      "text": "A descarga final dissipa seus efeitos positivos e reduz sua celeridade nos próximos turnos.",
       "steps": [
         {
           "type": "effect",
@@ -5787,7 +5790,7 @@
   {
     "id": "123-123-123.o-dorso-da-serra",
     "title": "O Dorso da Serra",
-    "flavorText": "As trilhas do mapa coincidem com as escamas do dormente.",
+    "flavorText": "As linhas antigas do seu mapa coincidem perfeitamente com as escamas colossais da criatura dormente. O Dragão de Granito desperta em meio a um tremor sísmico que faz a montanha inteira rugir.",
     "enemies": [
       {
         "name": "Dragão de Granito",
@@ -5838,7 +5841,7 @@
     "escapeThreshold": 18,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 2 recompensas da zona. +2 de Esquiva por 2 vezes suas. Ganhe 1 de Pico.",
+      "text": "Com a lenda de pedra novamente em repouso, você ganha duas recompensas, melhora sua esquiva e sobe 1 de Pico.",
       "steps": [
         {
           "type": "drawRewards",
@@ -5885,7 +5888,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-2 de Ataque por 2 vezes suas. Perca a montaria em uso.",
+      "text": "A onda de choque dissipa seus efeitos positivos e abala seu ataque por algumas vezes.",
       "steps": [
         {
           "type": "effect",
@@ -5931,7 +5934,7 @@
   {
     "id": "123-123-123.o-marco-se-move",
     "title": "O Marco se Move",
-    "flavorText": "A inscrição manda manter distância e a pedra insiste em se aproximar.",
+    "flavorText": "A inscrição antiga manda manter distância segura, mas a própria pedra insiste em se aproximar. O Monólito Peregrino arrasta sua base pesada pela grama, preparando um passo esmagador.",
     "enemies": [
       {
         "name": "Monólito Peregrino",
@@ -5982,7 +5985,7 @@
     "escapeThreshold": 11,
     "noEscape": false,
     "goodOutcome": {
-      "text": "+3 de Defesa até sair da zona.",
+      "text": "Parada a pedra errante, você usa a rocha como abrigo e aumenta sua defesa nesta zona.",
       "steps": [
         {
           "type": "effect",
@@ -6008,7 +6011,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-2 de Celeridade por 2 vezes suas.",
+      "text": "O impacto surdo no chão dissipa os efeitos positivos que o acompanhavam.",
       "steps": [
         {
           "type": "effect",
@@ -6039,7 +6042,7 @@
   {
     "id": "123-123-123.o-ninho-assobia",
     "title": "O Ninho Assobia",
-    "flavorText": "A sombra chega ao penhasco antes do assobio.",
+    "flavorText": "A sombra larga alcança o penhasco rochoso um instante antes do assobio agudo cortar o vento gelado. O Grifo de Rajada mergulha em rasante, levantando uma tempestade de poeira e penas.",
     "enemies": [
       {
         "name": "Grifo de Rajada",
@@ -6090,7 +6093,7 @@
     "escapeThreshold": 5,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 1 recompensa da zona. +3 de Reflexão por 2 vezes suas.",
+      "text": "Após repelir o ataque aéreo, você coleta uma recompensa no ninho e melhora sua reflexão.",
       "steps": [
         {
           "type": "drawRewards",
@@ -6121,7 +6124,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 1 de ouro.",
+      "text": "Uma rajada súbita raspa em sua bolsa, fazendo cair uma moeda de ouro no abismo.",
       "steps": [
         {
           "type": "effect",
@@ -6146,7 +6149,7 @@
   {
     "id": "123-123-123.o-outro-lado-do-lago",
     "title": "O Outro Lado do Lago",
-    "flavorText": "A imagem na água ataca um segundo antes de você.",
+    "flavorText": "A superfície espelhada da água ondula suavemente quando sua própria imagem decide atacar um segundo antes. O Reflexo Impaciente salta da margem com um gesto roubado e olhar psíquico.",
     "enemies": [
       {
         "name": "Reflexo Impaciente",
@@ -6197,7 +6200,7 @@
     "escapeThreshold": null,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 1 recompensa da zona. Recupere 10 de Vigor.",
+      "text": "Restaurada a calma no espelho d'água, você recolhe uma recompensa e recupera bastante vigor.",
       "steps": [
         {
           "type": "drawRewards",
@@ -6222,7 +6225,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 1 de ouro. -2 de Defesa por 2 vezes suas.",
+      "text": "A confusão mental causada pelo reflexo custa uma moeda de ouro que cai na água.",
       "steps": [
         {
           "type": "effect",
@@ -6269,7 +6272,7 @@
   {
     "id": "123-123-123.o-prado-escuta",
     "title": "O Prado Escuta",
-    "flavorText": "Todas as flores viram as costas para o sol ao mesmo tempo.",
+    "flavorText": "Todas as flores do campo viram simultaneamente as costas para o sol em um silêncio desconfortável. O Girassol de Vigília e o Monólito Peregrino fixam seus olhares em você.",
     "enemies": [
       {
         "name": "Girassol de Vigília",
@@ -6365,7 +6368,7 @@
     "escapeThreshold": 5,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 1 recompensa da zona. Remova seus efeitos negativos. Ganhe 8 de ouro.",
+      "text": "Quebrado o silêncio do prado, você coleta uma recompensa, remove efeitos negativos e ganha ouro.",
       "steps": [
         {
           "type": "drawRewards",
@@ -6406,7 +6409,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 1 de ouro.",
+      "text": "A luz intensa do meio-dia ofusca seus passos e faz cair uma moeda de ouro na grama.",
       "steps": [
         {
           "type": "effect",
@@ -6431,7 +6434,7 @@
   {
     "id": "123-123-123.o-rio-da-meia-volta",
     "title": "O Rio Dá Meia-Volta",
-    "flavorText": "A água galopa de volta para a nascente.",
+    "flavorText": "A água límpida da corredeira para por um segundo e galopa furiosamente de volta para a nascente. O Cavalo de Torrente surge das ondas em um galope de cheia de nível elite.",
     "enemies": [
       {
         "name": "Cavalo de Torrente",
@@ -6482,7 +6485,7 @@
     "escapeThreshold": 17,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 2 recompensas da zona. Remova seus efeitos negativos. Ganhe 8 de ouro.",
+      "text": "Acalmadas as águas do rio, você obtém duas recompensas, remove efeitos negativos e ganha ouro.",
       "steps": [
         {
           "type": "drawRewards",
@@ -6523,7 +6526,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-2 de Esquiva por 2 vezes suas.",
+      "text": "A correnteza inversa dissipa seus efeitos positivos e reduz sua esquiva temporariamente.",
       "steps": [
         {
           "type": "effect",
@@ -6554,7 +6557,7 @@
   {
     "id": "123-123-123.o-sudario-fumega",
     "title": "O Sudário Fumega",
-    "flavorText": "Uma silhueta sacode as cinzas de séculos sobre a trilha.",
+    "flavorText": "Uma silhueta encurvada sacode cinzas de séculos antigos sobre a trilha estreita de lava. O Peregrino de Cinza abre seu manto de brasas, bloqueando o caminho.",
     "enemies": [
       {
         "name": "Peregrino de Cinza",
@@ -6605,7 +6608,7 @@
     "escapeThreshold": 7,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Ganhe 5 de ouro.",
+      "text": "Afastada a figura fumegante, você recolhe moedas de ouro preservadas sob as cinzas.",
       "steps": [
         {
           "type": "effect",
@@ -6626,7 +6629,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 3 de ouro. -2 de Esquiva até sair da zona.",
+      "text": "As brasas quentes custam parte do seu ouro e reduzem sua esquiva até sair da zona.",
       "steps": [
         {
           "type": "effect",
@@ -6672,7 +6675,7 @@
   {
     "id": "123-123-123.o-sulco-reverso",
     "title": "O Sulco Reverso",
-    "flavorText": "A terra se fecha atrás de um focinho de ferro.",
+    "flavorText": "A terra recém-arada se fecha sozinha logo atrás de um focinho de ferro reluzente. A Toupeira de Arado irrompe do subsolo em uma investida bruta, levantando torrões e poeira por toda a plantação.",
     "enemies": [
       {
         "name": "Toupeira de Arado",
@@ -6723,7 +6726,7 @@
     "escapeThreshold": 5,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 1 recompensa da zona. +2 de Celeridade por 2 vezes suas.",
+      "text": "Ao conter a escavadora, você descobre uma recompensa enterrada no sulco e ganha agilidade extra nos próximos turnos.",
       "steps": [
         {
           "type": "drawRewards",
@@ -6754,7 +6757,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 1 de ouro. -2 de Celeridade por 2 vezes suas.",
+      "text": "Um buraco aberto sob seus pés faz você tropeçar e deixar cair uma moeda de ouro na terra fofa.",
       "steps": [
         {
           "type": "effect",
@@ -6801,7 +6804,7 @@
   {
     "id": "123-123-123.o-teixo-oco",
     "title": "O Teixo Oco",
-    "flavorText": "O tronco ronrona quando alguém pisa nas folhas.",
+    "flavorText": "O tronco retorcido do teixo começa a ronronar gravemente assim que alguém pisa nas folhas secas. O Lince da Casca salta da sombra arbórea com garras de resina e instinto predador.",
     "enemies": [
       {
         "name": "Lince da Casca",
@@ -6852,7 +6855,7 @@
     "escapeThreshold": null,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Recupere 8 de Vigor.",
+      "text": "Após afugentar o felino entre as copas, você aproveita o ar puro da floresta para recuperar grande parte do seu vigor.",
       "steps": [
         {
           "type": "effect",
@@ -6873,7 +6876,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-10% de Celeridade por 2 vezes suas.",
+      "text": "A resina pegajosa mancha suas botas, reduzindo sua celeridade pelos próximos turnos.",
       "steps": [
         {
           "type": "effect",
@@ -6904,7 +6907,7 @@
   {
     "id": "123-123-123.o-trilho-termina-aqui",
     "title": "O Trilho Termina Aqui",
-    "flavorText": "A alavanca de freio acena de longe.",
+    "flavorText": "No fim do túnel escuro, a alavanca de freio enferrujada acena de longe antes de ranger violentamente. O Vagonete Cego dispara pelos trilhos tortos em um descarrilamento implacável.",
     "enemies": [
       {
         "name": "Vagonete Cego",
@@ -6955,7 +6958,7 @@
     "escapeThreshold": 10,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 1 recompensa da zona. Remova seus efeitos negativos. Ganhe 8 de ouro.",
+      "text": "Com o vagão imobilizado, você coleta uma recompensa, livra-se de efeitos negativos e ganha ouro.",
       "steps": [
         {
           "type": "drawRewards",
@@ -6996,7 +6999,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 1 de ouro. A dificuldade de fuga aumenta em 1 por 2 vezes suas.",
+      "text": "O impacto da frenagem derruba uma moeda da sua bolsa na escuridão da galeria.",
       "steps": [
         {
           "type": "effect",
@@ -7038,7 +7041,7 @@
   {
     "id": "123-123-123.o-vitral-desce",
     "title": "O Vitral Desce",
-    "flavorText": "A figura abandona a janela e a luz fica presa no vidro.",
+    "flavorText": "A figura pintada abandona a janela alta enquanto a luz permanece presa no vidro partido. O Serafim dos Cacos abre sua rosácea partida em um embate celestial de elite.",
     "enemies": [
       {
         "name": "Serafim dos Cacos",
@@ -7089,7 +7092,7 @@
     "escapeThreshold": 16,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 2 recompensas da zona. Recupere 8 de Vida.",
+      "text": "Reconstituída a calma na capela, você conquista duas recompensas e recupera parte da vida.",
       "steps": [
         {
           "type": "drawRewards",
@@ -7114,7 +7117,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 3 de ouro. -3 de Perfuração até sair da zona.",
+      "text": "Os cacos luminosos dissipam seus efeitos positivos, custam ouro e reduzem sua perfuração.",
       "steps": [
         {
           "type": "effect",
@@ -7160,7 +7163,7 @@
   {
     "id": "123-123-123.oasis-de-vidro",
     "title": "Oásis de Vidro",
-    "flavorText": "A resposta certa derreteu na ponta da língua.",
+    "flavorText": "O calor é tanto que até a resposta certa do enigma derreteu na ponta da sua língua. A Esfinge Solar ergue suas asas incandescentes diante da areia vitrificada.",
     "enemies": [
       {
         "name": "Esfinge Solar",
@@ -7211,7 +7214,7 @@
     "escapeThreshold": 16,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 2 recompensas da zona. +3 de Celeridade por 2 vezes suas.",
+      "text": "Vencida a guardiã do oásis, você recebe duas recompensas e ganha celeridade nos próximos turnos.",
       "steps": [
         {
           "type": "drawRewards",
@@ -7242,7 +7245,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-3 de Defesa por 2 vezes suas.",
+      "text": "A luz solar intensa remove seus efeitos positivos e reduz sua defesa temporariamente.",
       "steps": [
         {
           "type": "effect",
@@ -7273,7 +7276,7 @@
   {
     "id": "123-123-123.ovo-com-pavio",
     "title": "Ovo com Pavio",
-    "flavorText": "O galinheiro inteiro começou a contar de trás para frente.",
+    "flavorText": "O galinheiro inteiro entra em polvorosa e começa a contar de trás para frente com cacarejos nervosos. A Galinha de Estopim abre as asas em chamas, ameaçando transformar o quintal em um estouro de penas.",
     "enemies": [
       {
         "name": "Galinha de Estopim",
@@ -7324,7 +7327,7 @@
     "escapeThreshold": 8,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Recupere 9 de Vigor.",
+      "text": "Ao apagar o pavio antes do estouro, você sente um alívio imediato que restaura boa parte do seu vigor.",
       "steps": [
         {
           "type": "effect",
@@ -7345,7 +7348,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-15% de Reflexão até sair da zona.",
+      "text": "A fumaça quente e as penas chamuscadas atrapalham sua postura defensiva, reduzindo sua reflexão nesta zona.",
       "steps": [
         {
           "type": "effect",
@@ -7375,7 +7378,7 @@
   {
     "id": "123-123-123.palha-em-pe",
     "title": "Palha em Pé",
-    "flavorText": "Os corvos fogem quando o chapéu se vira.",
+    "flavorText": "Os corvos fogem em revoada assim que o chapéu gasto se vira na direção da estrada. O Espantalho de Estopa desce da estaca com braçadas secas e um brilho arcano costurado entre a palha.",
     "enemies": [
       {
         "name": "Espantalho de Estopa",
@@ -7426,7 +7429,7 @@
     "escapeThreshold": null,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Recupere 4 de Vida.",
+      "text": "Desfeito o encanto da lavoura, você encontra um canto tranquilo entre os fardos para recuperar um pouco de vida.",
       "steps": [
         {
           "type": "effect",
@@ -7447,7 +7450,7 @@
       ]
     },
     "badOutcome": {
-      "text": "A dificuldade de fuga aumenta em 2 por 2 vezes suas.",
+      "text": "A poeira de palha seca invade sua respiração, dissipando os efeitos positivos que o protegiam.",
       "steps": [
         {
           "type": "effect",
@@ -7473,7 +7476,7 @@
   {
     "id": "123-123-123.papelada-pendente",
     "title": "Papelada Pendente",
-    "flavorText": "O último recurso foi indeferido antes de você nascer.",
+    "flavorText": "Pilhas de pergaminhos bloqueiam o corredor onde o último recurso foi indeferido antes mesmo de você nascer. O Tabelião de Tinta ergue seu carimbo duplo, envolto em sombras burocráticas e tinta escura.",
     "enemies": [
       {
         "name": "Tabelião de Tinta",
@@ -7524,7 +7527,7 @@
     "escapeThreshold": 16,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 2 recompensas da zona. +2 de Defesa até sair da zona.",
+      "text": "Ao rasgar o protocolo final, você saqueia duas recompensas do arquivo e reforça sua postura defensiva para o restante da zona.",
       "steps": [
         {
           "type": "drawRewards",
@@ -7554,7 +7557,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-2 de Perfuração até sair da zona.",
+      "text": "Um carimbo negro atinge seu registro, anulando todos os seus efeitos positivos e reduzindo sua perfuração até deixar a zona.",
       "steps": [
         {
           "type": "effect",
@@ -7584,7 +7587,7 @@
   {
     "id": "123-123-123.parecer-do-aquario",
     "title": "Parecer do Aquário",
-    "flavorText": "O parecer tem oito assinaturas e todas exigem sua prisão.",
+    "flavorText": "O documento úmido carrega oito assinaturas distintas e todas exigem sua prisão imediata. Dois Polvos Conselheiros agitam seus tentáculos, impondo um veto unânime à sua passagem.",
     "enemies": [
       {
         "name": "Polvo Conselheiro",
@@ -7635,7 +7638,7 @@
     "escapeThreshold": 12,
     "noEscape": false,
     "goodOutcome": {
-      "text": "+2 de Celeridade por 2 vezes suas.",
+      "text": "Derrubado o parecer burocrático, você avança mais depressa pela margem, ganhando celeridade.",
       "steps": [
         {
           "type": "effect",
@@ -7662,7 +7665,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 3 de ouro. -2 de Defesa por 2 vezes suas.",
+      "text": "As multas do conselho reduzem seu ouro e enfraquecem sua defesa por alguns turnos.",
       "steps": [
         {
           "type": "effect",
@@ -7709,7 +7712,7 @@
   {
     "id": "123-123-123.passo-em-falso",
     "title": "Passo em Falso",
-    "flavorText": "Um par de botas ferradas escala a parede sem as pernas.",
+    "flavorText": "Um par de botas ferradas escala sozinho a parede vertical de gelo sem qualquer perna para guiá-las. A Bota de Alpinista dispara coices gélidos contra quem tenta alcançar o topo da trilha.",
     "enemies": [
       {
         "name": "Bota de Alpinista",
@@ -7760,7 +7763,7 @@
     "escapeThreshold": 12,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Recupere 5 de Vigor.",
+      "text": "Conquistado o trecho difícil, você descansa em uma saliência e restaura seu vigor.",
       "steps": [
         {
           "type": "effect",
@@ -7781,7 +7784,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 3 de ouro. -15% de Perfuração até sair da zona.",
+      "text": "O escorregão custa parte do seu ouro e reduz sua perfuração até deixar a montanha.",
       "steps": [
         {
           "type": "effect",
@@ -7827,7 +7830,7 @@
   {
     "id": "123-123-123.pedagio-de-sal",
     "title": "Pedágio de Sal",
-    "flavorText": "Uma pinça pesa a bolsa enquanto a outra mede seu tornozelo.",
+    "flavorText": "Uma pinça pesada avalia sua bolsa de moedas enquanto a outra mede friamente o seu tornozelo. O Caranguejo de Bronze e o Corsário de Lona trancam a passagem pela areia estreita.",
     "enemies": [
       {
         "name": "Caranguejo de Bronze",
@@ -7923,7 +7926,7 @@
     "escapeThreshold": 8,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 1 recompensa da zona. +3 de Ataque por 2 vezes suas.",
+      "text": "Superado o pedágio abusivo, você reivindica uma recompensa e aumenta seu ataque temporariamente.",
       "steps": [
         {
           "type": "drawRewards",
@@ -7954,7 +7957,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-3 de Celeridade por 2 vezes suas.",
+      "text": "A areia úmida e o peso do sal deixam suas pernas lentas, reduzindo sua celeridade.",
       "steps": [
         {
           "type": "effect",
@@ -7985,7 +7988,7 @@
   {
     "id": "123-123-123.pedras-em-marcha",
     "title": "Pedras em Marcha",
-    "flavorText": "A avalanche para na curva para tomar impulso.",
+    "flavorText": "A avalanche rochosa desacelera na curva fechada apenas para tomar mais impulso contra os viajantes. Dois Seixos de Sentinela rolam em formação, golpeando como aríetes de terra pura.",
     "enemies": [
       {
         "name": "Seixo de Sentinela",
@@ -8036,7 +8039,7 @@
     "escapeThreshold": 5,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 1 recompensa da zona. Recupere 8 de Vida.",
+      "text": "Superado o deslizamento, você encontra uma recompensa entre os escombros e recupera parte da sua vida.",
       "steps": [
         {
           "type": "drawRewards",
@@ -8061,7 +8064,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 1 de ouro. -2 de Defesa por 2 vezes suas.",
+      "text": "Uma pedra solta acerta sua algibeira e leva consigo uma moeda de ouro rolando encosta abaixo.",
       "steps": [
         {
           "type": "effect",
@@ -8108,7 +8111,7 @@
   {
     "id": "123-123-123.pesca-reversa",
     "title": "Pesca Reversa",
-    "flavorText": "Do outro lado da linha alguém também trouxe uma vara.",
+    "flavorText": "A linha estica de repente e fica claro que do outro lado da água alguém também trouxe uma vara. O Bagre de Bigode e o Barqueiro Oco unem forças em uma fisgada voltaica.",
     "enemies": [
       {
         "name": "Bagre de Bigode",
@@ -8204,7 +8207,7 @@
     "escapeThreshold": 7,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 1 recompensa da zona. Recupere 8 de Vigor.",
+      "text": "Encerrada a disputa no rio, você conquista uma recompensa e recupera bastante vigor.",
       "steps": [
         {
           "type": "drawRewards",
@@ -8229,7 +8232,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 3 de ouro. -10% de Precisão por 2 vezes suas.",
+      "text": "Um puxão elétrico derruba ouro na correnteza e reduz sua precisão nos próximos turnos.",
       "steps": [
         {
           "type": "effect",
@@ -8276,7 +8279,7 @@
   {
     "id": "123-123-123.pomar-de-vidro",
     "title": "Pomar de Vidro",
-    "flavorText": "Uma maçã cai e se parte em cem sementes afiadas.",
+    "flavorText": "Uma maçã translúcida despenca do galho e se desfaz em cem sementes afiadas como estilhaços. A Macieira de Cristal e a Mariposa de Lume transformam o pomar em uma tempestade luminosa e cortante.",
     "enemies": [
       {
         "name": "Macieira de Cristal",
@@ -8372,7 +8375,7 @@
     "escapeThreshold": 13,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 1 recompensa da zona. Recupere 10 de Vida.",
+      "text": "Terminada a chuva de vidro, você recolhe uma recompensa entre os galhos e trata seus ferimentos para recuperar vida.",
       "steps": [
         {
           "type": "drawRewards",
@@ -8397,7 +8400,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-3 de Defesa por 2 vezes suas.",
+      "text": "Os cortes finos dos estilhaços obrigam você a recuar, reduzindo sua defesa por alguns turnos.",
       "steps": [
         {
           "type": "effect",
@@ -8428,7 +8431,7 @@
   {
     "id": "123-123-123.ponte-de-cordas",
     "title": "Ponte de Cordas",
-    "flavorText": "O corrimão solta um silvo quando alguém aperta o nó.",
+    "flavorText": "O corrimão gasto solta um silvo agudo no exato momento em que alguém aperta o nó de segurança. A Serpente Encerada desliza pelas cordas da ponte, preparando uma volta dupla.",
     "enemies": [
       {
         "name": "Serpente Encerada",
@@ -8479,7 +8482,7 @@
     "escapeThreshold": 7,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Ganhe 4 de ouro.",
+      "text": "Atravessada a ponte perigosa, você encontra algumas moedas de ouro presas nos postes.",
       "steps": [
         {
           "type": "effect",
@@ -8500,7 +8503,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 3 de ouro. -10% de Defesa até sair da zona.",
+      "text": "O balanço da travessia custa parte do seu ouro e reduz sua defesa nesta zona.",
       "steps": [
         {
           "type": "effect",
@@ -8546,7 +8549,7 @@
   {
     "id": "123-123-123.ponte-de-crosta",
     "title": "Ponte de Crosta",
-    "flavorText": "O rastro vermelho abre uma vala no caminho de volta.",
+    "flavorText": "O rastro vermelho e incandescente abre uma vala profunda bem no caminho de volta. O Caracol de Magma arrasta sua espiral quente sobre a crosta fina de pedra.",
     "enemies": [
       {
         "name": "Caracol de Magma",
@@ -8597,7 +8600,7 @@
     "escapeThreshold": 14,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 1 carta.",
+      "text": "Com a passagem estabilizada, você aproveita o respiro para comprar uma nova carta.",
       "steps": [
         {
           "type": "effect",
@@ -8618,7 +8621,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-3 de Perfuração por 2 vezes suas.",
+      "text": "O calor derrete o fio do seu equipamento, reduzindo sua perfuração temporariamente.",
       "steps": [
         {
           "type": "effect",
@@ -8649,7 +8652,7 @@
   {
     "id": "123-123-123.porta-entreaberta",
     "title": "Porta Entreaberta",
-    "flavorText": "A luz interna pisca em código de socorro.",
+    "flavorText": "A luz interna da máquina pisca freneticamente em um código antigo de pedido de socorro. A Geladeira Arcana escancara suas dobradiças geladas em um degelo inverso.",
     "enemies": [
       {
         "name": "Geladeira Arcana",
@@ -8700,7 +8703,7 @@
     "escapeThreshold": 14,
     "noEscape": false,
     "goodOutcome": {
-      "text": "+15% de Esquiva por 2 vezes suas.",
+      "text": "Fechada a porta de vez, você se move com mais cautela e aumenta sua esquiva.",
       "steps": [
         {
           "type": "effect",
@@ -8727,7 +8730,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-15% de Ataque por 2 vezes suas.",
+      "text": "O vento frio saindo do motor entorpece seus braços, reduzindo seu ataque.",
       "steps": [
         {
           "type": "effect",
@@ -8758,7 +8761,7 @@
   {
     "id": "123-123-123.pressao-no-vermelho",
     "title": "Pressão no Vermelho",
-    "flavorText": "O ponteiro dá a segunda volta e os parafusos começam a cantar.",
+    "flavorText": "O ponteiro do manômetro dá a segunda volta completa e os parafusos começam a cantar alto. Duas Caldeiras de Rebite sibilam vapor ardente pela válvula de escape.",
     "enemies": [
       {
         "name": "Caldeira de Rebite",
@@ -8809,7 +8812,7 @@
     "escapeThreshold": 14,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Ganhe 4 de ouro.",
+      "text": "Normalizada a pressão da sala, você recolhe algumas moedas de ouro perto do painel.",
       "steps": [
         {
           "type": "effect",
@@ -8830,7 +8833,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-15% de Defesa por 2 vezes suas.",
+      "text": "O estalo dos rebites desestabiliza sua guarda, reduzindo sua defesa temporariamente.",
       "steps": [
         {
           "type": "effect",
@@ -8861,7 +8864,7 @@
   {
     "id": "123-123-123.procissao-sem-fim",
     "title": "Procissão sem Fim",
-    "flavorText": "As velas dobram a esquina sem ninguém para carregá-las.",
+    "flavorText": "As velas acesas dobram a esquina do claustro flutuando sem ninguém para carregá-las. O Acólito de Cera e o Sacerdote do Poente conduzem um cortejo ardente.",
     "enemies": [
       {
         "name": "Acólito de Cera",
@@ -8957,7 +8960,7 @@
     "escapeThreshold": 10,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 1 recompensa da zona. Ganhe 5 de ouro.",
+      "text": "Encerrada a procissão, você recolhe uma recompensa e encontra ouro perto dos castiçais.",
       "steps": [
         {
           "type": "drawRewards",
@@ -8982,7 +8985,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 1 de ouro. -2 de Precisão por 2 vezes suas.",
+      "text": "Uma gota de cera quente surpreende você, fazendo cair uma moeda de ouro no chão.",
       "steps": [
         {
           "type": "effect",
@@ -9029,7 +9032,7 @@
   {
     "id": "123-123-123.quarto-ocupado",
     "title": "Quarto Ocupado",
-    "flavorText": "Na estalagem torta, a cama pede café na cama e aponta para você.",
+    "flavorText": "Na estalagem torta, o colchão estufa os lençóis, pede café na cama e aponta diretamente para você. O Colchão Faminto solta suas molas orgânicas, pronto para engolir o próximo hóspede desavisado.",
     "enemies": [
       {
         "name": "Colchão Faminto",
@@ -9080,7 +9083,7 @@
     "escapeThreshold": 10,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 1 recompensa da zona. Recupere 5 de Vida.",
+      "text": "Com a cama finalmente domada, você encontra uma recompensa escondida sob o travesseiro e descansa o suficiente para recuperar vida.",
       "steps": [
         {
           "type": "drawRewards",
@@ -9105,7 +9108,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 1 de ouro.",
+      "text": "Uma mola escapa e arrasta uma moeda da sua bolsa para o fundo da estalagem, gerando um pequeno prejuízo.",
       "steps": [
         {
           "type": "effect",
@@ -9130,7 +9133,7 @@
   {
     "id": "123-123-123.ralo-do-santuario",
     "title": "Ralo do Santuário",
-    "flavorText": "O desentupidor sagrado se desprende do altar com um estalo.",
+    "flavorText": "O desentupidor sagrado se desprende do altar principal com um estalo seco e solene. O Guardião da Ventosa avança sobre os ladrilhos úmidos preparando uma sucção celestial.",
     "enemies": [
       {
         "name": "Guardião da Ventosa",
@@ -9181,7 +9184,7 @@
     "escapeThreshold": null,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Remova seus efeitos negativos. Ganhe 8 de ouro.",
+      "text": "Restabelecida a paz no templo, você remove seus efeitos negativos e encontra ouro na bacia.",
       "steps": [
         {
           "type": "effect",
@@ -9218,7 +9221,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-2 de Ataque por 2 vezes suas.",
+      "text": "O golpe brusco atrapalha sua postura, reduzindo seu ataque nos próximos turnos.",
       "steps": [
         {
           "type": "effect",
@@ -9249,7 +9252,7 @@
   {
     "id": "123-123-123.recado-do-ossario",
     "title": "Recado do Ossário",
-    "flavorText": "Os ossos batem continência a uma voz sem boca.",
+    "flavorText": "As pilhas de ossos secos batem continência em uníssono a uma voz grave que ecoa sem boca. O Arauto Desossado ergue seu estandarte espiritual para proferir uma ordem póstuma.",
     "enemies": [
       {
         "name": "Arauto Desossado",
@@ -9300,7 +9303,7 @@
     "escapeThreshold": 6,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Recupere 7 de Vida.",
+      "text": "Com o ossário novamente em silêncio, você recupera um pouco de vida em um recanto seguro da gruta.",
       "steps": [
         {
           "type": "effect",
@@ -9321,7 +9324,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-2 de Ataque por 2 vezes suas.",
+      "text": "A ordem fantasmagórica ecoa em sua mente, removendo todos os seus efeitos positivos.",
       "steps": [
         {
           "type": "effect",
@@ -9352,7 +9355,7 @@
   {
     "id": "123-123-123.remendo-permanente",
     "title": "Remendo Permanente",
-    "flavorText": "A fita mágica já colou três máquinas e procura uma quarta peça.",
+    "flavorText": "A fita mágica adesiva já colou três máquinas quebradas e agora procura uma quarta peça. A Gosma Adesiva e a Geladeira Arcana formam uma emenda arcana pegajosa.",
     "enemies": [
       {
         "name": "Gosma Adesiva",
@@ -9448,7 +9451,7 @@
     "escapeThreshold": 8,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 1 recompensa da zona. Recupere 7 de Vida.",
+      "text": "Soltas as peças do chão, você garante uma recompensa e recupera parte da sua vida.",
       "steps": [
         {
           "type": "drawRewards",
@@ -9473,7 +9476,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-3 de Esquiva por 2 vezes suas.",
+      "text": "O rastro pegajoso dificulta sua movimentação, reduzindo sua esquiva temporariamente.",
       "steps": [
         {
           "type": "effect",
@@ -9504,7 +9507,7 @@
   {
     "id": "123-123-123.salva-de-honra",
     "title": "Salva de Honra",
-    "flavorText": "Os papéis coloridos soletram uma ameaça no ar.",
+    "flavorText": "Os papéis coloridos lançados no ar se juntam e soletram uma ameaça clara contra você. O Artilheiro de Confete e o Inquisidor Velado disparam uma rajada festiva.",
     "enemies": [
       {
         "name": "Artilheiro de Confete",
@@ -9600,7 +9603,7 @@
     "escapeThreshold": 12,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 1 recompensa da zona. Ganhe 4 de ouro.",
+      "text": "Encerrada a cerimônia hostil, você garante uma recompensa e embolsa algumas moedas de ouro.",
       "steps": [
         {
           "type": "drawRewards",
@@ -9625,7 +9628,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 3 de ouro. -25% de Perfuração por 2 vezes suas.",
+      "text": "O barulho da salva custa parte do seu ouro e reduz sua perfuração temporariamente.",
       "steps": [
         {
           "type": "effect",
@@ -9672,7 +9675,7 @@
   {
     "id": "123-123-123.sangria-verde",
     "title": "Sangria Verde",
-    "flavorText": "Uma gota abre um buraco na lona encerada.",
+    "flavorText": "Uma única gota espessa pinga do alto e abre instantaneamente um buraco fumegante na lona encerada. O Cipó de Seiva se desenrola das raízes podres, pronto para envolver sua presa em um laço cáustico.",
     "enemies": [
       {
         "name": "Cipó de Seiva",
@@ -9723,7 +9726,7 @@
     "escapeThreshold": 7,
     "noEscape": false,
     "goodOutcome": {
-      "text": "+2 de Ataque até sair da zona.",
+      "text": "Cortado o cipó venenoso, você sente o sangue ferver com determinação e aumenta seu ataque nesta zona.",
       "steps": [
         {
           "type": "effect",
@@ -9749,7 +9752,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 3 de ouro. -2 de Celeridade até sair da zona.",
+      "text": "A seiva ácida corrói parte dos seus pertences, custando ouro e reduzindo sua celeridade até sair do pântano.",
       "steps": [
         {
           "type": "effect",
@@ -9795,7 +9798,7 @@
   {
     "id": "123-123-123.segredo-de-confissao",
     "title": "Segredo de Confissão",
-    "flavorText": "O confessionário repete seus segredos com os dentes batendo.",
+    "flavorText": "O confessionário escuro começa a repetir seus segredos em voz alta com os dentes batendo. Duas Máscaras de Gelo flutuam em silêncio branco pelo corredor da nave.",
     "enemies": [
       {
         "name": "Máscara de Gelo",
@@ -9846,7 +9849,7 @@
     "escapeThreshold": 13,
     "noEscape": false,
     "goodOutcome": {
-      "text": "+20% de Perfuração por 2 vezes suas.",
+      "text": "Superado o frio confessional, você sente seus golpes mais diretos e ganha perfuração.",
       "steps": [
         {
           "type": "effect",
@@ -9873,7 +9876,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-20% de Precisão por 2 vezes suas.",
+      "text": "O tremor causado pelo frio atrapalha sua mira, reduzindo sua precisão temporariamente.",
       "steps": [
         {
           "type": "effect",
@@ -9904,7 +9907,7 @@
   {
     "id": "123-123-123.serenata-na-contramao",
     "title": "Serenata na Contramão",
-    "flavorText": "As cordas de prata estouram as vidraças uma a uma.",
+    "flavorText": "As cordas de prata estouram as vidraças uma a uma enquanto uma melodia estridente ecoa pela rua. O Trovador Desafinado e o Baú de Pregão unem forças em um dueto caótico que mistura notas sônicas e trancas arcanas.",
     "enemies": [
       {
         "name": "Trovador Desafinado",
@@ -10000,7 +10003,7 @@
     "escapeThreshold": 6,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 1 recompensa da zona. +25% de Ataque por 2 vezes suas.",
+      "text": "Com o último acorde silenciado, você recolhe um saque valioso e sente uma onda de adrenalina impulsionar seu ataque.",
       "steps": [
         {
           "type": "drawRewards",
@@ -10031,7 +10034,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-2 de Precisão por 2 vezes suas.",
+      "text": "O som desafinado atravessa seus ouvidos como um choque, dissipando imediatamente todos os seus efeitos positivos.",
       "steps": [
         {
           "type": "effect",
@@ -10062,7 +10065,7 @@
   {
     "id": "123-123-123.sombra-a-venda",
     "title": "Sombra à Venda",
-    "flavorText": "O toldo engole quem tenta sair sem pagar.",
+    "flavorText": "O toldo escuro balança ao sol forte e engole rapidamente quem tenta sair sem pagar. O Mercador de Eclipse exibe o preço da sombra com energia sombria.",
     "enemies": [
       {
         "name": "Mercador de Eclipse",
@@ -10113,7 +10116,7 @@
     "escapeThreshold": 6,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Remova seus efeitos negativos. Ganhe 8 de ouro.",
+      "text": "Livre da tenda sombria, você remove seus efeitos negativos e embolsa uma boa quantia de ouro.",
       "steps": [
         {
           "type": "effect",
@@ -10150,7 +10153,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 4 de ouro.",
+      "text": "A escuridão repentina sob o toldo apaga todos os seus efeitos positivos.",
       "steps": [
         {
           "type": "effect",
@@ -10175,7 +10178,7 @@
   {
     "id": "123-123-123.sopro-da-fenda",
     "title": "Sopro da Fenda",
-    "flavorText": "Cada suspiro acende outra boca na rocha.",
+    "flavorText": "Cada suspiro quente que escapa do chão acende uma nova boca brilhante na rocha. O Fole Infernal e o Peregrino de Cinza alimentam a fornalha natural da fenda.",
     "enemies": [
       {
         "name": "Fole Infernal",
@@ -10271,7 +10274,7 @@
     "escapeThreshold": 11,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 1 recompensa da zona. +10% de Precisão por 2 vezes suas.",
+      "text": "Contida a língua de forja, você recebe uma recompensa e melhora sua precisão.",
       "steps": [
         {
           "type": "drawRewards",
@@ -10302,7 +10305,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-2 de Esquiva por 2 vezes suas.",
+      "text": "A lufada de calor seco dissipa imediatamente todos os seus efeitos positivos.",
       "steps": [
         {
           "type": "effect",
@@ -10333,7 +10336,7 @@
   {
     "id": "123-123-123.tranca-apertada",
     "title": "Trança Apertada",
-    "flavorText": "A esteira da margem começa a enrolar os pés dos pescadores.",
+    "flavorText": "A esteira de plantas da margem se move em silêncio e começa a enrolar os pés dos pescadores distraídos. O Junco Tecelão estica seus talos orgânicos para costurar um ponto cruzado.",
     "enemies": [
       {
         "name": "Junco Tecelão",
@@ -10384,7 +10387,7 @@
     "escapeThreshold": 12,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Remova seus efeitos negativos. Ganhe 8 de ouro.",
+      "text": "Livre das amarras vegetais, você se livra de efeitos negativos e recolhe ouro entre as pedras.",
       "steps": [
         {
           "type": "effect",
@@ -10421,7 +10424,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 3 de ouro. -2 de Ataque até sair da zona.",
+      "text": "Os nós apertados custam parte do seu ouro e enfraquecem seu ataque até deixar o lago.",
       "steps": [
         {
           "type": "effect",
@@ -10467,7 +10470,7 @@
   {
     "id": "123-123-123.travessia-de-ida",
     "title": "Travessia de Ida",
-    "flavorText": "A balsa solta as tábuas assim que recebe o último passageiro.",
+    "flavorText": "A balsa velha solta as tábuas uma a uma assim que recebe o último passageiro na margem. O Barqueiro Oco ergue seu remo espiritual, preparando uma remada final contra os vivos.",
     "enemies": [
       {
         "name": "Barqueiro Oco",
@@ -10518,7 +10521,7 @@
     "escapeThreshold": 10,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 1 recompensa da zona. Compre 1 carta.",
+      "text": "Alcançada a outra margem em segurança, você coleta uma recompensa e compra uma nova carta.",
       "steps": [
         {
           "type": "drawRewards",
@@ -10543,7 +10546,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 1 de ouro.",
+      "text": "A cobrança silenciosa do barqueiro exige uma moeda de ouro para deixar você passar.",
       "steps": [
         {
           "type": "effect",
@@ -10568,7 +10571,7 @@
   {
     "id": "123-123-123.tributo-de-sangue",
     "title": "Tributo de Sangue",
-    "flavorText": "A coroa de junco flutua contra a corrente.",
+    "flavorText": "Uma coroa de junco entrelaçado desliza lentamente contra a correnteza avermelhada do brejo. A Sanguessuga Real e o Cipó de Seiva surgem das águas turvas exigindo um beijo rubro de passagem.",
     "enemies": [
       {
         "name": "Sanguessuga Real",
@@ -10664,7 +10667,7 @@
     "escapeThreshold": 11,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 1 recompensa da zona. Recupere 6 de Vigor.",
+      "text": "Derrotada a corte do pântano, você resgata uma recompensa e recupera parte do seu vigor.",
       "steps": [
         {
           "type": "drawRewards",
@@ -10689,7 +10692,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 3 de ouro.",
+      "text": "O frio úmido drena sua energia e remove todos os seus efeitos positivos.",
       "steps": [
         {
           "type": "effect",
@@ -10714,7 +10717,7 @@
   {
     "id": "123-123-123.troca-da-guarda",
     "title": "Troca da Guarda",
-    "flavorText": "A guarita está vazia mas a armadura exige a senha.",
+    "flavorText": "A guarita de pedra está completamente vazia, mas a armadura parada ainda exige a senha. O Alabardeiro de Latão bate sua ponta de ronda contra o chão para barrar invasores.",
     "enemies": [
       {
         "name": "Alabardeiro de Latão",
@@ -10765,7 +10768,7 @@
     "escapeThreshold": null,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Ganhe 5 de ouro.",
+      "text": "Passada a inspeção forçada, você recolhe algumas moedas de ouro na mesa da guarita.",
       "steps": [
         {
           "type": "effect",
@@ -10786,7 +10789,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-2 de Defesa por 2 vezes suas.",
+      "text": "O impacto metálico da alabarda abala sua guarda, reduzindo sua defesa temporariamente.",
       "steps": [
         {
           "type": "effect",
@@ -10817,7 +10820,7 @@
   {
     "id": "123-123-123.troco-miudo",
     "title": "Troco Miúdo",
-    "flavorText": "Uma moeda rola ladeira acima com dentes à mostra.",
+    "flavorText": "Uma moeda de cobre rola ladeira acima com dentes afiados à mostra, seguida por uma dupla frenética. Os Duendes da Sarjeta surgem dos bueiros prontos para transformar cada centavo solto em uma chuva metálica.",
     "enemies": [
       {
         "name": "Duende da Sarjeta",
@@ -10868,7 +10871,7 @@
     "escapeThreshold": 9,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Recupere 6 de Vida.",
+      "text": "Após dispersar os duendes, você aproveita a calmaria do beco para recuperar o fôlego e curar os arranhões da emboscada.",
       "steps": [
         {
           "type": "effect",
@@ -10889,7 +10892,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-3 de Precisão por 2 vezes suas.",
+      "text": "A poeira de cobre e o brilho irritante das moedas atrapalham sua visão, comprometendo sua precisão por um bom tempo.",
       "steps": [
         {
           "type": "effect",
@@ -10920,7 +10923,7 @@
   {
     "id": "123-123-123.turno-extra",
     "title": "Turno Extra",
-    "flavorText": "A esteira confunde viajantes com peças de reposição.",
+    "flavorText": "A esteira mecânica continua rodando sem parar e confunde viajantes com peças de reposição. O Braço de Montagem desce sua prensa rápida com faíscas elétricas.",
     "enemies": [
       {
         "name": "Braço de Montagem",
@@ -10971,7 +10974,7 @@
     "escapeThreshold": null,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 1 carta.",
+      "text": "Desligada a linha de montagem, você aproveita a pausa para comprar uma nova carta.",
       "steps": [
         {
           "type": "effect",
@@ -10992,7 +10995,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 3 de ouro. -3 de Reflexão por 2 vezes suas.",
+      "text": "A prensagem atrapalha seu ritmo, custando ouro e reduzindo sua reflexão temporariamente.",
       "steps": [
         {
           "type": "effect",
@@ -11039,7 +11042,7 @@
   {
     "id": "123-123-123.ultima-chamada",
     "title": "Última Chamada",
-    "flavorText": "O bronze toca sozinho e todas as portas batem no compasso.",
+    "flavorText": "O sino de bronze toca sozinho no alto da escada e todas as portas do corredor batem no mesmo compasso. O Sino da Pensão vibra com energia sônica de elite, anunciando que não há mais fuga para os atrasados.",
     "enemies": [
       {
         "name": "Sino da Pensão",
@@ -11090,7 +11093,7 @@
     "escapeThreshold": null,
     "noEscape": true,
     "goodOutcome": {
-      "text": "Compre 2 recompensas da zona. Ganhe 5 de ouro.",
+      "text": "Após silenciar a badalada final, você recolhe duas recompensas da recepção e encontra ouro esquecido no balcão.",
       "steps": [
         {
           "type": "drawRewards",
@@ -11115,7 +11118,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-2 de Celeridade por 2 vezes suas.",
+      "text": "A onda sonora ressoa em seus ossos, removendo seus efeitos positivos e reduzindo sua celeridade.",
       "steps": [
         {
           "type": "effect",
@@ -11146,7 +11149,7 @@
   {
     "id": "123-123-123.velas-ao-chao",
     "title": "Velas ao Chão",
-    "flavorText": "O casco apodreceu mas a tripulação ainda cobra passagem.",
+    "flavorText": "O casco apodrecido já não flutua há décadas, mas a tripulação ainda cobra passagem pela praia. O Corsário de Lona avança enrolado em cordas úmidas, preparando sua rede de popa.",
     "enemies": [
       {
         "name": "Corsário de Lona",
@@ -11197,7 +11200,7 @@
     "escapeThreshold": 14,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Recupere 11 de Vigor.",
+      "text": "Com o velho navio pacificado, você respira o ar do mar e restaura uma boa parcela de vigor.",
       "steps": [
         {
           "type": "effect",
@@ -11218,7 +11221,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-25% de Defesa por 2 vezes suas.",
+      "text": "As cordas salgadas pesam sobre seus ombros, reduzindo sua defesa pelos próximos turnos.",
       "steps": [
         {
           "type": "effect",
@@ -11249,7 +11252,7 @@
   {
     "id": "123-123-123.vento-de-cauda",
     "title": "Vento de Cauda",
-    "flavorText": "Uma linha esticada corta o capim na altura dos joelhos.",
+    "flavorText": "Uma linha quase invisível estica e corta o capim alto exatamente na altura dos seus joelhos. A Lebre de Pipa salta contra o vento, preparando uma laçada aérea veloz.",
     "enemies": [
       {
         "name": "Lebre de Pipa",
@@ -11300,7 +11303,7 @@
     "escapeThreshold": 8,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Recupere 7 de Vigor.",
+      "text": "Aterrizada a lebre, você descansa na relva tranquila e recupera parte do seu vigor.",
       "steps": [
         {
           "type": "effect",
@@ -11321,7 +11324,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-25% de Ataque por 2 vezes suas.",
+      "text": "O vento forte empurra seus golpes para fora do alvo, reduzindo seu ataque temporariamente.",
       "steps": [
         {
           "type": "effect",
@@ -11352,7 +11355,7 @@
   {
     "id": "123-123-123.vesperas-de-ouro",
     "title": "Vésperas de Ouro",
-    "flavorText": "A última réstia de sol atravessa o diadema e procura um alvo.",
+    "flavorText": "A última réstia alaranjada de sol atravessa o diadema no altar e procura um alvo. O Sacerdote do Poente concentra a energia do entardecer em um raio vespertino.",
     "enemies": [
       {
         "name": "Sacerdote do Poente",
@@ -11403,7 +11406,7 @@
     "escapeThreshold": 6,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 1 carta.",
+      "text": "Com o cair da noite tranquilo, você aproveita a serenidade para comprar uma nova carta.",
       "steps": [
         {
           "type": "effect",
@@ -11424,7 +11427,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-2 de Precisão por 2 vezes suas. Perca 1 de ouro.",
+      "text": "O clarão dourado dissolve imediatamente todos os seus efeitos positivos.",
       "steps": [
         {
           "type": "effect",
@@ -11471,7 +11474,7 @@
   {
     "id": "123-123-123.veu-da-cascata",
     "title": "Véu da Cascata",
-    "flavorText": "A corrente traz um buquê de anzóis.",
+    "flavorText": "A cortina d'água despenca com força e traz consigo um buquê afiado de anzóis brilhantes. Duas Noivas de Espuma deslizam pela correnteza, prontas para um arrasto nupcial.",
     "enemies": [
       {
         "name": "Noiva de Espuma",
@@ -11522,7 +11525,7 @@
     "escapeThreshold": 10,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Compre 1 recompensa da zona. +3 de Esquiva por 2 vezes suas.",
+      "text": "Escapando da queda d'água, você recolhe uma recompensa e ganha agilidade para esquivar.",
       "steps": [
         {
           "type": "drawRewards",
@@ -11553,7 +11556,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Perca 1 de ouro. -2 de Esquiva por 2 vezes suas.",
+      "text": "Um anzol perdido rasga sua bolsa e deixa uma moeda de ouro afundar no rio.",
       "steps": [
         {
           "type": "effect",
@@ -11600,7 +11603,7 @@
   {
     "id": "123-123-123.voto-quebrado",
     "title": "Voto Quebrado",
-    "flavorText": "O elo de prata aperta o pulso de quem jurou voltar.",
+    "flavorText": "O elo pesado de prata se fecha subitamente no pulso de quem jurou um dia voltar. O Cavaleiro do Bracelete avança para efetuar a cobrança do juramento.",
     "enemies": [
       {
         "name": "Cavaleiro do Bracelete",
@@ -11651,7 +11654,7 @@
     "escapeThreshold": 13,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Ganhe 4 de ouro.",
+      "text": "Liberto da dívida espiritual, você encontra moedas de ouro deixadas junto ao altar.",
       "steps": [
         {
           "type": "effect",
@@ -11672,7 +11675,7 @@
       ]
     },
     "badOutcome": {
-      "text": "-20% de Esquiva por 2 vezes suas.",
+      "text": "O peso simbólico do bracelete reduz sua esquiva durante os próximos turnos.",
       "steps": [
         {
           "type": "effect",
