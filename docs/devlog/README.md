@@ -234,3 +234,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 203 | 123-123-123 | [Ambientação dos combates](203-123-123-123-ambientacao.md) | Conteúdo |
 | 204 | T-197 | [Estado da cópia e bônus do refino (FEAT-41)](204-T-197-estado-da-copia-realinhar.md) | REQ-243, REQ-244, REQ-249 |
 | 205 | T-198 | [Operação Realinhar (FEAT-41)](205-T-198-operacao-realinhar.md) | REQ-245, REQ-246, REQ-247, REQ-248 |
+| 206 | 123-123-123 | [Textos das habilidades de equipamento](206-123-123-123-textos-de-habilidades.md) | Conteúdo |
