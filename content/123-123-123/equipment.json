@@ -41,10 +41,53 @@
         "usesPerTurn": 1,
         "target": "opponent",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": {
+          "unitCost": [
+            {
+              "kind": "discardFromHand",
+              "requirements": [
+                {
+                  "attribute": "dexterity",
+                  "count": 1
+                }
+              ],
+              "excludeAttributes": [],
+              "constraint": "none",
+              "random": false
+            }
+          ],
+          "maxUnits": 2,
+          "powerPerUnit": 4,
+          "effectsPerUnit": [],
+          "text": "Descarte até 2 cartas de Destreza para ganhar +4 de Poder por carta neste uso."
+        }
       }
     ],
-    "effects": [],
+    "effects": [
+      {
+        "text": "Enquanto equipado, +4 de Precisão se tiver pelo menos 3 cartas de Destreza na mão.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "accuracy",
+                "amount": 4
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileAttributeInHand",
+          "attribute": "dexterity",
+          "count": 3
+        },
+        "mark": "buff"
+      }
+    ],
     "refinement": {
       "maxLevel": 6,
       "materials": [
@@ -112,7 +155,27 @@
         "usesPerTurn": 1,
         "target": "allOpponents",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": {
+          "unitCost": [
+            {
+              "kind": "discardFromHand",
+              "requirements": [
+                {
+                  "attribute": "strength",
+                  "count": 1
+                }
+              ],
+              "excludeAttributes": [],
+              "constraint": "none",
+              "random": false
+            }
+          ],
+          "maxUnits": 2,
+          "powerPerUnit": 6,
+          "effectsPerUnit": [],
+          "text": "Descarte até 2 cartas de Força para ganhar +6 de Poder por carta neste uso."
+        }
       }
     ],
     "effects": [
@@ -250,7 +313,27 @@
         "usesPerTurn": 1,
         "target": "allOpponents",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": {
+          "unitCost": [
+            {
+              "kind": "discardFromHand",
+              "requirements": [
+                {
+                  "attribute": "charisma",
+                  "count": 1
+                }
+              ],
+              "excludeAttributes": [],
+              "constraint": "none",
+              "random": false
+            }
+          ],
+          "maxUnits": 2,
+          "powerPerUnit": 5,
+          "effectsPerUnit": [],
+          "text": "Descarte até 2 cartas de Carisma para ganhar +5 de Poder por carta neste uso."
+        }
       }
     ],
     "effects": [
@@ -267,6 +350,28 @@
         ],
         "duration": {
           "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      },
+      {
+        "text": "Enquanto equipado, +4 de Celeridade se tiver pelo menos 3 cartas de Carisma na mão.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "celerity",
+                "amount": 4
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileAttributeInHand",
+          "attribute": "charisma",
+          "count": 3
         },
         "mark": "buff"
       }
@@ -721,10 +826,53 @@
         "usesPerTurn": 1,
         "target": "opponent",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": {
+          "unitCost": [
+            {
+              "kind": "discardFromHand",
+              "requirements": [
+                {
+                  "attribute": "dexterity",
+                  "count": 1
+                }
+              ],
+              "excludeAttributes": [],
+              "constraint": "none",
+              "random": false
+            }
+          ],
+          "maxUnits": 2,
+          "powerPerUnit": 5,
+          "effectsPerUnit": [],
+          "text": "Descarte até 2 cartas de Destreza para ganhar +5 de Poder por carta neste uso."
+        }
       }
     ],
-    "effects": [],
+    "effects": [
+      {
+        "text": "Enquanto equipado, +4 de Ataque se tiver pelo menos 3 cartas de Destreza na mão.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "attack",
+                "amount": 4
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileAttributeInHand",
+          "attribute": "dexterity",
+          "count": 3
+        },
+        "mark": "buff"
+      }
+    ],
     "refinement": {
       "maxLevel": 8,
       "materials": [
@@ -1486,7 +1634,27 @@
         "usesPerTurn": 1,
         "target": "opponent",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": {
+          "unitCost": [
+            {
+              "kind": "discardFromHand",
+              "requirements": [
+                {
+                  "attribute": "luck",
+                  "count": 1
+                }
+              ],
+              "excludeAttributes": [],
+              "constraint": "none",
+              "random": false
+            }
+          ],
+          "maxUnits": 2,
+          "powerPerUnit": 8,
+          "effectsPerUnit": [],
+          "text": "Descarte até 2 cartas de Sorte para ganhar +8 de Poder por carta neste uso."
+        }
       }
     ],
     "effects": [
@@ -2240,7 +2408,27 @@
         "usesPerTurn": 1,
         "target": "opponent",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": {
+          "unitCost": [
+            {
+              "kind": "discardFromHand",
+              "requirements": [
+                {
+                  "attribute": "wisdom",
+                  "count": 1
+                }
+              ],
+              "excludeAttributes": [],
+              "constraint": "none",
+              "random": false
+            }
+          ],
+          "maxUnits": 2,
+          "powerPerUnit": 6,
+          "effectsPerUnit": [],
+          "text": "Descarte até 2 cartas de Sabedoria para ganhar +6 de Poder por carta neste uso."
+        }
       }
     ],
     "effects": [
@@ -2273,6 +2461,28 @@
         ],
         "duration": {
           "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      },
+      {
+        "text": "Enquanto equipado, +4 de Precisão se tiver pelo menos 3 cartas de Sabedoria na mão.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "accuracy",
+                "amount": 4
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileAttributeInHand",
+          "attribute": "wisdom",
+          "count": 3
         },
         "mark": "buff"
       }
@@ -2467,7 +2677,27 @@
         "usesPerTurn": 1,
         "target": "opponent",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": {
+          "unitCost": [
+            {
+              "kind": "discardFromHand",
+              "requirements": [
+                {
+                  "attribute": "intelligence",
+                  "count": 1
+                }
+              ],
+              "excludeAttributes": [],
+              "constraint": "none",
+              "random": false
+            }
+          ],
+          "maxUnits": 2,
+          "powerPerUnit": 8,
+          "effectsPerUnit": [],
+          "text": "Descarte até 2 cartas de Inteligência para ganhar +8 de Poder por carta neste uso."
+        }
       }
     ],
     "effects": [],
@@ -3094,7 +3324,27 @@
         "usesPerTurn": 1,
         "target": "opponent",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": {
+          "unitCost": [
+            {
+              "kind": "discardFromHand",
+              "requirements": [
+                {
+                  "attribute": "spirit",
+                  "count": 1
+                }
+              ],
+              "excludeAttributes": [],
+              "constraint": "none",
+              "random": false
+            }
+          ],
+          "maxUnits": 2,
+          "powerPerUnit": 7,
+          "effectsPerUnit": [],
+          "text": "Descarte até 2 cartas de Espírito para ganhar +7 de Poder por carta neste uso."
+        }
       }
     ],
     "effects": [
@@ -4190,7 +4440,27 @@
         "usesPerTurn": 1,
         "target": "opponent",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": {
+          "unitCost": [
+            {
+              "kind": "discardFromHand",
+              "requirements": [
+                {
+                  "attribute": "sanity",
+                  "count": 1
+                }
+              ],
+              "excludeAttributes": [],
+              "constraint": "none",
+              "random": false
+            }
+          ],
+          "maxUnits": 2,
+          "powerPerUnit": 10,
+          "effectsPerUnit": [],
+          "text": "Descarte até 2 cartas de Sanidade para ganhar +10 de Poder por carta neste uso."
+        }
       }
     ],
     "effects": [
@@ -4228,6 +4498,28 @@
           "kind": "whileSourceActive"
         },
         "mark": "debuff"
+      },
+      {
+        "text": "Enquanto equipado, +10 de Perfuração se tiver pelo menos 3 cartas de Sanidade na mão.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "piercing",
+                "amount": 10
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileAttributeInHand",
+          "attribute": "sanity",
+          "count": 3
+        },
+        "mark": "buff"
       }
     ],
     "refinement": {
@@ -5167,7 +5459,27 @@
         "usesPerTurn": 1,
         "target": "opponent",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": {
+          "unitCost": [
+            {
+              "kind": "discardFromHand",
+              "requirements": [
+                {
+                  "attribute": "strength",
+                  "count": 1
+                }
+              ],
+              "excludeAttributes": [],
+              "constraint": "none",
+              "random": false
+            }
+          ],
+          "maxUnits": 2,
+          "powerPerUnit": 7,
+          "effectsPerUnit": [],
+          "text": "Descarte até 2 cartas de Força para ganhar +7 de Poder por carta neste uso."
+        }
       }
     ],
     "effects": [
@@ -5190,6 +5502,28 @@
           "kind": "whileSourceActive"
         },
         "mark": "debuff"
+      },
+      {
+        "text": "Enquanto equipado, +4 de Ataque se tiver pelo menos 3 cartas de Força na mão.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "attack",
+                "amount": 4
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileAttributeInHand",
+          "attribute": "strength",
+          "count": 3
+        },
+        "mark": "buff"
       }
     ],
     "refinement": {
@@ -5477,7 +5811,27 @@
         "usesPerTurn": 1,
         "target": "allOpponents",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": {
+          "unitCost": [
+            {
+              "kind": "discardFromHand",
+              "requirements": [
+                {
+                  "attribute": "strength",
+                  "count": 1
+                }
+              ],
+              "excludeAttributes": [],
+              "constraint": "none",
+              "random": false
+            }
+          ],
+          "maxUnits": 3,
+          "powerPerUnit": 6,
+          "effectsPerUnit": [],
+          "text": "Descarte até 3 cartas de Força para ganhar +6 de Poder por carta neste uso."
+        }
       }
     ],
     "effects": [
@@ -6356,7 +6710,27 @@
         "usesPerTurn": 1,
         "target": "allOpponents",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": {
+          "unitCost": [
+            {
+              "kind": "discardFromHand",
+              "requirements": [
+                {
+                  "attribute": "charisma",
+                  "count": 1
+                }
+              ],
+              "excludeAttributes": [],
+              "constraint": "none",
+              "random": false
+            }
+          ],
+          "maxUnits": 2,
+          "powerPerUnit": 6,
+          "effectsPerUnit": [],
+          "text": "Descarte até 2 cartas de Carisma para ganhar +6 de Poder por carta neste uso."
+        }
       }
     ],
     "effects": [],

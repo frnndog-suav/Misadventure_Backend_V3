@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
 
-import { makeEquipmentCard } from '../../../../../test/factories/make-card'
+import {
+  makeAttributeCard,
+  makeEquipmentCard,
+} from '../../../../../test/factories/make-card'
 import type { TModifier } from '@/domain/catalog/enterprise/value-objects/card'
 import type { TEffect } from '@/domain/catalog/enterprise/value-objects/effect'
 
@@ -31,6 +34,36 @@ describe('effectiveModifiers (REQ-102)', () => {
     duration: { kind: 'whileSourceActive' },
     mark: 'buff',
   }
+
+  it('REQ-102 / T-203: conta cópias do atributo e retira o bônus ao pagar', () => {
+    const card = makeAttributeCard()
+    const armor = makeEquipmentCard({
+      peakRequirement: null,
+      modifiers: [],
+      effects: [
+        {
+          ...passive,
+          duration: {
+            kind: 'whileAttributeInHand',
+            attribute: 'strength',
+            count: 2,
+          },
+        },
+      ],
+    })
+    const defense = (hand: string[]) =>
+      effectiveModifiers({
+        modifiers: { ...BASE, defense: 10 },
+        peak: 0,
+        equipment: [armor],
+        hand,
+        cards: new Map([[card.id, card]]),
+      }).defense
+    expect(defense([card.id, 'other'])).toBe(10)
+    expect(defense([card.id, card.id])).toBe(12)
+    expect(defense([card.id, card.id, card.id])).toBe(12)
+    expect(defense([card.id])).toBe(10)
+  })
 
   it('REQ-102: Defesa 5 + armadura 10, Pico 10 e passivo de 20% resultam em 19', () => {
     const armor = makeEquipmentCard({

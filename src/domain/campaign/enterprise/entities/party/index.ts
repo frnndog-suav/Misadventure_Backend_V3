@@ -2949,6 +2949,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     return {
       ...player,
       equipment,
+      cards,
       mountCard: mountCardOf(player, cards),
       refineBonusPercent: this.config.refineBonusPercent,
       statuses: [...player.statuses, ...conditional],

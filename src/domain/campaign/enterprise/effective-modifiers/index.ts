@@ -1,6 +1,7 @@
 import {
   EQUIPMENT_SLOTS,
   MODIFIERS,
+  type TCard,
   type TEquipmentCard,
   type TEquipmentSlot,
   type TExecutableAbility,
@@ -16,6 +17,8 @@ import type { TPlayerStatus } from '../player-status'
 export type TEffectiveModifiersInput = Readonly<{
   /** Valor base (classe ou padrões; REQ-34, D-76). */
   modifiers: Readonly<Record<TModifier, number>>
+  hand?: readonly string[]
+  cards?: ReadonlyMap<string, TCard>
   peak: number
   /** Cartas dos equipamentos em uso (o agregado não conhece o catálogo, D-76). */
   equipment: readonly TEquipmentCard[]
@@ -124,11 +127,26 @@ function zeros(): Record<TModifier, number> {
   }
 }
 
-function isPassiveModifierEffect(effect: TEffect) {
+function isPassiveModifierEffect(
+  effect: TEffect,
+  hand?: readonly string[],
+  cards?: ReadonlyMap<string, TCard>
+) {
+  const { duration } = effect
   return (
     effect.trigger === null &&
     effect.cost.length === 0 &&
-    effect.duration.kind === 'whileSourceActive' &&
+    (duration.kind === 'whileSourceActive' ||
+      (duration.kind === 'whileAttributeInHand' &&
+        hand &&
+        cards &&
+        hand.filter((id) => {
+          const card = cards.get(id)
+          return (
+            card?.type === 'attribute' &&
+            card.attributes.includes(duration.attribute)
+          )
+        }).length >= duration.count)) &&
     effect.activation.every(
       ({ kind }) => kind === 'modifierFlat' || kind === 'modifierPercent'
     )
@@ -142,6 +160,8 @@ function isPassiveModifierEffect(effect: TEffect) {
  */
 function compose(
   {
+    hand,
+    cards,
     peak,
     equipment,
     mountCard = null,
@@ -198,7 +218,8 @@ function compose(
     for (const entry of card.modifiers)
       addFixed(entry.modifier, Math.round(entry.value * 100))
     for (const effect of card.effects)
-      if (isPassiveModifierEffect(effect)) addActivations(effect.activation)
+      if (isPassiveModifierEffect(effect, hand, cards))
+        addActivations(effect.activation)
   }
   if (mountCard) {
     open(() => mountCard.name)

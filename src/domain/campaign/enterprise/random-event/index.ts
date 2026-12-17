@@ -471,6 +471,7 @@ export function failedMinimums(
   const modifiers = effectiveModifiers({
     ...player,
     equipment,
+    cards,
     mountCard: mountCardOf(player, cards),
     refineBonusPercent,
   })

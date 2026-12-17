@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.87 · **Data:** 2026-12-17
+> **Versão da spec:** 1.88 · **Data:** 2026-12-17
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -1192,7 +1192,7 @@ Pré-requisito cumprido: seção FEAT-42 `acordado` no CONTRATO v1.104 (`Executa
 - [x] **T-200 — Amplificar no combate (REQ-251 a REQ-254, D-200, D-201).** Parser de `amplify` em `useAbility`, projeção `amplify` em `CombatState.abilities`, conferências na ordem do contrato, cobrança em segunda passada, Poder e efeitos por unidade, `amplifiedUnits` no evento e na resposta. TDD: unitários com `fixedRng` (cenários do contrato, proibição de pagamento, `donateLife` e `payGold` por unidade, Área, nada cobrado nas recusas) e e2e Supertest dos cenários "Opção", "Amplificado", "Sem Amplificar", "Recusas" e "Formato".
 - [x] **T-201 — Formas, Preparar, montaria e IA (REQ-251, REQ-255, REQ-256, D-202).** Canalizada (só no uso final), Contínua (na ativação), `prepare` `useAbility` e `PlayerState.usableAbilities`, habilidade da montaria, ajudante de IA com `units: 0`. TDD: unitários de cada caso e e2e dos casos "só nos e2e do backend" do contrato.
 - [x] **T-202 — Verificação e entrega para o frontend (FEAT-42).** Preparador reproduzível (combate com `fixture.rune-axe`, mão 2 `S` + 1 `D`, Vigor 10), `curl` dos cenários do contrato contra a API real, `/contrato` marca a FEAT-42 `implementado (BE)` com URL e `contractVersion`. `validado` só com o retorno do frontend.
-- [ ] **T-203 — Revisão dos equipamentos publicados (ROADMAP FEAT-42).** Com a lista do autor: dar Amplificar e efeitos que olham a mão (AC2) aos equipamentos de `content/base` que ele escolher (`content-author`), `validate:content` limpo e testes afetados verdes. Só começa com a lista do autor.
+- [x] **T-203 — Revisão de equipamentos (ROADMAP FEAT-42).** Nos 72 equipamentos da planilha do autor em `content/123-123-123`, selecionar habilidades para Amplificar (REQ-250 a REQ-255) e bônus de mão (AC2, REQ-102), preservando o estado de publicação. Dado um equipamento funcional com modificador passivo de duração `whileAttributeInHand`, quando a mão alcançar o mínimo de cartas do atributo, então aplicar o bônus uma vez e removê-lo ao cair abaixo do mínimo. Exigir `validate:content` e testes afetados verdes.
 
 ## 8. Histórico
 
@@ -1389,3 +1389,4 @@ Pré-requisito cumprido: seção FEAT-42 `acordado` no CONTRATO v1.104 (`Executa
 | 1.85 | 2026-12-17 | T-200 concluída (FEAT-42, combate): parser de `amplify` em `useAbility` de combate, projeção `amplify` em `CombatState.abilities`, `payAbilityAmplified` (segunda passada) com `notAmplifiable`/`amplifyUnitsExceeded`/`notEnoughAmplifyCost`, `amplifiedAbility` (Poder e efeitos por unidade), `amplifiedUnits` em `combatAbilityUsed`; D-205. Sem migração do Drizzle. |
 | 1.86 | 2026-12-17 | T-201 concluída (FEAT-42): Canalizada só amplifica no uso que completa as cargas (`releasesCharges`), `amplify` em `prepare` `useAbility` e `usableAbilities`, montaria, IA com `units: 0`; D-206. Sem migração do Drizzle. |
 | 1.87 | 2026-12-17 | T-202 concluída (FEAT-42): preparador `test/prepare-feat-42.cjs` (4 campanhas de combate), cenários do contrato conferidos com `curl` na API real, `CONTRACT_VERSION` 1.105; CONTRATO v1.105 `implementado (BE)`. |
+| 1.88 | 2026-12-17 | T-203 — coleção e seleção delegada pelo autor, condição de mão em modificadores de equipamento. |

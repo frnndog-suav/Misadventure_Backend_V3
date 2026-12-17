@@ -81,6 +81,7 @@ export function quantityOf(
       effectiveModifiers({
         ...player,
         equipment,
+        cards,
         mountCard: mountCardOf(player, cards),
         abilityOwner: usePassiveAbilities ? player : undefined,
         combat:
