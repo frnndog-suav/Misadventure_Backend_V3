@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.98 · **Data:** 2026-12-17
+> **Versão do contrato:** 1.99 · **Data:** 2026-12-17
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -5043,7 +5043,7 @@ Regras: README 25.2 (refino sobre o modificador principal; principal negativo), 
 
 Nenhuma rota nova. `POST /parties/:partyId/actions` (FEAT-07) com `VisitBlacksmithAction` ou `ArtificerWorkshopAction` (FEAT-17) contendo a operação `realign`.
 
-Ordem das conferências de `realign` (dentro da ordem da FEAT-17, depois do alvo `equipmentNotFound`): `realignNotAvailable` (na Oficina) → `equipmentBroken` → `notRealignable` (não refinável ou menos de 2 modificadores) → `refinementMaterialsMissing` → `alreadyRealigned` → `modifierIndexInvalid` (fora de `modifiers` ou igual ao principal atual) → `materialsMissing` → `notEnoughGold`. Forma: `modifierIndex` ausente ou não inteiro ≥ 0 → 400 `notNonNegativeInteger` em `operations.N.modifierIndex`.
+Ordem das conferências de `realign` (dentro da ordem da FEAT-17, depois do alvo `equipmentNotFound`): `realignNotAvailable` (na Oficina) → `equipmentBroken` → `notRealignable` (não refinável ou menos de 2 modificadores) → `refinementMaterialsMissing` → `alreadyRealigned` → `modifierIndexInvalid` (fora de `modifiers` ou igual ao principal atual) → `materialsMissing` → `notEnoughGold`. Forma: `modifierIndex` ausente → 400 `required`; presente e não inteiro ≥ 0 → 400 `notNonNegativeInteger`; ambos em `operations.N.modifierIndex`.
 
 #### Tipos
 
@@ -5123,8 +5123,8 @@ Contra a `fixture` da FEAT-17. `B` = `fixture.blade-of-dusk` (arma, +3 Ataque, +
 | Realinhar | `{ "type": "visitBlacksmith", "operations": [{ "operation": "refine", "target": { "location": "equipment", "slot": "weapon" } }, { "operation": "realign", "target": { "location": "equipment", "slot": "weapon" }, "modifierIndex": 1 }] }` → 200. `results[1] = { "operation": "realign", …, "cardId": B, "modifierIndex": 1, "gold": -50, "roll": null, "threshold": 0, "success": true, "skipped": false }`. Depois: `gold: 240`, 2 `O`, `equipmentStates.weapon` com `refinement: 1`, `primaryModifierIndex: 1`, `realigned: true`. |
 | Recusas | Na vez seguinte: `[{ realign weapon, "modifierIndex": 0 }]` → 409 `{ "reason": "alreadyRealigned", "operationIndex": 0 }`; `realign` de `W` (`{ "location": "inventory", "inventorySlotIndex": <W> }`, `modifierIndex: 0`) → 409 `notRealignable`; `{ "type": "artificerWorkshop", … realign … }` → 409 `artificerInactive` (antes do motivo da operação, como na FEAT-17). GET mostra o mesmo `gold` e os mesmos PA. `blacksmith.blacksmith.equipment[0].realign: null`. |
 | Índice inválido | Com um segundo `B` doado (inventário, estado padrão): `realign` dele com `modifierIndex: 0` → 409 `modifierIndexInvalid`; com `modifierIndex: 2` → 409 `modifierIndexInvalid`. |
-| Falha | Laboratório `{ "realignThreshold": 21 }`; `realign` do segundo `B` com `modifierIndex: 1` → 200, `success: false`, `roll` 1–20, −50 e 1 `O` a menos; o estado dele continua `primaryModifierIndex: 0`, `realigned: false`. |
-| Formato | `[{ "operation": "realign", "target": { "location": "equipment", "slot": "weapon" } }]` → 400 `[{ "field": "operations.0.modifierIndex", "reason": "notNonNegativeInteger" }]`. |
+| Falha | Grupo **novo**, criado com o laboratório em `{ "initialGold": 0, "realignThreshold": 21 }` (o grupo guarda a configuração da criação; um PATCH depois não muda grupos existentes), com as mesmas doações e um `B` no inventário; `realign` desse `B` com `modifierIndex: 1` → 200, `success: false`, `roll` 1–20, −50 e 1 `O` a menos; o estado dele continua `primaryModifierIndex: 0`, `realigned: false`. |
+| Formato | `[{ "operation": "realign", "target": { "location": "equipment", "slot": "weapon" } }]` → 400 `[{ "field": "operations.0.modifierIndex", "reason": "required" }]`; com `"modifierIndex": -1` → `notNonNegativeInteger`. |
 | Laboratório | GET inclui `values.realignGold: 50`, `defaults.realignThreshold: 10`. PATCH `{ "realignThreshold": 22 }` → 400 `outOfRange`. |
 
 Só nos e2e do backend: rolagens exatas com `fixedRng` e limiar padrão; `skipped` (realinhar depois de um refino que falhou e quebrou no mesmo lote); `repair` + `realign` no mesmo lote; principal negativo no `effectiveModifiers`; cópia realinhada no cofre (slot próprio) e na venda (preço igual); saves anteriores.
@@ -5388,3 +5388,4 @@ Decisão do autor de 2026-12-16 (README B.26, AA1 e AA2).
 | 1.96 | 2026-12-17 | FE | FEAT-41 (Realinhar) `proposto (FE)`: `EquipmentState.primaryModifierIndex`/`realigned`, `ServiceView.equipment[].realign`, operação e resultado `realign` (só no ferreiro), motivos `realignNotAvailable`/`notRealignable`/`alreadyRealigned`/`modifierIndexInvalid`, chaves `realignGold`/`realignThreshold`; fórmula do principal usa o índice da cópia e o valor absoluto. Origem: README B.27 (AB1, AB2). |
 | 1.97 | 2026-12-17 | BE | FEAT-41 `acordado`, sem mudança de formato: estado da cópia, projeção `realign`, operação, motivos, chaves do laboratório e fórmula do principal com valor absoluto conferidos contra o domínio e a `fixture`. |
 | 1.98 | 2026-12-17 | BE | FEAT-41 `implementado (BE)` (SPEC-BACKEND T-197 e T-198), sem mudança de formato: `realign` no lote do `visitBlacksmith` (conferência sem rolagem na ordem do contrato, D20 ≥ `realignThreshold` sem bônus do Artífice, `skipped`), `realignNotAvailable` na Oficina, projeção `ServiceView.equipment[].realign`, `lastBlacksmithVisit` com o resultado `realign`, estado da cópia e chaves do laboratório. Cenários da seção verificados nos e2e do backend (campanha `Os Teimosos`, `realignThreshold` 0 e 21). Nada a migrar. |
+| 1.99 | 2026-12-17 | BE | FEAT-41 (retorno da T-268 do FE), sem mudança de código nem de formato: `modifierIndex` ausente → `required` (como nas demais FEATs; o backend já devolvia isso); cenário "Falha" passa a criar um grupo novo com `realignThreshold: 21` (o grupo usa a configuração da criação). `/health` passa a informar 1.99. |
