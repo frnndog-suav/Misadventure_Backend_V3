@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.95 · **Data:** 2026-12-16
+> **Versão do contrato:** 1.97 · **Data:** 2026-12-17
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -358,6 +358,7 @@ Base dos nomes no código dos dois lados e dos termos com destaque e tooltip (RE
 | Preferências do jogador | `playerPreferences` (rotas `/player/*`) | |
 | Fundo do mapa | `mapBackground` | |
 | Miniatura (FEAT-40) | `thumbnailUrl` / `coverThumbnailUrl` | |
+| Realinhar / modificador principal da cópia / realinhado (FEAT-41) | `realign` / `primaryModifierIndex` / `realigned` | README 25.6 |
 
 ## 3. Features
 
@@ -5021,6 +5022,113 @@ Origem da proposta — SPEC-FRONTEND v2.21, REQ-241 / T-235, retomada do devlog 
 | Vincular a imagem a outro conteúdo, editar seu apelido, reenviar com outro par e importar uma imagem de mesmo hash | A origem gravada no primeiro upload permanece em todas as leituras. O reenvio retorna o mesmo ID. |
 | Enviar em paralelo bytes inéditos iguais com origens diferentes e repetir com um pedido sem origem | Dois `201`, um único asset na lista e um único par nas duas respostas e na leitura posterior. Em caso de falha antes da criação, o pedido bem-sucedido determina a origem. |
 
+### FEAT-41 — Realinhar equipamento — `acordado`
+
+Regras: README 25.2 (refino sobre o modificador principal; principal negativo), 25.5 (a Oficina não realinha), 25.6 (Realinhar), 5.1 (anatomia: o principal) e Apêndice A (linha "Ferreiro"); Apêndice B AB1 e AB2 (B.27, 2026-12-17). Estende a FEAT-17 (`validado`) sem mudar o que ela já entrega.
+
+**Fora desta FEAT:** efeitos e habilidades que mudam custo, teste ou permitem novo realinhamento (README 25, 25.6: continuam publicáveis e inertes, como na FEAT-17); variantes de carta com outra ordem de modificadores (são só conteúdo).
+
+**Decisões que o frontend precisa saber:**
+- **O principal passa a ser da cópia:** `EquipmentState.primaryModifierIndex` aponta para `EquipmentCard.modifiers` (padrão `0`, o primeiro da carta, como antes). `realigned` diz se a cópia já foi realinhada com sucesso (só uma vez por cópia).
+- **Realinhar é uma operação nova do lote de Ir ao Ferreiro** (`realign`), nunca da Oficina. Vale a mecânica de lote da FEAT-17: validação inteira antes de rolar, supondo que as operações anteriores dão certo (ex.: `repair` e depois `realign` no mesmo lote), e `skipped` quando uma falha anterior torna a operação impossível.
+- **Tudo chega pronto:** cada equipamento de `ServiceView.equipment` traz `realign` com materiais, ouro, limiar e os índices que podem ser escolhidos. O frontend não calcula custo, limiar nem quem é elegível. `effectiveModifiers` já usa o principal da cópia e a regra do principal negativo.
+- **Estado da cópia:** o realinhamento acompanha a cópia em todos os movimentos. No cofre, cópia com `primaryModifierIndex` ≠ 0 ou `realigned: true` não é de estado padrão (ocupa slot próprio). A venda não muda.
+
+**Mudanças em outras seções:**
+- **FEAT-03 (`validado`):** `GameConfigValues` ganha `realignGold` e `realignThreshold`.
+- **FEAT-17 (`validado`):** `EquipmentState` ganha `primaryModifierIndex` e `realigned`; `ServiceView.equipment[]` ganha `realign`; `BlacksmithOperation` e `BlacksmithOperationResult` ganham `realign`; motivos novos em `ActionNotAllowedDetails`. A fórmula do modificador principal passa a usar `primaryModifierIndex` e o valor absoluto (abaixo). Saves de antes desta versão leem `primaryModifierIndex: 0` e `realigned: false` em todo equipamento.
+- **FEAT-04 (`validado`):** o comentário de `EquipmentCard.modifiers` passa a "O primeiro é o modificador principal padrão de cada cópia (FEAT-41)". Sem mudança de formato.
+
+#### Endpoints
+
+Nenhuma rota nova. `POST /parties/:partyId/actions` (FEAT-07) com `VisitBlacksmithAction` ou `ArtificerWorkshopAction` (FEAT-17) contendo a operação `realign`.
+
+Ordem das conferências de `realign` (dentro da ordem da FEAT-17, depois do alvo `equipmentNotFound`): `realignNotAvailable` (na Oficina) → `equipmentBroken` → `notRealignable` (não refinável ou menos de 2 modificadores) → `refinementMaterialsMissing` → `alreadyRealigned` → `modifierIndexInvalid` (fora de `modifiers` ou igual ao principal atual) → `materialsMissing` → `notEnoughGold`. Forma: `modifierIndex` ausente ou não inteiro ≥ 0 → 400 `notNonNegativeInteger` em `operations.N.modifierIndex`.
+
+#### Tipos
+
+```ts
+interface GameConfigValues {
+  // … chaves das FEATs 03 a 40 …
+  // FEAT-41 (inteiras)
+  realignGold: number
+  realignThreshold: number
+}
+
+/** FEAT-17, alterado. Padrão: { refinement: 0, enchantments: [], repairMarks: 0, broken: false, primaryModifierIndex: 0, realigned: false }. */
+interface EquipmentState {
+  // … campos da FEAT-17 …
+  /** FEAT-41. Índice em `EquipmentCard.modifiers` do modificador principal desta cópia. */
+  primaryModifierIndex: number
+  /** FEAT-41. `true` depois de um realinhamento bem-sucedido; a cópia não pode ser realinhada de novo. */
+  realigned: boolean
+}
+
+interface ServiceView {
+  equipment: {
+    // … campos da FEAT-17 …
+    /**
+     * FEAT-41. `null` = não realinhável aqui: na Oficina, não refinável, menos de 2 modificadores,
+     * sem materiais de refino definidos ou já realinhado. Quebrado **não** zera: o lote pode consertar antes
+     * (o frontend lê `state.broken`; o backend confere a ordem).
+     */
+    realign: {
+      materials: MaterialRequirement[] // 1 conjunto de `refinement.materials`
+      gold: number
+      threshold: number // 0 = sem rolagem
+      /** Índices de `modifiers` que podem virar o principal: todos menos o atual, em ordem crescente. */
+      modifierIndexes: number[]
+    } | null
+  }[]
+}
+
+type BlacksmithOperation =
+  /* … as da FEAT-17 … */
+  /** FEAT-41. Só em `visitBlacksmith`. */
+  | { operation: 'realign'; target: EquipmentTarget; modifierIndex: number }
+
+type BlacksmithOperationResult =
+  /* … os da FEAT-17 … */
+  | { operation: 'realign'; target: EquipmentTarget; cardId: string; modifierIndex: number; gold: number; roll: number | null; threshold: number; success: boolean; skipped: boolean }
+// `roll`: o D20 (sem bônus do Artífice); `null` = sem rolagem. `skipped: true` → gold 0, success false, nada mudou.
+
+interface ActionNotAllowedDetails {
+  reason: /* … motivos existentes … */
+    | 'realignNotAvailable' // FEAT-41: realign na Oficina
+    | 'notRealignable'      // FEAT-41: não refinável ou menos de 2 modificadores
+    | 'alreadyRealigned'    // FEAT-41: a cópia já foi realinhada
+    | 'modifierIndexInvalid' // FEAT-41: índice fora de `modifiers` ou igual ao principal atual
+  // reusados: equipmentBroken, refinementMaterialsMissing, materialsMissing, notEnoughGold
+}
+```
+
+**Custos e testes:**
+- Realinhar: 1 conjunto de `refinement.materials` + `realignGold`. Sucesso: D20 ≥ `realignThreshold` (sem bônus do Artífice; 0 = sem rolagem). Sucesso: `primaryModifierIndex` = `modifierIndex`, `realigned: true`, refino mantido. Falha: perde materiais e ouro; nada muda e pode tentar de novo.
+- Modificador principal (substitui a linha da FEAT-17): o de `primaryModifierIndex`; + refino × `refineBonusPercent`% × |valor base|, com decimais, arredondado só no fim do pipeline de README 7.4. Valor base negativo: o bônus reduz a penalidade (ex.: −3 em +10 → −1,5).
+
+**Laboratório:**
+
+| Chave | Padrão | Limites |
+|---|---:|---|
+| `realignGold` | 50 | 0–1000000 |
+| `realignThreshold` | 10 | 0–21 (0 = automático; 21 = impossível) |
+
+#### Cenários de validação
+
+Contra a `fixture` da FEAT-17. `B` = `fixture.blade-of-dusk` (arma, +3 Ataque, +1 Precisão, refinável com 1 `fixture.iron-ore`), `W` = `fixture.short-sword` (+2 Ataque, só 1 modificador), `O` = `fixture.iron-ore`. Seja `G` criado com `{ "name": "Os Teimosos", "characterName": "Lia", "playerClass": "warrior" }` com o laboratório em `{ "initialGold": 0, "realignThreshold": 0 }` (sem rolagem), posto em sessão, em Porto Cinzento com 3 PA; `M` o membro e `/grants` a doação (FEAT-10). Doações: `B`, `W`, 4 `O`, `gold: 300`; depois `prepare` equipa `B`.
+
+| Cenário | Requisição e recorte esperado |
+|---|---|
+| Estado inicial | `equipmentStates.weapon` com `primaryModifierIndex: 0`, `realigned: false`. `blacksmith.blacksmith.equipment[0].realign = { "materials": [{ "cardId": O, "quantity": 1 }], "gold": 50, "threshold": 0, "modifierIndexes": [1] }`; a entrada de `W` (inventário) com `realign: null`. |
+| Realinhar | `{ "type": "visitBlacksmith", "operations": [{ "operation": "refine", "target": { "location": "equipment", "slot": "weapon" } }, { "operation": "realign", "target": { "location": "equipment", "slot": "weapon" }, "modifierIndex": 1 }] }` → 200. `results[1] = { "operation": "realign", …, "cardId": B, "modifierIndex": 1, "gold": -50, "roll": null, "threshold": 0, "success": true, "skipped": false }`. Depois: `gold: 240`, 2 `O`, `equipmentStates.weapon` com `refinement: 1`, `primaryModifierIndex: 1`, `realigned: true`. |
+| Recusas | Na vez seguinte: `[{ realign weapon, "modifierIndex": 0 }]` → 409 `{ "reason": "alreadyRealigned", "operationIndex": 0 }`; `realign` de `W` (`{ "location": "inventory", "inventorySlotIndex": <W> }`, `modifierIndex: 0`) → 409 `notRealignable`; `{ "type": "artificerWorkshop", … realign … }` → 409 `artificerInactive` (antes do motivo da operação, como na FEAT-17). GET mostra o mesmo `gold` e os mesmos PA. `blacksmith.blacksmith.equipment[0].realign: null`. |
+| Índice inválido | Com um segundo `B` doado (inventário, estado padrão): `realign` dele com `modifierIndex: 0` → 409 `modifierIndexInvalid`; com `modifierIndex: 2` → 409 `modifierIndexInvalid`. |
+| Falha | Laboratório `{ "realignThreshold": 21 }`; `realign` do segundo `B` com `modifierIndex: 1` → 200, `success: false`, `roll` 1–20, −50 e 1 `O` a menos; o estado dele continua `primaryModifierIndex: 0`, `realigned: false`. |
+| Formato | `[{ "operation": "realign", "target": { "location": "equipment", "slot": "weapon" } }]` → 400 `[{ "field": "operations.0.modifierIndex", "reason": "notNonNegativeInteger" }]`. |
+| Laboratório | GET inclui `values.realignGold: 50`, `defaults.realignThreshold: 10`. PATCH `{ "realignThreshold": 22 }` → 400 `outOfRange`. |
+
+Só nos e2e do backend: rolagens exatas com `fixedRng` e limiar padrão; `skipped` (realinhar depois de um refino que falhou e quebrou no mesmo lote); `repair` + `realign` no mesmo lote; principal negativo no `effectiveModifiers`; cópia realinhada no cofre (slot próprio) e na venda (preço igual); saves anteriores.
+
 ## 4. Códigos de erro
 
 | Código | Quando acontece | FEAT |
@@ -5277,3 +5385,5 @@ Decisão do autor de 2026-12-16 (README B.26, AA1 e AA2).
 | 1.93 | 2026-12-16 | BE | Aditivo FEAT-13 / FEAT-20 (nocaute encerra buffs temporários; desfechos opcionais no combate) `acordado`, sem mudança de formato. `content/base` e `test/fixtures/content` não têm `removeBuffs` em coisa ruim de combate: nada a migrar. |
 | 1.94 | 2026-12-16 | BE | Aditivo FEAT-13 / FEAT-20 `implementado (BE)` (SPEC-BACKEND T-195), sem mudança de formato: todo nocaute remove os `statuses` `buff` no respawn (combate, grupo e `loseLife` de evento), com `keepPeakOnKnockout` lido antes; `combatEvent` aceita `{ "text": "" }` e `{ "text": "", "steps": [] }` ao criar, publicar e importar; `text` vazio com passos → `CONTENT_INVALID` em `goodOutcome.text`/`badOutcome.text` (no import, `cards.N.card.badOutcome.text`). Nada a migrar. |
 | 1.95 | 2026-12-16 | FE | Aditivo FEAT-13 / FEAT-20 `validado`. Contra o backend real: criar, publicar e importar `combatEvent` com desfecho vazio; `CONTENT_INVALID` em `goodOutcome.text`/`badOutcome.text` (e `cards.N.card.badOutcome.text` no import), com o erro no campo; bloco vazio escondido na prévia; evento aleatório segue recusando desfecho vazio. Vitória com `goodOutcome` vazio e nocaute (buff removido, debuff e passivo mantidos, também por `loseLife`) cobertos pelos testes do backend (SPEC-BACKEND T-196, `take-party-action`), por decisão do autor. Sem mudança de formato. |
+| 1.96 | 2026-12-17 | FE | FEAT-41 (Realinhar) `proposto (FE)`: `EquipmentState.primaryModifierIndex`/`realigned`, `ServiceView.equipment[].realign`, operação e resultado `realign` (só no ferreiro), motivos `realignNotAvailable`/`notRealignable`/`alreadyRealigned`/`modifierIndexInvalid`, chaves `realignGold`/`realignThreshold`; fórmula do principal usa o índice da cópia e o valor absoluto. Origem: README B.27 (AB1, AB2). |
+| 1.97 | 2026-12-17 | BE | FEAT-41 `acordado`, sem mudança de formato: estado da cópia, projeção `realign`, operação, motivos, chaves do laboratório e fórmula do principal com valor absoluto conferidos contra o domínio e a `fixture`. |
