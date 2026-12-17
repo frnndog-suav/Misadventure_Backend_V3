@@ -16,6 +16,7 @@ import type {
 import { effectiveModifiers } from '../effective-modifiers'
 import type { TPaymentRefusal } from '../effect-payment'
 import type { TPlayerState } from '../entities/party-member'
+import type { TAmplifyRefusal } from './payment'
 import { capacitiesOf } from '../markets'
 import type { TMountLimboSink } from '../mount'
 import {
@@ -41,6 +42,7 @@ export type TCombatRefusal =
   | 'combatAbilityUnavailable'
   | 'noMount'
   | TPaymentRefusal['reason']
+  | TAmplifyRefusal
   | 'notActivatable'
   | 'playerDown'
   | 'escapeForbidden'
@@ -347,6 +349,8 @@ export type TCombatUpdate = { combatId: string } & (
       abilityId: string
       equipmentSlot: TEquipmentSlot | null
       mountAbility: boolean
+      /** REQ-254: unidades de Amplificar pagas neste uso (0 sem Amplificar). */
+      amplifiedUnits: number
     }
   | { type: 'combatEffectActivated'; actorId: string; effectId: string }
   | {
@@ -1372,6 +1376,7 @@ function resolveEnemyAbilities(
       abilityId: ability.id,
       equipmentSlot: null,
       mountAbility: false,
+      amplifiedUnits: 0,
     })
     const registered = registerCombatAbility(
       current,

@@ -2,6 +2,7 @@ import { left, right, type Either } from '@/core/error/either'
 import { SeededRng, type RngState } from '@/core/rng/seeded-rng'
 import {
   EQUIPMENT_SLOTS,
+  type TAbilityAmplify,
   type TEquipmentSlot,
   type TCard,
 } from '@/domain/catalog/enterprise/value-objects/card'
@@ -43,6 +44,10 @@ type CostOption = { costIndex: number; text: string } & (
     }
 )
 type Payment = { player: TPlayerState; rngState: RngState }
+
+/** REQ-253: motivos de recusa do Amplificar (CONTRATO FEAT-42), na ordem em que são conferidos. */
+export type TAmplifyRefusal =
+  'notAmplifiable' | 'amplifyUnitsExceeded' | 'notEnoughAmplifyCost'
 type PaymentAttempt = Payment & { blocked: TPaymentRestrictions }
 
 function handOptions(
@@ -512,6 +517,131 @@ export function payAbility(
     costKinds: [...new Set(costKinds)],
     attributes: [...new Set(attributes)],
   })
+}
+
+/** O custo de `units` unidades: a lista `unitCost` repetida (D-200 a). */
+function unitCosts(amplify: TAbilityAmplify, units: number): TCost[] {
+  return Array.from({ length: units }, () => amplify.unitCost).flat()
+}
+
+/**
+ * Maior N em 0..`maxUnits` tal que o custo normal e N unidades cabem juntos,
+ * sem repetir cópia (REQ-251; D-200 b). Uma única simulação por N, para o
+ * backtracking das cópias valer para o conjunto.
+ */
+function payableAmplifyUnits(
+  player: TPlayerState,
+  cardId: string,
+  costs: readonly TCost[],
+  amplify: TAbilityAmplify,
+  cards: Cards,
+  rngState: RngState,
+  enemyCount: number
+) {
+  for (let units = amplify.maxUnits; units > 0; units--) {
+    const fits = payAbility(
+      player,
+      cardId,
+      [...costs, ...unitCosts(amplify, units)],
+      cards,
+      rngState,
+      undefined,
+      { simulate: true, enemyCount }
+    ).isRight()
+    if (fits) return units
+  }
+  return 0
+}
+
+/** `AbilityAmplifyOption` de uma habilidade com Amplificar (REQ-251). */
+export function describeAmplify(
+  player: TPlayerState,
+  cardId: string,
+  costs: readonly TCost[],
+  amplify: TAbilityAmplify,
+  cards: Cards,
+  rngState: RngState,
+  enemyCount = 0
+) {
+  return {
+    maxUnits: amplify.maxUnits,
+    payableUnits: payableAmplifyUnits(
+      player,
+      cardId,
+      costs,
+      amplify,
+      cards,
+      rngState,
+      enemyCount
+    ),
+    unitPaymentCosts:
+      describeAbilityPayment(
+        player,
+        cardId,
+        amplify.unitCost,
+        cards,
+        rngState,
+        enemyCount,
+        true
+      )?.paymentCosts ?? [],
+    text: amplify.text,
+  }
+}
+
+/**
+ * Cobra o custo normal e, com `units` > 0, as unidades numa segunda passada
+ * sobre o jogador já descontado (D-200 a). Ordem das recusas do Amplificar:
+ * REQ-253. Nada é gravado aqui: quem chama só aplica o resultado se for `right`.
+ */
+export function payAbilityAmplified(
+  player: TPlayerState,
+  cardId: string,
+  costs: readonly TCost[],
+  amplify: TAbilityAmplify | null | undefined,
+  request: {
+    units: number
+    payment?: TEventPayment
+    amplifyPayment?: TEventPayment
+  },
+  cards: Cards,
+  rngState: RngState,
+  enemyCount: number
+): Either<TPaymentRefusal | { reason: TAmplifyRefusal }, Payment> {
+  const normal = payAbility(
+    player,
+    cardId,
+    costs,
+    cards,
+    rngState,
+    request.payment,
+    { enemyCount }
+  )
+  if (normal.isLeft() || request.units === 0) return normal
+  if (!amplify) return left({ reason: 'notAmplifiable' })
+  if (request.units > amplify.maxUnits)
+    return left({ reason: 'amplifyUnitsExceeded' })
+  if (
+    request.units >
+    payableAmplifyUnits(
+      player,
+      cardId,
+      costs,
+      amplify,
+      cards,
+      rngState,
+      enemyCount
+    )
+  )
+    return left({ reason: 'notEnoughAmplifyCost' })
+  return payAbility(
+    normal.value.player,
+    cardId,
+    unitCosts(amplify, request.units),
+    cards,
+    normal.value.rngState,
+    request.amplifyPayment,
+    { enemyCount }
+  )
 }
 
 export function describeAbilityPayment(

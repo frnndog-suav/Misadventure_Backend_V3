@@ -239,3 +239,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 208 | AB3 | [Defesas elementais passivas do jogador](208-AB3-defesas-elementais.md) | REQ-120 |
 | 209 | testes | [Isolamento das fixtures de conteúdo](209-testes-fixtures-conteudo.md) | REQ-10, REQ-41, REQ-49, REQ-100, REQ-206 |
 | 210 | T-199 | [Conteúdo com Amplificar (FEAT-42)](210-T-199-conteudo-amplificar.md) | REQ-250 |
+| 211 | T-200 | [Amplificar no combate (FEAT-42)](211-T-200-amplificar-combate.md) | REQ-251, REQ-252, REQ-253, REQ-254 |

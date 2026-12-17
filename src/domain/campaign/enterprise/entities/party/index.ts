@@ -85,6 +85,7 @@ import {
   abilitySlotOf,
   adventureAbilityKey,
   abilityWithModifiers,
+  amplifiedAbility,
   abilityEffectDuration,
   abilityEffectStatus,
   applyAbilityEffect,
@@ -92,7 +93,12 @@ import {
   matchesAbilityUse,
   type TAbilitySlot,
 } from '../../combat/abilities'
-import { describeAbilityPayment, payAbility } from '../../combat/payment'
+import {
+  describeAbilityPayment,
+  describeAmplify,
+  payAbility,
+  payAbilityAmplified,
+} from '../../combat/payment'
 import {
   effectiveModifiers,
   equipmentWorks,
@@ -1440,10 +1446,16 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
           (state && this.continuousAbilityActive(state, equipmentSlot, ability))
         )
           return []
+        const { cost } = abilityWithModifiers(
+          ability,
+          player,
+          cards,
+          enemies.length
+        )
         const payment = describeAbilityPayment(
           player,
           card.id,
-          abilityWithModifiers(ability, player, cards, enemies.length).cost,
+          cost,
           cards,
           this.rngState,
           enemies.length
@@ -1452,6 +1464,17 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         return [
           {
             ...payment,
+            amplify: ability.amplify
+              ? describeAmplify(
+                  player,
+                  card.id,
+                  cost,
+                  ability.amplify,
+                  cards,
+                  this.rngState,
+                  enemies.length
+                )
+              : null,
             ...(equipmentSlot === 'mount'
               ? { mountAbility: true as const }
               : { equipmentSlot }),
@@ -3316,12 +3339,14 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       return left('combatAbilityUnavailable')
     const { card } = source
     const living = state.enemies.filter(({ health }) => health > 0)
-    const ability = abilityWithModifiers(
+    const modified = abilityWithModifiers(
       source.ability,
       player,
       cards,
       living.length
     )
+    const units = action.amplify?.units ?? 0
+    const ability = amplifiedAbility(modified, units)
     const usage = combatAbilityUsage(state, state.memberId, slot, ability.id)
     if (
       (usage?.cooldown ?? 0) > 0 ||
@@ -3347,14 +3372,19 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
           : action.targetId !== undefined
     )
       return left('combatTargetUnavailable')
-    const paid = payAbility(
+    const paid = payAbilityAmplified(
       player,
       card.id,
       ability.cost,
+      source.ability.amplify,
+      {
+        units,
+        payment: action.payment,
+        amplifyPayment: action.amplify?.payment,
+      },
       cards,
       this.rngState,
-      action.payment,
-      { enemyCount: living.length }
+      living.length
     )
     if (paid.isLeft())
       return left(
@@ -3370,6 +3400,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       abilityId: ability.id,
       equipmentSlot: slot === 'mount' ? null : slot,
       mountAbility: slot === 'mount',
+      amplifiedUnits: units,
     })
     const registered = registerCombatAbility(
       state,

@@ -70,6 +70,9 @@ export type TActionNotAllowedReason =
   | 'notEnoughPeak'
   | 'paymentInvalid'
   | 'minimumNotMet'
+  | 'notAmplifiable'
+  | 'amplifyUnitsExceeded'
+  | 'notEnoughAmplifyCost'
   | 'notBooster'
   | 'boosterEmpty'
   | TMarketRefusalReason

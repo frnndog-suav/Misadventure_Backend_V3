@@ -51,6 +51,12 @@ type TAbilityIntent = {
   payment?: TEventPayment
 } & TAbilitySource
 
+/** CONTRATO FEAT-42 `AbilityAmplifyRequest`: unidades e as cópias de todas elas (REQ-252). */
+export type TAbilityAmplifyRequest = {
+  units: number
+  payment?: TEventPayment
+}
+
 export type TActivateOperation = {
   operation: 'activate'
   cardId: string
@@ -95,7 +101,11 @@ export type TCombatDecisionAction = { combatId: string; decisionId: string } & (
 export type TCombatAction = { combatId: string; turnId: string } & (
   | { type: 'combatAttack'; targetId: string }
   | { type: 'endCombatTurn' | 'escapeCombat' }
-  | ({ type: 'useAbility'; targetId?: string } & TAbilityIntent)
+  | ({
+      type: 'useAbility'
+      targetId?: string
+      amplify?: TAbilityAmplifyRequest
+    } & TAbilityIntent)
   | {
       type: 'activateCombatEffect'
       effectId: string
@@ -428,6 +438,7 @@ function parseCombatAction(
     const targetId = body.targetId
     if (targetId !== undefined && typeof targetId !== 'string')
       issues.push({ field: 'targetId', reason: 'notString' })
+    const amplify = readAmplify(body.amplify, issues)
     issues.push(
       ...extraKeys(body, [
         'type',
@@ -437,6 +448,7 @@ function parseCombatAction(
         'mountAbility',
         'targetId',
         'payment',
+        'amplify',
       ])
     )
     if (!intent || issues.length) return left(issues)
@@ -446,6 +458,7 @@ function parseCombatAction(
       combatId: body.combatId as string,
       turnId: body.turnId as string,
       ...(typeof targetId === 'string' ? { targetId } : {}),
+      ...(amplify ? { amplify } : {}),
     })
   }
   if (type === 'activateCombatEffect') {
@@ -602,11 +615,12 @@ function parseEncounterAction(
 
 function readEventPayment(
   value: unknown,
-  issues: TActionIssue[]
+  issues: TActionIssue[],
+  prefix = 'payment'
 ): TEventPayment | undefined {
   if (value === undefined) return undefined
   if (typeof value !== 'object' || value === null || Array.isArray(value)) {
-    issues.push({ field: 'payment', reason: 'notObject' })
+    issues.push({ field: prefix, reason: 'notObject' })
     return undefined
   }
   const input = value as Record<string, unknown>
@@ -615,7 +629,7 @@ function readEventPayment(
     const entries = input[field]
     if (entries === undefined) continue
     if (!Array.isArray(entries)) {
-      issues.push({ field: `payment.${field}`, reason: 'notArray' })
+      issues.push({ field: `${prefix}.${field}`, reason: 'notArray' })
       continue
     }
     if (field === 'handCards') payment.handCards = []
@@ -641,7 +655,7 @@ function readEventPayment(
         payment.resources?.push({ cardId: entry.cardId, copies: entry.copies })
       } else {
         issues.push({
-          field: `payment.${field}.${index}`,
+          field: `${prefix}.${field}.${index}`,
           reason: 'invalidItem',
         })
       }
@@ -650,12 +664,41 @@ function readEventPayment(
   issues.push(
     ...extraKeys(input, ['handCards', 'equipmentSlots', 'resources']).map(
       (issue) => ({
-        field: `payment.${issue.field}`,
+        field: `${prefix}.${issue.field}`,
         reason: 'unknownKey' as const,
       })
     )
   )
   return payment
+}
+
+/** `amplify` de `useAbility`: `units` inteiro ≥ 0 e `payment` opcional (REQ-252). */
+function readAmplify(
+  value: unknown,
+  issues: TActionIssue[]
+): TAbilityAmplifyRequest | undefined {
+  if (value === undefined) return undefined
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+    issues.push({ field: 'amplify', reason: 'notObject' })
+    return undefined
+  }
+  const input = value as Record<string, unknown>
+  const { units } = input
+  const validUnits =
+    typeof units === 'number' && Number.isInteger(units) && units >= 0
+  if (!validUnits)
+    issues.push({
+      field: 'amplify.units',
+      reason: units === undefined ? 'required' : 'notNonNegativeInteger',
+    })
+  const payment = readEventPayment(input.payment, issues, 'amplify.payment')
+  issues.push(
+    ...extraKeys(input, ['units', 'payment']).map((issue) => ({
+      field: `amplify.${issue.field}`,
+      reason: 'unknownKey' as const,
+    }))
+  )
+  return validUnits ? { units, ...(payment ? { payment } : {}) } : undefined
 }
 
 /** Problemas na ordem `cardId`, depois campos a mais (REQ-92). */

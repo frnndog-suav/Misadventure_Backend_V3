@@ -237,6 +237,32 @@ export function abilityWithModifiers(
   return { ...ability, cost, element }
 }
 
+/**
+ * A habilidade com `units` unidades de Amplificar: o Poder soma `powerPerUnit`
+ * por unidade (D-201, antes dos modificadores de dano) e cada efeito por unidade
+ * entra `units` vezes depois dos efeitos da habilidade (REQ-254). Acima de
+ * `maxUnits` devolve a habilidade sem mudança (o uso é recusado, REQ-253),
+ * para a recusa não alocar nada.
+ */
+export function amplifiedAbility(
+  ability: TExecutableAbility,
+  units: number
+): TExecutableAbility {
+  const { amplify } = ability
+  if (!amplify || units <= 0 || units > amplify.maxUnits) return ability
+  return {
+    ...ability,
+    power:
+      ability.power === null
+        ? null
+        : ability.power + units * amplify.powerPerUnit,
+    effects: [
+      ...ability.effects,
+      ...Array.from({ length: units }, () => amplify.effectsPerUnit).flat(),
+    ],
+  }
+}
+
 export function matchesAbilityUse(
   trigger: TTrigger | null,
   card: { id: string; tags: readonly string[] },
