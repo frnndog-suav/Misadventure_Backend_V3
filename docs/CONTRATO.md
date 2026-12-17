@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.100 · **Data:** 2026-12-17
+> **Versão do contrato:** 1.103 · **Data:** 2026-12-17
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -111,6 +111,7 @@ Base dos nomes no código dos dois lados e dos termos com destaque e tooltip (RE
 | Efeito / gatilho / custo / ativação / duração | `effect` / `trigger` / `cost` / `activation` / `duration` |
 | Status / buff / debuff | `status` / `buff` / `debuff` |
 | Habilidade / inimigo / elemento | `ability` / `enemy` / `element` |
+| Amplificar / unidade de Amplificar (README 17.2, FEAT-42) | `amplify` / `units` |
 | Missão de zona / de provação / do mentor | `zoneQuest` / `trialQuest` / `mentorQuest` |
 | Mercado / Ferreiro / Estábulo | `market` / `blacksmith` / `stable` |
 
@@ -5129,6 +5130,91 @@ Contra a `fixture` da FEAT-17. `B` = `fixture.blade-of-dusk` (arma, +3 Ataque, +
 
 Só nos e2e do backend: rolagens exatas com `fixedRng` e limiar padrão; `skipped` (realinhar depois de um refino que falhou e quebrou no mesmo lote); `repair` + `realign` no mesmo lote; principal negativo no `effectiveModifiers`; cópia realinhada no cofre (slot próprio) e na venda (preço igual); saves anteriores.
 
+### FEAT-42 — Amplificar habilidades — `proposto (BE)`
+
+Regras: README 17.1 e 17.2 (regra 8, Amplificar), 13 (custos `discardFromHand`, `donateLife`, `payGold`), 6.5 (destino das cartas descartadas); Apêndice B AC1 e AC2 (B.28, 2026-12-17). Estende a FEAT-13 (`validado`), a FEAT-18 (habilidade da montaria) e o editor de conteúdo (FEAT-04, FEAT-37) sem mudar o que eles já entregam. Detalhes aprovados pelo autor em 2026-12-17 (ROADMAP §4, P-03 a P-06; README B.28, AC3 a AC6).
+
+**Fora desta FEAT:** efeitos que olham a mão (AC2): já existem (`whileHandAttributeCount`, `whileHandDistinctAttributes`, `whileHandCount`, `whileAttributeInHand`, `untilHandCount`) e só entram como conteúdo. Conversão de cartas em Vigor (não existe, AC1). Amplificar em inimigos.
+
+**Decisões que o frontend precisa saber:**
+- **A habilidade declara o Amplificar** em `ExecutableAbility.amplify` (ou `null`). Ele traz o custo de **uma unidade**, o máximo de unidades e o ganho de cada unidade. O texto da face vem pronto em `amplify.text`.
+- **O que dá para pagar vem pronto:** cada opção de habilidade (`CombatState.abilities`, `PlayerState.usableAbilities`) ganha `amplify` com o máximo, quantas unidades o jogador consegue pagar agora (`payableUnits`, já descontado o custo normal) e os custos de uma unidade com as cópias elegíveis. O frontend não calcula quantas unidades cabem.
+- **O pedido diz quantas unidades:** `useAbility` (combate) e `prepare` `useAbility` ganham `amplify?: { units; payment? }`. Sem `amplify` ou com `units: 0`, nada muda em relação à FEAT-13. `amplify.payment.handCards` traz as cópias de **todas** as unidades juntas; nenhuma cópia pode se repetir entre `payment` (custo normal) e `amplify.payment`.
+- **Ganho:** cada unidade soma `powerPerUnit` ao Poder e aplica `effectsPerUnit` uma vez (os efeitos de cada unidade seguem as regras normais de acúmulo do README 13; P-04). Reduções de custo (classe, efeitos) não atingem o custo do Amplificar (P-05). Canalizada: o Amplificar só é oferecido e pago no uso que completa as cargas (P-06); Contínua: na ativação.
+- **Ajudantes de IA (P-03):** na primeira versão não amplificam; o backend envia sempre `units: 0` nas vezes deles.
+
+**Mudanças em outras seções:**
+- **FEAT-13 (`validado`):** `ExecutableAbility` ganha `amplify`; as opções de habilidade ganham `amplify`; `useAbility` ganha `amplify`; `CombatUpdate` `combatAbilityUsed` ganha `amplifiedUnits`; motivos novos em `ActionNotAllowedDetails`. Saves e catálogos antigos: `amplify` ausente = `null`.
+- **FEAT-04 / FEAT-37 (`validado`):** o editor de conteúdo grava e devolve `amplify`; importação valida as restrições abaixo (`400 CONTENT_INVALID`).
+
+#### Endpoints
+
+Nenhuma rota nova. `POST /parties/:partyId/actions` com `useAbility` (FEAT-13) ou `prepare` `useAbility` com o campo `amplify`. Catálogo e editor com `ExecutableAbility.amplify`.
+
+Ordem das conferências, depois das da FEAT-13 para o custo normal: `notAmplifiable` (`units` > 0 numa habilidade com `amplify: null`, ou Canalizada fora do uso final) → `amplifyUnitsExceeded` (`units` > `maxUnits`) → `notEnoughAmplifyCost` (`units` > `payableUnits`) → `paymentInvalid` (cópias que faltam, sobram, não atendem o custo ou repetem o custo normal). Nenhuma recusa cobra nada.
+
+#### Tipos
+
+```ts
+/** README 17.2, regra 8. Só em habilidades de equipamento e de montaria. */
+interface AbilityAmplify {
+  /** Custo de UMA unidade: 1 a 3 itens, só `discardFromHand`, `donateLife` e `payGold` Em `donateLife` e `payGold`, `amount` é um número fixo ≥ 1 (fórmula de `Quantity` não é aceita). */
+  unitCost: Cost[]
+  /** Inteiro de 1 a 5. */
+  maxUnits: number
+  /** Inteiro ≥ 0, somado ao Poder por unidade. Exige `power` não nulo na habilidade quando > 0. */
+  powerPerUnit: number
+  /** Efeitos aplicados uma vez por unidade, com o mesmo vocabulário de `ExecutableAbility.effects`; cada um com `trigger: null` e `cost: []`. */
+  effectsPerUnit: Effect[]
+  /** pt-BR, pronto para a face. Ex.: "Amplificar (até 3×): descarte 1 carta de Força: +8 de Poder." */
+  text: string
+}
+interface ExecutableAbility {
+  // Campos da FEAT-13.
+  /** `null` em Passiva e em toda habilidade de inimigo. Opcional na entrada (ausente = `null`, compatível com o conteúdo da FEAT-13); o backend sempre devolve o campo. */
+  amplify?: AbilityAmplify | null
+}
+
+/** Projeção para quem vai usar a habilidade (CombatState.abilities e PlayerState.usableAbilities). */
+interface AbilityAmplifyOption {
+  maxUnits: number
+  /** Quantas unidades cabem agora, depois do custo normal (0..maxUnits). */
+  payableUnits: number
+  /** Custos de UMA unidade, no formato da FEAT-13; `handCards.count` é por unidade. */
+  unitPaymentCosts: CombatPaymentCost[]
+  text: string
+}
+// CombatState.abilities e PlayerState.usableAbilities: (CombatOption & AbilitySource & { abilityId: string; amplify: AbilityAmplifyOption | null })[]
+
+interface AbilityAmplifyRequest {
+  /** Inteiro ≥ 0. */
+  units: number
+  /** Cópias de todas as unidades (`count` × `units`), quando o jogador escolhe. */
+  payment?: EventPayment
+}
+// CombatAction `useAbility` e PrepareAction `useAbility` ganham `amplify?: AbilityAmplifyRequest`.
+// CombatUpdate `combatAbilityUsed` ganha `amplifiedUnits: number` (0 sem Amplificar).
+// ActionNotAllowedDetails.reason ganha 'notAmplifiable' | 'amplifyUnitsExceeded' | 'notEnoughAmplifyCost'.
+```
+
+**Validação do conteúdo (`400 CONTENT_INVALID`):** `amplify` não nulo em inimigo ou em Passiva; `unitCost` vazio, com mais de 3 itens ou com outro `kind`; `discardFromHand` com `random: true` é aceito; `maxUnits` fora de 1..5; `powerPerUnit` = 0 e `effectsPerUnit` vazio; `powerPerUnit` > 0 com `power: null`; `text` vazio; `donateLife`/`payGold` com `amount` que não é inteiro ≥ 1 (caminho `abilities.N.amplify.unitCost.M.amount`); efeito por unidade com `trigger` não nulo ou `cost` não vazio (caminho `abilities.N.amplify.effectsPerUnit.M.trigger` / `.cost`).
+
+#### Cenários de validação
+
+Conteúdo de teste novo na `fixture`: `A` = `fixture.rune-axe` (arma, +3 Ataque, habilidade `cleave`: Direcionada, 2 Vigor, Poder 5, recarga 0, em combate; `amplify`: `unitCost` = descartar 1 carta de Força, `maxUnits: 3`, `powerPerUnit: 4`, `effectsPerUnit: []`). `S` = `fixture.strength-basic`, `D` = `fixture.dexterity-basic`. Combate contra um inimigo de teste com vida suficiente para não morrer no primeiro golpe.
+
+| Cenário | Requisição e recorte esperado |
+|---|---|
+| Catálogo | GET da carta `A` traz `abilities[0].amplify` igual ao acima, com `text` "Amplificar (até 3×): descarte 1 carta de Força: +4 de Poder.". |
+| Opção | Em combate, mão com 2 `S` e 1 `D`, Vigor 10: `combat.abilities[0].amplify = { "maxUnits": 3, "payableUnits": 2, "unitPaymentCosts": [{ "costIndex": 0, "type": "handCards", "count": 1, "eligibleCopyIds": [<as 2 S>], ... }], ... }`. |
+| Amplificado | `useAbility` com `"amplify": { "units": 2, "payment": { "handCards": [<2 S>] } }` → 200; Vigor 8; as 2 `S` na pilha de descarte de atributos; `combatAbilityUsed.amplifiedUnits: 2`; o dano usa Poder 13 (5 + 2×4). |
+| Sem Amplificar | Mesmo estado, sem `amplify` → 200, `amplifiedUnits: 0`, mão intacta, dano com Poder 5. |
+| Recusas | `units: 4` → 409 `amplifyUnitsExceeded`; `units: 3` → 409 `notEnoughAmplifyCost`; `units: 1` com a cópia de `D` → 409 `paymentInvalid`; `units: 1` com 2 cópias → 409 `paymentInvalid`; `units: 1` numa habilidade sem `amplify` → 409 `notAmplifiable`. Nada cobrado em nenhuma. |
+| Formato | `"amplify": { "units": -1 }` → 400 `notNonNegativeInteger` em `amplify.units`. |
+| Editor | Importar uma coleção com inimigo cuja habilidade tem `amplify` → 400 `CONTENT_INVALID`; com `maxUnits: 6` → 400. |
+
+Só nos e2e do backend: `donateLife` e `payGold` por unidade; Área com Poder amplificado (metade por alvo); Canalizada e Contínua; habilidade da montaria; uso fora de combate; ajudante de IA com `units: 0`.
+
 ## 4. Códigos de erro
 
 | Código | Quando acontece | FEAT |
@@ -5390,3 +5476,6 @@ Decisão do autor de 2026-12-16 (README B.26, AA1 e AA2).
 | 1.98 | 2026-12-17 | BE | FEAT-41 `implementado (BE)` (SPEC-BACKEND T-197 e T-198), sem mudança de formato: `realign` no lote do `visitBlacksmith` (conferência sem rolagem na ordem do contrato, D20 ≥ `realignThreshold` sem bônus do Artífice, `skipped`), `realignNotAvailable` na Oficina, projeção `ServiceView.equipment[].realign`, `lastBlacksmithVisit` com o resultado `realign`, estado da cópia e chaves do laboratório. Cenários da seção verificados nos e2e do backend (campanha `Os Teimosos`, `realignThreshold` 0 e 21). Nada a migrar. |
 | 1.99 | 2026-12-17 | BE | FEAT-41, retorno da validação do FE (T-268), sem mudança de formato: cenário "Formato" corrigido (`modifierIndex` ausente → `required`; `-1` → `notNonNegativeInteger`; o backend já fazia isso); cenário "Falha" passa a criar um grupo novo com `realignThreshold: 21` (o grupo usa a configuração de quando foi criado); `/health` informa 1.99. |
 | 1.100 | 2026-12-17 | FE | FEAT-41 `validado` (T-268): os sete cenários passaram com chamadas HTTP contra o backend real (`http://localhost:3333`, health 1.99, `CONTENT_DIR=test/fixtures/content`), MSW desligado. Sem mudança de formato. |
+| 1.101 | 2026-12-17 | FE | FEAT-42 `proposto` (README B.28, AC1): `ExecutableAbility.amplify`, `AbilityAmplifyOption` nas opções de habilidade, `amplify` em `useAbility` (combate e Preparar), `combatAbilityUsed.amplifiedUnits`, motivos `notAmplifiable`, `amplifyUnitsExceeded`, `notEnoughAmplifyCost`, validação do conteúdo e cenários com `fixture.rune-axe`. Pontos P-03 a P-06 (ROADMAP §4) em proposta. Aguarda aceite do BE. |
+| 1.102 | 2026-12-17 | FE | FEAT-42 continua `proposto`: P-03 a P-06 aprovadas pelo autor (README B.28, AC3 a AC6); marcações de proposta removidas. Sem mudança de formato. |
+| 1.103 | 2026-12-17 | BE | FEAT-42 `proposto (BE)`, três ajustes: (1) `amount` fixo em `donateLife`/`payGold` do `unitCost` (`basis: 'fixed'` não existia em `Quantity`); (2) `effectsPerUnit` com `trigger: null` e `cost: []`; (3) `amplify` opcional na entrada (ausente = `null`), para não recusar habilidades já publicadas. Caminhos de `CONTENT_INVALID` novos. Aguarda aceite do FE. |
