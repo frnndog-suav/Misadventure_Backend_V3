@@ -1,0 +1,134 @@
+[
+  {
+    "id": "123-123-123.carneiro-de-pedra-solta",
+    "name": "Carneiro de Pedra Solta",
+    "flavorText": "Os mineiros reconhecem o próprio carneiro pelo acorde da avalanche.",
+    "rarity": "rare",
+    "mountTypes": ["elemental"],
+    "creature": "Carneiro de granito",
+    "effects": [
+      {
+        "text": "+5 de Defesa enquanto montada.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "defense",
+                "amount": 5
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "abilities": [],
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.coaxador-de-aluguel",
+    "name": "Coaxador de Aluguel",
+    "flavorText": "Aceita pagamento em moscas. Para a viagem de volta, exige um dueto.",
+    "rarity": "rare",
+    "mountTypes": ["beast"],
+    "creature": "Sapo gigante",
+    "effects": [
+      {
+        "text": "+5 de Esquiva enquanto montada.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "evasion",
+                "amount": 5
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "abilities": [],
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.galo-de-pavio-curto",
+    "name": "Galo de Pavio Curto",
+    "flavorText": "O primeiro canto acorda a fazenda. O segundo evacua o milharal.",
+    "rarity": "uncommon",
+    "mountTypes": ["beast"],
+    "creature": "Galo gigante",
+    "effects": [
+      {
+        "text": "+3 de Celeridade enquanto montada.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "celerity",
+                "amount": 3
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "abilities": [],
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.locomula-do-terceiro-turno",
+    "name": "Locomula do Terceiro Turno",
+    "flavorText": "Quando o apito toca, ela leva todo mundo para casa. Até o encarregado.",
+    "rarity": "epic",
+    "mountTypes": ["construct"],
+    "creature": "Mula a vapor",
+    "effects": [
+      {
+        "text": "+6 de Celeridade e +3 de Defesa enquanto montada.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "celerity",
+                "amount": 6
+              },
+              {
+                "modifier": "defense",
+                "amount": 3
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "abilities": [],
+    "status": "draft"
+  }
+]

@@ -10469,6 +10469,7 @@
   },
   {
     "id": "123-123-123.travessia-de-ida",
+    "artAssetId": null,
     "title": "Travessia de Ida",
     "flavorText": "A balsa velha solta as tábuas uma a uma assim que recebe o último passageiro na margem. O Barqueiro Oco ergue seu remo espiritual, preparando uma remada final contra os vivos.",
     "enemies": [
@@ -10530,7 +10531,7 @@
         {
           "type": "effect",
           "effect": {
-            "text": "Compre 1 carta.",
+            "text": "Compre 1 carta do deck de atributos.",
             "activation": [
               {
                 "kind": "drawCards",

@@ -1,0 +1,493 @@
+[
+  {
+    "id": "123-123-123.a-coroa-do-ossario",
+    "title": "A Coroa do Ossário",
+    "summary": "Desça ao geodo, preste reverência ao ossário e derrote o Rei das Catacumbas.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "underground"
+        },
+        "text": "Quebre o Geodo na Galeria Escura.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.geodo-na-galeria-escura"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "underground"
+        },
+        "text": "Respeite o Ossário do Arauto Esquecido.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.ossario-do-arauto-esquecido"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "underground"
+        },
+        "text": "Derrote o Rei das Catacumbas em Coroa no Escuro.",
+        "type": "objectives",
+        "randomEventSuccesses": 0,
+        "combatVictories": 1
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.gema-bruta",
+        "copies": 2
+      },
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.essencia-sombria",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 2
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.a-reliquia-do-desentupidor",
+    "title": "A Relíquia do Desentupidor",
+    "summary": "Recupere o cabo e a ventosa sagrados no santuário e derrote seu guardião.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "urban"
+        },
+        "text": "Investigue o Poço dos Desejos Entupido.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.poco-dos-desejos-entupido"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "religious"
+        },
+        "text": "Visite o Altar do Desentupidor Sagrado.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.altar-do-desentupidor-sagrado"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "religious"
+        },
+        "text": "Vença o Guardião da Ventosa em Ralo do Santuário.",
+        "type": "objectives",
+        "randomEventSuccesses": 0,
+        "combatVictories": 1
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.cabo-de-vassoura",
+        "copies": 1
+      },
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.ventosa",
+        "copies": 1
+      },
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.pergaminho-antigo",
+        "copies": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.encomenda-da-estalagem-torta",
+    "title": "Encomenda da Estalagem Torta",
+    "summary": "Negocie na Estalagem Torta e acalme o Colchão Faminto.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "urban"
+        },
+        "text": "Conclua a Troca na Estalagem Torta.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.troca-na-estalagem-torta"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "urban"
+        },
+        "text": "Lide com o Quarto Ocupado na estalagem.",
+        "type": "objectives",
+        "randomEventSuccesses": 0,
+        "combatVictories": 1
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.couro-curtido",
+        "copies": 2
+      },
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.corda-encerada",
+        "copies": 2
+      },
+      {
+        "type": "effect",
+        "effect": {
+          "text": "Ganhe 10 de ouro.",
+          "activation": [
+            {
+              "kind": "gainGold",
+              "amount": 10
+            }
+          ],
+          "duration": {
+            "kind": "immediate"
+          },
+          "mark": null
+        }
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.furia-no-galinheiro-rural",
+    "title": "Fúria no Galinheiro Rural",
+    "summary": "Recapture as aves chamuscadas e acabe com a revolta no milharal.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "rural"
+        },
+        "text": "Resolva o incidente do Galinheiro em Fuga.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.galinheiro-em-fuga"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "rural"
+        },
+        "text": "Derrube o Espantalho de Estopa em Palha em Pé.",
+        "type": "objectives",
+        "randomEventSuccesses": 0,
+        "combatVictories": 1
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "rural"
+        },
+        "text": "Enfrente a Abóbora de Aluguel em Dízimo da Horta.",
+        "type": "objectives",
+        "randomEventSuccesses": 0,
+        "combatVictories": 1
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.palha-encantada",
+        "copies": 1
+      },
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.pena-chamuscada",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.o-canto-da-bruxa-do-mangue",
+    "title": "O Canto da Bruxa do Mangue",
+    "summary": "Imite o sapo no santuário, colha seiva tóxica e enfrente a Bruxa do Mangue.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "swamp"
+        },
+        "text": "Cumpra o ritual no Santuário do Sapo Coaxante.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.santuario-do-sapo-coaxante"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "swamp"
+        },
+        "text": "Extraia uma amostra em Extração de Seiva Venenosa.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.extracao-de-seiva-venenosa"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "swamp"
+        },
+        "text": "Derrote a Bruxa do Mangue em A Casa sobre Patas.",
+        "type": "objectives",
+        "randomEventSuccesses": 0,
+        "combatVictories": 1
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.seiva-toxica",
+        "copies": 2
+      },
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.ectoplasma",
+        "copies": 1
+      },
+      {
+        "type": "drawRewards",
+        "count": 2
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.o-despertar-da-serra",
+    "title": "O Despertar da Serra",
+    "summary": "Minere na encosta, enfrente o grifo e encare o Dragão de Granito.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "mountainous"
+        },
+        "text": "Explore o Veio de Ferro Exposto.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.veio-de-ferro-exposto"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "mountainous"
+        },
+        "text": "Sobreviva a O Ninho Assobia.",
+        "type": "objectives",
+        "randomEventSuccesses": 0,
+        "combatVictories": 1
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "mountainous"
+        },
+        "text": "Enfrente o Dragão de Granito em O Dorso da Serra.",
+        "type": "objectives",
+        "randomEventSuccesses": 0,
+        "combatVictories": 1
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.pena-de-grifo",
+        "copies": 1
+      },
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.minerio-de-ferro",
+        "copies": 3
+      },
+      {
+        "type": "effect",
+        "effect": {
+          "text": "Ganhe 25 de ouro.",
+          "activation": [
+            {
+              "kind": "gainGold",
+              "amount": 25
+            }
+          ],
+          "duration": {
+            "kind": "immediate"
+          },
+          "mark": null
+        }
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.o-misterio-do-cone-sagrado",
+    "title": "O Mistério do Cone Sagrado",
+    "summary": "Investigue o fiscal do cone, enfrente a caixa no leilão e entregue o relatório ao Tabelião.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "urban"
+        },
+        "text": "Convença o Fiscal do Cone Sagrado a liberar a passagem.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.fiscal-do-cone-sagrado"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "urban"
+        },
+        "text": "Derrote o Baú de Pregão antes que ele arremate os moradores.",
+        "type": "objectives",
+        "randomEventSuccesses": 0,
+        "combatVictories": 1
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "urban"
+        },
+        "text": "Entregue o lacre da caixa na guarita urbana.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "drawRewards",
+        "count": 2
+      },
+      {
+        "type": "effect",
+        "effect": {
+          "text": "Ganhe 15 de ouro.",
+          "activation": [
+            {
+              "kind": "gainGold",
+              "amount": 15
+            }
+          ],
+          "duration": {
+            "kind": "immediate"
+          },
+          "mark": null
+        }
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.o-terceiro-turno-da-fabrica",
+    "title": "O Terceiro Turno da Fábrica",
+    "summary": "Destrave a linha de montagem, alivie a caldeira e desligue o Golem de Três Turnos.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "industrial"
+        },
+        "text": "Conserte a Linha de Montagem Emperrada.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.linha-de-montagem-emperrada"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "industrial"
+        },
+        "text": "Alivie a Caldeira de Pressão Crítica.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.caldeira-de-pressao-critica"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "industrial"
+        },
+        "text": "Derrote o Golem de Três Turnos em O Coração da Fábrica.",
+        "type": "objectives",
+        "randomEventSuccesses": 0,
+        "combatVictories": 1
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.pistao-de-ferro",
+        "copies": 2
+      },
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.placa-de-circuito",
+        "copies": 1
+      },
+      {
+        "type": "drawRewards",
+        "count": 2
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.segredos-do-bosque-de-teixo",
+    "title": "Segredos do Bosque de Teixo",
+    "summary": "Extraia madeira de teixo, colha musgo brilhante e enfrente o Ancião de Freixo.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "forest"
+        },
+        "text": "Investigue o Tronco Oco de Teixo.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.tronco-oco-de-teixo"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "forest"
+        },
+        "text": "Colete esporos na Clareira do Musgo Fosforescente.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.clareira-do-musgo-fosforescente"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "forest"
+        },
+        "text": "Vença o Conselho das Raízes.",
+        "type": "objectives",
+        "randomEventSuccesses": 0,
+        "combatVictories": 1
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.madeira-de-teixo",
+        "copies": 2
+      },
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.musgo-brilhante",
+        "copies": 1
+      },
+      {
+        "type": "drawRewards",
+        "count": 2
+      }
+    ],
+    "status": "draft"
+  }
+]

@@ -1,0 +1,7285 @@
+[
+  {
+    "id": "123-123-123.adaga-serrilhada-de-latao",
+    "artAssetId": null,
+    "name": "Adaga Serrilhada de Latão",
+    "flavorText": "Barata, afiada e com dentes que ninguém pediu.",
+    "rarity": "common",
+    "slot": "weapon",
+    "tags": [
+      "Adaga",
+      "Leve",
+      "Curta"
+    ],
+    "modifiers": [
+      {
+        "modifier": "attack",
+        "value": 6
+      },
+      {
+        "modifier": "celerity",
+        "value": 4
+      }
+    ],
+    "peakRequirement": 10,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Golpe Rápido",
+        "text": "Ataca um oponente.",
+        "id": "golpe-rapido",
+        "form": "targeted",
+        "element": null,
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 10
+          }
+        ],
+        "power": 15,
+        "effects": [],
+        "cooldown": 1,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "opponent",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [],
+    "refinement": {
+      "maxLevel": 6,
+      "materials": [
+        {
+          "cardId": "123-123-123.lingote-de-latao",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 0.9,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.alabarda-da-guarda-real",
+    "artAssetId": null,
+    "name": "Alabarda da Guarda Real",
+    "flavorText": "Empunhada pelos sentinelas que guardavam os portões da antiga cidadela.",
+    "rarity": "epic",
+    "slot": "weapon",
+    "tags": [
+      "Haste",
+      "Pesada",
+      "Duas mãos"
+    ],
+    "modifiers": [
+      {
+        "modifier": "attack",
+        "value": 23
+      },
+      {
+        "modifier": "piercing",
+        "value": 14
+      },
+      {
+        "modifier": "defense",
+        "value": 8
+      }
+    ],
+    "peakRequirement": 52,
+    "classRestriction": [
+      "warrior"
+    ],
+    "blocksShield": true,
+    "abilities": [
+      {
+        "name": "Varredura de Haste",
+        "text": "Atinge todos os oponentes com metade do dano.",
+        "id": "varredura-de-haste",
+        "form": "area",
+        "element": null,
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 30
+          }
+        ],
+        "power": 38,
+        "effects": [],
+        "cooldown": 2,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "allOpponents",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "−10% de Celeridade",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierPercent",
+            "changes": [
+              {
+                "modifier": "celerity",
+                "percent": -10
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "debuff"
+      },
+      {
+        "text": "+10 de Reflexão",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "reflection",
+                "amount": 10
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.barra-de-aco",
+          "quantity": 2
+        },
+        {
+          "cardId": "123-123-123.madeira-reforcada",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 3
+        },
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1.35,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.alaude-de-cordas-prateadas",
+    "artAssetId": null,
+    "name": "Alaúde de Cordas Prateadas",
+    "flavorText": "Suas notas ecoam muito depois de os dedos deixarem as cordas.",
+    "rarity": "uncommon",
+    "slot": "weapon",
+    "tags": [
+      "Instrumento",
+      "Foco mágico",
+      "Sônico"
+    ],
+    "modifiers": [
+      {
+        "modifier": "attack",
+        "value": 9
+      },
+      {
+        "modifier": "evasion",
+        "value": 6
+      }
+    ],
+    "peakRequirement": 20,
+    "classRestriction": [
+      "bard"
+    ],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Acorde Ressonante",
+        "text": "Atinge todos os oponentes com metade do dano. O usuário ganha Celeridade.",
+        "id": "acorde-ressonante",
+        "form": "area",
+        "element": "sonic",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 18
+          }
+        ],
+        "power": 20,
+        "effects": [
+          {
+            "text": "+4 de Celeridade por 1 ciclo de combate",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "celerity",
+                    "amount": 4
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forCombatCycles",
+              "cycles": 1
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 2,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "allOpponents",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Habilidades de Sônico custam 10% menos Vigor",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "elementVigorCostModifier",
+            "element": "sonic",
+            "percent": -10
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 8,
+      "materials": [
+        {
+          "cardId": "123-123-123.madeira-nobre",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.fio-de-prata",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1.1,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.ampulheta-do-tempo-partido",
+    "artAssetId": null,
+    "name": "Ampulheta do Tempo Partido",
+    "flavorText": "Os grãos de areia caem para cima sempre que o perigo se aproxima.",
+    "rarity": "legendary",
+    "slot": "accessory",
+    "tags": [
+      "Relíquia de bolso",
+      "Arcano",
+      "Crono"
+    ],
+    "modifiers": [
+      {
+        "modifier": "celerity",
+        "value": 26
+      },
+      {
+        "modifier": "evasion",
+        "value": 16
+      },
+      {
+        "modifier": "accuracy",
+        "value": 14
+      }
+    ],
+    "peakRequirement": 82,
+    "classRestriction": [
+      "mage",
+      "artificer",
+      "sorcerer"
+    ],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Distorção Temporal",
+        "text": "O usuário ganha um ataque extra neste turno.",
+        "id": "distorcao-temporal",
+        "form": "targeted",
+        "element": "arcane",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 45
+          }
+        ],
+        "power": null,
+        "effects": [
+          {
+            "text": "+1 ataque neste turno",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "extraAttack",
+                "count": 1
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        ],
+        "cooldown": 4,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Habilidades de Arcano custam 10% menos Vigor",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "elementVigorCostModifier",
+            "element": "arcane",
+            "percent": -10
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": null,
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 0
+        }
+      ]
+    },
+    "priceMultiplier": 1.5,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.amuleto-do-coracao-congelado",
+    "artAssetId": null,
+    "name": "Amuleto do Coração Congelado",
+    "flavorText": "Bate uma vez por inverno, e sempre fora de hora.",
+    "rarity": "rare",
+    "slot": "accessory",
+    "tags": [
+      "Amuleto",
+      "Talismã",
+      "Gélido"
+    ],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 12
+      },
+      {
+        "modifier": "accuracy",
+        "value": 8
+      }
+    ],
+    "peakRequirement": 30,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Aura Glacial",
+        "text": "Enquanto equipado, protege do frio e barateia habilidades de Gélido.",
+        "id": "aura-glacial",
+        "form": "passive",
+        "element": "frost",
+        "cost": [],
+        "power": null,
+        "effects": [
+          {
+            "text": "Resistência a Gélido",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "elementResistance",
+                "element": "frost"
+              }
+            ],
+            "duration": {
+              "kind": "infinite"
+            },
+            "mark": "buff"
+          },
+          {
+            "text": "Habilidades de Gélido custam 15% menos Vigor",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "elementVigorCostModifier",
+                "element": "frost",
+                "percent": -15
+              }
+            ],
+            "duration": {
+              "kind": "infinite"
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 0,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [],
+    "refinement": null,
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 0
+        }
+      ]
+    },
+    "priceMultiplier": 1.25,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.anel-de-cobre-da-sorte",
+    "artAssetId": null,
+    "name": "Anel de Cobre da Sorte",
+    "flavorText": "Já esverdeou o dedo de muitos sortudos.",
+    "rarity": "common",
+    "slot": "accessory",
+    "tags": [
+      "Anel",
+      "Joia"
+    ],
+    "modifiers": [
+      {
+        "modifier": "accuracy",
+        "value": 4
+      },
+      {
+        "modifier": "evasion",
+        "value": 3
+      }
+    ],
+    "peakRequirement": 10,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [
+      {
+        "text": "+1 no resultado do dado fora de combate",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "diceResultModifier",
+            "amount": 1
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": null,
+    "enchantment": null,
+    "priceMultiplier": 0.95,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.aquario-portatil-de-polvo-conselheiro",
+    "artAssetId": null,
+    "name": "Aquário Portátil de Polvo Conselheiro",
+    "flavorText": "Ele sempre aponta o caminho certo com um tentáculo, embora pareça julgar suas escolhas.",
+    "rarity": "legendary",
+    "slot": "head",
+    "tags": [
+      "Capacete",
+      "Aquática",
+      "Excêntrica"
+    ],
+    "modifiers": [
+      {
+        "modifier": "accuracy",
+        "value": 25
+      },
+      {
+        "modifier": "evasion",
+        "value": 15
+      },
+      {
+        "modifier": "defense",
+        "value": 10
+      }
+    ],
+    "peakRequirement": 78,
+    "classRestriction": [
+      "mage",
+      "alchemist",
+      "artificer"
+    ],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Tentáculo Tático",
+        "text": "Ataca um oponente. O usuário ganha Precisão.",
+        "id": "tentaculo-tatico",
+        "form": "targeted",
+        "element": "water",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 32
+          }
+        ],
+        "power": 50,
+        "effects": [
+          {
+            "text": "+8 de Precisão por 2 ciclos de combate",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "accuracy",
+                    "amount": 8
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forCombatCycles",
+              "cycles": 2
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 2,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "opponent",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Habilidades de Água custam 20% menos Vigor",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "elementVigorCostModifier",
+            "element": "water",
+            "percent": -20
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      },
+      {
+        "text": "Habilidades de Psíquico custam 20% menos Vigor",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "elementVigorCostModifier",
+            "element": "psychic",
+            "percent": -20
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.vidro-reforcado",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.camarao-fresco",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 2
+        },
+        {
+          "kind": "effect",
+          "minRefinement": 2
+        }
+      ]
+    },
+    "priceMultiplier": 1.5,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.arco-longo-de-teixo",
+    "artAssetId": null,
+    "name": "Arco Longo de Teixo",
+    "flavorText": "O teixo verga, mas nunca esquece para onde aponta.",
+    "rarity": "uncommon",
+    "slot": "weapon",
+    "tags": [
+      "Arco",
+      "Duas mãos",
+      "Longo alcance"
+    ],
+    "modifiers": [
+      {
+        "modifier": "attack",
+        "value": 10
+      },
+      {
+        "modifier": "accuracy",
+        "value": 7
+      }
+    ],
+    "peakRequirement": 18,
+    "classRestriction": [
+      "ranger",
+      "rogue",
+      "warrior"
+    ],
+    "blocksShield": true,
+    "abilities": [
+      {
+        "name": "Disparo Perfurante",
+        "text": "Dispara contra um oponente e enfraquece sua Defesa.",
+        "id": "disparo-perfurante",
+        "form": "projectile",
+        "element": null,
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 15
+          }
+        ],
+        "power": 25,
+        "effects": [
+          {
+            "text": "O alvo recebe −5 de Defesa por 1 ciclo de combate",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "enemyModifierFlat",
+                "changes": [
+                  {
+                    "modifier": "defense",
+                    "amount": -5
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forCombatCycles",
+              "cycles": 1
+            },
+            "mark": "debuff"
+          }
+        ],
+        "cooldown": 1,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "opponent",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [],
+    "refinement": {
+      "maxLevel": 8,
+      "materials": [
+        {
+          "cardId": "123-123-123.madeira-de-teixo",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.corda-encerada",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1.05,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.armadura-de-placas-do-inquisidor",
+    "artAssetId": null,
+    "name": "Armadura de Placas do Inquisidor",
+    "flavorText": "O eco metálico de seus passos anuncia que o julgamento começou.",
+    "rarity": "rare",
+    "slot": "torso",
+    "tags": [
+      "Armadura",
+      "Pesada",
+      "Metal"
+    ],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 16
+      },
+      {
+        "modifier": "piercing",
+        "value": 6
+      }
+    ],
+    "peakRequirement": 35,
+    "classRestriction": [
+      "warrior",
+      "cleric"
+    ],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Julgamento Férreo",
+        "text": "Ataca um oponente. O alvo perde Precisão.",
+        "id": "julgamento-ferreo",
+        "form": "targeted",
+        "element": "sonic",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 20
+          }
+        ],
+        "power": 35,
+        "effects": [
+          {
+            "text": "O alvo recebe −5 de Precisão por 2 ciclos de combate",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "enemyModifierFlat",
+                "changes": [
+                  {
+                    "modifier": "accuracy",
+                    "amount": -5
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forCombatCycles",
+              "cycles": 2
+            },
+            "mark": "debuff"
+          }
+        ],
+        "cooldown": 2,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "opponent",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "−10% de Celeridade",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierPercent",
+            "changes": [
+              {
+                "modifier": "celerity",
+                "percent": -10
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "debuff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.barra-de-aco",
+          "quantity": 2
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1.3,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.armadura-de-queijo-suico-petrificado",
+    "artAssetId": null,
+    "name": "Armadura de Queijo Suíço Petrificado",
+    "flavorText": "Curada por três séculos nas cavernas alpinas; dura como granito e surpreendentemente aromática.",
+    "rarity": "epic",
+    "slot": "torso",
+    "tags": [
+      "Armadura",
+      "Pesada",
+      "Laticínio"
+    ],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 23
+      },
+      {
+        "modifier": "evasion",
+        "value": 12
+      }
+    ],
+    "peakRequirement": 52,
+    "classRestriction": [
+      "warrior",
+      "cleric",
+      "monk"
+    ],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Buraco Conveniente",
+        "text": "Enquanto equipado, os golpes passam pelos furos.",
+        "id": "buraco-conveniente",
+        "form": "passive",
+        "element": "earth",
+        "cost": [],
+        "power": null,
+        "effects": [
+          {
+            "text": "+10 de Esquiva",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "evasion",
+                    "amount": 10
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "infinite"
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 0,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "−10% de Celeridade",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierPercent",
+            "changes": [
+              {
+                "modifier": "celerity",
+                "percent": -10
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "debuff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.roda-de-queijo-curado",
+          "quantity": 2
+        },
+        {
+          "cardId": "123-123-123.pedra-de-sal",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1.35,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.asas-tecidas-da-fenix",
+    "artAssetId": null,
+    "name": "Asas Tecidas da Fênix",
+    "flavorText": "Das cinzas mais profundas ergue-se a chama que jamais se apaga.",
+    "rarity": "legendary",
+    "slot": "cape",
+    "tags": [
+      "Capa",
+      "Mágica",
+      "Pluma"
+    ],
+    "modifiers": [
+      {
+        "modifier": "celerity",
+        "value": 27
+      },
+      {
+        "modifier": "evasion",
+        "value": 15
+      },
+      {
+        "modifier": "attack",
+        "value": 12
+      }
+    ],
+    "peakRequirement": 80,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Renascimento Cinzento",
+        "text": "O usuário renasce das cinzas e recupera vida.",
+        "id": "renascimento-cinzento",
+        "form": "targeted",
+        "element": "fire",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 30
+          }
+        ],
+        "power": null,
+        "effects": [
+          {
+            "text": "Recupera 30 de vida",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "heal",
+                "amount": 30
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        ],
+        "cooldown": 4,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Habilidades de Fogo custam 25% menos Vigor",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "elementVigorCostModifier",
+            "element": "fire",
+            "percent": -25
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.pluma-ignea",
+          "quantity": 2
+        },
+        {
+          "cardId": "123-123-123.rubi-solar",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 2
+        },
+        {
+          "kind": "effect",
+          "minRefinement": 2
+        }
+      ]
+    },
+    "priceMultiplier": 1.5,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.bacinete-de-aco-temperado",
+    "artAssetId": null,
+    "name": "Bacinete de Aço Temperado",
+    "flavorText": "Temperado três vezes, amassado só uma.",
+    "rarity": "uncommon",
+    "slot": "head",
+    "tags": [
+      "Elmo",
+      "Média",
+      "Metal"
+    ],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 9
+      },
+      {
+        "modifier": "accuracy",
+        "value": 3
+      }
+    ],
+    "peakRequirement": 20,
+    "classRestriction": [
+      "warrior",
+      "ranger"
+    ],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [],
+    "refinement": {
+      "maxLevel": 8,
+      "materials": [
+        {
+          "cardId": "123-123-123.barra-de-aco",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1.05,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.badalo-do-meio-dia",
+    "name": "Badalo do Meio-Dia",
+    "flavorText": "O sino foi roubado há três invernos. O meio-dia continua pontual.",
+    "rarity": "epic",
+    "slot": "weapon",
+    "tags": [
+      "Foco mágico",
+      "Uma mão"
+    ],
+    "modifiers": [
+      {
+        "modifier": "attack",
+        "value": 21
+      },
+      {
+        "modifier": "accuracy",
+        "value": 13
+      }
+    ],
+    "peakRequirement": 50,
+    "classRestriction": [
+      "bard",
+      "cleric"
+    ],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Doze Badaladas",
+        "text": "Atinge todos os oponentes com metade do dano.",
+        "id": "doze-badaladas",
+        "form": "area",
+        "element": "sonic",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 28
+          }
+        ],
+        "power": 34,
+        "effects": [],
+        "cooldown": 2,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "allOpponents",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.barra-de-ouro-sacro",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.rubi-solar",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 3
+        },
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1.35,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.balde-de-madeira-furado-do-oraculo",
+    "artAssetId": null,
+    "name": "Balde de Madeira Furado do Oráculo",
+    "flavorText": "O oráculo jurava que os furos eram as estrelas.",
+    "rarity": "common",
+    "slot": "head",
+    "tags": [
+      "Elmo",
+      "Improvisada",
+      "Madeira"
+    ],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 6
+      },
+      {
+        "modifier": "reflection",
+        "value": 2
+      }
+    ],
+    "peakRequirement": 10,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [
+      {
+        "text": "−5% de Precisão",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierPercent",
+            "changes": [
+              {
+                "modifier": "accuracy",
+                "percent": -5
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "debuff"
+      },
+      {
+        "text": "+2 no resultado do dado fora de combate",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "diceResultModifier",
+            "amount": 2
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 5,
+      "materials": [
+        {
+          "cardId": "123-123-123.tabua-podre",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.aro-enferrujado",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": null,
+    "priceMultiplier": 0.8,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.baluarte-draconico-de-basalto",
+    "artAssetId": null,
+    "name": "Baluarte Dracônico de Basalto",
+    "flavorText": "Talhado na rocha onde um dragão ancião repousou por milênios.",
+    "rarity": "legendary",
+    "slot": "shield",
+    "tags": [
+      "Escudo pesado",
+      "Pesada",
+      "Pedra"
+    ],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 29
+      },
+      {
+        "modifier": "reflection",
+        "value": 15
+      }
+    ],
+    "peakRequirement": 72,
+    "classRestriction": [
+      "warrior"
+    ],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Muralha de Magma",
+        "text": "Ergue uma muralha que protege o usuário.",
+        "id": "muralha-de-magma",
+        "form": "continuous",
+        "element": "draconic",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 30
+          }
+        ],
+        "power": null,
+        "effects": [
+          {
+            "text": "Resistência a Fogo por 3 turnos de combate",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "elementResistance",
+                "element": "fire"
+              }
+            ],
+            "duration": {
+              "kind": "forOwnCombatTurns",
+              "turns": 3
+            },
+            "mark": "buff"
+          },
+          {
+            "text": "Resistência a undefined por 3 turnos de combate",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "elementResistance",
+                "element": "draconic"
+              }
+            ],
+            "duration": {
+              "kind": "forOwnCombatTurns",
+              "turns": 3
+            },
+            "mark": "buff"
+          },
+          {
+            "text": "+12 de Defesa por 3 turnos de combate",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "defense",
+                    "amount": 12
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forOwnCombatTurns",
+              "turns": 3
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 3,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": {
+          "kind": "forOwnCombatTurns",
+          "turns": 3
+        },
+        "channel": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "−10% de Esquiva",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierPercent",
+            "changes": [
+              {
+                "modifier": "evasion",
+                "percent": -10
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "debuff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.bloco-de-basalto",
+          "quantity": 2
+        },
+        {
+          "cardId": "123-123-123.escama-draconica",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 3
+        },
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1.5,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.besta-lancadora-de-galinhas-explosivas",
+    "artAssetId": null,
+    "name": "Besta Lançadora de Galinhas Explosivas",
+    "flavorText": "Nenhuma fortaleza está preparada para a fúria emplumada que vem dos céus.",
+    "rarity": "rare",
+    "slot": "weapon",
+    "tags": [
+      "Besta",
+      "Duas mãos",
+      "Engenharia"
+    ],
+    "modifiers": [
+      {
+        "modifier": "attack",
+        "value": 16
+      },
+      {
+        "modifier": "accuracy",
+        "value": 10
+      }
+    ],
+    "peakRequirement": 35,
+    "classRestriction": [
+      "artificer",
+      "ranger",
+      "alchemist"
+    ],
+    "blocksShield": true,
+    "abilities": [
+      {
+        "name": "Cacarejo Incendiário",
+        "text": "Dispara contra um oponente e causa dano de efeito.",
+        "id": "cacarejo-incendiario",
+        "form": "projectile",
+        "element": "fire",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 24
+          }
+        ],
+        "power": 44,
+        "effects": [
+          {
+            "text": "O alvo sofre 6 de dano de efeito",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "effectDamage",
+                "amount": 6
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        ],
+        "cooldown": 2,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "opponent",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "−5% de Celeridade",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierPercent",
+            "changes": [
+              {
+                "modifier": "celerity",
+                "percent": -5
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "debuff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.madeira-reforcada",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.pena-chamuscada",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 3
+        },
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1.3,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.boia-de-flamingo-inflavel-blindada",
+    "artAssetId": null,
+    "name": "Boia de Flamingo Inflável Blindada",
+    "flavorText": "Rosa, blindada e absolutamente impossível de afundar.",
+    "rarity": "uncommon",
+    "slot": "torso",
+    "tags": [
+      "Armadura",
+      "Aquática",
+      "Borracha"
+    ],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 9
+      },
+      {
+        "modifier": "reflection",
+        "value": 4
+      }
+    ],
+    "peakRequirement": 20,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [
+      {
+        "text": "Ao entrar numa zona Costeira, Lacustre ou Fluvial: +7 de Defesa enquanto estiver nela",
+        "trigger": {
+          "kind": "onEnterZoneFilter",
+          "zoneTypes": [
+            "coastal",
+            "lacustrine",
+            "fluvial"
+          ],
+          "excludeZoneTypes": [],
+          "locations": [],
+          "excludeLocations": []
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "defense",
+                "amount": 7
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileInThisZone"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 7,
+      "materials": [
+        {
+          "cardId": "123-123-123.remendo-de-borracha",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1.05,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.bolha-de-plastico-infinita-antiestresse",
+    "artAssetId": null,
+    "name": "Bolha de Plástico Infinita Antiestresse",
+    "flavorText": "Cada estalo apaga uma preocupação. Ela nunca acaba.",
+    "rarity": "rare",
+    "slot": "accessory",
+    "tags": [
+      "Talismã",
+      "Doméstica",
+      "Psíquico"
+    ],
+    "modifiers": [
+      {
+        "modifier": "evasion",
+        "value": 13
+      },
+      {
+        "modifier": "reflection",
+        "value": 7
+      }
+    ],
+    "peakRequirement": 30,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Estouro Terapêutico",
+        "text": "O usuário recupera vida e remove 1 debuff.",
+        "id": "estouro-terapeutico",
+        "form": "targeted",
+        "element": "psychic",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 10
+          }
+        ],
+        "power": null,
+        "effects": [
+          {
+            "text": "Recupera 8 de vida",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "heal",
+                "amount": 8
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          },
+          {
+            "text": "Remove os debuffs do usuário",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "removeDebuffs",
+                "target": "self"
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        ],
+        "cooldown": 1,
+        "timing": "both",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [],
+    "refinement": null,
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 0
+        }
+      ]
+    },
+    "priceMultiplier": 1.25,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.botas-de-caminhante-enlameadas",
+    "artAssetId": null,
+    "name": "Botas de Caminhante Enlameadas",
+    "flavorText": "Já atravessaram mais estradas que o próprio dono.",
+    "rarity": "common",
+    "slot": "feet",
+    "tags": [
+      "Bota",
+      "Leve",
+      "Couro"
+    ],
+    "modifiers": [
+      {
+        "modifier": "celerity",
+        "value": 5
+      },
+      {
+        "modifier": "evasion",
+        "value": 2
+      }
+    ],
+    "peakRequirement": 10,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [],
+    "refinement": {
+      "maxLevel": 5,
+      "materials": [
+        {
+          "cardId": "123-123-123.couro-curtido",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": null,
+    "priceMultiplier": 0.9,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.botas-ferradas-de-alpinista",
+    "artAssetId": null,
+    "name": "Botas Ferradas de Alpinista",
+    "flavorText": "Os cravos mordem a rocha como dentes de cabra.",
+    "rarity": "uncommon",
+    "slot": "feet",
+    "tags": [
+      "Bota",
+      "Média",
+      "Couro"
+    ],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 8
+      },
+      {
+        "modifier": "celerity",
+        "value": 5
+      }
+    ],
+    "peakRequirement": 18,
+    "classRestriction": [
+      "ranger",
+      "warrior"
+    ],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [
+      {
+        "text": "Ao entrar numa zona Montanhosa ou Subterrânea: +4 de Precisão enquanto estiver nela",
+        "trigger": {
+          "kind": "onEnterZoneFilter",
+          "zoneTypes": [
+            "mountainous",
+            "underground"
+          ],
+          "excludeZoneTypes": [],
+          "locations": [],
+          "excludeLocations": []
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "accuracy",
+                "amount": 4
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileInThisZone"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 7,
+      "materials": [
+        {
+          "cardId": "123-123-123.couro-curtido",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.minerio-de-ferro",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1.05,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.bracelete-de-prata-do-juramento",
+    "artAssetId": null,
+    "name": "Bracelete de Prata do Juramento",
+    "flavorText": "Gravado com uma promessa que ninguém lembra de ter feito.",
+    "rarity": "uncommon",
+    "slot": "accessory",
+    "tags": [
+      "Bracelete",
+      "Joia",
+      "Sagrada"
+    ],
+    "modifiers": [
+      {
+        "modifier": "accuracy",
+        "value": 7
+      },
+      {
+        "modifier": "defense",
+        "value": 4
+      }
+    ],
+    "peakRequirement": 20,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [
+      {
+        "text": "Ao enfrentar um inimigo: +4 de Defesa por 2 turnos de combate",
+        "trigger": {
+          "kind": "onEngageEnemyType",
+          "enemyTypes": [
+            "beast",
+            "humanoid",
+            "undead",
+            "spirit",
+            "demon",
+            "celestial",
+            "elemental",
+            "construct",
+            "draconic",
+            "aberration",
+            "plant"
+          ]
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "defense",
+                "amount": 4
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "forOwnCombatTurns",
+          "turns": 2
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": null,
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 0
+        }
+      ]
+    },
+    "priceMultiplier": 1.1,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.brigantina-de-couro-fervido",
+    "artAssetId": null,
+    "name": "Brigantina de Couro Fervido",
+    "flavorText": "Cheira a sopa de couro, mas segura uma lâmina.",
+    "rarity": "common",
+    "slot": "torso",
+    "tags": [
+      "Armadura",
+      "Média",
+      "Couro"
+    ],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 6
+      },
+      {
+        "modifier": "evasion",
+        "value": 2
+      }
+    ],
+    "peakRequirement": 12,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [],
+    "refinement": {
+      "maxLevel": 6,
+      "materials": [
+        {
+          "cardId": "123-123-123.couro-curtido",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.minerio-de-ferro",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": null,
+    "priceMultiplier": 0.95,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.broche-de-luz-perdida",
+    "name": "Broche de Luz Perdida",
+    "flavorText": "O musgo só acende depois que o último coletor admite que se perdeu.",
+    "rarity": "rare",
+    "slot": "accessory",
+    "tags": [
+      "Broche",
+      "Talismã"
+    ],
+    "modifiers": [
+      {
+        "modifier": "accuracy",
+        "value": 12
+      },
+      {
+        "modifier": "celerity",
+        "value": 7
+      }
+    ],
+    "peakRequirement": 32,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [],
+    "refinement": {
+      "maxLevel": 8,
+      "materials": [
+        {
+          "cardId": "123-123-123.fio-de-prata",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.musgo-brilhante",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1.2,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.broquel-de-carvalho-reforcado",
+    "artAssetId": null,
+    "name": "Broquel de Carvalho Reforçado",
+    "flavorText": "Pequeno o bastante para sacar, grosso o bastante para confiar.",
+    "rarity": "common",
+    "slot": "shield",
+    "tags": [
+      "Broquel",
+      "Leve",
+      "Madeira"
+    ],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 6
+      },
+      {
+        "modifier": "evasion",
+        "value": 3
+      }
+    ],
+    "peakRequirement": 10,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Aparar Golpe",
+        "text": "O usuário se prepara para aparar o próximo golpe.",
+        "id": "aparar-golpe",
+        "form": "targeted",
+        "element": null,
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 10
+          }
+        ],
+        "power": null,
+        "effects": [
+          {
+            "text": "+6 de Defesa por 1 ciclo de combate",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "defense",
+                    "amount": 6
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forCombatCycles",
+              "cycles": 1
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 1,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [],
+    "refinement": {
+      "maxLevel": 6,
+      "materials": [
+        {
+          "cardId": "123-123-123.tabua-de-carvalho",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.prego-de-ferro",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 0.9,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.caixa-de-papelao-tatica-militar",
+    "artAssetId": null,
+    "name": "Caixa de Papelão Tática Militar",
+    "flavorText": "Ninguém desconfia de uma caixa. Ninguém.",
+    "rarity": "rare",
+    "slot": "torso",
+    "tags": [
+      "Armadura",
+      "Furtiva",
+      "Papelão"
+    ],
+    "modifiers": [
+      {
+        "modifier": "evasion",
+        "value": 15
+      },
+      {
+        "modifier": "defense",
+        "value": 5
+      }
+    ],
+    "peakRequirement": 30,
+    "classRestriction": [
+      "rogue",
+      "ranger"
+    ],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Camuflagem de Depósito",
+        "text": "O usuário se esconde dentro da caixa.",
+        "id": "camuflagem-de-deposito",
+        "form": "targeted",
+        "element": null,
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 15
+          }
+        ],
+        "power": null,
+        "effects": [
+          {
+            "text": "+18 de Esquiva por 1 ciclo de combate",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "evasion",
+                    "amount": 18
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forCombatCycles",
+              "cycles": 1
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 2,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Vulnerabilidade a Fogo",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "elementVulnerability",
+            "element": "fire"
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "debuff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 8,
+      "materials": [
+        {
+          "cardId": "123-123-123.fita-adesiva",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.papelao-reforcado",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1.15,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.cajado-retorcido-de-raiz-morta",
+    "artAssetId": null,
+    "name": "Cajado Retorcido de Raiz-Morta",
+    "flavorText": "A raiz morreu, mas o veneno dela continua vivo.",
+    "rarity": "rare",
+    "slot": "weapon",
+    "tags": [
+      "Cajado",
+      "Duas mãos",
+      "Foco mágico"
+    ],
+    "modifiers": [
+      {
+        "modifier": "attack",
+        "value": 14
+      },
+      {
+        "modifier": "accuracy",
+        "value": 10
+      }
+    ],
+    "peakRequirement": 28,
+    "classRestriction": [
+      "druid",
+      "warlock",
+      "mage"
+    ],
+    "blocksShield": true,
+    "abilities": [
+      {
+        "name": "Espinhos Venenosos",
+        "text": "Dispara espinhos contra um oponente e enfraquece sua Defesa.",
+        "id": "espinhos-venenosos",
+        "form": "projectile",
+        "element": "toxic",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 22
+          }
+        ],
+        "power": 35,
+        "effects": [
+          {
+            "text": "O alvo recebe −4 de Defesa por 2 ciclos de combate",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "enemyModifierFlat",
+                "changes": [
+                  {
+                    "modifier": "defense",
+                    "amount": -4
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forCombatCycles",
+              "cycles": 2
+            },
+            "mark": "debuff"
+          }
+        ],
+        "cooldown": 1,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "opponent",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Habilidades de Tóxico custam 15% menos Vigor",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "elementVigorCostModifier",
+            "element": "toxic",
+            "percent": -15
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      },
+      {
+        "text": "Habilidades de Orgânico custam 15% menos Vigor",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "elementVigorCostModifier",
+            "element": "organic",
+            "percent": -15
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.madeira-petrificada",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.seiva-toxica",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 2
+        }
+      ]
+    },
+    "priceMultiplier": 1.2,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.calcas-de-cacador-reforcadas",
+    "artAssetId": null,
+    "name": "Calças de Caçador Reforçadas",
+    "flavorText": "Os joelhos remendados contam cada emboscada.",
+    "rarity": "common",
+    "slot": "legs",
+    "tags": [
+      "Calça",
+      "Leve",
+      "Couro"
+    ],
+    "modifiers": [
+      {
+        "modifier": "evasion",
+        "value": 4
+      },
+      {
+        "modifier": "celerity",
+        "value": 3
+      }
+    ],
+    "peakRequirement": 10,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [],
+    "refinement": {
+      "maxLevel": 5,
+      "materials": [
+        {
+          "cardId": "123-123-123.couro-curtido",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": null,
+    "priceMultiplier": 0.9,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.calcoes-de-batedor-do-deserto",
+    "artAssetId": null,
+    "name": "Calções de Batedor do Deserto",
+    "flavorText": "Leves como areia, frescos como sombra de oásis.",
+    "rarity": "common",
+    "slot": "legs",
+    "tags": [
+      "Calça",
+      "Leve",
+      "Tecido"
+    ],
+    "modifiers": [
+      {
+        "modifier": "celerity",
+        "value": 5
+      },
+      {
+        "modifier": "evasion",
+        "value": 3
+      }
+    ],
+    "peakRequirement": 10,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [
+      {
+        "text": "Ao entrar numa zona Desértica: +4 de Celeridade enquanto estiver nela",
+        "trigger": {
+          "kind": "onEnterZoneFilter",
+          "zoneTypes": [
+            "desert"
+          ],
+          "excludeZoneTypes": [],
+          "locations": [],
+          "excludeLocations": []
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "celerity",
+                "amount": 4
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileInThisZone"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 5,
+      "materials": [
+        {
+          "cardId": "123-123-123.rolo-de-linho",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": null,
+    "priceMultiplier": 0.9,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.canhao-portatil-de-confete-arcano",
+    "artAssetId": null,
+    "name": "Canhão Portátil de Confete Arcano",
+    "flavorText": "Ninguém sabe se é ataque ou comemoração até a poeira baixar.",
+    "rarity": "epic",
+    "slot": "weapon",
+    "tags": [
+      "Canhão",
+      "Duas mãos",
+      "Arcano"
+    ],
+    "modifiers": [
+      {
+        "modifier": "attack",
+        "value": 23
+      },
+      {
+        "modifier": "accuracy",
+        "value": 10
+      }
+    ],
+    "peakRequirement": 52,
+    "classRestriction": [
+      "artificer",
+      "alchemist",
+      "bard"
+    ],
+    "blocksShield": true,
+    "abilities": [
+      {
+        "name": "Festa Surpresa",
+        "text": "Dispara contra um oponente e reduz sua Esquiva.",
+        "id": "festa-surpresa",
+        "form": "projectile",
+        "element": "arcane",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 25
+          }
+        ],
+        "power": 52,
+        "effects": [
+          {
+            "text": "O alvo recebe −10 de Esquiva por 2 ciclos de combate",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "enemyModifierFlat",
+                "changes": [
+                  {
+                    "modifier": "evasion",
+                    "amount": -10
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forCombatCycles",
+              "cycles": 2
+            },
+            "mark": "debuff"
+          }
+        ],
+        "cooldown": 2,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "opponent",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.tubo-de-latao",
+          "quantity": 2
+        },
+        {
+          "cardId": "123-123-123.polvora-prismatica",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 3
+        },
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1.4,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.capa-de-pele-de-lobo",
+    "artAssetId": null,
+    "name": "Capa de Pele de Lobo",
+    "flavorText": "O lobo não queria dar a pele. O inverno insistiu.",
+    "rarity": "uncommon",
+    "slot": "cape",
+    "tags": [
+      "Capa",
+      "Pele",
+      "Inverno"
+    ],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 7
+      },
+      {
+        "modifier": "evasion",
+        "value": 4
+      }
+    ],
+    "peakRequirement": 16,
+    "classRestriction": [
+      "ranger",
+      "druid",
+      "warrior"
+    ],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [
+      {
+        "text": "Resistência a Gélido",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "elementResistance",
+            "element": "frost"
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 7,
+      "materials": [
+        {
+          "cardId": "123-123-123.pele-de-lobo",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.capa-invisivel-so-o-fecho-aparece",
+    "artAssetId": null,
+    "name": "Capa Invisível (Só o Fecho Aparece)",
+    "flavorText": "Garante discrição quase total, exceto pelo brilho dourado bem no meio do pescoço.",
+    "rarity": "legendary",
+    "slot": "cape",
+    "tags": [
+      "Capa",
+      "Ilusória",
+      "Arcano"
+    ],
+    "modifiers": [
+      {
+        "modifier": "evasion",
+        "value": 29
+      },
+      {
+        "modifier": "celerity",
+        "value": 16
+      },
+      {
+        "modifier": "accuracy",
+        "value": 10
+      }
+    ],
+    "peakRequirement": 80,
+    "classRestriction": [
+      "rogue",
+      "mage",
+      "bard"
+    ],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Onde Foi Parar?",
+        "text": "O usuário some de vista, menos o fecho.",
+        "id": "onde-foi-parar",
+        "form": "continuous",
+        "element": "arcane",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 35
+          }
+        ],
+        "power": null,
+        "effects": [
+          {
+            "text": "+25 de Esquiva por 2 turnos de combate",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "evasion",
+                    "amount": 25
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forOwnCombatTurns",
+              "turns": 2
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 3,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": {
+          "kind": "forOwnCombatTurns",
+          "turns": 2
+        },
+        "channel": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Aumenta o valor de fuga em 3",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "fleeTargetModifier",
+            "amount": 3
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.fecho-de-ouro",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.fio-de-eter",
+          "quantity": 2
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 2
+        }
+      ]
+    },
+    "priceMultiplier": 1.5,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.capuz-de-couro-gasto",
+    "artAssetId": null,
+    "name": "Capuz de Couro Gasto",
+    "flavorText": "Gasto nas bordas e cheio de segredos no forro.",
+    "rarity": "common",
+    "slot": "head",
+    "tags": [
+      "Capuz",
+      "Leve",
+      "Couro"
+    ],
+    "modifiers": [
+      {
+        "modifier": "evasion",
+        "value": 4
+      },
+      {
+        "modifier": "accuracy",
+        "value": 2
+      }
+    ],
+    "peakRequirement": 10,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [],
+    "refinement": {
+      "maxLevel": 5,
+      "materials": [
+        {
+          "cardId": "123-123-123.couro-curtido",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": null,
+    "priceMultiplier": 0.9,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.cetro-primordial-da-arvore-mundo",
+    "artAssetId": null,
+    "name": "Cetro Primordial da Árvore-Mundo",
+    "flavorText": "Um galho vivo arrancado da raiz que sustenta todos os planos.",
+    "rarity": "legendary",
+    "slot": "weapon",
+    "tags": [
+      "Cetro",
+      "Foco mágico",
+      "Orgânico"
+    ],
+    "modifiers": [
+      {
+        "modifier": "accuracy",
+        "value": 30
+      },
+      {
+        "modifier": "defense",
+        "value": 18
+      },
+      {
+        "modifier": "reflection",
+        "value": 10
+      }
+    ],
+    "peakRequirement": 75,
+    "classRestriction": [
+      "druid",
+      "cleric",
+      "mage"
+    ],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Florescer Ancestral",
+        "text": "Atinge todos os oponentes com metade do dano. O usuário recupera vida.",
+        "id": "florescer-ancestral",
+        "form": "area",
+        "element": "organic",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 35
+          }
+        ],
+        "power": 45,
+        "effects": [
+          {
+            "text": "Recupera 12 de vida",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "heal",
+                "amount": 12
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        ],
+        "cooldown": 3,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "allOpponents",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Habilidades de Orgânico custam 20% menos Vigor",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "elementVigorCostModifier",
+            "element": "organic",
+            "percent": -20
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      },
+      {
+        "text": "Habilidades de Terra custam 20% menos Vigor",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "elementVigorCostModifier",
+            "element": "earth",
+            "percent": -20
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.madeira-viva",
+          "quantity": 2
+        },
+        {
+          "cardId": "123-123-123.semente-estelar",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 2
+        },
+        {
+          "kind": "effect",
+          "minRefinement": 2
+        }
+      ]
+    },
+    "priceMultiplier": 1.5,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.chinelos-de-dedo-com-meia-branca",
+    "artAssetId": null,
+    "name": "Chinelos de Dedo com Meia Branca",
+    "flavorText": "Um crime contra a moda e contra quem ousa chutar.",
+    "rarity": "common",
+    "slot": "feet",
+    "tags": [
+      "Sandália",
+      "Improvisada",
+      "Borracha"
+    ],
+    "modifiers": [
+      {
+        "modifier": "celerity",
+        "value": 4
+      },
+      {
+        "modifier": "reflection",
+        "value": 3
+      }
+    ],
+    "peakRequirement": 10,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [
+      {
+        "text": "+3 de Reflexão",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "reflection",
+                "amount": 3
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 5,
+      "materials": [
+        {
+          "cardId": "123-123-123.tira-de-borracha",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": null,
+    "priceMultiplier": 0.85,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.cimitarra-das-dunas-cortantes",
+    "artAssetId": null,
+    "name": "Cimitarra das Dunas Cortantes",
+    "flavorText": "Sua curva imita a duna que engoliu o último exército.",
+    "rarity": "uncommon",
+    "slot": "weapon",
+    "tags": [
+      "Espada",
+      "Curva",
+      "Leve"
+    ],
+    "modifiers": [
+      {
+        "modifier": "attack",
+        "value": 10
+      },
+      {
+        "modifier": "celerity",
+        "value": 5
+      }
+    ],
+    "peakRequirement": 22,
+    "classRestriction": [
+      "warrior",
+      "rogue",
+      "ranger"
+    ],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Corte Crescente",
+        "text": "Ataca um oponente.",
+        "id": "corte-crescente",
+        "form": "targeted",
+        "element": "air",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 15
+          }
+        ],
+        "power": 22,
+        "effects": [],
+        "cooldown": 1,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "opponent",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [],
+    "refinement": {
+      "maxLevel": 8,
+      "materials": [
+        {
+          "cardId": "123-123-123.barra-de-aco",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1.1,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.cone-de-sinalizacao-do-paladino",
+    "artAssetId": null,
+    "name": "Cone de Sinalização do Paladino",
+    "flavorText": "Símbolo máximo de autoridade viária e retidão moral.",
+    "rarity": "common",
+    "slot": "head",
+    "tags": [
+      "Elmo",
+      "Improvisada",
+      "Plástico"
+    ],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 5
+      },
+      {
+        "modifier": "reflection",
+        "value": 2
+      }
+    ],
+    "peakRequirement": 10,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [
+      {
+        "text": "Ao entrar numa zona Urbana ou Industrial: +4 de Defesa enquanto estiver nela",
+        "trigger": {
+          "kind": "onEnterZoneFilter",
+          "zoneTypes": [
+            "urban",
+            "industrial"
+          ],
+          "excludeZoneTypes": [],
+          "locations": [],
+          "excludeLocations": []
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "defense",
+                "amount": 4
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileInThisZone"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 5,
+      "materials": [
+        {
+          "cardId": "123-123-123.sucata-plastica",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": null,
+    "priceMultiplier": 0.85,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.coroa-de-ossos-do-abismo",
+    "artAssetId": null,
+    "name": "Coroa de Ossos do Abismo",
+    "flavorText": "Forjada com as costelas de um antigo arauto esquecido nas profundezas.",
+    "rarity": "epic",
+    "slot": "head",
+    "tags": [
+      "Coroa",
+      "Ritualística",
+      "Osso"
+    ],
+    "modifiers": [
+      {
+        "modifier": "reflection",
+        "value": 21
+      },
+      {
+        "modifier": "defense",
+        "value": 10
+      }
+    ],
+    "peakRequirement": 50,
+    "classRestriction": [
+      "warlock",
+      "cleric"
+    ],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Olhar Sepultural",
+        "text": "Ataca um oponente. O alvo perde Defesa.",
+        "id": "olhar-sepultural",
+        "form": "targeted",
+        "element": "dark",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 25
+          }
+        ],
+        "power": 45,
+        "effects": [
+          {
+            "text": "O alvo recebe −6 de Defesa por 2 ciclos de combate",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "enemyModifierFlat",
+                "changes": [
+                  {
+                    "modifier": "defense",
+                    "amount": -6
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forCombatCycles",
+              "cycles": 2
+            },
+            "mark": "debuff"
+          }
+        ],
+        "cooldown": 2,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "opponent",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Ao derrotar um inimigo: recupera 10 de Vigor",
+        "trigger": {
+          "kind": "onEnemyDefeated",
+          "count": 1,
+          "distinct": false
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "restoreVigor",
+            "amount": 10
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
+        "mark": null
+      }
+    ],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.osso-antigo",
+          "quantity": 2
+        },
+        {
+          "cardId": "123-123-123.essencia-sombria",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 4
+        },
+        {
+          "kind": "effect",
+          "minRefinement": 4
+        }
+      ]
+    },
+    "priceMultiplier": 1.4,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.cortina-de-banheiro-do-arquimago",
+    "artAssetId": null,
+    "name": "Cortina de Banheiro do Arquimago",
+    "flavorText": "Repele água, ácido e olhares curiosos.",
+    "rarity": "uncommon",
+    "slot": "cape",
+    "tags": [
+      "Capa",
+      "Impermeável",
+      "Doméstica"
+    ],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 8
+      },
+      {
+        "modifier": "evasion",
+        "value": 6
+      }
+    ],
+    "peakRequirement": 16,
+    "classRestriction": [
+      "mage",
+      "sorcerer",
+      "alchemist"
+    ],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [
+      {
+        "text": "Resistência a Água",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "elementResistance",
+            "element": "water"
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      },
+      {
+        "text": "Resistência a Tóxico",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "elementResistance",
+            "element": "toxic"
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 6,
+      "materials": [
+        {
+          "cardId": "123-123-123.argola-de-plastico",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.lona-encerada",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 0.9,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.cota-de-malha-enferrujada",
+    "artAssetId": null,
+    "name": "Cota de Malha Enferrujada",
+    "flavorText": "Range a cada passo, mas ainda segura uma flecha.",
+    "rarity": "uncommon",
+    "slot": "torso",
+    "tags": [
+      "Armadura",
+      "Média",
+      "Metal"
+    ],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 10
+      },
+      {
+        "modifier": "reflection",
+        "value": 4
+      }
+    ],
+    "peakRequirement": 20,
+    "classRestriction": [
+      "warrior",
+      "ranger",
+      "cleric"
+    ],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [
+      {
+        "text": "−5% de Esquiva",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierPercent",
+            "changes": [
+              {
+                "modifier": "evasion",
+                "percent": -5
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "debuff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 8,
+      "materials": [
+        {
+          "cardId": "123-123-123.minerio-de-ferro",
+          "quantity": 2
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.coturnos-do-passo-espectral",
+    "artAssetId": null,
+    "name": "Coturnos do Passo Espectral",
+    "flavorText": "Deixam pegadas que desaparecem antes mesmo de tocar o chão.",
+    "rarity": "epic",
+    "slot": "feet",
+    "tags": [
+      "Bota",
+      "Leve",
+      "Etérea"
+    ],
+    "modifiers": [
+      {
+        "modifier": "evasion",
+        "value": 22
+      },
+      {
+        "modifier": "celerity",
+        "value": 14
+      }
+    ],
+    "peakRequirement": 52,
+    "classRestriction": [
+      "rogue",
+      "monk",
+      "warlock"
+    ],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Desvanecer",
+        "text": "O usuário se torna quase intangível.",
+        "id": "desvanecer",
+        "form": "targeted",
+        "element": "spiritual",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 25
+          }
+        ],
+        "power": null,
+        "effects": [
+          {
+            "text": "+20 de Esquiva por 1 ciclo de combate",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "evasion",
+                    "amount": 20
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forCombatCycles",
+              "cycles": 1
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 3,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.couro-sombrio",
+          "quantity": 2
+        },
+        {
+          "cardId": "123-123-123.ectoplasma",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1.4,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.couraca-de-escamas-de-dragao",
+    "artAssetId": null,
+    "name": "Couraça de Escamas de Dragão",
+    "flavorText": "Mesmo após séculos fria, cada escama ainda irradia o calor da forja primordial.",
+    "rarity": "epic",
+    "slot": "torso",
+    "tags": [
+      "Armadura",
+      "Pesada",
+      "Escama"
+    ],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 24
+      },
+      {
+        "modifier": "reflection",
+        "value": 11
+      }
+    ],
+    "peakRequirement": 55,
+    "classRestriction": [
+      "warrior"
+    ],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Escamas Ardentes",
+        "text": "Enquanto equipado, as escamas repelem fogo e golpes.",
+        "id": "escamas-ardentes",
+        "form": "passive",
+        "element": "fire",
+        "cost": [],
+        "power": null,
+        "effects": [
+          {
+            "text": "Resistência a Fogo",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "elementResistance",
+                "element": "fire"
+              }
+            ],
+            "duration": {
+              "kind": "infinite"
+            },
+            "mark": "buff"
+          },
+          {
+            "text": "+8 de Reflexão",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "reflection",
+                    "amount": 8
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "infinite"
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 0,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "−10% de Celeridade",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierPercent",
+            "changes": [
+              {
+                "modifier": "celerity",
+                "percent": -10
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "debuff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.escama-draconica",
+          "quantity": 2
+        },
+        {
+          "cardId": "123-123-123.barra-de-aco",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 3
+        },
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1.45,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.coxotes-de-malha-de-mithril",
+    "artAssetId": null,
+    "name": "Coxotes de Malha de Mithril",
+    "flavorText": "Leves como seda, teimosos como uma montanha.",
+    "rarity": "rare",
+    "slot": "legs",
+    "tags": [
+      "Calça",
+      "Leve",
+      "Metal"
+    ],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 14
+      },
+      {
+        "modifier": "celerity",
+        "value": 8
+      }
+    ],
+    "peakRequirement": 32,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.lingote-de-mithril",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 2
+        }
+      ]
+    },
+    "priceMultiplier": 1.3,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.desentupidor-de-pia-sagrado",
+    "artAssetId": null,
+    "name": "Desentupidor de Pia Sagrado",
+    "flavorText": "Purifica até as masmorras mais entupidas pelo mal.",
+    "rarity": "common",
+    "slot": "weapon",
+    "tags": [
+      "Clava",
+      "Improvisada",
+      "Borracha"
+    ],
+    "modifiers": [
+      {
+        "modifier": "attack",
+        "value": 6
+      },
+      {
+        "modifier": "piercing",
+        "value": 3
+      }
+    ],
+    "peakRequirement": 10,
+    "classRestriction": [
+      "cleric",
+      "warrior"
+    ],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [
+      {
+        "text": "Ao enfrentar uma Aberração ou um Elemental: +5 de Ataque até o fim do combate",
+        "trigger": {
+          "kind": "onEngageEnemyType",
+          "enemyTypes": [
+            "aberration",
+            "elemental"
+          ]
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "attack",
+                "amount": 5
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "untilNextCombatEnd"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 6,
+      "materials": [
+        {
+          "cardId": "123-123-123.cabo-de-vassoura",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.ventosa",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": null,
+    "priceMultiplier": 0.85,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.diadema-do-sol-poente",
+    "artAssetId": null,
+    "name": "Diadema do Sol Poente",
+    "flavorText": "Guarda o último raio dourado antes que a noite caia sobre o templo.",
+    "rarity": "epic",
+    "slot": "head",
+    "tags": [
+      "Diadema",
+      "Sagrada",
+      "Ouro"
+    ],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 19
+      },
+      {
+        "modifier": "reflection",
+        "value": 11
+      }
+    ],
+    "peakRequirement": 48,
+    "classRestriction": [
+      "cleric",
+      "bard"
+    ],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Aura Solar",
+        "text": "Uma aura dourada protege o usuário.",
+        "id": "aura-solar",
+        "form": "continuous",
+        "element": "celestial",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 25
+          }
+        ],
+        "power": null,
+        "effects": [
+          {
+            "text": "+6 de Defesa por 3 turnos de combate",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "defense",
+                    "amount": 6
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forOwnCombatTurns",
+              "turns": 3
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 3,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": {
+          "kind": "forOwnCombatTurns",
+          "turns": 3
+        },
+        "channel": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Habilidades de Celestial custam 10% menos Vigor",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "elementVigorCostModifier",
+            "element": "celestial",
+            "percent": -10
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.lingote-de-ouro",
+          "quantity": 2
+        },
+        {
+          "cardId": "123-123-123.lagrima-solar",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 4
+        },
+        {
+          "kind": "effect",
+          "minRefinement": 4
+        }
+      ]
+    },
+    "priceMultiplier": 1.4,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.egide-espelhada-de-cristal",
+    "artAssetId": null,
+    "name": "Égide Espelhada de Cristal",
+    "flavorText": "Reflete não apenas golpes, mas a própria malícia do atacante.",
+    "rarity": "epic",
+    "slot": "shield",
+    "tags": [
+      "Escudo médio",
+      "Mágica",
+      "Cristal"
+    ],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 22
+      },
+      {
+        "modifier": "reflection",
+        "value": 18
+      }
+    ],
+    "peakRequirement": 56,
+    "classRestriction": [
+      "cleric",
+      "mage",
+      "artificer"
+    ],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Refletir Feitiço",
+        "text": "O escudo devolve parte do próximo golpe.",
+        "id": "refletir-feitico",
+        "form": "targeted",
+        "element": "arcane",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 26
+          }
+        ],
+        "power": null,
+        "effects": [
+          {
+            "text": "+20 de Reflexão por 1 ciclo de combate",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "reflection",
+                    "amount": 20
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forCombatCycles",
+              "cycles": 1
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 2,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "+10 de Reflexão",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "reflection",
+                "amount": 10
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.cristal-puro",
+          "quantity": 2
+        },
+        {
+          "cardId": "123-123-123.lingote-de-prata",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 3
+        },
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1.4,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.elmo-de-ferro-rebitado",
+    "artAssetId": null,
+    "name": "Elmo de Ferro Rebitado",
+    "flavorText": "Cada rebite foi martelado por um aprendiz diferente.",
+    "rarity": "uncommon",
+    "slot": "head",
+    "tags": [
+      "Elmo",
+      "Pesada",
+      "Metal"
+    ],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 8
+      }
+    ],
+    "peakRequirement": 18,
+    "classRestriction": [
+      "warrior",
+      "cleric"
+    ],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [
+      {
+        "text": "−5% de Celeridade",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierPercent",
+            "changes": [
+              {
+                "modifier": "celerity",
+                "percent": -5
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "debuff"
+      },
+      {
+        "text": "+3 de Defesa",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "defense",
+                "amount": 3
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 7,
+      "materials": [
+        {
+          "cardId": "123-123-123.minerio-de-ferro",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.escudo-de-molas-da-estalagem",
+    "name": "Escudo de Molas da Estalagem",
+    "flavorText": "O colchão cuspiu o hóspede. O escudo ficou com a parte que quicava.",
+    "rarity": "rare",
+    "slot": "shield",
+    "tags": [
+      "Escudo",
+      "Leve"
+    ],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 16
+      },
+      {
+        "modifier": "reflection",
+        "value": 7
+      }
+    ],
+    "peakRequirement": 34,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [],
+    "refinement": {
+      "maxLevel": 8,
+      "materials": [
+        {
+          "cardId": "123-123-123.mola-de-aco",
+          "quantity": 2
+        },
+        {
+          "cardId": "123-123-123.couro-curtido",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1.2,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.escudo-redondo-de-pinho-e-ferro",
+    "artAssetId": null,
+    "name": "Escudo Redondo de Pinho e Ferro",
+    "flavorText": "Pinho para aguentar, ferro para não rachar.",
+    "rarity": "uncommon",
+    "slot": "shield",
+    "tags": [
+      "Escudo médio",
+      "Madeira",
+      "Metal"
+    ],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 9
+      },
+      {
+        "modifier": "reflection",
+        "value": 3
+      }
+    ],
+    "peakRequirement": 18,
+    "classRestriction": [
+      "warrior",
+      "cleric",
+      "ranger"
+    ],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [],
+    "refinement": {
+      "maxLevel": 7,
+      "materials": [
+        {
+          "cardId": "123-123-123.tabua-de-pinho",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.minerio-de-ferro",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.escudo-torre-da-muralha",
+    "artAssetId": null,
+    "name": "Escudo-Torre da Muralha",
+    "flavorText": "Arrancado da muralha, e a muralha nunca reclamou.",
+    "rarity": "rare",
+    "slot": "shield",
+    "tags": [
+      "Escudo pesado",
+      "Pesada",
+      "Metal"
+    ],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 16
+      },
+      {
+        "modifier": "reflection",
+        "value": 7
+      }
+    ],
+    "peakRequirement": 32,
+    "classRestriction": [
+      "warrior",
+      "cleric"
+    ],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Postura Inabalável",
+        "text": "O usuário finca o escudo no chão.",
+        "id": "postura-inabalavel",
+        "form": "continuous",
+        "element": "earth",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 22
+          }
+        ],
+        "power": null,
+        "effects": [
+          {
+            "text": "+15 de Defesa por 2 turnos de combate",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "defense",
+                    "amount": 15
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forOwnCombatTurns",
+              "turns": 2
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 3,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": {
+          "kind": "forOwnCombatTurns",
+          "turns": 2
+        },
+        "channel": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "−10% de Celeridade",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierPercent",
+            "changes": [
+              {
+                "modifier": "celerity",
+                "percent": -10
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "debuff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.barra-de-aco",
+          "quantity": 2
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1.2,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.espada-de-papelao-do-heroi-imaginario",
+    "artAssetId": null,
+    "name": "Espada de Papelão do Herói Imaginário",
+    "flavorText": "Nas mãos de quem realmente acredita, corta mais fundo que aço valiriano.",
+    "rarity": "legendary",
+    "slot": "weapon",
+    "tags": [
+      "Espada",
+      "Ilusória",
+      "Psíquico"
+    ],
+    "modifiers": [
+      {
+        "modifier": "attack",
+        "value": 32
+      },
+      {
+        "modifier": "accuracy",
+        "value": 20
+      },
+      {
+        "modifier": "piercing",
+        "value": 15
+      }
+    ],
+    "peakRequirement": 85,
+    "classRestriction": [
+      "bard",
+      "sorcerer",
+      "warrior"
+    ],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Golpe de Pura Imaginação",
+        "text": "Ataca um oponente.",
+        "id": "golpe-de-pura-imaginacao",
+        "form": "targeted",
+        "element": "psychic",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 38
+          }
+        ],
+        "power": 80,
+        "effects": [],
+        "cooldown": 2,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "opponent",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Habilidades de Psíquico custam 25% menos Vigor",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "elementVigorCostModifier",
+            "element": "psychic",
+            "percent": -25
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      },
+      {
+        "text": "Com a mão vazia: Ataque cai para 0",
+        "trigger": {
+          "kind": "whileHandCount",
+          "count": 0,
+          "op": "eq"
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "zeroModifiers",
+            "modifiers": [
+              "attack"
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "debuff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.fita-adesiva-magica",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.caixa-de-papelao-astral",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 1
+        },
+        {
+          "kind": "effect",
+          "minRefinement": 1
+        }
+      ]
+    },
+    "priceMultiplier": 1.5,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.frigideira-de-ferro-fundido-da-vovo",
+    "artAssetId": null,
+    "name": "Frigideira de Ferro Fundido da Vovó",
+    "flavorText": "O segredo do tempero é o mesmo de sua letalidade: ferro puro e décadas de uso.",
+    "rarity": "common",
+    "slot": "weapon",
+    "tags": [
+      "Clava",
+      "Pesada",
+      "Utensílio"
+    ],
+    "modifiers": [
+      {
+        "modifier": "attack",
+        "value": 8
+      },
+      {
+        "modifier": "reflection",
+        "value": 3
+      }
+    ],
+    "peakRequirement": 10,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "CLANG! Ensurdecedor",
+        "text": "Ataca um oponente. O alvo perde Precisão.",
+        "id": "clang-ensurdecedor",
+        "form": "targeted",
+        "element": "sonic",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 12
+          }
+        ],
+        "power": 22,
+        "effects": [
+          {
+            "text": "O alvo recebe −4 de Precisão por 1 ciclo de combate",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "enemyModifierFlat",
+                "changes": [
+                  {
+                    "modifier": "accuracy",
+                    "amount": -4
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forCombatCycles",
+              "cycles": 1
+            },
+            "mark": "debuff"
+          }
+        ],
+        "cooldown": 1,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "opponent",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [],
+    "refinement": {
+      "maxLevel": 7,
+      "materials": [
+        {
+          "cardId": "123-123-123.lingote-de-ferro",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.banha-curada",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 0.95,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.galochas-de-sapo-coaxante",
+    "artAssetId": null,
+    "name": "Galochas de Sapo Coaxante",
+    "flavorText": "Coaxam a cada passo. Os sapos do pântano respondem.",
+    "rarity": "uncommon",
+    "slot": "feet",
+    "tags": [
+      "Bota",
+      "Anfíbia",
+      "Borracha"
+    ],
+    "modifiers": [
+      {
+        "modifier": "evasion",
+        "value": 8
+      },
+      {
+        "modifier": "celerity",
+        "value": 5
+      }
+    ],
+    "peakRequirement": 20,
+    "classRestriction": [
+      "druid",
+      "ranger",
+      "alchemist"
+    ],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [
+      {
+        "text": "Ao entrar numa zona Pantanosa: +6 de Esquiva enquanto estiver nela",
+        "trigger": {
+          "kind": "onEnterZoneFilter",
+          "zoneTypes": [
+            "swamp"
+          ],
+          "excludeZoneTypes": [],
+          "locations": [],
+          "excludeLocations": []
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "evasion",
+                "amount": 6
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileInThisZone"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 7,
+      "materials": [
+        {
+          "cardId": "123-123-123.borracha-verde",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.grevas-de-bronze-antigo",
+    "artAssetId": null,
+    "name": "Grevas de Bronze Antigo",
+    "flavorText": "O bronze ficou verde; a firmeza, não.",
+    "rarity": "uncommon",
+    "slot": "legs",
+    "tags": [
+      "Greva",
+      "Pesada",
+      "Metal"
+    ],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 9
+      },
+      {
+        "modifier": "piercing",
+        "value": 3
+      }
+    ],
+    "peakRequirement": 22,
+    "classRestriction": [
+      "warrior",
+      "cleric",
+      "monk"
+    ],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [
+      {
+        "text": "Ao entrar numa zona Montanhosa: +4 de Defesa enquanto estiver nela",
+        "trigger": {
+          "kind": "onEnterZoneFilter",
+          "zoneTypes": [
+            "mountainous"
+          ],
+          "excludeZoneTypes": [],
+          "locations": [],
+          "excludeLocations": []
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "defense",
+                "amount": 4
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileInThisZone"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 8,
+      "materials": [
+        {
+          "cardId": "123-123-123.lingote-de-bronze",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1.05,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.grimorio-acorrentado-do-vazio",
+    "artAssetId": null,
+    "name": "Grimório Acorrentado do Vazio",
+    "flavorText": "As correntes não servem para proteger o livro, mas para impedir que o que está dentro escape.",
+    "rarity": "rare",
+    "slot": "weapon",
+    "tags": [
+      "Tomo",
+      "Foco mágico",
+      "Obscuro"
+    ],
+    "modifiers": [
+      {
+        "modifier": "accuracy",
+        "value": 15
+      },
+      {
+        "modifier": "piercing",
+        "value": 9
+      }
+    ],
+    "peakRequirement": 34,
+    "classRestriction": [
+      "mage",
+      "warlock"
+    ],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Sifão Abissal",
+        "text": "Ataca um oponente. O usuário recupera vida.",
+        "id": "sifao-abissal",
+        "form": "targeted",
+        "element": "dark",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 20
+          }
+        ],
+        "power": 38,
+        "effects": [
+          {
+            "text": "Recupera 8 de vida",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "heal",
+                "amount": 8
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        ],
+        "cooldown": 2,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "opponent",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.pergaminho-antigo",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.essencia-sombria",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 2
+        }
+      ]
+    },
+    "priceMultiplier": 1.3,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.lamina-solar-do-juizo",
+    "artAssetId": null,
+    "name": "Lâmina Solar do Juízo",
+    "flavorText": "Sua lâmina cega os ímpios com a luz implacável do meio-dia.",
+    "rarity": "legendary",
+    "slot": "weapon",
+    "tags": [
+      "Espada",
+      "Rúnica",
+      "Celestial"
+    ],
+    "modifiers": [
+      {
+        "modifier": "attack",
+        "value": 30
+      },
+      {
+        "modifier": "accuracy",
+        "value": 18
+      },
+      {
+        "modifier": "piercing",
+        "value": 12
+      }
+    ],
+    "peakRequirement": 85,
+    "classRestriction": [
+      "warrior",
+      "cleric"
+    ],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Veredito Celestial",
+        "text": "Ataca um oponente.",
+        "id": "veredito-celestial",
+        "form": "targeted",
+        "element": "celestial",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 40
+          }
+        ],
+        "power": 75,
+        "effects": [],
+        "cooldown": 2,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "opponent",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Habilidades de Celestial custam 25% menos Vigor",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "elementVigorCostModifier",
+            "element": "celestial",
+            "percent": -25
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.barra-de-ouro-sacro",
+          "quantity": 2
+        },
+        {
+          "cardId": "123-123-123.lagrima-solar",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 1
+        },
+        {
+          "kind": "effect",
+          "minRefinement": 1
+        }
+      ]
+    },
+    "priceMultiplier": 1.5,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.lanca-de-freixo-de-milicia",
+    "artAssetId": null,
+    "name": "Lança de Freixo de Milícia",
+    "flavorText": "Toda vila tem uma. Poucas ainda têm quem a segure.",
+    "rarity": "common",
+    "slot": "weapon",
+    "tags": [
+      "Lança",
+      "Haste",
+      "Duas mãos"
+    ],
+    "modifiers": [
+      {
+        "modifier": "attack",
+        "value": 7
+      },
+      {
+        "modifier": "accuracy",
+        "value": 3
+      }
+    ],
+    "peakRequirement": 10,
+    "classRestriction": [],
+    "blocksShield": true,
+    "abilities": [],
+    "effects": [],
+    "refinement": {
+      "maxLevel": 5,
+      "materials": [
+        {
+          "cardId": "123-123-123.madeira-de-freixo",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.minerio-de-ferro",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": null,
+    "priceMultiplier": 0.9,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.manto-da-ultima-reverencia",
+    "name": "Manto da Última Reverência",
+    "flavorText": "Quando o rei se ergueu, o manto continuou ajoelhado.",
+    "rarity": "epic",
+    "slot": "torso",
+    "tags": [
+      "Manto",
+      "Leve"
+    ],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 20
+      },
+      {
+        "modifier": "evasion",
+        "value": 12
+      }
+    ],
+    "peakRequirement": 48,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [
+      {
+        "text": "+8 de Reflexão",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "reflection",
+                "amount": 8
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.tecido-astral",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.ectoplasma",
+          "quantity": 2
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 3
+        },
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1.35,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.manto-de-camuflagem-do-pantano",
+    "artAssetId": null,
+    "name": "Manto de Camuflagem do Pântano",
+    "flavorText": "Tecido com musgo vivo, que cresce quando ninguém olha.",
+    "rarity": "rare",
+    "slot": "cape",
+    "tags": [
+      "Capa",
+      "Leve",
+      "Furtiva"
+    ],
+    "modifiers": [
+      {
+        "modifier": "evasion",
+        "value": 14
+      },
+      {
+        "modifier": "accuracy",
+        "value": 6
+      }
+    ],
+    "peakRequirement": 30,
+    "classRestriction": [
+      "rogue",
+      "ranger",
+      "druid"
+    ],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Sumir na Névoa",
+        "text": "O usuário some na névoa do pântano.",
+        "id": "sumir-na-nevoa",
+        "form": "continuous",
+        "element": "organic",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 20
+          }
+        ],
+        "power": null,
+        "effects": [
+          {
+            "text": "+15 de Esquiva por 2 turnos de combate",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "evasion",
+                    "amount": 15
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forOwnCombatTurns",
+              "turns": 2
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 3,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": {
+          "kind": "forOwnCombatTurns",
+          "turns": 2
+        },
+        "channel": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Ao entrar numa zona Pantanosa: +5 de Esquiva enquanto estiver nela",
+        "trigger": {
+          "kind": "onEnterZoneFilter",
+          "zoneTypes": [
+            "swamp"
+          ],
+          "excludeZoneTypes": [],
+          "locations": [],
+          "excludeLocations": []
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "evasion",
+                "amount": 5
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileInThisZone"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 9,
+      "materials": [
+        {
+          "cardId": "123-123-123.musgo-brilhante",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.tecido-impermeavel",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1.2,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.manto-de-la-de-vigia",
+    "artAssetId": null,
+    "name": "Manto de Lã de Vigia",
+    "flavorText": "Esquenta a noite inteira, e o vigia também.",
+    "rarity": "common",
+    "slot": "cape",
+    "tags": [
+      "Capa",
+      "Pesada",
+      "Tecido"
+    ],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 5
+      }
+    ],
+    "peakRequirement": 10,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [
+      {
+        "text": "+2 de Defesa",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "defense",
+                "amount": 2
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 5,
+      "materials": [
+        {
+          "cardId": "123-123-123.rolo-de-la-grossa",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": null,
+    "priceMultiplier": 0.9,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.manto-estelar-do-arquimago",
+    "artAssetId": null,
+    "name": "Manto Estelar do Arquimago",
+    "flavorText": "Constelações inteiras parecem se mover lentamente na trama deste tecido.",
+    "rarity": "legendary",
+    "slot": "torso",
+    "tags": [
+      "Manto",
+      "Leve",
+      "Mágica"
+    ],
+    "modifiers": [
+      {
+        "modifier": "accuracy",
+        "value": 28
+      },
+      {
+        "modifier": "evasion",
+        "value": 16
+      },
+      {
+        "modifier": "defense",
+        "value": 12
+      }
+    ],
+    "peakRequirement": 75,
+    "classRestriction": [
+      "mage",
+      "sorcerer"
+    ],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Véu Cósmico",
+        "text": "Um véu de estrelas protege o usuário.",
+        "id": "veu-cosmico",
+        "form": "continuous",
+        "element": "cosmic",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 35
+          }
+        ],
+        "power": null,
+        "effects": [
+          {
+            "text": "+10 de Defesa por 3 turnos de combate",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "defense",
+                    "amount": 10
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forOwnCombatTurns",
+              "turns": 3
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 3,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": {
+          "kind": "forOwnCombatTurns",
+          "turns": 3
+        },
+        "channel": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Habilidades de Cósmico custam 20% menos Vigor",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "elementVigorCostModifier",
+            "element": "cosmic",
+            "percent": -20
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      },
+      {
+        "text": "Habilidades de Arcano custam 20% menos Vigor",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "elementVigorCostModifier",
+            "element": "arcane",
+            "percent": -20
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.tecido-astral",
+          "quantity": 2
+        },
+        {
+          "cardId": "123-123-123.fragmento-estelar",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 2
+        },
+        {
+          "kind": "effect",
+          "minRefinement": 2
+        }
+      ]
+    },
+    "priceMultiplier": 1.5,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.marreta-de-guerra-da-forja",
+    "artAssetId": null,
+    "name": "Marreta de Guerra da Forja",
+    "flavorText": "Feita originalmente para dobrar aço incandescente, serve igualmente bem contra armaduras.",
+    "rarity": "rare",
+    "slot": "weapon",
+    "tags": [
+      "Martelo",
+      "Pesada",
+      "Duas mãos"
+    ],
+    "modifiers": [
+      {
+        "modifier": "attack",
+        "value": 17
+      },
+      {
+        "modifier": "piercing",
+        "value": 9
+      }
+    ],
+    "peakRequirement": 35,
+    "classRestriction": [
+      "warrior",
+      "artificer"
+    ],
+    "blocksShield": true,
+    "abilities": [
+      {
+        "name": "Esmagar Armadura",
+        "text": "Ataca um oponente. O alvo perde Defesa.",
+        "id": "esmagar-armadura",
+        "form": "targeted",
+        "element": "earth",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 25
+          }
+        ],
+        "power": 45,
+        "effects": [
+          {
+            "text": "O alvo recebe −8 de Defesa até o fim do combate",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "enemyModifierFlat",
+                "changes": [
+                  {
+                    "modifier": "defense",
+                    "amount": -8
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "untilNextCombatEnd"
+            },
+            "mark": "debuff"
+          }
+        ],
+        "cooldown": 2,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "opponent",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "−10% de Celeridade",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierPercent",
+            "changes": [
+              {
+                "modifier": "celerity",
+                "percent": -10
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "debuff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.barra-de-aco",
+          "quantity": 2
+        },
+        {
+          "cardId": "123-123-123.carvao-mineral",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 3
+        },
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1.25,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.marreta-do-ponto-final",
+    "name": "Marreta do Ponto Final",
+    "flavorText": "A última batida encerrou o expediente e afundou o relógio na parede.",
+    "rarity": "epic",
+    "slot": "weapon",
+    "tags": [
+      "Martelo",
+      "Pesada",
+      "Duas mãos"
+    ],
+    "modifiers": [
+      {
+        "modifier": "attack",
+        "value": 24
+      },
+      {
+        "modifier": "piercing",
+        "value": 12
+      }
+    ],
+    "peakRequirement": 52,
+    "classRestriction": [
+      "warrior",
+      "artificer"
+    ],
+    "blocksShield": true,
+    "abilities": [
+      {
+        "name": "Bater o Ponto",
+        "text": "Desfere uma martelada contra um oponente.",
+        "id": "bater-o-ponto",
+        "form": "targeted",
+        "element": null,
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 30
+          }
+        ],
+        "power": 40,
+        "effects": [],
+        "cooldown": 2,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "opponent",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "−10% de Celeridade",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierPercent",
+            "changes": [
+              {
+                "modifier": "celerity",
+                "percent": -10
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "debuff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.barra-de-aco",
+          "quantity": 2
+        },
+        {
+          "cardId": "123-123-123.pistao-de-ferro",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 3
+        },
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1.35,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.mascara-funeraria-de-obsidiana",
+    "artAssetId": null,
+    "name": "Máscara Funerária de Obsidiana",
+    "flavorText": "Permite enxergar aquilo que os vivos preferem ignorar.",
+    "rarity": "rare",
+    "slot": "head",
+    "tags": [
+      "Máscara",
+      "Ritualística",
+      "Pedra"
+    ],
+    "modifiers": [
+      {
+        "modifier": "accuracy",
+        "value": 12
+      },
+      {
+        "modifier": "evasion",
+        "value": 7
+      }
+    ],
+    "peakRequirement": 30,
+    "classRestriction": [
+      "rogue",
+      "warlock"
+    ],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Visão do Véu",
+        "text": "Enquanto equipado, barateia habilidades de Espiritual e Obscuro.",
+        "id": "visao-do-veu",
+        "form": "passive",
+        "element": "spiritual",
+        "cost": [],
+        "power": null,
+        "effects": [
+          {
+            "text": "Habilidades de Espiritual custam 15% menos Vigor",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "elementVigorCostModifier",
+                "element": "spiritual",
+                "percent": -15
+              }
+            ],
+            "duration": {
+              "kind": "infinite"
+            },
+            "mark": "buff"
+          },
+          {
+            "text": "Habilidades de Obscuro custam 15% menos Vigor",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "elementVigorCostModifier",
+                "element": "dark",
+                "percent": -15
+              }
+            ],
+            "duration": {
+              "kind": "infinite"
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 0,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Ao derrotar um inimigo: compra 1 carta de atributo",
+        "trigger": {
+          "kind": "onEnemyDefeated",
+          "count": 1,
+          "distinct": false
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "drawCards",
+            "count": 1
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
+        "mark": null
+      }
+    ],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.fragmento-de-obsidiana",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.essencia-sombria",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1.25,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.montante-do-matador-de-titas",
+    "artAssetId": null,
+    "name": "Montante do Matador de Titãs",
+    "flavorText": "São necessários dois homens apenas para erguê-la do chão.",
+    "rarity": "epic",
+    "slot": "weapon",
+    "tags": [
+      "Espada",
+      "Pesada",
+      "Duas mãos"
+    ],
+    "modifiers": [
+      {
+        "modifier": "attack",
+        "value": 25
+      },
+      {
+        "modifier": "piercing",
+        "value": 12
+      }
+    ],
+    "peakRequirement": 55,
+    "classRestriction": [
+      "warrior"
+    ],
+    "blocksShield": true,
+    "abilities": [
+      {
+        "name": "Fenda Sísmica",
+        "text": "Atinge todos os oponentes com metade do dano.",
+        "id": "fenda-sismica",
+        "form": "area",
+        "element": "earth",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 30
+          }
+        ],
+        "power": 50,
+        "effects": [],
+        "cooldown": 3,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "allOpponents",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "−15% de Celeridade",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierPercent",
+            "changes": [
+              {
+                "modifier": "celerity",
+                "percent": -15
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "debuff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.barra-de-aco",
+          "quantity": 3
+        },
+        {
+          "cardId": "123-123-123.coracao-de-golem",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 3
+        },
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1.45,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.pantufas-de-coelho-assassino",
+    "artAssetId": null,
+    "name": "Pantufas de Coelho Assassino",
+    "flavorText": "Fofas por fora. Por dentro, só dentes.",
+    "rarity": "rare",
+    "slot": "feet",
+    "tags": [
+      "Pantufa",
+      "Leve",
+      "Felpuda"
+    ],
+    "modifiers": [
+      {
+        "modifier": "celerity",
+        "value": 15
+      },
+      {
+        "modifier": "piercing",
+        "value": 9
+      }
+    ],
+    "peakRequirement": 34,
+    "classRestriction": [
+      "rogue",
+      "monk",
+      "bard"
+    ],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Salto Dentuço",
+        "text": "Ataca um oponente.",
+        "id": "salto-dentuco",
+        "form": "targeted",
+        "element": "blood",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 20
+          }
+        ],
+        "power": 38,
+        "effects": [],
+        "cooldown": 2,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "opponent",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Aumenta o valor de fuga em 3",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "fleeTargetModifier",
+            "amount": 3
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 9,
+      "materials": [
+        {
+          "cardId": "123-123-123.algodao-macio",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.presa-afiada",
+          "quantity": 2
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1.25,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.perneiras-das-sombras-silenciosas",
+    "artAssetId": null,
+    "name": "Perneiras das Sombras Silenciosas",
+    "flavorText": "Costuradas com fios colhidos à meia-noite; não produzem som nem sobre folhas secas.",
+    "rarity": "rare",
+    "slot": "legs",
+    "tags": [
+      "Perneira",
+      "Leve",
+      "Furtiva"
+    ],
+    "modifiers": [
+      {
+        "modifier": "evasion",
+        "value": 15
+      },
+      {
+        "modifier": "celerity",
+        "value": 9
+      }
+    ],
+    "peakRequirement": 35,
+    "classRestriction": [
+      "rogue",
+      "ranger"
+    ],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Passo Espectral",
+        "text": "O usuário se funde às sombras.",
+        "id": "passo-espectral",
+        "form": "targeted",
+        "element": "dark",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 18
+          }
+        ],
+        "power": null,
+        "effects": [
+          {
+            "text": "+20 de Esquiva por 1 ciclo de combate",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "evasion",
+                    "amount": 20
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forCombatCycles",
+              "cycles": 1
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 2,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Aumenta o valor de fuga em 2",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "fleeTargetModifier",
+            "amount": 2
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.couro-sombrio",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.fio-de-seda",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1.3,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.porta-de-geladeira-blindada",
+    "artAssetId": null,
+    "name": "Porta de Geladeira Blindada",
+    "flavorText": "Ainda tem um ímã de frutas na frente.",
+    "rarity": "epic",
+    "slot": "shield",
+    "tags": [
+      "Escudo pesado",
+      "Pesada",
+      "Gélido"
+    ],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 24
+      },
+      {
+        "modifier": "reflection",
+        "value": 10
+      }
+    ],
+    "peakRequirement": 54,
+    "classRestriction": [
+      "warrior",
+      "artificer"
+    ],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Onda de Freezer",
+        "text": "Atinge todos os oponentes com metade do dano. O usuário ganha resistência a Gélido.",
+        "id": "onda-de-freezer",
+        "form": "area",
+        "element": "frost",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 25
+          }
+        ],
+        "power": 30,
+        "effects": [
+          {
+            "text": "Resistência a Gélido por 2 ciclos de combate",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "elementResistance",
+                "element": "frost"
+              }
+            ],
+            "duration": {
+              "kind": "forCombatCycles",
+              "cycles": 2
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 3,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "allOpponents",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "−15% de Celeridade",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierPercent",
+            "changes": [
+              {
+                "modifier": "celerity",
+                "percent": -15
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "debuff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.chapa-esmaltada",
+          "quantity": 2
+        },
+        {
+          "cardId": "123-123-123.nucleo-criogenico",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 3
+        },
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1.4,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.sabatons-do-colosso-de-ferro",
+    "artAssetId": null,
+    "name": "Sabatons do Colosso de Ferro",
+    "flavorText": "Cada passo faz tremer as pedras sob os pés do portador.",
+    "rarity": "epic",
+    "slot": "feet",
+    "tags": [
+      "Sabaton",
+      "Pesada",
+      "Metal"
+    ],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 20
+      },
+      {
+        "modifier": "reflection",
+        "value": 10
+      }
+    ],
+    "peakRequirement": 48,
+    "classRestriction": [
+      "warrior",
+      "cleric"
+    ],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Pisada Sísmica",
+        "text": "Atinge todos os oponentes com metade do dano. Os alvos perdem Celeridade.",
+        "id": "pisada-sismica",
+        "form": "area",
+        "element": "earth",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 28
+          }
+        ],
+        "power": 25,
+        "effects": [
+          {
+            "text": "O alvo recebe −5 de Celeridade por 1 ciclo de combate",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "enemyModifierFlat",
+                "changes": [
+                  {
+                    "modifier": "celerity",
+                    "amount": -5
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forCombatCycles",
+              "cycles": 1
+            },
+            "mark": "debuff"
+          }
+        ],
+        "cooldown": 3,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "allOpponents",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "−10% de Celeridade",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierPercent",
+            "changes": [
+              {
+                "modifier": "celerity",
+                "percent": -10
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "debuff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.barra-de-aco",
+          "quantity": 2
+        },
+        {
+          "cardId": "123-123-123.nucleo-de-terra",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 4
+        },
+        {
+          "kind": "effect",
+          "minRefinement": 4
+        }
+      ]
+    },
+    "priceMultiplier": 1.35,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.sandalias-do-vento-ligeiro",
+    "artAssetId": null,
+    "name": "Sandálias do Vento Ligeiro",
+    "flavorText": "Dizem que o vento sopra sempre a favor de quem calça estas asas.",
+    "rarity": "rare",
+    "slot": "feet",
+    "tags": [
+      "Sandália",
+      "Leve",
+      "Encantada"
+    ],
+    "modifiers": [
+      {
+        "modifier": "celerity",
+        "value": 16
+      },
+      {
+        "modifier": "evasion",
+        "value": 8
+      }
+    ],
+    "peakRequirement": 34,
+    "classRestriction": [
+      "monk",
+      "ranger",
+      "bard"
+    ],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Impulso Aéreo",
+        "text": "Enquanto equipado, o usuário se move mais longe.",
+        "id": "impulso-aereo",
+        "form": "passive",
+        "element": "air",
+        "cost": [],
+        "power": null,
+        "effects": [
+          {
+            "text": "+1 zona por movimento",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "moveDistanceBonus",
+                "zones": 1
+              }
+            ],
+            "duration": {
+              "kind": "infinite"
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 0,
+        "timing": "both",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Habilidades de Ar custam 10% menos Vigor",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "elementVigorCostModifier",
+            "element": "air",
+            "percent": -10
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.pena-de-grifo",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.couro-fino",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1.25,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.smoking-de-pinguim-aristocrata",
+    "artAssetId": null,
+    "name": "Smoking de Pinguim Aristocrata",
+    "flavorText": "Elegância impecável mesmo nas temperaturas mais congelantes.",
+    "rarity": "legendary",
+    "slot": "torso",
+    "tags": [
+      "Traje",
+      "Social",
+      "Gélido"
+    ],
+    "modifiers": [
+      {
+        "modifier": "evasion",
+        "value": 26
+      },
+      {
+        "modifier": "accuracy",
+        "value": 15
+      },
+      {
+        "modifier": "celerity",
+        "value": 12
+      }
+    ],
+    "peakRequirement": 70,
+    "classRestriction": [
+      "bard",
+      "rogue",
+      "sorcerer"
+    ],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Etiqueta Glacial",
+        "text": "Atinge todos os oponentes com metade do dano. Os alvos perdem Celeridade.",
+        "id": "etiqueta-glacial",
+        "form": "area",
+        "element": "frost",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 30
+          }
+        ],
+        "power": 40,
+        "effects": [
+          {
+            "text": "O alvo recebe −8 de Celeridade por 2 ciclos de combate",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "enemyModifierFlat",
+                "changes": [
+                  {
+                    "modifier": "celerity",
+                    "amount": -8
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forCombatCycles",
+              "cycles": 2
+            },
+            "mark": "debuff"
+          }
+        ],
+        "cooldown": 3,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "allOpponents",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Resistência a Gélido",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "elementResistance",
+            "element": "frost"
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      },
+      {
+        "text": "Habilidades de Gélido custam 15% menos Vigor",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "elementVigorCostModifier",
+            "element": "frost",
+            "percent": -15
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.seda-polar",
+          "quantity": 2
+        },
+        {
+          "cardId": "123-123-123.abotoadura-de-safira",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 2
+        },
+        {
+          "kind": "effect",
+          "minRefinement": 2
+        }
+      ]
+    },
+    "priceMultiplier": 1.5,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.sudario-de-cinzas-vulcanicas",
+    "artAssetId": null,
+    "name": "Sudário de Cinzas Vulcânicas",
+    "flavorText": "Tecido com a fuligem de erupções antigas, repele o fogo como um velho conhecido.",
+    "rarity": "epic",
+    "slot": "cape",
+    "tags": [
+      "Capa",
+      "Ritualística",
+      "Tecido"
+    ],
+    "modifiers": [
+      {
+        "modifier": "reflection",
+        "value": 20
+      },
+      {
+        "modifier": "defense",
+        "value": 12
+      }
+    ],
+    "peakRequirement": 50,
+    "classRestriction": [
+      "sorcerer",
+      "warlock",
+      "mage"
+    ],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Mortalha Ígnea",
+        "text": "Enquanto equipado, protege do fogo e barateia habilidades de Fogo.",
+        "id": "mortalha-ignea",
+        "form": "passive",
+        "element": "fire",
+        "cost": [],
+        "power": null,
+        "effects": [
+          {
+            "text": "Resistência a Fogo",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "elementResistance",
+                "element": "fire"
+              }
+            ],
+            "duration": {
+              "kind": "infinite"
+            },
+            "mark": "buff"
+          },
+          {
+            "text": "Habilidades de Fogo custam 15% menos Vigor",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "elementVigorCostModifier",
+                "element": "fire",
+                "percent": -15
+              }
+            ],
+            "duration": {
+              "kind": "infinite"
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 0,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.tecido-ignifugo",
+          "quantity": 2
+        },
+        {
+          "cardId": "123-123-123.nucleo-de-magma",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 3
+        },
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1.4,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.teclado-mecanico-barulhento-do-bardo",
+    "artAssetId": null,
+    "name": "Teclado Mecânico Barulhento do Bardo",
+    "flavorText": "Cada tecla é um insulto aos ouvidos inimigos.",
+    "rarity": "rare",
+    "slot": "weapon",
+    "tags": [
+      "Instrumento",
+      "Mecânica",
+      "Sônico"
+    ],
+    "modifiers": [
+      {
+        "modifier": "accuracy",
+        "value": 14
+      },
+      {
+        "modifier": "attack",
+        "value": 8
+      }
+    ],
+    "peakRequirement": 34,
+    "classRestriction": [
+      "bard",
+      "artificer"
+    ],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Rajada de Switches Azuis",
+        "text": "Atinge todos os oponentes com metade do dano. Os alvos perdem Precisão.",
+        "id": "rajada-de-switches-azuis",
+        "form": "area",
+        "element": "sonic",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 20
+          }
+        ],
+        "power": 36,
+        "effects": [
+          {
+            "text": "O alvo recebe −4 de Precisão por 1 ciclo de combate",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "enemyModifierFlat",
+                "changes": [
+                  {
+                    "modifier": "accuracy",
+                    "amount": -4
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forCombatCycles",
+              "cycles": 1
+            },
+            "mark": "debuff"
+          }
+        ],
+        "cooldown": 2,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "allOpponents",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.placa-de-circuito",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.mola-de-aco",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1.25,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.tiara-de-cristal-arcano",
+    "artAssetId": null,
+    "name": "Tiara de Cristal Arcano",
+    "flavorText": "O cristal vibra em sintonia com os sussurros do plano astral.",
+    "rarity": "rare",
+    "slot": "head",
+    "tags": [
+      "Tiara",
+      "Mágica",
+      "Cristal"
+    ],
+    "modifiers": [
+      {
+        "modifier": "accuracy",
+        "value": 13
+      },
+      {
+        "modifier": "evasion",
+        "value": 6
+      }
+    ],
+    "peakRequirement": 32,
+    "classRestriction": [
+      "mage",
+      "sorcerer",
+      "warlock"
+    ],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Foco Arcano",
+        "text": "Enquanto equipado, barateia habilidades de Arcano.",
+        "id": "foco-arcano",
+        "form": "passive",
+        "element": "arcane",
+        "cost": [],
+        "power": null,
+        "effects": [
+          {
+            "text": "Habilidades de Arcano custam 15% menos Vigor",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "elementVigorCostModifier",
+                "element": "arcane",
+                "percent": -15
+              }
+            ],
+            "duration": {
+              "kind": "infinite"
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 0,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.gema-bruta",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.po-arcano",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 2
+        }
+      ]
+    },
+    "priceMultiplier": 1.25,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.toalha-de-mesa-de-cantina-quadriculada",
+    "artAssetId": null,
+    "name": "Toalha de Mesa de Cantina Quadriculada",
+    "flavorText": "Ainda tem a mancha do molho de domingo.",
+    "rarity": "common",
+    "slot": "cape",
+    "tags": [
+      "Capa",
+      "Doméstica",
+      "Tecido"
+    ],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 4
+      },
+      {
+        "modifier": "evasion",
+        "value": 3
+      }
+    ],
+    "peakRequirement": 10,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [
+      {
+        "text": "Ao usar um item: recupera 3 de vida",
+        "trigger": {
+          "kind": "onResourceEffectActivated",
+          "source": "inventory",
+          "count": 1,
+          "distinct": false
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "heal",
+            "amount": 3
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
+        "mark": null
+      }
+    ],
+    "refinement": {
+      "maxLevel": 5,
+      "materials": [
+        {
+          "cardId": "123-123-123.retalho-de-algodao",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": null,
+    "priceMultiplier": 0.9,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.tunica-de-linho-rustico",
+    "artAssetId": null,
+    "name": "Túnica de Linho Rústico",
+    "flavorText": "Tecida em casa, remendada na estrada.",
+    "rarity": "common",
+    "slot": "torso",
+    "tags": [
+      "Túnica",
+      "Leve",
+      "Tecido"
+    ],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 5
+      },
+      {
+        "modifier": "evasion",
+        "value": 3
+      }
+    ],
+    "peakRequirement": 10,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [],
+    "refinement": {
+      "maxLevel": 5,
+      "materials": [
+        {
+          "cardId": "123-123-123.rolo-de-linho",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": null,
+    "priceMultiplier": 0.85,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.vassoura-voadora-com-motor-de-popa",
+    "artAssetId": null,
+    "name": "Vassoura Voadora com Motor de Popa",
+    "flavorText": "Faz mais barulho que um dragão e voa quase tão bem.",
+    "rarity": "epic",
+    "slot": "weapon",
+    "tags": [
+      "Haste",
+      "Duas mãos",
+      "Mecânica"
+    ],
+    "modifiers": [
+      {
+        "modifier": "attack",
+        "value": 22
+      },
+      {
+        "modifier": "celerity",
+        "value": 16
+      }
+    ],
+    "peakRequirement": 50,
+    "classRestriction": [
+      "warlock",
+      "artificer",
+      "mage"
+    ],
+    "blocksShield": true,
+    "abilities": [
+      {
+        "name": "Varredura Turbinada",
+        "text": "Atinge todos os oponentes com metade do dano.",
+        "id": "varredura-turbinada",
+        "form": "area",
+        "element": "air",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 30
+          }
+        ],
+        "power": 40,
+        "effects": [],
+        "cooldown": 2,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "allOpponents",
+        "duration": null,
+        "channel": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Habilidades de Ar custam 15% menos Vigor",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "elementVigorCostModifier",
+            "element": "air",
+            "percent": -15
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 10,
+      "materials": [
+        {
+          "cardId": "123-123-123.palha-encantada",
+          "quantity": 2
+        },
+        {
+          "cardId": "123-123-123.pistao-de-ferro",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 3
+        },
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1.35,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.vestes-do-eremita-da-montanha",
+    "artAssetId": null,
+    "name": "Vestes do Eremita da Montanha",
+    "flavorText": "O eremita desceu a montanha só para buscá-las de volta.",
+    "rarity": "uncommon",
+    "slot": "torso",
+    "tags": [
+      "Veste",
+      "Leve",
+      "Tecido"
+    ],
+    "modifiers": [
+      {
+        "modifier": "evasion",
+        "value": 7
+      },
+      {
+        "modifier": "defense",
+        "value": 5
+      }
+    ],
+    "peakRequirement": 18,
+    "classRestriction": [
+      "monk",
+      "druid",
+      "cleric"
+    ],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [
+      {
+        "text": "Ao entrar numa zona Montanhosa: +5 de Esquiva enquanto estiver nela",
+        "trigger": {
+          "kind": "onEnterZoneFilter",
+          "zoneTypes": [
+            "mountainous"
+          ],
+          "excludeZoneTypes": [],
+          "locations": [],
+          "excludeLocations": []
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "evasion",
+                "amount": 5
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileInThisZone"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 7,
+      "materials": [
+        {
+          "cardId": "123-123-123.rolo-de-la-grossa",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.viseira-da-via-interditada",
+    "name": "Viseira da Via Interditada",
+    "flavorText": "A fresta tem a largura exata de uma licença dobrada em quatro.",
+    "rarity": "rare",
+    "slot": "head",
+    "tags": [
+      "Elmo",
+      "Metal"
+    ],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 14
+      },
+      {
+        "modifier": "accuracy",
+        "value": 6
+      }
+    ],
+    "peakRequirement": 30,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [],
+    "effects": [],
+    "refinement": {
+      "maxLevel": 8,
+      "materials": [
+        {
+          "cardId": "123-123-123.lingote-de-latao",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.sucata-plastica",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1.2,
+    "scavengeTool": null,
+    "status": "draft"
+  }
+]
