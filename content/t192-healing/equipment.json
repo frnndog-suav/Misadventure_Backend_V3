@@ -14,7 +14,7 @@
     "abilities": [
       {
         "name": "Cura reativa",
-        "text": "Passiva de teste.",
+        "text": "Ao receber dano de um elemento, você recupera vida.",
         "id": "cura-reativa",
         "form": "passive",
         "element": null,
@@ -22,7 +22,7 @@
         "power": null,
         "effects": [
           {
-            "text": "Efeito legado composto.",
+            "text": "Você recupera 2 de vida e ganha 1 moeda de ouro.",
             "trigger": {
               "kind": "onElementDamageTaken",
               "element": "earth"
@@ -44,7 +44,7 @@
             "mark": null
           },
           {
-            "text": "Recupera pontos de vida.",
+            "text": "Você recupera 1 de vida.",
             "trigger": {
               "kind": "onElementDamageTaken",
               "element": "fire"
@@ -97,7 +97,7 @@
     "abilities": [
       {
         "name": "Cura reativa",
-        "text": "Passiva de teste.",
+        "text": "Ao receber dano de um elemento, você recupera vida.",
         "id": "cura-reativa",
         "form": "passive",
         "element": null,
@@ -105,7 +105,7 @@
         "power": null,
         "effects": [
           {
-            "text": "Efeito legado composto.",
+            "text": "Você recupera 2 de vida e ganha 1 moeda de ouro.",
             "trigger": {
               "kind": "onElementDamageTaken",
               "element": "earth"
@@ -127,7 +127,7 @@
             "mark": null
           },
           {
-            "text": "Recupere 1 PV.",
+            "text": "Você recupera 1 de vida.",
             "trigger": {
               "kind": "onElementDamageTaken",
               "element": "fire"

@@ -260,7 +260,7 @@
     "abilities": [],
     "effects": [
       {
-        "text": "+10% de Evasão enquanto estiver em uso.",
+        "text": "Enquanto equipado: +10% de Esquiva.",
         "trigger": null,
         "cost": [],
         "activation": [

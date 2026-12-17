@@ -23,7 +23,7 @@
     "abilities": [
       {
         "name": "Golpe Rápido",
-        "text": "Direcionada, —, 10 Vigor, Poder +15, recarga 1, em combate",
+        "text": "O alvo recebe um ataque (Ataque + Poder 15).",
         "id": "golpe-rapido",
         "form": "targeted",
         "element": null,

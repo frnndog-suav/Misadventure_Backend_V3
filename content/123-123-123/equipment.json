@@ -6,11 +6,7 @@
     "flavorText": "Barata, afiada e com dentes que ninguém pediu.",
     "rarity": "common",
     "slot": "weapon",
-    "tags": [
-      "Adaga",
-      "Leve",
-      "Curta"
-    ],
+    "tags": ["Adaga", "Leve", "Curta"],
     "modifiers": [
       {
         "modifier": "attack",
@@ -27,7 +23,7 @@
     "abilities": [
       {
         "name": "Golpe Rápido",
-        "text": "Ataca um oponente (Poder +15).",
+        "text": "O alvo recebe um ataque (Ataque + Poder 15).",
         "id": "golpe-rapido",
         "form": "targeted",
         "element": null,
@@ -77,11 +73,7 @@
     "flavorText": "Empunhada pelos sentinelas que guardavam os portões da antiga cidadela.",
     "rarity": "epic",
     "slot": "weapon",
-    "tags": [
-      "Haste",
-      "Pesada",
-      "Duas mãos"
-    ],
+    "tags": ["Haste", "Pesada", "Duas mãos"],
     "modifiers": [
       {
         "modifier": "attack",
@@ -97,14 +89,12 @@
       }
     ],
     "peakRequirement": 52,
-    "classRestriction": [
-      "warrior"
-    ],
+    "classRestriction": ["warrior"],
     "blocksShield": true,
     "abilities": [
       {
         "name": "Varredura de Haste",
-        "text": "Atinge todos os oponentes com metade do dano (Poder +38).",
+        "text": "Atinge todos os oponentes; cada um recebe metade do dano do ataque (Ataque + Poder 38).",
         "id": "varredura-de-haste",
         "form": "area",
         "element": null,
@@ -127,7 +117,7 @@
     ],
     "effects": [
       {
-        "text": "−10% de Celeridade",
+        "text": "Enquanto equipado: −10% de Celeridade.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -147,7 +137,7 @@
         "mark": "debuff"
       },
       {
-        "text": "+10 de Reflexão",
+        "text": "Enquanto equipado: +10 de Reflexão.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -203,11 +193,7 @@
     "flavorText": "Suas notas ecoam muito depois de os dedos deixarem as cordas.",
     "rarity": "uncommon",
     "slot": "weapon",
-    "tags": [
-      "Instrumento",
-      "Foco mágico",
-      "Sônico"
-    ],
+    "tags": ["Instrumento", "Foco mágico", "Sônico"],
     "modifiers": [
       {
         "modifier": "attack",
@@ -219,14 +205,12 @@
       }
     ],
     "peakRequirement": 20,
-    "classRestriction": [
-      "bard"
-    ],
+    "classRestriction": ["bard"],
     "blocksShield": false,
     "abilities": [
       {
         "name": "Acorde Ressonante",
-        "text": "Atinge todos os oponentes com metade do dano (Poder +20) e dá ao usuário +4 de Celeridade por 1 ciclo de combate.",
+        "text": "Atinge todos os oponentes; cada um recebe metade do dano do ataque (Ataque + Poder 20). Você ganha +4 de Celeridade por 1 ciclo.",
         "id": "acorde-ressonante",
         "form": "area",
         "element": "sonic",
@@ -239,7 +223,7 @@
         "power": 20,
         "effects": [
           {
-            "text": "+4 de Celeridade por 1 ciclo de combate",
+            "text": "Você ganha +4 de Celeridade por 1 ciclo.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -271,7 +255,7 @@
     ],
     "effects": [
       {
-        "text": "Habilidades de Sônico custam 10% menos Vigor",
+        "text": "Enquanto equipado, suas habilidades de Sônico custam 10% menos Vigor.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -319,11 +303,7 @@
     "flavorText": "Os grãos de areia caem para cima sempre que o perigo se aproxima.",
     "rarity": "legendary",
     "slot": "accessory",
-    "tags": [
-      "Relíquia de bolso",
-      "Arcano",
-      "Crono"
-    ],
+    "tags": ["Relíquia de bolso", "Arcano", "Crono"],
     "modifiers": [
       {
         "modifier": "celerity",
@@ -339,16 +319,12 @@
       }
     ],
     "peakRequirement": 82,
-    "classRestriction": [
-      "mage",
-      "artificer",
-      "sorcerer"
-    ],
+    "classRestriction": ["mage", "artificer", "sorcerer"],
     "blocksShield": false,
     "abilities": [
       {
         "name": "Distorção Temporal",
-        "text": "O usuário ganha 1 ataque extra neste turno.",
+        "text": "Você ganha 1 ataque extra neste turno.",
         "id": "distorcao-temporal",
         "form": "targeted",
         "element": "arcane",
@@ -361,7 +337,7 @@
         "power": null,
         "effects": [
           {
-            "text": "+1 ataque neste turno",
+            "text": "Você ganha 1 ataque extra neste turno.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -387,7 +363,7 @@
     ],
     "effects": [
       {
-        "text": "Habilidades de Arcano custam 10% menos Vigor",
+        "text": "Enquanto equipado, suas habilidades de Arcano custam 10% menos Vigor.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -423,11 +399,7 @@
     "flavorText": "Bate uma vez por inverno, e sempre fora de hora.",
     "rarity": "rare",
     "slot": "accessory",
-    "tags": [
-      "Amuleto",
-      "Talismã",
-      "Gélido"
-    ],
+    "tags": ["Amuleto", "Talismã", "Gélido"],
     "modifiers": [
       {
         "modifier": "defense",
@@ -444,7 +416,7 @@
     "abilities": [
       {
         "name": "Aura Glacial",
-        "text": "Enquanto equipado, dá resistência a Gélido e reduz em 15% o custo de Vigor das habilidades de Gélido.",
+        "text": "Enquanto equipado, você tem resistência a Gélido e suas habilidades de Gélido custam 15% menos Vigor.",
         "id": "aura-glacial",
         "form": "passive",
         "element": "frost",
@@ -452,7 +424,7 @@
         "power": null,
         "effects": [
           {
-            "text": "Resistência a Gélido",
+            "text": "Resistência a Gélido.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -467,7 +439,7 @@
             "mark": "buff"
           },
           {
-            "text": "Habilidades de Gélido custam 15% menos Vigor",
+            "text": "Suas habilidades de Gélido custam 15% menos Vigor.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -513,10 +485,7 @@
     "flavorText": "Já esverdeou o dedo de muitos sortudos.",
     "rarity": "common",
     "slot": "accessory",
-    "tags": [
-      "Anel",
-      "Joia"
-    ],
+    "tags": ["Anel", "Joia"],
     "modifiers": [
       {
         "modifier": "accuracy",
@@ -533,7 +502,7 @@
     "abilities": [],
     "effects": [
       {
-        "text": "+1 no resultado do dado fora de combate",
+        "text": "Enquanto equipado: +1 no resultado dos seus dados fora de combate.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -556,16 +525,12 @@
   },
   {
     "id": "123-123-123.aquario-portatil-de-polvo-conselheiro",
-    "artAssetId": null,
+    "artAssetId": "1d2d424195f0226547fb2803f399dd9b16439b59fb6e56bd9006bc68a6ce56d4.webp",
     "name": "Aquário Portátil de Polvo Conselheiro",
     "flavorText": "Ele sempre aponta o caminho certo com um tentáculo, embora pareça julgar suas escolhas.",
     "rarity": "legendary",
     "slot": "head",
-    "tags": [
-      "Capacete",
-      "Aquática",
-      "Excêntrica"
-    ],
+    "tags": ["Capacete", "Aquática", "Excêntrica"],
     "modifiers": [
       {
         "modifier": "accuracy",
@@ -581,16 +546,12 @@
       }
     ],
     "peakRequirement": 78,
-    "classRestriction": [
-      "mage",
-      "alchemist",
-      "artificer"
-    ],
+    "classRestriction": ["mage", "alchemist", "artificer"],
     "blocksShield": false,
     "abilities": [
       {
         "name": "Tentáculo Tático",
-        "text": "Ataca um oponente (Poder +50) e dá ao usuário +8 de Precisão por 2 ciclos de combate.",
+        "text": "O alvo recebe um ataque (Ataque + Poder 50). Você ganha +8 de Precisão por 2 ciclos.",
         "id": "tentaculo-tatico",
         "form": "targeted",
         "element": "water",
@@ -603,7 +564,7 @@
         "power": 50,
         "effects": [
           {
-            "text": "+8 de Precisão por 2 ciclos de combate",
+            "text": "Você ganha +8 de Precisão por 2 ciclos.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -635,7 +596,7 @@
     ],
     "effects": [
       {
-        "text": "Habilidades de Água custam 20% menos Vigor",
+        "text": "Enquanto equipado, suas habilidades de Água custam 20% menos Vigor.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -651,7 +612,7 @@
         "mark": "buff"
       },
       {
-        "text": "Habilidades de Psíquico custam 20% menos Vigor",
+        "text": "Enquanto equipado, suas habilidades de Psíquico custam 20% menos Vigor.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -698,16 +659,12 @@
   },
   {
     "id": "123-123-123.arco-longo-de-teixo",
-    "artAssetId": null,
+    "artAssetId": "61b7faf7031bed50366a850b108fc1497e0f6b93bab56d460a7bf81082bd1e47.webp",
     "name": "Arco Longo de Teixo",
     "flavorText": "O teixo verga, mas nunca esquece para onde aponta.",
     "rarity": "uncommon",
     "slot": "weapon",
-    "tags": [
-      "Arco",
-      "Duas mãos",
-      "Longo alcance"
-    ],
+    "tags": ["Arco", "Duas mãos", "Longo alcance"],
     "modifiers": [
       {
         "modifier": "attack",
@@ -719,16 +676,12 @@
       }
     ],
     "peakRequirement": 18,
-    "classRestriction": [
-      "ranger",
-      "rogue",
-      "warrior"
-    ],
+    "classRestriction": ["warrior", "rogue", "ranger"],
     "blocksShield": true,
     "abilities": [
       {
         "name": "Disparo Perfurante",
-        "text": "Dispara contra um oponente (Poder +25) e dá −5 de Defesa ao alvo por 1 ciclo de combate.",
+        "text": "O alvo recebe um disparo (Ataque + Poder 25) e perde 5 de Defesa por 1 ciclo.",
         "id": "disparo-perfurante",
         "form": "projectile",
         "element": null,
@@ -741,7 +694,7 @@
         "power": 25,
         "effects": [
           {
-            "text": "O alvo recebe −5 de Defesa por 1 ciclo de combate",
+            "text": "O alvo perde 5 de Defesa por 1 ciclo.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -799,16 +752,12 @@
   },
   {
     "id": "123-123-123.armadura-de-placas-do-inquisidor",
-    "artAssetId": null,
+    "artAssetId": "06a456f8cc70ba96297fa1b6e35ea286438d2fff6ede8394fe39d8f35f89da56.webp",
     "name": "Armadura de Placas do Inquisidor",
     "flavorText": "O eco metálico de seus passos anuncia que o julgamento começou.",
     "rarity": "rare",
     "slot": "torso",
-    "tags": [
-      "Armadura",
-      "Pesada",
-      "Metal"
-    ],
+    "tags": ["Armadura", "Pesada", "Metal"],
     "modifiers": [
       {
         "modifier": "defense",
@@ -820,15 +769,12 @@
       }
     ],
     "peakRequirement": 35,
-    "classRestriction": [
-      "warrior",
-      "cleric"
-    ],
+    "classRestriction": ["warrior", "cleric"],
     "blocksShield": false,
     "abilities": [
       {
         "name": "Julgamento Férreo",
-        "text": "Ataca um oponente (Poder +35) e dá −5 de Precisão ao alvo por 2 ciclos de combate.",
+        "text": "O alvo recebe um ataque (Ataque + Poder 35) e perde 5 de Precisão por 2 ciclos.",
         "id": "julgamento-ferreo",
         "form": "targeted",
         "element": "sonic",
@@ -841,7 +787,7 @@
         "power": 35,
         "effects": [
           {
-            "text": "O alvo recebe −5 de Precisão por 2 ciclos de combate",
+            "text": "O alvo perde 5 de Precisão por 2 ciclos.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -873,7 +819,7 @@
     ],
     "effects": [
       {
-        "text": "−10% de Celeridade",
+        "text": "Enquanto equipado: −10% de Celeridade.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -916,16 +862,12 @@
   },
   {
     "id": "123-123-123.armadura-de-queijo-suico-petrificado",
-    "artAssetId": null,
+    "artAssetId": "284272e655c9fdb9b551872c9b5dd5e063014d34624dd3d360f67d683dae048c.webp",
     "name": "Armadura de Queijo Suíço Petrificado",
     "flavorText": "Curada por três séculos nas cavernas alpinas; dura como granito e surpreendentemente aromática.",
     "rarity": "epic",
     "slot": "torso",
-    "tags": [
-      "Armadura",
-      "Pesada",
-      "Laticínio"
-    ],
+    "tags": ["Armadura", "Pesada", "Laticínio"],
     "modifiers": [
       {
         "modifier": "defense",
@@ -937,16 +879,12 @@
       }
     ],
     "peakRequirement": 52,
-    "classRestriction": [
-      "warrior",
-      "cleric",
-      "monk"
-    ],
+    "classRestriction": ["warrior", "cleric", "monk"],
     "blocksShield": false,
     "abilities": [
       {
         "name": "Buraco Conveniente",
-        "text": "Enquanto equipado, dá +10 de Esquiva.",
+        "text": "Enquanto equipado: +10 de Esquiva.",
         "id": "buraco-conveniente",
         "form": "passive",
         "element": "earth",
@@ -954,7 +892,7 @@
         "power": null,
         "effects": [
           {
-            "text": "+10 de Esquiva",
+            "text": "+10 de Esquiva.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -985,7 +923,7 @@
     ],
     "effects": [
       {
-        "text": "−10% de Celeridade",
+        "text": "Enquanto equipado: −10% de Celeridade.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -1032,16 +970,12 @@
   },
   {
     "id": "123-123-123.asas-tecidas-da-fenix",
-    "artAssetId": null,
+    "artAssetId": "25516a8e69230b7c28f79f6bdde5c0abcdbd8f836ed00587d9bf5c378d28e473.webp",
     "name": "Asas Tecidas da Fênix",
     "flavorText": "Das cinzas mais profundas ergue-se a chama que jamais se apaga.",
     "rarity": "legendary",
     "slot": "cape",
-    "tags": [
-      "Capa",
-      "Mágica",
-      "Pluma"
-    ],
+    "tags": ["Capa", "Mágica", "Pluma"],
     "modifiers": [
       {
         "modifier": "celerity",
@@ -1062,7 +996,7 @@
     "abilities": [
       {
         "name": "Renascimento Cinzento",
-        "text": "O usuário recupera 30 de vida.",
+        "text": "Você recupera 30 de vida.",
         "id": "renascimento-cinzento",
         "form": "targeted",
         "element": "fire",
@@ -1075,7 +1009,7 @@
         "power": null,
         "effects": [
           {
-            "text": "Recupera 30 de vida",
+            "text": "Você recupera 30 de vida.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -1101,7 +1035,7 @@
     ],
     "effects": [
       {
-        "text": "Habilidades de Fogo custam 25% menos Vigor",
+        "text": "Enquanto equipado, suas habilidades de Fogo custam 25% menos Vigor.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -1148,16 +1082,12 @@
   },
   {
     "id": "123-123-123.bacinete-de-aco-temperado",
-    "artAssetId": null,
+    "artAssetId": "5e08a538aae4cb8b6387b1977e5a4c5ef924aa728a244d9874c451d6d0b7314e.webp",
     "name": "Bacinete de Aço Temperado",
     "flavorText": "Temperado três vezes, amassado só uma.",
     "rarity": "uncommon",
     "slot": "head",
-    "tags": [
-      "Elmo",
-      "Média",
-      "Metal"
-    ],
+    "tags": ["Elmo", "Média", "Metal"],
     "modifiers": [
       {
         "modifier": "defense",
@@ -1169,10 +1099,7 @@
       }
     ],
     "peakRequirement": 20,
-    "classRestriction": [
-      "warrior",
-      "ranger"
-    ],
+    "classRestriction": ["warrior", "ranger"],
     "blocksShield": false,
     "abilities": [],
     "effects": [],
@@ -1203,10 +1130,7 @@
     "flavorText": "O sino foi roubado há três invernos. O meio-dia continua pontual.",
     "rarity": "epic",
     "slot": "weapon",
-    "tags": [
-      "Foco mágico",
-      "Uma mão"
-    ],
+    "tags": ["Foco mágico", "Uma mão"],
     "modifiers": [
       {
         "modifier": "attack",
@@ -1218,15 +1142,12 @@
       }
     ],
     "peakRequirement": 50,
-    "classRestriction": [
-      "bard",
-      "cleric"
-    ],
+    "classRestriction": ["bard", "cleric"],
     "blocksShield": false,
     "abilities": [
       {
         "name": "Doze Badaladas",
-        "text": "Atinge todos os oponentes com metade do dano (Poder +34).",
+        "text": "Atinge todos os oponentes; cada um recebe metade do dano do ataque (Ataque + Poder 34).",
         "id": "doze-badaladas",
         "form": "area",
         "element": "sonic",
@@ -1279,16 +1200,12 @@
   },
   {
     "id": "123-123-123.balde-de-madeira-furado-do-oraculo",
-    "artAssetId": null,
+    "artAssetId": "2bf94e82ee5d152251b6c41dc3d7486463cd5ca0bdda34b7c197d5f10cdcf239.webp",
     "name": "Balde de Madeira Furado do Oráculo",
     "flavorText": "O oráculo jurava que os furos eram as estrelas.",
     "rarity": "common",
     "slot": "head",
-    "tags": [
-      "Elmo",
-      "Improvisada",
-      "Madeira"
-    ],
+    "tags": ["Elmo", "Improvisada", "Madeira"],
     "modifiers": [
       {
         "modifier": "defense",
@@ -1305,7 +1222,7 @@
     "abilities": [],
     "effects": [
       {
-        "text": "−5% de Precisão",
+        "text": "Enquanto equipado: −5% de Precisão.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -1325,7 +1242,7 @@
         "mark": "debuff"
       },
       {
-        "text": "+2 no resultado do dado fora de combate",
+        "text": "Enquanto equipado: +2 no resultado dos seus dados fora de combate.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -1360,16 +1277,12 @@
   },
   {
     "id": "123-123-123.baluarte-draconico-de-basalto",
-    "artAssetId": null,
+    "artAssetId": "edef34b33f6cd595ca74ca2b8ed49f967f2605ac9fd90bc912cba6d81e23ab75.webp",
     "name": "Baluarte Dracônico de Basalto",
     "flavorText": "Talhado na rocha onde um dragão ancião repousou por milênios.",
     "rarity": "legendary",
     "slot": "shield",
-    "tags": [
-      "Escudo pesado",
-      "Pesada",
-      "Pedra"
-    ],
+    "tags": ["Escudo pesado", "Pesada", "Pedra"],
     "modifiers": [
       {
         "modifier": "defense",
@@ -1381,14 +1294,12 @@
       }
     ],
     "peakRequirement": 72,
-    "classRestriction": [
-      "warrior"
-    ],
+    "classRestriction": ["warrior"],
     "blocksShield": false,
     "abilities": [
       {
         "name": "Muralha de Magma",
-        "text": "Dá ao usuário resistência a Fogo e a Dracônico e +12 de Defesa por 3 turnos de combate.",
+        "text": "Você ganha resistência a Fogo e a Dracônico e +12 de Defesa por 3 turnos seus.",
         "id": "muralha-de-magma",
         "form": "continuous",
         "element": "draconic",
@@ -1401,7 +1312,7 @@
         "power": null,
         "effects": [
           {
-            "text": "Resistência a Fogo por 3 turnos de combate",
+            "text": "Você ganha resistência a Fogo por 3 turnos seus.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -1417,7 +1328,7 @@
             "mark": "buff"
           },
           {
-            "text": "Resistência a Dracônico por 3 turnos de combate",
+            "text": "Você ganha resistência a Dracônico por 3 turnos seus.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -1433,7 +1344,7 @@
             "mark": "buff"
           },
           {
-            "text": "+12 de Defesa por 3 turnos de combate",
+            "text": "Você ganha +12 de Defesa por 3 turnos seus.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -1468,7 +1379,7 @@
     ],
     "effects": [
       {
-        "text": "−10% de Esquiva",
+        "text": "Enquanto equipado: −10% de Esquiva.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -1519,16 +1430,12 @@
   },
   {
     "id": "123-123-123.besta-lancadora-de-galinhas-explosivas",
-    "artAssetId": null,
+    "artAssetId": "3cae968b5be2c7312b4f43d2ff962c7323c91b373f25b5ff66528890e4473ec5.webp",
     "name": "Besta Lançadora de Galinhas Explosivas",
     "flavorText": "Nenhuma fortaleza está preparada para a fúria emplumada que vem dos céus.",
     "rarity": "rare",
     "slot": "weapon",
-    "tags": [
-      "Besta",
-      "Duas mãos",
-      "Engenharia"
-    ],
+    "tags": ["Besta", "Duas mãos", "Engenharia"],
     "modifiers": [
       {
         "modifier": "attack",
@@ -1540,16 +1447,12 @@
       }
     ],
     "peakRequirement": 35,
-    "classRestriction": [
-      "artificer",
-      "ranger",
-      "alchemist"
-    ],
+    "classRestriction": ["ranger", "alchemist", "artificer"],
     "blocksShield": true,
     "abilities": [
       {
         "name": "Cacarejo Incendiário",
-        "text": "Dispara contra um oponente (Poder +44) e causa 6 de dano de efeito ao alvo.",
+        "text": "O alvo recebe um disparo (Ataque + Poder 44) e sofre 6 de dano de efeito.",
         "id": "cacarejo-incendiario",
         "form": "projectile",
         "element": "fire",
@@ -1562,7 +1465,7 @@
         "power": 44,
         "effects": [
           {
-            "text": "O alvo sofre 6 de dano de efeito",
+            "text": "O alvo sofre 6 de dano de efeito.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -1588,7 +1491,7 @@
     ],
     "effects": [
       {
-        "text": "−5% de Celeridade",
+        "text": "Enquanto equipado: −5% de Celeridade.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -1639,16 +1542,12 @@
   },
   {
     "id": "123-123-123.boia-de-flamingo-inflavel-blindada",
-    "artAssetId": null,
+    "artAssetId": "8a571b90db0e691d7bc124e361e421089f63b6ef622dd60d9c543757bf2f4c21.webp",
     "name": "Boia de Flamingo Inflável Blindada",
     "flavorText": "Rosa, blindada e absolutamente impossível de afundar.",
     "rarity": "uncommon",
     "slot": "torso",
-    "tags": [
-      "Armadura",
-      "Aquática",
-      "Borracha"
-    ],
+    "tags": ["Armadura", "Aquática", "Borracha"],
     "modifiers": [
       {
         "modifier": "defense",
@@ -1665,14 +1564,10 @@
     "abilities": [],
     "effects": [
       {
-        "text": "Ao entrar numa zona Costeira, Lacustre ou Fluvial: +7 de Defesa enquanto estiver nela",
+        "text": "Enquanto equipado, numa zona Costeira, Lacustre ou Fluvial: +7 de Defesa.",
         "trigger": {
           "kind": "onEnterZoneFilter",
-          "zoneTypes": [
-            "coastal",
-            "lacustrine",
-            "fluvial"
-          ],
+          "zoneTypes": ["coastal", "lacustrine", "fluvial"],
           "excludeZoneTypes": [],
           "locations": [],
           "excludeLocations": []
@@ -1718,16 +1613,12 @@
   },
   {
     "id": "123-123-123.bolha-de-plastico-infinita-antiestresse",
-    "artAssetId": null,
+    "artAssetId": "c81869f47ff9481071ea27eabd7d72449bd16a0c83750254b611490a5c855286.webp",
     "name": "Bolha de Plástico Infinita Antiestresse",
     "flavorText": "Cada estalo apaga uma preocupação. Ela nunca acaba.",
     "rarity": "rare",
     "slot": "accessory",
-    "tags": [
-      "Talismã",
-      "Doméstica",
-      "Psíquico"
-    ],
+    "tags": ["Talismã", "Doméstica", "Psíquico"],
     "modifiers": [
       {
         "modifier": "evasion",
@@ -1744,7 +1635,7 @@
     "abilities": [
       {
         "name": "Estouro Terapêutico",
-        "text": "O usuário recupera vida e remove 1 debuff.",
+        "text": "Você recupera 8 de vida e remove todos os seus debuffs.",
         "id": "estouro-terapeutico",
         "form": "targeted",
         "element": "psychic",
@@ -1757,7 +1648,7 @@
         "power": null,
         "effects": [
           {
-            "text": "Recupera 8 de vida",
+            "text": "Você recupera 8 de vida.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -1772,7 +1663,7 @@
             "mark": null
           },
           {
-            "text": "Remove os debuffs do usuário",
+            "text": "Você remove todos os seus debuffs.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -1812,16 +1703,12 @@
   },
   {
     "id": "123-123-123.botas-de-caminhante-enlameadas",
-    "artAssetId": null,
+    "artAssetId": "18b1c353f9fb7d45192a7b5305e21cce5eb3690e408770d68ef53758bb5a2659.webp",
     "name": "Botas de Caminhante Enlameadas",
     "flavorText": "Já atravessaram mais estradas que o próprio dono.",
     "rarity": "common",
     "slot": "feet",
-    "tags": [
-      "Bota",
-      "Leve",
-      "Couro"
-    ],
+    "tags": ["Bota", "Leve", "Couro"],
     "modifiers": [
       {
         "modifier": "celerity",
@@ -1853,16 +1740,12 @@
   },
   {
     "id": "123-123-123.botas-ferradas-de-alpinista",
-    "artAssetId": null,
+    "artAssetId": "a9b98fa52b540139d0ac4e8814e6afede0f276b3e11a0775c3063e5add3c8dc4.webp",
     "name": "Botas Ferradas de Alpinista",
     "flavorText": "Os cravos mordem a rocha como dentes de cabra.",
     "rarity": "uncommon",
     "slot": "feet",
-    "tags": [
-      "Bota",
-      "Média",
-      "Couro"
-    ],
+    "tags": ["Bota", "Média", "Couro"],
     "modifiers": [
       {
         "modifier": "defense",
@@ -1874,21 +1757,15 @@
       }
     ],
     "peakRequirement": 18,
-    "classRestriction": [
-      "ranger",
-      "warrior"
-    ],
+    "classRestriction": ["warrior", "ranger"],
     "blocksShield": false,
     "abilities": [],
     "effects": [
       {
-        "text": "Ao entrar numa zona Montanhosa ou Subterrânea: +4 de Precisão enquanto estiver nela",
+        "text": "Enquanto equipado, numa zona Montanhosa ou Subterrânea: +4 de Precisão.",
         "trigger": {
           "kind": "onEnterZoneFilter",
-          "zoneTypes": [
-            "mountainous",
-            "underground"
-          ],
+          "zoneTypes": ["mountainous", "underground"],
           "excludeZoneTypes": [],
           "locations": [],
           "excludeLocations": []
@@ -1938,16 +1815,12 @@
   },
   {
     "id": "123-123-123.bracelete-de-prata-do-juramento",
-    "artAssetId": null,
+    "artAssetId": "71080e62cf746833900f1b8f089a5a4f793691e6871cc81d8fa7e0c78ab87db2.webp",
     "name": "Bracelete de Prata do Juramento",
     "flavorText": "Gravado com uma promessa que ninguém lembra de ter feito.",
     "rarity": "uncommon",
     "slot": "accessory",
-    "tags": [
-      "Bracelete",
-      "Joia",
-      "Sagrada"
-    ],
+    "tags": ["Bracelete", "Joia", "Sagrada"],
     "modifiers": [
       {
         "modifier": "accuracy",
@@ -1964,7 +1837,7 @@
     "abilities": [],
     "effects": [
       {
-        "text": "Ao enfrentar um inimigo: +4 de Defesa por 2 turnos de combate",
+        "text": "Ao enfrentar um inimigo: você ganha +4 de Defesa por 2 turnos seus.",
         "trigger": {
           "kind": "onEngageEnemyType",
           "enemyTypes": [
@@ -2015,16 +1888,12 @@
   },
   {
     "id": "123-123-123.brigantina-de-couro-fervido",
-    "artAssetId": null,
+    "artAssetId": "9318b08f488756547565bd2b02087af6a6b33b408a22ae34be612990db33ce13.webp",
     "name": "Brigantina de Couro Fervido",
     "flavorText": "Cheira a sopa de couro, mas segura uma lâmina.",
     "rarity": "common",
     "slot": "torso",
-    "tags": [
-      "Armadura",
-      "Média",
-      "Couro"
-    ],
+    "tags": ["Armadura", "Média", "Couro"],
     "modifiers": [
       {
         "modifier": "defense",
@@ -2064,10 +1933,7 @@
     "flavorText": "O musgo só acende depois que o último coletor admite que se perdeu.",
     "rarity": "rare",
     "slot": "accessory",
-    "tags": [
-      "Broche",
-      "Talismã"
-    ],
+    "tags": ["Broche", "Talismã"],
     "modifiers": [
       {
         "modifier": "accuracy",
@@ -2110,16 +1976,12 @@
   },
   {
     "id": "123-123-123.broquel-de-carvalho-reforcado",
-    "artAssetId": null,
+    "artAssetId": "200fc5d24759116775bf2dfd9926a5df7f89d638dc6b887b6d6d7b8f21747f67.webp",
     "name": "Broquel de Carvalho Reforçado",
     "flavorText": "Pequeno o bastante para sacar, grosso o bastante para confiar.",
     "rarity": "common",
     "slot": "shield",
-    "tags": [
-      "Broquel",
-      "Leve",
-      "Madeira"
-    ],
+    "tags": ["Broquel", "Leve", "Madeira"],
     "modifiers": [
       {
         "modifier": "defense",
@@ -2136,7 +1998,7 @@
     "abilities": [
       {
         "name": "Aparar Golpe",
-        "text": "Dá ao usuário +6 de Defesa por 1 ciclo de combate.",
+        "text": "Você ganha +6 de Defesa por 1 ciclo.",
         "id": "aparar-golpe",
         "form": "targeted",
         "element": null,
@@ -2149,7 +2011,7 @@
         "power": null,
         "effects": [
           {
-            "text": "+6 de Defesa por 1 ciclo de combate",
+            "text": "Você ganha +6 de Defesa por 1 ciclo.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -2207,16 +2069,12 @@
   },
   {
     "id": "123-123-123.caixa-de-papelao-tatica-militar",
-    "artAssetId": null,
+    "artAssetId": "1705b83d854013501aefe87c29583072b94c87cc0bbc251a85b60ebcd830cdf3.webp",
     "name": "Caixa de Papelão Tática Militar",
     "flavorText": "Ninguém desconfia de uma caixa. Ninguém.",
     "rarity": "rare",
     "slot": "torso",
-    "tags": [
-      "Armadura",
-      "Furtiva",
-      "Papelão"
-    ],
+    "tags": ["Armadura", "Furtiva", "Papelão"],
     "modifiers": [
       {
         "modifier": "evasion",
@@ -2228,15 +2086,12 @@
       }
     ],
     "peakRequirement": 30,
-    "classRestriction": [
-      "rogue",
-      "ranger"
-    ],
+    "classRestriction": ["rogue", "ranger"],
     "blocksShield": false,
     "abilities": [
       {
         "name": "Camuflagem de Depósito",
-        "text": "Dá ao usuário +18 de Esquiva por 1 ciclo de combate.",
+        "text": "Você ganha +18 de Esquiva por 1 ciclo.",
         "id": "camuflagem-de-deposito",
         "form": "targeted",
         "element": null,
@@ -2249,7 +2104,7 @@
         "power": null,
         "effects": [
           {
-            "text": "+18 de Esquiva por 1 ciclo de combate",
+            "text": "Você ganha +18 de Esquiva por 1 ciclo.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -2281,7 +2136,7 @@
     ],
     "effects": [
       {
-        "text": "Vulnerabilidade a Fogo",
+        "text": "Enquanto equipado, você é vulnerável a Fogo: o dano de Fogo que você recebe conta como vantagem elemental.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -2323,16 +2178,12 @@
   },
   {
     "id": "123-123-123.cajado-retorcido-de-raiz-morta",
-    "artAssetId": null,
+    "artAssetId": "a18b024bda4b8e47033637e6f1b78df41f8fa5bf51ab7deafc5a062920e3eab8.webp",
     "name": "Cajado Retorcido de Raiz-Morta",
     "flavorText": "A raiz morreu, mas o veneno dela continua vivo.",
     "rarity": "rare",
     "slot": "weapon",
-    "tags": [
-      "Cajado",
-      "Duas mãos",
-      "Foco mágico"
-    ],
+    "tags": ["Cajado", "Duas mãos", "Foco mágico"],
     "modifiers": [
       {
         "modifier": "attack",
@@ -2344,16 +2195,12 @@
       }
     ],
     "peakRequirement": 28,
-    "classRestriction": [
-      "druid",
-      "warlock",
-      "mage"
-    ],
+    "classRestriction": ["mage", "druid", "warlock"],
     "blocksShield": true,
     "abilities": [
       {
         "name": "Espinhos Venenosos",
-        "text": "Dispara espinhos contra um oponente (Poder +35) e dá −4 de Defesa ao alvo por 2 ciclos de combate.",
+        "text": "O alvo recebe um disparo (Ataque + Poder 35) e perde 4 de Defesa por 2 ciclos.",
         "id": "espinhos-venenosos",
         "form": "projectile",
         "element": "toxic",
@@ -2366,7 +2213,7 @@
         "power": 35,
         "effects": [
           {
-            "text": "O alvo recebe −4 de Defesa por 2 ciclos de combate",
+            "text": "O alvo perde 4 de Defesa por 2 ciclos.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -2398,7 +2245,7 @@
     ],
     "effects": [
       {
-        "text": "Habilidades de Tóxico custam 15% menos Vigor",
+        "text": "Enquanto equipado, suas habilidades de Tóxico custam 15% menos Vigor.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -2414,7 +2261,7 @@
         "mark": "buff"
       },
       {
-        "text": "Habilidades de Orgânico custam 15% menos Vigor",
+        "text": "Enquanto equipado, suas habilidades de Orgânico custam 15% menos Vigor.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -2457,16 +2304,12 @@
   },
   {
     "id": "123-123-123.calcas-de-cacador-reforcadas",
-    "artAssetId": null,
+    "artAssetId": "70a3b343c800f2f475cc66047cb3684885a559767dd35ff939f880981b20f2da.webp",
     "name": "Calças de Caçador Reforçadas",
     "flavorText": "Os joelhos remendados contam cada emboscada.",
     "rarity": "common",
     "slot": "legs",
-    "tags": [
-      "Calça",
-      "Leve",
-      "Couro"
-    ],
+    "tags": ["Calça", "Leve", "Couro"],
     "modifiers": [
       {
         "modifier": "evasion",
@@ -2498,16 +2341,12 @@
   },
   {
     "id": "123-123-123.calcoes-de-batedor-do-deserto",
-    "artAssetId": null,
+    "artAssetId": "f6084de2e06d4a42cf4dacf9334fe073d5c28cc9be8196b9db59c81771cb8a87.webp",
     "name": "Calções de Batedor do Deserto",
     "flavorText": "Leves como areia, frescos como sombra de oásis.",
     "rarity": "common",
     "slot": "legs",
-    "tags": [
-      "Calça",
-      "Leve",
-      "Tecido"
-    ],
+    "tags": ["Calça", "Leve", "Tecido"],
     "modifiers": [
       {
         "modifier": "celerity",
@@ -2524,12 +2363,10 @@
     "abilities": [],
     "effects": [
       {
-        "text": "Ao entrar numa zona Desértica: +4 de Celeridade enquanto estiver nela",
+        "text": "Enquanto equipado, numa zona Desértica: +4 de Celeridade.",
         "trigger": {
           "kind": "onEnterZoneFilter",
-          "zoneTypes": [
-            "desert"
-          ],
+          "zoneTypes": ["desert"],
           "excludeZoneTypes": [],
           "locations": [],
           "excludeLocations": []
@@ -2568,16 +2405,12 @@
   },
   {
     "id": "123-123-123.canhao-portatil-de-confete-arcano",
-    "artAssetId": null,
+    "artAssetId": "aafb2fef8b2184c48def346e1ea2db8964cc0ef67eae196e3131ec725ce66d84.webp",
     "name": "Canhão Portátil de Confete Arcano",
     "flavorText": "Ninguém sabe se é ataque ou comemoração até a poeira baixar.",
     "rarity": "epic",
     "slot": "weapon",
-    "tags": [
-      "Canhão",
-      "Duas mãos",
-      "Arcano"
-    ],
+    "tags": ["Canhão", "Duas mãos", "Arcano"],
     "modifiers": [
       {
         "modifier": "attack",
@@ -2589,16 +2422,12 @@
       }
     ],
     "peakRequirement": 52,
-    "classRestriction": [
-      "artificer",
-      "alchemist",
-      "bard"
-    ],
+    "classRestriction": ["bard", "alchemist", "artificer"],
     "blocksShield": true,
     "abilities": [
       {
         "name": "Festa Surpresa",
-        "text": "Dispara contra um oponente (Poder +52) e dá −10 de Esquiva ao alvo por 2 ciclos de combate.",
+        "text": "O alvo recebe um disparo (Ataque + Poder 52) e perde 10 de Esquiva por 2 ciclos.",
         "id": "festa-surpresa",
         "form": "projectile",
         "element": "arcane",
@@ -2611,7 +2440,7 @@
         "power": 52,
         "effects": [
           {
-            "text": "O alvo recebe −10 de Esquiva por 2 ciclos de combate",
+            "text": "O alvo perde 10 de Esquiva por 2 ciclos.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -2673,16 +2502,12 @@
   },
   {
     "id": "123-123-123.capa-de-pele-de-lobo",
-    "artAssetId": null,
+    "artAssetId": "e8ccb9c47503629449c0cee2f9e9f7740d96b08fcd7647d0384ac4ba6d20fd86.webp",
     "name": "Capa de Pele de Lobo",
     "flavorText": "O lobo não queria dar a pele. O inverno insistiu.",
     "rarity": "uncommon",
     "slot": "cape",
-    "tags": [
-      "Capa",
-      "Pele",
-      "Inverno"
-    ],
+    "tags": ["Capa", "Pele", "Inverno"],
     "modifiers": [
       {
         "modifier": "defense",
@@ -2694,16 +2519,12 @@
       }
     ],
     "peakRequirement": 16,
-    "classRestriction": [
-      "ranger",
-      "druid",
-      "warrior"
-    ],
+    "classRestriction": ["warrior", "ranger", "druid"],
     "blocksShield": false,
     "abilities": [],
     "effects": [
       {
-        "text": "Resistência a Gélido",
+        "text": "Enquanto equipado, você tem resistência a Gélido.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -2741,16 +2562,12 @@
   },
   {
     "id": "123-123-123.capa-invisivel-so-o-fecho-aparece",
-    "artAssetId": null,
+    "artAssetId": "4b95bdef8c3f16d13bc447926a58c561300f4e62fba63cbaeffa05d07a2b18fd.webp",
     "name": "Capa Invisível (Só o Fecho Aparece)",
     "flavorText": "Garante discrição quase total, exceto pelo brilho dourado bem no meio do pescoço.",
     "rarity": "legendary",
     "slot": "cape",
-    "tags": [
-      "Capa",
-      "Ilusória",
-      "Arcano"
-    ],
+    "tags": ["Capa", "Ilusória", "Arcano"],
     "modifiers": [
       {
         "modifier": "evasion",
@@ -2766,16 +2583,12 @@
       }
     ],
     "peakRequirement": 80,
-    "classRestriction": [
-      "rogue",
-      "mage",
-      "bard"
-    ],
+    "classRestriction": ["mage", "rogue", "bard"],
     "blocksShield": false,
     "abilities": [
       {
         "name": "Onde Foi Parar?",
-        "text": "Dá ao usuário +25 de Esquiva por 2 turnos de combate.",
+        "text": "Você ganha +25 de Esquiva por 2 turnos seus.",
         "id": "onde-foi-parar",
         "form": "continuous",
         "element": "arcane",
@@ -2788,7 +2601,7 @@
         "power": null,
         "effects": [
           {
-            "text": "+25 de Esquiva por 2 turnos de combate",
+            "text": "Você ganha +25 de Esquiva por 2 turnos seus.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -2823,7 +2636,7 @@
     ],
     "effects": [
       {
-        "text": "Aumenta o valor de fuga em 3",
+        "text": "Enquanto equipado: o valor de fuga aumenta em 3.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -2865,16 +2678,12 @@
   },
   {
     "id": "123-123-123.capuz-de-couro-gasto",
-    "artAssetId": null,
+    "artAssetId": "f9c47d3a6427af2c071038f3d2909795fa277868eb4fbccf163ee092d9d9c2f3.webp",
     "name": "Capuz de Couro Gasto",
     "flavorText": "Gasto nas bordas e cheio de segredos no forro.",
     "rarity": "common",
     "slot": "head",
-    "tags": [
-      "Capuz",
-      "Leve",
-      "Couro"
-    ],
+    "tags": ["Capuz", "Leve", "Couro"],
     "modifiers": [
       {
         "modifier": "evasion",
@@ -2906,16 +2715,12 @@
   },
   {
     "id": "123-123-123.cetro-primordial-da-arvore-mundo",
-    "artAssetId": null,
+    "artAssetId": "75cc0963d2aecc0fb02fab0db71ef76f3eb920665632dd4ee25f61e88c4dc4c5.webp",
     "name": "Cetro Primordial da Árvore-Mundo",
     "flavorText": "Um galho vivo arrancado da raiz que sustenta todos os planos.",
     "rarity": "legendary",
     "slot": "weapon",
-    "tags": [
-      "Cetro",
-      "Foco mágico",
-      "Orgânico"
-    ],
+    "tags": ["Cetro", "Foco mágico", "Orgânico"],
     "modifiers": [
       {
         "modifier": "accuracy",
@@ -2931,16 +2736,12 @@
       }
     ],
     "peakRequirement": 75,
-    "classRestriction": [
-      "druid",
-      "cleric",
-      "mage"
-    ],
+    "classRestriction": ["mage", "cleric", "druid"],
     "blocksShield": false,
     "abilities": [
       {
         "name": "Florescer Ancestral",
-        "text": "Atinge todos os oponentes com metade do dano (Poder +45) e o usuário recupera 12 de vida.",
+        "text": "Atinge todos os oponentes; cada um recebe metade do dano do ataque (Ataque + Poder 45). Você recupera 12 de vida.",
         "id": "florescer-ancestral",
         "form": "area",
         "element": "organic",
@@ -2953,7 +2754,7 @@
         "power": 45,
         "effects": [
           {
-            "text": "Recupera 12 de vida",
+            "text": "Você recupera 12 de vida.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -2979,7 +2780,7 @@
     ],
     "effects": [
       {
-        "text": "Habilidades de Orgânico custam 20% menos Vigor",
+        "text": "Enquanto equipado, suas habilidades de Orgânico custam 20% menos Vigor.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -2995,7 +2796,7 @@
         "mark": "buff"
       },
       {
-        "text": "Habilidades de Terra custam 20% menos Vigor",
+        "text": "Enquanto equipado, suas habilidades de Terra custam 20% menos Vigor.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -3042,16 +2843,12 @@
   },
   {
     "id": "123-123-123.chinelos-de-dedo-com-meia-branca",
-    "artAssetId": null,
+    "artAssetId": "33f6f09203caa20c56ec0f0e8d07f6d8aba20bee7733ed2559a2557eaa61dfc8.webp",
     "name": "Chinelos de Dedo com Meia Branca",
     "flavorText": "Um crime contra a moda e contra quem ousa chutar.",
     "rarity": "common",
     "slot": "feet",
-    "tags": [
-      "Sandália",
-      "Improvisada",
-      "Borracha"
-    ],
+    "tags": ["Sandália", "Improvisada", "Borracha"],
     "modifiers": [
       {
         "modifier": "celerity",
@@ -3068,7 +2865,7 @@
     "abilities": [],
     "effects": [
       {
-        "text": "+3 de Reflexão",
+        "text": "Enquanto equipado: +3 de Reflexão.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -3104,16 +2901,12 @@
   },
   {
     "id": "123-123-123.cimitarra-das-dunas-cortantes",
-    "artAssetId": null,
+    "artAssetId": "d7a119cc9cc20ce10ff0cf41f7385a827ca454f8e7bfa3f01c94c8fcf83ac890.webp",
     "name": "Cimitarra das Dunas Cortantes",
     "flavorText": "Sua curva imita a duna que engoliu o último exército.",
     "rarity": "uncommon",
     "slot": "weapon",
-    "tags": [
-      "Espada",
-      "Curva",
-      "Leve"
-    ],
+    "tags": ["Espada", "Curva", "Leve"],
     "modifiers": [
       {
         "modifier": "attack",
@@ -3125,16 +2918,12 @@
       }
     ],
     "peakRequirement": 22,
-    "classRestriction": [
-      "warrior",
-      "rogue",
-      "ranger"
-    ],
+    "classRestriction": ["warrior", "rogue", "ranger"],
     "blocksShield": false,
     "abilities": [
       {
         "name": "Corte Crescente",
-        "text": "Ataca um oponente (Poder +22).",
+        "text": "O alvo recebe um ataque (Ataque + Poder 22).",
         "id": "corte-crescente",
         "form": "targeted",
         "element": "air",
@@ -3179,16 +2968,12 @@
   },
   {
     "id": "123-123-123.cone-de-sinalizacao-do-paladino",
-    "artAssetId": null,
+    "artAssetId": "27d1ada6bda9deae54d28b1d61f16d5e0a97b86be1c8bb528698009457efd4cf.webp",
     "name": "Cone de Sinalização do Paladino",
     "flavorText": "Símbolo máximo de autoridade viária e retidão moral.",
     "rarity": "common",
     "slot": "head",
-    "tags": [
-      "Elmo",
-      "Improvisada",
-      "Plástico"
-    ],
+    "tags": ["Elmo", "Improvisada", "Plástico"],
     "modifiers": [
       {
         "modifier": "defense",
@@ -3205,13 +2990,10 @@
     "abilities": [],
     "effects": [
       {
-        "text": "Ao entrar numa zona Urbana ou Industrial: +4 de Defesa enquanto estiver nela",
+        "text": "Enquanto equipado, numa zona Urbana ou Industrial: +4 de Defesa.",
         "trigger": {
           "kind": "onEnterZoneFilter",
-          "zoneTypes": [
-            "urban",
-            "industrial"
-          ],
+          "zoneTypes": ["urban", "industrial"],
           "excludeZoneTypes": [],
           "locations": [],
           "excludeLocations": []
@@ -3250,16 +3032,12 @@
   },
   {
     "id": "123-123-123.coroa-de-ossos-do-abismo",
-    "artAssetId": null,
+    "artAssetId": "ad0f34440ac278e9297d3790981e9458dddbb632e5a138f9f4087a329878beb3.webp",
     "name": "Coroa de Ossos do Abismo",
     "flavorText": "Forjada com as costelas de um antigo arauto esquecido nas profundezas.",
     "rarity": "epic",
     "slot": "head",
-    "tags": [
-      "Coroa",
-      "Ritualística",
-      "Osso"
-    ],
+    "tags": ["Coroa", "Ritualística", "Osso"],
     "modifiers": [
       {
         "modifier": "reflection",
@@ -3271,15 +3049,12 @@
       }
     ],
     "peakRequirement": 50,
-    "classRestriction": [
-      "warlock",
-      "cleric"
-    ],
+    "classRestriction": ["cleric", "warlock"],
     "blocksShield": false,
     "abilities": [
       {
         "name": "Olhar Sepultural",
-        "text": "Ataca um oponente (Poder +45) e dá −6 de Defesa ao alvo por 2 ciclos de combate.",
+        "text": "O alvo recebe um ataque (Ataque + Poder 45) e perde 6 de Defesa por 2 ciclos.",
         "id": "olhar-sepultural",
         "form": "targeted",
         "element": "dark",
@@ -3292,7 +3067,7 @@
         "power": 45,
         "effects": [
           {
-            "text": "O alvo recebe −6 de Defesa por 2 ciclos de combate",
+            "text": "O alvo perde 6 de Defesa por 2 ciclos.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -3324,7 +3099,7 @@
     ],
     "effects": [
       {
-        "text": "Ao derrotar um inimigo: recupera 10 de Vigor",
+        "text": "Ao derrotar um inimigo: você recupera 10 de Vigor.",
         "trigger": {
           "kind": "onEnemyDefeated",
           "count": 1,
@@ -3374,16 +3149,12 @@
   },
   {
     "id": "123-123-123.cortina-de-banheiro-do-arquimago",
-    "artAssetId": null,
+    "artAssetId": "94957b7db899a8f01b83fc13d9a507d5a00d33fc02eb769af8816cf7d0e2f227.webp",
     "name": "Cortina de Banheiro do Arquimago",
     "flavorText": "Repele água, ácido e olhares curiosos.",
     "rarity": "uncommon",
     "slot": "cape",
-    "tags": [
-      "Capa",
-      "Impermeável",
-      "Doméstica"
-    ],
+    "tags": ["Capa", "Impermeável", "Doméstica"],
     "modifiers": [
       {
         "modifier": "defense",
@@ -3395,16 +3166,12 @@
       }
     ],
     "peakRequirement": 16,
-    "classRestriction": [
-      "mage",
-      "sorcerer",
-      "alchemist"
-    ],
+    "classRestriction": ["mage", "alchemist", "sorcerer"],
     "blocksShield": false,
     "abilities": [],
     "effects": [
       {
-        "text": "Resistência a Água",
+        "text": "Enquanto equipado, você tem resistência a Água.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -3419,7 +3186,7 @@
         "mark": "buff"
       },
       {
-        "text": "Resistência a Tóxico",
+        "text": "Enquanto equipado, você tem resistência a Tóxico.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -3461,16 +3228,12 @@
   },
   {
     "id": "123-123-123.cota-de-malha-enferrujada",
-    "artAssetId": null,
+    "artAssetId": "07753f4a4f95e7d53d40eefd04c00ea2a0c3381d1ce6ceb060d6fb16fa58c0dd.webp",
     "name": "Cota de Malha Enferrujada",
     "flavorText": "Range a cada passo, mas ainda segura uma flecha.",
     "rarity": "uncommon",
     "slot": "torso",
-    "tags": [
-      "Armadura",
-      "Média",
-      "Metal"
-    ],
+    "tags": ["Armadura", "Média", "Metal"],
     "modifiers": [
       {
         "modifier": "defense",
@@ -3482,16 +3245,12 @@
       }
     ],
     "peakRequirement": 20,
-    "classRestriction": [
-      "warrior",
-      "ranger",
-      "cleric"
-    ],
+    "classRestriction": ["warrior", "cleric", "ranger"],
     "blocksShield": false,
     "abilities": [],
     "effects": [
       {
-        "text": "−5% de Esquiva",
+        "text": "Enquanto equipado: −5% de Esquiva.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -3534,16 +3293,12 @@
   },
   {
     "id": "123-123-123.coturnos-do-passo-espectral",
-    "artAssetId": null,
+    "artAssetId": "fcc2275994dc3c51318d1361744b50ea9b8d438dc994af0fa14b540c108264c7.webp",
     "name": "Coturnos do Passo Espectral",
     "flavorText": "Deixam pegadas que desaparecem antes mesmo de tocar o chão.",
     "rarity": "epic",
     "slot": "feet",
-    "tags": [
-      "Bota",
-      "Leve",
-      "Etérea"
-    ],
+    "tags": ["Bota", "Leve", "Etérea"],
     "modifiers": [
       {
         "modifier": "evasion",
@@ -3555,16 +3310,12 @@
       }
     ],
     "peakRequirement": 52,
-    "classRestriction": [
-      "rogue",
-      "monk",
-      "warlock"
-    ],
+    "classRestriction": ["rogue", "monk", "warlock"],
     "blocksShield": false,
     "abilities": [
       {
         "name": "Desvanecer",
-        "text": "Dá ao usuário +20 de Esquiva por 1 ciclo de combate.",
+        "text": "Você ganha +20 de Esquiva por 1 ciclo.",
         "id": "desvanecer",
         "form": "targeted",
         "element": "spiritual",
@@ -3577,7 +3328,7 @@
         "power": null,
         "effects": [
           {
-            "text": "+20 de Esquiva por 1 ciclo de combate",
+            "text": "Você ganha +20 de Esquiva por 1 ciclo.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -3635,16 +3386,12 @@
   },
   {
     "id": "123-123-123.couraca-de-escamas-de-dragao",
-    "artAssetId": null,
+    "artAssetId": "8e4d73790e1c582a00691208f2eab9aed8f4ca75029de9bd1fd03ac35996766f.webp",
     "name": "Couraça de Escamas de Dragão",
     "flavorText": "Mesmo após séculos fria, cada escama ainda irradia o calor da forja primordial.",
     "rarity": "epic",
     "slot": "torso",
-    "tags": [
-      "Armadura",
-      "Pesada",
-      "Escama"
-    ],
+    "tags": ["Armadura", "Pesada", "Escama"],
     "modifiers": [
       {
         "modifier": "defense",
@@ -3656,14 +3403,12 @@
       }
     ],
     "peakRequirement": 55,
-    "classRestriction": [
-      "warrior"
-    ],
+    "classRestriction": ["warrior"],
     "blocksShield": false,
     "abilities": [
       {
         "name": "Escamas Ardentes",
-        "text": "Enquanto equipado, dá resistência a Fogo e +8 de Reflexão.",
+        "text": "Enquanto equipado, você tem resistência a Fogo e +8 de Reflexão.",
         "id": "escamas-ardentes",
         "form": "passive",
         "element": "fire",
@@ -3671,7 +3416,7 @@
         "power": null,
         "effects": [
           {
-            "text": "Resistência a Fogo",
+            "text": "Resistência a Fogo.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -3686,7 +3431,7 @@
             "mark": "buff"
           },
           {
-            "text": "+8 de Reflexão",
+            "text": "+8 de Reflexão.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -3717,7 +3462,7 @@
     ],
     "effects": [
       {
-        "text": "−10% de Celeridade",
+        "text": "Enquanto equipado: −10% de Celeridade.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -3768,16 +3513,12 @@
   },
   {
     "id": "123-123-123.coxotes-de-malha-de-mithril",
-    "artAssetId": null,
+    "artAssetId": "3a20e3947489d3ba2701c60368254790e0f21e992f753b54426ef625b2d00ea9.webp",
     "name": "Coxotes de Malha de Mithril",
     "flavorText": "Leves como seda, teimosos como uma montanha.",
     "rarity": "rare",
     "slot": "legs",
-    "tags": [
-      "Calça",
-      "Leve",
-      "Metal"
-    ],
+    "tags": ["Calça", "Leve", "Metal"],
     "modifiers": [
       {
         "modifier": "defense",
@@ -3816,16 +3557,12 @@
   },
   {
     "id": "123-123-123.desentupidor-de-pia-sagrado",
-    "artAssetId": null,
+    "artAssetId": "444cf67440ab8f24adc678f1b1a71fde28158dddc0f931f2cf54031d705293e7.webp",
     "name": "Desentupidor de Pia Sagrado",
     "flavorText": "Purifica até as masmorras mais entupidas pelo mal.",
     "rarity": "common",
     "slot": "weapon",
-    "tags": [
-      "Clava",
-      "Improvisada",
-      "Borracha"
-    ],
+    "tags": ["Clava", "Improvisada", "Borracha"],
     "modifiers": [
       {
         "modifier": "attack",
@@ -3837,21 +3574,15 @@
       }
     ],
     "peakRequirement": 10,
-    "classRestriction": [
-      "cleric",
-      "warrior"
-    ],
+    "classRestriction": ["warrior", "cleric"],
     "blocksShield": false,
     "abilities": [],
     "effects": [
       {
-        "text": "Ao enfrentar uma Aberração ou um Elemental: +5 de Ataque até o fim do combate",
+        "text": "Ao enfrentar uma Aberração ou um Elemental: você ganha +5 de Ataque até o fim do combate.",
         "trigger": {
           "kind": "onEngageEnemyType",
-          "enemyTypes": [
-            "aberration",
-            "elemental"
-          ]
+          "enemyTypes": ["aberration", "elemental"]
         },
         "cost": [],
         "activation": [
@@ -3891,16 +3622,12 @@
   },
   {
     "id": "123-123-123.diadema-do-sol-poente",
-    "artAssetId": null,
+    "artAssetId": "d71d58f68b801994000a5eb8bf0a0e2979e0e4394547ca07d2280cdc482752d0.webp",
     "name": "Diadema do Sol Poente",
     "flavorText": "Guarda o último raio dourado antes que a noite caia sobre o templo.",
     "rarity": "epic",
     "slot": "head",
-    "tags": [
-      "Diadema",
-      "Sagrada",
-      "Ouro"
-    ],
+    "tags": ["Diadema", "Sagrada", "Ouro"],
     "modifiers": [
       {
         "modifier": "defense",
@@ -3912,15 +3639,12 @@
       }
     ],
     "peakRequirement": 48,
-    "classRestriction": [
-      "cleric",
-      "bard"
-    ],
+    "classRestriction": ["cleric", "bard"],
     "blocksShield": false,
     "abilities": [
       {
         "name": "Aura Solar",
-        "text": "Dá ao usuário +6 de Defesa por 3 turnos de combate.",
+        "text": "Você ganha +6 de Defesa por 3 turnos seus.",
         "id": "aura-solar",
         "form": "continuous",
         "element": "celestial",
@@ -3933,7 +3657,7 @@
         "power": null,
         "effects": [
           {
-            "text": "+6 de Defesa por 3 turnos de combate",
+            "text": "Você ganha +6 de Defesa por 3 turnos seus.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -3968,7 +3692,7 @@
     ],
     "effects": [
       {
-        "text": "Habilidades de Celestial custam 10% menos Vigor",
+        "text": "Enquanto equipado, suas habilidades de Celestial custam 10% menos Vigor.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -4015,16 +3739,12 @@
   },
   {
     "id": "123-123-123.egide-espelhada-de-cristal",
-    "artAssetId": null,
+    "artAssetId": "1715b75b686d6a7a13a856b747f91ae6e4b448f1ee6320708d4790744652893e.webp",
     "name": "Égide Espelhada de Cristal",
     "flavorText": "Reflete não apenas golpes, mas a própria malícia do atacante.",
     "rarity": "epic",
     "slot": "shield",
-    "tags": [
-      "Escudo médio",
-      "Mágica",
-      "Cristal"
-    ],
+    "tags": ["Escudo médio", "Mágica", "Cristal"],
     "modifiers": [
       {
         "modifier": "defense",
@@ -4036,16 +3756,12 @@
       }
     ],
     "peakRequirement": 56,
-    "classRestriction": [
-      "cleric",
-      "mage",
-      "artificer"
-    ],
+    "classRestriction": ["mage", "cleric", "artificer"],
     "blocksShield": false,
     "abilities": [
       {
         "name": "Refletir Feitiço",
-        "text": "Dá ao usuário +20 de Reflexão por 1 ciclo de combate.",
+        "text": "Você ganha +20 de Reflexão por 1 ciclo.",
         "id": "refletir-feitico",
         "form": "targeted",
         "element": "arcane",
@@ -4058,7 +3774,7 @@
         "power": null,
         "effects": [
           {
-            "text": "+20 de Reflexão por 1 ciclo de combate",
+            "text": "Você ganha +20 de Reflexão por 1 ciclo.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -4090,7 +3806,7 @@
     ],
     "effects": [
       {
-        "text": "+10 de Reflexão",
+        "text": "Enquanto equipado: +10 de Reflexão.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -4141,16 +3857,12 @@
   },
   {
     "id": "123-123-123.elmo-de-ferro-rebitado",
-    "artAssetId": null,
+    "artAssetId": "fbe42e88d4422ff66aafc7d572a86d1e471f5f4c2b2237831d46fb1742e2bc83.webp",
     "name": "Elmo de Ferro Rebitado",
     "flavorText": "Cada rebite foi martelado por um aprendiz diferente.",
     "rarity": "uncommon",
     "slot": "head",
-    "tags": [
-      "Elmo",
-      "Pesada",
-      "Metal"
-    ],
+    "tags": ["Elmo", "Pesada", "Metal"],
     "modifiers": [
       {
         "modifier": "defense",
@@ -4158,15 +3870,12 @@
       }
     ],
     "peakRequirement": 18,
-    "classRestriction": [
-      "warrior",
-      "cleric"
-    ],
+    "classRestriction": ["warrior", "cleric"],
     "blocksShield": false,
     "abilities": [],
     "effects": [
       {
-        "text": "−5% de Celeridade",
+        "text": "Enquanto equipado: −5% de Celeridade.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -4186,7 +3895,7 @@
         "mark": "debuff"
       },
       {
-        "text": "+3 de Defesa",
+        "text": "Enquanto equipado: +3 de Defesa.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -4233,10 +3942,7 @@
     "flavorText": "O colchão cuspiu o hóspede. O escudo ficou com a parte que quicava.",
     "rarity": "rare",
     "slot": "shield",
-    "tags": [
-      "Escudo",
-      "Leve"
-    ],
+    "tags": ["Escudo", "Leve"],
     "modifiers": [
       {
         "modifier": "defense",
@@ -4279,16 +3985,12 @@
   },
   {
     "id": "123-123-123.escudo-redondo-de-pinho-e-ferro",
-    "artAssetId": null,
+    "artAssetId": "b2b36830098463b46dfecd03c291d3af47c6912b6efae2b9bc24791200497cf8.webp",
     "name": "Escudo Redondo de Pinho e Ferro",
     "flavorText": "Pinho para aguentar, ferro para não rachar.",
     "rarity": "uncommon",
     "slot": "shield",
-    "tags": [
-      "Escudo médio",
-      "Madeira",
-      "Metal"
-    ],
+    "tags": ["Escudo médio", "Madeira", "Metal"],
     "modifiers": [
       {
         "modifier": "defense",
@@ -4300,11 +4002,7 @@
       }
     ],
     "peakRequirement": 18,
-    "classRestriction": [
-      "warrior",
-      "cleric",
-      "ranger"
-    ],
+    "classRestriction": ["warrior", "cleric", "ranger"],
     "blocksShield": false,
     "abilities": [],
     "effects": [],
@@ -4335,16 +4033,12 @@
   },
   {
     "id": "123-123-123.escudo-torre-da-muralha",
-    "artAssetId": null,
+    "artAssetId": "a1e682feba22e124eae60358e0e186e4b57f594991bc048ad54959c19d9fc811.webp",
     "name": "Escudo-Torre da Muralha",
     "flavorText": "Arrancado da muralha, e a muralha nunca reclamou.",
     "rarity": "rare",
     "slot": "shield",
-    "tags": [
-      "Escudo pesado",
-      "Pesada",
-      "Metal"
-    ],
+    "tags": ["Escudo pesado", "Pesada", "Metal"],
     "modifiers": [
       {
         "modifier": "defense",
@@ -4356,15 +4050,12 @@
       }
     ],
     "peakRequirement": 32,
-    "classRestriction": [
-      "warrior",
-      "cleric"
-    ],
+    "classRestriction": ["warrior", "cleric"],
     "blocksShield": false,
     "abilities": [
       {
         "name": "Postura Inabalável",
-        "text": "Dá ao usuário +15 de Defesa por 2 turnos de combate.",
+        "text": "Você ganha +15 de Defesa por 2 turnos seus.",
         "id": "postura-inabalavel",
         "form": "continuous",
         "element": "earth",
@@ -4377,7 +4068,7 @@
         "power": null,
         "effects": [
           {
-            "text": "+15 de Defesa por 2 turnos de combate",
+            "text": "Você ganha +15 de Defesa por 2 turnos seus.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -4412,7 +4103,7 @@
     ],
     "effects": [
       {
-        "text": "−10% de Celeridade",
+        "text": "Enquanto equipado: −10% de Celeridade.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -4455,16 +4146,12 @@
   },
   {
     "id": "123-123-123.espada-de-papelao-do-heroi-imaginario",
-    "artAssetId": null,
+    "artAssetId": "b844702fc3a5bc9e7dc38d8aa61440ca495f8bbe751039d50455cb64bff3e557.webp",
     "name": "Espada de Papelão do Herói Imaginário",
     "flavorText": "Nas mãos de quem realmente acredita, corta mais fundo que aço valiriano.",
     "rarity": "legendary",
     "slot": "weapon",
-    "tags": [
-      "Espada",
-      "Ilusória",
-      "Psíquico"
-    ],
+    "tags": ["Espada", "Ilusória", "Psíquico"],
     "modifiers": [
       {
         "modifier": "attack",
@@ -4480,16 +4167,12 @@
       }
     ],
     "peakRequirement": 85,
-    "classRestriction": [
-      "bard",
-      "sorcerer",
-      "warrior"
-    ],
+    "classRestriction": ["warrior", "bard", "sorcerer"],
     "blocksShield": false,
     "abilities": [
       {
         "name": "Golpe de Pura Imaginação",
-        "text": "Ataca um oponente (Poder +80).",
+        "text": "O alvo recebe um ataque (Ataque + Poder 80).",
         "id": "golpe-de-pura-imaginacao",
         "form": "targeted",
         "element": "psychic",
@@ -4512,7 +4195,7 @@
     ],
     "effects": [
       {
-        "text": "Habilidades de Psíquico custam 25% menos Vigor",
+        "text": "Enquanto equipado, suas habilidades de Psíquico custam 25% menos Vigor.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -4528,7 +4211,7 @@
         "mark": "buff"
       },
       {
-        "text": "Com a mão vazia: Ataque cai para 0",
+        "text": "Enquanto equipado, com a mão vazia, seu Ataque cai para 0.",
         "trigger": {
           "kind": "whileHandCount",
           "count": 0,
@@ -4538,9 +4221,7 @@
         "activation": [
           {
             "kind": "zeroModifiers",
-            "modifiers": [
-              "attack"
-            ]
+            "modifiers": ["attack"]
           }
         ],
         "duration": {
@@ -4580,16 +4261,12 @@
   },
   {
     "id": "123-123-123.frigideira-de-ferro-fundido-da-vovo",
-    "artAssetId": null,
+    "artAssetId": "793f55bb308e5e3a732b05be463559e1a289d1a63ffd3cc1b7bc4225f4fe4169.webp",
     "name": "Frigideira de Ferro Fundido da Vovó",
     "flavorText": "O segredo do tempero é o mesmo de sua letalidade: ferro puro e décadas de uso.",
     "rarity": "common",
     "slot": "weapon",
-    "tags": [
-      "Clava",
-      "Pesada",
-      "Utensílio"
-    ],
+    "tags": ["Clava", "Pesada", "Utensílio"],
     "modifiers": [
       {
         "modifier": "attack",
@@ -4606,7 +4283,7 @@
     "abilities": [
       {
         "name": "CLANG! Ensurdecedor",
-        "text": "Ataca um oponente (Poder +22) e dá −4 de Precisão ao alvo por 1 ciclo de combate.",
+        "text": "O alvo recebe um ataque (Ataque + Poder 22) e perde 4 de Precisão por 1 ciclo.",
         "id": "clang-ensurdecedor",
         "form": "targeted",
         "element": "sonic",
@@ -4619,7 +4296,7 @@
         "power": 22,
         "effects": [
           {
-            "text": "O alvo recebe −4 de Precisão por 1 ciclo de combate",
+            "text": "O alvo perde 4 de Precisão por 1 ciclo.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -4677,16 +4354,12 @@
   },
   {
     "id": "123-123-123.galochas-de-sapo-coaxante",
-    "artAssetId": null,
+    "artAssetId": "a9fa1a142b75b87f3fb5be8c39d656317045d79e1da638d1f44cd8f9ed4b6de6.webp",
     "name": "Galochas de Sapo Coaxante",
     "flavorText": "Coaxam a cada passo. Os sapos do pântano respondem.",
     "rarity": "uncommon",
     "slot": "feet",
-    "tags": [
-      "Bota",
-      "Anfíbia",
-      "Borracha"
-    ],
+    "tags": ["Bota", "Anfíbia", "Borracha"],
     "modifiers": [
       {
         "modifier": "evasion",
@@ -4698,21 +4371,15 @@
       }
     ],
     "peakRequirement": 20,
-    "classRestriction": [
-      "druid",
-      "ranger",
-      "alchemist"
-    ],
+    "classRestriction": ["ranger", "druid", "alchemist"],
     "blocksShield": false,
     "abilities": [],
     "effects": [
       {
-        "text": "Ao entrar numa zona Pantanosa: +6 de Esquiva enquanto estiver nela",
+        "text": "Enquanto equipado, numa zona Pantanosa: +6 de Esquiva.",
         "trigger": {
           "kind": "onEnterZoneFilter",
-          "zoneTypes": [
-            "swamp"
-          ],
+          "zoneTypes": ["swamp"],
           "excludeZoneTypes": [],
           "locations": [],
           "excludeLocations": []
@@ -4758,16 +4425,12 @@
   },
   {
     "id": "123-123-123.grevas-de-bronze-antigo",
-    "artAssetId": null,
+    "artAssetId": "6e916ca0eb2b6026b2ffc12b9f68d11ed38ed0dc58b8c819d1aa5ec356ef821d.webp",
     "name": "Grevas de Bronze Antigo",
     "flavorText": "O bronze ficou verde; a firmeza, não.",
     "rarity": "uncommon",
     "slot": "legs",
-    "tags": [
-      "Greva",
-      "Pesada",
-      "Metal"
-    ],
+    "tags": ["Greva", "Pesada", "Metal"],
     "modifiers": [
       {
         "modifier": "defense",
@@ -4779,21 +4442,15 @@
       }
     ],
     "peakRequirement": 22,
-    "classRestriction": [
-      "warrior",
-      "cleric",
-      "monk"
-    ],
+    "classRestriction": ["warrior", "cleric", "monk"],
     "blocksShield": false,
     "abilities": [],
     "effects": [
       {
-        "text": "Ao entrar numa zona Montanhosa: +4 de Defesa enquanto estiver nela",
+        "text": "Enquanto equipado, numa zona Montanhosa: +4 de Defesa.",
         "trigger": {
           "kind": "onEnterZoneFilter",
-          "zoneTypes": [
-            "mountainous"
-          ],
+          "zoneTypes": ["mountainous"],
           "excludeZoneTypes": [],
           "locations": [],
           "excludeLocations": []
@@ -4844,11 +4501,7 @@
     "flavorText": "As correntes não servem para proteger o livro, mas para impedir que o que está dentro escape.",
     "rarity": "rare",
     "slot": "weapon",
-    "tags": [
-      "Tomo",
-      "Foco mágico",
-      "Obscuro"
-    ],
+    "tags": ["Tomo", "Foco mágico", "Obscuro"],
     "modifiers": [
       {
         "modifier": "accuracy",
@@ -4860,15 +4513,12 @@
       }
     ],
     "peakRequirement": 34,
-    "classRestriction": [
-      "mage",
-      "warlock"
-    ],
+    "classRestriction": ["mage", "warlock"],
     "blocksShield": false,
     "abilities": [
       {
         "name": "Sifão Abissal",
-        "text": "Ataca um oponente (Poder +38) e o usuário recupera 8 de vida.",
+        "text": "O alvo recebe um ataque (Ataque + Poder 38). Você recupera 8 de vida.",
         "id": "sifao-abissal",
         "form": "targeted",
         "element": "dark",
@@ -4881,7 +4531,7 @@
         "power": 38,
         "effects": [
           {
-            "text": "Recupera 8 de vida",
+            "text": "Você recupera 8 de vida.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -4933,16 +4583,12 @@
   },
   {
     "id": "123-123-123.lamina-solar-do-juizo",
-    "artAssetId": null,
+    "artAssetId": "64eb3c357069ae172b6f7b0adbcdc929dcd687872c72774d3efd11fbec154c3b.webp",
     "name": "Lâmina Solar do Juízo",
     "flavorText": "Sua lâmina cega os ímpios com a luz implacável do meio-dia.",
     "rarity": "legendary",
     "slot": "weapon",
-    "tags": [
-      "Espada",
-      "Rúnica",
-      "Celestial"
-    ],
+    "tags": ["Espada", "Rúnica", "Celestial"],
     "modifiers": [
       {
         "modifier": "attack",
@@ -4958,15 +4604,12 @@
       }
     ],
     "peakRequirement": 85,
-    "classRestriction": [
-      "warrior",
-      "cleric"
-    ],
+    "classRestriction": ["warrior", "cleric"],
     "blocksShield": false,
     "abilities": [
       {
         "name": "Veredito Celestial",
-        "text": "Ataca um oponente (Poder +75).",
+        "text": "O alvo recebe um ataque (Ataque + Poder 75).",
         "id": "veredito-celestial",
         "form": "targeted",
         "element": "celestial",
@@ -4989,7 +4632,7 @@
     ],
     "effects": [
       {
-        "text": "Habilidades de Celestial custam 25% menos Vigor",
+        "text": "Enquanto equipado, suas habilidades de Celestial custam 25% menos Vigor.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -5036,16 +4679,12 @@
   },
   {
     "id": "123-123-123.lanca-de-freixo-de-milicia",
-    "artAssetId": null,
+    "artAssetId": "97f3fe66b2ffea10f43604e10f1018d7924034f1fd743d90d6b043a6ca6da2f4.webp",
     "name": "Lança de Freixo de Milícia",
     "flavorText": "Toda vila tem uma. Poucas ainda têm quem a segure.",
     "rarity": "common",
     "slot": "weapon",
-    "tags": [
-      "Lança",
-      "Haste",
-      "Duas mãos"
-    ],
+    "tags": ["Lança", "Haste", "Duas mãos"],
     "modifiers": [
       {
         "modifier": "attack",
@@ -5085,10 +4724,7 @@
     "flavorText": "Quando o rei se ergueu, o manto continuou ajoelhado.",
     "rarity": "epic",
     "slot": "torso",
-    "tags": [
-      "Manto",
-      "Leve"
-    ],
+    "tags": ["Manto", "Leve"],
     "modifiers": [
       {
         "modifier": "defense",
@@ -5105,7 +4741,7 @@
     "abilities": [],
     "effects": [
       {
-        "text": "+8 de Reflexão",
+        "text": "Enquanto equipado: +8 de Reflexão.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -5156,16 +4792,12 @@
   },
   {
     "id": "123-123-123.manto-de-camuflagem-do-pantano",
-    "artAssetId": null,
+    "artAssetId": "a9fe4219eb99c35a9de3b58cdd2c14c79e1f454de7b9c01295c87e8fc321f387.webp",
     "name": "Manto de Camuflagem do Pântano",
     "flavorText": "Tecido com musgo vivo, que cresce quando ninguém olha.",
     "rarity": "rare",
     "slot": "cape",
-    "tags": [
-      "Capa",
-      "Leve",
-      "Furtiva"
-    ],
+    "tags": ["Capa", "Leve", "Furtiva"],
     "modifiers": [
       {
         "modifier": "evasion",
@@ -5177,16 +4809,12 @@
       }
     ],
     "peakRequirement": 30,
-    "classRestriction": [
-      "rogue",
-      "ranger",
-      "druid"
-    ],
+    "classRestriction": ["rogue", "ranger", "druid"],
     "blocksShield": false,
     "abilities": [
       {
         "name": "Sumir na Névoa",
-        "text": "Dá ao usuário +15 de Esquiva por 2 turnos de combate.",
+        "text": "Você ganha +15 de Esquiva por 2 turnos seus.",
         "id": "sumir-na-nevoa",
         "form": "continuous",
         "element": "organic",
@@ -5199,7 +4827,7 @@
         "power": null,
         "effects": [
           {
-            "text": "+15 de Esquiva por 2 turnos de combate",
+            "text": "Você ganha +15 de Esquiva por 2 turnos seus.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -5234,12 +4862,10 @@
     ],
     "effects": [
       {
-        "text": "Ao entrar numa zona Pantanosa: +5 de Esquiva enquanto estiver nela",
+        "text": "Enquanto equipado, numa zona Pantanosa: +5 de Esquiva.",
         "trigger": {
           "kind": "onEnterZoneFilter",
-          "zoneTypes": [
-            "swamp"
-          ],
+          "zoneTypes": ["swamp"],
           "excludeZoneTypes": [],
           "locations": [],
           "excludeLocations": []
@@ -5289,16 +4915,12 @@
   },
   {
     "id": "123-123-123.manto-de-la-de-vigia",
-    "artAssetId": null,
+    "artAssetId": "58a7221cc8b7af2953a3aaf625be7d90f29eac88cf237d3c154adb3933b6904a.webp",
     "name": "Manto de Lã de Vigia",
     "flavorText": "Esquenta a noite inteira, e o vigia também.",
     "rarity": "common",
     "slot": "cape",
-    "tags": [
-      "Capa",
-      "Pesada",
-      "Tecido"
-    ],
+    "tags": ["Capa", "Pesada", "Tecido"],
     "modifiers": [
       {
         "modifier": "defense",
@@ -5311,7 +4933,7 @@
     "abilities": [],
     "effects": [
       {
-        "text": "+2 de Defesa",
+        "text": "Enquanto equipado: +2 de Defesa.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -5347,16 +4969,12 @@
   },
   {
     "id": "123-123-123.manto-estelar-do-arquimago",
-    "artAssetId": null,
+    "artAssetId": "5c98cbf79408f6051c0a6a88d2235404416abc25c4e3c3f16ac6cdc79a87d371.webp",
     "name": "Manto Estelar do Arquimago",
     "flavorText": "Constelações inteiras parecem se mover lentamente na trama deste tecido.",
     "rarity": "legendary",
     "slot": "torso",
-    "tags": [
-      "Manto",
-      "Leve",
-      "Mágica"
-    ],
+    "tags": ["Manto", "Leve", "Mágica"],
     "modifiers": [
       {
         "modifier": "accuracy",
@@ -5372,15 +4990,12 @@
       }
     ],
     "peakRequirement": 75,
-    "classRestriction": [
-      "mage",
-      "sorcerer"
-    ],
+    "classRestriction": ["mage", "sorcerer"],
     "blocksShield": false,
     "abilities": [
       {
         "name": "Véu Cósmico",
-        "text": "Dá ao usuário +10 de Defesa por 3 turnos de combate.",
+        "text": "Você ganha +10 de Defesa por 3 turnos seus.",
         "id": "veu-cosmico",
         "form": "continuous",
         "element": "cosmic",
@@ -5393,7 +5008,7 @@
         "power": null,
         "effects": [
           {
-            "text": "+10 de Defesa por 3 turnos de combate",
+            "text": "Você ganha +10 de Defesa por 3 turnos seus.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -5428,7 +5043,7 @@
     ],
     "effects": [
       {
-        "text": "Habilidades de Cósmico custam 20% menos Vigor",
+        "text": "Enquanto equipado, suas habilidades de Cósmico custam 20% menos Vigor.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -5444,7 +5059,7 @@
         "mark": "buff"
       },
       {
-        "text": "Habilidades de Arcano custam 20% menos Vigor",
+        "text": "Enquanto equipado, suas habilidades de Arcano custam 20% menos Vigor.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -5491,16 +5106,12 @@
   },
   {
     "id": "123-123-123.marreta-de-guerra-da-forja",
-    "artAssetId": null,
+    "artAssetId": "cffbf56cee2ed6c250ca6d6d7aff1fa9d308eb80b7bc46c51b1a03bf2494cc3a.webp",
     "name": "Marreta de Guerra da Forja",
     "flavorText": "Feita originalmente para dobrar aço incandescente, serve igualmente bem contra armaduras.",
     "rarity": "rare",
     "slot": "weapon",
-    "tags": [
-      "Martelo",
-      "Pesada",
-      "Duas mãos"
-    ],
+    "tags": ["Martelo", "Pesada", "Duas mãos"],
     "modifiers": [
       {
         "modifier": "attack",
@@ -5512,15 +5123,12 @@
       }
     ],
     "peakRequirement": 35,
-    "classRestriction": [
-      "warrior",
-      "artificer"
-    ],
+    "classRestriction": ["warrior", "artificer"],
     "blocksShield": true,
     "abilities": [
       {
         "name": "Esmagar Armadura",
-        "text": "Ataca um oponente (Poder +45) e dá −8 de Defesa ao alvo até o fim do combate.",
+        "text": "O alvo recebe um ataque (Ataque + Poder 45) e perde 8 de Defesa até o fim do combate.",
         "id": "esmagar-armadura",
         "form": "targeted",
         "element": "earth",
@@ -5533,7 +5141,7 @@
         "power": 45,
         "effects": [
           {
-            "text": "O alvo recebe −8 de Defesa até o fim do combate",
+            "text": "O alvo perde 8 de Defesa até o fim do combate.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -5564,7 +5172,7 @@
     ],
     "effects": [
       {
-        "text": "−10% de Celeridade",
+        "text": "Enquanto equipado: −10% de Celeridade.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -5619,11 +5227,7 @@
     "flavorText": "A última batida encerrou o expediente e afundou o relógio na parede.",
     "rarity": "epic",
     "slot": "weapon",
-    "tags": [
-      "Martelo",
-      "Pesada",
-      "Duas mãos"
-    ],
+    "tags": ["Martelo", "Pesada", "Duas mãos"],
     "modifiers": [
       {
         "modifier": "attack",
@@ -5635,15 +5239,12 @@
       }
     ],
     "peakRequirement": 52,
-    "classRestriction": [
-      "warrior",
-      "artificer"
-    ],
+    "classRestriction": ["warrior", "artificer"],
     "blocksShield": true,
     "abilities": [
       {
         "name": "Bater o Ponto",
-        "text": "Desfere uma martelada contra um oponente (Poder +40).",
+        "text": "O alvo recebe um ataque (Ataque + Poder 40).",
         "id": "bater-o-ponto",
         "form": "targeted",
         "element": null,
@@ -5666,7 +5267,7 @@
     ],
     "effects": [
       {
-        "text": "−10% de Celeridade",
+        "text": "Enquanto equipado: −10% de Celeridade.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -5717,16 +5318,12 @@
   },
   {
     "id": "123-123-123.mascara-funeraria-de-obsidiana",
-    "artAssetId": null,
+    "artAssetId": "4127c0385bb6fc5b853f52282ad9462bac298edc87588dcf5a7587f6beacee98.webp",
     "name": "Máscara Funerária de Obsidiana",
     "flavorText": "Permite enxergar aquilo que os vivos preferem ignorar.",
     "rarity": "rare",
     "slot": "head",
-    "tags": [
-      "Máscara",
-      "Ritualística",
-      "Pedra"
-    ],
+    "tags": ["Máscara", "Ritualística", "Pedra"],
     "modifiers": [
       {
         "modifier": "accuracy",
@@ -5738,15 +5335,12 @@
       }
     ],
     "peakRequirement": 30,
-    "classRestriction": [
-      "rogue",
-      "warlock"
-    ],
+    "classRestriction": ["rogue", "warlock"],
     "blocksShield": false,
     "abilities": [
       {
         "name": "Visão do Véu",
-        "text": "Enquanto equipado, reduz em 15% o custo de Vigor das habilidades de Espiritual e de Obscuro.",
+        "text": "Enquanto equipado, suas habilidades de Espiritual e de Obscuro custam 15% menos Vigor.",
         "id": "visao-do-veu",
         "form": "passive",
         "element": "spiritual",
@@ -5754,7 +5348,7 @@
         "power": null,
         "effects": [
           {
-            "text": "Habilidades de Espiritual custam 15% menos Vigor",
+            "text": "Suas habilidades de Espiritual custam 15% menos Vigor.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -5770,7 +5364,7 @@
             "mark": "buff"
           },
           {
-            "text": "Habilidades de Obscuro custam 15% menos Vigor",
+            "text": "Suas habilidades de Obscuro custam 15% menos Vigor.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -5797,7 +5391,7 @@
     ],
     "effects": [
       {
-        "text": "Ao derrotar um inimigo: compra 1 carta de atributo",
+        "text": "Ao derrotar um inimigo: compre 1 carta do deck de atributos.",
         "trigger": {
           "kind": "onEnemyDefeated",
           "count": 1,
@@ -5843,16 +5437,12 @@
   },
   {
     "id": "123-123-123.montante-do-matador-de-titas",
-    "artAssetId": null,
+    "artAssetId": "74ae46d337ab50b24bffc854d789c452da6ba3bb820a08e92fc93e74b344d7e5.webp",
     "name": "Montante do Matador de Titãs",
     "flavorText": "São necessários dois homens apenas para erguê-la do chão.",
     "rarity": "epic",
     "slot": "weapon",
-    "tags": [
-      "Espada",
-      "Pesada",
-      "Duas mãos"
-    ],
+    "tags": ["Espada", "Pesada", "Duas mãos"],
     "modifiers": [
       {
         "modifier": "attack",
@@ -5864,14 +5454,12 @@
       }
     ],
     "peakRequirement": 55,
-    "classRestriction": [
-      "warrior"
-    ],
+    "classRestriction": ["warrior"],
     "blocksShield": true,
     "abilities": [
       {
         "name": "Fenda Sísmica",
-        "text": "Atinge todos os oponentes com metade do dano (Poder +50).",
+        "text": "Atinge todos os oponentes; cada um recebe metade do dano do ataque (Ataque + Poder 50).",
         "id": "fenda-sismica",
         "form": "area",
         "element": "earth",
@@ -5894,7 +5482,7 @@
     ],
     "effects": [
       {
-        "text": "−15% de Celeridade",
+        "text": "Enquanto equipado: −15% de Celeridade.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -5945,16 +5533,12 @@
   },
   {
     "id": "123-123-123.pantufas-de-coelho-assassino",
-    "artAssetId": null,
+    "artAssetId": "62f023ef68422488c07bbd0cf5a55c56a1d0a151d80667d806e836d5b5e8e961.webp",
     "name": "Pantufas de Coelho Assassino",
     "flavorText": "Fofas por fora. Por dentro, só dentes.",
     "rarity": "rare",
     "slot": "feet",
-    "tags": [
-      "Pantufa",
-      "Leve",
-      "Felpuda"
-    ],
+    "tags": ["Pantufa", "Leve", "Felpuda"],
     "modifiers": [
       {
         "modifier": "celerity",
@@ -5966,16 +5550,12 @@
       }
     ],
     "peakRequirement": 34,
-    "classRestriction": [
-      "rogue",
-      "monk",
-      "bard"
-    ],
+    "classRestriction": ["rogue", "monk", "bard"],
     "blocksShield": false,
     "abilities": [
       {
         "name": "Salto Dentuço",
-        "text": "Ataca um oponente (Poder +38).",
+        "text": "O alvo recebe um ataque (Ataque + Poder 38).",
         "id": "salto-dentuco",
         "form": "targeted",
         "element": "blood",
@@ -5998,7 +5578,7 @@
     ],
     "effects": [
       {
-        "text": "Aumenta o valor de fuga em 3",
+        "text": "Enquanto equipado: o valor de fuga aumenta em 3.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -6040,16 +5620,12 @@
   },
   {
     "id": "123-123-123.perneiras-das-sombras-silenciosas",
-    "artAssetId": null,
+    "artAssetId": "20d4939201162cd0bc59360f979f655634c04565b13d5a0e05aa417eb3984345.webp",
     "name": "Perneiras das Sombras Silenciosas",
     "flavorText": "Costuradas com fios colhidos à meia-noite; não produzem som nem sobre folhas secas.",
     "rarity": "rare",
     "slot": "legs",
-    "tags": [
-      "Perneira",
-      "Leve",
-      "Furtiva"
-    ],
+    "tags": ["Perneira", "Leve", "Furtiva"],
     "modifiers": [
       {
         "modifier": "evasion",
@@ -6061,15 +5637,12 @@
       }
     ],
     "peakRequirement": 35,
-    "classRestriction": [
-      "rogue",
-      "ranger"
-    ],
+    "classRestriction": ["rogue", "ranger"],
     "blocksShield": false,
     "abilities": [
       {
         "name": "Passo Espectral",
-        "text": "Dá ao usuário +20 de Esquiva por 1 ciclo de combate.",
+        "text": "Você ganha +20 de Esquiva por 1 ciclo.",
         "id": "passo-espectral",
         "form": "targeted",
         "element": "dark",
@@ -6082,7 +5655,7 @@
         "power": null,
         "effects": [
           {
-            "text": "+20 de Esquiva por 1 ciclo de combate",
+            "text": "Você ganha +20 de Esquiva por 1 ciclo.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -6114,7 +5687,7 @@
     ],
     "effects": [
       {
-        "text": "Aumenta o valor de fuga em 2",
+        "text": "Enquanto equipado: o valor de fuga aumenta em 2.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -6156,16 +5729,12 @@
   },
   {
     "id": "123-123-123.porta-de-geladeira-blindada",
-    "artAssetId": null,
+    "artAssetId": "3537a82c164ead29afa03fcb55c3498450c6c645e288d0101515f513f5914a33.webp",
     "name": "Porta de Geladeira Blindada",
     "flavorText": "Ainda tem um ímã de frutas na frente.",
     "rarity": "epic",
     "slot": "shield",
-    "tags": [
-      "Escudo pesado",
-      "Pesada",
-      "Gélido"
-    ],
+    "tags": ["Escudo pesado", "Pesada", "Gélido"],
     "modifiers": [
       {
         "modifier": "defense",
@@ -6177,15 +5746,12 @@
       }
     ],
     "peakRequirement": 54,
-    "classRestriction": [
-      "warrior",
-      "artificer"
-    ],
+    "classRestriction": ["warrior", "artificer"],
     "blocksShield": false,
     "abilities": [
       {
         "name": "Onda de Freezer",
-        "text": "Atinge todos os oponentes com metade do dano (Poder +30) e dá ao usuário resistência a Gélido por 2 ciclos de combate.",
+        "text": "Atinge todos os oponentes; cada um recebe metade do dano do ataque (Ataque + Poder 30). Você ganha resistência a Gélido por 2 ciclos.",
         "id": "onda-de-freezer",
         "form": "area",
         "element": "frost",
@@ -6198,7 +5764,7 @@
         "power": 30,
         "effects": [
           {
-            "text": "Resistência a Gélido por 2 ciclos de combate",
+            "text": "Você ganha resistência a Gélido por 2 ciclos.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -6225,7 +5791,7 @@
     ],
     "effects": [
       {
-        "text": "−15% de Celeridade",
+        "text": "Enquanto equipado: −15% de Celeridade.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -6276,16 +5842,12 @@
   },
   {
     "id": "123-123-123.sabatons-do-colosso-de-ferro",
-    "artAssetId": null,
+    "artAssetId": "29fcab744182e2ab7a3a35ddc300cd84819d49661307379e56012851146769f0.webp",
     "name": "Sabatons do Colosso de Ferro",
     "flavorText": "Cada passo faz tremer as pedras sob os pés do portador.",
     "rarity": "epic",
     "slot": "feet",
-    "tags": [
-      "Sabaton",
-      "Pesada",
-      "Metal"
-    ],
+    "tags": ["Sabaton", "Pesada", "Metal"],
     "modifiers": [
       {
         "modifier": "defense",
@@ -6297,15 +5859,12 @@
       }
     ],
     "peakRequirement": 48,
-    "classRestriction": [
-      "warrior",
-      "cleric"
-    ],
+    "classRestriction": ["warrior", "cleric"],
     "blocksShield": false,
     "abilities": [
       {
         "name": "Pisada Sísmica",
-        "text": "Atinge todos os oponentes com metade do dano (Poder +25) e dá −5 de Celeridade aos alvos por 1 ciclo de combate.",
+        "text": "Atinge todos os oponentes; cada um recebe metade do dano do ataque (Ataque + Poder 25). Cada oponente perde 5 de Celeridade por 1 ciclo.",
         "id": "pisada-sismica",
         "form": "area",
         "element": "earth",
@@ -6318,7 +5877,7 @@
         "power": 25,
         "effects": [
           {
-            "text": "O alvo recebe −5 de Celeridade por 1 ciclo de combate",
+            "text": "Cada oponente perde 5 de Celeridade por 1 ciclo.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -6350,7 +5909,7 @@
     ],
     "effects": [
       {
-        "text": "−10% de Celeridade",
+        "text": "Enquanto equipado: −10% de Celeridade.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -6401,16 +5960,12 @@
   },
   {
     "id": "123-123-123.sandalias-do-vento-ligeiro",
-    "artAssetId": null,
+    "artAssetId": "c1f8778780d26438c3f84dfbac530b2076ff524a0ad672020c9e61d93add4ebe.webp",
     "name": "Sandálias do Vento Ligeiro",
     "flavorText": "Dizem que o vento sopra sempre a favor de quem calça estas asas.",
     "rarity": "rare",
     "slot": "feet",
-    "tags": [
-      "Sandália",
-      "Leve",
-      "Encantada"
-    ],
+    "tags": ["Sandália", "Leve", "Encantada"],
     "modifiers": [
       {
         "modifier": "celerity",
@@ -6422,16 +5977,12 @@
       }
     ],
     "peakRequirement": 34,
-    "classRestriction": [
-      "monk",
-      "ranger",
-      "bard"
-    ],
+    "classRestriction": ["ranger", "monk", "bard"],
     "blocksShield": false,
     "abilities": [
       {
         "name": "Impulso Aéreo",
-        "text": "Enquanto equipado, o usuário se move 1 zona a mais por movimento.",
+        "text": "Enquanto equipado, você se move 1 zona a mais por movimento.",
         "id": "impulso-aereo",
         "form": "passive",
         "element": "air",
@@ -6439,7 +5990,7 @@
         "power": null,
         "effects": [
           {
-            "text": "+1 zona por movimento",
+            "text": "Você se move 1 zona a mais por movimento.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -6465,7 +6016,7 @@
     ],
     "effects": [
       {
-        "text": "Habilidades de Ar custam 10% menos Vigor",
+        "text": "Enquanto equipado, suas habilidades de Ar custam 10% menos Vigor.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -6508,16 +6059,12 @@
   },
   {
     "id": "123-123-123.smoking-de-pinguim-aristocrata",
-    "artAssetId": null,
+    "artAssetId": "b665cf1318e612c345240efe604ea8b2f0e782cd25727692a67b4fd4421f09ee.webp",
     "name": "Smoking de Pinguim Aristocrata",
     "flavorText": "Elegância impecável mesmo nas temperaturas mais congelantes.",
     "rarity": "legendary",
     "slot": "torso",
-    "tags": [
-      "Traje",
-      "Social",
-      "Gélido"
-    ],
+    "tags": ["Traje", "Social", "Gélido"],
     "modifiers": [
       {
         "modifier": "evasion",
@@ -6533,16 +6080,12 @@
       }
     ],
     "peakRequirement": 70,
-    "classRestriction": [
-      "bard",
-      "rogue",
-      "sorcerer"
-    ],
+    "classRestriction": ["rogue", "bard", "sorcerer"],
     "blocksShield": false,
     "abilities": [
       {
         "name": "Etiqueta Glacial",
-        "text": "Atinge todos os oponentes com metade do dano (Poder +40) e dá −8 de Celeridade aos alvos por 2 ciclos de combate.",
+        "text": "Atinge todos os oponentes; cada um recebe metade do dano do ataque (Ataque + Poder 40). Cada oponente perde 8 de Celeridade por 2 ciclos.",
         "id": "etiqueta-glacial",
         "form": "area",
         "element": "frost",
@@ -6555,7 +6098,7 @@
         "power": 40,
         "effects": [
           {
-            "text": "O alvo recebe −8 de Celeridade por 2 ciclos de combate",
+            "text": "Cada oponente perde 8 de Celeridade por 2 ciclos.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -6587,7 +6130,7 @@
     ],
     "effects": [
       {
-        "text": "Resistência a Gélido",
+        "text": "Enquanto equipado, você tem resistência a Gélido.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -6602,7 +6145,7 @@
         "mark": "buff"
       },
       {
-        "text": "Habilidades de Gélido custam 15% menos Vigor",
+        "text": "Enquanto equipado, suas habilidades de Gélido custam 15% menos Vigor.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -6649,16 +6192,12 @@
   },
   {
     "id": "123-123-123.sudario-de-cinzas-vulcanicas",
-    "artAssetId": null,
+    "artAssetId": "d7ca2d509f7e7db3f367ae18f2d2c20be845b55a565a97df9fc19c04c8de3c05.webp",
     "name": "Sudário de Cinzas Vulcânicas",
     "flavorText": "Tecido com a fuligem de erupções antigas, repele o fogo como um velho conhecido.",
     "rarity": "epic",
     "slot": "cape",
-    "tags": [
-      "Capa",
-      "Ritualística",
-      "Tecido"
-    ],
+    "tags": ["Capa", "Ritualística", "Tecido"],
     "modifiers": [
       {
         "modifier": "reflection",
@@ -6670,16 +6209,12 @@
       }
     ],
     "peakRequirement": 50,
-    "classRestriction": [
-      "sorcerer",
-      "warlock",
-      "mage"
-    ],
+    "classRestriction": ["mage", "warlock", "sorcerer"],
     "blocksShield": false,
     "abilities": [
       {
         "name": "Mortalha Ígnea",
-        "text": "Enquanto equipado, dá resistência a Fogo e reduz em 15% o custo de Vigor das habilidades de Fogo.",
+        "text": "Enquanto equipado, você tem resistência a Fogo e suas habilidades de Fogo custam 15% menos Vigor.",
         "id": "mortalha-ignea",
         "form": "passive",
         "element": "fire",
@@ -6687,7 +6222,7 @@
         "power": null,
         "effects": [
           {
-            "text": "Resistência a Fogo",
+            "text": "Resistência a Fogo.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -6702,7 +6237,7 @@
             "mark": "buff"
           },
           {
-            "text": "Habilidades de Fogo custam 15% menos Vigor",
+            "text": "Suas habilidades de Fogo custam 15% menos Vigor.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -6759,16 +6294,12 @@
   },
   {
     "id": "123-123-123.teclado-mecanico-barulhento-do-bardo",
-    "artAssetId": null,
+    "artAssetId": "ef73bf423e910ded1bfe6b87d307c9cf774e4dc7c3dc76ef91e596cd2f2247a3.webp",
     "name": "Teclado Mecânico Barulhento do Bardo",
     "flavorText": "Cada tecla é um insulto aos ouvidos inimigos.",
     "rarity": "rare",
     "slot": "weapon",
-    "tags": [
-      "Instrumento",
-      "Mecânica",
-      "Sônico"
-    ],
+    "tags": ["Instrumento", "Mecânica", "Sônico"],
     "modifiers": [
       {
         "modifier": "accuracy",
@@ -6780,15 +6311,12 @@
       }
     ],
     "peakRequirement": 34,
-    "classRestriction": [
-      "bard",
-      "artificer"
-    ],
+    "classRestriction": ["bard", "artificer"],
     "blocksShield": false,
     "abilities": [
       {
         "name": "Rajada de Switches Azuis",
-        "text": "Atinge todos os oponentes com metade do dano (Poder +36) e dá −4 de Precisão aos alvos por 1 ciclo de combate.",
+        "text": "Atinge todos os oponentes; cada um recebe metade do dano do ataque (Ataque + Poder 36). Cada oponente perde 4 de Precisão por 1 ciclo.",
         "id": "rajada-de-switches-azuis",
         "form": "area",
         "element": "sonic",
@@ -6801,7 +6329,7 @@
         "power": 36,
         "effects": [
           {
-            "text": "O alvo recebe −4 de Precisão por 1 ciclo de combate",
+            "text": "O alvo perde 4 de Precisão por 1 ciclo.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -6859,16 +6387,12 @@
   },
   {
     "id": "123-123-123.tiara-de-cristal-arcano",
-    "artAssetId": null,
+    "artAssetId": "59bbbc744265af402667629b0093964f9af3c03ab1e6ddc5fb4ae75d2ee4fce0.webp",
     "name": "Tiara de Cristal Arcano",
     "flavorText": "O cristal vibra em sintonia com os sussurros do plano astral.",
     "rarity": "rare",
     "slot": "head",
-    "tags": [
-      "Tiara",
-      "Mágica",
-      "Cristal"
-    ],
+    "tags": ["Tiara", "Mágica", "Cristal"],
     "modifiers": [
       {
         "modifier": "accuracy",
@@ -6880,16 +6404,12 @@
       }
     ],
     "peakRequirement": 32,
-    "classRestriction": [
-      "mage",
-      "sorcerer",
-      "warlock"
-    ],
+    "classRestriction": ["mage", "warlock", "sorcerer"],
     "blocksShield": false,
     "abilities": [
       {
         "name": "Foco Arcano",
-        "text": "Enquanto equipado, reduz em 15% o custo de Vigor das habilidades de Arcano.",
+        "text": "Enquanto equipado, suas habilidades de Arcano custam 15% menos Vigor.",
         "id": "foco-arcano",
         "form": "passive",
         "element": "arcane",
@@ -6897,7 +6417,7 @@
         "power": null,
         "effects": [
           {
-            "text": "Habilidades de Arcano custam 15% menos Vigor",
+            "text": "Suas habilidades de Arcano custam 15% menos Vigor.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -6950,16 +6470,12 @@
   },
   {
     "id": "123-123-123.toalha-de-mesa-de-cantina-quadriculada",
-    "artAssetId": null,
+    "artAssetId": "3f35b409643a5897c1e409370bc9d1d328c10b4831a95417d94e2a99c55892f0.webp",
     "name": "Toalha de Mesa de Cantina Quadriculada",
     "flavorText": "Ainda tem a mancha do molho de domingo.",
     "rarity": "common",
     "slot": "cape",
-    "tags": [
-      "Capa",
-      "Doméstica",
-      "Tecido"
-    ],
+    "tags": ["Capa", "Doméstica", "Tecido"],
     "modifiers": [
       {
         "modifier": "defense",
@@ -6976,7 +6492,7 @@
     "abilities": [],
     "effects": [
       {
-        "text": "Ao usar um item: recupera 3 de vida",
+        "text": "Ao usar um item: você recupera 3 de vida.",
         "trigger": {
           "kind": "onResourceEffectActivated",
           "source": "inventory",
@@ -7012,16 +6528,12 @@
   },
   {
     "id": "123-123-123.tunica-de-linho-rustico",
-    "artAssetId": null,
+    "artAssetId": "4c10b62568fd029bee690f855bc2b5fe8d5b217537d6a7d947c1dd2cbafb393e.webp",
     "name": "Túnica de Linho Rústico",
     "flavorText": "Tecida em casa, remendada na estrada.",
     "rarity": "common",
     "slot": "torso",
-    "tags": [
-      "Túnica",
-      "Leve",
-      "Tecido"
-    ],
+    "tags": ["Túnica", "Leve", "Tecido"],
     "modifiers": [
       {
         "modifier": "defense",
@@ -7053,16 +6565,12 @@
   },
   {
     "id": "123-123-123.vassoura-voadora-com-motor-de-popa",
-    "artAssetId": null,
+    "artAssetId": "ffcdf301bd5c71ceb15d05da5508b304f1cf1c6fd8b9f74b628c9408ae4ea5bd.webp",
     "name": "Vassoura Voadora com Motor de Popa",
     "flavorText": "Faz mais barulho que um dragão e voa quase tão bem.",
     "rarity": "epic",
     "slot": "weapon",
-    "tags": [
-      "Haste",
-      "Duas mãos",
-      "Mecânica"
-    ],
+    "tags": ["Haste", "Duas mãos", "Mecânica"],
     "modifiers": [
       {
         "modifier": "attack",
@@ -7074,16 +6582,12 @@
       }
     ],
     "peakRequirement": 50,
-    "classRestriction": [
-      "warlock",
-      "artificer",
-      "mage"
-    ],
+    "classRestriction": ["mage", "artificer", "warlock"],
     "blocksShield": true,
     "abilities": [
       {
         "name": "Varredura Turbinada",
-        "text": "Atinge todos os oponentes com metade do dano (Poder +40).",
+        "text": "Atinge todos os oponentes; cada um recebe metade do dano do ataque (Ataque + Poder 40).",
         "id": "varredura-turbinada",
         "form": "area",
         "element": "air",
@@ -7106,7 +6610,7 @@
     ],
     "effects": [
       {
-        "text": "Habilidades de Ar custam 15% menos Vigor",
+        "text": "Enquanto equipado, suas habilidades de Ar custam 15% menos Vigor.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -7153,16 +6657,12 @@
   },
   {
     "id": "123-123-123.vestes-do-eremita-da-montanha",
-    "artAssetId": null,
+    "artAssetId": "d12af60b3cbf216833487166108800e94e4c3f432c40a8b324157ca4feb6ee8e.webp",
     "name": "Vestes do Eremita da Montanha",
     "flavorText": "O eremita desceu a montanha só para buscá-las de volta.",
     "rarity": "uncommon",
     "slot": "torso",
-    "tags": [
-      "Veste",
-      "Leve",
-      "Tecido"
-    ],
+    "tags": ["Veste", "Leve", "Tecido"],
     "modifiers": [
       {
         "modifier": "evasion",
@@ -7174,21 +6674,15 @@
       }
     ],
     "peakRequirement": 18,
-    "classRestriction": [
-      "monk",
-      "druid",
-      "cleric"
-    ],
+    "classRestriction": ["cleric", "druid", "monk"],
     "blocksShield": false,
     "abilities": [],
     "effects": [
       {
-        "text": "Ao entrar numa zona Montanhosa: +5 de Esquiva enquanto estiver nela",
+        "text": "Enquanto equipado, numa zona Montanhosa: +5 de Esquiva.",
         "trigger": {
           "kind": "onEnterZoneFilter",
-          "zoneTypes": [
-            "mountainous"
-          ],
+          "zoneTypes": ["mountainous"],
           "excludeZoneTypes": [],
           "locations": [],
           "excludeLocations": []
@@ -7238,10 +6732,7 @@
     "flavorText": "A fresta tem a largura exata de uma licença dobrada em quatro.",
     "rarity": "rare",
     "slot": "head",
-    "tags": [
-      "Elmo",
-      "Metal"
-    ],
+    "tags": ["Elmo", "Metal"],
     "modifiers": [
       {
         "modifier": "defense",

@@ -14,7 +14,7 @@
     "abilities": [
       {
         "name": "Onda de teste",
-        "text": "Ataque de Água em área.",
+        "text": "Atinge todos os oponentes; cada um recebe metade do dano do ataque (Ataque + Poder 16).",
         "id": "onda",
         "form": "area",
         "element": "water",
@@ -22,7 +22,7 @@
         "power": 16,
         "effects": [
           {
-            "text": "Dano por vantagem.",
+            "text": "Com vantagem elemental, o alvo sofre 4 de dano de efeito.",
             "trigger": {
               "kind": "onElementalAdvantageHit"
             },
@@ -49,7 +49,7 @@
       },
       {
         "name": "Golpe de teste",
-        "text": "Golpe no auxiliar.",
+        "text": "O alvo recebe um ataque (Ataque + Poder 16).",
         "id": "golpe",
         "form": "targeted",
         "element": null,
@@ -86,7 +86,7 @@
     "abilities": [
       {
         "name": "Fúria",
-        "text": "Ataque reforçado.",
+        "text": "Você ganha +2 de Ataque até fazer um ataque.",
         "id": "furia",
         "form": "targeted",
         "element": null,
@@ -94,7 +94,7 @@
         "power": null,
         "effects": [
           {
-            "text": "Ataque +2 até fazer um ataque.",
+            "text": "Você ganha +2 de Ataque até fazer um ataque.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -124,7 +124,7 @@
       },
       {
         "name": "Golpe de teste",
-        "text": "Golpe no auxiliar.",
+        "text": "O alvo recebe um ataque (Ataque + Poder 16).",
         "id": "golpe",
         "form": "targeted",
         "element": null,
