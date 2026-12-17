@@ -69,6 +69,15 @@ const TWIN = makeEquipmentCard({
     ],
   },
 })
+/** FEAT-41: dois modificadores (principal padrão = Ataque). */
+const DUAL = makeEquipmentCard({
+  id: 'fixture.blade-of-dusk',
+  modifiers: [
+    { modifier: 'attack', value: 3 },
+    { modifier: 'accuracy', value: 1 },
+  ],
+  refinement: { maxLevel: 10, materials: [{ cardId: ORE.id, quantity: 1 }] },
+})
 const EMBER: TBlacksmithEnchantment = {
   id: 'ember-edge',
   name: 'Fio de Brasa',
@@ -95,10 +104,9 @@ const WARD: TBlacksmithEnchantment = {
 }
 const ENCHANTMENTS = [EMBER, FROST, WARD]
 const CARDS = new Map<string, TCard>(
-  [ORE, SWORD, LEGACY, PLAIN, BLUEPRINT, SHARD, RUNE, TWIN].map((card) => [
-    card.id,
-    card,
-  ])
+  [ORE, SWORD, LEGACY, PLAIN, BLUEPRINT, SHARD, RUNE, TWIN, DUAL].map(
+    (card) => [card.id, card]
+  )
 )
 const config = { ...GAME_CONFIG_DEFAULTS }
 
@@ -610,6 +618,7 @@ describe('Ir ao Ferreiro — projeção (REQ-149)', () => {
         repair: null,
         refineSteps: [],
         enchantOptions: [],
+        realign: null,
       },
       {
         target: inv(3),
@@ -618,6 +627,7 @@ describe('Ir ao Ferreiro — projeção (REQ-149)', () => {
         repair: { gold: 6 },
         refineSteps: [],
         enchantOptions: [],
+        realign: null,
       },
     ])
     expect(view?.enchantments).toEqual([
@@ -642,6 +652,7 @@ describe('Ir ao Ferreiro — projeção (REQ-149)', () => {
           breaksOnFailure: true,
         })),
         enchantOptions: [],
+        realign: null,
       },
       {
         target: inv(3),
@@ -650,6 +661,7 @@ describe('Ir ao Ferreiro — projeção (REQ-149)', () => {
         repair: { gold: 11 },
         refineSteps: [],
         enchantOptions: [],
+        realign: null,
       },
     ])
     expect(view?.recipes).toEqual([
@@ -1241,6 +1253,7 @@ describe('Oficina do Artífice — lote e projeção (REQ-153; D-133, D-140)', (
           breaksOnFailure: false,
         })),
         enchantOptions: [],
+        realign: null,
       },
       {
         target: inv(1),
@@ -1249,7 +1262,284 @@ describe('Oficina do Artífice — lote e projeção (REQ-153; D-133, D-140)', (
         repair: { gold: 7 },
         refineSteps: [],
         enchantOptions: [],
+        realign: null,
       },
+    ])
+  })
+})
+
+describe('Realinhar (REQ-245, REQ-246, REQ-248; D-198, D-199)', () => {
+  const dual = (state?: TEquipmentState) => ({
+    cardId: DUAL.id,
+    quantity: 1,
+    ...(state && { equipmentState: state }),
+  })
+  const realign = (inventorySlotIndex = 0, modifierIndex = 1) =>
+    ({
+      operation: 'realign',
+      target: inv(inventorySlotIndex),
+      modifierIndex,
+    }) as const
+  const reasonOf = (outcome: ReturnType<typeof run>) =>
+    outcome.isLeft() ? outcome.value : null
+  const okOf = (outcome: ReturnType<typeof run>) => {
+    if (outcome.isLeft()) throw new Error(JSON.stringify(outcome.value))
+    return outcome.value
+  }
+
+  it('REQ-245: sucesso com D20 ≥ 10 troca o principal, marca realinhado, mantém o refino e custa 50 + 1 minério', () => {
+    const rng = rolls(10)
+    const { player, result } = okOf(
+      run({ gold: 80, inventory: [dual(at(1)), ore(2)] }, [realign()], rng)
+    )
+    expect(rng.used).toEqual([10])
+    expect(player.gold).toBe(30)
+    expect(player.inventory).toEqual([
+      dual(at(1, { primaryModifierIndex: 1, realigned: true })),
+      ore(1),
+    ])
+    expect(result.results).toEqual([
+      {
+        operation: 'realign',
+        target: inv(0),
+        cardId: DUAL.id,
+        modifierIndex: 1,
+        gold: -50,
+        roll: 10,
+        threshold: 10,
+        success: true,
+        skipped: false,
+      },
+    ])
+  })
+
+  it('REQ-245: falha (D20 9) perde materiais e ouro e o estado fica igual', () => {
+    const { player, result } = okOf(
+      run({ gold: 80, inventory: [dual(at(1)), ore(1)] }, [realign()], rolls(9))
+    )
+    expect(player.gold).toBe(30)
+    expect(player.inventory).toEqual([dual(at(1))])
+    expect(result.results[0]).toMatchObject({
+      roll: 9,
+      success: false,
+      gold: -50,
+      skipped: false,
+    })
+  })
+
+  it('REQ-245: não usa o bônus do Artífice (D20 9 + 1 não basta)', () => {
+    const { result } = okOf(
+      run(
+        {
+          gold: 80,
+          playerClasses: ARTIFICER,
+          inventory: [dual(at(1)), ore(1)],
+        },
+        [realign()],
+        rolls(9)
+      )
+    )
+    expect(result.results[0]).toMatchObject({ success: false, threshold: 10 })
+  })
+
+  it('REQ-245: limiar 0 não rola e sempre dá certo', () => {
+    const rng = rolls()
+    const outcome = applyBlacksmithOperations({
+      player: makePlayerState({ gold: 50, inventory: [dual(at(1)), ore(1)] }),
+      config: { ...config, realignThreshold: 0 },
+      cards: CARDS,
+      operations: [realign()],
+      zoneId: 'fixture.gray-harbor',
+      enchantments: [],
+      actionPointsSpent: 2,
+      rng,
+    })
+    const { result } = okOf(outcome)
+    expect(rng.used).toEqual([])
+    expect(result.results[0]).toMatchObject({
+      roll: null,
+      threshold: 0,
+      success: true,
+    })
+  })
+
+  it('REQ-245: ordem das recusas — quebrado → não realinhável → sem materiais de refino → já realinhado → índice → materiais → ouro', () => {
+    const ok = { gold: 80, inventory: [dual(at(1)), ore(1)] }
+    expect(
+      reasonOf(
+        run({ ...ok, inventory: [dual(at(1, { broken: true })), ore(1)] }, [
+          realign(),
+        ])
+      )
+    ).toEqual({
+      reason: 'equipmentBroken',
+      operationIndex: 0,
+      cardId: DUAL.id,
+    })
+    // 1 modificador só, equipamento sem refino
+    expect(
+      reasonOf(run({ ...ok, inventory: [sword(at(1)), ore(1)] }, [realign()]))
+        ?.reason
+    ).toBe('notRealignable')
+    expect(
+      reasonOf(
+        run({ ...ok, inventory: [{ cardId: PLAIN.id, quantity: 1 }] }, [
+          realign(),
+        ])
+      )?.reason
+    ).toBe('notRealignable')
+    expect(
+      reasonOf(
+        run(
+          {
+            ...ok,
+            inventory: [
+              dual(at(1, { realigned: true, primaryModifierIndex: 1 })),
+              ore(1),
+            ],
+          },
+          [realign(0, 0)]
+        )
+      )?.reason
+    ).toBe('alreadyRealigned')
+    expect(reasonOf(run(ok, [realign(0, 0)]))?.reason).toBe(
+      'modifierIndexInvalid'
+    )
+    expect(reasonOf(run(ok, [realign(0, 2)]))?.reason).toBe(
+      'modifierIndexInvalid'
+    )
+    expect(
+      reasonOf(run({ ...ok, inventory: [dual(at(1))] }, [realign()]))?.reason
+    ).toBe('materialsMissing')
+    expect(reasonOf(run({ ...ok, gold: 49 }, [realign()]))?.reason).toBe(
+      'notEnoughGold'
+    )
+    expect(reasonOf(run(ok, [{ ...realign(), target: inv(5) }]))?.reason).toBe(
+      'equipmentNotFound'
+    )
+  })
+
+  it('REQ-245: equipamento refinável sem materiais de refino → refinementMaterialsMissing', () => {
+    const NOMAT = makeEquipmentCard({
+      id: 'fixture.two-mods-nomat',
+      modifiers: DUAL.modifiers,
+      refinement: { maxLevel: 10, materials: [] },
+    })
+    const outcome = applyBlacksmithOperations({
+      player: makePlayerState({
+        gold: 80,
+        inventory: [{ cardId: NOMAT.id, quantity: 1 }],
+      }),
+      config,
+      cards: new Map<string, TCard>([[NOMAT.id, NOMAT]]),
+      operations: [realign()],
+      zoneId: 'fixture.gray-harbor',
+      enchantments: [],
+      actionPointsSpent: 2,
+      rng: rolls(),
+    })
+    expect(reasonOf(outcome)?.reason).toBe('refinementMaterialsMissing')
+  })
+
+  it('REQ-245: repair + realign no mesmo lote é aceito (a conferência supõe o conserto)', () => {
+    const { player, result } = okOf(
+      run(
+        { gold: 100, inventory: [dual(at(1, { broken: true })), ore(1)] },
+        [{ operation: 'repair', target: inv(0) }, realign()],
+        rolls(15)
+      )
+    )
+    expect(result.results.map((r) => r.skipped)).toEqual([false, false])
+    expect(player.inventory[0]).toEqual(
+      dual(at(1, { repairMarks: 1, primaryModifierIndex: 1, realigned: true }))
+    )
+  })
+
+  it('REQ-245: refine que falha e quebra antes do realign do mesmo alvo → realign skipped, gold 0', () => {
+    const { player, result } = okOf(
+      run(
+        { gold: 500, inventory: [dual(at(9)), ore(3)] },
+        [{ operation: 'refine', target: inv(0) }, realign()],
+        rolls(1)
+      )
+    )
+    expect(result.results[0]).toMatchObject({ broke: true, success: false })
+    expect(result.results[1]).toEqual({
+      operation: 'realign',
+      target: inv(0),
+      cardId: DUAL.id,
+      modifierIndex: 1,
+      gold: 0,
+      roll: null,
+      threshold: 10,
+      success: false,
+      skipped: true,
+    })
+    expect(player.gold).toBe(500 - 100)
+  })
+
+  it('REQ-246: na Oficina → realignNotAvailable com operationIndex, antes de olhar o alvo', () => {
+    const outcome = applyBlacksmithOperations({
+      player: makePlayerState({
+        gold: 100,
+        playerClasses: ARTIFICER,
+        inventory: [dual(at(1)), ore(1)],
+      }),
+      config,
+      cards: CARDS,
+      operations: [
+        { operation: 'refine', target: inv(0) },
+        { operation: 'realign', target: inv(9), modifierIndex: 1 },
+      ],
+      source: 'workshop',
+      zoneId: 'fixture.old-mine',
+      enchantments: [],
+      actionPointsSpent: 1,
+      rng: rolls(),
+    })
+    expect(reasonOf(outcome)).toEqual({
+      reason: 'realignNotAvailable',
+      operationIndex: 1,
+    })
+  })
+
+  it('REQ-248: projeção — materiais, ouro, limiar e índices; null na Oficina, com 1 modificador ou já realinhado; quebrado não zera', () => {
+    const zone = makeZoneCard({
+      id: 'fixture.gray-harbor',
+      zoneActions: ['visitBlacksmith'],
+      blacksmith: { enchantments: [] },
+    })
+    const view = describeBlacksmith({
+      config,
+      player: makePlayerState({
+        playerClasses: ARTIFICER,
+        inventory: [
+          dual(),
+          sword(),
+          dual(at(1, { realigned: true, primaryModifierIndex: 1 })),
+          dual(at(1, { broken: true, primaryModifierIndex: 1 })),
+        ],
+      }),
+      cards: CARDS,
+      zone,
+    })
+    const offer = (modifierIndexes: number[]) => ({
+      materials: [{ cardId: ORE.id, quantity: 1 }],
+      gold: 50,
+      threshold: 10,
+      modifierIndexes,
+    })
+    expect(view?.blacksmith?.equipment.map((e) => e.realign)).toEqual([
+      offer([1]),
+      null,
+      null,
+      offer([0]),
+    ])
+    expect(view?.workshop?.equipment.map((e) => e.realign)).toEqual([
+      null,
+      null,
+      null,
+      null,
     ])
   })
 })

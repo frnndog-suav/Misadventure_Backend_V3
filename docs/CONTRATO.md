@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.97 · **Data:** 2026-12-17
+> **Versão do contrato:** 1.98 · **Data:** 2026-12-17
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -5022,7 +5022,7 @@ Origem da proposta — SPEC-FRONTEND v2.21, REQ-241 / T-235, retomada do devlog 
 | Vincular a imagem a outro conteúdo, editar seu apelido, reenviar com outro par e importar uma imagem de mesmo hash | A origem gravada no primeiro upload permanece em todas as leituras. O reenvio retorna o mesmo ID. |
 | Enviar em paralelo bytes inéditos iguais com origens diferentes e repetir com um pedido sem origem | Dois `201`, um único asset na lista e um único par nas duas respostas e na leitura posterior. Em caso de falha antes da criação, o pedido bem-sucedido determina a origem. |
 
-### FEAT-41 — Realinhar equipamento — `acordado`
+### FEAT-41 — Realinhar equipamento — `implementado (BE)`
 
 Regras: README 25.2 (refino sobre o modificador principal; principal negativo), 25.5 (a Oficina não realinha), 25.6 (Realinhar), 5.1 (anatomia: o principal) e Apêndice A (linha "Ferreiro"); Apêndice B AB1 e AB2 (B.27, 2026-12-17). Estende a FEAT-17 (`validado`) sem mudar o que ela já entrega.
 
@@ -5387,3 +5387,4 @@ Decisão do autor de 2026-12-16 (README B.26, AA1 e AA2).
 | 1.95 | 2026-12-16 | FE | Aditivo FEAT-13 / FEAT-20 `validado`. Contra o backend real: criar, publicar e importar `combatEvent` com desfecho vazio; `CONTENT_INVALID` em `goodOutcome.text`/`badOutcome.text` (e `cards.N.card.badOutcome.text` no import), com o erro no campo; bloco vazio escondido na prévia; evento aleatório segue recusando desfecho vazio. Vitória com `goodOutcome` vazio e nocaute (buff removido, debuff e passivo mantidos, também por `loseLife`) cobertos pelos testes do backend (SPEC-BACKEND T-196, `take-party-action`), por decisão do autor. Sem mudança de formato. |
 | 1.96 | 2026-12-17 | FE | FEAT-41 (Realinhar) `proposto (FE)`: `EquipmentState.primaryModifierIndex`/`realigned`, `ServiceView.equipment[].realign`, operação e resultado `realign` (só no ferreiro), motivos `realignNotAvailable`/`notRealignable`/`alreadyRealigned`/`modifierIndexInvalid`, chaves `realignGold`/`realignThreshold`; fórmula do principal usa o índice da cópia e o valor absoluto. Origem: README B.27 (AB1, AB2). |
 | 1.97 | 2026-12-17 | BE | FEAT-41 `acordado`, sem mudança de formato: estado da cópia, projeção `realign`, operação, motivos, chaves do laboratório e fórmula do principal com valor absoluto conferidos contra o domínio e a `fixture`. |
+| 1.98 | 2026-12-17 | BE | FEAT-41 `implementado (BE)` (SPEC-BACKEND T-197 e T-198), sem mudança de formato: `realign` no lote do `visitBlacksmith` (conferência sem rolagem na ordem do contrato, D20 ≥ `realignThreshold` sem bônus do Artífice, `skipped`), `realignNotAvailable` na Oficina, projeção `ServiceView.equipment[].realign`, `lastBlacksmithVisit` com o resultado `realign`, estado da cópia e chaves do laboratório. Cenários da seção verificados nos e2e do backend (campanha `Os Teimosos`, `realignThreshold` 0 e 21). Nada a migrar. |

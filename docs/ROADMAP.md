@@ -1,6 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
 
-> **Versão:** 1.63 · **Data:** 2026-12-17
+> **Versão:** 1.64 · **Data:** 2026-12-17
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -93,7 +93,7 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | FEAT-38 | Cartas de atributo: face e detalhe, arte exclusiva no Editor, oferta ilimitada de básicas padrão na build e controle de posse nas demais. T-182 validada contra a API real (CONTRATO v1.58). | 4.3, 4.4, 24.3 | validado | validado |
 | FEAT-39 | Novo jogo em etapas e personalização do jogador: textos e afinidades das classes, capa de coleção, build na criação do grupo, avatares e fundos do mapa enviados pelo jogador, preferências (revisão do autor de 2026-12-07; [CONTRATO v1.80](CONTRATO.md#feat-39--novo-jogo-em-etapas-e-personalização-do-jogador--validado)) | 4.3, 4.4, 8, 27, 28.1 | validado | validado |
 | FEAT-40 | Miniaturas de imagens geradas no upload (revisão do autor de 2026-12-07; [CONTRATO v1.82](CONTRATO.md#feat-40--miniaturas-de-imagens--validado)) | 27, II.6 | validado | validado |
-| FEAT-41 | Realinhar equipamento no ferreiro: escolher o modificador principal da cópia (revisão do autor de 2026-12-17, B.27; [CONTRATO v1.97](CONTRATO.md#feat-41--realinhar-equipamento--acordado)) | 25.2, 25.6, 5.1 | a fazer | a fazer |
+| FEAT-41 | Realinhar equipamento no ferreiro: escolher o modificador principal da cópia (revisão do autor de 2026-12-17, B.27; [CONTRATO v1.98](CONTRATO.md#feat-41--realinhar-equipamento--implementado-be)) | 25.2, 25.6, 5.1 | a fazer | pronto |
 
 #### Pausa obrigatória para teste do autor
 
@@ -299,3 +299,4 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.61 | 2026-12-09 | Aditivo FEAT-06 / FEAT-31 de lados das setas `validado` (CONTRATO v1.86). |
 | 1.62 | 2026-12-17 | FEAT-41 (Realinhar) criada a partir da revisão B.27 do README. Contrato `proposto (FE)` (CONTRATO v1.96); FE `aguardando outro lado`, BE `a fazer`. |
 | 1.63 | 2026-12-17 | FEAT-41 `acordado` (CONTRATO v1.97). FE e BE `a fazer`. |
+| 1.64 | 2026-12-17 | FEAT-41 BE `pronto` (`implementado (BE)`, CONTRATO v1.98); falta o frontend validar contra o backend real. |

@@ -140,3 +140,69 @@ describe('parsePartyAction — artificerWorkshop (REQ-153)', () => {
     ])
   })
 })
+
+describe('parsePartyAction — realign (REQ-247)', () => {
+  const target = { location: 'equipment', slot: 'weapon' }
+
+  it('REQ-247: realign válido → a ação, com target e modifierIndex lidos', () => {
+    const body = withOperations({
+      operation: 'realign',
+      target,
+      modifierIndex: 1,
+    })
+    expect(parsePartyAction(body).value).toEqual(body)
+    expect(
+      parsePartyAction(
+        withOperations({ operation: 'realign', target, modifierIndex: 0 })
+      ).isRight()
+    ).toBe(true)
+  })
+
+  it('REQ-247: modifierIndex ausente → required; negativo, fracionado ou não número → notNonNegativeInteger', () => {
+    expect(issuesOf(withOperations({ operation: 'realign', target }))).toEqual([
+      { field: 'operations.0.modifierIndex', reason: 'required' },
+    ])
+    for (const modifierIndex of [-1, 1.5, '1', null]) {
+      expect(
+        issuesOf(
+          withOperations({ operation: 'realign', target, modifierIndex })
+        )
+      ).toEqual([
+        {
+          field: 'operations.0.modifierIndex',
+          reason: 'notNonNegativeInteger',
+        },
+      ])
+    }
+  })
+
+  it('REQ-247: target segue o parser da FEAT-17 e chave a mais → unknownKey', () => {
+    expect(
+      issuesOf(withOperations({ operation: 'realign', modifierIndex: 1 }))
+    ).toEqual([{ field: 'operations.0.target', reason: 'required' }])
+    expect(
+      issuesOf(
+        withOperations({
+          operation: 'realign',
+          target: { location: 'inventory' },
+          modifierIndex: 1,
+        })
+      )
+    ).toEqual([
+      {
+        field: 'operations.0.target.inventorySlotIndex',
+        reason: 'required',
+      },
+    ])
+    expect(
+      issuesOf(
+        withOperations({
+          operation: 'realign',
+          target,
+          modifierIndex: 1,
+          extra: true,
+        })
+      )
+    ).toEqual([{ field: 'operations.0.extra', reason: 'unknownKey' }])
+  })
+})

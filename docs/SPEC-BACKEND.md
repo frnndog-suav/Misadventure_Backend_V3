@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.80 · **Data:** 2026-12-17
+> **Versão da spec:** 1.81 · **Data:** 2026-12-17
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -1160,7 +1160,7 @@ Contrato `acordado` no CONTRATO v1.77. Ordem: conteúdo, build, jogador, entrega
 ### FEAT-41 — Realinhar equipamento
 
 - [x] **T-197 — Estado da cópia e bônus do refino (REQ-243, REQ-244, REQ-249, D-198, D-199).** Pré-requisito cumprido: seção FEAT-41 `acordado` no CONTRATO v1.97 (estado da cópia, projeção `realign`, operação e resultado `realign`, motivos `realignNotAvailable`/`notRealignable`/`alreadyRealigned`/`modifierIndexInvalid`, chaves `realignGold`/`realignThreshold`, fórmula do principal com valor absoluto). `EquipmentState` com os dois campos em todos os lugares por onde a cópia passa, slot próprio no cofre, mapper e presenter, chaves do laboratório. TDD: refino no principal realinhado, principal negativo (−3 em +10 → −1,5), save antigo lendo padrão, cofre não empilhando. Sem migração do Drizzle.
-- [ ] **T-198 — Operação Realinhar (REQ-245 a REQ-248).** Parser, plano do lote (conferência e execução com D20), recusa na Oficina, projeção `realign`, `lastBlacksmithVisit`, evento `BlacksmithVisited`. TDD: unitários com `fixedRng` (sucesso, falha, limiar 0, ordem das recusas, `repair`+`realign`, `skipped` após refino que quebra) e e2e com Supertest dos cenários do contrato (fixture da FEAT-17, `realignThreshold` 0 e 21). **Verificação:** testes afetados verdes; `curl` dos cenários. Ao final: `/contrato` marca a FEAT-41 `implementado (BE)` e o devlog traz as campanhas para a validação do frontend.
+- [x] **T-198 — Operação Realinhar (REQ-245 a REQ-248).** Parser, plano do lote (conferência e execução com D20), recusa na Oficina, projeção `realign`, `lastBlacksmithVisit`, evento `BlacksmithVisited`. TDD: unitários com `fixedRng` (sucesso, falha, limiar 0, ordem das recusas, `repair`+`realign`, `skipped` após refino que quebra) e e2e com Supertest dos cenários do contrato (fixture da FEAT-17, `realignThreshold` 0 e 21). **Verificação:** testes afetados verdes; `curl` dos cenários. Ao final: `/contrato` marca a FEAT-41 `implementado (BE)` e o devlog traz as campanhas para a validação do frontend.
 
 ## 8. Histórico
 
@@ -1350,3 +1350,4 @@ Contrato `acordado` no CONTRATO v1.77. Ordem: conteúdo, build, jogador, entrega
 | 1.78 | 2026-12-16 | T-196 concluída: `take-party-action/knockout-b26.test.ts` cobre pelo caso de uso o combate vencido com desfecho vazio e o nocaute (combate e `loseLife` de evento) com Tônico de Força, debuff e Armadura do Guardião. Todos passaram sem mudar código de produção. |
 | 1.79 | 2026-12-17 | Planejamento da FEAT-41 (Realinhar; CONTRATO v1.97 `acordado`, README B.27): REQ-243 a REQ-249, D-198, D-199, T-197 e T-198. Sem migração do Drizzle (campos opcionais no save v11). |
 | 1.80 | 2026-12-17 | T-197 concluída: estado da cópia (`primaryModifierIndex`, `realigned`), refino no principal com valor absoluto, chaves `realignGold`/`realignThreshold`. D-198 e D-199 detalhadas (campos opcionais no domínio; índice negativo; nota de compatibilidade). |
+| 1.81 | 2026-12-17 | T-198 concluída (FEAT-41 `implementado (BE)`, CONTRATO v1.98): operação `realign` (parser, plano do lote com as recusas na ordem do contrato, D20 sem bônus do Artífice, `skipped`), `realignNotAvailable` na Oficina, projeção `realign`, resultado no `lastBlacksmithVisit` (schema do save v11, campo opcional). Sem migração do Drizzle. |

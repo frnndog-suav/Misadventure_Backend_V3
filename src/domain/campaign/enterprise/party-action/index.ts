@@ -155,6 +155,8 @@ export type TBlacksmithOperation =
       extra?: boolean
     }
   | { operation: 'craft'; inventorySlotIndex: number }
+  /** FEAT-41 (REQ-245): só no ferreiro; `modifierIndex` = o novo principal. */
+  | { operation: 'realign'; target: TEquipmentTarget; modifierIndex: number }
 
 /** Intenção de jogo (CONTRATO §1.6). União por `type`; as FEATs 10+ acrescentam variantes. */
 export type TTradeAction =
@@ -1487,6 +1489,18 @@ function parseBlacksmithOperation(
         ...(replaceIndex !== null && { replaceIndex }),
         ...(typeof extra === 'boolean' && { extra }),
       }
+    }
+    case 'realign': {
+      const parsedTarget = target()
+      const modifierIndex = index(entry, 'modifierIndex', `${path}.`, true)
+      extras(['target', 'modifierIndex'])
+      if (
+        issues.length > before ||
+        parsedTarget === null ||
+        modifierIndex === null
+      )
+        return null
+      return { operation, target: parsedTarget, modifierIndex }
     }
     case 'craft': {
       const slotIndex = index(entry, 'inventorySlotIndex', `${path}.`, true)

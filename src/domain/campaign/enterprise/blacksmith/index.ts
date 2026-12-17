@@ -71,6 +71,17 @@ export type TBlacksmithOperationResult =
       skipped: boolean
     }
   | {
+      operation: 'realign'
+      target: TEquipmentTarget
+      cardId: string
+      modifierIndex: number
+      gold: number
+      roll: number | null
+      threshold: number
+      success: boolean
+      skipped: boolean
+    }
+  | {
       operation: 'craft'
       recipeCardId: string
       equipmentId: string
@@ -101,6 +112,10 @@ export type TBlacksmithRefusalReason =
   | 'refineLevelMax'
   | 'refineLevelTooHigh'
   | 'enchantNotAvailable'
+  | 'realignNotAvailable'
+  | 'notRealignable'
+  | 'alreadyRealigned'
+  | 'modifierIndexInvalid'
   | 'enchantmentNotOffered'
   | 'notEnchantable'
   | 'enchantSlotUnavailable'
@@ -506,6 +521,65 @@ function plan(
         }),
       }
     }
+    case 'realign': {
+      // Na Oficina não se realinha (REQ-246), antes de olhar o alvo.
+      if (input.source === 'workshop') return { reason: 'realignNotAvailable' }
+      const found = findTarget(work, operation.target, cards)
+      if (!found) return { reason: 'equipmentNotFound' }
+      const { card, state, write } = found
+      const cardId = card.id
+      if (state.broken) return { reason: 'equipmentBroken', cardId }
+      if (card.refinement === null || card.modifiers.length < 2)
+        return { reason: 'notRealignable', cardId }
+      const { materials } = card.refinement
+      if (materials.length === 0)
+        return { reason: 'refinementMaterialsMissing', cardId }
+      if (state.realigned === true)
+        return { reason: 'alreadyRealigned', cardId }
+      const { modifierIndex } = operation
+      if (
+        modifierIndex >= card.modifiers.length ||
+        modifierIndex === (state.primaryModifierIndex ?? 0)
+      )
+        return { reason: 'modifierIndexInvalid', cardId }
+      if (!hasMaterials(work.inventory, materials))
+        return { reason: 'materialsMissing', cardId }
+      const cost = config.realignGold
+      if (work.gold < cost) return { reason: 'notEnoughGold', cardId }
+      const threshold = config.realignThreshold
+      const base = {
+        operation: 'realign' as const,
+        target: operation.target,
+        cardId,
+        modifierIndex,
+        threshold,
+      }
+      return {
+        reason: null,
+        consumesMaterials: true,
+        apply: (rng) => {
+          work.gold -= cost
+          work.inventory = consume(work.inventory, materials)
+          // Na conferência (sem RNG) supõe sucesso; sem bônus do Artífice.
+          const roll = threshold > 0 && rng ? rng.nextInt(1, 20) : null
+          const success = roll === null || roll >= threshold
+          if (success)
+            write(work, {
+              ...state,
+              primaryModifierIndex: modifierIndex,
+              realigned: true,
+            })
+          return { ...base, gold: -cost, roll, success, skipped: false }
+        },
+        skipped: () => ({
+          ...base,
+          gold: 0,
+          roll: null,
+          success: false,
+          skipped: true,
+        }),
+      }
+    }
     case 'craft': {
       const entry = work.inventory.find(
         ({ origin }) => origin === operation.inventorySlotIndex
@@ -715,6 +789,13 @@ export type TServiceEquipment = Readonly<{
     extra: boolean
     requiresRefinement: number
   }[]
+  /** FEAT-41 (REQ-248); `null` = não realinhável aqui. */
+  realign: Readonly<{
+    materials: readonly TMaterialRequirement[]
+    gold: number
+    threshold: number
+    modifierIndexes: readonly number[]
+  }> | null
 }>
 
 export type TBlacksmithView = Readonly<{
@@ -761,6 +842,34 @@ function refineStepsOf(
     })
   }
   return steps
+}
+
+/** Realinhar (REQ-248): só no ferreiro; quebrado não zera (o lote pode consertar antes). */
+function realignOf(
+  config: TGameConfigValues,
+  card: TEquipmentCard,
+  state: TEquipmentState,
+  canPayGold: boolean,
+  canOfferResources: boolean
+): TServiceEquipment['realign'] {
+  if (
+    card.refinement === null ||
+    card.refinement.materials.length === 0 ||
+    card.modifiers.length < 2 ||
+    state.realigned === true ||
+    !canOfferResources ||
+    (!canPayGold && config.realignGold > 0)
+  )
+    return null
+  const current = state.primaryModifierIndex ?? 0
+  return {
+    materials: card.refinement.materials,
+    gold: config.realignGold,
+    threshold: config.realignThreshold,
+    modifierIndexes: card.modifiers.flatMap((_, index) =>
+      index === current ? [] : [index]
+    ),
+  }
 }
 
 type TEnchantOption = TServiceEquipment['enchantOptions'][number]
@@ -906,6 +1015,10 @@ export function describeBlacksmith(input: {
                   arcaneSmith
                 )
               : [],
+          realign:
+            source === 'blacksmith'
+              ? realignOf(config, card, state, canPayGold, canOfferResources)
+              : null,
         }
       }
     ),

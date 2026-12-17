@@ -1151,6 +1151,18 @@ const blacksmithVisitSchema = z.strictObject({
             .nullable(),
           skipped: z.boolean(),
         }),
+        // FEAT-41 (REQ-245, T-198): campo opcional do save v11, sem nova versão.
+        z.strictObject({
+          operation: z.literal('realign'),
+          target: equipmentTarget,
+          cardId: id,
+          modifierIndex: count,
+          gold: z.number().int(),
+          roll: z.number().int().min(1).max(20).nullable(),
+          threshold: count,
+          success: z.boolean(),
+          skipped: z.boolean(),
+        }),
         z.strictObject({
           operation: z.literal('craft'),
           recipeCardId: id,
