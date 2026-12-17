@@ -1,6 +1,6 @@
 # Misadventures
 
-> **Revisão do documento:** 2026-12-16, B.26 (todo nocaute encerra os buffs temporários; coisa boa e coisa ruim opcionais no evento de combate). Antes: 2026-12-07, B.25 (renascer em outra zona conta como sair da zona); 2026-12-06, B.24 (durações «até receber dano» e «até errar um ataque» terminam com o combate); 2026-12-03, B.23. O Apêndice B registra a atualização das cartas de atributo, incluindo pré-pronto e decks guardados. A revisão de 2026-11-30 adia o executável Tauri (B.22), e a pausa obrigatória antes do multiplayer online (III.4) entrega a versão no navegador.
+> **Revisão do documento:** 2026-12-17, B.27 (serviço Realinhar no ferreiro; refino de principal negativo). Antes: 2026-12-16, B.26 (todo nocaute encerra os buffs temporários; coisa boa e coisa ruim opcionais no evento de combate); 2026-12-07, B.25 (renascer em outra zona conta como sair da zona); 2026-12-06, B.24 (durações «até receber dano» e «até errar um ataque» terminam com o combate); 2026-12-03, B.23. O Apêndice B registra a atualização das cartas de atributo, incluindo pré-pronto e decks guardados. A revisão de 2026-11-30 adia o executável Tauri (B.22), e a pausa obrigatória antes do multiplayer online (III.4) entrega a versão no navegador.
 
 > *Working title.* Jogo de cartas colecionáveis (TCG) para web, com frontend e backend, que mistura **TCG**, **RPG**, **jogo de tabuleiro**, **grind** e **interatividade em tempo real**.
 
@@ -492,7 +492,7 @@ Isso tudo faz parte da mesma ação; recolher não é uma ação separada. Se o 
 | **Categoria** | Uma das categorias acima (ícone + label) | Arma |
 | **Tipos** | 0 ou mais **etiquetas** definidas pelo designer da coleção (lista aberta), usadas por efeitos e gatilhos (veja abaixo) | Espada, Duas mãos, Pesada |
 | **Raridade** | Comum a Lendária (símbolo no canto); **uma única** por carta (veja [24.3](#243-boosters)) | Rara |
-| **Modificadores** | Bônus que dá enquanto equipado; o primeiro listado é o **modificador principal** (usado pelo refino) | +12 Ataque, +5 Precisão |
+| **Modificadores** | Bônus que dá enquanto equipado; o primeiro listado é o **modificador principal** (usado pelo refino; cada cópia pode trocá-lo uma vez no ferreiro, [25.6](#256-realinhar)) | +12 Ataque, +5 Precisão |
 | **Requisito de Pico** | Opcional. Pico mínimo para equipar e usar (veja [7.3](#73-regras-da-energia)) | Pico 30 |
 | **Restrição de classe** | Opcional (veja [17.3](#173-restrições-de-classe)) | Só Guerreiro, Monge |
 | **Bloqueia escudo** | Só armas; se ocupa o slot de escudo | Não |
@@ -1257,7 +1257,7 @@ Todos veem o que acontece na vez dos outros **ao vivo** (movimento, eventos, com
 | **Usar cofre** | Local (toda Urbana tem) | 1 ponto de ação | Acessa o [cofre](#64-cofre). Pode ser usada **mais de uma vez** na mesma vez. |
 | **Pegar / Continuar / Finalizar missão X** | Local (missão de zona) ou Contextual (pegar provação e finalizar provação/mentor em qualquer Urbana ou Habitada; continuar/finalizar etapas de missões de zona) | 1 ponto de ação | Interage com uma [missão](#21-missões) disponível na zona. A missão do mentor **só** é pega pela ação **Treinar com mentor**. |
 | **Concluir dimensão** | Contextual | 1 ponto de ação | Só na zona indicada pela Carta de Dimensão e só para o jogador que cumpre sozinho o requisito. Conclui a dimensão ou, se houver chefe final, inicia o combate contra ele (veja [3.2](#32-conclusão-de-uma-dimensão)). |
-| **Ir ao Ferreiro** | Local | Todos os pontos de ação restantes (mínimo 1) | Refinar, encantar, criar e consertar equipamentos (veja [Ferreiro](#25-ferreiro)). |
+| **Ir ao Ferreiro** | Local | Todos os pontos de ação restantes (mínimo 1) | Refinar, encantar, realinhar, criar e consertar equipamentos (veja [Ferreiro](#25-ferreiro)). |
 | **Ir ao Mercado** | Local | 1 ponto de ação | Comprar e vender itens, cartas e boosters, usar os serviços do mercado e, onde houver, o Estábulo (veja [Mercado](#24-mercado)). Numa mesma visita, o jogador faz quantas compras, vendas e serviços puder pagar. Pode ser usada **mais de uma vez** na mesma vez. |
 | **Treinar com mentor** | Local (todas as Urbanas e Habitadas) | Todos os pontos de ação restantes (mínimo 1) | Pega a missão do mentor para ganhar uma nova classe primária (veja [8.4](#84-como-se-tornar-multiclasse)). |
 | **Salvar ponto de respawn** | Local (só zonas Urbanas; toda Urbana tem) | 1 ponto de ação | Define a zona atual como o ponto de [respawn](#20-nocaute-spawn-e-respawn). |
@@ -2199,7 +2199,7 @@ Os preços base foram escolhidos para que, sem escassez, uma carta de raridade m
 
 ## 25. Ferreiro
 
-Ação de zona **Ir ao Ferreiro**: refinar, encantar, criar e consertar equipamentos. Como a ação gasta todos os pontos de ação restantes, numa mesma visita o jogador pode usar **vários serviços**, quantas vezes puder pagar.
+Ação de zona **Ir ao Ferreiro**: refinar, encantar, realinhar, criar e consertar equipamentos. Como a ação gasta todos os pontos de ação restantes, numa mesma visita o jogador pode usar **vários serviços**, quantas vezes puder pagar.
 
 Em todos os serviços, **valores, custos e chances** são ajustáveis no laboratório, e **efeitos e habilidades** podem alterá-los (para mais ou para menos) ou mudar as regras.
 
@@ -2209,6 +2209,7 @@ Em todos os serviços, **valores, custos e chances** são ajustáveis no laborat
 | Refinar | materiais + 10 × nível desejado | +1–+3: automático; +4–+6: ≥8; +7–+9: ≥12; +10: ≥16 | perde materiais e ouro; a partir de +7 também quebra |
 | Encantar | relíquias/materiais raros + 50 (elemento) ou 100 (efeito/habilidade) | ≥10 (elemento); ≥13 (efeito/habilidade) | perde materiais e ouro |
 | Criar | receita + materiais + ouro da receita | — | — |
+| Realinhar | 1 conjunto dos materiais de refino + 50 | ≥10 | perde materiais e ouro |
 
 ### 25.1 Consertar
 
@@ -2222,6 +2223,7 @@ Em todos os serviços, **valores, custos e chances** são ajustáveis no laborat
 - **Materiais de refino:** todo equipamento refinável traz na carta o texto com os materiais necessários ([5.1](#51-equipamentos)). A **maioria** segue o mesmo **modelo padrão** de materiais; equipamentos mais raros, lendários ou fortes podem exigir um ou mais **materiais específicos**.
 - Aumenta o **nível de refino** do equipamento (+1 a +10). Cada nível dá **+5% do valor base** do modificador principal do equipamento (o primeiro listado na carta; ex.: Ataque numa arma, Defesa num escudo; veja a anatomia em [5.1](#51-equipamentos)). Efeitos e habilidades podem alterar esse valor; o laboratório testa outras fórmulas.
 - **Nem todo equipamento pode ser refinado**: o próprio equipamento indica isso.
+- **Modificador principal negativo:** se o principal tiver valor negativo (possível depois de [realinhar](#256-realinhar)), cada nível **reduz a penalidade** em 5% do valor absoluto (ex.: −3 Esquiva em +10 vira −1,5). Em qualquer caso, o refino nunca piora o equipamento.
 - **Teste de refino:** rola-se 1 D20. Até +3, sucesso garantido; de +4 a +6, precisa de 8 ou mais; de +7 a +9, 12 ou mais; para +10, 16 ou mais.
 - **Falha (padrão):** os materiais e o ouro são perdidos. A partir de +7, uma falha também **quebra** o equipamento (o refino é mantido).
 - Efeitos e habilidades podem mudar o dado e a regra de falha. Exemplos: "ao falhar no refino, perca 2 níveis de refino do equipamento"; "ao falhar no refino, o equipamento vai para o limbo".
@@ -2256,12 +2258,24 @@ O Artífice carrega uma oficina portátil. Ela não substitui o ferreiro (não e
   - **Refinar:** mesmos materiais e ouro do ferreiro, **só até +6**. O Artífice soma **+2 no D20** do teste de refino (também quando ele próprio usa o ferreiro). De +7 em diante, só no ferreiro.
   - **Criar:** com receita, materiais e ouro da receita, como no ferreiro.
   - **Encantar:** não disponível.
+  - **Realinhar:** não disponível ([25.6](#256-realinhar)).
 - **Para outros jogadores:** o Artífice pode atender equipamentos de jogadores **na mesma zona**, que participam como convidados (podem estar fora da vez, [11.4](#114-agir-fora-da-vez)). O **dono** do equipamento paga os materiais e o ouro e precisa aceitar o serviço. O bônus de +2 no D20 vale também para eles. Só o Artífice gasta o ponto de ação.
 - **Combate:** a oficina não pode ser usada durante combates.
 - **Ferreiro Arcano** (especialização do Artífice): continua sendo o único que coloca 1 encantamento além do limite, mas **só no ferreiro** e **só nos próprios equipamentos**.
 - Valores ajustáveis no laboratório.
 
 ---
+
+### 25.6 Realinhar
+
+- Escolhe qual **modificador da carta** passa a ser o **modificador principal** daquela cópia do equipamento, o que recebe o bônus do refino ([25.2](#252-refinar)). Qualquer modificador listado na carta pode ser escolhido, inclusive um negativo, menos o principal atual.
+- **Só no ferreiro** (a Oficina do Artífice não realinha) e só em equipamento **refinável** com **dois ou mais modificadores**. Equipamento **quebrado** não pode ser realinhado: conserte antes (no mesmo lote, se quiser).
+- **Custo:** **1 conjunto dos materiais de refino** da própria carta + **50 ouro** (ajustável no laboratório).
+- **Teste:** rola-se 1 D20; precisa de **10 ou mais** (ajustável no laboratório). O bônus do Artífice no D20 **não** vale aqui. **Falha:** os materiais e o ouro são perdidos e o principal não muda; o jogador pode tentar de novo.
+- **Uma vez por cópia:** depois de um realinhamento bem-sucedido, aquela cópia não pode mais ser realinhada.
+- **Refino mantido:** o nível de refino continua o mesmo e passa a valer sobre o novo principal.
+- O realinhamento faz parte do estado da cópia e a acompanha em todos os movimentos (como o refino e os encantamentos). **Não** muda o preço de venda.
+- Como nos outros serviços, efeitos e habilidades podem alterar custo, teste e regras (inclusive permitir um novo realinhamento).
 
 ## 26. Montarias
 
@@ -2430,6 +2444,7 @@ Todos os valores abaixo são **pontos de partida** e podem ser alterados no [Lab
 | Mercado | Decaimento da vitrine (D20 por slot no fim da rodada) | 1–3 | [24.4](#244-singles) |
 | Mercado | Fator do mercado | 0,8 a 1,2 | [24.4](#244-singles) |
 | Ferreiro | Bônus por nível de refino | +5% do valor base do modificador principal | [25.2](#252-refinar) |
+| Ferreiro | Realinhar: ouro / limiar no D20 | 50 / ≥10 | [25.6](#256-realinhar) |
 | Classes | Pesos do orçamento de modificadores | 4 / 4 / 0,5 / 1 / 2 / 3 / 3 (orçamento 97) | [8.7](#87-perfil-das-classes) |
 | Campanha | Pico de referência por dimensão | tabela | [28.1](#281-campanha) |
 | Energia | Penalidade da Exaustão | −10% | [7.3](#73-regras-da-energia) |
@@ -3064,6 +3079,15 @@ A lista completa de valores está no [Apêndice A](#apêndice-a--valores-ajustá
 |---|---|---|---|
 | AA1 | Nocaute encerra os buffs temporários | Todo nocaute, de qualquer origem, encerra os buffs temporários do jogador: os buffs ativos nascidos de uma ativação, de um evento ou de um inimigo. Ficam os debuffs (inclusive os da coisa ruim), os passivos de cartas em jogo, os efeitos de classe e de especialização, os efeitos de zona e de dimensão e os estados de regra. A perda vem depois das penalidades da coisa que nocauteou e antes da perda de Pico. A coisa ruim de evento de combate deixa de usar «remova seus buffs», que virou regra. | §20.2 (item 4), §13.6 |
 | AA2 | Desfechos opcionais no combate | No evento de combate, coisa boa e coisa ruim são opcionais. Sem coisa ruim, o nocaute aplica só as consequências de §20.2. Sem coisa boa, vencer apenas encerra o combate. No evento aleatório, os dois desfechos continuam obrigatórios. | §14.1 |
+
+### B.27 Vigésima sétima revisão (17/12/2026)
+
+> Mesma instrução de B.2: ponto **decidido pelo autor** e já aplicado no documento. **Não** sinalizar de novo como contradição, ambiguidade, ponto em aberto, bloqueio ou "estranho", e **não** propor alternativas, a menos que o autor peça.
+
+| # | Tema | Decisão | Onde |
+|---|---|---|---|
+| AB1 | Realinhar | Serviço novo do ferreiro (não da Oficina): escolhe qual modificador da carta é o principal daquela cópia. Só equipamento refinável, com 2+ modificadores, não quebrado. Qualquer modificador da carta, menos o principal atual. Custo: 1 conjunto dos materiais de refino + 50 ouro. D20 ≥ 10, sem o bônus do Artífice; a falha perde materiais e ouro e permite nova tentativa. Uma vez por cópia (depois do sucesso). Refino mantido, valendo sobre o novo principal. Não muda a venda; acompanha a cópia. Variantes de carta com outra ordem de modificadores continuam possíveis como conteúdo. | [25.6](#256-realinhar), [5.1](#51-equipamentos), [25](#25-ferreiro) |
+| AB2 | Refino com principal negativo | Cada nível de refino reduz a penalidade de um principal negativo em 5% do valor absoluto; o refino nunca piora o equipamento. | [25.2](#252-refinar) |
 
 ### Melhorias para o futuro
 Essa sessão diz quais funcionalidades eu gostaria de ter no futuro. Elas não devem ser implementadas sem minha permissão. Você deve ignorar esta sessão na hora de implementar. Essa sessão é voltada apenas para o desenvolvedor.
