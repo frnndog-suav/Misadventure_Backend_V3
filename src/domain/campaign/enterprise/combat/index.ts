@@ -503,6 +503,17 @@ export function combatAbilityUsage(
   )
 }
 
+/** REQ-255: o uso completa as cargas (ou a habilidade não é Canalizada); só nele o Amplificar existe. */
+export function releasesCharges(
+  ability: Pick<TExecutableAbility, 'channel'>,
+  previousCharges: number | null | undefined
+) {
+  return (
+    ability.channel === null ||
+    (previousCharges ?? 0) + 1 >= ability.channel.chargesRequired
+  )
+}
+
 export function registerCombatAbility(
   state: TCombatState,
   actorId: string,
@@ -514,7 +525,7 @@ export function registerCombatAbility(
   const previous = combatAbilityUsage(state, actorId, slot, ability.id)
   const channel = ability.channel
   const nextCharge = (previous?.charges ?? 0) + 1
-  const charging = channel !== null && nextCharge < channel.chargesRequired
+  const charging = !releasesCharges(ability, previous?.charges)
   const usage = {
     actorId,
     equipmentSlot: slot === 'mount' ? null : slot,

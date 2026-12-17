@@ -29,7 +29,10 @@ export type TPrepareOperation =
   | { operation: 'openBooster'; cardId: string }
   | TTransferMountOperation
   | TActivateOperation
-  | ({ operation: 'useAbility' } & TAbilityIntent)
+  | ({
+      operation: 'useAbility'
+      amplify?: TAbilityAmplifyRequest
+    } & TAbilityIntent)
 
 /** Transferir entre o jogador e a montaria (Apêndice B U1; REQ-160; D-143). */
 export type TTransferMountOperation = {
@@ -876,6 +879,7 @@ function parsePrepare(
       if (!combatEnabled)
         return left([{ field: 'operation', reason: 'unknownOperation' }])
       const intent = readAbilityIntent(body, issues)
+      const amplify = readAmplify(body.amplify, issues)
       issues.push(
         ...extraKeys(body, [
           'type',
@@ -884,10 +888,16 @@ function parsePrepare(
           'equipmentSlot',
           'mountAbility',
           'payment',
+          'amplify',
         ])
       )
       return intent && !issues.length
-        ? right({ type: 'prepare', operation, ...intent })
+        ? right({
+            type: 'prepare',
+            operation,
+            ...intent,
+            ...(amplify ? { amplify } : {}),
+          })
         : left(issues)
     }
     case 'equip':

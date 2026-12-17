@@ -74,6 +74,7 @@ import {
   type CombatGroupParticipant,
   enemyDefeatNotices,
   registerCombatAbility,
+  releasesCharges,
   resolvePlayerAbility,
   resolveCombatTurn,
   type TCombatRefusal,
@@ -1435,8 +1436,11 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
           )
         )
           return []
-        const usage = state
+        const combatUsage = state
           ? combatAbilityUsage(state, state.memberId, equipmentSlot, ability.id)
+          : undefined
+        const usage = state
+          ? combatUsage
           : player.abilityUsage?.[
               adventureAbilityKey(equipmentSlot, card.id, ability.id)
             ]
@@ -1464,17 +1468,18 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         return [
           {
             ...payment,
-            amplify: ability.amplify
-              ? describeAmplify(
-                  player,
-                  card.id,
-                  cost,
-                  ability.amplify,
-                  cards,
-                  this.rngState,
-                  enemies.length
-                )
-              : null,
+            amplify:
+              ability.amplify && releasesCharges(ability, combatUsage?.charges)
+                ? describeAmplify(
+                    player,
+                    card.id,
+                    cost,
+                    ability.amplify,
+                    cards,
+                    this.rngState,
+                    enemies.length
+                  )
+                : null,
             ...(equipmentSlot === 'mount'
               ? { mountAbility: true as const }
               : { equipmentSlot }),
@@ -3345,9 +3350,13 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       cards,
       living.length
     )
+    const usage = combatAbilityUsage(state, state.memberId, slot, modified.id)
+    // REQ-255: Canalizada só amplifica no uso que completa as cargas.
+    const amplify = releasesCharges(modified, usage?.charges)
+      ? modified.amplify
+      : null
     const units = action.amplify?.units ?? 0
-    const ability = amplifiedAbility(modified, units)
-    const usage = combatAbilityUsage(state, state.memberId, slot, ability.id)
+    const ability = amplifiedAbility({ ...modified, amplify }, units)
     if (
       (usage?.cooldown ?? 0) > 0 ||
       (usage?.uses ?? 0) >= ability.usesPerTurn ||
@@ -3376,7 +3385,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       player,
       card.id,
       ability.cost,
-      source.ability.amplify,
+      amplify,
       {
         units,
         payment: action.payment,
@@ -3706,7 +3715,9 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     if (!source || source.ability.form === 'passive')
       return left('combatAbilityUnavailable')
     const { card } = source
-    const ability = abilityWithModifiers(source.ability, player, cards)
+    const modified = abilityWithModifiers(source.ability, player, cards)
+    const units = operation.amplify?.units ?? 0
+    const ability = amplifiedAbility(modified, units)
     const key = adventureAbilityKey(slot, card.id, ability.id)
     const previous = player.abilityUsage?.[key]
     if (
@@ -3714,13 +3725,19 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       (previous?.uses ?? 0) >= ability.usesPerTurn
     )
       return left('combatAbilityUnavailable')
-    const paid = payAbility(
+    const paid = payAbilityAmplified(
       player,
       card.id,
       ability.cost,
+      source.ability.amplify,
+      {
+        units,
+        payment: operation.payment,
+        amplifyPayment: operation.amplify?.payment,
+      },
       cards,
       this.rngState,
-      operation.payment
+      0
     )
     if (paid.isLeft())
       return left(

@@ -126,6 +126,8 @@ function turnCandidates(
           type: 'useAbility' as const,
           ...ids,
           abilityId: option.abilityId,
+          // REQ-256: ajudantes de IA não amplificam (CONTRATO FEAT-42, P-03).
+          amplify: { units: 0 },
           ...(slot === 'mount'
             ? { mountAbility: true as const }
             : { equipmentSlot: slot }),
