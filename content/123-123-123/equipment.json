@@ -27,7 +27,7 @@
     "abilities": [
       {
         "name": "Golpe Rápido",
-        "text": "Ataca um oponente.",
+        "text": "Ataca um oponente (Poder +15).",
         "id": "golpe-rapido",
         "form": "targeted",
         "element": null,
@@ -104,7 +104,7 @@
     "abilities": [
       {
         "name": "Varredura de Haste",
-        "text": "Atinge todos os oponentes com metade do dano.",
+        "text": "Atinge todos os oponentes com metade do dano (Poder +38).",
         "id": "varredura-de-haste",
         "form": "area",
         "element": null,
@@ -1226,7 +1226,7 @@
     "abilities": [
       {
         "name": "Doze Badaladas",
-        "text": "Atinge todos os oponentes com metade do dano.",
+        "text": "Atinge todos os oponentes com metade do dano (Poder +34).",
         "id": "doze-badaladas",
         "form": "area",
         "element": "sonic",
@@ -3134,7 +3134,7 @@
     "abilities": [
       {
         "name": "Corte Crescente",
-        "text": "Ataca um oponente.",
+        "text": "Ataca um oponente (Poder +22).",
         "id": "corte-crescente",
         "form": "targeted",
         "element": "air",
@@ -4489,7 +4489,7 @@
     "abilities": [
       {
         "name": "Golpe de Pura Imaginação",
-        "text": "Ataca um oponente.",
+        "text": "Ataca um oponente (Poder +80).",
         "id": "golpe-de-pura-imaginacao",
         "form": "targeted",
         "element": "psychic",
@@ -4966,7 +4966,7 @@
     "abilities": [
       {
         "name": "Veredito Celestial",
-        "text": "Ataca um oponente.",
+        "text": "Ataca um oponente (Poder +75).",
         "id": "veredito-celestial",
         "form": "targeted",
         "element": "celestial",
@@ -5643,7 +5643,7 @@
     "abilities": [
       {
         "name": "Bater o Ponto",
-        "text": "Desfere uma martelada contra um oponente.",
+        "text": "Desfere uma martelada contra um oponente (Poder +40).",
         "id": "bater-o-ponto",
         "form": "targeted",
         "element": null,
@@ -5871,7 +5871,7 @@
     "abilities": [
       {
         "name": "Fenda Sísmica",
-        "text": "Atinge todos os oponentes com metade do dano.",
+        "text": "Atinge todos os oponentes com metade do dano (Poder +50).",
         "id": "fenda-sismica",
         "form": "area",
         "element": "earth",
@@ -5975,7 +5975,7 @@
     "abilities": [
       {
         "name": "Salto Dentuço",
-        "text": "Ataca um oponente.",
+        "text": "Ataca um oponente (Poder +38).",
         "id": "salto-dentuco",
         "form": "targeted",
         "element": "blood",
@@ -6185,7 +6185,7 @@
     "abilities": [
       {
         "name": "Onda de Freezer",
-        "text": "Atinge todos os oponentes com metade do dano. O usuário ganha resistência a Gélido.",
+        "text": "Atinge todos os oponentes com metade do dano (Poder +30) e dá ao usuário resistência a Gélido por 2 ciclos de combate.",
         "id": "onda-de-freezer",
         "form": "area",
         "element": "frost",
@@ -7083,7 +7083,7 @@
     "abilities": [
       {
         "name": "Varredura Turbinada",
-        "text": "Atinge todos os oponentes com metade do dano.",
+        "text": "Atinge todos os oponentes com metade do dano (Poder +40).",
         "id": "varredura-turbinada",
         "form": "area",
         "element": "air",
