@@ -15,7 +15,9 @@ afterEach(async () => {
 describe('loadContent com assets na raiz (REQ-206, D-168)', () => {
   it('REQ-206: a pasta assets/ e o assets.json não são coleção nem arquivo desconhecido', async () => {
     root = await mkdtemp(join(tmpdir(), 'assets-root-'))
-    await cp('test/fixtures/content', root, { recursive: true })
+    await cp('test/fixtures/content/fixture', join(root, 'fixture'), {
+      recursive: true,
+    })
     await mkdir(join(root, 'assets'))
     await writeFile(join(root, 'assets', 'abc.png'), 'x')
     await writeFile(join(root, 'assets.json'), '[]')

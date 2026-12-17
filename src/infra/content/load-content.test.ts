@@ -1,4 +1,4 @@
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { cp, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
@@ -252,7 +252,10 @@ describe('loadContent', () => {
   })
 
   it('REQ-10/REQ-100: a fixture de teste carrega com as 30 cartas e as 2 classes do contrato', async () => {
-    const result = await loadContent('test/fixtures/content')
+    await cp('test/fixtures/content/fixture', join(root, 'fixture'), {
+      recursive: true,
+    })
+    const result = await loadContent(root)
 
     expect(result.ok).toBe(true)
     if (!result.ok) return

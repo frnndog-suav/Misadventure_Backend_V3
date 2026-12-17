@@ -24,7 +24,9 @@ let root: string
 
 beforeEach(async () => {
   root = await mkdtemp(join(tmpdir(), 'content-store-'))
-  await cp('test/fixtures/content', root, { recursive: true })
+  await cp('test/fixtures/content/fixture', join(root, 'fixture'), {
+    recursive: true,
+  })
 })
 
 afterEach(async () => {
