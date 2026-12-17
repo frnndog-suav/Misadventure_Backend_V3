@@ -1,6 +1,6 @@
 # 206 — Textos das habilidades de equipamento de 123-123-123
 
-2026-12-17 · Aguardando revisão · Spec 1.81 · Contrato 1.100 · 1,75 h
+2026-12-17 · Conferida pelo frontend · Spec 1.81 · Contrato 1.100 · 1,75 h
 
 ## Objetivo
 Correção de conteúdo, sem FEAT, a pedido do frontend (AVISO DE BACKEND de 2026-12-17). O `text` de 46 das 47 habilidades de equipamento da coleção `123-123-123` não tinha os valores dos efeitos nem o Poder. Isso contraria a §5.2 do `PROMPT-GERACAO-DE-CARTAS.md`: o `text` diz o que acontece, com os mesmos números dos efeitos e do Poder. Além disso, um efeito do Baluarte Dracônico de Basalto tinha o texto "Resistência a undefined por 3 turnos de combate".
@@ -40,6 +40,9 @@ Saídas esperadas: `Conteúdo válido (content/123-123-123/equipment.json): 1 co
 
 ## Ponte com o frontend
 Não há mudança de contrato. O autor confere os textos no frontend recarregando as cartas pelo backend local. No frontend, falta corrigir o rótulo de `draconic` no gerador de texto de efeitos, se for de lá que o "undefined" veio.
+
+## Revisão 2026-12-17
+O frontend conferiu no backend local: as 47 habilidades estão com números, e os três exemplos estão iguais ao esperado. A tabela de elementos do Editor não tinha a falha suposta: ela tem `draconic: 'Dracônico'`, e o frontend não gera o texto dos efeitos (grava o que foi digitado ou importado). Origem provável do "undefined": um JSON gerado por IA e importado já com o erro. A §5.2 do `PROMPT-GERACAO-DE-CARTAS.md` agora cobre esse caso. Nada pendente.
 
 ## Commit sugerido
 `docs/devlog 206 ability texts in 123-123-123`
