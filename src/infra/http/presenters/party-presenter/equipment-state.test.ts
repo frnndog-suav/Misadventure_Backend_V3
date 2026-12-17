@@ -61,6 +61,8 @@ describe('PartyPresenter — estado do equipamento (REQ-147, REQ-148)', () => {
       enchantments: [],
       repairMarks: 0,
       broken: false,
+      primaryModifierIndex: 0,
+      realigned: false,
     })
     expect(player.equipmentStates.head).toBeNull()
   })
@@ -124,6 +126,8 @@ describe('PartyPresenter — estado do equipamento (REQ-147, REQ-148)', () => {
       enchantments: [],
       repairMarks: 0,
       broken: false,
+      primaryModifierIndex: 0,
+      realigned: false,
     })
     expect(player.inventory[1].equipmentState?.enchantments[0]).toMatchObject({
       zoneId: 'z',
@@ -137,6 +141,36 @@ describe('PartyPresenter — estado do equipamento (REQ-147, REQ-148)', () => {
     expect(player.vault.slots[0].equipmentState).toMatchObject({
       refinement: 0,
       broken: false,
+    })
+  })
+
+  it('REQ-243: o estado da cópia realinhada sai com principal e realinhado, em uso e no inventário', () => {
+    const copy = {
+      refinement: 1,
+      enchantments: [],
+      repairMarks: 0,
+      primaryModifierIndex: 1,
+      realigned: true,
+    }
+    const player = playerOf({
+      equipment: { ...makePlayerState().equipment, weapon: SWORD.id },
+      equipmentStates: { weapon: copy },
+      inventory: [
+        {
+          cardId: SWORD.id,
+          quantity: 1,
+          equipmentState: { ...copy, broken: false },
+        },
+      ],
+    })
+
+    expect(player.equipmentStates.weapon).toMatchObject({
+      primaryModifierIndex: 1,
+      realigned: true,
+    })
+    expect(player.inventory[0].equipmentState).toMatchObject({
+      primaryModifierIndex: 1,
+      realigned: true,
     })
   })
 

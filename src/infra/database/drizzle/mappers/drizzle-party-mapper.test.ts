@@ -2033,3 +2033,106 @@ describe('DrizzlePartyMapper — save v10 (REQ-147, D-131)', () => {
     expect(party.members.map((m) => m.avatarId)).toEqual([null])
   })
 })
+
+describe('DrizzlePartyMapper — estado da cópia da FEAT-41 (REQ-243, D-198)', () => {
+  const copy = {
+    refinement: 2,
+    enchantments: [],
+    repairMarks: 0,
+    broken: false,
+    primaryModifierIndex: 1,
+    realigned: true,
+  }
+  const partyWith = (player: Record<string, unknown>) => {
+    const base = makeParty({ status: 'inSession' })
+    const member = base.members[0]
+    return makeParty({
+      status: 'inSession',
+      members: [
+        PartyMember.create(
+          {
+            characterName: member.characterName,
+            kind: member.kind,
+            player: { ...member.player, ...player },
+          },
+          member.id
+        ),
+      ],
+    })
+  }
+  const roundTrip = (party: Party) => {
+    const row = JSON.parse(
+      JSON.stringify(DrizzlePartyMapper.toDrizzle(party))
+    ) as TPartyRow
+    return DrizzlePartyMapper.toDomain({
+      ...row,
+      createdAt: party.createdAt,
+      savedAt: party.savedAt,
+    })
+  }
+
+  it('REQ-243: ida e volta preserva principal e realinhado em uso, no inventário e no cofre', () => {
+    const player = {
+      equipment: {
+        ...makePlayerState().equipment,
+        weapon: 'fixture.blade-of-dusk',
+      },
+      equipmentStates: { weapon: { ...copy, broken: undefined } },
+      inventory: [
+        { cardId: 'fixture.blade-of-dusk', quantity: 1, equipmentState: copy },
+      ],
+      vault: {
+        slots: [
+          {
+            cardId: 'fixture.blade-of-dusk',
+            quantity: 1,
+            equipmentState: copy,
+          },
+        ],
+        decks: [],
+        gold: 0,
+      },
+    }
+    const restored = roundTrip(partyWith(player)).members[0].player
+    expect(restored.equipmentStates?.weapon).toMatchObject({
+      primaryModifierIndex: 1,
+      realigned: true,
+    })
+    expect(restored.inventory[0].equipmentState).toEqual(copy)
+    expect(restored.vault.slots[0].equipmentState).toEqual(copy)
+  })
+
+  it('REQ-243: save sem os campos lê principal 0 e não realinhado', () => {
+    const old = {
+      refinement: 2,
+      enchantments: [],
+      repairMarks: 0,
+      broken: false,
+    }
+    const restored = roundTrip(
+      partyWith({
+        inventory: [
+          { cardId: 'fixture.blade-of-dusk', quantity: 1, equipmentState: old },
+        ],
+      })
+    ).members[0].player
+    expect(restored.inventory[0].equipmentState).toEqual(old)
+    expect(
+      restored.inventory[0].equipmentState?.primaryModifierIndex ?? 0
+    ).toBe(0)
+    expect(restored.inventory[0].equipmentState?.realigned ?? false).toBe(false)
+  })
+
+  it('REQ-243: principal negativo é save corrompido', () => {
+    const party = partyWith({
+      inventory: [
+        {
+          cardId: 'fixture.blade-of-dusk',
+          quantity: 1,
+          equipmentState: { ...copy, primaryModifierIndex: -1 },
+        },
+      ],
+    })
+    expect(() => roundTrip(party)).toThrow()
+  })
+})

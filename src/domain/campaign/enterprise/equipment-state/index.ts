@@ -24,6 +24,13 @@ export type TEquipmentState = Readonly<{
   enchantments: readonly TAppliedEnchantment[]
   repairMarks: number
   broken: boolean
+  /**
+   * FEAT-41 (REQ-243): índice em `EquipmentCard.modifiers` do principal da cópia.
+   * Ausente = `0` (D-198); o presenter sempre o preenche.
+   */
+  primaryModifierIndex?: number
+  /** FEAT-41 (REQ-243): já realinhada com sucesso. Ausente = `false`. */
+  realigned?: boolean
 }>
 
 /**
@@ -48,6 +55,8 @@ export function isDefaultEquipmentState(
     (state.refinement === 0 &&
       state.enchantments.length === 0 &&
       state.repairMarks === 0 &&
+      (state.primaryModifierIndex ?? 0) === 0 &&
+      !state.realigned &&
       !('broken' in state && state.broken))
   )
 }
@@ -73,6 +82,19 @@ export function wornStateOf(
     enchantments: worn.enchantments,
     repairMarks: worn.repairMarks,
     broken: player.brokenEquipment?.includes(slot) ?? false,
+    ...realignFields(worn),
+  }
+}
+
+/** Os campos da FEAT-41 só existem quando fogem do padrão (D-198). */
+function realignFields(
+  state: Pick<TEquipmentState, 'primaryModifierIndex' | 'realigned'>
+) {
+  return {
+    ...((state.primaryModifierIndex ?? 0) !== 0 && {
+      primaryModifierIndex: state.primaryModifierIndex,
+    }),
+    ...(state.realigned && { realigned: true }),
   }
 }
 
@@ -104,6 +126,7 @@ export function withWornState<P extends TWornHolder>(
             refinement: state.refinement,
             enchantments: state.enchantments,
             repairMarks: state.repairMarks,
+            ...realignFields(state),
           },
         }
   const kept = (brokenEquipment ?? []).filter((entry) => entry !== slot)
@@ -166,9 +189,10 @@ export function elementBonusesOf(
 }
 
 /**
- * A carta como o jogador a tem em uso (REQ-148): o modificador principal (o 1º)
- * ganha `refinement × refineBonusPercent`% do valor base, com decimais (só o fim
- * do pipeline de 7.4 arredonda), e os encantamentos de efeito ligados somam seus
+ * A carta como o jogador a tem em uso (REQ-148, REQ-244): o modificador
+ * principal da cópia (`primaryModifierIndex`, D-199) ganha
+ * `refinement × refineBonusPercent`% do |valor base|, com decimais (só o fim
+ * do pipeline de 7.4 arredonda; base negativa tem a penalidade reduzida), e os encantamentos de efeito ligados somam seus
  * efeitos e habilidades. Sem nada a aplicar, devolve a própria carta.
  */
 export function applyEquipmentState(
@@ -181,18 +205,23 @@ export function applyEquipmentState(
     entry.kind === 'effect' ? [entry] : []
   )
   const refined = state.refinement > 0 && card.modifiers.length > 0
+  // D-199: índice fora da carta (editada depois) cai para o 1º.
+  const wanted = state.primaryModifierIndex ?? 0
+  const primary = wanted >= 0 && wanted < card.modifiers.length ? wanted : 0
   if (!refined && enchantments.length === 0) return card
   return {
     ...card,
     modifiers: refined
       ? card.modifiers.map((entry, i) =>
-          i === 0
+          i === primary
             ? {
                 ...entry,
                 value:
-                  (entry.value *
-                    (100 + state.refinement * refineBonusPercent)) /
-                  100,
+                  entry.value +
+                  (Math.abs(entry.value) *
+                    state.refinement *
+                    refineBonusPercent) /
+                    100,
               }
             : entry
         )

@@ -327,6 +327,39 @@ describe('effectiveModifiers (REQ-71)', () => {
       ).toBe(5)
     })
 
+    it('REQ-244: o refino do principal realinhado e a penalidade reduzida entram no valor final', () => {
+      const blade = makeEquipmentCard({
+        modifiers: [
+          { modifier: 'attack', value: 3 },
+          { modifier: 'accuracy', value: 10 },
+        ],
+      })
+      const boots = makeEquipmentCard({
+        slot: 'feet',
+        modifiers: [{ modifier: 'evasion', value: -3 }],
+      })
+      const result = effectiveModifiers({
+        modifiers: { ...BASE, accuracy: 0, evasion: 10, attack: 0 },
+        peak: 0,
+        equipment: [blade, boots],
+        equipmentStates: {
+          weapon: {
+            refinement: 2,
+            enchantments: [],
+            repairMarks: 0,
+            primaryModifierIndex: 1,
+            realigned: true,
+          },
+          feet: { refinement: 10, enchantments: [], repairMarks: 0 },
+        },
+        refineBonusPercent: 5,
+      })
+      // Ataque 3 (sem refino); Precisão 10 + 1 = 11; Esquiva 10 − 1,5 = 8,5 → 8.
+      expect(result.attack).toBe(3)
+      expect(result.accuracy).toBe(11)
+      expect(result.evasion).toBe(8)
+    })
+
     it('REQ-148: o refino arredonda só no fim (7 em +3 = 8,05; Pico 20: ⌊(3 + 8,05) × 1,2⌋ = 13)', () => {
       const armor = makeEquipmentCard({
         slot: 'torso',

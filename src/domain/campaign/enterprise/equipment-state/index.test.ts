@@ -7,8 +7,11 @@ import {
   DEFAULT_EQUIPMENT_STATE,
   applyEquipmentState,
   compactEquipmentState,
+  copySlot,
   enchantmentActive,
   isDefaultEquipmentState,
+  withWornState,
+  wornStateOf,
   type TAppliedEnchantment,
   type TEquipmentState,
 } from '.'
@@ -155,5 +158,75 @@ describe('applyEquipmentState (REQ-148)', () => {
       5
     )
     expect(off.effects).toEqual([])
+  })
+})
+
+describe('estado da cópia da FEAT-41 (REQ-243, REQ-244, D-198, D-199)', () => {
+  const blade = makeEquipmentCard({
+    modifiers: [
+      { modifier: 'attack', value: 3 },
+      { modifier: 'accuracy', value: 1 },
+    ],
+    refinement: { maxLevel: 10, materials: [] },
+  })
+
+  it('REQ-243: principal diferente de 0 ou realinhada não é estado padrão; ausente lê 0 e false', () => {
+    expect(isDefaultEquipmentState(state())).toBe(true)
+    expect(isDefaultEquipmentState(state({ primaryModifierIndex: 0 }))).toBe(
+      true
+    )
+    expect(isDefaultEquipmentState(state({ primaryModifierIndex: 1 }))).toBe(
+      false
+    )
+    expect(isDefaultEquipmentState(state({ realigned: true }))).toBe(false)
+  })
+
+  it('REQ-243: a cópia realinhada guarda o estado (slot próprio no cofre) e o em uso o devolve inteiro', () => {
+    const realigned = state({ primaryModifierIndex: 1, realigned: true })
+    expect(copySlot('fixture.blade', realigned).equipmentState).toEqual(
+      realigned
+    )
+    expect(copySlot('fixture.blade', state())).not.toHaveProperty(
+      'equipmentState'
+    )
+
+    const player = withWornState({}, 'weapon', realigned)
+    expect(wornStateOf(player, 'weapon')).toEqual(realigned)
+    expect(
+      wornStateOf(
+        withWornState({}, 'weapon', state({ refinement: 2 })),
+        'weapon'
+      )
+    ).toEqual(state({ refinement: 2 }))
+  })
+
+  it('REQ-244: o refino vai ao principal realinhado (Precisão 1 em +1 → 1,05; Ataque fica 3)', () => {
+    const result = applyEquipmentState(
+      blade,
+      state({ refinement: 1, primaryModifierIndex: 1, realigned: true }),
+      5
+    )
+    expect(result.modifiers[0]).toEqual({ modifier: 'attack', value: 3 })
+    expect(result.modifiers[1].value).toBeCloseTo(1.05, 10)
+  })
+
+  it('REQ-244: principal negativo reduz a penalidade (−3 em +10 → −1,5)', () => {
+    const boots = makeEquipmentCard({
+      slot: 'feet',
+      modifiers: [{ modifier: 'evasion', value: -3 }],
+      refinement: { maxLevel: 10, materials: [] },
+    })
+    const result = applyEquipmentState(boots, state({ refinement: 10 }), 5)
+    expect(result.modifiers[0].value).toBeCloseTo(-1.5, 10)
+  })
+
+  it('D-199: índice fora da carta cai para o 1º modificador', () => {
+    const result = applyEquipmentState(
+      blade,
+      state({ refinement: 2, primaryModifierIndex: 7 }),
+      5
+    )
+    expect(result.modifiers[0].value).toBeCloseTo(3.3, 10)
+    expect(result.modifiers[1]).toEqual({ modifier: 'accuracy', value: 1 })
   })
 })

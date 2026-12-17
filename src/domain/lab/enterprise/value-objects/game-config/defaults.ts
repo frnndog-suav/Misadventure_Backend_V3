@@ -172,6 +172,9 @@ export const BLACKSMITH_DEFAULTS = {
   artificerRepairDiscountPercent: 50,
   artificerMaxRefineLevel: 6,
   artificerD20Bonus: 2,
+  // FEAT-41 (REQ-249): Realinhar.
+  realignGold: 50,
+  realignThreshold: 10,
 }
 
 export const BLACKSMITH_LIMITS = {
@@ -194,6 +197,8 @@ export const BLACKSMITH_LIMITS = {
   artificerRepairDiscountPercent: { min: 0, max: 100 },
   artificerMaxRefineLevel: { min: 0, max: 10 },
   artificerD20Bonus: { min: 0, max: 20 },
+  realignGold: { min: 0, max: 1000000 },
+  realignThreshold: { min: 0, max: 21 },
 } satisfies Record<
   keyof typeof BLACKSMITH_DEFAULTS,
   { min: number; max: number }

@@ -89,6 +89,8 @@ const DEFAULT_STATE = {
   enchantments: [],
   repairMarks: 0,
   broken: false,
+  primaryModifierIndex: 0,
+  realigned: false,
 }
 
 describe('Ir ao Ferreiro (e2e)', () => {
@@ -487,6 +489,8 @@ describe('Ir ao Ferreiro (e2e)', () => {
       ],
       repairMarks: 0,
       broken: true,
+      primaryModifierIndex: 0,
+      realigned: false,
     })
 
     // CONTRATO FEAT-17 (Consertar e Venda valorizada; REQ-154, D-141)

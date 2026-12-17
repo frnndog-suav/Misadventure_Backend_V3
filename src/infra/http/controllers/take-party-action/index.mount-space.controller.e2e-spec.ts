@@ -293,6 +293,8 @@ describe('FEAT-18 — Espaço da montaria e transferência (e2e, T-77)', () => {
           enchantments: [],
           refinement: 0,
           repairMarks: 0,
+          primaryModifierIndex: 0,
+          realigned: false,
         },
       },
     ])

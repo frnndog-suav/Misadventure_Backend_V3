@@ -94,3 +94,27 @@ it('REQ-146 — lote com um ajuste válido e outros inválidos é recusado por i
   })
   expect(await read()).toEqual(before)
 })
+
+it('REQ-249 — expõe realignGold e realignThreshold com padrões e limites', async () => {
+  const { update, read } = setup()
+  const initial = await read()
+  expect(initial.values).toMatchObject({
+    realignGold: 50,
+    realignThreshold: 10,
+  })
+  expect(initial.defaults).toMatchObject({
+    realignGold: 50,
+    realignThreshold: 10,
+  })
+  expect(initial.limits).toMatchObject({
+    realignGold: { min: 0, max: 1000000 },
+    realignThreshold: { min: 0, max: 21 },
+  })
+  await update.execute({ patch: { realignGold: 0, realignThreshold: 21 } })
+  expect((await read()).values).toMatchObject({
+    realignGold: 0,
+    realignThreshold: 21,
+  })
+  const invalid = await update.execute({ patch: { realignThreshold: 22 } })
+  expect(invalid.isLeft()).toBe(true)
+})

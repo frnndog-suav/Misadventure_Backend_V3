@@ -31,6 +31,8 @@ const DEFAULT_STATE = {
   enchantments: [],
   repairMarks: 0,
   broken: false,
+  primaryModifierIndex: 0,
+  realigned: false,
 }
 
 const EMPTY_EQUIPMENT = {

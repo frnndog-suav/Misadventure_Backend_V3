@@ -232,3 +232,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 201 | FEAT-13 / FEAT-20 | [Aditivo B.26 validado](201-B26-validado.md) | REQ-241, REQ-242 |
 | 202 | 123-123-123 | [Coisa Ruim nos combates](202-123-123-123-combates.md) | REQ-163, REQ-241 |
 | 203 | 123-123-123 | [Ambientação dos combates](203-123-123-123-ambientacao.md) | Conteúdo |
+| 204 | T-197 | [Estado da cópia e bônus do refino (FEAT-41)](204-T-197-estado-da-copia-realinhar.md) | REQ-243, REQ-244, REQ-249 |

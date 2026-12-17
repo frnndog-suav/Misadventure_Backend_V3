@@ -104,6 +104,9 @@ export interface TEquipmentStateHttp {
   enchantments: (TAppliedEnchantment & { active: boolean })[]
   repairMarks: number
   broken: boolean
+  /** FEAT-41. */
+  primaryModifierIndex: number
+  realigned: boolean
 }
 
 /** CONTRATO FEAT-17, tipo `BlacksmithView`: o estado de cada equipamento com `active`. */
@@ -300,6 +303,8 @@ function stateToHTTP(
     })),
     repairMarks: state.repairMarks,
     broken: state.broken,
+    primaryModifierIndex: state.primaryModifierIndex ?? 0,
+    realigned: state.realigned ?? false,
   }
 }
 

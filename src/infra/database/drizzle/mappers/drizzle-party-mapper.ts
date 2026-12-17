@@ -1060,6 +1060,9 @@ const equipmentStateSchema = z.strictObject({
   enchantments: z.array(appliedEnchantmentSchema),
   repairMarks: z.number().int().min(0),
   broken: z.boolean(),
+  // FEAT-41 (D-198): campos opcionais do save v11; ausente = padrão.
+  primaryModifierIndex: z.number().int().min(0).optional(),
+  realigned: z.boolean().optional(),
 })
 const tradeItem = z.discriminatedUnion('space', [
   z.strictObject({

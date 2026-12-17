@@ -258,3 +258,62 @@ describe('estado do equipamento acompanha a cópia (REQ-147)', () => {
     })
   })
 })
+
+describe('estado da cópia realinhada acompanha a cópia (REQ-243)', () => {
+  const realigned: TEquipmentState = {
+    ...DEFAULT_EQUIPMENT_STATE,
+    primaryModifierIndex: 1,
+    realigned: true,
+  }
+  const catalog = {
+    cards: CARDS,
+    classes: [makeClassDefinition()],
+    zoneActions: ['useVault' as const],
+  }
+
+  it('REQ-243: no cofre, a cópia realinhada (sem refino) não empilha com as padrão', () => {
+    const party = partyOf({
+      inventory: [
+        slotOf(SWORD.id),
+        slotOf(SWORD.id, realigned),
+        slotOf(SWORD.id),
+      ],
+    })
+
+    const result = party.useVault(
+      [{ operation: 'store', cardId: SWORD.id, quantity: 3 }],
+      catalog,
+      LATER
+    )
+
+    expect(result.isRight()).toBe(true)
+    expect(playerOf(party).vault.slots).toEqual([
+      { cardId: SWORD.id, quantity: 2 },
+      slotOf(SWORD.id, realigned),
+    ])
+  })
+
+  it('REQ-243: equipar e desequipar mantêm principal e realinhado', () => {
+    const party = partyOf({ inventory: [slotOf(SWORD.id, realigned)] })
+
+    party.prepare(
+      { operation: 'equip', cardId: SWORD.id },
+      { cards: CARDS },
+      LATER
+    )
+    expect(playerOf(party).equipmentStates?.weapon).toEqual({
+      refinement: 0,
+      enchantments: [],
+      repairMarks: 0,
+      primaryModifierIndex: 1,
+      realigned: true,
+    })
+
+    party.prepare(
+      { operation: 'unequip', slot: 'weapon' },
+      { cards: CARDS },
+      LATER
+    )
+    expect(playerOf(party).inventory).toEqual([slotOf(SWORD.id, realigned)])
+  })
+})
