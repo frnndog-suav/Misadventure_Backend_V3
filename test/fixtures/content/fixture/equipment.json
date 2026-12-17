@@ -180,5 +180,56 @@
     "enchantment": { "slots": [{ "kind": "element", "minRefinement": 2 }] },
     "priceMultiplier": 1.2,
     "scavengeTool": null
+  },
+  {
+    "id": "fixture.rune-axe",
+    "name": "Machado Rúnico",
+    "flavorText": "As runas brilham a cada golpe reforçado.",
+    "rarity": "rare",
+    "slot": "weapon",
+    "tags": ["machado"],
+    "modifiers": [{ "modifier": "attack", "value": 3 }],
+    "peakRequirement": null,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "id": "cleave",
+        "name": "Golpe Rúnico",
+        "text": "Golpeia um oponente com Poder 5.",
+        "form": "targeted",
+        "element": null,
+        "cost": [{ "kind": "spendVigor", "amount": 2 }],
+        "power": 5,
+        "effects": [],
+        "cooldown": 0,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "opponent",
+        "duration": null,
+        "channel": null,
+        "amplify": {
+          "unitCost": [
+            {
+              "kind": "discardFromHand",
+              "requirements": [{ "attribute": "strength", "count": 1 }],
+              "excludeAttributes": [],
+              "constraint": "none",
+              "random": false
+            }
+          ],
+          "maxUnits": 3,
+          "powerPerUnit": 4,
+          "effectsPerUnit": [],
+          "text": "Amplificar (até 3×): descarte 1 carta de Força: +4 de Poder."
+        }
+      }
+    ],
+    "effects": [],
+    "refinement": null,
+    "enchantment": null,
+    "priceMultiplier": 1,
+    "scavengeTool": null
   }
 ]

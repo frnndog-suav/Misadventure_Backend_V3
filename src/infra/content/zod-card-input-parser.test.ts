@@ -99,7 +99,13 @@ describe('ZodCardInputParser (D-46)', () => {
     }
     const result = parser.parse(input)
     expect(result.isRight()).toBe(true)
-    expect(result.value).toEqual(input)
+    // REQ-250: a leitura sempre devolve `amplify` (ausente = null).
+    expect(result.value).toEqual({
+      ...input,
+      enemies: [
+        { ...input.enemies[0], abilities: [{ ...ability, amplify: null }] },
+      ],
+    })
   })
 
   it('REQ-117/D-109: aponta o campo obrigatório ausente na habilidade com id', () => {

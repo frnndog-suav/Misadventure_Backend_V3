@@ -18,6 +18,9 @@ import {
   isClassActive,
 } from '@/domain/catalog/enterprise/class-lock'
 import {
+  AMPLIFY_COST_KINDS,
+  AMPLIFY_MAX_UNIT_COST_ITEMS,
+  AMPLIFY_MAX_UNITS,
   ARROW_SIDES,
   ATTRIBUTES,
   deriveArrowLayout,
@@ -31,6 +34,7 @@ import {
   type TCombatEventCard,
   type TDimensionCard,
   type TEquipmentCard,
+  type TExecutableAbility,
   type TItemCard,
   type TMountCard,
   type TRandomEventCard,
@@ -109,6 +113,12 @@ export type TCatalogIssueReason =
   | 'specializationReinforcementInvalid'
   | 'invalidAbility'
   | 'unknownAbility'
+  // REQ-250
+  | 'amplifyNotAllowed'
+  | 'amplifyCostKindInvalid'
+  | 'amplifyGainRequired'
+  | 'amplifyPowerRequired'
+  | 'amplifyEffectInvalid'
   // REQ-99
   | TEffectIssueReason
   // REQ-136
@@ -1198,7 +1208,7 @@ function checkCombatEvent(
 
   card.enemies.forEach((enemy, index) => {
     const path = `enemies[${index}]`
-    checkAbilities(enemy.abilities, `${path}.abilities`, report)
+    checkAbilities(enemy.abilities, `${path}.abilities`, report, true)
     enemy.abilities.forEach((ability, abilityIndex) => {
       if (ability.id !== undefined && ability.classRestriction.length > 0) {
         report(
@@ -1240,7 +1250,8 @@ function checkCombatEvent(
 function checkAbilities(
   abilities: readonly TAbility[],
   path: string,
-  report: TReport
+  report: TReport,
+  ofEnemy = false
 ): void {
   const ids = new Set<string>()
   abilities.forEach((ability, index) => {
@@ -1265,6 +1276,65 @@ function checkAbilities(
       ability.target !== 'allOpponents'
     ) {
       report(`${field}.target`, 'invalidAbility')
+    }
+    checkAbilityAmplify(ability, field, ofEnemy, report)
+  })
+}
+
+/** REQ-250 (README 17.2 regra 8, D-203). */
+function checkAbilityAmplify(
+  ability: TExecutableAbility,
+  field: string,
+  ofEnemy: boolean,
+  report: TReport
+): void {
+  const amplify = ability.amplify
+  if (amplify === null || amplify === undefined) return
+  const path = `${field}.amplify`
+  if (ofEnemy || ability.form === 'passive') {
+    report(path, 'amplifyNotAllowed')
+    return
+  }
+
+  if (amplify.unitCost.length === 0) {
+    report(`${path}.unitCost`, 'empty')
+  } else if (amplify.unitCost.length > AMPLIFY_MAX_UNIT_COST_ITEMS) {
+    report(`${path}.unitCost`, 'outOfRange')
+  }
+  amplify.unitCost.forEach((cost, index) => {
+    const costPath = `${path}.unitCost[${index}]`
+    if (!(AMPLIFY_COST_KINDS as readonly string[]).includes(cost.kind)) {
+      report(`${costPath}.kind`, 'amplifyCostKindInvalid')
+    } else if (
+      (cost.kind === 'donateLife' || cost.kind === 'payGold') &&
+      (typeof cost.amount !== 'number' ||
+        !isIntegerBetween(cost.amount, 1, Infinity))
+    ) {
+      report(`${costPath}.amount`, 'outOfRange')
+    }
+  })
+
+  if (!isIntegerBetween(amplify.maxUnits, 1, AMPLIFY_MAX_UNITS)) {
+    report(`${path}.maxUnits`, 'outOfRange')
+  }
+  if (!isIntegerBetween(amplify.powerPerUnit, 0, Infinity)) {
+    report(`${path}.powerPerUnit`, 'outOfRange')
+  } else if (
+    amplify.powerPerUnit === 0 &&
+    amplify.effectsPerUnit.length === 0
+  ) {
+    report(`${path}.powerPerUnit`, 'amplifyGainRequired')
+  } else if (amplify.powerPerUnit > 0 && ability.power === null) {
+    report(`${path}.powerPerUnit`, 'amplifyPowerRequired')
+  }
+  if (amplify.text.trim() === '') report(`${path}.text`, 'empty')
+  amplify.effectsPerUnit.forEach((effect, index) => {
+    const effectPath = `${path}.effectsPerUnit[${index}]`
+    if (effect.trigger !== null) {
+      report(`${effectPath}.trigger`, 'amplifyEffectInvalid')
+    }
+    if (effect.cost.length > 0) {
+      report(`${effectPath}.cost`, 'amplifyEffectInvalid')
     }
   })
 }

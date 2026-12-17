@@ -226,6 +226,25 @@ export const ENEMY_ABILITY_PRIORITIES = [
   'highestPower',
 ] as const
 export type TEnemyAbilityPriority = (typeof ENEMY_ABILITY_PRIORITIES)[number]
+
+/** README 17.2 regra 8, REQ-250: custos aceitos em `unitCost`. */
+export const AMPLIFY_COST_KINDS = [
+  'discardFromHand',
+  'donateLife',
+  'payGold',
+] as const
+export const AMPLIFY_MAX_UNITS = 5
+export const AMPLIFY_MAX_UNIT_COST_ITEMS = 3
+
+/** README 17.2 regra 8 (FEAT-42): Amplificar de uma habilidade executável. */
+export type TAbilityAmplify = Readonly<{
+  /** Custo de UMA unidade. */
+  unitCost: readonly TCost[]
+  maxUnits: number
+  powerPerUnit: number
+  effectsPerUnit: readonly TEffect[]
+  text: string
+}>
 export type TExecutableAbility = Readonly<{
   id: string
   name: string
@@ -245,6 +264,8 @@ export type TExecutableAbility = Readonly<{
     chargesRequired: number
     releaseForm: (typeof ABILITY_RELEASE_FORMS)[number]
   }> | null
+  /** REQ-250: ausente = `null` (D-203); a leitura do conteúdo sempre o preenche. */
+  amplify?: TAbilityAmplify | null
 }>
 export type TAbility =
   Readonly<{ name: string; text: string; id?: never }> | TExecutableAbility

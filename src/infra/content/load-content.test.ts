@@ -251,7 +251,7 @@ describe('loadContent', () => {
     }
   })
 
-  it('REQ-10/REQ-100: a fixture de teste carrega com as 30 cartas e as 2 classes do contrato', async () => {
+  it('REQ-10/REQ-100: a fixture de teste carrega com as 31 cartas e as 2 classes do contrato', async () => {
     await cp('test/fixtures/content/fixture', join(root, 'fixture'), {
       recursive: true,
     })
@@ -311,6 +311,7 @@ describe('loadContent', () => {
       ['fixture.old-mine', 'zone'],
       ['fixture.pickaxe', 'item'],
       ['fixture.plow-horse', 'mount'],
+      ['fixture.rune-axe', 'equipment'],
       ['fixture.short-sword', 'equipment'],
       ['fixture.silver-fish', 'item'],
       ['fixture.stone-bend', 'zone'],

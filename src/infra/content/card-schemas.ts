@@ -48,6 +48,14 @@ const text = z.string().min(1)
 const flavorText = z.string().min(1).nullable()
 const ruleText = z.strictObject({ text })
 const legacyAbility = z.strictObject({ name: text, text })
+/** REQ-250: faixas e regras entre campos ficam na integridade. */
+const abilityAmplify = z.strictObject({
+  unitCost: z.array(costSchema),
+  maxUnits: z.number(),
+  powerPerUnit: z.number(),
+  effectsPerUnit: z.array(effectSchema),
+  text: z.string(),
+})
 const executableAbility = legacyAbility.extend({
   id: text,
   form: z.enum(ABILITY_FORMS),
@@ -67,6 +75,7 @@ const executableAbility = legacyAbility.extend({
       releaseForm: z.enum(ABILITY_RELEASE_FORMS),
     })
     .nullable(),
+  amplify: abilityAmplify.nullable().default(null),
 })
 const ability = z.unknown().transform((value, ctx) => {
   const schema =

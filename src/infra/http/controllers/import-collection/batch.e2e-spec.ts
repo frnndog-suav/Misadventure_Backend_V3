@@ -773,6 +773,166 @@ describe('Importação de lotes pela API', () => {
     }
   )
 
+  it('T-199 / REQ-250: valida o Amplificar na criação, edição, publicação, importação e lote', async () => {
+    const amplify = (override: Record<string, unknown> = {}) => ({
+      unitCost: [
+        {
+          kind: 'discardFromHand',
+          requirements: [{ attribute: 'strength', count: 1 }],
+          excludeAttributes: [],
+          constraint: 'none',
+          random: false,
+        },
+      ],
+      maxUnits: 3,
+      powerPerUnit: 4,
+      effectsPerUnit: [],
+      text: 'Amplificar (até 3×): descarte 1 carta de Força: +4 de Poder.',
+      ...override,
+    })
+    const ability = (amplifyValue: unknown) =>
+      ({
+        id: 'cleave',
+        name: 'Golpe Rúnico',
+        text: 'Golpeia um oponente com Poder 5.',
+        form: 'targeted',
+        element: null,
+        cost: [{ kind: 'spendVigor', amount: 2 }],
+        power: 5,
+        effects: [],
+        cooldown: 0,
+        timing: 'combat',
+        classRestriction: [],
+        usesPerTurn: 1,
+        target: 'opponent',
+        duration: null,
+        channel: null,
+        amplify: amplifyValue,
+      }) as unknown as TExecutableAbility
+    const weapon = makeEquipmentCard({
+      id: 'fixture.t199',
+      abilities: [ability(amplify())],
+    })
+    const body = toCardInput(weapon)
+    const invalidAt = (path: string, message: string) => ({
+      code: 'CONTENT_INVALID',
+      message: 'Conteúdo inválido.',
+      details: { fields: expect.arrayContaining([{ path, message }]) },
+    })
+    const tooMany = 'Valor fora da faixa permitida.'
+    const store = app.get(ContentStore)
+    const collectionCards = '/lab/content/collections/fixture/cards'
+    const cardUrl = '/lab/content/cards/' + weapon.id
+
+    // Avulso válido: devolve o campo; sem o campo, devolve null.
+    const created = await post(collectionCards).send(body).expect(201)
+    expect(created.body.card.abilities[0].amplify).toEqual(amplify())
+    const legacyAbility: Record<string, unknown> = { ...ability(null) }
+    delete legacyAbility.amplify
+    const legacy = await post(collectionCards)
+      .send({ ...body, slug: 't199-legacy', abilities: [legacyAbility] })
+      .expect(201)
+    expect(legacy.body.card.abilities[0].amplify).toBeNull()
+
+    // Recusas pelo caminho do contrato.
+    const refused = await post(collectionCards)
+      .send({
+        ...body,
+        slug: 't199-six',
+        abilities: [ability(amplify({ maxUnits: 6 }))],
+      })
+      .expect(400)
+    expect(refused.body.error).toMatchObject(
+      invalidAt('abilities.0.amplify.maxUnits', tooMany)
+    )
+    const enemyCombat = makeCombatEventCard({
+      id: 'fixture.t199-enemy',
+      enemies: [makeEnemy({ abilities: [ability(amplify())] })],
+    })
+    const enemy = await post(collectionCards)
+      .send(toCardInput(enemyCombat))
+      .expect(400)
+    expect(enemy.body.error).toMatchObject(
+      invalidAt(
+        'enemies.0.abilities.0.amplify',
+        'Só habilidades de equipamento e de montaria que não sejam Passivas podem ter Amplificar.'
+      )
+    )
+
+    // Edição e publicação de um rascunho inválido.
+    const invalid = {
+      ...weapon,
+      abilities: [ability(amplify({ maxUnits: 6 }))],
+    }
+    await store.saveCard(invalid, 'draft')
+    const published = await post(cardUrl + '/publish').expect(400)
+    expect(published.body.error).toMatchObject(
+      invalidAt('abilities.0.amplify.maxUnits', tooMany)
+    )
+    const edited = await request(app.getHttpServer())
+      .put(cardUrl)
+      .send({
+        ...body,
+        abilities: [ability(amplify({ unitCost: [] }))],
+      })
+      .expect(400)
+    expect(edited.body.error).toMatchObject(
+      invalidAt('abilities.0.amplify.unitCost', 'Não pode ficar vazio.')
+    )
+
+    // Importação avulsa.
+    const imported = await post('/lab/content/import')
+      .send(
+        file('t199-import', [
+          {
+            status: 'published',
+            card: {
+              ...weapon,
+              id: 't199-import.t199',
+              collectionId: 't199-import',
+              abilities: [ability(amplify({ maxUnits: 6 }))],
+            },
+          },
+        ])
+      )
+      .expect(400)
+    expect(imported.body.error).toMatchObject(
+      invalidAt('cards.0.card.abilities.0.amplify.maxUnits', tooMany)
+    )
+
+    // Lote, na prévia e na gravação.
+    for (const preview of [true, false]) {
+      const valid = { ...FORCA_INPUT, slug: 't199-valid-' + preview }
+      const cardBatch = await send(
+        cards(
+          'fixture',
+          {
+            ...body,
+            slug: 't199-batch',
+            abilities: [ability(amplify({ maxUnits: 6 }))],
+          },
+          valid
+        ),
+        preview
+      )
+      expect(cardBatch.body.items).toMatchObject([
+        {
+          status: 'rejected',
+          error: {
+            code: 'CONTENT_INVALID',
+            fields: expect.arrayContaining([
+              expect.objectContaining({
+                path: 'cards.0.abilities.0.amplify.maxUnits',
+              }),
+            ]),
+          },
+        },
+        { status: preview ? 'accepted' : 'imported' },
+      ])
+    }
+    expect(await store.findEditorCard('fixture.t199-batch')).toBeNull()
+  })
+
   it.each(routes)(
     'REQ-216: admite 50 MiB e recusa 50 MiB + 1 byte em %s',
     async (url) => {

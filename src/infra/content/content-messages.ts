@@ -92,6 +92,15 @@ const CATALOG_MESSAGES: Record<TCatalogIssueReason, string> = {
     'A afinidade essencial vale exatamente para os atributos essenciais da classe.',
   invalidAbility: 'O campo é incompatível com a habilidade.',
   unknownAbility: 'A habilidade informada não existe neste bloco.',
+  amplifyNotAllowed:
+    'Só habilidades de equipamento e de montaria que não sejam Passivas podem ter Amplificar.',
+  amplifyCostKindInvalid:
+    'O custo de uma unidade só pode ser descartar cartas da mão, doar vida ou pagar ouro.',
+  amplifyGainRequired:
+    'Cada unidade precisa somar Poder ou aplicar pelo menos um efeito.',
+  amplifyPowerRequired:
+    'A habilidade precisa ter Poder para que o Amplificar some Poder.',
+  amplifyEffectInvalid: 'O efeito por unidade não pode ter gatilho nem custo.',
   unknownEffectKind: 'Variação de efeito desconhecida.',
   exactlyOneRequired: 'Informe exatamente um dos dois campos.',
   filterRequired: 'Informe pelo menos um filtro.',
@@ -261,6 +270,11 @@ export function contentIssueMessage(issue: TContentIssue): string {
     case 'affinityEssentialMismatch':
     case 'invalidAbility':
     case 'unknownAbility':
+    case 'amplifyNotAllowed':
+    case 'amplifyCostKindInvalid':
+    case 'amplifyGainRequired':
+    case 'amplifyPowerRequired':
+    case 'amplifyEffectInvalid':
     case 'unknownEffectKind':
     case 'exactlyOneRequired':
     case 'filterRequired':

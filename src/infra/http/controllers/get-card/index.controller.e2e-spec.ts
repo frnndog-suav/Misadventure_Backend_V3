@@ -53,6 +53,29 @@ describe('GET /catalog/cards/:cardId (e2e)', () => {
     })
   })
 
+  it('REQ-250: o equipamento com Amplificar traz abilities[0].amplify no catálogo', async () => {
+    const response = await request(app.getHttpServer()).get(
+      '/catalog/cards/fixture.rune-axe'
+    )
+
+    expect(response.status).toBe(200)
+    expect(response.body.abilities[0].amplify).toEqual({
+      unitCost: [
+        {
+          kind: 'discardFromHand',
+          requirements: [{ attribute: 'strength', count: 1 }],
+          excludeAttributes: [],
+          constraint: 'none',
+          random: false,
+        },
+      ],
+      maxUnits: 3,
+      powerPerUnit: 4,
+      effectsPerUnit: [],
+      text: 'Amplificar (até 3×): descarte 1 carta de Força: +4 de Poder.',
+    })
+  })
+
   it('REQ-14: carta existente responde 200 com a carta', async () => {
     const response = await request(app.getHttpServer()).get(
       '/catalog/cards/fixture.strength-basic'

@@ -63,6 +63,7 @@ describe('GET /catalog/collections/:collectionId/cards (e2e)', () => {
       ['fixture.old-mine', 'zone'],
       ['fixture.pickaxe', 'item'],
       ['fixture.plow-horse', 'mount'],
+      ['fixture.rune-axe', 'equipment'],
       ['fixture.short-sword', 'equipment'],
       ['fixture.silver-fish', 'item'],
       ['fixture.stone-bend', 'zone'],
