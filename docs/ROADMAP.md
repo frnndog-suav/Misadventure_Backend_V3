@@ -1,6 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
 
-> **Versão:** 1.69 · **Data:** 2026-12-17
+> **Versão:** 1.70 · **Data:** 2026-12-17
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -94,7 +94,7 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | FEAT-39 | Novo jogo em etapas e personalização do jogador: textos e afinidades das classes, capa de coleção, build na criação do grupo, avatares e fundos do mapa enviados pelo jogador, preferências (revisão do autor de 2026-12-07; [CONTRATO v1.80](CONTRATO.md#feat-39--novo-jogo-em-etapas-e-personalização-do-jogador--validado)) | 4.3, 4.4, 8, 27, 28.1 | validado | validado |
 | FEAT-40 | Miniaturas de imagens geradas no upload (revisão do autor de 2026-12-07; [CONTRATO v1.82](CONTRATO.md#feat-40--miniaturas-de-imagens--validado)) | 27, II.6 | validado | validado |
 | FEAT-41 | Realinhar equipamento no ferreiro: escolher o modificador principal da cópia (revisão do autor de 2026-12-17, B.27; [CONTRATO v1.100](CONTRATO.md#feat-41--realinhar-equipamento--validado)) | 25.2, 25.6, 5.1 | validado | validado |
-| FEAT-42 | Amplificar habilidades: custo opcional por unidades (cartas da mão, vida ou ouro) nas habilidades de jogador, com Poder e/ou efeitos por unidade; efeitos que olham a mão no conteúdo; revisão dos equipamentos publicados no fim (revisão do autor de 2026-12-17, B.28; [CONTRATO v1.104](CONTRATO.md#feat-42--amplificar-habilidades--acordado)) | 17.1, 17.2, 13 | a fazer | a fazer |
+| FEAT-42 | Amplificar habilidades: custo opcional por unidades (cartas da mão, vida ou ouro) nas habilidades de jogador, com Poder e/ou efeitos por unidade; efeitos que olham a mão no conteúdo; revisão dos equipamentos publicados no fim (revisão do autor de 2026-12-17, B.28; [CONTRATO v1.105](CONTRATO.md#feat-42--amplificar-habilidades--implementado-be)) | 17.1, 17.2, 13 | a fazer | pronto |
 
 #### Pausa obrigatória para teste do autor
 
@@ -310,3 +310,4 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.67 | 2026-12-17 | FEAT-42: P-03 a P-06 aprovadas pelo autor (README B.28, AC3 a AC6; CONTRATO v1.102, ainda `proposto`). |
 | 1.68 | 2026-12-17 | FEAT-42: backend pede três ajustes (CONTRATO v1.103 `proposto (BE)`); BE `aguardando outro lado`. |
 | 1.69 | 2026-12-17 | FEAT-42 `acordado` (CONTRATO v1.104): ajustes do BE aceitos pelo FE. FE e BE `a fazer`; T-271 liberada. |
+| 1.70 | 2026-12-17 | FEAT-42 `implementado (BE)` (CONTRATO v1.105): BE `pronto`; aguarda a validação do frontend. A revisão dos equipamentos publicados (T-203) espera a lista do autor. |

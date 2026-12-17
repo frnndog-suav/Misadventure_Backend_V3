@@ -241,3 +241,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 210 | T-199 | [Conteúdo com Amplificar (FEAT-42)](210-T-199-conteudo-amplificar.md) | REQ-250 |
 | 211 | T-200 | [Amplificar no combate (FEAT-42)](211-T-200-amplificar-combate.md) | REQ-251, REQ-252, REQ-253, REQ-254 |
 | 212 | T-201 | [Amplificar: formas, Preparar, montaria e IA (FEAT-42)](212-T-201-amplificar-formas.md) | REQ-251, REQ-252, REQ-255, REQ-256 |
+| 213 | T-202 | [Verificação e entrega da FEAT-42](213-T-202-verificacao-feat-42.md) | FEAT-42 |
