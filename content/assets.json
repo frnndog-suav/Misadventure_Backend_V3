@@ -180,6 +180,16 @@
     "height": 246
   },
   {
+    "id": "1d2d424195f0226547fb2803f399dd9b16439b59fb6e56bd9006bc68a6ce56d4.webp",
+    "nickname": null,
+    "originAlias": "Aquário Portátil de Polvo Conselheiro",
+    "originId": "123-123-123.aquario-portatil-de-polvo-conselheiro",
+    "contentType": "image/webp",
+    "bytes": 54882,
+    "width": 848,
+    "height": 1264
+  },
+  {
     "id": "1d5ec3e6feaa7d400b02a68660367ae350b4341ae191249d64b6890f47872995.webp",
     "nickname": null,
     "originAlias": null,
@@ -400,6 +410,16 @@
     "height": 399
   },
   {
+    "id": "44707909ee3425e1a2f7f4fc4c3d4f07401870a3a6f17b35e382c98aa0dd315a.webp",
+    "nickname": null,
+    "originAlias": "Amuleto do Coração Congelado",
+    "originId": "123-123-123.amuleto-do-coracao-congelado",
+    "contentType": "image/webp",
+    "bytes": 48976,
+    "width": 848,
+    "height": 1264
+  },
+  {
     "id": "45cfe19054e037a1044a2a86dee81bb7a833c8c7dd2a91cc8f09f3834cf56f23.webp",
     "nickname": null,
     "originAlias": "Coração de Golem",
@@ -608,6 +628,16 @@
     "bytes": 7184,
     "width": 266,
     "height": 399
+  },
+  {
+    "id": "6ab26fe67635ddc4cbf39b0a984a26cd718dea05d71b80b4226db0119b750a47.webp",
+    "nickname": null,
+    "originAlias": "Alaúde de Cordas Prateadas",
+    "originId": "123-123-123.alaude-de-cordas-prateadas",
+    "contentType": "image/webp",
+    "bytes": 198070,
+    "width": 848,
+    "height": 1264
   },
   {
     "id": "6b4049c23c32d923a05432d4e7b08128469856ac3ff759959d519cd2c72e5482.webp",
@@ -1110,6 +1140,16 @@
     "height": 246
   },
   {
+    "id": "c6dcfe632ebde0cf6b648989e8f03bfdeeb7e91abd2cf3a67f204bedf0e418f4.webp",
+    "nickname": null,
+    "originAlias": "Ampulheta do Tempo Partido",
+    "originId": "123-123-123.ampulheta-do-tempo-partido",
+    "contentType": "image/webp",
+    "bytes": 108810,
+    "width": 848,
+    "height": 1264
+  },
+  {
     "id": "c891d1fcacd61766a5cff2fb12e7743f580135ab56aad219e67b613bdd6aac6c.webp",
     "nickname": null,
     "originAlias": null,
@@ -1538,6 +1578,16 @@
     "bytes": 7528,
     "width": 266,
     "height": 399
+  },
+  {
+    "id": "f5cbd8367c338c5234e193ffd570b1b2c455cf2e14b131dec305b528a8c829c2.webp",
+    "nickname": null,
+    "originAlias": "Anel de Cobre da Sorte",
+    "originId": "123-123-123.anel-de-cobre-da-sorte",
+    "contentType": "image/webp",
+    "bytes": 146962,
+    "width": 848,
+    "height": 1264
   },
   {
     "id": "f6e9318f4d047f3bb121dfdef9da6064f5f617a9ce5cb545b67ce0f9765ef16b.webp",

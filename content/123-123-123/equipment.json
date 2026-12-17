@@ -1,7 +1,7 @@
 [
   {
     "id": "123-123-123.adaga-serrilhada-de-latao",
-    "artAssetId": null,
+    "artAssetId": "55bf5dff3fcb7072da042cad326e8cd351ca99b79b72869c057ca2ef9114ef3d.webp",
     "name": "Adaga Serrilhada de Latão",
     "flavorText": "Barata, afiada e com dentes que ninguém pediu.",
     "rarity": "common",
@@ -72,7 +72,7 @@
   },
   {
     "id": "123-123-123.alabarda-da-guarda-real",
-    "artAssetId": null,
+    "artAssetId": "bfeb4c2304f21a68cb43649a012719f08fa8b9620977a90c2eeada8057ced4f1.webp",
     "name": "Alabarda da Guarda Real",
     "flavorText": "Empunhada pelos sentinelas que guardavam os portões da antiga cidadela.",
     "rarity": "epic",
@@ -198,7 +198,7 @@
   },
   {
     "id": "123-123-123.alaude-de-cordas-prateadas",
-    "artAssetId": null,
+    "artAssetId": "6ab26fe67635ddc4cbf39b0a984a26cd718dea05d71b80b4226db0119b750a47.webp",
     "name": "Alaúde de Cordas Prateadas",
     "flavorText": "Suas notas ecoam muito depois de os dedos deixarem as cordas.",
     "rarity": "uncommon",
@@ -226,7 +226,7 @@
     "abilities": [
       {
         "name": "Acorde Ressonante",
-        "text": "Atinge todos os oponentes com metade do dano. O usuário ganha Celeridade.",
+        "text": "Atinge todos os oponentes com metade do dano (Poder +20) e dá ao usuário +4 de Celeridade por 1 ciclo de combate.",
         "id": "acorde-ressonante",
         "form": "area",
         "element": "sonic",
@@ -314,7 +314,7 @@
   },
   {
     "id": "123-123-123.ampulheta-do-tempo-partido",
-    "artAssetId": null,
+    "artAssetId": "c6dcfe632ebde0cf6b648989e8f03bfdeeb7e91abd2cf3a67f204bedf0e418f4.webp",
     "name": "Ampulheta do Tempo Partido",
     "flavorText": "Os grãos de areia caem para cima sempre que o perigo se aproxima.",
     "rarity": "legendary",
@@ -348,7 +348,7 @@
     "abilities": [
       {
         "name": "Distorção Temporal",
-        "text": "O usuário ganha um ataque extra neste turno.",
+        "text": "O usuário ganha 1 ataque extra neste turno.",
         "id": "distorcao-temporal",
         "form": "targeted",
         "element": "arcane",
@@ -418,7 +418,7 @@
   },
   {
     "id": "123-123-123.amuleto-do-coracao-congelado",
-    "artAssetId": null,
+    "artAssetId": "44707909ee3425e1a2f7f4fc4c3d4f07401870a3a6f17b35e382c98aa0dd315a.webp",
     "name": "Amuleto do Coração Congelado",
     "flavorText": "Bate uma vez por inverno, e sempre fora de hora.",
     "rarity": "rare",
@@ -444,7 +444,7 @@
     "abilities": [
       {
         "name": "Aura Glacial",
-        "text": "Enquanto equipado, protege do frio e barateia habilidades de Gélido.",
+        "text": "Enquanto equipado, dá resistência a Gélido e reduz em 15% o custo de Vigor das habilidades de Gélido.",
         "id": "aura-glacial",
         "form": "passive",
         "element": "frost",
@@ -508,7 +508,7 @@
   },
   {
     "id": "123-123-123.anel-de-cobre-da-sorte",
-    "artAssetId": null,
+    "artAssetId": "f5cbd8367c338c5234e193ffd570b1b2c455cf2e14b131dec305b528a8c829c2.webp",
     "name": "Anel de Cobre da Sorte",
     "flavorText": "Já esverdeou o dedo de muitos sortudos.",
     "rarity": "common",
@@ -590,7 +590,7 @@
     "abilities": [
       {
         "name": "Tentáculo Tático",
-        "text": "Ataca um oponente. O usuário ganha Precisão.",
+        "text": "Ataca um oponente (Poder +50) e dá ao usuário +8 de Precisão por 2 ciclos de combate.",
         "id": "tentaculo-tatico",
         "form": "targeted",
         "element": "water",
@@ -728,7 +728,7 @@
     "abilities": [
       {
         "name": "Disparo Perfurante",
-        "text": "Dispara contra um oponente e enfraquece sua Defesa.",
+        "text": "Dispara contra um oponente (Poder +25) e dá −5 de Defesa ao alvo por 1 ciclo de combate.",
         "id": "disparo-perfurante",
         "form": "projectile",
         "element": null,
@@ -828,7 +828,7 @@
     "abilities": [
       {
         "name": "Julgamento Férreo",
-        "text": "Ataca um oponente. O alvo perde Precisão.",
+        "text": "Ataca um oponente (Poder +35) e dá −5 de Precisão ao alvo por 2 ciclos de combate.",
         "id": "julgamento-ferreo",
         "form": "targeted",
         "element": "sonic",
@@ -946,7 +946,7 @@
     "abilities": [
       {
         "name": "Buraco Conveniente",
-        "text": "Enquanto equipado, os golpes passam pelos furos.",
+        "text": "Enquanto equipado, dá +10 de Esquiva.",
         "id": "buraco-conveniente",
         "form": "passive",
         "element": "earth",
@@ -1062,7 +1062,7 @@
     "abilities": [
       {
         "name": "Renascimento Cinzento",
-        "text": "O usuário renasce das cinzas e recupera vida.",
+        "text": "O usuário recupera 30 de vida.",
         "id": "renascimento-cinzento",
         "form": "targeted",
         "element": "fire",
@@ -1388,7 +1388,7 @@
     "abilities": [
       {
         "name": "Muralha de Magma",
-        "text": "Ergue uma muralha que protege o usuário.",
+        "text": "Dá ao usuário resistência a Fogo e a Dracônico e +12 de Defesa por 3 turnos de combate.",
         "id": "muralha-de-magma",
         "form": "continuous",
         "element": "draconic",
@@ -1417,7 +1417,7 @@
             "mark": "buff"
           },
           {
-            "text": "Resistência a undefined por 3 turnos de combate",
+            "text": "Resistência a Dracônico por 3 turnos de combate",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -1549,7 +1549,7 @@
     "abilities": [
       {
         "name": "Cacarejo Incendiário",
-        "text": "Dispara contra um oponente e causa dano de efeito.",
+        "text": "Dispara contra um oponente (Poder +44) e causa 6 de dano de efeito ao alvo.",
         "id": "cacarejo-incendiario",
         "form": "projectile",
         "element": "fire",
@@ -2136,7 +2136,7 @@
     "abilities": [
       {
         "name": "Aparar Golpe",
-        "text": "O usuário se prepara para aparar o próximo golpe.",
+        "text": "Dá ao usuário +6 de Defesa por 1 ciclo de combate.",
         "id": "aparar-golpe",
         "form": "targeted",
         "element": null,
@@ -2236,7 +2236,7 @@
     "abilities": [
       {
         "name": "Camuflagem de Depósito",
-        "text": "O usuário se esconde dentro da caixa.",
+        "text": "Dá ao usuário +18 de Esquiva por 1 ciclo de combate.",
         "id": "camuflagem-de-deposito",
         "form": "targeted",
         "element": null,
@@ -2353,7 +2353,7 @@
     "abilities": [
       {
         "name": "Espinhos Venenosos",
-        "text": "Dispara espinhos contra um oponente e enfraquece sua Defesa.",
+        "text": "Dispara espinhos contra um oponente (Poder +35) e dá −4 de Defesa ao alvo por 2 ciclos de combate.",
         "id": "espinhos-venenosos",
         "form": "projectile",
         "element": "toxic",
@@ -2598,7 +2598,7 @@
     "abilities": [
       {
         "name": "Festa Surpresa",
-        "text": "Dispara contra um oponente e reduz sua Esquiva.",
+        "text": "Dispara contra um oponente (Poder +52) e dá −10 de Esquiva ao alvo por 2 ciclos de combate.",
         "id": "festa-surpresa",
         "form": "projectile",
         "element": "arcane",
@@ -2775,7 +2775,7 @@
     "abilities": [
       {
         "name": "Onde Foi Parar?",
-        "text": "O usuário some de vista, menos o fecho.",
+        "text": "Dá ao usuário +25 de Esquiva por 2 turnos de combate.",
         "id": "onde-foi-parar",
         "form": "continuous",
         "element": "arcane",
@@ -2940,7 +2940,7 @@
     "abilities": [
       {
         "name": "Florescer Ancestral",
-        "text": "Atinge todos os oponentes com metade do dano. O usuário recupera vida.",
+        "text": "Atinge todos os oponentes com metade do dano (Poder +45) e o usuário recupera 12 de vida.",
         "id": "florescer-ancestral",
         "form": "area",
         "element": "organic",
@@ -3279,7 +3279,7 @@
     "abilities": [
       {
         "name": "Olhar Sepultural",
-        "text": "Ataca um oponente. O alvo perde Defesa.",
+        "text": "Ataca um oponente (Poder +45) e dá −6 de Defesa ao alvo por 2 ciclos de combate.",
         "id": "olhar-sepultural",
         "form": "targeted",
         "element": "dark",
@@ -3564,7 +3564,7 @@
     "abilities": [
       {
         "name": "Desvanecer",
-        "text": "O usuário se torna quase intangível.",
+        "text": "Dá ao usuário +20 de Esquiva por 1 ciclo de combate.",
         "id": "desvanecer",
         "form": "targeted",
         "element": "spiritual",
@@ -3663,7 +3663,7 @@
     "abilities": [
       {
         "name": "Escamas Ardentes",
-        "text": "Enquanto equipado, as escamas repelem fogo e golpes.",
+        "text": "Enquanto equipado, dá resistência a Fogo e +8 de Reflexão.",
         "id": "escamas-ardentes",
         "form": "passive",
         "element": "fire",
@@ -3920,7 +3920,7 @@
     "abilities": [
       {
         "name": "Aura Solar",
-        "text": "Uma aura dourada protege o usuário.",
+        "text": "Dá ao usuário +6 de Defesa por 3 turnos de combate.",
         "id": "aura-solar",
         "form": "continuous",
         "element": "celestial",
@@ -4045,7 +4045,7 @@
     "abilities": [
       {
         "name": "Refletir Feitiço",
-        "text": "O escudo devolve parte do próximo golpe.",
+        "text": "Dá ao usuário +20 de Reflexão por 1 ciclo de combate.",
         "id": "refletir-feitico",
         "form": "targeted",
         "element": "arcane",
@@ -4364,7 +4364,7 @@
     "abilities": [
       {
         "name": "Postura Inabalável",
-        "text": "O usuário finca o escudo no chão.",
+        "text": "Dá ao usuário +15 de Defesa por 2 turnos de combate.",
         "id": "postura-inabalavel",
         "form": "continuous",
         "element": "earth",
@@ -4606,7 +4606,7 @@
     "abilities": [
       {
         "name": "CLANG! Ensurdecedor",
-        "text": "Ataca um oponente. O alvo perde Precisão.",
+        "text": "Ataca um oponente (Poder +22) e dá −4 de Precisão ao alvo por 1 ciclo de combate.",
         "id": "clang-ensurdecedor",
         "form": "targeted",
         "element": "sonic",
@@ -4868,7 +4868,7 @@
     "abilities": [
       {
         "name": "Sifão Abissal",
-        "text": "Ataca um oponente. O usuário recupera vida.",
+        "text": "Ataca um oponente (Poder +38) e o usuário recupera 8 de vida.",
         "id": "sifao-abissal",
         "form": "targeted",
         "element": "dark",
@@ -5186,7 +5186,7 @@
     "abilities": [
       {
         "name": "Sumir na Névoa",
-        "text": "O usuário some na névoa do pântano.",
+        "text": "Dá ao usuário +15 de Esquiva por 2 turnos de combate.",
         "id": "sumir-na-nevoa",
         "form": "continuous",
         "element": "organic",
@@ -5380,7 +5380,7 @@
     "abilities": [
       {
         "name": "Véu Cósmico",
-        "text": "Um véu de estrelas protege o usuário.",
+        "text": "Dá ao usuário +10 de Defesa por 3 turnos de combate.",
         "id": "veu-cosmico",
         "form": "continuous",
         "element": "cosmic",
@@ -5520,7 +5520,7 @@
     "abilities": [
       {
         "name": "Esmagar Armadura",
-        "text": "Ataca um oponente. O alvo perde Defesa.",
+        "text": "Ataca um oponente (Poder +45) e dá −8 de Defesa ao alvo até o fim do combate.",
         "id": "esmagar-armadura",
         "form": "targeted",
         "element": "earth",
@@ -5746,7 +5746,7 @@
     "abilities": [
       {
         "name": "Visão do Véu",
-        "text": "Enquanto equipado, barateia habilidades de Espiritual e Obscuro.",
+        "text": "Enquanto equipado, reduz em 15% o custo de Vigor das habilidades de Espiritual e de Obscuro.",
         "id": "visao-do-veu",
         "form": "passive",
         "element": "spiritual",
@@ -6069,7 +6069,7 @@
     "abilities": [
       {
         "name": "Passo Espectral",
-        "text": "O usuário se funde às sombras.",
+        "text": "Dá ao usuário +20 de Esquiva por 1 ciclo de combate.",
         "id": "passo-espectral",
         "form": "targeted",
         "element": "dark",
@@ -6305,7 +6305,7 @@
     "abilities": [
       {
         "name": "Pisada Sísmica",
-        "text": "Atinge todos os oponentes com metade do dano. Os alvos perdem Celeridade.",
+        "text": "Atinge todos os oponentes com metade do dano (Poder +25) e dá −5 de Celeridade aos alvos por 1 ciclo de combate.",
         "id": "pisada-sismica",
         "form": "area",
         "element": "earth",
@@ -6431,7 +6431,7 @@
     "abilities": [
       {
         "name": "Impulso Aéreo",
-        "text": "Enquanto equipado, o usuário se move mais longe.",
+        "text": "Enquanto equipado, o usuário se move 1 zona a mais por movimento.",
         "id": "impulso-aereo",
         "form": "passive",
         "element": "air",
@@ -6542,7 +6542,7 @@
     "abilities": [
       {
         "name": "Etiqueta Glacial",
-        "text": "Atinge todos os oponentes com metade do dano. Os alvos perdem Celeridade.",
+        "text": "Atinge todos os oponentes com metade do dano (Poder +40) e dá −8 de Celeridade aos alvos por 2 ciclos de combate.",
         "id": "etiqueta-glacial",
         "form": "area",
         "element": "frost",
@@ -6679,7 +6679,7 @@
     "abilities": [
       {
         "name": "Mortalha Ígnea",
-        "text": "Enquanto equipado, protege do fogo e barateia habilidades de Fogo.",
+        "text": "Enquanto equipado, dá resistência a Fogo e reduz em 15% o custo de Vigor das habilidades de Fogo.",
         "id": "mortalha-ignea",
         "form": "passive",
         "element": "fire",
@@ -6788,7 +6788,7 @@
     "abilities": [
       {
         "name": "Rajada de Switches Azuis",
-        "text": "Atinge todos os oponentes com metade do dano. Os alvos perdem Precisão.",
+        "text": "Atinge todos os oponentes com metade do dano (Poder +36) e dá −4 de Precisão aos alvos por 1 ciclo de combate.",
         "id": "rajada-de-switches-azuis",
         "form": "area",
         "element": "sonic",
@@ -6889,7 +6889,7 @@
     "abilities": [
       {
         "name": "Foco Arcano",
-        "text": "Enquanto equipado, barateia habilidades de Arcano.",
+        "text": "Enquanto equipado, reduz em 15% o custo de Vigor das habilidades de Arcano.",
         "id": "foco-arcano",
         "form": "passive",
         "element": "arcane",
