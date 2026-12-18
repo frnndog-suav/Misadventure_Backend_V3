@@ -157,3 +157,17 @@ ID;Título;Tipo;Inimigos;Passos positivos ou slugs;Tipo de zona planejado;Dificu
 123-123-123.telhado-de-pesca;Telhado de Pesca;randomEvent;;searchReward;inhabited;;;;;L04 | arte pelo autor | deck pendente
 123-123-123.a-arvore-na-fila;A Árvore na Fila;randomEvent;;effect;inhabited;;;;;L04 | arte pelo autor | deck pendente
 123-123-123.o-avesso-da-marca;O Avesso da Marca;randomEvent;;madeira-de-freixo;inhabited;;;;;L04 | arte pelo autor | deck pendente
+123-123-123.o-eco-da-chamada;O Eco da Chamada;randomEvent;;drawRewards;forest;;;;;L05 | sem arte | deck pendente
+123-123-123.vaga-para-pica-pau;Vaga para Pica-Pau;randomEvent;;effect;forest;;;;;L05 | sem arte | deck pendente
+123-123-123.correio-de-cupim;Correio de Cupim;randomEvent;;drawRewards;forest;;;;;L05 | sem arte | deck pendente
+123-123-123.a-estaca-que-criou-raiz;A Estaca que Criou Raiz;randomEvent;;anel-da-arvore-mae;forest;;;;;L05 | sem arte | deck pendente
+123-123-123.escoras-em-flor;Escoras em Flor;randomEvent;;madeira-viva;forest;;;;;L05 | sem arte | deck pendente
+123-123-123.a-sesta-do-agrimensor;A Sesta do Agrimensor;randomEvent;;effect;forest;;;;;L05 | sem arte | deck pendente
+123-123-123.o-atalho-da-alcateia;O Atalho da Alcateia;randomEvent;;drawRewards;forest;;;;;L05 | sem arte | deck pendente
+123-123-123.a-cerca-de-mola;A Cerca de Mola;randomEvent;;effect;forest;;;;;L05 | sem arte | deck pendente
+123-123-123.o-estojo-do-mateiro;O Estojo do Mateiro;randomEvent;;searchReward;forest;;;;;L05 | sem arte | deck pendente
+123-123-123.o-peso-do-mundo;O Peso do Mundo;randomEvent;;nucleo-de-terra;grassland;;;;;L05 | sem arte | deck pendente
+123-123-123.biruta-de-aluguel;Biruta de Aluguel;randomEvent;;effect;grassland;;;;;L05 | sem arte | deck pendente
+123-123-123.a-flor-que-pisca;A Flor que Pisca;randomEvent;;semente-estelar;grassland;;;;;L05 | sem arte | deck pendente
+123-123-123.a-bainha-da-noite;A Bainha da Noite;randomEvent;;tecido-astral;grassland;;;;;L05 | sem arte | deck pendente
+123-123-123.uma-luz-de-cada-vez;Uma Luz de Cada Vez;randomEvent;;searchReward;grassland;;;;;L05 | sem arte | deck pendente

@@ -65,3 +65,7 @@ Consumíveis em rewardDecks antes e depois, rural 1→4, forest 4→6, undergrou
 ## Lote 04 · 18/12/2026
 
 [14 rascunhos sem arte](05-lote-04-fichas.md). A Manga Interditada entrega Abotoadura de Safira ×1 e Achados da Bigorna entrega Fecho de Ouro ×1. Ambos propostos em urban. Restam 24 materiais com “criar evento”. Nove cópias de eventos propostas e 648 de recompensas. Caldo de Casca Dourada e Madeira de Freixo também recebem fontes fixas. As buscas de Lacre de Lance Único e Lona Encerada dependem do estoque. Confirmar acesso na etapa 10.
+
+## Lote 05 · 18/12/2026
+
+[14 rascunhos sem arte](05-lote-05-fichas.md). Escoras em Flor entrega Madeira Viva ×2, O Peso do Mundo entrega Núcleo de Terra ×1, A Flor que Pisca entrega Semente Estelar ×1 e A Bainha da Noite entrega Tecido Astral ×2. Restam 20 materiais com “criar evento”. A Estaca que Criou Raiz entrega o Anel da Árvore-Mãe ×1. Proposta de uma cópia de cada um desses cinco eventos, totalizando 14 cópias de eventos e 648 de recompensas. As buscas de Pomada de Espinho Invertido e Pétala de Rumo dependem do estoque. Conferir na etapa 10.

@@ -62,6 +62,221 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.a-bainha-da-noite",
+    "title": "A Bainha da Noite",
+    "flavorText": "Os coletores estenderam dois panos entre as flores para marcar a passagem. Uma roda da caravana fisgou a ponta de ambos e já começa a enrolá-los no eixo.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Destreza + 1 Inteligência.",
+        "kind": "attributes",
+        "specific": {
+          "dexterity": 1,
+          "intelligence": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 2 Tecido Astral.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.tecido-astral",
+          "copies": 2
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 6 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 6 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 6
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 12,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.a-cerca-de-mola",
+    "title": "A Cerca de Mola",
+    "flavorText": "Uma fita laranja segura as pontas de dois espinheiros vergados sobre a trilha. Um filhote de lobo acaba de cortar a fita com os dentes.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Força + 1 Destreza.",
+        "kind": "attributes",
+        "specific": {
+          "strength": 1,
+          "dexterity": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Compre 2 cartas do deck de atributos.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Compre 2 cartas do deck de atributos.",
+            "activation": [
+              {
+                "kind": "drawCards",
+                "count": 2
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 5 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 5 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 5
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
+    "noEscape": true,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.a-estaca-que-criou-raiz",
+    "title": "A Estaca que Criou Raiz",
+    "flavorText": "Uma raiz ergue a estaca de demarcação e revela um aro preso à base. Os guardiões pedem cuidado ao soltá-lo, pois a tinta da demolição só cobre o último anel de crescimento.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Inteligência + 1 Espírito.",
+        "kind": "attributes",
+        "specific": {
+          "intelligence": 1,
+          "spirit": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Anel da Árvore-Mãe.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.anel-da-arvore-mae",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 6 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 6 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 6
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 12,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.a-flor-que-pisca",
+    "title": "A Flor que Pisca",
+    "flavorText": "Os coletores cercam uma flor que apaga toda vez que alguém se aproxima. É no breve escuro que ela solta a semente.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Espírito + 1 Sanidade.",
+        "kind": "attributes",
+        "specific": {
+          "spirit": 1,
+          "sanity": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Semente Estelar.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.semente-estelar",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 2 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 2 de ouro.",
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 2
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.a-manga-interditada",
     "title": "A Manga Interditada",
     "flavorText": "Ao esticar a faixa de isolamento, o fiscal prendeu a própria manga no portão. Ele oferece a abotoadura a quem conseguir soltá-lo sem reabrir a rua.",
@@ -98,6 +313,67 @@
               {
                 "kind": "loseGold",
                 "amount": 3
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 8,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.a-sesta-do-agrimensor",
+    "title": "A Sesta do Agrimensor",
+    "flavorText": "Um agrimensor adormeceu na rede armada entre duas mudas. Os guardiões já trouxeram uma escada para buscar o homem e oferecem a rede para descanso de quem o trouxer de volta.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Sorte + 1 qualquer.",
+        "kind": "attributes",
+        "specific": {
+          "luck": 1
+        },
+        "any": 1
+      }
+    ],
+    "goodOutcome": {
+      "text": "Restaure 4 de Vigor.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Restaure 4 de Vigor.",
+            "activation": [
+              {
+                "kind": "restoreVigor",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 2 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 2 de ouro.",
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 2
               }
             ],
             "duration": {
@@ -817,6 +1093,67 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.biruta-de-aluguel",
+    "title": "Biruta de Aluguel",
+    "flavorText": "O vento levou todas as bandeiras do desvio. O chefe da caravana oferece uma diária a quem ficar no alto do morro com uma capa bem comprida.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Resistência + 1 qualquer.",
+        "kind": "attributes",
+        "specific": {
+          "endurance": 1
+        },
+        "any": 1
+      }
+    ],
+    "goodOutcome": {
+      "text": "Ganhe 5 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Ganhe 5 de ouro.",
+            "activation": [
+              {
+                "kind": "gainGold",
+                "amount": 5
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 4 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 4 de ouro.",
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 8,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.boia-de-flamingo-a-deriva",
     "title": "Boia de Flamingo à Deriva",
     "flavorText": "Uma boia rosa-choque em forma de flamingo flutua solenemente no meio do lago silencioso.",
@@ -1432,6 +1769,56 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.correio-de-cupim",
+    "title": "Correio de Cupim",
+    "flavorText": "Os cupins abriram um túnel entre dois marcos da estrada. No fundo, uma bolsa de ferramentas desce devagar à medida que eles comem a alça.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Destreza + 1 Inteligência.",
+        "kind": "attributes",
+        "specific": {
+          "dexterity": 1,
+          "intelligence": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Compre 1 recompensa da zona.",
+      "steps": [
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 4 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 4 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.corrente-de-ar-gelido",
     "title": "Corrente de Ar Gélido",
     "flavorText": "Um sopro congelante sobe de uma fenda sem fundo, cobrindo o chão de geada azul.",
@@ -1661,6 +2048,57 @@
       ]
     },
     "escapeThreshold": 12,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.escoras-em-flor",
+    "title": "Escoras em Flor",
+    "flavorText": "Duas escoras da estrada deram brotos durante a noite. Os guardiões trouxeram pedras para sustentar o barranco enquanto você retira as peças vivas.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Força + 1 Resistência + 1 qualquer.",
+        "kind": "attributes",
+        "specific": {
+          "strength": 1,
+          "endurance": 1
+        },
+        "any": 1
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 2 Madeira Viva.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.madeira-viva",
+          "copies": 2
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 5 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 5 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 5
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 11,
     "noEscape": false,
     "status": "draft"
   },
@@ -2640,6 +3078,57 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.o-atalho-da-alcateia",
+    "title": "O Atalho da Alcateia",
+    "flavorText": "Os lobos entram na cerca de espinhos em fila e saem do outro lado com os focinhos brancos de farinha. A carroça de mantimentos ainda está lá dentro.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Força + 1 Sanidade + 1 Resistência.",
+        "kind": "attributes",
+        "specific": {
+          "strength": 1,
+          "sanity": 1,
+          "endurance": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Compre 2 recompensas da zona.",
+      "steps": [
+        {
+          "type": "drawRewards",
+          "count": 2
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 7 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 7 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 7
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 14,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.o-avesso-da-marca",
     "title": "O Avesso da Marca",
     "flavorText": "Um guardião vira a tábua que servia de banco na praça. Sob a tinta fresca, os sulcos da madeira repetem a sequência que as árvores sussurram no bosque.",
@@ -2753,6 +3242,106 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.o-eco-da-chamada",
+    "title": "O Eco da Chamada",
+    "flavorText": "Os guardiões ouviram o golem numerar as árvores para o corte. Agora um tronco oco repete a lista de trás para a frente e engasga sempre no mesmo número.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Inteligência + 1 Sabedoria.",
+        "kind": "attributes",
+        "specific": {
+          "intelligence": 1,
+          "wisdom": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Compre 1 recompensa da zona.",
+      "steps": [
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 3 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 3 de ouro.",
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 3
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 9,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.o-estojo-do-mateiro",
+    "title": "O Estojo do Mateiro",
+    "flavorText": "Pegadas de lobo cercam um estojo verde pendurado nos espinhos. O mateiro gravou na tampa o desenho de um espinho saindo de um polegar.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Destreza + 1 Sabedoria.",
+        "kind": "attributes",
+        "specific": {
+          "dexterity": 1,
+          "wisdom": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Procure Pomada de Espinho Invertido no deck de recompensas da zona. Receba 1 cópia se encontrar. Embaralhe o deck mesmo se a busca falhar.",
+      "steps": [
+        {
+          "type": "searchReward",
+          "cardId": "123-123-123.pomada-de-espinho-invertido"
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 3 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 3 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 3
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.o-lacre-por-dentro",
     "title": "O Lacre por Dentro",
     "flavorText": "A ordem chega ao topo da torre ainda selada. Uma maga encosta o envelope na luz e vê a cera escorrendo por dentro, na direção da assinatura.",
@@ -2799,6 +3388,57 @@
       ]
     },
     "escapeThreshold": 9,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.o-peso-do-mundo",
+    "title": "O Peso do Mundo",
+    "flavorText": "O vento arrancou a tenda dos caravaneiros e deixou no ar um torrão preso à corda. A cada solavanco, o chão se abre em volta do miolo de pedra.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Carisma + 1 Força.",
+        "kind": "attributes",
+        "specific": {
+          "charisma": 1,
+          "strength": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Núcleo de Terra.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.nucleo-de-terra",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 4 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 4 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 11,
     "noEscape": false,
     "status": "draft"
   },
@@ -3628,6 +4268,118 @@
       ]
     },
     "escapeThreshold": null,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.uma-luz-de-cada-vez",
+    "title": "Uma Luz de Cada Vez",
+    "flavorText": "Uma coletora guia a última carroça acendendo uma fileira de flores com o toque da bengala. Ela pede que você apague as de trás antes que o cocheiro dê outra volta.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Destreza + 1 Carisma.",
+        "kind": "attributes",
+        "specific": {
+          "dexterity": 1,
+          "charisma": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Procure Pétala de Rumo no deck de recompensas da zona. Receba 1 cópia se encontrar. Embaralhe o deck mesmo se a busca falhar.",
+      "steps": [
+        {
+          "type": "searchReward",
+          "cardId": "123-123-123.petala-de-rumo"
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 3 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 3 de ouro.",
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 3
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 9,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.vaga-para-pica-pau",
+    "title": "Vaga para Pica-Pau",
+    "flavorText": "Um pica-pau aprendeu a imitar o martelo do fiscal. Os guardiões pagam a quem ensinar à ave o toque de fim de expediente.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Espírito + 1 Carisma.",
+        "kind": "attributes",
+        "specific": {
+          "spirit": 1,
+          "charisma": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Ganhe 5 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Ganhe 5 de ouro.",
+            "activation": [
+              {
+                "kind": "gainGold",
+                "amount": 5
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 3 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 3 de ouro.",
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 3
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 8,
     "noEscape": false,
     "status": "draft"
   },

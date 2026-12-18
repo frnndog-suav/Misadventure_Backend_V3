@@ -63,7 +63,7 @@ ID;Nome;Categoria;Raridade;Preço estoque;Ferramenta;Coletável por;Equipamentos
 123-123-123.madeira-nobre;Madeira Nobre;material;uncommon;12;;;Alaúde de Cordas Prateadas ×1;;;sem fonte fixa;forest|swamp;Vila do Carvalho Dourado;;proposta
 123-123-123.madeira-petrificada;Madeira Petrificada;material;rare;;;;Cajado Retorcido de Raiz-Morta ×1;;;sem fonte fixa;desert;;Reservar grantReward no lote regional;proposta
 123-123-123.madeira-reforcada;Madeira Reforçada;material;uncommon;12;;;Alabarda da Guarda Real ×1|Besta Lançadora de Galinhas Explosivas ×1;Arsenal da Muralha Esquecida;;;industrial|volcanic;Vila do Carvalho Dourado;;proposta
-123-123-123.madeira-viva;Madeira Viva;material;epic;;;;Agulha da Árvore-Mãe ×1|Cetro Primordial da Árvore-Mundo ×2;;;sem fonte fixa;forest;;Reservar grantReward no lote regional;proposta
+123-123-123.madeira-viva;Madeira Viva;material;epic;;;;Agulha da Árvore-Mãe ×1|Cetro Primordial da Árvore-Mundo ×2;Escoras em Flor;;;forest;;;proposta
 123-123-123.migalha-de-sorte;Migalha de Sorte;consumable;uncommon;12;;;;;;;inhabited|coastal;;;proposta
 123-123-123.minerio-de-ferro;Minério de Ferro;material;common;4;;picareta;Botas Ferradas de Alpinista ×1|Brigantina de Couro Fervido ×1|Cota de Malha Enferrujada ×2|Elmo de Ferro Rebitado ×1|Escudo Redondo de Pinho e Ferro ×1|Lança de Freixo de Milícia ×1;Veio de Ferro Exposto;O Despertar da Serra;;mountainous|underground;Valoria, a Capital Real;;proposta de coleta L02
 123-123-123.miolo-do-marco-errante;Miolo do Marco Errante;relic;uncommon;;;;;;;;desert|underground;;;proposta
@@ -72,7 +72,7 @@ ID;Nome;Categoria;Raridade;Preço estoque;Ferramenta;Coletável por;Equipamentos
 123-123-123.musgo-brilhante;Musgo Brilhante;material;uncommon;12;;;Broche de Luz Perdida ×1|Manto de Camuflagem do Pântano ×1;Clareira do Musgo Fosforescente;Segredos do Bosque de Teixo;;swamp|lacustrine;Arcana, a Torre dos Magos;;proposta
 123-123-123.nucleo-criogenico;Núcleo Criogênico;material;epic;;;;Porta de Geladeira Blindada ×1;;;sem fonte fixa;mountainous;;Reservar grantReward no lote regional;proposta
 123-123-123.nucleo-de-magma;Núcleo de Magma;material;epic;;;;Sudário de Cinzas Vulcânicas ×1;;;sem fonte fixa;volcanic;;Reservar grantReward no lote regional;proposta
-123-123-123.nucleo-de-terra;Núcleo de Terra;material;epic;;;;Sabatons do Colosso de Ferro ×1;;;sem fonte fixa;grassland;;Reservar grantReward no lote regional;proposta
+123-123-123.nucleo-de-terra;Núcleo de Terra;material;epic;;;;Sabatons do Colosso de Ferro ×1;O Peso do Mundo;;;grassland;;;proposta
 123-123-123.oleo-de-trilho-vivo;Óleo de Trilho Vivo;consumable;uncommon;11;;;;;;;industrial|fortified;Porto de Maré-Alta;;proposta
 123-123-123.olho-do-anciao-de-freixo;Olho do Ancião de Freixo;relic;rare;;;pinca;;;;;forest;;Vasculhar com pinca;proposta
 123-123-123.osso-antigo;Osso Antigo;material;uncommon;12;;escova;Coroa de Ossos do Abismo ×2;Ossário do Arauto Esquecido;;;underground|mountainous;Arcana, a Torre dos Magos;;proposta de coleta L02
@@ -111,13 +111,13 @@ ID;Nome;Categoria;Raridade;Preço estoque;Ferramenta;Coletável por;Equipamentos
 123-123-123.seda-polar;Seda Polar;material;epic;;;;Smoking de Pinguim Aristocrata ×2;;;sem fonte fixa;mountainous;;Reservar grantReward no lote regional;proposta
 123-123-123.seiva-toxica;Seiva Tóxica;material;uncommon;12;;;Cajado Retorcido de Raiz-Morta ×1|Cota de Sangria Verde ×1;Extração de Seiva Venenosa;O Canto da Bruxa do Mangue;;swamp|lacustrine;Campos Dourados de Trigo;;proposta
 123-123-123.semente-de-segunda-folha;Semente de Segunda Folha;consumable;uncommon;12;;pinca;;;;;forest|mountainous;;Vasculhar com pinca;proposta
-123-123-123.semente-estelar;Semente Estelar;material;epic;;;;Cetro Primordial da Árvore-Mundo ×1;;;sem fonte fixa;grassland;;Reservar grantReward no lote regional;proposta
+123-123-123.semente-estelar;Semente Estelar;material;epic;;;;Cetro Primordial da Árvore-Mundo ×1;A Flor que Pisca;;;grassland;;;proposta
 123-123-123.soldo-do-guarda-ausente;Soldo do Guarda Ausente;relic;uncommon;;;;;;;;urban|religious;;;proposta
 123-123-123.sucata-plastica;Sucata Plástica;material;common;4;;peneira;Cone de Sinalização do Paladino ×1|Viseira da Via Interditada ×1;Boia de Flamingo à Deriva;;;lacustrine|fluvial;Valoria, a Capital Real;;proposta de coleta L02
 123-123-123.tabua-de-carvalho;Tábua de Carvalho;material;common;4;;;Broquel de Carvalho Reforçado ×1|Pavês da Ponte Suspensa ×1;;;sem fonte fixa;forest|mountainous;Vila do Carvalho Dourado;;proposta
 123-123-123.tabua-de-pinho;Tábua de Pinho;material;common;4;;serrote;Escudo Redondo de Pinho e Ferro ×1;;;sem fonte fixa;forest|mountainous;Vila do Carvalho Dourado;;proposta de coleta L02
 123-123-123.tabua-podre;Tábua Podre;material;common;4;;rede;Balde de Madeira Furado do Oráculo ×1|Tamancos de Balsa Individual ×1;Balsa de Tábuas Podres;;;coastal|fluvial;Porto de Maré-Alta;;proposta de coleta L02
-123-123-123.tecido-astral;Tecido Astral;material;epic;;;;Manto da Última Reverência ×1|Manto Estelar do Arquimago ×2;;;sem fonte fixa;grassland;;Reservar grantReward no lote regional;proposta
+123-123-123.tecido-astral;Tecido Astral;material;epic;;;;Manto da Última Reverência ×1|Manto Estelar do Arquimago ×2;A Bainha da Noite;;;grassland;;;proposta
 123-123-123.tecido-ignifugo;Tecido Ignífugo;material;rare;;;;Perneiras de Crosta Fria ×1|Sudário de Cinzas Vulcânicas ×2;Cinzas do Sudário Antigo;;;volcanic;;;proposta
 123-123-123.tecido-impermeavel;Tecido Impermeável;material;uncommon;12;;gancho;Manto de Camuflagem do Pântano ×1;;;sem fonte fixa;coastal|fluvial;Porto de Maré-Alta;;proposta de coleta L02
 123-123-123.tira-de-borracha;Tira de Borracha;material;common;4;;;Calções do Pulo Parcelado ×1|Chinelos de Dedo com Meia Branca ×1;Santuário do Sapo Coaxante;;;swamp|lacustrine;Porto de Maré-Alta;;proposta
@@ -233,7 +233,7 @@ ID;Nome;Categoria;Raridade;Preço estoque;Ferramenta;Coletável por;Equipamentos
 123-123-123.coaxador-de-aluguel;Coaxador de Aluguel;mount;rare;;;;;;;;swamp;;Missão especial a criar na etapa 07;proposta
 123-123-123.galo-de-pavio-curto;Galo de Pavio Curto;mount;uncommon;;;;;;;;rural;Campos Dourados de Trigo;Estábulo;proposta
 123-123-123.locomula-do-terceiro-turno;Locomula do Terceiro Turno;mount;epic;;;;;;;;industrial;;Missão especial a criar na etapa 07;proposta
-123-123-123.anel-da-arvore-mae;Anel da Árvore-Mãe;special;legendary;;;;;;;conclusão;forest;não;Reservados evento do lote 05 e missão do lote 12;arte aprovada
+123-123-123.anel-da-arvore-mae;Anel da Árvore-Mãe;special;legendary;;;;;A Estaca que Criou Raiz;;conclusão;forest;não;Missão reservada no lote 12;arte aprovada
 123-123-123.selo-real-amassado;Selo Real Amassado;special;legendary;;;;;;;conclusão;fortified;não;Reservados evento do lote 10 e missão do lote 12;arte aprovada
 123-123-123.placa-de-comando-original;Placa de Comando Original;special;legendary;;;;;;;conclusão;underground;não;Reservados evento do lote 07 e missão do lote 12;arte aprovada
 123-123-123.picareta-de-contracanto;Picareta de Contracanto;tool;common;20;picareta;;;;;;mountainous;Valoria, a Capital Real;;arte aprovada, distribuição proposta L02

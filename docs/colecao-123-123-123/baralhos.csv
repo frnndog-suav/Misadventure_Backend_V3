@@ -64,7 +64,8 @@ fluvial;rewardDecks;123-123-123.calcas-de-lastro-variavel;2;Principal;proposta
 fluvial;rewardDecks;123-123-123.cortina-de-banheiro-do-arquimago;1;Alternativa;proposta
 fluvial;rewardDecks;123-123-123.paves-da-ponte-suspensa;2;Principal;proposta
 fluvial;rewardDecks;123-123-123.tamancos-de-balsa-individual;3;Principal;proposta
-forest;eventDecks;;;Completar na etapa 10;pendente
+forest;eventDecks;123-123-123.a-estaca-que-criou-raiz;1;Prova da natureza;proposta
+forest;eventDecks;123-123-123.escoras-em-flor;1;Renovar Madeira Viva;proposta
 forest;rewardDecks;123-123-123.madeira-de-freixo;3;Principal;proposta
 forest;rewardDecks;123-123-123.madeira-de-teixo;2;Principal;proposta
 forest;rewardDecks;123-123-123.madeira-nobre;2;Principal;proposta
@@ -108,7 +109,9 @@ fortified;rewardDecks;123-123-123.escudo-redondo-de-pinho-e-ferro;2;Principal;pr
 fortified;rewardDecks;123-123-123.escudo-torre-da-muralha;1;Principal;proposta
 fortified;rewardDecks;123-123-123.gravata-da-locomula;1;Alternativa;proposta
 fortified;rewardDecks;123-123-123.grevas-de-bronze-antigo;2;Principal;proposta
-grassland;eventDecks;;;Completar na etapa 10;pendente
+grassland;eventDecks;123-123-123.o-peso-do-mundo;1;Renovar Núcleo de Terra;proposta
+grassland;eventDecks;123-123-123.a-flor-que-pisca;1;Renovar Semente Estelar;proposta
+grassland;eventDecks;123-123-123.a-bainha-da-noite;1;Renovar Tecido Astral;proposta
 grassland;rewardDecks;123-123-123.ampola-de-ceu-raso;2;Principal;proposta
 grassland;rewardDecks;123-123-123.fio-de-seda;2;Principal;proposta
 grassland;rewardDecks;123-123-123.nucleo-de-terra;1;Principal;proposta

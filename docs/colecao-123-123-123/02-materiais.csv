@@ -44,13 +44,13 @@ ID;Material;Região;Pico de consumo por tentativa;Maior custo até máximo sem f
 123-123-123.madeira-nobre;Madeira Nobre;forest;1;8;8;3;Vila do Carvalho Dourado;;planejar estoque
 123-123-123.madeira-petrificada;Madeira Petrificada;desert;1;10;10;1;Novo evento em desert;1;criar evento
 123-123-123.madeira-reforcada;Madeira Reforçada;industrial;1;10;20;3;Vila do Carvalho Dourado;;planejar estoque
-123-123-123.madeira-viva;Madeira Viva;forest;2;20;29;2;Novo evento em forest;2;criar evento
+123-123-123.madeira-viva;Madeira Viva;forest;2;20;29;2;Escoras em Flor;2;vincular evento
 123-123-123.minerio-de-ferro;Minério de Ferro;mountainous;2;16;48;5;Valoria, a Capital Real;;planejar estoque
 123-123-123.mola-de-aco;Mola de Aço;industrial;2;16;36;3;Valoria, a Capital Real;;planejar estoque
 123-123-123.musgo-brilhante;Musgo Brilhante;swamp;1;9;17;3;Arcana, a Torre dos Magos;;planejar estoque
 123-123-123.nucleo-criogenico;Núcleo Criogênico;mountainous;1;10;10;1;Novo evento em mountainous;1;criar evento
 123-123-123.nucleo-de-magma;Núcleo de Magma;volcanic;1;10;10;1;Novo evento em volcanic;1;criar evento
-123-123-123.nucleo-de-terra;Núcleo de Terra;grassland;1;10;10;1;Novo evento em grassland;1;criar evento
+123-123-123.nucleo-de-terra;Núcleo de Terra;grassland;1;10;10;1;O Peso do Mundo;1;vincular evento
 123-123-123.osso-antigo;Osso Antigo;underground;2;20;20;3;Arcana, a Torre dos Magos;;planejar estoque
 123-123-123.palha-encantada;Palha Encantada;rural;2;20;25;2;Espantalho de Palha Arcana;1;vincular evento
 123-123-123.papelao-reforcado;Papelão Reforçado;urban;1;8;8;5;Valoria, a Capital Real;;planejar estoque
@@ -74,12 +74,12 @@ ID;Material;Região;Pico de consumo por tentativa;Maior custo até máximo sem f
 123-123-123.rubi-solar;Rubi Solar;religious;1;10;20;1;Novo evento em religious;1;criar evento
 123-123-123.seda-polar;Seda Polar;mountainous;2;20;20;2;Novo evento em mountainous;2;criar evento
 123-123-123.seiva-toxica;Seiva Tóxica;swamp;1;10;17;3;Campos Dourados de Trigo;;planejar estoque
-123-123-123.semente-estelar;Semente Estelar;grassland;1;10;10;1;Novo evento em grassland;1;criar evento
+123-123-123.semente-estelar;Semente Estelar;grassland;1;10;10;1;A Flor que Pisca;1;vincular evento
 123-123-123.sucata-plastica;Sucata Plástica;lacustrine;1;8;13;5;Valoria, a Capital Real;;planejar estoque
 123-123-123.tabua-de-carvalho;Tábua de Carvalho;forest;1;6;11;5;Vila do Carvalho Dourado;;planejar estoque
 123-123-123.tabua-de-pinho;Tábua de Pinho;forest;1;7;7;5;Vila do Carvalho Dourado;;planejar estoque
 123-123-123.tabua-podre;Tábua Podre;coastal;1;5;8;5;Porto de Maré-Alta;;planejar estoque
-123-123-123.tecido-astral;Tecido Astral;grassland;2;20;30;2;Novo evento em grassland;2;criar evento
+123-123-123.tecido-astral;Tecido Astral;grassland;2;20;30;2;A Bainha da Noite;2;vincular evento
 123-123-123.tecido-ignifugo;Tecido Ignífugo;volcanic;2;20;27;2;Cinzas do Sudário Antigo;1;vincular evento
 123-123-123.tecido-impermeavel;Tecido Impermeável;coastal;1;9;9;3;Porto de Maré-Alta;;planejar estoque
 123-123-123.tira-de-borracha;Tira de Borracha;swamp;1;5;10;5;Porto de Maré-Alta;;planejar estoque

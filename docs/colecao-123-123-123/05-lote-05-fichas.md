@@ -1,8 +1,8 @@
 # O Reino em Obras · Lote 05
 
-[Plano](05-lote-04.md) · [Dados para revisão](05-lote-05.json) · 18/12/2026
+[Plano](05-lote-04.md) · [JSON aprovado](05-lote-05.json) · 18/12/2026
 
-Todas as fichas são propostas de eventos aleatórios. Sem artes ou importação. Os prompts ficam para referência. As âncoras inspiram cenas do deck compartilhado por tipo. A ficha 4 oferece a prova da natureza também prevista na missão do lote 12. As quatro entregas de materiais e o anel independem do deck de recompensas.
+14 eventos aleatórios aprovados e importados como rascunhos sem artes. Os prompts ficam para referência. As âncoras inspiram cenas do deck compartilhado por tipo. A ficha 4 oferece a prova da natureza também prevista na missão do lote 12. As quatro entregas de materiais e o anel independem do deck de recompensas.
 
 ---
 
