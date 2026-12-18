@@ -12,6 +12,8 @@
 
 **Lote 08 importado sem artes.** [Fichas](05-lote-08-fichas.md) · [JSON](05-lote-08.json). Rural, grassland, fluvial e lacustrine têm 8/8 e swamp 10/10. Os Dois Foles cobre Couro Sombrio ×2. Total de 118 aleatórios, restando 42 e 14 materiais.
 
+**Lote 09 em revisão.** [Fichas](05-lote-09-fichas.md) · [JSON](05-lote-09.json). Sete desérticos, cinco vulcânicos, um costeiro e um montanhoso. Sete fontes fixas propostas conforme 05-lote-04. Aguardar aprovação antes da importação.
+
 | Lote | Escopo proposto | Novas |
 |---|---|---:|
 | 01 | Itens de conclusão | 3 |

@@ -1,0 +1,762 @@
+{
+  "formatVersion": 1,
+  "mode": "cards",
+  "collectionId": "123-123-123",
+  "cards": [
+    {
+      "type": "randomEvent",
+      "slug": "a-estrela-no-prumo",
+      "title": "A Estrela no Prumo",
+      "flavorText": "O prumo da equipe aponta para o céu desde que uma estrela caiu no canteiro. Solte a lasca presa ao fio antes que comecem a pavimentar a vertical.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Inteligência + 1 Sabedoria.",
+          "kind": "attributes",
+          "specific": {
+            "intelligence": 1,
+            "wisdom": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Receba 1 Fragmento Estelar.",
+        "steps": [
+          {
+            "type": "grantReward",
+            "cardId": "123-123-123.fragmento-estelar",
+            "copies": 1
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 4 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 4 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 4
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 10,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "o-tronco-que-quebrou-o-machado",
+      "title": "O Tronco que Quebrou o Machado",
+      "flavorText": "A última palmeira do desvio virou pedra com o machado ainda cravado nela. Os carroceiros oferecem o tronco a quem conseguir rolá-lo duna abaixo.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Força + 1 Resistência.",
+          "kind": "attributes",
+          "specific": {
+            "strength": 1,
+            "endurance": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Receba 1 Madeira Petrificada.",
+        "steps": [
+          {
+            "type": "grantReward",
+            "cardId": "123-123-123.madeira-petrificada",
+            "copies": 1
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 5 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 5 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 5
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 11,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "sete-cores-de-espirro",
+      "title": "Sete Cores de Espirro",
+      "flavorText": "Um rastilho de sete cores escorre da carroça de demolição até o focinho de um camelo. Você tem até o próximo espirro para recolher a pólvora.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Destreza + 1 Inteligência.",
+          "kind": "attributes",
+          "specific": {
+            "dexterity": 1,
+            "intelligence": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Receba 1 Pólvora Prismática.",
+        "steps": [
+          {
+            "type": "grantReward",
+            "cardId": "123-123-123.polvora-prismatica",
+            "copies": 1
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 6 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 6 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 6
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 12,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "pedagio-de-sombra",
+      "title": "Pedágio de Sombra",
+      "flavorText": "O cobrador pintou uma faixa na areia e cobra de toda sombra que passa por cima. Ao meio-dia em ponto, a caravana inteira pede reembolso.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Destreza + 1 Carisma.",
+          "kind": "attributes",
+          "specific": {
+            "dexterity": 1,
+            "charisma": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Ganhe 5 de ouro.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Ganhe 5 de ouro.",
+              "activation": [
+                {
+                  "kind": "gainGold",
+                  "amount": 5
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 2 de ouro.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 2 de ouro.",
+              "activation": [
+                {
+                  "kind": "loseGold",
+                  "amount": 2
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 8,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "pegadas-de-amanha",
+      "title": "Pegadas de Amanhã",
+      "flavorText": "Suas pegadas já voltam do desvio, uma delas mancando. Na sola esquerda dá para ler, ao contrário, o carimbo da vistoria de amanhã.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Sabedoria + 1 Sanidade.",
+          "kind": "attributes",
+          "specific": {
+            "wisdom": 1,
+            "sanity": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Compre 2 cartas do deck de atributos.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Compre 2 cartas do deck de atributos.",
+              "activation": [
+                {
+                  "kind": "drawCards",
+                  "count": 2
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 4 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 4 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 4
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 10,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "a-vez-do-balde",
+      "title": "A Vez do Balde",
+      "flavorText": "O poço ganhou uma roldana nova e o balde velho entrou em greve. Os aguadeiros cedem a rede de descanso a quem ouvir as queixas dele até o fim.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Espírito + 1 Carisma.",
+          "kind": "attributes",
+          "specific": {
+            "spirit": 1,
+            "charisma": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Restaure 4 de Vigor.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Restaure 4 de Vigor.",
+              "activation": [
+                {
+                  "kind": "restoreVigor",
+                  "amount": 4
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 3 de ouro.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 3 de ouro.",
+              "activation": [
+                {
+                  "kind": "loseGold",
+                  "amount": 3
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 9,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "o-porao-do-viaduto",
+      "title": "O Porão do Viaduto",
+      "flavorText": "A areia cede sob seus pés e revela um viaduto inteiro debaixo da estrada. Uma sacola pende do parapeito, a um salto de distância.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Força + 1 Destreza.",
+          "kind": "attributes",
+          "specific": {
+            "strength": 1,
+            "dexterity": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Compre 1 recompensa da zona.",
+        "steps": [
+          {
+            "type": "drawRewards",
+            "count": 1
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 5 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 5 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 5
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 11,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "dois-calcos-a-menos",
+      "title": "Dois Calços a Menos",
+      "flavorText": "O mestre oferece os dois blocos de basalto que travam o rolo de estrada. Só esqueceu de avisar que o freio ainda vem de carroça.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Força + 1 Resistência + 1 qualquer.",
+          "kind": "attributes",
+          "specific": {
+            "strength": 1,
+            "endurance": 1
+          },
+          "any": 1
+        }
+      ],
+      "goodOutcome": {
+        "text": "Receba 2 cópias de Bloco de Basalto.",
+        "steps": [
+          {
+            "type": "grantReward",
+            "cardId": "123-123-123.bloco-de-basalto",
+            "copies": 2
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 6 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 6 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 6
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 12,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "goteira-de-dragao",
+      "title": "Goteira de Dragão",
+      "flavorText": "Duas escamas soltas no dorso de um dragão adormecido servem de telhado ao posto de obras. O primeiro ronco já arrancou a chaminé.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Destreza + 1 Sanidade + 1 qualquer.",
+          "kind": "attributes",
+          "specific": {
+            "dexterity": 1,
+            "sanity": 1
+          },
+          "any": 1
+        }
+      ],
+      "goodOutcome": {
+        "text": "Receba 2 cópias de Escama Dracônica.",
+        "steps": [
+          {
+            "type": "grantReward",
+            "cardId": "123-123-123.escama-draconica",
+            "copies": 2
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 7 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 7 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 7
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 14,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "o-coracao-do-rolo",
+      "title": "O Coração do Rolo",
+      "flavorText": "O rolo de estrada continua trabalhando sem condutor e já deu três voltas no mesmo operário. Abra a portinhola e retire o núcleo de magma antes da quarta.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Inteligência + 1 Resistência.",
+          "kind": "attributes",
+          "specific": {
+            "intelligence": 1,
+            "endurance": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Receba 1 Núcleo de Magma.",
+        "steps": [
+          {
+            "type": "grantReward",
+            "cardId": "123-123-123.nucleo-de-magma",
+            "copies": 1
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 5 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 5 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 5
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": null,
+      "noEscape": true
+    },
+    {
+      "type": "randomEvent",
+      "slug": "a-fenix-do-semaforo",
+      "title": "A Fênix do Semáforo",
+      "flavorText": "A fênix fez ninho no sinal da obra e todo mundo espera o verde há seis dias. Ela aceita trocar duas penas por uma mudança com os ovos intactos.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Destreza + 1 Carisma + 1 qualquer.",
+          "kind": "attributes",
+          "specific": {
+            "dexterity": 1,
+            "charisma": 1
+          },
+          "any": 1
+        }
+      ],
+      "goodOutcome": {
+        "text": "Receba 2 cópias de Pluma Ígnea.",
+        "steps": [
+          {
+            "type": "grantReward",
+            "cardId": "123-123-123.pluma-ignea",
+            "copies": 2
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 5 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 5 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 5
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 11,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "adicional-de-cinza",
+      "title": "Adicional de Cinza",
+      "flavorText": "A Coroa paga por metro de estrada varrida. O capataz exige que você mostre o trecho limpo entre uma erupção e outra.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Sorte + 1 qualquer.",
+          "kind": "attributes",
+          "specific": {
+            "luck": 1
+          },
+          "any": 1
+        }
+      ],
+      "goodOutcome": {
+        "text": "Ganhe 5 de ouro.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Ganhe 5 de ouro.",
+              "activation": [
+                {
+                  "kind": "gainGold",
+                  "amount": 5
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 3 de ouro.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 3 de ouro.",
+              "activation": [
+                {
+                  "kind": "loseGold",
+                  "amount": 3
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 9,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "a-mare-bate-ponto",
+      "title": "A Maré Bate Ponto",
+      "flavorText": "Na maré baixa, o sino de um navio encalhado chama os operários para o turno. A cabine do pagamento só abre enquanto o sino toca.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Força + 1 Espírito.",
+          "kind": "attributes",
+          "specific": {
+            "strength": 1,
+            "spirit": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Compre 1 recompensa da zona.",
+        "steps": [
+          {
+            "type": "drawRewards",
+            "count": 1
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 4 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 4 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 4
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 10,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "a-nota-que-falta",
+      "title": "A Nota que Falta",
+      "flavorText": "Cada degrau da escada nova canta uma nota, menos o último. Quando você pisa nele, alguma coisa responde de dentro da montanha.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Inteligência + 1 Sabedoria + 1 Espírito.",
+          "kind": "attributes",
+          "specific": {
+            "intelligence": 1,
+            "wisdom": 1,
+            "spirit": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Compre 2 recompensas da zona.",
+        "steps": [
+          {
+            "type": "drawRewards",
+            "count": 2
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 7 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 7 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 7
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 13,
+      "noEscape": false
+    }
+  ]
+}
