@@ -88,7 +88,7 @@ forest;rewardDecks;123-123-123.colete-de-queijo-de-emergencia;1;Alternativa;prop
 forest;rewardDecks;123-123-123.foice-do-trigo-dormente;1;Alternativa;proposta
 forest;rewardDecks;123-123-123.lanca-de-freixo-de-milicia;3;Principal;proposta
 forest;rewardDecks;123-123-123.perneiras-das-sombras-silenciosas;1;Principal;proposta
-fortified;eventDecks;;;Completar na etapa 10;pendente
+fortified;eventDecks;123-123-123.o-ultimo-dente;1;Selo Real Amassado;proposta
 fortified;rewardDecks;123-123-123.barra-de-aco;3;Principal;proposta
 fortified;rewardDecks;123-123-123.chapa-esmaltada;2;Principal;proposta
 fortified;rewardDecks;123-123-123.lingote-de-bronze;3;Principal;proposta
@@ -137,6 +137,9 @@ grassland;rewardDecks;123-123-123.sandalias-do-vento-ligeiro;1;Principal;propost
 grassland;rewardDecks;123-123-123.toalha-de-mesa-de-cantina-quadriculada;2;Alternativa;proposta
 grassland;rewardDecks;123-123-123.tunica-de-linho-rustico;2;Alternativa;proposta
 industrial;eventDecks;123-123-123.sucata-da-geladeira-arcana;1;Renovar Placa de Circuito;proposta
+industrial;eventDecks;123-123-123.favor-devolver-a-embalagem;1;Renovar Caixa de Papelão Astral + Fita Adesiva Mágica;proposta
+industrial;eventDecks;123-123-123.batida-fora-do-ponto;1;Renovar Coração de Golem;proposta
+industrial;eventDecks;123-123-123.ponto-atras;1;Renovar Fio de Éter;proposta
 industrial;rewardDecks;123-123-123.borracha-verde;3;Principal;proposta
 industrial;rewardDecks;123-123-123.cafe-do-quarto-turno;3;Principal;proposta
 industrial;rewardDecks;123-123-123.caixa-de-papelao-astral;1;Principal;proposta
@@ -232,7 +235,9 @@ mountainous;rewardDecks;123-123-123.coxotes-de-malha-de-mithril;1;Principal;prop
 mountainous;rewardDecks;123-123-123.diapasao-da-pedra-oca;1;Principal;proposta
 mountainous;rewardDecks;123-123-123.montante-do-matador-de-titas;1;Principal;proposta
 mountainous;rewardDecks;123-123-123.vestes-do-eremita-da-montanha;2;Principal;proposta
-religious;eventDecks;;;Completar na etapa 10;pendente
+religious;eventDecks;123-123-123.o-peso-da-devocao;1;Renovar Barra de Ouro Sacro;proposta
+religious;eventDecks;123-123-123.o-sol-chora-ao-meio-dia;1;Renovar Lágrima Solar;proposta
+religious;eventDecks;123-123-123.sinal-vermelho-no-ceu;1;Renovar Rubi Solar;proposta
 religious;rewardDecks;123-123-123.barra-de-ouro-sacro;2;Principal;proposta
 religious;rewardDecks;123-123-123.cabo-de-vassoura;2;Alternativa;proposta
 religious;rewardDecks;123-123-123.fita-adesiva;2;Alternativa;proposta

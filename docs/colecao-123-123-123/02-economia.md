@@ -85,3 +85,7 @@ Consumíveis em rewardDecks antes e depois, rural 1→4, forest 4→6, undergrou
 ## Lote 09 · 18/12/2026
 
 [14 rascunhos sem arte](05-lote-09-fichas.md). A Estrela no Prumo entrega Fragmento Estelar ×1. O Tronco que Quebrou o Machado entrega Madeira Petrificada ×1. Sete Cores de Espirro entrega Pólvora Prismática ×1. Dois Calços a Menos entrega Bloco de Basalto ×2. Goteira de Dragão entrega Escama Dracônica ×2. O Coração do Rolo entrega Núcleo de Magma ×1. A Fênix do Semáforo entrega Pluma Ígnea ×2. Restam sete materiais marcados “criar evento”. Uma cópia proposta por nova fonte fixa eleva o total a 34 cópias de eventos e mantém 648 de recompensas. Conferir na etapa 10.
+
+## Lote 10 · 18/12/2026
+
+[14 rascunhos sem arte](05-lote-10-fichas.md). Barra de Ouro Sacro ×2, Lágrima Solar ×1 e Rubi Solar ×1 em religious. Em industrial, Favor Devolver a Embalagem concede Caixa de Papelão Astral ×1 e Fita Adesiva Mágica ×1 no mesmo sucesso. As outras duas fontes concedem Coração de Golem ×1 e Fio de Éter ×2. Completas as 26 entregas em 25 eventos dos lotes 04 a 10. O Último Dente oferece o Selo Real Amassado em fortified. Uma cópia por nova fonte leva a proposta a 41 cópias de eventos e 648 de recompensas. Vincular na etapa 10.

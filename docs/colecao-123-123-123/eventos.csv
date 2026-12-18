@@ -227,3 +227,17 @@ ID;Título;Tipo;Inimigos;Passos positivos ou slugs;Tipo de zona planejado;Dificu
 123-123-123.adicional-de-cinza;Adicional de Cinza;randomEvent;;effect;volcanic;;;;;L09 | sem arte | deck pendente
 123-123-123.a-mare-bate-ponto;A Maré Bate Ponto;randomEvent;;drawRewards;coastal;;;;;L09 | sem arte | deck pendente
 123-123-123.a-nota-que-falta;A Nota que Falta;randomEvent;;drawRewards;mountainous;;;;;L09 | sem arte | deck pendente
+123-123-123.o-ultimo-dente;O Último Dente;randomEvent;;selo-real-amassado;fortified;;;;;L10 | sem arte | deck pendente
+123-123-123.a-ponte-de-gorjeta;A Ponte de Gorjeta;randomEvent;;effect;fortified;;;;;L10 | sem arte | deck pendente
+123-123-123.revezamento-de-muralha;Revezamento de Muralha;randomEvent;;effect;fortified;;;;;L10 | sem arte | deck pendente
+123-123-123.a-escada-de-cerco-interno;A Escada de Cerco Interno;randomEvent;;drawRewards;fortified;;;;;L10 | sem arte | deck pendente
+123-123-123.ameias-por-um-fio;Ameias por um Fio;randomEvent;;drawRewards;fortified;;;;;L10 | sem arte | deck pendente
+123-123-123.o-peso-da-devocao;O Peso da Devoção;randomEvent;;barra-de-ouro-sacro;religious;;;;;L10 | sem arte | deck pendente
+123-123-123.o-sol-chora-ao-meio-dia;O Sol Chora ao Meio-Dia;randomEvent;;lagrima-solar;religious;;;;;L10 | sem arte | deck pendente
+123-123-123.sinal-vermelho-no-ceu;Sinal Vermelho no Céu;randomEvent;;rubi-solar;religious;;;;;L10 | sem arte | deck pendente
+123-123-123.o-coro-de-marretas;O Coro de Marretas;randomEvent;;effect;religious;;;;;L10 | sem arte | deck pendente
+123-123-123.a-procissao-do-desvio;A Procissão do Desvio;randomEvent;;drawRewards;religious;;;;;L10 | sem arte | deck pendente
+123-123-123.a-sombra-do-campanario;A Sombra do Campanário;randomEvent;;drawRewards;religious;;;;;L10 | sem arte | deck pendente
+123-123-123.favor-devolver-a-embalagem;Favor Devolver a Embalagem;randomEvent;;caixa-de-papelao-astral|fita-adesiva-magica;industrial;;;;;L10 | sem arte | deck pendente
+123-123-123.batida-fora-do-ponto;Batida Fora do Ponto;randomEvent;;coracao-de-golem;industrial;;;;;L10 | sem arte | deck pendente
+123-123-123.ponto-atras;Ponto Atrás;randomEvent;;fio-de-eter;industrial;;;;;L10 | sem arte | deck pendente

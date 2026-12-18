@@ -5,15 +5,15 @@ ID;Material;Região;Pico de consumo por tentativa;Maior custo até máximo sem f
 123-123-123.aro-enferrujado;Aro Enferrujado;fluvial;1;5;5;5;Porto de Maré-Alta;;planejar estoque
 123-123-123.banha-curada;Banha Curada;rural;1;7;7;5;Campos Dourados de Trigo;;planejar estoque
 123-123-123.barra-de-aco;Barra de Aço;fortified;3;30;183;4;Valoria, a Capital Real;;planejar estoque
-123-123-123.barra-de-ouro-sacro;Barra de Ouro Sacro;religious;2;20;39;2;Novo evento em religious;2;criar evento
+123-123-123.barra-de-ouro-sacro;Barra de Ouro Sacro;religious;2;20;39;2;O Peso da Devoção;2;vincular evento
 123-123-123.bloco-de-basalto;Bloco de Basalto;volcanic;2;20;20;2;Dois Calços a Menos;2;vincular evento
 123-123-123.borracha-verde;Borracha Verde;industrial;1;7;14;5;Porto de Maré-Alta;;planejar estoque
 123-123-123.cabo-de-vassoura;Cabo de Vassoura;urban;1;6;6;5;Valoria, a Capital Real;;planejar estoque
-123-123-123.caixa-de-papelao-astral;Caixa de Papelão Astral;industrial;1;10;17;1;Novo evento em industrial;1;criar evento
+123-123-123.caixa-de-papelao-astral;Caixa de Papelão Astral;industrial;1;10;17;1;Favor Devolver a Embalagem;1;vincular evento
 123-123-123.camarao-fresco;Camarão Fresco;coastal;1;10;10;5;Porto de Maré-Alta;;planejar estoque
 123-123-123.carvao-mineral;Carvão Mineral;mountainous;1;10;10;5;Campos Dourados de Trigo;;planejar estoque
 123-123-123.chapa-esmaltada;Chapa Esmaltada;fortified;2;20;27;3;Valoria, a Capital Real;;planejar estoque
-123-123-123.coracao-de-golem;Coração de Golem;industrial;1;10;10;1;Novo evento em industrial;1;criar evento
+123-123-123.coracao-de-golem;Coração de Golem;industrial;1;10;10;1;Batida Fora do Ponto;1;vincular evento
 123-123-123.corda-encerada;Corda Encerada;coastal;1;8;16;5;Porto de Maré-Alta;;planejar estoque
 123-123-123.couro-curtido;Couro Curtido;inhabited;1;8;53;5;Vila do Carvalho Dourado;;planejar estoque
 123-123-123.couro-fino;Couro Fino;inhabited;1;10;10;3;Vila do Carvalho Dourado;;planejar estoque
@@ -23,15 +23,15 @@ ID;Material;Região;Pico de consumo por tentativa;Maior custo até máximo sem f
 123-123-123.escama-draconica;Escama Dracônica;volcanic;2;20;30;2;Goteira de Dragão;2;vincular evento
 123-123-123.essencia-sombria;Essência Sombria;underground;1;10;30;1;Ossário do Arauto Esquecido;1;vincular evento
 123-123-123.fecho-de-ouro;Fecho de Ouro;urban;1;10;15;1;Achados da Bigorna;1;vincular evento
-123-123-123.fio-de-eter;Fio de Éter;industrial;2;20;29;2;Novo evento em industrial;2;criar evento
+123-123-123.fio-de-eter;Fio de Éter;industrial;2;20;29;2;Ponto Atrás;2;vincular evento
 123-123-123.fio-de-prata;Fio de Prata;fluvial;1;9;32;3;Arcana, a Torre dos Magos;;planejar estoque
 123-123-123.fio-de-seda;Fio de Seda;grassland;1;10;19;3;Arcana, a Torre dos Magos;;planejar estoque
 123-123-123.fita-adesiva;Fita Adesiva;urban;1;8;13;5;Valoria, a Capital Real;;planejar estoque
-123-123-123.fita-adesiva-magica;Fita Adesiva Mágica;industrial;1;10;17;1;Novo evento em industrial;1;criar evento
+123-123-123.fita-adesiva-magica;Fita Adesiva Mágica;industrial;1;10;17;1;Favor Devolver a Embalagem;1;vincular evento
 123-123-123.fragmento-de-obsidiana;Fragmento de Obsidiana;volcanic;1;10;17;1;Fissura de Obsidiana Viva;1;vincular evento
 123-123-123.fragmento-estelar;Fragmento Estelar;desert;1;10;17;1;A Estrela no Prumo;1;vincular evento
 123-123-123.gema-bruta;Gema Bruta;mountainous;1;10;10;3;Arcana, a Torre dos Magos;;planejar estoque
-123-123-123.lagrima-solar;Lágrima Solar;religious;1;10;29;1;Novo evento em religious;1;criar evento
+123-123-123.lagrima-solar;Lágrima Solar;religious;1;10;29;1;O Sol Chora ao Meio-Dia;1;vincular evento
 123-123-123.lingote-de-bronze;Lingote de Bronze;fortified;1;8;15;5;Valoria, a Capital Real;;planejar estoque
 123-123-123.lingote-de-ferro;Lingote de Ferro;fortified;1;7;12;5;Valoria, a Capital Real;;planejar estoque
 123-123-123.lingote-de-latao;Lingote de Latão;industrial;1;8;21;5;Valoria, a Capital Real;;planejar estoque
@@ -71,7 +71,7 @@ ID;Material;Região;Pico de consumo por tentativa;Maior custo até máximo sem f
 123-123-123.roda-de-queijo-curado;Roda de Queijo Curado;rural;2;20;25;3;Campos Dourados de Trigo;;planejar estoque
 123-123-123.rolo-de-la-grossa;Rolo de Lã Grossa;rural;1;7;12;5;Campos Dourados de Trigo;;planejar estoque
 123-123-123.rolo-de-linho;Rolo de Linho;inhabited;1;5;15;5;Campos Dourados de Trigo;;planejar estoque
-123-123-123.rubi-solar;Rubi Solar;religious;1;10;20;1;Novo evento em religious;1;criar evento
+123-123-123.rubi-solar;Rubi Solar;religious;1;10;20;1;Sinal Vermelho no Céu;1;vincular evento
 123-123-123.seda-polar;Seda Polar;mountainous;2;20;20;2;A Costura da Neblina;2;vincular evento
 123-123-123.seiva-toxica;Seiva Tóxica;swamp;1;10;17;3;Campos Dourados de Trigo;;planejar estoque
 123-123-123.semente-estelar;Semente Estelar;grassland;1;10;10;1;A Flor que Pisca;1;vincular evento

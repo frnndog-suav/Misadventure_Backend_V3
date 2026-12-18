@@ -14,7 +14,7 @@
 
 **Lote 09 importado sem artes.** [Fichas](05-lote-09-fichas.md) · [JSON](05-lote-09.json). Sete desérticos, cinco vulcânicos, um costeiro e um montanhoso. Desert e coastal têm 10/10, volcanic 8/8 e mountainous 11/12. Total de 132 aleatórios, restando 28 e sete materiais.
 
-**Lote 10 em revisão.** [Fichas](05-lote-10-fichas.md) · [JSON](05-lote-10.json). Cinco fortificados, seis religiosos e três industriais. Propostas as sete entregas restantes e a alternativa do Selo Real Amassado. Aguardar aprovação antes da prévia e da importação.
+**Lote 10 importado sem artes.** [Fichas](05-lote-10-fichas.md) · [JSON](05-lote-10.json). Cinco fortificados, seis religiosos e três industriais. Fortified 8/10, religious 9/10 e industrial 6/6. Total de 146 aleatórios. Restam 14 no lote 11.
 
 | Lote | Escopo proposto | Novas |
 |---|---|---:|
@@ -51,7 +51,7 @@ Ajustar a divisão temática conforme os déficits reais.
 
 ## 05 e 06 · Eventos e especializações econômicas
 
-Dezenove das 26 entregas foram criadas nos lotes 04, 05, 07, 08 e 09. Reservar as sete restantes marcadas “criar evento” em [02-materiais.csv](02-materiais.csv) no lote 10. Para a etapa 07, reservar duas missões especiais para as montarias indicadas na [distribuição econômica](02-economia.md).
+As [26 entregas](02-materiais.csv) foram criadas nos lotes 04, 05, 07, 08, 09 e 10. Vincular as fontes aos decks na etapa 10. Para a etapa 07, reservar duas missões especiais para as montarias indicadas na [distribuição econômica](02-economia.md).
 
 Classificados os [144 eventos existentes](eventos.csv) em 18/12/2026. Registrar afinidades e contar cada título uma vez pela região principal. Ajustar os lotes de 14 conforme os déficits, sem criar excedentes para cumprir uma divisão temática. As metas abaixo são de eventos aleatórios distintos, sem contar os combates.
 

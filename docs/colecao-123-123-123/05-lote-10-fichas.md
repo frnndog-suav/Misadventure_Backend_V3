@@ -1,8 +1,8 @@
 # O Reino em Obras · Lote 10
 
-[Planejamento](05-lote-04.md) · [JSON proposto](05-lote-10.json) · 18/12/2026
+[Planejamento](05-lote-04.md) · [JSON aprovado](05-lote-10.json) · 18/12/2026
 
-**Aguardando aprovação.** Sem artes ou importação. As âncoras inspiram o deck regional inteiro. As pistas são opcionais. A ficha 1 oferece a alternativa do dossiê. As fichas 6–8 e 12–14 entregam sete materiais em nove cópias, mesmo com o deck de recompensas vazio. Na ficha 12, um único sucesso concede os dois itens.
+14 eventos aprovados e importados como rascunhos sem artes. As âncoras inspiram o deck regional inteiro. As pistas são opcionais. A ficha 1 oferece a alternativa do dossiê. As fichas 6–8 e 12–14 entregam sete materiais em nove cópias, mesmo com o deck de recompensas vazio. Na ficha 12, um único sucesso concede os dois itens.
 
 ---
 
