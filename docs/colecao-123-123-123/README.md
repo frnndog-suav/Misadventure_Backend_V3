@@ -43,4 +43,5 @@ Primeiro testar 160 eventos aleatórios. Se a repetição justificar, passar par
 | 18/12/2026 | 03 · lote 01 | 3/3 itens importados em rascunho com artes aprovadas e 6 fontes reservadas | Criar fontes e vincular à dimensão. Validar obtenção em partida após integração |
 | 18/12/2026 | 04 · lote 02 | [8 ferramentas aprovadas](04-lote-02.md) · [JSON](04-lote-02.json) | 8/8 rascunhos importados com artes aprovadas. Pendentes vínculos de coleta, mercados e decks |
 | 18/12/2026 | 04 · lote 03 | [8 fichas aprovadas](04-lote-03.md) · [JSON](04-lote-03.json) | [8 artes aprovadas](04-lote-03-previa.webp). 8/8 rascunhos importados. Mercados e decks propostos |
-| 18/12/2026 | 05 · classificação | [144 afinidades, 112 vagas e 26 entregas](05-lote-04.md) | Aguardar aprovação do lote 04 antes de gerar |
+| 18/12/2026 | 05 · classificação | [144 afinidades, 112 vagas e 26 entregas](05-lote-04.md) | Plano do lote 04 aprovado |
+| 18/12/2026 | 05 · lote 04 | [14 fichas](05-lote-04-fichas.md) · [JSON](05-lote-04.json) | Aguardar aprovação das fichas antes das artes |

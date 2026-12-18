@@ -1,0 +1,757 @@
+{
+  "formatVersion": 1,
+  "mode": "cards",
+  "collectionId": "123-123-123",
+  "cards": [
+    {
+      "type": "randomEvent",
+      "slug": "a-manga-interditada",
+      "title": "A Manga Interditada",
+      "flavorText": "Ao esticar a faixa de isolamento, o fiscal prendeu a própria manga no portão. Ele oferece a abotoadura a quem conseguir soltá-lo sem reabrir a rua.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Destreza + 1 Carisma.",
+          "kind": "attributes",
+          "specific": {
+            "dexterity": 1,
+            "charisma": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Receba 1 Abotoadura de Safira.",
+        "steps": [
+          {
+            "type": "grantReward",
+            "cardId": "123-123-123.abotoadura-de-safira",
+            "copies": 1
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 3 de ouro.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 3 de ouro.",
+              "activation": [
+                {
+                  "kind": "loseGold",
+                  "amount": 3
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 8,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "diaria-de-cavalete",
+      "title": "Diária de Cavalete",
+      "flavorText": "O golem só respeita a faixa quando alguém segura a ponta solta. A fiscal procura um substituto para que o último cavalete de plantão possa almoçar.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Resistência + 1 qualquer.",
+          "kind": "attributes",
+          "specific": {
+            "endurance": 1
+          },
+          "any": 1
+        }
+      ],
+      "goodOutcome": {
+        "text": "Ganhe 5 de ouro.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Ganhe 5 de ouro.",
+              "activation": [
+                {
+                  "kind": "gainGold",
+                  "amount": 5
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 3 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 3 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 3
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": null,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "o-lacre-por-dentro",
+      "title": "O Lacre por Dentro",
+      "flavorText": "A ordem chega ao topo da torre ainda selada. Uma maga encosta o envelope na luz e vê a cera escorrendo por dentro, na direção da assinatura.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Inteligência + 1 Sabedoria.",
+          "kind": "attributes",
+          "specific": {
+            "intelligence": 1,
+            "wisdom": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Procure Lacre de Lance Único no deck de recompensas da zona. Receba 1 cópia se encontrar. Embaralhe o deck mesmo se a busca falhar.",
+        "steps": [
+          {
+            "type": "searchReward",
+            "cardId": "123-123-123.lacre-de-lance-unico"
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 3 de ouro.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 3 de ouro.",
+              "activation": [
+                {
+                  "kind": "loseGold",
+                  "amount": 3
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 9,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "a-sombra-da-segunda-via",
+      "title": "A Sombra da Segunda Via",
+      "flavorText": "Cada cópia da ordem projeta a mesma sombra sobre o piso. Quando o aprendiz apaga a última vela, a sombra abre uma gaveta na pedra.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Espírito + 1 Sanidade.",
+          "kind": "attributes",
+          "specific": {
+            "spirit": 1,
+            "sanity": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Compre 1 recompensa da zona.",
+        "steps": [
+          {
+            "type": "drawRewards",
+            "count": 1
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 4 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 4 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 4
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": null,
+      "noEscape": true
+    },
+    {
+      "type": "randomEvent",
+      "slug": "achados-da-bigorna",
+      "title": "Achados da Bigorna",
+      "flavorText": "O molde do primeiro trecho de estrada ainda está quente. Entre as rebarbas, uma fundidora reconhece o fecho da pasta que sumiu com os desenhos da obra.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Destreza + 1 Inteligência.",
+          "kind": "attributes",
+          "specific": {
+            "dexterity": 1,
+            "intelligence": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Receba 1 Fecho de Ouro.",
+        "steps": [
+          {
+            "type": "grantReward",
+            "cardId": "123-123-123.fecho-de-ouro",
+            "copies": 1
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 4 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 4 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 4
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": null,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "ensaio-de-carga",
+      "title": "Ensaio de Carga",
+      "flavorText": "A maquete da ponte aguenta o peso de uma carroça. O problema é que, a cada teste, outra carroça de verdade cai do teto da oficina.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Força + 1 Resistência + 1 qualquer.",
+          "kind": "attributes",
+          "specific": {
+            "strength": 1,
+            "endurance": 1
+          },
+          "any": 1
+        }
+      ],
+      "goodOutcome": {
+        "text": "Compre 2 recompensas da zona.",
+        "steps": [
+          {
+            "type": "drawRewards",
+            "count": 2
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 6 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 6 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 6
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 12,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "o-primeiro-destroco",
+      "title": "O Primeiro Destroço",
+      "flavorText": "Uma viga bate no cais, coberta de cracas. O barqueiro reconhece o entalhe que acabou de ensinar ao filho na madeira da ponte que vão erguer amanhã.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Sabedoria + 1 qualquer.",
+          "kind": "attributes",
+          "specific": {
+            "wisdom": 1
+          },
+          "any": 1
+        }
+      ],
+      "goodOutcome": {
+        "text": "Compre 1 recompensa da zona.",
+        "steps": [
+          {
+            "type": "drawRewards",
+            "count": 1
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 4 de ouro.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 4 de ouro.",
+              "activation": [
+                {
+                  "kind": "loseGold",
+                  "amount": 4
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": null,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "o-canal-de-pe",
+      "title": "O Canal de Pé",
+      "flavorText": "A comporta gira de lado e o canal sobe feito uma parede. Do alto, um barqueiro joga uma corda vermelha para quem ainda tem os pés no cais.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Força + 1 Destreza.",
+          "kind": "attributes",
+          "specific": {
+            "strength": 1,
+            "dexterity": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Compre 2 cartas do deck de atributos.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Compre 2 cartas do deck de atributos.",
+              "activation": [
+                {
+                  "kind": "drawCards",
+                  "count": 2
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 5 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 5 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 5
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 11,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "a-volta-do-atalho",
+      "title": "A Volta do Atalho",
+      "flavorText": "O batedor saiu ontem para cortar caminho e acaba de entrar pelos fundos da própria barraca. A sopa que deixou no fogo enfim deu ponto.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Sorte + 1 qualquer.",
+          "kind": "attributes",
+          "specific": {
+            "luck": 1
+          },
+          "any": 1
+        }
+      ],
+      "goodOutcome": {
+        "text": "Restaure 4 de Vigor.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Restaure 4 de Vigor.",
+              "activation": [
+                {
+                  "kind": "restoreVigor",
+                  "amount": 4
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 2 de ouro.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 2 de ouro.",
+              "activation": [
+                {
+                  "kind": "loseGold",
+                  "amount": 2
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 8,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "de-olhos-na-estaca",
+      "title": "De Olhos na Estaca",
+      "flavorText": "Toda vez que alguém pisca, a estaca do desvio avança um palmo em direção ao barranco. Os batedores precisam arrancá-la antes que a primeira carroça faça a curva.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Força + 1 Sanidade + 1 Resistência.",
+          "kind": "attributes",
+          "specific": {
+            "strength": 1,
+            "sanity": 1,
+            "endurance": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Compre 2 recompensas da zona.",
+        "steps": [
+          {
+            "type": "drawRewards",
+            "count": 2
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 7 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 7 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 7
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 14,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "o-sino-de-baixo",
+      "title": "O Sino de Baixo",
+      "flavorText": "Os pescadores penduraram um sino sob o assoalho para avisar da enchente. Agora que ele tocou, a cozinheira precisa de ajuda para levar o almoço ao telhado.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Carisma + 1 Força.",
+          "kind": "attributes",
+          "specific": {
+            "charisma": 1,
+            "strength": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Receba 1 Caldo de Casca Dourada.",
+        "steps": [
+          {
+            "type": "grantReward",
+            "cardId": "123-123-123.caldo-de-casca-dourada",
+            "copies": 1
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 3 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 3 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 3
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 9,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "telhado-de-pesca",
+      "title": "Telhado de Pesca",
+      "flavorText": "A correnteza arrancou a cobertura do mercado. Os pescadores estendem as redes entre as casas para apanhar a lona antes que ela tape a saída do canal.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Destreza + 1 Sabedoria.",
+          "kind": "attributes",
+          "specific": {
+            "dexterity": 1,
+            "wisdom": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Procure Lona Encerada no deck de recompensas da zona. Receba 1 cópia se encontrar. Embaralhe o deck mesmo se a busca falhar.",
+        "steps": [
+          {
+            "type": "searchReward",
+            "cardId": "123-123-123.lona-encerada"
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 3 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 3 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 3
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": null,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "a-arvore-na-fila",
+      "title": "A Árvore na Fila",
+      "flavorText": "Um carvalho arrancou a estaca de demolição e veio recorrer da multa. Os guardiões pedem ajuda para desembaraçar as raízes dos tornozelos de quem chegou primeiro.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Espírito + 1 Carisma.",
+          "kind": "attributes",
+          "specific": {
+            "spirit": 1,
+            "charisma": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Remova seus debuffs.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Remova seus debuffs.",
+              "activation": [
+                {
+                  "kind": "removeDebuffs",
+                  "target": "self"
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 4 de ouro.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 4 de ouro.",
+              "activation": [
+                {
+                  "kind": "loseGold",
+                  "amount": 4
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": null,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "o-avesso-da-marca",
+      "title": "O Avesso da Marca",
+      "flavorText": "Um guardião vira a tábua que servia de banco na praça. Sob a tinta fresca, os sulcos da madeira repetem a sequência que as árvores sussurram no bosque.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Inteligência + 1 Espírito.",
+          "kind": "attributes",
+          "specific": {
+            "intelligence": 1,
+            "spirit": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Receba 1 Madeira de Freixo.",
+        "steps": [
+          {
+            "type": "grantReward",
+            "cardId": "123-123-123.madeira-de-freixo",
+            "copies": 1
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 4 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 4 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 4
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 11,
+      "noEscape": false
+    }
+  ]
+}
