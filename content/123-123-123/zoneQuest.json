@@ -2507,5 +2507,418 @@
       }
     ],
     "status": "draft"
+  },
+  {
+    "id": "123-123-123.o-plano-do-aqueduto",
+    "title": "O Plano do Aqueduto",
+    "summary": "Sob as dunas há um aqueduto antigo, construído sem derrubar nada. Os escavadores querem o projeto original.",
+    "stages": [
+      {
+        "type": "randomEvent",
+        "text": "Desenterre a Ampulheta Enterrada na Duna.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "desert"
+        },
+        "eventCardId": "123-123-123.ampulheta-enterrada-na-duna"
+      },
+      {
+        "type": "randomEvent",
+        "text": "Siga as Pegadas de Amanhã até o aqueduto.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "desert"
+        },
+        "eventCardId": "123-123-123.pegadas-de-amanha"
+      },
+      {
+        "type": "randomEvent",
+        "text": "Desça ao Porão do Viaduto soterrado.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "desert"
+        },
+        "eventCardId": "123-123-123.o-porao-do-viaduto"
+      },
+      {
+        "type": "objectives",
+        "text": "Vença um combate no deserto contra quem guarda as ruínas.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "desert"
+        },
+        "randomEventSuccesses": 0,
+        "combatVictories": 1
+      },
+      {
+        "type": "interaction",
+        "text": "Entregue o plano aos escavadores do Deserto das Ruínas Soterradas.",
+        "location": {
+          "type": "zoneTitle",
+          "title": "Deserto das Ruínas Soterradas"
+        }
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.pergaminho-antigo",
+        "copies": 2
+      },
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.vidro-reforcado",
+        "copies": 1
+      },
+      {
+        "type": "drawRewards",
+        "count": 2
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.balde-na-fila",
+    "title": "Balde na Fila",
+    "summary": "Só há um balde para todas as escavações, e ele tem senha.",
+    "stages": [
+      {
+        "type": "randomEvent",
+        "text": "Espere A Vez do Balde.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "desert"
+        },
+        "eventCardId": "123-123-123.a-vez-do-balde"
+      },
+      {
+        "type": "interaction",
+        "text": "Devolva o balde aos escavadores do Deserto das Ruínas Soterradas.",
+        "location": {
+          "type": "zoneTitle",
+          "title": "Deserto das Ruínas Soterradas"
+        }
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.madeira-petrificada",
+        "copies": 1
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.a-embalagem-de-volta",
+    "title": "A Embalagem de Volta",
+    "summary": "A Forja exige as caixas do golem de volta antes de aceitar qualquer reclamação.",
+    "stages": [
+      {
+        "type": "randomEvent",
+        "text": "Cumpra o aviso Favor Devolver a Embalagem.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "industrial"
+        },
+        "eventCardId": "123-123-123.favor-devolver-a-embalagem"
+      },
+      {
+        "type": "randomEvent",
+        "text": "Acerte a Batida Fora do Ponto da linha de montagem.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "industrial"
+        },
+        "eventCardId": "123-123-123.batida-fora-do-ponto"
+      },
+      {
+        "type": "objectives",
+        "text": "Vença um combate na indústria contra as máquinas soltas.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "industrial"
+        },
+        "randomEventSuccesses": 0,
+        "combatVictories": 1
+      },
+      {
+        "type": "interaction",
+        "text": "Protocole a reclamação na Forja Arcana dos Golems.",
+        "location": {
+          "type": "zoneTitle",
+          "title": "Forja Arcana dos Golems"
+        }
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.pistao-de-ferro",
+        "copies": 1
+      },
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.tubo-de-latao",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.ferramentas-de-obsidiana",
+    "title": "Ferramentas de Obsidiana",
+    "summary": "Os fundidores precisam de obsidiana para forjar ferramentas que o golem não consiga entortar.",
+    "stages": [
+      {
+        "type": "randomEvent",
+        "text": "Colha da Fissura de Obsidiana Viva.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "volcanic"
+        },
+        "eventCardId": "123-123-123.fissura-de-obsidiana-viva"
+      },
+      {
+        "type": "interaction",
+        "text": "Leve a obsidiana aos fundidores do Campo de Lava de Obsidiana.",
+        "location": {
+          "type": "zoneTitle",
+          "title": "Campo de Lava de Obsidiana"
+        }
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.bloco-de-basalto",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.a-rota-das-bandeiras",
+    "title": "A Rota das Bandeiras",
+    "summary": "Os caravaneiros perderam a rota quando a obra arrancou as bandeiras da planície.",
+    "stages": [
+      {
+        "type": "randomEvent",
+        "text": "Acompanhe O Porta-Estandarte.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "grassland"
+        },
+        "eventCardId": "123-123-123.o-porta-estandarte"
+      },
+      {
+        "type": "randomEvent",
+        "text": "Alugue a Biruta de Aluguel para ler o vento.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "grassland"
+        },
+        "eventCardId": "123-123-123.biruta-de-aluguel"
+      },
+      {
+        "type": "randomEvent",
+        "text": "Marque Uma Luz de Cada Vez na Pradaria das Flores Estelares.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "grassland"
+        },
+        "eventCardId": "123-123-123.uma-luz-de-cada-vez"
+      },
+      {
+        "type": "objectives",
+        "text": "Vença um combate na campina para abrir a passagem.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "grassland"
+        },
+        "randomEventSuccesses": 0,
+        "combatVictories": 1
+      },
+      {
+        "type": "interaction",
+        "text": "Finque as bandeiras na Planície dos Ventos Livres.",
+        "location": {
+          "type": "zoneTitle",
+          "title": "Planície dos Ventos Livres"
+        }
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.tecido-astral",
+        "copies": 1
+      },
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.fio-de-seda",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 2
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.ameias-de-emergencia",
+    "title": "Ameias de Emergência",
+    "summary": "O que restou das ameias está preso por um fio, e o inimigo sabe.",
+    "stages": [
+      {
+        "type": "randomEvent",
+        "text": "Segure as Ameias por um Fio.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "fortified"
+        },
+        "eventCardId": "123-123-123.ameias-por-um-fio"
+      },
+      {
+        "type": "objectives",
+        "text": "Vença um combate nas muralhas antes que elas caiam.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "fortified"
+        },
+        "randomEventSuccesses": 0,
+        "combatVictories": 1
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.prego-de-ferro",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.o-dia-em-que-o-sol-chorou",
+    "title": "O Dia em que o Sol Chorou",
+    "summary": "Os devotos guardam os sinais do dia em que a obra chegou ao Templo. Alguém quer apagá-los.",
+    "stages": [
+      {
+        "type": "randomEvent",
+        "text": "Testemunhe O Sol Chora ao Meio-Dia.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "religious"
+        },
+        "eventCardId": "123-123-123.o-sol-chora-ao-meio-dia"
+      },
+      {
+        "type": "randomEvent",
+        "text": "Leia o Sinal Vermelho no Céu.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "religious"
+        },
+        "eventCardId": "123-123-123.sinal-vermelho-no-ceu"
+      },
+      {
+        "type": "randomEvent",
+        "text": "Suporte O Peso da Devoção.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "religious"
+        },
+        "eventCardId": "123-123-123.o-peso-da-devocao"
+      },
+      {
+        "type": "objectives",
+        "text": "Vença dois combates em zona religiosa.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "religious"
+        },
+        "randomEventSuccesses": 0,
+        "combatVictories": 2
+      },
+      {
+        "type": "interaction",
+        "text": "Registre os sinais no altar do Santuário da Lua Silenciosa.",
+        "location": {
+          "type": "zoneTitle",
+          "title": "Santuário da Lua Silenciosa"
+        }
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.lagrima-solar",
+        "copies": 1
+      },
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.po-arcano",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 2
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.o-farol-do-turno",
+    "title": "O Farol do Turno",
+    "summary": "O vigia do farol torto sumiu, e uma gaivota assumiu o turno.",
+    "stages": [
+      {
+        "type": "randomEvent",
+        "text": "Cubra O Turno da Gaivota.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "coastal"
+        },
+        "eventCardId": "123-123-123.o-turno-da-gaivota"
+      },
+      {
+        "type": "interaction",
+        "text": "Devolva o farol aos vigias das Falésias do Vento Salgado.",
+        "location": {
+          "type": "zoneTitle",
+          "title": "Falésias do Vento Salgado"
+        }
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.pedra-de-sal",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ],
+    "status": "draft"
   }
 ]
