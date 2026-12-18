@@ -253,4 +253,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 222 | Coleção 123-123-123 | [O Reino em Obras e distribuição econômica](222-colecao-123-123-123.md) | planejamento inicial concluído |
 | 223 | Coleção 123-123-123 | [Itens de conclusão do lote 01](223-colecao-123-123-123.md) | lote importado |
 | 224 | Coleção 123-123-123 | [Ferramentas do lote 02](224-colecao-123-123-123.md) | lote importado |
-| 225 | Coleção 123-123-123 | [Consumíveis do lote 03](225-colecao-123-123-123.md) | artes em revisão |
+| 225 | Coleção 123-123-123 | [Consumíveis do lote 03](225-colecao-123-123-123.md) | lote importado |

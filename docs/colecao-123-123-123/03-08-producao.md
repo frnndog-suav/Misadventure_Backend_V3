@@ -1,8 +1,8 @@
 # 03 a 08 · Produção e controle dos lotes
 
-**Lotes 01 e 02 concluídos. Lote 03 em revisão.** Planejar com o dossiê aprovado. Antes de importar, conferir IDs únicos, referências, efeito executável, texto, arte e correspondência com a economia. Guardar os IDs aceitos no [inventário](inventario.csv). Não contar cópias, etapas, inimigos impressos ou encantamentos como cartas.
+**Lotes 01 a 03 concluídos.** Planejar com o dossiê aprovado. Antes de importar, conferir IDs únicos, referências, efeito executável, texto, arte e correspondência com a economia. Guardar os IDs aceitos no [inventário](inventario.csv). Não contar cópias, etapas, inimigos impressos ou encantamentos como cartas.
 
-[Três fichas e seis fontes reservadas](03-lote-01.md) · [JSON](03-lote-01.json). Em 18/12/2026, 3/3 importadas em rascunho com artes aprovadas. IDs registrados no inventário e em recursos. [Lote 02 concluído](04-lote-02.md) · [JSON](04-lote-02.json). Em 18/12/2026, 8/8 ferramentas importadas em rascunho com artes aprovadas. [Lote 03](04-lote-03.md) · [JSON](04-lote-03.json). Fichas aprovadas. Aguardar aprovação das [oito artes](04-lote-03-previa.webp) antes do cadastro e da importação. Reservas L03 nas planilhas econômicas. Inventário após importação.
+[Três fichas e seis fontes reservadas](03-lote-01.md) · [JSON](03-lote-01.json). Em 18/12/2026, 3/3 importadas em rascunho com artes aprovadas. IDs registrados no inventário e em recursos. [Lote 02 concluído](04-lote-02.md) · [JSON](04-lote-02.json). Em 18/12/2026, 8/8 ferramentas importadas em rascunho com artes aprovadas. [Lote 03](04-lote-03.md) · [JSON](04-lote-03.json). Em 18/12/2026, 8/8 consumíveis importados em rascunho com [artes aprovadas](04-lote-03-previa.webp). Inventário atualizado. Distribuição proposta. Próxima etapa sob autorização, classificar eventos antes do lote 04.
 
 | Lote | Escopo proposto | Novas |
 |---|---|---:|

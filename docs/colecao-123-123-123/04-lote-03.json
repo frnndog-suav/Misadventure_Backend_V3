@@ -6,7 +6,7 @@
     {
       "type": "item",
       "slug": "broa-de-quilometro",
-      "artAssetId": null,
+      "artAssetId": "e16198335a801b8894527930244909abba74f7c74f401a68e47e072f3197d3d8.webp",
       "name": "Broa de Quilômetro",
       "flavorText": "Cada fatia devia durar uma légua. O moinho já fica na terceira.",
       "itemCategory": "consumable",
@@ -48,7 +48,7 @@
     {
       "type": "item",
       "slug": "curativo-de-casca-viva",
-      "artAssetId": null,
+      "artAssetId": "4594360bcf72087fcff09c598cec8c24b3e9c2df46fe7a792ff66b3b4c32cf5a.webp",
       "name": "Curativo de Casca Viva",
       "flavorText": "Os guardiões pedem que devolvam a casca assim que ela criar raízes.",
       "itemCategory": "consumable",
@@ -90,7 +90,7 @@
     {
       "type": "item",
       "slug": "rapadura-de-escora",
-      "artAssetId": null,
+      "artAssetId": "932ebcc8268e82aacbee0de9497ef365605fee1dc1c33798198f61422c1136bd.webp",
       "name": "Rapadura de Escora",
       "flavorText": "Aguenta o peso de uma galeria. Para partir, use os molares.",
       "itemCategory": "consumable",
@@ -132,7 +132,7 @@
     {
       "type": "item",
       "slug": "sabao-de-mare-negra",
-      "artAssetId": null,
+      "artAssetId": "43c6e30a8f20e50170783f2a592b1c3095f706638c82a63e118d353f8f30192c.webp",
       "name": "Sabão de Maré Negra",
       "flavorText": "Tira piche, mau-olhado e, com duas lavagens, o cheiro do brejo.",
       "itemCategory": "consumable",
@@ -178,7 +178,7 @@
     {
       "type": "item",
       "slug": "cera-de-portao",
-      "artAssetId": null,
+      "artAssetId": "c78381137ee6fd442920bd214802aef5f5d2d1f9a969eab6f80619497b62fb54.webp",
       "name": "Cera de Portão",
       "flavorText": "O fiscal garantiu que nada atravessava. Ainda está do lado de fora.",
       "itemCategory": "consumable",
@@ -225,7 +225,7 @@
     {
       "type": "item",
       "slug": "pimenta-de-estopim",
-      "artAssetId": null,
+      "artAssetId": "eed529a1fec6c91085719108ffcbf653a5b8e108a280e7c018d9e0ca3383ade6.webp",
       "name": "Pimenta de Estopim",
       "flavorText": "O primeiro espirro abriu a praça. O segundo interditou a rua de trás.",
       "itemCategory": "consumable",
@@ -272,7 +272,7 @@
     {
       "type": "item",
       "slug": "facho-de-cerracao",
-      "artAssetId": null,
+      "artAssetId": "1499f5f7adfe5075a5a94a815915d503337228150126370ca1299f9f395cf106.webp",
       "name": "Facho de Cerração",
       "flavorText": "Os vigias acendem a ponta verde para entrar no porto. A laranja é para sair depressa.",
       "itemCategory": "consumable",
@@ -314,7 +314,7 @@
     {
       "type": "item",
       "slug": "petala-de-rumo",
-      "artAssetId": null,
+      "artAssetId": "6e8681c8b38c9acac4b03fdba140f1d51066c9dc894f9a335e4319f0e3b62a8b.webp",
       "name": "Pétala de Rumo",
       "flavorText": "A flor se vira para a estrada que ainda vai existir amanhã.",
       "itemCategory": "consumable",
