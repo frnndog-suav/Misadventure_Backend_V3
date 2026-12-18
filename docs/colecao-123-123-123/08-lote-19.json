@@ -1,0 +1,319 @@
+{
+  "formatVersion": 1,
+  "mode": "cards",
+  "collectionId": "123-123-123",
+  "cards": [
+    {
+      "type": "mount",
+      "slug": "burro-de-andaime",
+      "name": "Burro de Andaime",
+      "flavorText": "Carrega três vigas e o mestre de obras, desde que ninguém diga \"mais rápido\".",
+      "rarity": "uncommon",
+      "mountTypes": [
+        "beast"
+      ],
+      "creature": "Burro de carga",
+      "effects": [
+        {
+          "text": "+2 de Celeridade e +1 de Defesa enquanto montada.",
+          "trigger": null,
+          "cost": [],
+          "activation": [
+            {
+              "kind": "modifierFlat",
+              "changes": [
+                {
+                  "modifier": "celerity",
+                  "amount": 2
+                },
+                {
+                  "modifier": "defense",
+                  "amount": 1
+                }
+              ]
+            }
+          ],
+          "duration": {
+            "kind": "whileSourceActive"
+          },
+          "mark": "buff"
+        }
+      ],
+      "abilities": []
+    },
+    {
+      "type": "mount",
+      "slug": "cabra-de-cone",
+      "name": "Cabra de Cone",
+      "flavorText": "Comeu um cone de sinalização e agora só sobe por onde está interditado.",
+      "rarity": "common",
+      "mountTypes": [
+        "beast"
+      ],
+      "creature": "Cabra montesa",
+      "effects": [
+        {
+          "text": "+2 de Esquiva e +1 de Precisão enquanto montada.",
+          "trigger": null,
+          "cost": [],
+          "activation": [
+            {
+              "kind": "modifierFlat",
+              "changes": [
+                {
+                  "modifier": "evasion",
+                  "amount": 2
+                },
+                {
+                  "modifier": "accuracy",
+                  "amount": 1
+                }
+              ]
+            }
+          ],
+          "duration": {
+            "kind": "whileSourceActive"
+          },
+          "mark": "buff"
+        }
+      ],
+      "abilities": []
+    },
+    {
+      "type": "mount",
+      "slug": "lagarto-de-duna-lenta",
+      "name": "Lagarto de Duna Lenta",
+      "flavorText": "Não tem pressa, mas nunca afunda na areia.",
+      "rarity": "uncommon",
+      "mountTypes": [
+        "beast"
+      ],
+      "creature": "Lagarto do deserto",
+      "effects": [
+        {
+          "text": "+2 de Esquiva e +1 de Celeridade enquanto montada.",
+          "trigger": null,
+          "cost": [],
+          "activation": [
+            {
+              "kind": "modifierFlat",
+              "changes": [
+                {
+                  "modifier": "evasion",
+                  "amount": 2
+                },
+                {
+                  "modifier": "celerity",
+                  "amount": 1
+                }
+              ]
+            }
+          ],
+          "duration": {
+            "kind": "whileSourceActive"
+          },
+          "mark": "buff"
+        }
+      ],
+      "abilities": []
+    },
+    {
+      "type": "mount",
+      "slug": "javali-de-escavacao",
+      "name": "Javali de Escavação",
+      "flavorText": "Os escavadores o alugam para abrir valas. Os ladrões aprenderam a não ficar no caminho.",
+      "rarity": "rare",
+      "mountTypes": [
+        "beast"
+      ],
+      "creature": "Javali blindado",
+      "effects": [
+        {
+          "text": "+4 de Ataque e +1 de Perfuração enquanto montada.",
+          "trigger": null,
+          "cost": [],
+          "activation": [
+            {
+              "kind": "modifierFlat",
+              "changes": [
+                {
+                  "modifier": "attack",
+                  "amount": 4
+                },
+                {
+                  "modifier": "piercing",
+                  "amount": 1
+                }
+              ]
+            }
+          ],
+          "duration": {
+            "kind": "whileSourceActive"
+          },
+          "mark": "buff"
+        }
+      ],
+      "abilities": []
+    },
+    {
+      "type": "mount",
+      "slug": "tartaruga-de-muralha",
+      "name": "Tartaruga de Muralha",
+      "flavorText": "Os fiscais tentaram tombá-la como patrimônio. Ela recusou.",
+      "rarity": "rare",
+      "mountTypes": [
+        "beast"
+      ],
+      "creature": "Tartaruga gigante",
+      "effects": [
+        {
+          "text": "+3 de Defesa e +2 de Reflexão enquanto montada.",
+          "trigger": null,
+          "cost": [],
+          "activation": [
+            {
+              "kind": "modifierFlat",
+              "changes": [
+                {
+                  "modifier": "defense",
+                  "amount": 3
+                },
+                {
+                  "modifier": "reflection",
+                  "amount": 2
+                }
+              ]
+            }
+          ],
+          "duration": {
+            "kind": "whileSourceActive"
+          },
+          "mark": "buff"
+        }
+      ],
+      "abilities": []
+    },
+    {
+      "type": "mount",
+      "slug": "grifo-de-vigia",
+      "name": "Grifo de Vigia",
+      "flavorText": "Do alto do Pico, ele viu o golem nascer. Ainda não perdoou.",
+      "rarity": "epic",
+      "mountTypes": [
+        "beast"
+      ],
+      "creature": "Grifo",
+      "effects": [
+        {
+          "text": "+4 de Ataque, +3 de Precisão e +2 de Celeridade enquanto montada.",
+          "trigger": null,
+          "cost": [],
+          "activation": [
+            {
+              "kind": "modifierFlat",
+              "changes": [
+                {
+                  "modifier": "attack",
+                  "amount": 4
+                },
+                {
+                  "modifier": "accuracy",
+                  "amount": 3
+                },
+                {
+                  "modifier": "celerity",
+                  "amount": 2
+                }
+              ]
+            }
+          ],
+          "duration": {
+            "kind": "whileSourceActive"
+          },
+          "mark": "buff"
+        }
+      ],
+      "abilities": []
+    },
+    {
+      "type": "mount",
+      "slug": "flamingo-de-boia",
+      "name": "Flamingo de Boia",
+      "flavorText": "Flutua em terra firme desde que alguém continue acreditando.",
+      "rarity": "uncommon",
+      "mountTypes": [
+        "construct"
+      ],
+      "creature": "Boia de flamingo encantada",
+      "effects": [
+        {
+          "text": "+2 de Esquiva e +1 de Reflexão enquanto montada.",
+          "trigger": null,
+          "cost": [],
+          "activation": [
+            {
+              "kind": "modifierFlat",
+              "changes": [
+                {
+                  "modifier": "evasion",
+                  "amount": 2
+                },
+                {
+                  "modifier": "reflection",
+                  "amount": 1
+                }
+              ]
+            }
+          ],
+          "duration": {
+            "kind": "whileSourceActive"
+          },
+          "mark": "buff"
+        }
+      ],
+      "abilities": []
+    },
+    {
+      "type": "mount",
+      "slug": "golem-de-sela-revogado",
+      "name": "Golem de Sela Revogado",
+      "flavorText": "A ordem foi revogada. A régua de agrimensor agora só mede o caminho de casa.",
+      "rarity": "legendary",
+      "mountTypes": [
+        "construct"
+      ],
+      "creature": "Golem de obra aposentado",
+      "effects": [
+        {
+          "text": "+5 de Defesa, +4 de Ataque e +3 de Celeridade enquanto montada.",
+          "trigger": null,
+          "cost": [],
+          "activation": [
+            {
+              "kind": "modifierFlat",
+              "changes": [
+                {
+                  "modifier": "defense",
+                  "amount": 5
+                },
+                {
+                  "modifier": "attack",
+                  "amount": 4
+                },
+                {
+                  "modifier": "celerity",
+                  "amount": 3
+                }
+              ]
+            }
+          ],
+          "duration": {
+            "kind": "whileSourceActive"
+          },
+          "mark": "buff"
+        }
+      ],
+      "abilities": []
+    }
+  ]
+}
