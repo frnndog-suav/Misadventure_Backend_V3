@@ -445,3 +445,17 @@ ID;Nome;Tipo;Estado inicial;artAssetId presente;Lote;Arte revisada;Publicação;
 123-123-123.pimenta-de-estopim;Pimenta de Estopim;item;draft;sim;03;sim;pendente;Vincular mercado e deck
 123-123-123.facho-de-cerracao;Facho de Cerração;item;draft;sim;03;sim;pendente;Vincular mercado e deck
 123-123-123.petala-de-rumo;Pétala de Rumo;item;draft;sim;03;sim;pendente;Vincular mercado e deck
+123-123-123.a-manga-interditada;A Manga Interditada;randomEvent;draft;não;04;não;pendente;Arte pelo autor e vínculo ao deck
+123-123-123.diaria-de-cavalete;Diária de Cavalete;randomEvent;draft;não;04;não;pendente;Arte pelo autor e vínculo ao deck
+123-123-123.o-lacre-por-dentro;O Lacre por Dentro;randomEvent;draft;não;04;não;pendente;Arte pelo autor e vínculo ao deck
+123-123-123.a-sombra-da-segunda-via;A Sombra da Segunda Via;randomEvent;draft;não;04;não;pendente;Arte pelo autor e vínculo ao deck
+123-123-123.achados-da-bigorna;Achados da Bigorna;randomEvent;draft;não;04;não;pendente;Arte pelo autor e vínculo ao deck
+123-123-123.ensaio-de-carga;Ensaio de Carga;randomEvent;draft;não;04;não;pendente;Arte pelo autor e vínculo ao deck
+123-123-123.o-primeiro-destroco;O Primeiro Destroço;randomEvent;draft;não;04;não;pendente;Arte pelo autor e vínculo ao deck
+123-123-123.o-canal-de-pe;O Canal de Pé;randomEvent;draft;não;04;não;pendente;Arte pelo autor e vínculo ao deck
+123-123-123.a-volta-do-atalho;A Volta do Atalho;randomEvent;draft;não;04;não;pendente;Arte pelo autor e vínculo ao deck
+123-123-123.de-olhos-na-estaca;De Olhos na Estaca;randomEvent;draft;não;04;não;pendente;Arte pelo autor e vínculo ao deck
+123-123-123.o-sino-de-baixo;O Sino de Baixo;randomEvent;draft;não;04;não;pendente;Arte pelo autor e vínculo ao deck
+123-123-123.telhado-de-pesca;Telhado de Pesca;randomEvent;draft;não;04;não;pendente;Arte pelo autor e vínculo ao deck
+123-123-123.a-arvore-na-fila;A Árvore na Fila;randomEvent;draft;não;04;não;pendente;Arte pelo autor e vínculo ao deck
+123-123-123.o-avesso-da-marca;O Avesso da Marca;randomEvent;draft;não;04;não;pendente;Arte pelo autor e vínculo ao deck

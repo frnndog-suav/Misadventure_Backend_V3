@@ -143,3 +143,17 @@ ID;Título;Tipo;Inimigos;Passos positivos ou slugs;Tipo de zona planejado;Dificu
 123-123-123.vesperas-de-ouro;Vésperas de Ouro;combatEvent;Sacerdote do Poente;effect;religious;;;;;Afinidade principal
 123-123-123.veu-da-cascata;Véu da Cascata;combatEvent;Noiva de Espuma;drawRewards|effect;fluvial;;;;;Afinidade principal
 123-123-123.voto-quebrado;Voto Quebrado;combatEvent;Cavaleiro do Bracelete;effect;fortified;;;;;Afinidade principal
+123-123-123.a-manga-interditada;A Manga Interditada;randomEvent;;abotoadura-de-safira;urban;;;;;L04 | arte pelo autor | deck pendente
+123-123-123.diaria-de-cavalete;Diária de Cavalete;randomEvent;;effect;urban;;;;;L04 | arte pelo autor | deck pendente
+123-123-123.o-lacre-por-dentro;O Lacre por Dentro;randomEvent;;searchReward;urban;;;;;L04 | arte pelo autor | deck pendente
+123-123-123.a-sombra-da-segunda-via;A Sombra da Segunda Via;randomEvent;;drawRewards;urban;;;;;L04 | arte pelo autor | deck pendente
+123-123-123.achados-da-bigorna;Achados da Bigorna;randomEvent;;fecho-de-ouro;urban;;;;;L04 | arte pelo autor | deck pendente
+123-123-123.ensaio-de-carga;Ensaio de Carga;randomEvent;;drawRewards;urban;;;;;L04 | arte pelo autor | deck pendente
+123-123-123.o-primeiro-destroco;O Primeiro Destroço;randomEvent;;drawRewards;urban;;;;;L04 | arte pelo autor | deck pendente
+123-123-123.o-canal-de-pe;O Canal de Pé;randomEvent;;effect;urban;;;;;L04 | arte pelo autor | deck pendente
+123-123-123.a-volta-do-atalho;A Volta do Atalho;randomEvent;;effect;inhabited;;;;;L04 | arte pelo autor | deck pendente
+123-123-123.de-olhos-na-estaca;De Olhos na Estaca;randomEvent;;drawRewards;inhabited;;;;;L04 | arte pelo autor | deck pendente
+123-123-123.o-sino-de-baixo;O Sino de Baixo;randomEvent;;caldo-de-casca-dourada;inhabited;;;;;L04 | arte pelo autor | deck pendente
+123-123-123.telhado-de-pesca;Telhado de Pesca;randomEvent;;searchReward;inhabited;;;;;L04 | arte pelo autor | deck pendente
+123-123-123.a-arvore-na-fila;A Árvore na Fila;randomEvent;;effect;inhabited;;;;;L04 | arte pelo autor | deck pendente
+123-123-123.o-avesso-da-marca;O Avesso da Marca;randomEvent;;madeira-de-freixo;inhabited;;;;;L04 | arte pelo autor | deck pendente

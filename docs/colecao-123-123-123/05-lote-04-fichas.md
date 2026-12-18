@@ -1,6 +1,6 @@
 # 05 · Lote 04 · O Reino em Obras
 
-14 eventos aleatórios sugeridos em 18/12/2026, oito urbanos e seis habitados. [Plano aprovado](05-lote-04.md) · [Dossiê](01-dossie.md) · [Atlas](01-atlas.md). Cada marco inspira duas cenas para o deck compartilhado. Pistas opcionais. Fichas em revisão, sem importação. Os prompts ficam reservados para a etapa visual.
+14 eventos aleatórios sugeridos em 18/12/2026, oito urbanos e seis habitados. [Plano aprovado](05-lote-04.md) · [Dossiê](01-dossie.md) · [Atlas](01-atlas.md). Cada marco inspira duas cenas para o deck compartilhado. Pistas opcionais. Fichas aprovadas e 14 rascunhos importados sem arte. O autor cuidará das artes. Prompts para referência.
 
 ---
 

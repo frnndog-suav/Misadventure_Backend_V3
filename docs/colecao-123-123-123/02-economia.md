@@ -61,3 +61,7 @@ Para exploração, Facho facilita a fuga antes do primeiro pagamento e Pétala t
 Oito vínculos propostos, uma unidade por compra. Estoques de Arcana 17→18, Campos 13→15, Porto 16→18, Valoria 22→23 e Vila 14→16. Distribuição por afinidade e acesso. Conferir a diretriz de poções e munição na etapa 09. Nenhuma das oito tem essas etiquetas.
 
 Consumíveis em rewardDecks antes e depois, rural 1→4, forest 4→6, underground 2→4, swamp 3→5, fortified 1→4, urban 2→4, coastal 3→6 e grassland 2→5. São 20 cópias novas, 648 recompensas (oito acima da referência flexível) e sete eventos separados. Na etapa 10, reavaliar sobretudo forest (44) e inhabited (50), preservando os alvos de coleta.
+
+## Lote 04 · 18/12/2026
+
+[14 rascunhos sem arte](05-lote-04-fichas.md). A Manga Interditada entrega Abotoadura de Safira ×1 e Achados da Bigorna entrega Fecho de Ouro ×1. Ambos propostos em urban. Restam 24 materiais com “criar evento”. Nove cópias de eventos propostas e 648 de recompensas. Caldo de Casca Dourada e Madeira de Freixo também recebem fontes fixas. As buscas de Lacre de Lance Único e Lona Encerada dependem do estoque. Confirmar acesso na etapa 10.

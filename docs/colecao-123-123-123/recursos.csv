@@ -1,5 +1,5 @@
 ID;Nome;Categoria;Raridade;Preço estoque;Ferramenta;Coletável por;Equipamentos que consomem e quantidade por receita;Eventos fixos;Missões fixas;Prioridade;Regiões;Mercado;Outras fontes;Revisão
-123-123-123.abotoadura-de-safira;Abotoadura de Safira;material;rare;;;detector;Smoking de Pinguim Aristocrata ×1;;;sem fonte fixa;urban;;Reservar grantReward no lote regional;proposta de coleta L02
+123-123-123.abotoadura-de-safira;Abotoadura de Safira;material;rare;;;detector;Smoking de Pinguim Aristocrata ×1;A Manga Interditada;;;urban;;;proposta de coleta L02
 123-123-123.agua-de-vau-ao-contrario;Água de Vau ao Contrário;consumable;uncommon;13;;;;;;;fluvial|lacustrine;Porto de Maré-Alta;;proposta
 123-123-123.algodao-macio;Algodão Macio;material;common;4;;pente;Pantufas de Coelho Assassino ×1;Colheita de Algodão Tardio;;;rural|swamp;Campos Dourados de Trigo;;proposta de coleta L02
 123-123-123.ampola-de-ceu-raso;Ampola de Céu Raso;consumable;uncommon;12;;;;;;;grassland|rural;Arcana, a Torre dos Magos;;proposta
@@ -16,7 +16,7 @@ ID;Nome;Categoria;Raridade;Preço estoque;Ferramenta;Coletável por;Equipamentos
 123-123-123.caderno-de-afinacao-da-serra;Caderno de Afinação da Serra;document;rare;;;;;;;;mountainous;;;proposta
 123-123-123.cafe-do-quarto-turno;Café do Quarto Turno;consumable;common;8;;;;;;;industrial|volcanic;Valoria, a Capital Real;;proposta
 123-123-123.caixa-de-papelao-astral;Caixa de Papelão Astral;material;epic;;;;Elmo de Licitação Fechada ×1|Espada de Papelão do Herói Imaginário ×1;;;sem fonte fixa;industrial;;Reservar grantReward no lote regional;proposta
-123-123-123.caldo-de-casca-dourada;Caldo de Casca Dourada;consumable;common;6;;;;;;;inhabited|desert;Campos Dourados de Trigo;;proposta
+123-123-123.caldo-de-casca-dourada;Caldo de Casca Dourada;consumable;common;6;;;;O Sino de Baixo;;;inhabited|desert;Campos Dourados de Trigo;;proposta
 123-123-123.camarao-fresco;Camarão Fresco;material;common;4;;rede;Aquário Portátil de Polvo Conselheiro ×1;Banco de Camarões na Maré Baixa;;;coastal|fluvial;Porto de Maré-Alta;;proposta de coleta L02
 123-123-123.carvao-mineral;Carvão Mineral;material;common;4;;picareta;Marreta de Guerra da Forja ×1;Gêiser de Vapor Sulfuroso|Veio de Ferro Exposto;;;mountainous|underground;Campos Dourados de Trigo;;proposta de coleta L02
 123-123-123.cha-do-reflexo-torto;Chá do Reflexo Torto;consumable;uncommon;11;;;;;;;lacustrine|fluvial;Arcana, a Torre dos Magos;;proposta
@@ -33,7 +33,7 @@ ID;Nome;Categoria;Raridade;Preço estoque;Ferramenta;Coletável por;Equipamentos
 123-123-123.ectoplasma;Ectoplasma;material;rare;;;;Capuz do Último Eco ×1|Coturnos do Passo Espectral ×1|Manto da Última Reverência ×2;Fogo-Fátuo do Brejo;O Canto da Bruxa do Mangue;;lacustrine;;;proposta
 123-123-123.escama-draconica;Escama Dracônica;material;epic;;;;Baluarte Dracônico de Basalto ×1|Couraça de Escamas de Dragão ×2;;;sem fonte fixa;volcanic;;Reservar grantReward no lote regional;proposta
 123-123-123.essencia-sombria;Essência Sombria;material;rare;;;;Coroa de Ossos do Abismo ×1|Grimório Acorrentado do Vazio ×1|Máscara Funerária de Obsidiana ×1;Ossário do Arauto Esquecido;A Coroa do Ossário;;underground;;;proposta
-123-123-123.fecho-de-ouro;Fecho de Ouro;material;rare;;;detector;Capa Invisível (Só o Fecho Aparece) ×1|Sinetes do Voto Partido ×1;;;sem fonte fixa;urban;;Reservar grantReward no lote regional;proposta de coleta L02
+123-123-123.fecho-de-ouro;Fecho de Ouro;material;rare;;;detector;Capa Invisível (Só o Fecho Aparece) ×1|Sinetes do Voto Partido ×1;Achados da Bigorna;;;urban;;;proposta de coleta L02
 123-123-123.fio-de-eter;Fio de Éter;material;epic;;;;Capa Invisível (Só o Fecho Aparece) ×2|Véu da Lua Minguante ×1;;;sem fonte fixa;industrial;;Reservar grantReward no lote regional;proposta
 123-123-123.fio-de-prata;Fio de Prata;material;uncommon;12;;peneira;Agulha da Árvore-Mãe ×1|Alaúde de Cordas Prateadas ×1|Broche de Luz Perdida ×1|Manto de Vidro Fiado ×1;Cascata do Véu Prateado;;;fluvial|lacustrine;Arcana, a Torre dos Magos;;proposta de coleta L02
 123-123-123.fio-de-seda;Fio de Seda;material;uncommon;12;;pente;Perneiras das Sombras Silenciosas ×1|Véu da Lua Minguante ×1;;;sem fonte fixa;grassland|rural;Arcana, a Torre dos Magos;;proposta de coleta L02
@@ -58,7 +58,7 @@ ID;Nome;Categoria;Raridade;Preço estoque;Ferramenta;Coletável por;Equipamentos
 123-123-123.lingote-de-ouro;Lingote de Ouro;material;rare;;;escova;Diadema do Sol Poente ×2;;;sem fonte fixa;underground;;Reservar grantReward no lote regional;proposta de coleta L02
 123-123-123.lingote-de-prata;Lingote de Prata;material;uncommon;12;;ima;Égide Espelhada de Cristal ×1|Sinetes do Voto Partido ×1;Relicário do Sol Poente;;;underground|mountainous;Arcana, a Torre dos Magos;;proposta de coleta L02
 123-123-123.lona-encerada;Lona Encerada;material;common;4;;descosturador;Botins da Maré Vazada ×1|Cortina de Banheiro do Arquimago ×1;Naufrágio da Lona Salgada;;;inhabited|desert;Porto de Maré-Alta;;proposta de coleta L02
-123-123-123.madeira-de-freixo;Madeira de Freixo;material;common;4;;serrote;Carimbo de Indeferir Milagres ×1|Foice do Trigo Dormente ×1|Lança de Freixo de Milícia ×1;Tronco Oco de Teixo;;;forest|swamp;Vila do Carvalho Dourado;;proposta de coleta L02
+123-123-123.madeira-de-freixo;Madeira de Freixo;material;common;4;;serrote;Carimbo de Indeferir Milagres ×1|Foice do Trigo Dormente ×1|Lança de Freixo de Milícia ×1;Tronco Oco de Teixo|O Avesso da Marca;;;forest|swamp;Vila do Carvalho Dourado;;proposta de coleta L02
 123-123-123.madeira-de-teixo;Madeira de Teixo;material;uncommon;12;;serrote;Arco Longo de Teixo ×1;Tronco Oco de Teixo;Segredos do Bosque de Teixo;;forest|swamp;Vila do Carvalho Dourado;;proposta de coleta L02
 123-123-123.madeira-nobre;Madeira Nobre;material;uncommon;12;;;Alaúde de Cordas Prateadas ×1;;;sem fonte fixa;forest|swamp;Vila do Carvalho Dourado;;proposta
 123-123-123.madeira-petrificada;Madeira Petrificada;material;rare;;;;Cajado Retorcido de Raiz-Morta ×1;;;sem fonte fixa;desert;;Reservar grantReward no lote regional;proposta

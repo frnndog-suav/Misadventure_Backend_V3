@@ -1,5 +1,5 @@
 ID;Material;Região;Pico de consumo por tentativa;Maior custo até máximo sem falha (uma peça);Total até máximo sem falha (uma de cada);Cópias nos decks;Fonte renovável prevista;Cópias por sucesso sugeridas;Estado
-123-123-123.abotoadura-de-safira;Abotoadura de Safira;urban;1;10;10;1;Novo evento em urban;1;criar evento
+123-123-123.abotoadura-de-safira;Abotoadura de Safira;urban;1;10;10;1;A Manga Interditada;1;vincular evento
 123-123-123.algodao-macio;Algodão Macio;rural;1;9;9;5;Campos Dourados de Trigo;;planejar estoque
 123-123-123.argola-de-plastico;Argola de Plástico;lacustrine;1;6;11;5;Valoria, a Capital Real;;planejar estoque
 123-123-123.aro-enferrujado;Aro Enferrujado;fluvial;1;5;5;5;Porto de Maré-Alta;;planejar estoque
@@ -22,7 +22,7 @@ ID;Material;Região;Pico de consumo por tentativa;Maior custo até máximo sem f
 123-123-123.ectoplasma;Ectoplasma;lacustrine;2;20;37;2;Fogo-Fátuo do Brejo;1;vincular evento
 123-123-123.escama-draconica;Escama Dracônica;volcanic;2;20;30;2;Novo evento em volcanic;2;criar evento
 123-123-123.essencia-sombria;Essência Sombria;underground;1;10;30;1;Ossário do Arauto Esquecido;1;vincular evento
-123-123-123.fecho-de-ouro;Fecho de Ouro;urban;1;10;15;1;Novo evento em urban;1;criar evento
+123-123-123.fecho-de-ouro;Fecho de Ouro;urban;1;10;15;1;Achados da Bigorna;1;vincular evento
 123-123-123.fio-de-eter;Fio de Éter;industrial;2;20;29;2;Novo evento em industrial;2;criar evento
 123-123-123.fio-de-prata;Fio de Prata;fluvial;1;9;32;3;Arcana, a Torre dos Magos;;planejar estoque
 123-123-123.fio-de-seda;Fio de Seda;grassland;1;10;19;3;Arcana, a Torre dos Magos;;planejar estoque
