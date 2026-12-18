@@ -1934,5 +1934,295 @@
       }
     ],
     "status": "draft"
+  },
+  {
+    "id": "123-123-123.o-ultimo-pescador-da-enseada",
+    "title": "O Último Pescador da Enseada",
+    "summary": "O último pescador da enseada não volta desde a maré súbita. Encontre-o e traga o almoço da vila.",
+    "stages": [
+      {
+        "type": "randomEvent",
+        "text": "Colha o Banco de Camarões na Maré Baixa.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "coastal"
+        },
+        "eventCardId": "123-123-123.banco-de-camaroes-na-mare-baixa"
+      },
+      {
+        "type": "randomEvent",
+        "text": "Sobreviva à Maré Súbita nas Falésias do Vento Salgado.",
+        "location": {
+          "type": "zoneTitle",
+          "title": "Falésias do Vento Salgado"
+        },
+        "eventCardId": "123-123-123.mare-subita-nas-falesias"
+      },
+      {
+        "type": "objectives",
+        "text": "Vença um combate na costa para trazer o pescador de volta.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "coastal"
+        },
+        "randomEventSuccesses": 0,
+        "combatVictories": 1
+      },
+      {
+        "type": "interaction",
+        "text": "Devolva o pescador à Enseada dos Naufrágios.",
+        "location": {
+          "type": "zoneTitle",
+          "title": "Enseada dos Naufrágios"
+        }
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.camarao-fresco",
+        "copies": 2
+      },
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.pedra-de-sal",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 2
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.lona-de-naufragio",
+    "title": "Lona de Naufrágio",
+    "summary": "Os barqueiros precisam de lona para cobrir as barcaças antes da chuva.",
+    "stages": [
+      {
+        "type": "randomEvent",
+        "text": "Recupere a lona no Naufrágio da Lona Salgada.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "coastal"
+        },
+        "eventCardId": "123-123-123.naufragio-da-lona-salgada"
+      },
+      {
+        "type": "randomEvent",
+        "text": "Desate O Nó do Afogado que prende a carga.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "coastal"
+        },
+        "eventCardId": "123-123-123.o-no-do-afogado"
+      },
+      {
+        "type": "interaction",
+        "text": "Estenda a lona nos cascos da Enseada dos Naufrágios.",
+        "location": {
+          "type": "zoneTitle",
+          "title": "Enseada dos Naufrágios"
+        }
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.tecido-impermeavel",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.a-ponte-pela-metade",
+    "title": "A Ponte pela Metade",
+    "summary": "A ponte de Vau-Fundo foi construída só até o meio. A outra metade apareceu no mar.",
+    "stages": [
+      {
+        "type": "randomEvent",
+        "text": "Examine A Bainha da Ponte.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "fluvial"
+        },
+        "eventCardId": "123-123-123.a-bainha-da-ponte"
+      },
+      {
+        "type": "randomEvent",
+        "text": "Arranque A Última Estaca do traçado errado.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "fluvial"
+        },
+        "eventCardId": "123-123-123.a-ultima-estaca"
+      },
+      {
+        "type": "randomEvent",
+        "text": "Compare com A Quilha da Ponte que chegou à costa.",
+        "location": {
+          "type": "zoneTitle",
+          "title": "Falésias do Vento Salgado"
+        },
+        "eventCardId": "123-123-123.a-quilha-da-ponte"
+      },
+      {
+        "type": "interaction",
+        "text": "Leve o relatório aos Barqueiros de Maré-Alta.",
+        "location": {
+          "type": "zoneTitle",
+          "title": "Porto de Maré-Alta"
+        }
+      },
+      {
+        "type": "interaction",
+        "text": "Marque a correção no Rio Prateado de Vau-Fundo.",
+        "location": {
+          "type": "zoneTitle",
+          "title": "Rio Prateado de Vau-Fundo"
+        }
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.fio-de-prata",
+        "copies": 2
+      },
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.aro-enferrujado",
+        "copies": 1
+      },
+      {
+        "type": "drawRewards",
+        "count": 2
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.balsa-de-emergencia",
+    "title": "Balsa de Emergência",
+    "summary": "Sem ponte, só uma balsa podre cruza o rio, e algo morde o casco.",
+    "stages": [
+      {
+        "type": "randomEvent",
+        "text": "Embarque na Balsa de Tábuas Podres.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "fluvial"
+        },
+        "eventCardId": "123-123-123.balsa-de-tabuas-podres"
+      },
+      {
+        "type": "objectives",
+        "text": "Vença um combate no rio durante a travessia.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "fluvial"
+        },
+        "randomEventSuccesses": 0,
+        "combatVictories": 1
+      },
+      {
+        "type": "interaction",
+        "text": "Atraque no Rio Prateado de Vau-Fundo.",
+        "location": {
+          "type": "zoneTitle",
+          "title": "Rio Prateado de Vau-Fundo"
+        }
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.fio-de-prata",
+        "copies": 1
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.o-reflexo-da-capital",
+    "title": "O Reflexo da Capital",
+    "summary": "O lago mostra Valoria demolida. Os oráculos querem saber se é aviso ou ameaça.",
+    "stages": [
+      {
+        "type": "randomEvent",
+        "text": "Encare o Espelho d'Água Hipnótico.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "lacustrine"
+        },
+        "eventCardId": "123-123-123.espelho-dagua-hipnotico"
+      },
+      {
+        "type": "interaction",
+        "text": "Conte aos oráculos o que viu no Lago do Espelho Sombrio.",
+        "location": {
+          "type": "zoneTitle",
+          "title": "Lago do Espelho Sombrio"
+        }
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.ectoplasma",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.flamingo-a-deriva",
+    "title": "Flamingo à Deriva",
+    "summary": "A boia de flamingo da Lagoa fugiu de novo e leva um sapo como passageiro.",
+    "stages": [
+      {
+        "type": "randomEvent",
+        "text": "Alcance a Boia de Flamingo à Deriva.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "lacustrine"
+        },
+        "eventCardId": "123-123-123.boia-de-flamingo-a-deriva"
+      },
+      {
+        "type": "interaction",
+        "text": "Amarre a boia nas folhas da Lagoa das Vitórias-Régias.",
+        "location": {
+          "type": "zoneTitle",
+          "title": "Lagoa das Vitórias-Régias"
+        }
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.argola-de-plastico",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ],
+    "status": "draft"
   }
 ]
