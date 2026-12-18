@@ -256,3 +256,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 225 | Coleção 123-123-123 | [Consumíveis do lote 03](225-colecao-123-123-123.md) | lote importado |
 | 226 | Coleção 123-123-123 | [Afinidades e lote 04](226-colecao-123-123-123.md) | planejamento em revisão |
 | 227 | Coleção 123-123-123 | [Eventos do lote 04](227-colecao-123-123-123.md) | importado sem artes |
+| 228 | Coleção 123-123-123 | [Eventos do lote 05](228-colecao-123-123-123.md) | fichas em revisão |

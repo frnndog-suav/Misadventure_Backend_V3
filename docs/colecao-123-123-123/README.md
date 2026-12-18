@@ -45,3 +45,4 @@ Primeiro testar 160 eventos aleatórios. Se a repetição justificar, passar par
 | 18/12/2026 | 04 · lote 03 | [8 fichas aprovadas](04-lote-03.md) · [JSON](04-lote-03.json) | [8 artes aprovadas](04-lote-03-previa.webp). 8/8 rascunhos importados. Mercados e decks propostos |
 | 18/12/2026 | 05 · classificação | [144 afinidades, 112 vagas e 26 entregas](05-lote-04.md) | Plano do lote 04 aprovado |
 | 18/12/2026 | 05 · lote 04 | [14 fichas](05-lote-04-fichas.md) · [JSON](05-lote-04.json) | 14/14 rascunhos importados. Artes pelo autor. Restam 98 aleatórios |
+| 18/12/2026 | 05 · lote 05 | [14 fichas](05-lote-05-fichas.md) · [JSON](05-lote-05.json) | Nove florestais e cinco campestres em revisão, sem artes ou importação |
