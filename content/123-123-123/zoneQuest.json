@@ -1570,5 +1570,369 @@
       }
     ],
     "status": "draft"
+  },
+  {
+    "id": "123-123-123.atalho-entre-espinhos",
+    "title": "Atalho entre Espinhos",
+    "summary": "Os lobos conhecem um caminho pelos espinhos que a estrada nova pretende cortar.",
+    "stages": [
+      {
+        "type": "randomEvent",
+        "text": "Siga O Atalho da Alcateia.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "forest"
+        },
+        "eventCardId": "123-123-123.o-atalho-da-alcateia"
+      },
+      {
+        "type": "randomEvent",
+        "text": "Escute O Eco da Chamada dos lobos.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "forest"
+        },
+        "eventCardId": "123-123-123.o-eco-da-chamada"
+      },
+      {
+        "type": "interaction",
+        "text": "Marque o atalho na entrada da Floresta Negra de Espinhos.",
+        "location": {
+          "type": "zoneTitle",
+          "title": "Floresta Negra de Espinhos"
+        }
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.presa-afiada",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.armadilhas-da-obra",
+    "title": "Armadilhas da Obra",
+    "summary": "Os derrubadores deixaram armadilhas enferrujadas e algo faminto ronda a mata.",
+    "stages": [
+      {
+        "type": "randomEvent",
+        "text": "Desarme a Armadilha de Caça Enferrujada.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "forest"
+        },
+        "eventCardId": "123-123-123.armadilha-de-caca-enferrujada"
+      },
+      {
+        "type": "objectives",
+        "text": "Vença dois combates na floresta.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "forest"
+        },
+        "randomEventSuccesses": 0,
+        "combatVictories": 2
+      },
+      {
+        "type": "interaction",
+        "text": "Entregue as armadilhas aos guardiões na Floresta Negra de Espinhos.",
+        "location": {
+          "type": "zoneTitle",
+          "title": "Floresta Negra de Espinhos"
+        }
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.madeira-nobre",
+        "copies": 1
+      },
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.tabua-de-carvalho",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.o-espantalho-sindicalizado",
+    "title": "O Espantalho Sindicalizado",
+    "summary": "O espantalho arcano da fazenda entrou em greve e exige um chapéu novo.",
+    "stages": [
+      {
+        "type": "randomEvent",
+        "text": "Negocie com o Espantalho de Palha Arcana.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "rural"
+        },
+        "eventCardId": "123-123-123.espantalho-de-palha-arcana"
+      },
+      {
+        "type": "interaction",
+        "text": "Leve o acordo aos lavradores da Fazenda da Colina Verde.",
+        "location": {
+          "type": "zoneTitle",
+          "title": "Fazenda da Colina Verde"
+        }
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.pena-chamuscada",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.o-rebanho-desviado",
+    "title": "O Rebanho Desviado",
+    "summary": "A obra fechou o pasto e o rebanho foi parar onde não devia.",
+    "stages": [
+      {
+        "type": "randomEvent",
+        "text": "Reúna o Rebanho de Lã Grossa.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "rural"
+        },
+        "eventCardId": "123-123-123.rebanho-de-la-grossa"
+      },
+      {
+        "type": "randomEvent",
+        "text": "Prenda a Porteira de Contrapeso antes que ele fuja de novo.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "rural"
+        },
+        "eventCardId": "123-123-123.porteira-de-contrapeso"
+      },
+      {
+        "type": "objectives",
+        "text": "Vença um combate no campo para proteger os animais.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "rural"
+        },
+        "randomEventSuccesses": 0,
+        "combatVictories": 1
+      },
+      {
+        "type": "interaction",
+        "text": "Devolva o rebanho ao celeiro da Fazenda da Colina Verde.",
+        "location": {
+          "type": "zoneTitle",
+          "title": "Fazenda da Colina Verde"
+        }
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.rolo-de-la-grossa",
+        "copies": 2
+      },
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.banha-curada",
+        "copies": 1
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.farinha-para-a-caravana",
+    "title": "Farinha para a Caravana",
+    "summary": "A última caravana de Valoria precisa de farinha antes de partir.",
+    "stages": [
+      {
+        "type": "randomEvent",
+        "text": "Garanta a Farinha de Primeira Mão.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "rural"
+        },
+        "eventCardId": "123-123-123.farinha-de-primeira-mao"
+      },
+      {
+        "type": "randomEvent",
+        "text": "Leve os sacos pelo Atalho dos Fardos.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "rural"
+        },
+        "eventCardId": "123-123-123.o-atalho-dos-fardos"
+      },
+      {
+        "type": "interaction",
+        "text": "Carregue a carroça no moinho dos Campos Dourados de Trigo.",
+        "location": {
+          "type": "zoneTitle",
+          "title": "Campos Dourados de Trigo"
+        }
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.algodao-macio",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.a-mancha-negra",
+    "title": "A Mancha Negra",
+    "summary": "Algo vaza do canteiro e escurece as raízes do manguezal.",
+    "stages": [
+      {
+        "type": "randomEvent",
+        "text": "Siga A Mancha que Sobe o Rio.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "swamp"
+        },
+        "eventCardId": "123-123-123.a-mancha-sobe-o-rio"
+      },
+      {
+        "type": "randomEvent",
+        "text": "Carregue O Peso da Lanterna até a fonte.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "swamp"
+        },
+        "eventCardId": "123-123-123.o-peso-da-lanterna"
+      },
+      {
+        "type": "objectives",
+        "text": "Vença um combate no pântano contra o que guarda o vazamento.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "swamp"
+        },
+        "randomEventSuccesses": 0,
+        "combatVictories": 1
+      },
+      {
+        "type": "interaction",
+        "text": "Mostre às bruxas do Manguezal da Maré Negra de onde vem a mancha.",
+        "location": {
+          "type": "zoneTitle",
+          "title": "Manguezal da Maré Negra"
+        }
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.seiva-toxica",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 2
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.fogo-que-anda-de-re",
+    "title": "Fogo que Anda de Ré",
+    "summary": "Luzes de marcha à ré atraem viajantes para dentro do mangue.",
+    "stages": [
+      {
+        "type": "randomEvent",
+        "text": "Apague as Luzes de Marcha à Ré.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "swamp"
+        },
+        "eventCardId": "123-123-123.luzes-de-marcha-a-re"
+      },
+      {
+        "type": "interaction",
+        "text": "Avise as bruxas no Manguezal da Maré Negra.",
+        "location": {
+          "type": "zoneTitle",
+          "title": "Manguezal da Maré Negra"
+        }
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.tira-de-borracha",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.abrigo-sob-as-raizes",
+    "title": "Abrigo sob as Raízes",
+    "summary": "Os refugiados da obra precisam de um abrigo seco entre as raízes.",
+    "stages": [
+      {
+        "type": "randomEvent",
+        "text": "Encontre O Avesso do Abrigo.",
+        "location": {
+          "type": "zoneType",
+          "zoneType": "swamp"
+        },
+        "eventCardId": "123-123-123.o-avesso-do-abrigo"
+      },
+      {
+        "type": "interaction",
+        "text": "Guie os refugiados ao Brejo das Raízes Retorcidas.",
+        "location": {
+          "type": "zoneTitle",
+          "title": "Brejo das Raízes Retorcidas"
+        }
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.musgo-brilhante",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ],
+    "status": "draft"
   }
 ]
