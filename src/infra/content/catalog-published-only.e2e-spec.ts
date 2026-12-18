@@ -74,11 +74,13 @@ describe('Catálogo só com publicadas (e2e)', () => {
     )
 
     expect(response.status).toBe(200)
-    const [bosque, fixture] = response.body as {
+    const collections = response.body as {
       id: string
       cardCounts: Record<string, number>
     }[]
-    expect(bosque?.id).toBe('bosque')
+    const bosque = collections.find(({ id }) => id === 'bosque')
+    const fixture = collections.find(({ id }) => id === 'fixture')
+    expect(bosque).toBeDefined()
     expect(Object.values(bosque?.cardCounts ?? {})).toEqual(Array(9).fill(0))
     expect(fixture?.cardCounts.attribute).toBe(3)
   })

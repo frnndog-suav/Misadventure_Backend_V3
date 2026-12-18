@@ -60,7 +60,7 @@
           "maxUnits": 2,
           "powerPerUnit": 4,
           "effectsPerUnit": [],
-          "text": "Você pode descartar até 2 cartas de Destreza para ganhar +4 de Poder por carta neste uso."
+          "text": "Amplificar: Você pode descartar até 2 cartas de Destreza para ganhar +4 de Poder por carta neste uso."
         }
       }
     ],
@@ -174,7 +174,7 @@
           "maxUnits": 2,
           "powerPerUnit": 6,
           "effectsPerUnit": [],
-          "text": "Você pode descartar até 2 cartas de Força para ganhar +6 de Poder por carta neste uso."
+          "text": "Amplificar: Você pode descartar até 2 cartas de Força para ganhar +6 de Poder por carta neste uso."
         }
       }
     ],
@@ -332,7 +332,7 @@
           "maxUnits": 2,
           "powerPerUnit": 5,
           "effectsPerUnit": [],
-          "text": "Você pode descartar até 2 cartas de Carisma para ganhar +5 de Poder por carta neste uso."
+          "text": "Amplificar: Você pode descartar até 2 cartas de Carisma para ganhar +5 de Poder por carta neste uso."
         }
       }
     ],
@@ -845,7 +845,7 @@
           "maxUnits": 2,
           "powerPerUnit": 5,
           "effectsPerUnit": [],
-          "text": "Você pode descartar até 2 cartas de Destreza para ganhar +5 de Poder por carta neste uso."
+          "text": "Amplificar: Você pode descartar até 2 cartas de Destreza para ganhar +5 de Poder por carta neste uso."
         }
       }
     ],
@@ -1653,7 +1653,7 @@
           "maxUnits": 2,
           "powerPerUnit": 8,
           "effectsPerUnit": [],
-          "text": "Você pode descartar até 2 cartas de Sorte para ganhar +8 de Poder por carta neste uso."
+          "text": "Amplificar: Você pode descartar até 2 cartas de Sorte para ganhar +8 de Poder por carta neste uso."
         }
       }
     ],
@@ -2427,7 +2427,7 @@
           "maxUnits": 2,
           "powerPerUnit": 6,
           "effectsPerUnit": [],
-          "text": "Você pode descartar até 2 cartas de Sabedoria para ganhar +6 de Poder por carta neste uso."
+          "text": "Amplificar: Você pode descartar até 2 cartas de Sabedoria para ganhar +6 de Poder por carta neste uso."
         }
       }
     ],
@@ -2696,7 +2696,7 @@
           "maxUnits": 2,
           "powerPerUnit": 8,
           "effectsPerUnit": [],
-          "text": "Você pode descartar até 2 cartas de Inteligência para ganhar +8 de Poder por carta neste uso."
+          "text": "Amplificar: Você pode descartar até 2 cartas de Inteligência para ganhar +8 de Poder por carta neste uso."
         }
       }
     ],
@@ -3343,7 +3343,7 @@
           "maxUnits": 2,
           "powerPerUnit": 7,
           "effectsPerUnit": [],
-          "text": "Você pode descartar até 2 cartas de Espírito para ganhar +7 de Poder por carta neste uso."
+          "text": "Amplificar: Você pode descartar até 2 cartas de Espírito para ganhar +7 de Poder por carta neste uso."
         }
       }
     ],
@@ -4459,7 +4459,7 @@
           "maxUnits": 2,
           "powerPerUnit": 10,
           "effectsPerUnit": [],
-          "text": "Você pode descartar até 2 cartas de Sanidade para ganhar +10 de Poder por carta neste uso."
+          "text": "Amplificar: Você pode descartar até 2 cartas de Sanidade para ganhar +10 de Poder por carta neste uso."
         }
       }
     ],
@@ -5478,7 +5478,7 @@
           "maxUnits": 2,
           "powerPerUnit": 7,
           "effectsPerUnit": [],
-          "text": "Você pode descartar até 2 cartas de Força para ganhar +7 de Poder por carta neste uso."
+          "text": "Amplificar: Você pode descartar até 2 cartas de Força para ganhar +7 de Poder por carta neste uso."
         }
       }
     ],
@@ -5830,7 +5830,7 @@
           "maxUnits": 3,
           "powerPerUnit": 6,
           "effectsPerUnit": [],
-          "text": "Você pode descartar até 3 cartas de Força para ganhar +6 de Poder por carta neste uso."
+          "text": "Amplificar: Você pode descartar até 3 cartas de Força para ganhar +6 de Poder por carta neste uso."
         }
       }
     ],
@@ -6729,7 +6729,7 @@
           "maxUnits": 2,
           "powerPerUnit": 6,
           "effectsPerUnit": [],
-          "text": "Você pode descartar até 2 cartas de Carisma para ganhar +6 de Poder por carta neste uso."
+          "text": "Amplificar: Você pode descartar até 2 cartas de Carisma para ganhar +6 de Poder por carta neste uso."
         }
       }
     ],
