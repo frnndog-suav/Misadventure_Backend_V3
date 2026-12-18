@@ -100,7 +100,169 @@
       "mounts": []
     },
     "blacksmith": {
-      "enchantments": []
+      "enchantments": [
+        {
+          "id": "runa-afiada",
+          "name": "Runa Afiada",
+          "materials": [
+            {
+              "cardId": "123-123-123.po-arcano",
+              "quantity": 1
+            },
+            {
+              "cardId": "123-123-123.gema-bruta",
+              "quantity": 1
+            }
+          ],
+          "kind": "effect",
+          "effects": [
+            {
+              "text": "+1 de Perfuração.",
+              "trigger": null,
+              "cost": [],
+              "activation": [
+                {
+                  "kind": "modifierFlat",
+                  "changes": [
+                    {
+                      "modifier": "piercing",
+                      "amount": 1
+                    }
+                  ]
+                }
+              ],
+              "duration": {
+                "kind": "whileSourceActive"
+              },
+              "mark": "buff"
+            }
+          ],
+          "abilities": []
+        },
+        {
+          "id": "selo-de-prata",
+          "name": "Selo de Prata",
+          "materials": [
+            {
+              "cardId": "123-123-123.lingote-de-prata",
+              "quantity": 1
+            },
+            {
+              "cardId": "123-123-123.fio-de-prata",
+              "quantity": 1
+            }
+          ],
+          "kind": "effect",
+          "effects": [
+            {
+              "text": "+1 de Reflexão.",
+              "trigger": null,
+              "cost": [],
+              "activation": [
+                {
+                  "kind": "modifierFlat",
+                  "changes": [
+                    {
+                      "modifier": "reflection",
+                      "amount": 1
+                    }
+                  ]
+                }
+              ],
+              "duration": {
+                "kind": "whileSourceActive"
+              },
+              "mark": "buff"
+            }
+          ],
+          "abilities": []
+        },
+        {
+          "id": "centelha-arcana",
+          "name": "Centelha Arcana",
+          "materials": [
+            {
+              "cardId": "123-123-123.po-arcano",
+              "quantity": 2
+            }
+          ],
+          "kind": "element",
+          "element": "arcane",
+          "bonusPercent": 15
+        },
+        {
+          "id": "fio-de-seda-runico",
+          "name": "Fio de Seda Rúnico",
+          "materials": [
+            {
+              "cardId": "123-123-123.fio-de-seda",
+              "quantity": 2
+            }
+          ],
+          "kind": "effect",
+          "effects": [
+            {
+              "text": "+1 de Precisão.",
+              "trigger": null,
+              "cost": [],
+              "activation": [
+                {
+                  "kind": "modifierFlat",
+                  "changes": [
+                    {
+                      "modifier": "accuracy",
+                      "amount": 1
+                    }
+                  ]
+                }
+              ],
+              "duration": {
+                "kind": "whileSourceActive"
+              },
+              "mark": "buff"
+            }
+          ],
+          "abilities": []
+        },
+        {
+          "id": "pergaminho-de-revogacao",
+          "name": "Pergaminho de Revogação",
+          "materials": [
+            {
+              "cardId": "123-123-123.pergaminho-antigo",
+              "quantity": 1
+            },
+            {
+              "cardId": "123-123-123.musgo-brilhante",
+              "quantity": 1
+            }
+          ],
+          "kind": "effect",
+          "effects": [
+            {
+              "text": "+2 de Reflexão.",
+              "trigger": null,
+              "cost": [],
+              "activation": [
+                {
+                  "kind": "modifierFlat",
+                  "changes": [
+                    {
+                      "modifier": "reflection",
+                      "amount": 2
+                    }
+                  ]
+                }
+              ],
+              "duration": {
+                "kind": "whileSourceActive"
+              },
+              "mark": "buff"
+            }
+          ],
+          "abilities": []
+        }
+      ]
     },
     "status": "draft"
   },
@@ -428,7 +590,177 @@
     "effects": [],
     "market": null,
     "blacksmith": {
-      "enchantments": []
+      "enchantments": [
+        {
+          "id": "pistao-de-impacto",
+          "name": "Pistão de Impacto",
+          "materials": [
+            {
+              "cardId": "123-123-123.pistao-de-ferro",
+              "quantity": 1
+            },
+            {
+              "cardId": "123-123-123.mola-de-aco",
+              "quantity": 1
+            }
+          ],
+          "kind": "effect",
+          "effects": [
+            {
+              "text": "+2 de Ataque.",
+              "trigger": null,
+              "cost": [],
+              "activation": [
+                {
+                  "kind": "modifierFlat",
+                  "changes": [
+                    {
+                      "modifier": "attack",
+                      "amount": 2
+                    }
+                  ]
+                }
+              ],
+              "duration": {
+                "kind": "whileSourceActive"
+              },
+              "mark": "buff"
+            }
+          ],
+          "abilities": []
+        },
+        {
+          "id": "casco-de-golem",
+          "name": "Casco de Golem",
+          "materials": [
+            {
+              "cardId": "123-123-123.chapa-esmaltada",
+              "quantity": 2
+            }
+          ],
+          "kind": "effect",
+          "effects": [
+            {
+              "text": "+2 de Defesa.",
+              "trigger": null,
+              "cost": [],
+              "activation": [
+                {
+                  "kind": "modifierFlat",
+                  "changes": [
+                    {
+                      "modifier": "defense",
+                      "amount": 2
+                    }
+                  ]
+                }
+              ],
+              "duration": {
+                "kind": "whileSourceActive"
+              },
+              "mark": "buff"
+            }
+          ],
+          "abilities": []
+        },
+        {
+          "id": "faisca-de-fornalha",
+          "name": "Faísca de Fornalha",
+          "materials": [
+            {
+              "cardId": "123-123-123.carvao-mineral",
+              "quantity": 2
+            }
+          ],
+          "kind": "element",
+          "element": "fire",
+          "bonusPercent": 15
+        },
+        {
+          "id": "engrenagem-solta",
+          "name": "Engrenagem Solta",
+          "materials": [
+            {
+              "cardId": "123-123-123.tubo-de-latao",
+              "quantity": 1
+            },
+            {
+              "cardId": "123-123-123.placa-de-circuito",
+              "quantity": 1
+            }
+          ],
+          "kind": "effect",
+          "effects": [
+            {
+              "text": "+2 de Celeridade.",
+              "trigger": null,
+              "cost": [],
+              "activation": [
+                {
+                  "kind": "modifierFlat",
+                  "changes": [
+                    {
+                      "modifier": "celerity",
+                      "amount": 2
+                    }
+                  ]
+                }
+              ],
+              "duration": {
+                "kind": "whileSourceActive"
+              },
+              "mark": "buff"
+            }
+          ],
+          "abilities": []
+        },
+        {
+          "id": "coracao-de-golem",
+          "name": "Coração de Golem",
+          "materials": [
+            {
+              "cardId": "123-123-123.coracao-de-golem",
+              "quantity": 1
+            },
+            {
+              "cardId": "123-123-123.fio-de-eter",
+              "quantity": 1
+            }
+          ],
+          "kind": "effect",
+          "effects": [
+            {
+              "text": "+1 de Ataque, +1 de Defesa e +1 de Celeridade.",
+              "trigger": null,
+              "cost": [],
+              "activation": [
+                {
+                  "kind": "modifierFlat",
+                  "changes": [
+                    {
+                      "modifier": "attack",
+                      "amount": 1
+                    },
+                    {
+                      "modifier": "defense",
+                      "amount": 1
+                    },
+                    {
+                      "modifier": "celerity",
+                      "amount": 1
+                    }
+                  ]
+                }
+              ],
+              "duration": {
+                "kind": "whileSourceActive"
+              },
+              "mark": "buff"
+            }
+          ],
+          "abilities": []
+        }
+      ]
     },
     "status": "draft"
   },
@@ -450,7 +782,185 @@
     "effects": [],
     "market": null,
     "blacksmith": {
-      "enchantments": []
+      "enchantments": [
+        {
+          "id": "ponta-de-alabarda",
+          "name": "Ponta de Alabarda",
+          "materials": [
+            {
+              "cardId": "123-123-123.barra-de-aco",
+              "quantity": 1
+            },
+            {
+              "cardId": "123-123-123.lingote-de-bronze",
+              "quantity": 1
+            }
+          ],
+          "kind": "effect",
+          "effects": [
+            {
+              "text": "+1 de Ataque e +1 de Perfuração.",
+              "trigger": null,
+              "cost": [],
+              "activation": [
+                {
+                  "kind": "modifierFlat",
+                  "changes": [
+                    {
+                      "modifier": "attack",
+                      "amount": 1
+                    },
+                    {
+                      "modifier": "piercing",
+                      "amount": 1
+                    }
+                  ]
+                }
+              ],
+              "duration": {
+                "kind": "whileSourceActive"
+              },
+              "mark": "buff"
+            }
+          ],
+          "abilities": []
+        },
+        {
+          "id": "muralha-portatil",
+          "name": "Muralha Portátil",
+          "materials": [
+            {
+              "cardId": "123-123-123.chapa-esmaltada",
+              "quantity": 1
+            },
+            {
+              "cardId": "123-123-123.lingote-de-ferro",
+              "quantity": 2
+            }
+          ],
+          "kind": "effect",
+          "effects": [
+            {
+              "text": "+2 de Defesa.",
+              "trigger": null,
+              "cost": [],
+              "activation": [
+                {
+                  "kind": "modifierFlat",
+                  "changes": [
+                    {
+                      "modifier": "defense",
+                      "amount": 2
+                    }
+                  ]
+                }
+              ],
+              "duration": {
+                "kind": "whileSourceActive"
+              },
+              "mark": "buff"
+            }
+          ],
+          "abilities": []
+        },
+        {
+          "id": "fagulha-de-ameia",
+          "name": "Fagulha de Ameia",
+          "materials": [
+            {
+              "cardId": "123-123-123.lingote-de-latao",
+              "quantity": 1
+            },
+            {
+              "cardId": "123-123-123.mola-de-aco",
+              "quantity": 1
+            }
+          ],
+          "kind": "element",
+          "element": "electric",
+          "bonusPercent": 10
+        },
+        {
+          "id": "estandarte-leve",
+          "name": "Estandarte Leve",
+          "materials": [
+            {
+              "cardId": "123-123-123.lona-encerada",
+              "quantity": 1
+            },
+            {
+              "cardId": "123-123-123.cabo-de-vassoura",
+              "quantity": 1
+            }
+          ],
+          "kind": "effect",
+          "effects": [
+            {
+              "text": "+1 de Esquiva.",
+              "trigger": null,
+              "cost": [],
+              "activation": [
+                {
+                  "kind": "modifierFlat",
+                  "changes": [
+                    {
+                      "modifier": "evasion",
+                      "amount": 1
+                    }
+                  ]
+                }
+              ],
+              "duration": {
+                "kind": "whileSourceActive"
+              },
+              "mark": "buff"
+            }
+          ],
+          "abilities": []
+        },
+        {
+          "id": "grade-do-ultimo-dente",
+          "name": "Grade do Último Dente",
+          "materials": [
+            {
+              "cardId": "123-123-123.prego-de-ferro",
+              "quantity": 2
+            },
+            {
+              "cardId": "123-123-123.barra-de-aco",
+              "quantity": 1
+            }
+          ],
+          "kind": "effect",
+          "effects": [
+            {
+              "text": "+1 de Defesa e +1 de Reflexão.",
+              "trigger": null,
+              "cost": [],
+              "activation": [
+                {
+                  "kind": "modifierFlat",
+                  "changes": [
+                    {
+                      "modifier": "defense",
+                      "amount": 1
+                    },
+                    {
+                      "modifier": "reflection",
+                      "amount": 1
+                    }
+                  ]
+                }
+              ],
+              "duration": {
+                "kind": "whileSourceActive"
+              },
+              "mark": "buff"
+            }
+          ],
+          "abilities": []
+        }
+      ]
     },
     "status": "draft"
   },
@@ -591,7 +1101,177 @@
     "effects": [],
     "market": null,
     "blacksmith": {
-      "enchantments": []
+      "enchantments": [
+        {
+          "id": "gume-anao",
+          "name": "Gume Anão",
+          "materials": [
+            {
+              "cardId": "123-123-123.barra-de-aco",
+              "quantity": 2
+            },
+            {
+              "cardId": "123-123-123.carvao-mineral",
+              "quantity": 1
+            }
+          ],
+          "kind": "effect",
+          "effects": [
+            {
+              "text": "+2 de Ataque.",
+              "trigger": null,
+              "cost": [],
+              "activation": [
+                {
+                  "kind": "modifierFlat",
+                  "changes": [
+                    {
+                      "modifier": "attack",
+                      "amount": 2
+                    }
+                  ]
+                }
+              ],
+              "duration": {
+                "kind": "whileSourceActive"
+              },
+              "mark": "buff"
+            }
+          ],
+          "abilities": []
+        },
+        {
+          "id": "rebite-duplo",
+          "name": "Rebite Duplo",
+          "materials": [
+            {
+              "cardId": "123-123-123.lingote-de-ferro",
+              "quantity": 2
+            },
+            {
+              "cardId": "123-123-123.prego-de-ferro",
+              "quantity": 2
+            }
+          ],
+          "kind": "effect",
+          "effects": [
+            {
+              "text": "+2 de Defesa.",
+              "trigger": null,
+              "cost": [],
+              "activation": [
+                {
+                  "kind": "modifierFlat",
+                  "changes": [
+                    {
+                      "modifier": "defense",
+                      "amount": 2
+                    }
+                  ]
+                }
+              ],
+              "duration": {
+                "kind": "whileSourceActive"
+              },
+              "mark": "buff"
+            }
+          ],
+          "abilities": []
+        },
+        {
+          "id": "tempera-de-terra",
+          "name": "Têmpera de Terra",
+          "materials": [
+            {
+              "cardId": "123-123-123.minerio-de-ferro",
+              "quantity": 2
+            }
+          ],
+          "kind": "element",
+          "element": "earth",
+          "bonusPercent": 15
+        },
+        {
+          "id": "contrapeso-de-latao",
+          "name": "Contrapeso de Latão",
+          "materials": [
+            {
+              "cardId": "123-123-123.lingote-de-latao",
+              "quantity": 1
+            },
+            {
+              "cardId": "123-123-123.tubo-de-latao",
+              "quantity": 1
+            }
+          ],
+          "kind": "effect",
+          "effects": [
+            {
+              "text": "+1 de Precisão.",
+              "trigger": null,
+              "cost": [],
+              "activation": [
+                {
+                  "kind": "modifierFlat",
+                  "changes": [
+                    {
+                      "modifier": "accuracy",
+                      "amount": 1
+                    }
+                  ]
+                }
+              ],
+              "duration": {
+                "kind": "whileSourceActive"
+              },
+              "mark": "buff"
+            }
+          ],
+          "abilities": []
+        },
+        {
+          "id": "matriz-de-ferro-fundo",
+          "name": "Matriz de Ferro-Fundo",
+          "materials": [
+            {
+              "cardId": "123-123-123.lingote-de-mithril",
+              "quantity": 1
+            },
+            {
+              "cardId": "123-123-123.minerio-de-ferro",
+              "quantity": 1
+            }
+          ],
+          "kind": "effect",
+          "effects": [
+            {
+              "text": "+1 de Ataque e +1 de Defesa.",
+              "trigger": null,
+              "cost": [],
+              "activation": [
+                {
+                  "kind": "modifierFlat",
+                  "changes": [
+                    {
+                      "modifier": "attack",
+                      "amount": 1
+                    },
+                    {
+                      "modifier": "defense",
+                      "amount": 1
+                    }
+                  ]
+                }
+              ],
+              "duration": {
+                "kind": "whileSourceActive"
+              },
+              "mark": "buff"
+            }
+          ],
+          "abilities": []
+        }
+      ]
     },
     "status": "draft"
   },
@@ -830,7 +1510,169 @@
       "mounts": []
     },
     "blacksmith": {
-      "enchantments": []
+      "enchantments": [
+        {
+          "id": "fio-de-fiscal",
+          "name": "Fio de Fiscal",
+          "materials": [
+            {
+              "cardId": "123-123-123.lingote-de-ferro",
+              "quantity": 2
+            }
+          ],
+          "kind": "effect",
+          "effects": [
+            {
+              "text": "+1 de Ataque.",
+              "trigger": null,
+              "cost": [],
+              "activation": [
+                {
+                  "kind": "modifierFlat",
+                  "changes": [
+                    {
+                      "modifier": "attack",
+                      "amount": 1
+                    }
+                  ]
+                }
+              ],
+              "duration": {
+                "kind": "whileSourceActive"
+              },
+              "mark": "buff"
+            }
+          ],
+          "abilities": []
+        },
+        {
+          "id": "placa-de-interdicao",
+          "name": "Placa de Interdição",
+          "materials": [
+            {
+              "cardId": "123-123-123.chapa-esmaltada",
+              "quantity": 2
+            }
+          ],
+          "kind": "effect",
+          "effects": [
+            {
+              "text": "+1 de Defesa.",
+              "trigger": null,
+              "cost": [],
+              "activation": [
+                {
+                  "kind": "modifierFlat",
+                  "changes": [
+                    {
+                      "modifier": "defense",
+                      "amount": 1
+                    }
+                  ]
+                }
+              ],
+              "duration": {
+                "kind": "whileSourceActive"
+              },
+              "mark": "buff"
+            }
+          ],
+          "abilities": []
+        },
+        {
+          "id": "brasa-de-lacre",
+          "name": "Brasa de Lacre",
+          "materials": [
+            {
+              "cardId": "123-123-123.prego-de-ferro",
+              "quantity": 1
+            },
+            {
+              "cardId": "123-123-123.mola-de-aco",
+              "quantity": 1
+            }
+          ],
+          "kind": "element",
+          "element": "fire",
+          "bonusPercent": 10
+        },
+        {
+          "id": "mola-de-despacho",
+          "name": "Mola de Despacho",
+          "materials": [
+            {
+              "cardId": "123-123-123.mola-de-aco",
+              "quantity": 2
+            }
+          ],
+          "kind": "effect",
+          "effects": [
+            {
+              "text": "+1 de Celeridade.",
+              "trigger": null,
+              "cost": [],
+              "activation": [
+                {
+                  "kind": "modifierFlat",
+                  "changes": [
+                    {
+                      "modifier": "celerity",
+                      "amount": 1
+                    }
+                  ]
+                }
+              ],
+              "duration": {
+                "kind": "whileSourceActive"
+              },
+              "mark": "buff"
+            }
+          ],
+          "abilities": []
+        },
+        {
+          "id": "cone-sagrado",
+          "name": "Cone Sagrado",
+          "materials": [
+            {
+              "cardId": "123-123-123.papelao-reforcado",
+              "quantity": 2
+            },
+            {
+              "cardId": "123-123-123.fita-adesiva",
+              "quantity": 1
+            }
+          ],
+          "kind": "effect",
+          "effects": [
+            {
+              "text": "+1 de Esquiva e +1 de Reflexão.",
+              "trigger": null,
+              "cost": [],
+              "activation": [
+                {
+                  "kind": "modifierFlat",
+                  "changes": [
+                    {
+                      "modifier": "evasion",
+                      "amount": 1
+                    },
+                    {
+                      "modifier": "reflection",
+                      "amount": 1
+                    }
+                  ]
+                }
+              ],
+              "duration": {
+                "kind": "whileSourceActive"
+              },
+              "mark": "buff"
+            }
+          ],
+          "abilities": []
+        }
+      ]
     },
     "status": "draft"
   },
