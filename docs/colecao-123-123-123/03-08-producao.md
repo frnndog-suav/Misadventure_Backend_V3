@@ -2,7 +2,7 @@
 
 **Lotes 01 a 03 concluídos.** Planejar com o dossiê aprovado. Antes de importar, conferir IDs únicos, referências, efeito executável, texto, arte e correspondência com a economia. Guardar os IDs aceitos no [inventário](inventario.csv). Não contar cópias, etapas, inimigos impressos ou encantamentos como cartas.
 
-[Três fichas e seis fontes reservadas](03-lote-01.md) · [JSON](03-lote-01.json). Em 18/12/2026, 3/3 importadas em rascunho com artes aprovadas. IDs registrados no inventário e em recursos. [Lote 02 concluído](04-lote-02.md) · [JSON](04-lote-02.json). Em 18/12/2026, 8/8 ferramentas importadas em rascunho com artes aprovadas. [Lote 03](04-lote-03.md) · [JSON](04-lote-03.json). Em 18/12/2026, 8/8 consumíveis importados em rascunho com [artes aprovadas](04-lote-03-previa.webp). Inventário atualizado. Distribuição proposta. Próxima etapa sob autorização, classificar eventos antes do lote 04.
+[Três fichas e seis fontes reservadas](03-lote-01.md) · [JSON](03-lote-01.json). Em 18/12/2026, 3/3 importadas em rascunho com artes aprovadas. IDs registrados no inventário e em recursos. [Lote 02 concluído](04-lote-02.md) · [JSON](04-lote-02.json). Em 18/12/2026, 8/8 ferramentas importadas em rascunho com artes aprovadas. [Lote 03](04-lote-03.md) · [JSON](04-lote-03.json). Em 18/12/2026, 8/8 consumíveis importados em rascunho com [artes aprovadas](04-lote-03-previa.webp). Inventário atualizado. Distribuição proposta. Etapa 05 iniciada. [Classificação concluída e divisão proposta dos lotes 04 a 11](05-lote-04.md). Aguardar aprovação antes de gerar.
 
 | Lote | Escopo proposto | Novas |
 |---|---|---:|
@@ -41,7 +41,7 @@ Ajustar a divisão temática conforme os déficits reais.
 
 Reservar as 26 entregas marcadas “criar evento” em [02-materiais.csv](02-materiais.csv) nos lotes 04 a 11. Para a etapa 07, reservar duas missões especiais para as montarias indicadas na [distribuição econômica](02-economia.md).
 
-Classificar os [144 eventos existentes](eventos.csv) antes de gerar. Registrar afinidades e contar cada título uma vez pela região principal. Ajustar os lotes de 14 conforme os déficits, sem criar excedentes para cumprir uma divisão temática. As metas abaixo são de eventos aleatórios distintos, sem contar os combates.
+Classificados os [144 eventos existentes](eventos.csv) em 18/12/2026. Registrar afinidades e contar cada título uma vez pela região principal. Ajustar os lotes de 14 conforme os déficits, sem criar excedentes para cumprir uma divisão temática. As metas abaixo são de eventos aleatórios distintos, sem contar os combates.
 
 | Tipo | Zonas | Meta | Afinidade de recursos |
 |---|---:|---:|---|

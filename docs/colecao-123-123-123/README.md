@@ -12,7 +12,7 @@ O [catálogo local](../../content/123-123-123/) tem 446 cartas em rascunho. A co
 | 02 | [Mapear a economia](02-economia.md) dos 234 recursos, origem e consumo de cada material | 0 |
 | 03 | Criar os três itens de conclusão e reservar duas fontes por item | 3 |
 | 04 | Completar ferramentas e consumíveis, conferir coleta real nos decks planejados | 16 |
-| 05 | Classificar 48 eventos aleatórios e preencher os déficits regionais | 112 |
+| 05 | Classificar 144 eventos e preencher os déficits de aleatórios | 112 |
 | 06 | Revisar dificuldade, fuga, resultados e distribuição dos 96 combates | 0 |
 | 07 | Definir origem, etapas e recompensas de 60 missões, incluindo as nove atuais | 51 |
 | 08 | Distribuir 12 montarias entre estábulos e prêmios | 8 |
@@ -43,3 +43,4 @@ Primeiro testar 160 eventos aleatórios. Se a repetição justificar, passar par
 | 18/12/2026 | 03 · lote 01 | 3/3 itens importados em rascunho com artes aprovadas e 6 fontes reservadas | Criar fontes e vincular à dimensão. Validar obtenção em partida após integração |
 | 18/12/2026 | 04 · lote 02 | [8 ferramentas aprovadas](04-lote-02.md) · [JSON](04-lote-02.json) | 8/8 rascunhos importados com artes aprovadas. Pendentes vínculos de coleta, mercados e decks |
 | 18/12/2026 | 04 · lote 03 | [8 fichas aprovadas](04-lote-03.md) · [JSON](04-lote-03.json) | [8 artes aprovadas](04-lote-03-previa.webp). 8/8 rascunhos importados. Mercados e decks propostos |
+| 18/12/2026 | 05 · classificação | [144 afinidades, 112 vagas e 26 entregas](05-lote-04.md) | Aguardar aprovação do lote 04 antes de gerar |
