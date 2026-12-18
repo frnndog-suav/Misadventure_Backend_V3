@@ -249,3 +249,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 218 | FEAT-42 | [Encerramento após a T-276](218-FEAT-42-encerramento.md) | concluída |
 | 219 | T-277 | [Alvos nas descrições](219-T-277-alvos.md) | aguarda conferência integrada |
 | 220 | T-277 | [Retorno do Editor](220-T-277-editor.md) | aguarda revalidação |
+| 221 | Coleção 123-123-123 | [Plano de conclusão e dossiê inicial](221-colecao-123-123-123.md) | organização concluída, dossiê em revisão |

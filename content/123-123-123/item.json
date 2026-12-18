@@ -20,6 +20,46 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.agua-de-vau-ao-contrario",
+    "artAssetId": null,
+    "name": "Água de Vau ao Contrário",
+    "flavorText": "A rolha chega à margem antes da garrafa.",
+    "rarity": "uncommon",
+    "itemCategory": "consumable",
+    "completionItem": false,
+    "tags": ["Bebida"],
+    "effects": [
+      {
+        "text": "Usar: devolva 2 cartas da pilha de descarte de atributos ao topo do seu deck de atributos.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "consumeSelf"
+          }
+        ],
+        "activation": [
+          {
+            "kind": "returnDiscardToDeckTop",
+            "count": 2
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
+        "mark": null
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": 13,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.algodao-macio",
     "artAssetId": "bf2655986718ca500dd229912cf50ccda330e2add71a7fd3fb6c3a96dc04383a.webp",
     "name": "Algodão Macio",
@@ -34,6 +74,47 @@
     "scavengeTool": null,
     "priceMultiplier": 1,
     "stockPrice": 4,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.ampola-de-ceu-raso",
+    "artAssetId": null,
+    "name": "Ampola de Céu Raso",
+    "flavorText": "O ar do cume cabe num vidro do tamanho do polegar.",
+    "rarity": "uncommon",
+    "itemCategory": "consumable",
+    "completionItem": false,
+    "tags": ["Ampola"],
+    "effects": [
+      {
+        "text": "Usar: reduza em 10% o custo de Vigor das habilidades de Ar até o fim do próximo combate.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "consumeSelf"
+          }
+        ],
+        "activation": [
+          {
+            "kind": "elementVigorCostModifier",
+            "element": "air",
+            "percent": -10
+          }
+        ],
+        "duration": {
+          "kind": "untilNextCombatEnd"
+        },
+        "mark": "buff"
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": 12,
     "stockQuantity": 1,
     "boosterCollectionId": null,
     "recipe": null,
@@ -140,6 +221,90 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.bilhete-de-volta-da-duna",
+    "artAssetId": null,
+    "name": "Bilhete de Volta da Duna",
+    "flavorText": "A última dobra guarda o cheiro de pão da capital.",
+    "rarity": "rare",
+    "itemCategory": "consumable",
+    "completionItem": false,
+    "tags": ["Passe"],
+    "effects": [
+      {
+        "text": "Usar: mova-se para uma zona Urbana.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "consumeSelf"
+          }
+        ],
+        "activation": [
+          {
+            "kind": "moveToZoneOfType",
+            "zoneType": "urban"
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
+        "mark": null
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": 24,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.biscoito-de-farofa-compactada",
+    "artAssetId": null,
+    "name": "Biscoito de Farofa Compactada",
+    "flavorText": "Rende uma refeição ou meio tijolo.",
+    "rarity": "common",
+    "itemCategory": "consumable",
+    "completionItem": false,
+    "tags": ["Ração"],
+    "effects": [
+      {
+        "text": "Usar: recupere 8 de vida e 5 de Vigor.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "consumeSelf"
+          }
+        ],
+        "activation": [
+          {
+            "kind": "heal",
+            "amount": 8
+          },
+          {
+            "kind": "restoreVigor",
+            "amount": 5
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
+        "mark": null
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": 7,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.bloco-de-basalto",
     "artAssetId": "2253869edc7b3f30be93d4f94cf307fcb9b3a4844561aa18333073bb35501b9e.webp",
     "name": "Bloco de Basalto",
@@ -200,6 +365,80 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.caderno-de-afinacao-da-serra",
+    "artAssetId": null,
+    "name": "Caderno de Afinação da Serra",
+    "flavorText": "A lombada vibra na frequência certa.",
+    "rarity": "rare",
+    "itemCategory": "document",
+    "completionItem": false,
+    "tags": ["Caderno"],
+    "effects": [],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": null,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": {
+      "equipmentId": "123-123-123.diapasao-da-pedra-oca",
+      "materials": [
+        {
+          "cardId": "123-123-123.lingote-de-bronze",
+          "quantity": 3
+        },
+        {
+          "cardId": "123-123-123.cristal-puro",
+          "quantity": 2
+        }
+      ],
+      "gold": 20,
+      "consumed": true
+    },
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.cafe-do-quarto-turno",
+    "artAssetId": null,
+    "name": "Café do Quarto Turno",
+    "flavorText": "A colher continua mexendo depois de retirada.",
+    "rarity": "common",
+    "itemCategory": "consumable",
+    "completionItem": false,
+    "tags": ["Bebida"],
+    "effects": [
+      {
+        "text": "Usar: recupere 15 de Vigor.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "consumeSelf"
+          }
+        ],
+        "activation": [
+          {
+            "kind": "restoreVigor",
+            "amount": 15
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
+        "mark": null
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": 8,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.caixa-de-papelao-astral",
     "artAssetId": "689b6f2d360d4a2acc4f42b584f7bdf835aa664e7bd5c89e270794efd3f50cdb.webp",
     "name": "Caixa de Papelão Astral",
@@ -214,6 +453,46 @@
     "scavengeTool": null,
     "priceMultiplier": 1,
     "stockPrice": null,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.caldo-de-casca-dourada",
+    "artAssetId": null,
+    "name": "Caldo de Casca Dourada",
+    "flavorText": "A casca que perdeu o concurso ganhou o jantar.",
+    "rarity": "common",
+    "itemCategory": "consumable",
+    "completionItem": false,
+    "tags": ["Sopa"],
+    "effects": [
+      {
+        "text": "Usar: recupere 16 de vida.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "consumeSelf"
+          }
+        ],
+        "activation": [
+          {
+            "kind": "heal",
+            "amount": 16
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
+        "mark": null
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": 6,
     "stockQuantity": 1,
     "boosterCollectionId": null,
     "recipe": null,
@@ -260,6 +539,51 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.cha-do-reflexo-torto",
+    "artAssetId": null,
+    "name": "Chá do Reflexo Torto",
+    "flavorText": "O reflexo sopra antes de você.",
+    "rarity": "uncommon",
+    "itemCategory": "consumable",
+    "completionItem": false,
+    "tags": ["Infusão"],
+    "effects": [
+      {
+        "text": "Usar: receba +8 de Reflexão até o fim do próximo combate.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "consumeSelf"
+          }
+        ],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "reflection",
+                "amount": 8
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "untilNextCombatEnd"
+        },
+        "mark": "buff"
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": 11,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.chapa-esmaltada",
     "artAssetId": "f573bd6236eda9a38dd2f9205d60b9dfb2c886af2990c2a3a0f4bcade727425d.webp",
     "name": "Chapa Esmaltada",
@@ -274,6 +598,49 @@
     "scavengeTool": null,
     "priceMultiplier": 1,
     "stockPrice": 12,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.concha-de-duas-mares",
+    "artAssetId": null,
+    "name": "Concha de Duas Marés",
+    "flavorText": "O mar entra por uma volta e sai pela outra.",
+    "rarity": "uncommon",
+    "itemCategory": "relic",
+    "completionItem": false,
+    "tags": ["Concha"],
+    "effects": [
+      {
+        "text": "No inventário, em zona Costeira, suas habilidades de Água custam 12% menos Vigor.",
+        "trigger": {
+          "kind": "onEnterZoneFilter",
+          "zoneTypes": ["coastal"],
+          "excludeZoneTypes": [],
+          "locations": [],
+          "excludeLocations": []
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "elementVigorCostModifier",
+            "element": "water",
+            "percent": -12
+          }
+        ],
+        "duration": {
+          "kind": "whileInThisZone"
+        },
+        "mark": "buff"
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": "gancho",
+    "priceMultiplier": 1,
+    "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
     "recipe": null,
@@ -314,6 +681,26 @@
     "scavengeTool": null,
     "priceMultiplier": 1,
     "stockPrice": 4,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.coroa-de-leite-vencido",
+    "artAssetId": null,
+    "name": "Coroa de Leite Vencido",
+    "flavorText": "O título dura um ano. O cheiro já vai no terceiro.",
+    "rarity": "uncommon",
+    "itemCategory": "treasure",
+    "completionItem": false,
+    "tags": ["Troféu"],
+    "effects": [],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
     "recipe": null,
@@ -389,6 +776,53 @@
     "completionItem": false,
     "tags": ["Cristal", "Gema"],
     "effects": [],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": null,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.dente-do-pente-da-bruxa",
+    "artAssetId": null,
+    "name": "Dente do Pente da Bruxa",
+    "flavorText": "O cabelo se solta sozinho quando ela canta.",
+    "rarity": "rare",
+    "itemCategory": "relic",
+    "completionItem": false,
+    "tags": ["Talismã"],
+    "effects": [
+      {
+        "text": "No inventário, com 2 ou mais cartas de Sanidade na mão, você recebe +8 de Esquiva.",
+        "trigger": {
+          "kind": "whileHandAttributeCount",
+          "attributes": ["sanity"],
+          "mode": "each",
+          "count": 2,
+          "op": "gte"
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "evasion",
+                "amount": 8
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
     "toolKind": null,
     "scavengeZoneTypes": [],
     "scavengeTool": null,
@@ -580,6 +1014,46 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.folego-engarrafado",
+    "artAssetId": null,
+    "name": "Fôlego Engarrafado",
+    "flavorText": "As bolhas sobem em pares.",
+    "rarity": "uncommon",
+    "itemCategory": "consumable",
+    "completionItem": false,
+    "tags": ["Poção"],
+    "effects": [
+      {
+        "text": "Usar: compre 2 cartas do seu deck de atributos para a mão.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "consumeSelf"
+          }
+        ],
+        "activation": [
+          {
+            "kind": "drawCards",
+            "count": 2
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
+        "mark": null
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": 15,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.fragmento-de-obsidiana",
     "artAssetId": "6b4049c23c32d923a05432d4e7b08128469856ac3ff759959d519cd2c72e5482.webp",
     "name": "Fragmento de Obsidiana",
@@ -620,6 +1094,66 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.gancho-de-recuperacao",
+    "artAssetId": null,
+    "name": "Gancho de Recuperação",
+    "flavorText": "O nó foi feito em terra. O resto se aprende no fundo.",
+    "rarity": "uncommon",
+    "itemCategory": "tool",
+    "completionItem": false,
+    "tags": ["Gancho"],
+    "effects": [],
+    "toolKind": "gancho",
+    "scavengeZoneTypes": ["coastal"],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": 25,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.gel-de-rocha-branda",
+    "artAssetId": null,
+    "name": "Gel de Rocha Branda",
+    "flavorText": "A cinza adere onde a pele não deve queimar.",
+    "rarity": "uncommon",
+    "itemCategory": "consumable",
+    "completionItem": false,
+    "tags": ["Unguento"],
+    "effects": [
+      {
+        "text": "Usar: receba resistência a Fogo até o fim do próximo combate.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "consumeSelf"
+          }
+        ],
+        "activation": [
+          {
+            "kind": "elementResistance",
+            "element": "fire"
+          }
+        ],
+        "duration": {
+          "kind": "untilNextCombatEnd"
+        },
+        "mark": "buff"
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": 10,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.gema-bruta",
     "artAssetId": "d713c55866da48016023fed1a851c811315e491cf14932d7dca91984d3c69d05.webp",
     "name": "Gema Bruta",
@@ -640,6 +1174,146 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.giz-de-saida",
+    "artAssetId": null,
+    "name": "Giz de Saída",
+    "flavorText": "O túnel acaba onde a lembrança começa.",
+    "rarity": "rare",
+    "itemCategory": "consumable",
+    "completionItem": false,
+    "tags": ["Giz"],
+    "effects": [
+      {
+        "text": "Usar: teleporte-se ao seu ponto de respawn.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "consumeSelf"
+          }
+        ],
+        "activation": [
+          {
+            "kind": "teleportToRespawn"
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
+        "mark": null
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": 25,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.gota-de-meio-dia",
+    "artAssetId": null,
+    "name": "Gota de Meio-Dia",
+    "flavorText": "Uma vez por dia, o vitral pinga.",
+    "rarity": "rare",
+    "itemCategory": "consumable",
+    "completionItem": false,
+    "tags": ["Elixir"],
+    "effects": [
+      {
+        "text": "Usar: recupere 32 de vida.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "consumeSelf"
+          }
+        ],
+        "activation": [
+          {
+            "kind": "heal",
+            "amount": 32
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
+        "mark": null
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": 20,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.ima-de-ferro-fundo",
+    "artAssetId": null,
+    "name": "Ímã de Ferro-Fundo",
+    "flavorText": "Puxa o veio inteiro se o mineiro não soltar primeiro.",
+    "rarity": "common",
+    "itemCategory": "tool",
+    "completionItem": false,
+    "tags": ["Ímã"],
+    "effects": [],
+    "toolKind": "ima",
+    "scavengeZoneTypes": ["underground"],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": 20,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.lacre-de-lance-unico",
+    "artAssetId": null,
+    "name": "Lacre de Lance Único",
+    "flavorText": "Abre espaço para um lote que ninguém admitiu trazer.",
+    "rarity": "uncommon",
+    "itemCategory": "consumable",
+    "completionItem": false,
+    "tags": ["Lacre"],
+    "effects": [
+      {
+        "text": "Usar: aumente em 1 a quantidade de cartas na vitrine do Mercado até o fim desta vez sua.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "consumeSelf"
+          }
+        ],
+        "activation": [
+          {
+            "kind": "marketShowcaseModifier",
+            "mode": "add",
+            "value": 1
+          }
+        ],
+        "duration": {
+          "kind": "untilEndOfTurn"
+        },
+        "mark": "buff"
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": 14,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.lagrima-solar",
     "artAssetId": "c3bb25a697c2a44b4cedfde42f9ba893e9c40d665be53cbb3cef25716464a0d7.webp",
     "name": "Lágrima Solar",
@@ -654,6 +1328,46 @@
     "scavengeTool": null,
     "priceMultiplier": 1,
     "stockPrice": null,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.leite-de-raiz-amarga",
+    "artAssetId": null,
+    "name": "Leite de Raiz Amarga",
+    "flavorText": "O primeiro gole cura. O segundo é uma ameaça.",
+    "rarity": "uncommon",
+    "itemCategory": "consumable",
+    "completionItem": false,
+    "tags": ["Antídoto"],
+    "effects": [
+      {
+        "text": "Usar: remova todos os seus debuffs.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "consumeSelf"
+          }
+        ],
+        "activation": [
+          {
+            "kind": "removeDebuffs",
+            "target": "self"
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
+        "mark": null
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": 12,
     "stockQuantity": 1,
     "boosterCollectionId": null,
     "recipe": null,
@@ -920,6 +1634,49 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.migalha-de-sorte",
+    "artAssetId": null,
+    "name": "Migalha de Sorte",
+    "flavorText": "Foi o que sobrou debaixo da mesa depois do banquete.",
+    "rarity": "uncommon",
+    "itemCategory": "consumable",
+    "completionItem": false,
+    "tags": ["Ração"],
+    "effects": [
+      {
+        "text": "Usar: leve 1 carta de Sorte da pilha de descarte de atributos para sua mão.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "consumeSelf"
+          }
+        ],
+        "activation": [
+          {
+            "kind": "searchAttribute",
+            "attribute": "luck",
+            "count": 1,
+            "source": "discardPile",
+            "shuffle": false
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
+        "mark": null
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": 12,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.minerio-de-ferro",
     "artAssetId": "a580bfda654ff10c0559dd9926de04c95652093bc6a08f0fa1930372b0992e91.webp",
     "name": "Minério de Ferro",
@@ -934,6 +1691,48 @@
     "scavengeTool": null,
     "priceMultiplier": 1,
     "stockPrice": 4,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.miolo-do-marco-errante",
+    "artAssetId": null,
+    "name": "Miolo do Marco Errante",
+    "flavorText": "Ninguém mediu o mesmo campo duas vezes.",
+    "rarity": "uncommon",
+    "itemCategory": "relic",
+    "completionItem": false,
+    "tags": ["Pedra"],
+    "effects": [
+      {
+        "text": "No inventário, em zona Campestre, você pode mover-se até 2 zonas por movimento.",
+        "trigger": {
+          "kind": "onEnterZoneFilter",
+          "zoneTypes": ["grassland"],
+          "excludeZoneTypes": [],
+          "locations": [],
+          "excludeLocations": []
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "moveDistanceBonus",
+            "zones": 2
+          }
+        ],
+        "duration": {
+          "kind": "whileInThisZone"
+        },
+        "mark": "buff"
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
     "recipe": null,
@@ -957,6 +1756,40 @@
     "stockQuantity": 1,
     "boosterCollectionId": null,
     "recipe": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.molde-do-paves-suspenso",
+    "artAssetId": null,
+    "name": "Molde do Pavês Suspenso",
+    "flavorText": "A dobra central suporta o peso de um homem.",
+    "rarity": "uncommon",
+    "itemCategory": "document",
+    "completionItem": false,
+    "tags": ["Molde"],
+    "effects": [],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": null,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": {
+      "equipmentId": "123-123-123.paves-da-ponte-suspensa",
+      "materials": [
+        {
+          "cardId": "123-123-123.tabua-de-carvalho",
+          "quantity": 3
+        },
+        {
+          "cardId": "123-123-123.corda-encerada",
+          "quantity": 2
+        }
+      ],
+      "gold": 10,
+      "consumed": true
+    },
     "status": "draft"
   },
   {
@@ -1040,6 +1873,91 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.oleo-de-trilho-vivo",
+    "artAssetId": null,
+    "name": "Óleo de Trilho Vivo",
+    "flavorText": "Uma gota basta para o trilho lembrar do trem.",
+    "rarity": "uncommon",
+    "itemCategory": "consumable",
+    "completionItem": false,
+    "tags": ["Óleo"],
+    "effects": [
+      {
+        "text": "Usar: você pode mover-se até 2 zonas por movimento até o fim desta vez sua.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "consumeSelf"
+          }
+        ],
+        "activation": [
+          {
+            "kind": "moveDistanceBonus",
+            "zones": 2
+          }
+        ],
+        "duration": {
+          "kind": "untilEndOfTurn"
+        },
+        "mark": "buff"
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": 11,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.olho-do-anciao-de-freixo",
+    "artAssetId": null,
+    "name": "Olho do Ancião de Freixo",
+    "flavorText": "Cada anel viu uma estação diferente.",
+    "rarity": "rare",
+    "itemCategory": "relic",
+    "completionItem": false,
+    "tags": ["Talismã"],
+    "effects": [
+      {
+        "text": "No inventário, com pelo menos 4 atributos diferentes na mão, você recebe +9 de Precisão.",
+        "trigger": {
+          "kind": "whileHandDistinctAttributes",
+          "count": 4,
+          "op": "gte"
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "accuracy",
+                "amount": 9
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": "pinca",
+    "priceMultiplier": 1,
+    "stockPrice": null,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.osso-antigo",
     "artAssetId": "a5158b784b9e54326f69b9fdbea2c96bc80ab7956f9122f5227e670e70927476.webp",
     "name": "Osso Antigo",
@@ -1094,6 +2012,141 @@
     "scavengeTool": null,
     "priceMultiplier": 1,
     "stockPrice": 4,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.pastilha-do-coro-mudo",
+    "artAssetId": null,
+    "name": "Pastilha do Coro Mudo",
+    "flavorText": "Todos os sapos abrem a boca. Nenhum termina a nota.",
+    "rarity": "uncommon",
+    "itemCategory": "consumable",
+    "completionItem": false,
+    "tags": ["Doce"],
+    "effects": [
+      {
+        "text": "Usar: receba resistência a Sônico até o fim do próximo combate.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "consumeSelf"
+          }
+        ],
+        "activation": [
+          {
+            "kind": "elementResistance",
+            "element": "sonic"
+          }
+        ],
+        "duration": {
+          "kind": "untilNextCombatEnd"
+        },
+        "mark": "buff"
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": 9,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.patente-do-ovo-de-guarda",
+    "artAssetId": null,
+    "name": "Patente do Ovo de Guarda",
+    "flavorText": "Aprovada por unanimidade entre os que ainda não nasceram.",
+    "rarity": "uncommon",
+    "itemCategory": "document",
+    "completionItem": false,
+    "tags": ["Patente"],
+    "effects": [],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": null,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": {
+      "equipmentId": "123-123-123.chapeu-de-ovo-em-plantao",
+      "materials": [
+        {
+          "cardId": "123-123-123.palha-encantada",
+          "quantity": 3
+        },
+        {
+          "cardId": "123-123-123.pena-chamuscada",
+          "quantity": 2
+        }
+      ],
+      "gold": 10,
+      "consumed": true
+    },
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.pavio-de-orvalho",
+    "artAssetId": null,
+    "name": "Pavio de Orvalho",
+    "flavorText": "A invenção que finalmente deixou o galinheiro dormir.",
+    "rarity": "uncommon",
+    "itemCategory": "consumable",
+    "completionItem": false,
+    "tags": ["Pavio"],
+    "effects": [
+      {
+        "text": "Usar: mude o elemento da sua próxima habilidade para Água.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "consumeSelf"
+          }
+        ],
+        "activation": [
+          {
+            "kind": "changeNextAbilityElement",
+            "element": "water"
+          }
+        ],
+        "duration": {
+          "kind": "untilAbilityUsed",
+          "element": null
+        },
+        "mark": "buff"
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": 10,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.pedagio-do-farol-afundado",
+    "artAssetId": null,
+    "name": "Pedágio do Farol Afundado",
+    "flavorText": "Um navio pagou para passar. O farol é que saiu do caminho.",
+    "rarity": "rare",
+    "itemCategory": "treasure",
+    "completionItem": false,
+    "tags": ["Joia"],
+    "effects": [],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
     "recipe": null,
@@ -1180,6 +2233,71 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.pendulo-de-pressao",
+    "artAssetId": null,
+    "name": "Pêndulo de Pressão",
+    "flavorText": "O ponteiro mais rápido é o que está quase parando.",
+    "rarity": "rare",
+    "itemCategory": "relic",
+    "completionItem": false,
+    "tags": ["Medidor"],
+    "effects": [
+      {
+        "text": "No inventário, enquanto tiver até 25% do Vigor máximo, você recebe +10 de Celeridade.",
+        "trigger": {
+          "kind": "whileVigorRatio",
+          "percent": 25,
+          "op": "lte"
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "celerity",
+                "amount": 10
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": null,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.pente-de-colheita-tardia",
+    "artAssetId": null,
+    "name": "Pente de Colheita Tardia",
+    "flavorText": "Passa pelo capulho sem acordar o espantalho.",
+    "rarity": "common",
+    "itemCategory": "tool",
+    "completionItem": false,
+    "tags": ["Pente"],
+    "effects": [],
+    "toolKind": "pente",
+    "scavengeZoneTypes": ["rural"],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": 20,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.pergaminho-antigo",
     "artAssetId": "3dd2a9c981cb15f2b46198a5b564c3eec9bdf3c432b0390d26df8613cf8e4214.webp",
     "name": "Pergaminho Antigo",
@@ -1194,6 +2312,26 @@
     "scavengeTool": null,
     "priceMultiplier": 1,
     "stockPrice": 12,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.pinca-de-enxertia",
+    "artAssetId": null,
+    "name": "Pinça de Enxertia",
+    "flavorText": "Devolve à árvore o que não couber no bolso.",
+    "rarity": "uncommon",
+    "itemCategory": "tool",
+    "completionItem": false,
+    "tags": ["Pinça"],
+    "effects": [],
+    "toolKind": "pinca",
+    "scavengeZoneTypes": ["forest"],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": 25,
     "stockQuantity": 1,
     "boosterCollectionId": null,
     "recipe": null,
@@ -1280,6 +2418,51 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.poeira-de-asa-alta",
+    "artAssetId": null,
+    "name": "Poeira de Asa Alta",
+    "flavorText": "O grifo deixa no ninho tudo que pesa.",
+    "rarity": "uncommon",
+    "itemCategory": "consumable",
+    "completionItem": false,
+    "tags": ["Pó"],
+    "effects": [
+      {
+        "text": "Usar: receba +7 de Esquiva até realizar um ataque.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "consumeSelf"
+          }
+        ],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "evasion",
+                "amount": 7
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "untilAttackMade"
+        },
+        "mark": "buff"
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": 10,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.polvora-prismatica",
     "artAssetId": "f86fde689ffcced9a88d8893e9a5d411d504d338a6fb2f5d89273f7a63f69f45.webp",
     "name": "Pólvora Prismática",
@@ -1294,6 +2477,51 @@
     "scavengeTool": null,
     "priceMultiplier": 1,
     "stockPrice": null,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.pomada-de-espinho-invertido",
+    "artAssetId": null,
+    "name": "Pomada de Espinho Invertido",
+    "flavorText": "O espinho sai com a ponta virada para fora.",
+    "rarity": "uncommon",
+    "itemCategory": "consumable",
+    "completionItem": false,
+    "tags": ["Unguento"],
+    "effects": [
+      {
+        "text": "Usar: receba +7 de Perfuração até o fim do próximo combate.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "consumeSelf"
+          }
+        ],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "piercing",
+                "amount": 7
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "untilNextCombatEnd"
+        },
+        "mark": "buff"
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": "pinca",
+    "priceMultiplier": 1,
+    "stockPrice": 11,
     "stockQuantity": 1,
     "boosterCollectionId": null,
     "recipe": null,
@@ -1334,6 +2562,67 @@
     "scavengeTool": null,
     "priceMultiplier": 1,
     "stockPrice": 12,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.primeiro-rebite-do-golem",
+    "artAssetId": null,
+    "name": "Primeiro Rebite do Golem",
+    "flavorText": "Três turnos de martelo para uma única cabeça.",
+    "rarity": "epic",
+    "itemCategory": "treasure",
+    "completionItem": false,
+    "tags": ["Antiguidade"],
+    "effects": [],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": null,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.raspadinha-de-nucleo",
+    "artAssetId": null,
+    "name": "Raspadinha de Núcleo",
+    "flavorText": "A porta foi para a guarda. O gelo foi para a sobremesa.",
+    "rarity": "uncommon",
+    "itemCategory": "consumable",
+    "completionItem": false,
+    "tags": ["Doce"],
+    "effects": [
+      {
+        "text": "Usar: mude o elemento da sua próxima habilidade para Gélido.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "consumeSelf"
+          }
+        ],
+        "activation": [
+          {
+            "kind": "changeNextAbilityElement",
+            "element": "frost"
+          }
+        ],
+        "duration": {
+          "kind": "untilAbilityUsed",
+          "element": null
+        },
+        "mark": "buff"
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": 10,
     "stockQuantity": 1,
     "boosterCollectionId": null,
     "recipe": null,
@@ -1460,6 +2749,51 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.sal-de-vigilia",
+    "artAssetId": null,
+    "name": "Sal de Vigília",
+    "flavorText": "Arde mais no nevoeiro.",
+    "rarity": "common",
+    "itemCategory": "consumable",
+    "completionItem": false,
+    "tags": ["Sal"],
+    "effects": [
+      {
+        "text": "Usar: receba +6 de Precisão até o fim do próximo combate.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "consumeSelf"
+          }
+        ],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "accuracy",
+                "amount": 6
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "untilNextCombatEnd"
+        },
+        "mark": "buff"
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": 5,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.seda-polar",
     "artAssetId": "c43375cd69e54ee152fd1977137681ddae5d2df17d443258d671d57338886be5.webp",
     "name": "Seda Polar",
@@ -1500,6 +2834,49 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.semente-de-segunda-folha",
+    "artAssetId": null,
+    "name": "Semente de Segunda Folha",
+    "flavorText": "O broto já nasce com a dobra da página.",
+    "rarity": "uncommon",
+    "itemCategory": "consumable",
+    "completionItem": false,
+    "tags": ["Semente"],
+    "effects": [
+      {
+        "text": "Usar: leve 1 carta de Sabedoria da pilha de descarte de atributos para sua mão.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "consumeSelf"
+          }
+        ],
+        "activation": [
+          {
+            "kind": "searchAttribute",
+            "attribute": "wisdom",
+            "count": 1,
+            "source": "discardPile",
+            "shuffle": false
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
+        "mark": null
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": "pinca",
+    "priceMultiplier": 1,
+    "stockPrice": 12,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.semente-estelar",
     "artAssetId": "d02683d43603096b90798ef0a909dd938b75c989ef85e29282ef2d99913f3e8a.webp",
     "name": "Semente Estelar",
@@ -1509,6 +2886,51 @@
     "completionItem": false,
     "tags": ["Planta", "Cósmico"],
     "effects": [],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": null,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.soldo-do-guarda-ausente",
+    "artAssetId": null,
+    "name": "Soldo do Guarda Ausente",
+    "flavorText": "A muralha paga até quem não voltou.",
+    "rarity": "uncommon",
+    "itemCategory": "relic",
+    "completionItem": false,
+    "tags": ["Moeda"],
+    "effects": [
+      {
+        "text": "No inventário, enquanto tiver até 5 de ouro, você recebe +6 de Defesa.",
+        "trigger": {
+          "kind": "whileGold",
+          "value": 5,
+          "op": "lte"
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "defense",
+                "amount": 6
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
     "toolKind": null,
     "scavengeZoneTypes": [],
     "scavengeTool": null,
@@ -1680,6 +3102,51 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.tranca-de-junco-seco",
+    "artAssetId": null,
+    "name": "Trança de Junco Seco",
+    "flavorText": "As fibras incham antes da pancada.",
+    "rarity": "common",
+    "itemCategory": "consumable",
+    "completionItem": false,
+    "tags": ["Amarra"],
+    "effects": [
+      {
+        "text": "Usar: receba +5 de Defesa até sofrer dano.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "consumeSelf"
+          }
+        ],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "defense",
+                "amount": 5
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "untilDamageTaken"
+        },
+        "mark": "buff"
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": 6,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.tubo-de-latao",
     "artAssetId": "5dcab088680b630f2426244940cdc0d32651ee028bf49af4fc42b4bcb4ef4992.webp",
     "name": "Tubo de Latão",
@@ -1694,6 +3161,47 @@
     "scavengeTool": null,
     "priceMultiplier": 1,
     "stockPrice": 12,
+    "stockQuantity": 1,
+    "boosterCollectionId": null,
+    "recipe": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.vela-de-cera-negra",
+    "artAssetId": null,
+    "name": "Vela de Cera Negra",
+    "flavorText": "A chama escurece tudo, menos o caminho de volta.",
+    "rarity": "rare",
+    "itemCategory": "consumable",
+    "completionItem": false,
+    "tags": ["Vela"],
+    "effects": [
+      {
+        "text": "Usar: receba imunidade a Obscuro por 1 combate.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "consumeSelf"
+          }
+        ],
+        "activation": [
+          {
+            "kind": "elementImmunity",
+            "element": "dark"
+          }
+        ],
+        "duration": {
+          "kind": "forCombats",
+          "count": 1
+        },
+        "mark": "buff"
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "priceMultiplier": 1,
+    "stockPrice": 22,
     "stockQuantity": 1,
     "boosterCollectionId": null,
     "recipe": null,

@@ -1,0 +1,41 @@
+# Coleção 123-123-123 · Plano de conclusão
+
+**18/12/2026 · Etapa 01 em revisão.** Comece pelo [dossiê](01-dossie.md) e pelo [atlas das 40 zonas](01-atlas.md). O autor ainda precisa decidir a história e a vitória. Não gerar cartas até aprovar o dossiê. Depois, iniciar a etapa 02 somente com autorização.
+
+O [catálogo local](../../content/123-123-123/) tem 427 cartas em rascunho. A coleção chama-se “OFICIAL MONTANDO PRA VALER”. O nome da dimensão continua aberto. A contagem mede conteúdo, não jogabilidade. Nenhuma das nove missões aparece num quadro e ainda não há Carta de Dimensão.
+
+## Ordem de trabalho
+
+| Etapa | Entrega e critério para avançar | Cartas novas |
+|---|---|---:|
+| 01 | Aprovar mundo, conflitos, chegada, conclusão, itens, chefe e prêmio no dossiê | 0 |
+| 02 | [Mapear a economia](02-economia.md) dos 234 recursos, origem e consumo de cada material | 0 |
+| 03 | Criar os três itens de conclusão e reservar duas fontes por item | 3 |
+| 04 | Completar ferramentas e consumíveis, conferir coleta real nos decks planejados | 16 |
+| 05 | Classificar 48 eventos aleatórios e preencher os déficits regionais | 112 |
+| 06 | Revisar dificuldade, fuga, resultados e distribuição dos 96 combates | 0 |
+| 07 | Definir origem, etapas e recompensas de 60 missões, incluindo as nove atuais | 51 |
+| 08 | Distribuir 12 montarias entre estábulos e prêmios | 8 |
+| 09 | [Revisar 40 zonas](09-12-integracao.md), vincular missões, mercados e ferreiros | 0 |
+| 10 | Montar e conferir 16 decks de eventos e 16 de recompensas | 0 |
+| 11 | Criar a Carta de Dimensão com objetivo alcançável | 1 |
+| 12 | Conferir artes, publicar dependências, validar composição e testar partidas | 0 |
+| **Total proposto** | **427 existentes + 191 novas = 618** | **191** |
+
+## Controle de produção
+
+- [Metas, decisões por categoria e 20 lotes](03-08-producao.md). Cada lote é uma divisão de trabalho. A numeração não substitui a ordem de dependências.
+- [Inventário das 427 cartas](inventario.csv) com IDs, estado, vínculos de arte e campos de acompanhamento.
+- [Recursos e fontes](recursos.csv), [eventos](eventos.csv), [missões](missoes.csv), [zonas](zonas.csv) e [composição dos decks](baralhos.csv). CSV em UTF-8 com separador ponto e vírgula. Campos de planejamento vazios aguardam definição. Manter uma linha por ID, exceto nos decks, onde a chave é tipo de zona, deck e ID.
+- Ao fechar um lote, registrar data, IDs, quantidade aceita, pendências e verificação. Atualizar as planilhas pelo ID sem perder decisões manuais. Contar títulos distintos separadamente das cópias. Os CSV são instrumentos de revisão, não arquivos de importação.
+- As metas são propostas editoriais. O [guia](../PROMPT-GERACAO-DE-CARTAS.md) §§2, 6 e 8 orienta criação e importação. Consultar [regras](../README.md) §§3, 6.6, 12.6 e 21 e [spec](../SPEC-BACKEND.md) REQ-36, 47, 82, 132, 164 e 166 para validações. Nenhum documento desta pasta altera regras ou contrato.
+
+## Marcos de variedade
+
+Primeiro testar 160 eventos aleatórios. Se a repetição justificar, passar para 320 e depois 480, mantendo as outras metas. Isso levaria a 778 e 938 cartas respectivamente. A referência de cerca de 30 eventos por tipo é experimental. Classes e atributos novos ficam fora da estimativa. Não exigir 618 cartas como condição técnica para testar uma dimensão.
+
+## Registro
+
+| Data | Etapa | Resultado | Pendente |
+|---|---|---|---|
+| 18/12/2026 | Organização e 01 | Inventário inicial, plano e proposta narrativa | Revisão do autor antes de fixar o dossiê |

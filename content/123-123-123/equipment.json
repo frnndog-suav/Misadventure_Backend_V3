@@ -110,6 +110,115 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.agulha-da-arvore-mae",
+    "artAssetId": null,
+    "name": "Agulha da Árvore-Mãe",
+    "flavorText": "A prata fecha a ferida por onde o galho entrou.",
+    "rarity": "epic",
+    "slot": "weapon",
+    "tags": ["Estoque"],
+    "modifiers": [
+      {
+        "modifier": "attack",
+        "value": 20
+      }
+    ],
+    "peakRequirement": 45,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Enxerto vital",
+        "text": "Você doa 6 de vida como custo. O aliado alvo recupera 28 de vida.",
+        "id": "enxerto-vital",
+        "form": "targeted",
+        "element": "organic",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 24
+          },
+          {
+            "kind": "donateLife",
+            "amount": 6
+          }
+        ],
+        "power": null,
+        "effects": [
+          {
+            "text": "Você doa 6 de vida como custo. O aliado alvo recupera 28 de vida.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "heal",
+                "amount": 28
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 4,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "ally",
+        "duration": null,
+        "channel": null,
+        "amplify": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Enquanto equipado, habilidades de Orgânico custam 12% menos Vigor.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "elementVigorCostModifier",
+            "element": "organic",
+            "percent": -12
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 9,
+      "materials": [
+        {
+          "cardId": "123-123-123.madeira-viva",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.fio-de-prata",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 3
+        },
+        {
+          "kind": "effect",
+          "minRefinement": 6
+        }
+      ]
+    },
+    "priceMultiplier": 1.3,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.alabarda-da-guarda-real",
     "artAssetId": "bfeb4c2304f21a68cb43649a012719f08fa8b9620977a90c2eeada8057ced4f1.webp",
     "name": "Alabarda da Guarda Real",
@@ -463,7 +572,8 @@
         "usesPerTurn": 1,
         "target": "self",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": null
       }
     ],
     "effects": [
@@ -566,7 +676,8 @@
         "usesPerTurn": 1,
         "target": "self",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": null
       }
     ],
     "effects": [],
@@ -696,7 +807,8 @@
         "usesPerTurn": 1,
         "target": "opponent",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": null
       }
     ],
     "effects": [
@@ -962,7 +1074,8 @@
         "usesPerTurn": 1,
         "target": "opponent",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": null
       }
     ],
     "effects": [
@@ -1066,7 +1179,8 @@
         "usesPerTurn": 1,
         "target": "self",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": null
       }
     ],
     "effects": [
@@ -1178,7 +1292,8 @@
         "usesPerTurn": 1,
         "target": "self",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": null
       }
     ],
     "effects": [
@@ -1225,6 +1340,117 @@
       ]
     },
     "priceMultiplier": 1.5,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.astrolabio-da-duna-fixa",
+    "artAssetId": null,
+    "name": "Astrolábio da Duna Fixa",
+    "flavorText": "A areia corre. A estrela fica.",
+    "rarity": "rare",
+    "slot": "accessory",
+    "tags": ["Instrumento"],
+    "modifiers": [
+      {
+        "modifier": "accuracy",
+        "value": 12
+      }
+    ],
+    "peakRequirement": 30,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Norte imóvel",
+        "text": "Você ignora a desvantagem elemental nas próximas 2 habilidades deste combate.",
+        "id": "norte-imovel",
+        "form": "targeted",
+        "element": "cosmic",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 13
+          }
+        ],
+        "power": null,
+        "effects": [
+          {
+            "text": "Você ignora a desvantagem elemental nas próximas 2 habilidades deste combate.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "ignoreElementalDisadvantage"
+              }
+            ],
+            "duration": {
+              "kind": "forAbilitiesUsed",
+              "count": 2
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 2,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": null,
+        "channel": null,
+        "amplify": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Enquanto equipado, em zona Desértica, +7 de Esquiva.",
+        "trigger": {
+          "kind": "onEnterZoneFilter",
+          "zoneTypes": ["desert"],
+          "excludeZoneTypes": [],
+          "locations": [],
+          "excludeLocations": []
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "evasion",
+                "amount": 7
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileInThisZone"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 7,
+      "materials": [
+        {
+          "cardId": "123-123-123.lingote-de-latao",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.fragmento-estelar",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 4
+        }
+      ]
+    },
+    "priceMultiplier": 1.15,
     "scavengeTool": null,
     "status": "draft"
   },
@@ -1313,7 +1539,8 @@
         "usesPerTurn": 1,
         "target": "allOpponents",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": null
       }
     ],
     "effects": [],
@@ -1522,7 +1749,8 @@
           "kind": "forOwnCombatTurns",
           "turns": 3
         },
-        "channel": null
+        "channel": null,
+        "amplify": null
       }
     ],
     "effects": [
@@ -1852,7 +2080,8 @@
         "usesPerTurn": 1,
         "target": "self",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": null
       }
     ],
     "effects": [],
@@ -1978,6 +2207,117 @@
       ]
     },
     "priceMultiplier": 1.05,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.botins-da-mare-vazada",
+    "artAssetId": null,
+    "name": "Botins da Maré Vazada",
+    "flavorText": "A água sai pelo calcanhar antes de a onda voltar.",
+    "rarity": "uncommon",
+    "slot": "feet",
+    "tags": ["Botas"],
+    "modifiers": [
+      {
+        "modifier": "celerity",
+        "value": 9
+      }
+    ],
+    "peakRequirement": 15,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Rastro de espuma",
+        "text": "Você reduz em 2 o valor necessário para fugir até o fim deste combate.",
+        "id": "rastro-de-espuma",
+        "form": "targeted",
+        "element": "water",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 9
+          }
+        ],
+        "power": null,
+        "effects": [
+          {
+            "text": "Você reduz em 2 o valor necessário para fugir até o fim deste combate.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "fleeTargetModifier",
+                "amount": -2
+              }
+            ],
+            "duration": {
+              "kind": "untilNextCombatEnd"
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 2,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": null,
+        "channel": null,
+        "amplify": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Enquanto equipado, em zona Costeira, +5 de Esquiva.",
+        "trigger": {
+          "kind": "onEnterZoneFilter",
+          "zoneTypes": ["coastal"],
+          "excludeZoneTypes": [],
+          "locations": [],
+          "excludeLocations": []
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "evasion",
+                "amount": 5
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileInThisZone"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 5,
+      "materials": [
+        {
+          "cardId": "123-123-123.lona-encerada",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.remendo-de-borracha",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1,
     "scavengeTool": null,
     "status": "draft"
   },
@@ -2206,7 +2546,8 @@
         "usesPerTurn": 1,
         "target": "self",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": null
       }
     ],
     "effects": [],
@@ -2232,6 +2573,110 @@
       ]
     },
     "priceMultiplier": 0.9,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.broquel-do-sol-cativo",
+    "artAssetId": null,
+    "name": "Broquel do Sol Cativo",
+    "flavorText": "O último raio fica sob o umbigo do escudo até a próxima vigília.",
+    "rarity": "epic",
+    "slot": "shield",
+    "tags": ["Broquel"],
+    "modifiers": [
+      {
+        "modifier": "reflection",
+        "value": 20
+      }
+    ],
+    "peakRequirement": 45,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Reserva do poente",
+        "text": "O aliado alvo nocauteado retorna com 20% da vida máxima.",
+        "id": "reserva-do-poente",
+        "form": "targeted",
+        "element": "celestial",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 28
+          }
+        ],
+        "power": null,
+        "effects": [
+          {
+            "text": "O aliado alvo nocauteado retorna com 20% da vida máxima.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "reviveAlly",
+                "healthPercent": 20
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 5,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "ally",
+        "duration": null,
+        "channel": null,
+        "amplify": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Enquanto equipado, resistência a Celestial.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "elementResistance",
+            "element": "celestial"
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 9,
+      "materials": [
+        {
+          "cardId": "123-123-123.barra-de-ouro-sacro",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.lagrima-solar",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        },
+        {
+          "kind": "effect",
+          "minRefinement": 6
+        }
+      ]
+    },
+    "priceMultiplier": 1.3,
     "scavengeTool": null,
     "status": "draft"
   },
@@ -2299,7 +2744,8 @@
         "usesPerTurn": 1,
         "target": "self",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": null
       }
     ],
     "effects": [
@@ -2550,6 +2996,114 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.calcas-de-lastro-variavel",
+    "artAssetId": null,
+    "name": "Calças de Lastro Variável",
+    "flavorText": "Na descida, o peso muda de joelho.",
+    "rarity": "uncommon",
+    "slot": "legs",
+    "tags": ["Calças"],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 9
+      }
+    ],
+    "peakRequirement": 15,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Contrapeso",
+        "text": "Você troca de posição com o oponente alvo na ordem de combate neste ciclo.",
+        "id": "contrapeso",
+        "form": "targeted",
+        "element": null,
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 12
+          }
+        ],
+        "power": null,
+        "effects": [
+          {
+            "text": "Você troca de posição com o oponente alvo na ordem de combate neste ciclo.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "swapCombatOrder"
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 3,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "opponent",
+        "duration": null,
+        "channel": null,
+        "amplify": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Enquanto equipado, com até 2 cartas na mão, +5 de Defesa.",
+        "trigger": {
+          "kind": "whileHandCount",
+          "count": 2,
+          "op": "lte"
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "defense",
+                "amount": 5
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 5,
+      "materials": [
+        {
+          "cardId": "123-123-123.couro-curtido",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.mola-de-aco",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.calcoes-de-batedor-do-deserto",
     "artAssetId": "f6084de2e06d4a42cf4dacf9334fe073d5c28cc9be8196b9db59c81771cb8a87.webp",
     "name": "Calções de Batedor do Deserto",
@@ -2610,6 +3164,147 @@
     },
     "enchantment": null,
     "priceMultiplier": 0.9,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.calcoes-do-pulo-parcelado",
+    "artAssetId": null,
+    "name": "Calções do Pulo Parcelado",
+    "flavorText": "A subida é grátis. A descida vence amanhã.",
+    "rarity": "uncommon",
+    "slot": "legs",
+    "tags": ["Calções"],
+    "modifiers": [
+      {
+        "modifier": "celerity",
+        "value": 8
+      }
+    ],
+    "peakRequirement": 15,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Prestação vencida",
+        "text": "Você recebe +15 de Celeridade por 1 ciclo e −5 de Defesa por 1 ciclo.",
+        "id": "prestacao-vencida",
+        "form": "continuous",
+        "element": "air",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 16
+          }
+        ],
+        "power": null,
+        "effects": [
+          {
+            "text": "Você recebe +15 de Celeridade por 1 ciclo.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "celerity",
+                    "amount": 15
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forCombatCycles",
+              "cycles": 1
+            },
+            "mark": "buff"
+          },
+          {
+            "text": "Você recebe −5 de Defesa por 1 ciclo.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "defense",
+                    "amount": -5
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forCombatCycles",
+              "cycles": 1
+            },
+            "mark": "debuff"
+          }
+        ],
+        "cooldown": 3,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": {
+          "kind": "forCombatCycles",
+          "cycles": 1
+        },
+        "channel": null,
+        "amplify": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Enquanto equipado, em zona Lacustre, +6 de Esquiva.",
+        "trigger": {
+          "kind": "onEnterZoneFilter",
+          "zoneTypes": ["lacustrine"],
+          "excludeZoneTypes": [],
+          "locations": [],
+          "excludeLocations": []
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "evasion",
+                "amount": 6
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileInThisZone"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 5,
+      "materials": [
+        {
+          "cardId": "123-123-123.tira-de-borracha",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.mola-de-aco",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1,
     "scavengeTool": null,
     "status": "draft"
   },
@@ -2727,6 +3422,114 @@
       ]
     },
     "priceMultiplier": 1.4,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.capa-de-fila-preferencial",
+    "artAssetId": null,
+    "name": "Capa de Fila Preferencial",
+    "flavorText": "A fila anda assim que alguém veste a frente dela.",
+    "rarity": "uncommon",
+    "slot": "cape",
+    "tags": ["Uniforme"],
+    "modifiers": [
+      {
+        "modifier": "celerity",
+        "value": 10
+      }
+    ],
+    "peakRequirement": 15,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Contrapeso",
+        "text": "Você troca de posição com o oponente alvo na ordem de combate neste ciclo.",
+        "id": "contrapeso",
+        "form": "targeted",
+        "element": null,
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 12
+          }
+        ],
+        "power": null,
+        "effects": [
+          {
+            "text": "Você troca de posição com o oponente alvo na ordem de combate neste ciclo.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "swapCombatOrder"
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 3,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "opponent",
+        "duration": null,
+        "channel": null,
+        "amplify": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Enquanto equipado, com apenas 1 carta na mão, +6 de Esquiva.",
+        "trigger": {
+          "kind": "whileHandCount",
+          "count": 1,
+          "op": "eq"
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "evasion",
+                "amount": 6
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 5,
+      "materials": [
+        {
+          "cardId": "123-123-123.rolo-de-linho",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.argola-de-plastico",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1,
     "scavengeTool": null,
     "status": "draft"
   },
@@ -2861,7 +3664,8 @@
           "kind": "forOwnCombatTurns",
           "turns": 2
         },
-        "channel": null
+        "channel": null,
+        "amplify": null
       }
     ],
     "effects": [
@@ -2944,6 +3748,226 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.capuz-do-ultimo-eco",
+    "artAssetId": null,
+    "name": "Capuz do Último Eco",
+    "flavorText": "O forro repete a última ordem de quem caiu.",
+    "rarity": "rare",
+    "slot": "head",
+    "tags": ["Capuz"],
+    "modifiers": [
+      {
+        "modifier": "evasion",
+        "value": 14
+      }
+    ],
+    "peakRequirement": 30,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Voz devolvida",
+        "text": "Você devolve 2 cartas da pilha de descarte de atributos ao topo do seu deck de atributos.",
+        "id": "voz-devolvida",
+        "form": "targeted",
+        "element": "spiritual",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 14
+          }
+        ],
+        "power": null,
+        "effects": [
+          {
+            "text": "Você devolve 2 cartas da pilha de descarte de atributos ao topo do seu deck de atributos.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "returnDiscardToDeckTop",
+                "count": 2
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 3,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": null,
+        "channel": null,
+        "amplify": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Enquanto equipado, com a mão vazia, +8 de Celeridade.",
+        "trigger": {
+          "kind": "whileHandCount",
+          "count": 0,
+          "op": "eq"
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "celerity",
+                "amount": 8
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 7,
+      "materials": [
+        {
+          "cardId": "123-123-123.couro-sombrio",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.ectoplasma",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 4
+        }
+      ]
+    },
+    "priceMultiplier": 1.15,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.carimbo-de-indeferir-milagres",
+    "artAssetId": null,
+    "name": "Carimbo de Indeferir Milagres",
+    "flavorText": "O pedido de invencibilidade voltou por falta de mortalidade reconhecida.",
+    "rarity": "rare",
+    "slot": "weapon",
+    "tags": ["Carimbo"],
+    "modifiers": [
+      {
+        "modifier": "attack",
+        "value": 12
+      }
+    ],
+    "peakRequirement": 30,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Fora do molde",
+        "text": "O oponente alvo perde todos os buffs.",
+        "id": "fora-do-molde",
+        "form": "targeted",
+        "element": null,
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 17
+          }
+        ],
+        "power": null,
+        "effects": [
+          {
+            "text": "O oponente alvo perde todos os buffs.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "removeBuffs",
+                "target": "enemy"
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": "debuff"
+          }
+        ],
+        "cooldown": 3,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "opponent",
+        "duration": null,
+        "channel": null,
+        "amplify": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Enquanto equipado, em zona Urbana, +6 de Precisão.",
+        "trigger": {
+          "kind": "onEnterZoneFilter",
+          "zoneTypes": ["urban"],
+          "excludeZoneTypes": [],
+          "locations": [],
+          "excludeLocations": []
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "accuracy",
+                "amount": 6
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileInThisZone"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 7,
+      "materials": [
+        {
+          "cardId": "123-123-123.borracha-verde",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.madeira-de-freixo",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 4
+        }
+      ]
+    },
+    "priceMultiplier": 1.15,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.cetro-primordial-da-arvore-mundo",
     "artAssetId": "75cc0963d2aecc0fb02fab0db71ef76f3eb920665632dd4ee25f61e88c4dc4c5.webp",
     "name": "Cetro Primordial da Árvore-Mundo",
@@ -3005,7 +4029,8 @@
         "usesPerTurn": 1,
         "target": "allOpponents",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": null
       }
     ],
     "effects": [
@@ -3068,6 +4093,137 @@
       ]
     },
     "priceMultiplier": 1.5,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.chapeu-de-ovo-em-plantao",
+    "artAssetId": null,
+    "name": "Chapéu de Ovo em Plantão",
+    "flavorText": "O galo bateu o ponto e deixou o substituto chocando.",
+    "rarity": "uncommon",
+    "slot": "head",
+    "tags": ["Chapéu"],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 9
+      }
+    ],
+    "peakRequirement": 15,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Nascer adiantado",
+        "text": "O oponente alvo recebe um ataque (Ataque + Poder 10). Sua próxima habilidade neste combate passa a ser de Fogo. Amplificar (até 2×): descarte 1 carta de Força da mão para a pilha de descarte de atributos: +3 de Poder.",
+        "id": "nascer-adiantado",
+        "form": "targeted",
+        "element": "fire",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 12
+          }
+        ],
+        "power": 10,
+        "effects": [
+          {
+            "text": "Sua próxima habilidade neste combate passa a ser de Fogo.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "changeNextAbilityElement",
+                "element": "fire"
+              }
+            ],
+            "duration": {
+              "kind": "untilAbilityUsed",
+              "element": null
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 2,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "opponent",
+        "duration": null,
+        "channel": null,
+        "amplify": {
+          "unitCost": [
+            {
+              "kind": "discardFromHand",
+              "requirements": [
+                {
+                  "attribute": "strength",
+                  "count": 1
+                }
+              ],
+              "excludeAttributes": [],
+              "constraint": "none",
+              "random": false
+            }
+          ],
+          "maxUnits": 2,
+          "powerPerUnit": 3,
+          "effectsPerUnit": [],
+          "text": "Amplificar (até 2×): descarte 1 carta de Força da mão para a pilha de descarte de atributos: +3 de Poder."
+        }
+      }
+    ],
+    "effects": [
+      {
+        "text": "Enquanto equipado, com 2 cartas de Força ou mais na mão, +5 de Ataque.",
+        "trigger": {
+          "kind": "whileHandAttributeCount",
+          "attributes": ["strength"],
+          "mode": "each",
+          "count": 2,
+          "op": "gte"
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "attack",
+                "amount": 5
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 5,
+      "materials": [
+        {
+          "cardId": "123-123-123.palha-encantada",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.pena-chamuscada",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1,
     "scavengeTool": null,
     "status": "draft"
   },
@@ -3171,7 +4327,8 @@
         "usesPerTurn": 1,
         "target": "opponent",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": null
       }
     ],
     "effects": [],
@@ -3193,6 +4350,244 @@
       ]
     },
     "priceMultiplier": 1.1,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.colete-de-queijo-de-emergencia",
+    "artAssetId": null,
+    "name": "Colete de Queijo de Emergência",
+    "flavorText": "Em caso de fome, quebre a casca.",
+    "rarity": "uncommon",
+    "slot": "torso",
+    "tags": ["Colete"],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 9
+      }
+    ],
+    "peakRequirement": 15,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Ração de reserva",
+        "text": "Você paga 3 de ouro como custo e recupera 18 de vida.",
+        "id": "racao-de-reserva",
+        "form": "targeted",
+        "element": null,
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 10
+          },
+          {
+            "kind": "payGold",
+            "amount": 3
+          }
+        ],
+        "power": null,
+        "effects": [
+          {
+            "text": "Você paga 3 de ouro como custo e recupera 18 de vida.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "heal",
+                "amount": 18
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 3,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": null,
+        "channel": null,
+        "amplify": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Enquanto equipado, com até 3 de ouro, +6 de Defesa.",
+        "trigger": {
+          "kind": "whileGold",
+          "value": 3,
+          "op": "lte"
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "defense",
+                "amount": 6
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 5,
+      "materials": [
+        {
+          "cardId": "123-123-123.roda-de-queijo-curado",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.couro-curtido",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.colher-de-provar-caldeira",
+    "artAssetId": null,
+    "name": "Colher de Provar Caldeira",
+    "flavorText": "O caldo está no ponto de fundir o talher.",
+    "rarity": "rare",
+    "slot": "weapon",
+    "tags": ["Colher", "Duas mãos"],
+    "modifiers": [
+      {
+        "modifier": "attack",
+        "value": 14
+      }
+    ],
+    "peakRequirement": 30,
+    "classRestriction": [],
+    "blocksShield": true,
+    "abilities": [
+      {
+        "name": "Ruptura harmônica",
+        "text": "O oponente alvo recebe um ataque (Ataque + Poder 12). Você reduz a Precisão do oponente alvo em 6 por 1 ciclo. Amplificar (até 2×): descarte 1 carta de Espírito da mão para a pilha de descarte de atributos: +3 de Poder.",
+        "id": "ruptura-harmonica",
+        "form": "targeted",
+        "element": "sonic",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 18
+          }
+        ],
+        "power": 12,
+        "effects": [
+          {
+            "text": "Você reduz a Precisão do oponente alvo em 6 por 1 ciclo.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "enemyModifierFlat",
+                "changes": [
+                  {
+                    "modifier": "accuracy",
+                    "amount": -6
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forCombatCycles",
+              "cycles": 1
+            },
+            "mark": "debuff"
+          }
+        ],
+        "cooldown": 2,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "opponent",
+        "duration": null,
+        "channel": null,
+        "amplify": {
+          "unitCost": [
+            {
+              "kind": "discardFromHand",
+              "requirements": [
+                {
+                  "attribute": "spirit",
+                  "count": 1
+                }
+              ],
+              "excludeAttributes": [],
+              "constraint": "none",
+              "random": false
+            }
+          ],
+          "maxUnits": 2,
+          "powerPerUnit": 3,
+          "effectsPerUnit": [],
+          "text": "Amplificar (até 2×): descarte 1 carta de Espírito da mão para a pilha de descarte de atributos: +3 de Poder."
+        }
+      }
+    ],
+    "effects": [
+      {
+        "text": "Enquanto equipado, resistência a Fogo.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "elementResistance",
+            "element": "fire"
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 7,
+      "materials": [
+        {
+          "cardId": "123-123-123.tubo-de-latao",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.chapa-esmaltada",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 4
+        }
+      ]
+    },
+    "priceMultiplier": 1.15,
     "scavengeTool": null,
     "status": "draft"
   },
@@ -3542,6 +4937,106 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.cota-de-sangria-verde",
+    "artAssetId": null,
+    "name": "Cota de Sangria Verde",
+    "flavorText": "A primeira camada bebe o veneno. A segunda continua seca.",
+    "rarity": "rare",
+    "slot": "torso",
+    "tags": ["Armadura"],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 12
+      }
+    ],
+    "peakRequirement": 30,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Sangria limpa",
+        "text": "Você remove todos os seus debuffs.",
+        "id": "sangria-limpa",
+        "form": "targeted",
+        "element": "organic",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 16
+          }
+        ],
+        "power": null,
+        "effects": [
+          {
+            "text": "Você remove todos os seus debuffs.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "removeDebuffs",
+                "target": "self"
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 3,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": null,
+        "channel": null,
+        "amplify": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Enquanto equipado, resistência a Tóxico.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "elementResistance",
+            "element": "toxic"
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 7,
+      "materials": [
+        {
+          "cardId": "123-123-123.couro-curtido",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.seiva-toxica",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 4
+        }
+      ]
+    },
+    "priceMultiplier": 1.15,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.coturnos-do-passo-espectral",
     "artAssetId": "fcc2275994dc3c51318d1361744b50ea9b8d438dc994af0fa14b540c108264c7.webp",
     "name": "Coturnos do Passo Espectral",
@@ -3605,7 +5100,8 @@
         "usesPerTurn": 1,
         "target": "self",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": null
       }
     ],
     "effects": [],
@@ -3707,7 +5203,8 @@
         "usesPerTurn": 1,
         "target": "self",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": null
       }
     ],
     "effects": [
@@ -3937,7 +5434,8 @@
           "kind": "forOwnCombatTurns",
           "turns": 3
         },
-        "channel": null
+        "channel": null,
+        "amplify": null
       }
     ],
     "effects": [
@@ -3984,6 +5482,142 @@
       ]
     },
     "priceMultiplier": 1.4,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.diapasao-da-pedra-oca",
+    "artAssetId": null,
+    "name": "Diapasão da Pedra Oca",
+    "flavorText": "A nota mais grave abre caminho antes da avalanche.",
+    "rarity": "rare",
+    "slot": "weapon",
+    "tags": ["Foco"],
+    "modifiers": [
+      {
+        "modifier": "attack",
+        "value": 12
+      }
+    ],
+    "peakRequirement": 30,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Ruptura harmônica",
+        "text": "O oponente alvo recebe um ataque (Ataque + Poder 12). Você reduz a Precisão do oponente alvo em 6 por 1 ciclo. Amplificar (até 2×): descarte 1 carta de Espírito da mão para a pilha de descarte de atributos: +3 de Poder.",
+        "id": "ruptura-harmonica",
+        "form": "targeted",
+        "element": "sonic",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 18
+          }
+        ],
+        "power": 12,
+        "effects": [
+          {
+            "text": "Você reduz a Precisão do oponente alvo em 6 por 1 ciclo.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "enemyModifierFlat",
+                "changes": [
+                  {
+                    "modifier": "accuracy",
+                    "amount": -6
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forCombatCycles",
+              "cycles": 1
+            },
+            "mark": "debuff"
+          }
+        ],
+        "cooldown": 2,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "opponent",
+        "duration": null,
+        "channel": null,
+        "amplify": {
+          "unitCost": [
+            {
+              "kind": "discardFromHand",
+              "requirements": [
+                {
+                  "attribute": "spirit",
+                  "count": 1
+                }
+              ],
+              "excludeAttributes": [],
+              "constraint": "none",
+              "random": false
+            }
+          ],
+          "maxUnits": 2,
+          "powerPerUnit": 3,
+          "effectsPerUnit": [],
+          "text": "Amplificar (até 2×): descarte 1 carta de Espírito da mão para a pilha de descarte de atributos: +3 de Poder."
+        }
+      }
+    ],
+    "effects": [
+      {
+        "text": "Enquanto equipado, com pelo menos 2 cartas de Espírito na mão, +6 de Perfuração.",
+        "trigger": {
+          "kind": "whileHandAttributeCount",
+          "attributes": ["spirit"],
+          "mode": "each",
+          "count": 2,
+          "op": "gte"
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "piercing",
+                "amount": 6
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 7,
+      "materials": [
+        {
+          "cardId": "123-123-123.lingote-de-bronze",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.cristal-puro",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 4
+        }
+      ]
+    },
+    "priceMultiplier": 1.15,
     "scavengeTool": null,
     "status": "draft"
   },
@@ -4051,7 +5685,8 @@
         "usesPerTurn": 1,
         "target": "self",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": null
       }
     ],
     "effects": [
@@ -4183,6 +5818,230 @@
       ]
     },
     "priceMultiplier": 1,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.elmo-de-licitacao-fechada",
+    "artAssetId": null,
+    "name": "Elmo de Licitação Fechada",
+    "flavorText": "Só se descobre o vencedor depois de tirar a cabeça.",
+    "rarity": "rare",
+    "slot": "head",
+    "tags": ["Elmo"],
+    "modifiers": [
+      {
+        "modifier": "reflection",
+        "value": 12
+      }
+    ],
+    "peakRequirement": 30,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Lance às cegas",
+        "text": "Você coloca 1 carta da mão no topo do seu deck de atributos e compra 2 cartas desse deck para a mão.",
+        "id": "lance-as-cegas",
+        "form": "targeted",
+        "element": "arcane",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 14
+          }
+        ],
+        "power": null,
+        "effects": [
+          {
+            "text": "Você coloca 1 carta da mão no topo do seu deck de atributos e compra 2 cartas desse deck para a mão.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "handToDeckTop",
+                "count": 1
+              },
+              {
+                "kind": "drawCards",
+                "count": 2
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 2,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": null,
+        "channel": null,
+        "amplify": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Enquanto equipado, com 3 ou mais cartas de Sorte na mão, +9 de Defesa.",
+        "trigger": {
+          "kind": "whileHandAttributeCount",
+          "attributes": ["luck"],
+          "mode": "each",
+          "count": 3,
+          "op": "gte"
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "defense",
+                "amount": 9
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 7,
+      "materials": [
+        {
+          "cardId": "123-123-123.caixa-de-papelao-astral",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.fita-adesiva-magica",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 4
+        }
+      ]
+    },
+    "priceMultiplier": 1.15,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.escudo-de-atendimento-ao-polvo",
+    "artAssetId": null,
+    "name": "Escudo de Atendimento ao Polvo",
+    "flavorText": "Sete braços votaram contra. O oitavo já tinha atendido.",
+    "rarity": "rare",
+    "slot": "shield",
+    "tags": ["Guichê"],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 13
+      }
+    ],
+    "peakRequirement": 30,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Parecer unânime",
+        "text": "O oponente alvo perde 1 turno de combate.",
+        "id": "parecer-unanime",
+        "form": "targeted",
+        "element": "psychic",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 20
+          }
+        ],
+        "power": null,
+        "effects": [
+          {
+            "text": "O oponente alvo perde 1 turno de combate.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "skipEnemyTurn",
+                "count": 1
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": "debuff"
+          }
+        ],
+        "cooldown": 4,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "opponent",
+        "duration": null,
+        "channel": null,
+        "amplify": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Enquanto equipado, com 4 atributos diferentes na mão, +7 de Reflexão.",
+        "trigger": {
+          "kind": "whileHandDistinctAttributes",
+          "count": 4,
+          "op": "gte"
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "reflection",
+                "amount": 7
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 7,
+      "materials": [
+        {
+          "cardId": "123-123-123.ventosa",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.vidro-reforcado",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 4
+        }
+      ]
+    },
+    "priceMultiplier": 1.15,
     "scavengeTool": null,
     "status": "draft"
   },
@@ -4348,7 +6207,8 @@
           "kind": "forOwnCombatTurns",
           "turns": 2
         },
-        "channel": null
+        "channel": null,
+        "amplify": null
       }
     ],
     "effects": [
@@ -4552,6 +6412,138 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.foice-do-trigo-dormente",
+    "artAssetId": null,
+    "name": "Foice do Trigo Dormente",
+    "flavorText": "A palha fica de pé até a lâmina passar pela sombra.",
+    "rarity": "uncommon",
+    "slot": "weapon",
+    "tags": ["Foice", "Duas mãos"],
+    "modifiers": [
+      {
+        "modifier": "attack",
+        "value": 10
+      }
+    ],
+    "peakRequirement": 15,
+    "classRestriction": [],
+    "blocksShield": true,
+    "abilities": [
+      {
+        "name": "Ceifa rente",
+        "text": "O oponente alvo recebe um ataque (Ataque + Poder 14). O oponente alvo perde 5 de Esquiva até o fim deste turno. Amplificar (até 2×): descarte 1 carta de Destreza da mão para a pilha de descarte de atributos: +4 de Poder.",
+        "id": "ceifa-rente",
+        "form": "targeted",
+        "element": "organic",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 14
+          }
+        ],
+        "power": 14,
+        "effects": [
+          {
+            "text": "O oponente alvo perde 5 de Esquiva até o fim deste turno.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "enemyModifierFlat",
+                "changes": [
+                  {
+                    "modifier": "evasion",
+                    "amount": -5
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "untilOwnCombatTurnEnd"
+            },
+            "mark": "debuff"
+          }
+        ],
+        "cooldown": 2,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "opponent",
+        "duration": null,
+        "channel": null,
+        "amplify": {
+          "unitCost": [
+            {
+              "kind": "discardFromHand",
+              "requirements": [
+                {
+                  "attribute": "dexterity",
+                  "count": 1
+                }
+              ],
+              "excludeAttributes": [],
+              "constraint": "none",
+              "random": false
+            }
+          ],
+          "maxUnits": 2,
+          "powerPerUnit": 4,
+          "effectsPerUnit": [],
+          "text": "Amplificar (até 2×): descarte 1 carta de Destreza da mão para a pilha de descarte de atributos: +4 de Poder."
+        }
+      }
+    ],
+    "effects": [
+      {
+        "text": "Enquanto equipado, ao enfrentar um inimigo do tipo Planta, +5 de Ataque até o fim dele.",
+        "trigger": {
+          "kind": "onEngageEnemyType",
+          "enemyTypes": ["plant"]
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "attack",
+                "amount": 5
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "untilNextCombatEnd"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 5,
+      "materials": [
+        {
+          "cardId": "123-123-123.madeira-de-freixo",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.lingote-de-ferro",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.frigideira-de-ferro-fundido-da-vovo",
     "artAssetId": "793f55bb308e5e3a732b05be463559e1a289d1a63ffd3cc1b7bc4225f4fe4169.webp",
     "name": "Frigideira de Ferro Fundido da Vovó",
@@ -4615,7 +6607,8 @@
         "usesPerTurn": 1,
         "target": "opponent",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": null
       }
     ],
     "effects": [],
@@ -4699,6 +6692,123 @@
       "materials": [
         {
           "cardId": "123-123-123.borracha-verde",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.gravata-da-locomula",
+    "artAssetId": null,
+    "name": "Gravata da Locomula",
+    "flavorText": "Toda promoção vem com mais um vagão.",
+    "rarity": "uncommon",
+    "slot": "accessory",
+    "tags": ["Gravata"],
+    "modifiers": [
+      {
+        "modifier": "accuracy",
+        "value": 10
+      }
+    ],
+    "peakRequirement": 15,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Apito de saída",
+        "text": "O aliado alvo recebe +12 de Celeridade por 2 ciclos.",
+        "id": "apito-de-saida",
+        "form": "targeted",
+        "element": "sonic",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 12
+          }
+        ],
+        "power": null,
+        "effects": [
+          {
+            "text": "O aliado alvo recebe +12 de Celeridade por 2 ciclos.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "celerity",
+                    "amount": 12
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "forCombatCycles",
+              "cycles": 2
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 3,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "ally",
+        "duration": null,
+        "channel": null,
+        "amplify": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Enquanto equipado, em zona Industrial, +6 de Celeridade.",
+        "trigger": {
+          "kind": "onEnterZoneFilter",
+          "zoneTypes": ["industrial"],
+          "excludeZoneTypes": [],
+          "locations": [],
+          "excludeLocations": []
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "celerity",
+                "amount": 6
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileInThisZone"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 5,
+      "materials": [
+        {
+          "cardId": "123-123-123.fita-adesiva",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.placa-de-circuito",
           "quantity": 1
         }
       ]
@@ -4844,7 +6954,8 @@
         "usesPerTurn": 1,
         "target": "opponent",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": null
       }
     ],
     "effects": [],
@@ -4919,7 +7030,8 @@
         "usesPerTurn": 1,
         "target": "opponent",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": null
       }
     ],
     "effects": [
@@ -5149,7 +7261,8 @@
           "kind": "forOwnCombatTurns",
           "turns": 2
         },
-        "channel": null
+        "channel": null,
+        "amplify": null
       }
     ],
     "effects": [
@@ -5260,6 +7373,120 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.manto-de-vidro-fiado",
+    "artAssetId": null,
+    "name": "Manto de Vidro Fiado",
+    "flavorText": "No escuro, a costura escolhe que cor devolver.",
+    "rarity": "rare",
+    "slot": "cape",
+    "tags": ["Manto"],
+    "modifiers": [
+      {
+        "modifier": "evasion",
+        "value": 13
+      }
+    ],
+    "peakRequirement": 30,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Refração inversa",
+        "text": "Você inverte as relações elementais por 1 ciclo.",
+        "id": "refracao-inversa",
+        "form": "continuous",
+        "element": "arcane",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 14
+          }
+        ],
+        "power": null,
+        "effects": [
+          {
+            "text": "Você inverte as relações elementais por 1 ciclo.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "invertElementalRelations"
+              }
+            ],
+            "duration": {
+              "kind": "forCombatCycles",
+              "cycles": 1
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 3,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": {
+          "kind": "forCombatCycles",
+          "cycles": 1
+        },
+        "channel": null,
+        "amplify": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Enquanto equipado, com 2 ou mais cartas de Inteligência na mão, +6 de Reflexão.",
+        "trigger": {
+          "kind": "whileHandAttributeCount",
+          "attributes": ["intelligence"],
+          "mode": "each",
+          "count": 2,
+          "op": "gte"
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "reflection",
+                "amount": 6
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 7,
+      "materials": [
+        {
+          "cardId": "123-123-123.vidro-reforcado",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.fio-de-prata",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 4
+        }
+      ]
+    },
+    "priceMultiplier": 1.15,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.manto-estelar-do-arquimago",
     "artAssetId": "5c98cbf79408f6051c0a6a88d2235404416abc25c4e3c3f16ac6cdc79a87d371.webp",
     "name": "Manto Estelar do Arquimago",
@@ -5330,7 +7557,8 @@
           "kind": "forOwnCombatTurns",
           "turns": 3
         },
-        "channel": null
+        "channel": null,
+        "amplify": null
       }
     ],
     "effects": [
@@ -5596,7 +7824,8 @@
         "usesPerTurn": 1,
         "target": "opponent",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": null
       }
     ],
     "effects": [
@@ -5720,7 +7949,8 @@
         "usesPerTurn": 1,
         "target": "self",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": null
       }
     ],
     "effects": [
@@ -5927,7 +8157,8 @@
         "usesPerTurn": 1,
         "target": "opponent",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": null
       }
     ],
     "effects": [
@@ -5969,6 +8200,122 @@
       ]
     },
     "priceMultiplier": 1.25,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.paves-da-ponte-suspensa",
+    "artAssetId": null,
+    "name": "Pavês da Ponte Suspensa",
+    "flavorText": "Cada tábua ainda prende uma ponta da ponte.",
+    "rarity": "uncommon",
+    "slot": "shield",
+    "tags": ["Pavês"],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 9
+      }
+    ],
+    "peakRequirement": 15,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Sustentar a linha",
+        "text": "O aliado alvo recebe +9 de Defesa até sofrer dano.",
+        "id": "sustentar-a-linha",
+        "form": "targeted",
+        "element": null,
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 12
+          }
+        ],
+        "power": null,
+        "effects": [
+          {
+            "text": "O aliado alvo recebe +9 de Defesa até sofrer dano.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "defense",
+                    "amount": 9
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "untilDamageTaken"
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 2,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "ally",
+        "duration": null,
+        "channel": null,
+        "amplify": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Enquanto equipado, em zona Fluvial, +5 de Defesa.",
+        "trigger": {
+          "kind": "onEnterZoneFilter",
+          "zoneTypes": ["fluvial"],
+          "excludeZoneTypes": [],
+          "locations": [],
+          "excludeLocations": []
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "defense",
+                "amount": 5
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileInThisZone"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 5,
+      "materials": [
+        {
+          "cardId": "123-123-123.tabua-de-carvalho",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.corda-encerada",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1,
     "scavengeTool": null,
     "status": "draft"
   },
@@ -6036,7 +8383,8 @@
         "usesPerTurn": 1,
         "target": "self",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": null
       }
     ],
     "effects": [
@@ -6078,6 +8426,121 @@
       ]
     },
     "priceMultiplier": 1.3,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.perneiras-de-crosta-fria",
+    "artAssetId": null,
+    "name": "Perneiras de Crosta Fria",
+    "flavorText": "Quando a ponte cede, a crosta sobe pelas canelas.",
+    "rarity": "rare",
+    "slot": "legs",
+    "tags": ["Grevas"],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 12
+      }
+    ],
+    "peakRequirement": 30,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Têmpera súbita",
+        "text": "Você recebe imunidade a Fogo por 1 ciclo.",
+        "id": "tempera-subita",
+        "form": "continuous",
+        "element": "frost",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 15
+          }
+        ],
+        "power": null,
+        "effects": [
+          {
+            "text": "Você recebe imunidade a Fogo por 1 ciclo.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "elementImmunity",
+                "element": "fire"
+              }
+            ],
+            "duration": {
+              "kind": "forCombatCycles",
+              "cycles": 1
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 3,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": {
+          "kind": "forCombatCycles",
+          "cycles": 1
+        },
+        "channel": null,
+        "amplify": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Enquanto equipado, em zona Vulcânica, +7 de Defesa.",
+        "trigger": {
+          "kind": "onEnterZoneFilter",
+          "zoneTypes": ["volcanic"],
+          "excludeZoneTypes": [],
+          "locations": [],
+          "excludeLocations": []
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "defense",
+                "amount": 7
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileInThisZone"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 7,
+      "materials": [
+        {
+          "cardId": "123-123-123.fragmento-de-obsidiana",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.tecido-ignifugo",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 4
+        }
+      ]
+    },
+    "priceMultiplier": 1.15,
     "scavengeTool": null,
     "status": "draft"
   },
@@ -6140,7 +8603,8 @@
         "usesPerTurn": 1,
         "target": "allOpponents",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": null
       }
     ],
     "effects": [
@@ -6191,6 +8655,114 @@
       ]
     },
     "priceMultiplier": 1.4,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.regua-de-corte-do-mestre",
+    "artAssetId": null,
+    "name": "Régua de Corte do Mestre",
+    "flavorText": "O mestre corta tudo que ultrapassa o molde. Até feitiço.",
+    "rarity": "rare",
+    "slot": "weapon",
+    "tags": ["Lâmina"],
+    "modifiers": [
+      {
+        "modifier": "piercing",
+        "value": 13
+      }
+    ],
+    "peakRequirement": 30,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Fora do molde",
+        "text": "O oponente alvo perde todos os buffs.",
+        "id": "fora-do-molde",
+        "form": "targeted",
+        "element": null,
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 17
+          }
+        ],
+        "power": null,
+        "effects": [
+          {
+            "text": "O oponente alvo perde todos os buffs.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "removeBuffs",
+                "target": "enemy"
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": "debuff"
+          }
+        ],
+        "cooldown": 3,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "opponent",
+        "duration": null,
+        "channel": null,
+        "amplify": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Enquanto equipado, ao enfrentar um Constructo, +7 de Precisão até o fim do combate.",
+        "trigger": {
+          "kind": "onEngageEnemyType",
+          "enemyTypes": ["construct"]
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "accuracy",
+                "amount": 7
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "untilNextCombatEnd"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 7,
+      "materials": [
+        {
+          "cardId": "123-123-123.barra-de-aco",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.pistao-de-ferro",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 4
+        }
+      ]
+    },
+    "priceMultiplier": 1.15,
     "scavengeTool": null,
     "status": "draft"
   },
@@ -6258,7 +8830,8 @@
         "usesPerTurn": 1,
         "target": "allOpponents",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": null
       }
     ],
     "effects": [
@@ -6365,7 +8938,8 @@
         "usesPerTurn": 1,
         "target": "self",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": null
       }
     ],
     "effects": [
@@ -6408,6 +8982,122 @@
       ]
     },
     "priceMultiplier": 1.25,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.sinetes-do-voto-partido",
+    "artAssetId": null,
+    "name": "Sinetes do Voto Partido",
+    "flavorText": "Separadas, as metades ainda seguram a mesma muralha.",
+    "rarity": "uncommon",
+    "slot": "accessory",
+    "tags": ["Anéis"],
+    "modifiers": [
+      {
+        "modifier": "accuracy",
+        "value": 10
+      }
+    ],
+    "peakRequirement": 15,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Sustentar a linha",
+        "text": "O aliado alvo recebe +9 de Defesa até sofrer dano.",
+        "id": "sustentar-a-linha",
+        "form": "targeted",
+        "element": null,
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 12
+          }
+        ],
+        "power": null,
+        "effects": [
+          {
+            "text": "O aliado alvo recebe +9 de Defesa até sofrer dano.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "defense",
+                    "amount": 9
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "untilDamageTaken"
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 2,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "ally",
+        "duration": null,
+        "channel": null,
+        "amplify": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Enquanto equipado, com 2 ou mais cartas de Carisma na mão, +5 de Defesa.",
+        "trigger": {
+          "kind": "whileHandAttributeCount",
+          "attributes": ["charisma"],
+          "mode": "each",
+          "count": 2,
+          "op": "gte"
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "defense",
+                "amount": 5
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 5,
+      "materials": [
+        {
+          "cardId": "123-123-123.lingote-de-prata",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.fecho-de-ouro",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        }
+      ]
+    },
+    "priceMultiplier": 1,
     "scavengeTool": null,
     "status": "draft"
   },
@@ -6479,7 +9169,8 @@
         "usesPerTurn": 1,
         "target": "allOpponents",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": null
       }
     ],
     "effects": [
@@ -6613,7 +9304,8 @@
         "usesPerTurn": 1,
         "target": "self",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": null
       }
     ],
     "effects": [],
@@ -6643,6 +9335,110 @@
       ]
     },
     "priceMultiplier": 1.4,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.tamancos-de-balsa-individual",
+    "artAssetId": null,
+    "name": "Tamancos de Balsa Individual",
+    "flavorText": "A passagem é por pé. O esquerdo aceita fiado.",
+    "rarity": "common",
+    "slot": "feet",
+    "tags": ["Tamancos"],
+    "modifiers": [
+      {
+        "modifier": "evasion",
+        "value": 5
+      }
+    ],
+    "peakRequirement": null,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Rastro de espuma",
+        "text": "Você reduz em 2 o valor necessário para fugir até o fim deste combate.",
+        "id": "rastro-de-espuma",
+        "form": "targeted",
+        "element": "water",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 9
+          }
+        ],
+        "power": null,
+        "effects": [
+          {
+            "text": "Você reduz em 2 o valor necessário para fugir até o fim deste combate.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "fleeTargetModifier",
+                "amount": -2
+              }
+            ],
+            "duration": {
+              "kind": "untilNextCombatEnd"
+            },
+            "mark": "buff"
+          }
+        ],
+        "cooldown": 2,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "self",
+        "duration": null,
+        "channel": null,
+        "amplify": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Enquanto equipado, em zona Fluvial, +3 de Celeridade.",
+        "trigger": {
+          "kind": "onEnterZoneFilter",
+          "zoneTypes": ["fluvial"],
+          "excludeZoneTypes": [],
+          "locations": [],
+          "excludeLocations": []
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "celerity",
+                "amount": 3
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileInThisZone"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 3,
+      "materials": [
+        {
+          "cardId": "123-123-123.tabua-podre",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.corda-encerada",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": null,
+    "priceMultiplier": 1,
     "scavengeTool": null,
     "status": "draft"
   },
@@ -6813,7 +9609,8 @@
         "usesPerTurn": 1,
         "target": "self",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": null
       }
     ],
     "effects": [],
@@ -6979,7 +9776,8 @@
         "usesPerTurn": 1,
         "target": "allOpponents",
         "duration": null,
-        "channel": null
+        "channel": null,
+        "amplify": null
       }
     ],
     "effects": [
@@ -7097,6 +9895,119 @@
       ]
     },
     "priceMultiplier": 1,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.veu-da-lua-minguante",
+    "artAssetId": null,
+    "name": "Véu da Lua Minguante",
+    "flavorText": "Cada segredo pesa uma noite a menos.",
+    "rarity": "epic",
+    "slot": "cape",
+    "tags": ["Véu"],
+    "modifiers": [
+      {
+        "modifier": "reflection",
+        "value": 18
+      }
+    ],
+    "peakRequirement": 45,
+    "classRestriction": [],
+    "blocksShield": false,
+    "abilities": [
+      {
+        "name": "Lua nova",
+        "text": "O oponente alvo perde seu elemento por 2 ciclos.",
+        "id": "lua-nova",
+        "form": "targeted",
+        "element": "dark",
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 22
+          }
+        ],
+        "power": null,
+        "effects": [
+          {
+            "text": "O oponente alvo perde seu elemento por 2 ciclos.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "removeEnemyElement"
+              }
+            ],
+            "duration": {
+              "kind": "forCombatCycles",
+              "cycles": 2
+            },
+            "mark": "debuff"
+          }
+        ],
+        "cooldown": 4,
+        "timing": "combat",
+        "classRestriction": [],
+        "usesPerTurn": 1,
+        "target": "opponent",
+        "duration": null,
+        "channel": null,
+        "amplify": null
+      }
+    ],
+    "effects": [
+      {
+        "text": "Enquanto equipado, com 4 atributos diferentes na mão, +10 de Reflexão.",
+        "trigger": {
+          "kind": "whileHandDistinctAttributes",
+          "count": 4,
+          "op": "gte"
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "reflection",
+                "amount": 10
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "refinement": {
+      "maxLevel": 9,
+      "materials": [
+        {
+          "cardId": "123-123-123.fio-de-seda",
+          "quantity": 1
+        },
+        {
+          "cardId": "123-123-123.fio-de-eter",
+          "quantity": 1
+        }
+      ]
+    },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "effect",
+          "minRefinement": 3
+        },
+        {
+          "kind": "effect",
+          "minRefinement": 6
+        }
+      ]
+    },
+    "priceMultiplier": 1.3,
     "scavengeTool": null,
     "status": "draft"
   },

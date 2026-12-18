@@ -1,0 +1,10 @@
+ID;Título;Etapas atuais;Recompensas ou slugs;Origem planejada;Categoria;Destinos;Vínculo verificado
+123-123-123.a-coroa-do-ossario;A Coroa do Ossário;underground randomEvent|underground randomEvent|underground objectives;gema-bruta|essencia-sombria|drawRewards;;;;
+123-123-123.a-reliquia-do-desentupidor;A Relíquia do Desentupidor;urban randomEvent|religious randomEvent|religious objectives;cabo-de-vassoura|ventosa|pergaminho-antigo;;;;
+123-123-123.encomenda-da-estalagem-torta;Encomenda da Estalagem Torta;urban randomEvent|urban objectives;couro-curtido|corda-encerada|effect;;;;
+123-123-123.furia-no-galinheiro-rural;Fúria no Galinheiro Rural;rural randomEvent|rural objectives|rural objectives;palha-encantada|pena-chamuscada|drawRewards;;;;
+123-123-123.o-canto-da-bruxa-do-mangue;O Canto da Bruxa do Mangue;swamp randomEvent|swamp randomEvent|swamp objectives;seiva-toxica|ectoplasma|drawRewards;;;;
+123-123-123.o-despertar-da-serra;O Despertar da Serra;mountainous randomEvent|mountainous objectives|mountainous objectives;pena-de-grifo|minerio-de-ferro|effect;;;;
+123-123-123.o-misterio-do-cone-sagrado;O Mistério do Cone Sagrado;urban randomEvent|urban objectives|urban interaction;drawRewards|effect;;;;
+123-123-123.o-terceiro-turno-da-fabrica;O Terceiro Turno da Fábrica;industrial randomEvent|industrial randomEvent|industrial objectives;pistao-de-ferro|placa-de-circuito|drawRewards;;;;
+123-123-123.segredos-do-bosque-de-teixo;Segredos do Bosque de Teixo;forest randomEvent|forest randomEvent|forest objectives;madeira-de-teixo|musgo-brilhante|drawRewards;;;;
