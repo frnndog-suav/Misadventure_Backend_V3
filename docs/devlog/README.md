@@ -243,3 +243,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 212 | T-201 | [Amplificar: formas, Preparar, montaria e IA (FEAT-42)](212-T-201-amplificar-formas.md) | REQ-251, REQ-252, REQ-255, REQ-256 |
 | 213 | T-202 | [Verificação e entrega da FEAT-42](213-T-202-verificacao-feat-42.md) | FEAT-42 |
 | 214 | T-203 | [Equipamentos e mão (FEAT-42)](214-T-203-equipamentos.md) | REQ-102, REQ-250 a REQ-255 |
+| 215 | FEAT-42 | [Preparação da T-275 do frontend](215-FEAT-42-validacao-real.md) | FEAT-42 |
