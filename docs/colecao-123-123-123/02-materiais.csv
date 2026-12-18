@@ -17,7 +17,7 @@ ID;Material;Região;Pico de consumo por tentativa;Maior custo até máximo sem f
 123-123-123.corda-encerada;Corda Encerada;coastal;1;8;16;5;Porto de Maré-Alta;;planejar estoque
 123-123-123.couro-curtido;Couro Curtido;inhabited;1;8;53;5;Vila do Carvalho Dourado;;planejar estoque
 123-123-123.couro-fino;Couro Fino;inhabited;1;10;10;3;Vila do Carvalho Dourado;;planejar estoque
-123-123-123.couro-sombrio;Couro Sombrio;swamp;2;20;37;2;Novo evento em swamp;2;criar evento
+123-123-123.couro-sombrio;Couro Sombrio;swamp;2;20;37;2;Os Dois Foles;2;vincular evento
 123-123-123.cristal-puro;Cristal Puro;underground;2;20;27;2;As Janelas da Mina;2;vincular evento
 123-123-123.ectoplasma;Ectoplasma;lacustrine;2;20;37;2;Fogo-Fátuo do Brejo;1;vincular evento
 123-123-123.escama-draconica;Escama Dracônica;volcanic;2;20;30;2;Novo evento em volcanic;2;criar evento

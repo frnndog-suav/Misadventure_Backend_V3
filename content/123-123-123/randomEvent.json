@@ -113,6 +113,56 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.a-bainha-da-ponte",
+    "title": "A Bainha da Ponte",
+    "flavorText": "Os barqueiros costuraram uma rede por baixo do vão para aparar as ferramentas da obra. Um fio de prata se soltou e já está serrando o casco.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Força + 1 Destreza.",
+        "kind": "attributes",
+        "specific": {
+          "strength": 1,
+          "dexterity": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Procure Fio de Prata no deck de recompensas da zona. Receba 1 cópia se encontrar. Embaralhe o deck mesmo se a busca falhar.",
+      "steps": [
+        {
+          "type": "searchReward",
+          "cardId": "123-123-123.fio-de-prata"
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 5 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 5 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 5
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
+    "noEscape": true,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.a-cerca-de-mola",
     "title": "A Cerca de Mola",
     "flavorText": "Uma fita laranja segura as pontas de dois espinheiros vergados sobre a trilha. Um filhote de lobo acaba de cortar a fita com os dentes.",
@@ -552,6 +602,56 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.a-mancha-sobe-o-rio",
+    "title": "A Mancha Sobe o Rio",
+    "flavorText": "Uma bruxa pinga leite na maré negra. A gota volta contra a corrente e some na boca de um cano com o brasão da Forja.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Inteligência + 1 Sabedoria.",
+        "kind": "attributes",
+        "specific": {
+          "intelligence": 1,
+          "wisdom": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Compre 1 recompensa da zona.",
+      "steps": [
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 3 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 3 de ouro.",
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 3
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 9,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.a-manga-interditada",
     "title": "A Manga Interditada",
     "flavorText": "Ao esticar a faixa de isolamento, o fiscal prendeu a própria manga no portão. Ele oferece a abotoadura a quem conseguir soltá-lo sem reabrir a rua.",
@@ -799,6 +899,57 @@
       ]
     },
     "escapeThreshold": 9,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.a-roda-sobressalente",
+    "title": "A Roda Sobressalente",
+    "flavorText": "Uma família precisa tirar a vaca da rota da obra. O eixo da carroça aceita uma roda de queijo, mas o lavrador quer a sua palavra de que ninguém vai roer a outra.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Espírito + 1 Carisma.",
+        "kind": "attributes",
+        "specific": {
+          "spirit": 1,
+          "charisma": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Roda de Queijo Curado.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.roda-de-queijo-curado",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 3 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 3 de ouro.",
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 3
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 8,
     "noEscape": false,
     "status": "draft"
   },
@@ -1642,6 +1793,67 @@
       ]
     },
     "escapeThreshold": null,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.banho-de-lama-real",
+    "title": "Banho de Lama Real",
+    "flavorText": "O fiscal atolou até o queixo. Para salvar a reputação, abriu uma casa de banhos. Já tem fila e precisa de alguém que alcance a caixa.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Sorte + 1 qualquer.",
+        "kind": "attributes",
+        "specific": {
+          "luck": 1
+        },
+        "any": 1
+      }
+    ],
+    "goodOutcome": {
+      "text": "Ganhe 5 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Ganhe 5 de ouro.",
+            "activation": [
+              {
+                "kind": "gainGold",
+                "amount": 5
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 2 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 2 de ouro.",
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 2
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 8,
     "noEscape": false,
     "status": "draft"
   },
@@ -2969,6 +3181,68 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.farinha-de-primeira-mao",
+    "title": "Farinha de Primeira Mão",
+    "flavorText": "O moleiro pôs uma luva em cada pá do moinho para sinalizar o desvio. Agora toda carroça que passa leva um tapa de farinha.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Destreza + 1 Carisma.",
+        "kind": "attributes",
+        "specific": {
+          "dexterity": 1,
+          "charisma": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Ganhe 5 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Ganhe 5 de ouro.",
+            "activation": [
+              {
+                "kind": "gainGold",
+                "amount": 5
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 2 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 2 de ouro.",
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 2
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 8,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.fiscal-do-cone-sagrado",
     "artAssetId": "7be86946cc715691ec4b1cbb59c297b1e31a47fb30b545d882b02afef3521c8f.jpg",
     "title": "Fiscal do Cone Sagrado",
@@ -3632,6 +3906,68 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.luzes-de-marcha-a-re",
+    "title": "Luzes de Marcha à Ré",
+    "flavorText": "Os fogos repetem de trás para a frente o caminho da última caravana. Uma luz se separa das outras e recua até a palma da sua mão.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Espírito + 1 Sanidade.",
+        "kind": "attributes",
+        "specific": {
+          "spirit": 1,
+          "sanity": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Compre 2 cartas do deck de atributos.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Compre 2 cartas do deck de atributos.",
+            "activation": [
+              {
+                "kind": "drawCards",
+                "count": 2
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 6 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 6 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 6
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 11,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.mare-subita-nas-falesias",
     "title": "Maré Súbita nas Falésias",
     "flavorText": "Ondas espumantes avançam rápido contra o paredão estreito onde você caminha.",
@@ -3919,6 +4255,57 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.o-atalho-dos-fardos",
+    "title": "O Atalho dos Fardos",
+    "flavorText": "Os lavradores puxam uma ponta de palha e a fileira inteira de fardos se desenrola numa estrada. A última carroça já passou. Pode puxar de volta.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Destreza + 1 Sabedoria.",
+        "kind": "attributes",
+        "specific": {
+          "dexterity": 1,
+          "wisdom": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Palha Encantada.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.palha-encantada",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 4 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 4 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 10,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.o-avesso-da-marca",
     "title": "O Avesso da Marca",
     "flavorText": "Um guardião vira a tábua que servia de banco na praça. Sob a tinta fresca, os sulcos da madeira repetem a sequência que as árvores sussurram no bosque.",
@@ -3966,6 +4353,56 @@
       ]
     },
     "escapeThreshold": 11,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.o-avesso-do-abrigo",
+    "title": "O Avesso do Abrigo",
+    "flavorText": "Para esconder a luz dos refugiados, as bruxas viraram os tapetes de musgo do avesso. Um deles ainda deixa passar um fio verde entre as raízes.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Destreza + 1 Sabedoria.",
+        "kind": "attributes",
+        "specific": {
+          "dexterity": 1,
+          "wisdom": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Procure Musgo Brilhante no deck de recompensas da zona. Receba 1 cópia se encontrar. Embaralhe o deck mesmo se a busca falhar.",
+      "steps": [
+        {
+          "type": "searchReward",
+          "cardId": "123-123-123.musgo-brilhante"
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 4 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 4 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 10,
     "noEscape": false,
     "status": "draft"
   },
@@ -4141,6 +4578,56 @@
       ]
     },
     "escapeThreshold": 11,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.o-degrau-seco",
+    "title": "O Degrau Seco",
+    "flavorText": "No reflexo do lago, a escada do píer sobe até Valoria. O oráculo pisa no primeiro degrau e volta com pó de tijolo nas solas.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Inteligência + 1 Espírito.",
+        "kind": "attributes",
+        "specific": {
+          "intelligence": 1,
+          "spirit": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Compre 1 recompensa da zona.",
+      "steps": [
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 6 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 6 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 6
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 12,
     "noEscape": false,
     "status": "draft"
   },
@@ -4509,6 +4996,57 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.o-peso-da-lanterna",
+    "title": "O Peso da Lanterna",
+    "flavorText": "Uma lanterna de obra afunda com a passarela. Cada espírito que entra nela pesa tanto quanto um boi. O brejo inteiro vem vindo.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Força + 1 Sanidade + 1 Resistência.",
+        "kind": "attributes",
+        "specific": {
+          "strength": 1,
+          "sanity": 1,
+          "endurance": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Compre 2 recompensas da zona.",
+      "steps": [
+        {
+          "type": "drawRewards",
+          "count": 2
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 7 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 7 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 7
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 14,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.o-peso-da-palavra",
     "title": "O Peso da Palavra",
     "flavorText": "Os batedores oferecem provisões por notícias do outro lado do desfiladeiro. Para cada mentira, põem uma pedra na sua mochila. Já separaram uma bem grande.",
@@ -4606,6 +5144,56 @@
       ]
     },
     "escapeThreshold": 11,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.o-porta-estandarte",
+    "title": "O Porta-Estandarte",
+    "flavorText": "O vento enrolou a bandeira do desvio num carneiro. Os caravaneiros já deram duas voltas na planície e agora vão entrar na fila da tosquia.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Destreza + 1 Carisma.",
+        "kind": "attributes",
+        "specific": {
+          "dexterity": 1,
+          "charisma": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Compre 1 recompensa da zona.",
+      "steps": [
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 2 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 2 de ouro.",
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 2
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 8,
     "noEscape": false,
     "status": "draft"
   },
@@ -4987,6 +5575,57 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.os-dois-foles",
+    "title": "Os Dois Foles",
+    "flavorText": "Dois foles de couro sombrio bombeiam óleo para o mangue. A bruxa segura as válvulas enquanto você solta as peles. Quando ela espirrar, corra.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Força + 1 Resistência + 1 qualquer.",
+        "kind": "attributes",
+        "specific": {
+          "strength": 1,
+          "endurance": 1
+        },
+        "any": 1
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 2 Couro Sombrio.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.couro-sombrio",
+          "copies": 2
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 5 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 5 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 5
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 11,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.ossario-do-arauto-esquecido",
     "title": "Ossário do Arauto Esquecido",
     "flavorText": "Restos calcificados repousam num nicho subterrâneo guardando um frasco de névoa negra.",
@@ -5251,6 +5890,56 @@
       ]
     },
     "escapeThreshold": null,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.porteira-de-contrapeso",
+    "title": "Porteira de Contrapeso",
+    "flavorText": "O golem amarrou a porteira ao guindaste. Cada vez que uma ovelha sai, o celeiro sobe um palmo. Lá vem o resto do rebanho.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Força + 1 Destreza.",
+        "kind": "attributes",
+        "specific": {
+          "strength": 1,
+          "dexterity": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Compre 1 recompensa da zona.",
+      "steps": [
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 5 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 5 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 5
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 11,
     "noEscape": false,
     "status": "draft"
   },
@@ -5762,6 +6451,68 @@
       ]
     },
     "escapeThreshold": null,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.um-berco-no-oco",
+    "title": "Um Berço no Oco",
+    "flavorText": "Uma bruxa escondeu três famílias sob as raízes. Falta embalar o caçula antes que o fiscal ouça o choro. Ela já fez a parte dela e adormeceu os sapos.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Espírito + 1 Carisma.",
+        "kind": "attributes",
+        "specific": {
+          "spirit": 1,
+          "charisma": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Restaure 4 de Vigor.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Restaure 4 de Vigor.",
+            "activation": [
+              {
+                "kind": "restoreVigor",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 3 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 3 de ouro.",
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 3
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 8,
     "noEscape": false,
     "status": "draft"
   },

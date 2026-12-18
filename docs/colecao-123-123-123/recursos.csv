@@ -27,7 +27,7 @@ ID;Nome;Categoria;Raridade;Preço estoque;Ferramenta;Coletável por;Equipamentos
 123-123-123.coroa-de-leite-vencido;Coroa de Leite Vencido;treasure;uncommon;;;;;;;;rural|swamp;;;proposta
 123-123-123.couro-curtido;Couro Curtido;material;common;4;;descosturador;Botas de Caminhante Enlameadas ×1|Botas Ferradas de Alpinista ×1|Brigantina de Couro Fervido ×1|Calças de Caçador Reforçadas ×1|Calças de Lastro Variável ×1|Capuz de Couro Gasto ×1|Colete de Queijo de Emergência ×1|Cota de Sangria Verde ×1|Escudo de Molas da Estalagem ×1;Troca na Estalagem Torta;Encomenda da Estalagem Torta;;inhabited|mountainous;Vila do Carvalho Dourado;;proposta de coleta L02
 123-123-123.couro-fino;Couro Fino;material;uncommon;12;;;Sandálias do Vento Ligeiro ×1;Caravana do Batedor Sedento;;;inhabited|coastal;Vila do Carvalho Dourado;;proposta
-123-123-123.couro-sombrio;Couro Sombrio;material;rare;;;;Capuz do Último Eco ×1|Coturnos do Passo Espectral ×2|Perneiras das Sombras Silenciosas ×1;;;sem fonte fixa;swamp;;Reservar grantReward no lote regional;proposta
+123-123-123.couro-sombrio;Couro Sombrio;material;rare;;;;Capuz do Último Eco ×1|Coturnos do Passo Espectral ×2|Perneiras das Sombras Silenciosas ×1;Os Dois Foles;;;swamp;;;proposta
 123-123-123.cristal-puro;Cristal Puro;material;rare;;;escova;Diapasão da Pedra Oca ×1|Égide Espelhada de Cristal ×2;As Janelas da Mina;;;underground;;;proposta de coleta L02
 123-123-123.dente-do-pente-da-bruxa;Dente do Pente da Bruxa;relic;rare;;;;;;;;swamp;;;proposta
 123-123-123.ectoplasma;Ectoplasma;material;rare;;;;Capuz do Último Eco ×1|Coturnos do Passo Espectral ×1|Manto da Última Reverência ×2;Fogo-Fátuo do Brejo;O Canto da Bruxa do Mangue;;lacustrine;;;proposta
@@ -76,7 +76,7 @@ ID;Nome;Categoria;Raridade;Preço estoque;Ferramenta;Coletável por;Equipamentos
 123-123-123.oleo-de-trilho-vivo;Óleo de Trilho Vivo;consumable;uncommon;11;;;;;;;industrial|fortified;Porto de Maré-Alta;;proposta
 123-123-123.olho-do-anciao-de-freixo;Olho do Ancião de Freixo;relic;rare;;;pinca;;;;;forest;;Vasculhar com pinca;proposta
 123-123-123.osso-antigo;Osso Antigo;material;uncommon;12;;escova;Coroa de Ossos do Abismo ×2;Ossário do Arauto Esquecido;;;underground|mountainous;Arcana, a Torre dos Magos;;proposta de coleta L02
-123-123-123.palha-encantada;Palha Encantada;material;rare;;;pente;Chapéu de Ovo em Plantão ×1|Vassoura Voadora com Motor de Popa ×2;Espantalho de Palha Arcana;Fúria no Galinheiro Rural;;rural;;;proposta de coleta L02
+123-123-123.palha-encantada;Palha Encantada;material;rare;;;pente;Chapéu de Ovo em Plantão ×1|Vassoura Voadora com Motor de Popa ×2;Espantalho de Palha Arcana|O Atalho dos Fardos;Fúria no Galinheiro Rural;;rural;;;proposta de coleta L02
 123-123-123.papelao-reforcado;Papelão Reforçado;material;common;4;;;Caixa de Papelão Tática Militar ×1;Leilão da Caixa Misteriosa;;;urban|religious;Valoria, a Capital Real;;proposta
 123-123-123.pastilha-do-coro-mudo;Pastilha do Coro Mudo;consumable;uncommon;9;;;;;;;religious|desert;Arcana, a Torre dos Magos;;proposta
 123-123-123.patente-do-ovo-de-guarda;Patente do Ovo de Guarda;document;uncommon;;;;;;;;rural|swamp;;;proposta
@@ -103,7 +103,7 @@ ID;Nome;Categoria;Raridade;Preço estoque;Ferramenta;Coletável por;Equipamentos
 123-123-123.raspadinha-de-nucleo;Raspadinha de Núcleo;consumable;uncommon;10;;;;;;;volcanic|mountainous;;;proposta
 123-123-123.remendo-de-borracha;Remendo de Borracha;material;common;4;;;Boia de Flamingo Inflável Blindada ×1|Botins da Maré Vazada ×1;Boia de Flamingo à Deriva;;;industrial|fortified;Porto de Maré-Alta;;proposta
 123-123-123.retalho-de-algodao;Retalho de Algodão;material;common;4;;;Toalha de Mesa de Cantina Quadriculada ×1;Colheita de Algodão Tardio;;;rural|swamp;Campos Dourados de Trigo;;proposta
-123-123-123.roda-de-queijo-curado;Roda de Queijo Curado;material;uncommon;12;;;Armadura de Queijo Suíço Petrificado ×2|Colete de Queijo de Emergência ×1;Concurso de Queijo Curado;;;rural|swamp;Campos Dourados de Trigo;;proposta
+123-123-123.roda-de-queijo-curado;Roda de Queijo Curado;material;uncommon;12;;;Armadura de Queijo Suíço Petrificado ×2|Colete de Queijo de Emergência ×1;Concurso de Queijo Curado|A Roda Sobressalente;;;rural|swamp;Campos Dourados de Trigo;;proposta
 123-123-123.rolo-de-la-grossa;Rolo de Lã Grossa;material;common;4;;;Manto de Lã de Vigia ×1|Vestes do Eremita da Montanha ×1;Rebanho de Lã Grossa;;;rural|swamp;Campos Dourados de Trigo;;proposta
 123-123-123.rolo-de-linho;Rolo de Linho;material;common;4;;descosturador;Calções de Batedor do Deserto ×1|Capa de Fila Preferencial ×1|Túnica de Linho Rústico ×1;Caravana do Batedor Sedento|Galinheiro em Fuga|Junco Trançado da Margem;;;inhabited|desert;Campos Dourados de Trigo;;proposta de coleta L02
 123-123-123.rubi-solar;Rubi Solar;material;epic;;;;Asas Tecidas da Fênix ×1|Badalo do Meio-Dia ×1;;;sem fonte fixa;religious;;Reservar grantReward no lote regional;proposta

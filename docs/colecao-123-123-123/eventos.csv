@@ -199,3 +199,17 @@ ID;Título;Tipo;Inimigos;Passos positivos ou slugs;Tipo de zona planejado;Dificu
 123-123-123.o-ultimo-contrapeso;O Último Contrapeso;randomEvent;;lingote-de-mithril;underground;;;;;L07 | sem arte | deck pendente
 123-123-123.o-desvio-emperrado;O Desvio Emperrado;randomEvent;;placa-de-comando-original;underground;;;;;L07 | sem arte | deck pendente
 123-123-123.descida-sem-estacao;Descida sem Estação;randomEvent;;drawRewards;underground;;;;;L07 | sem arte | deck pendente
+123-123-123.farinha-de-primeira-mao;Farinha de Primeira Mão;randomEvent;;effect;rural;;;;;L08 | sem arte | deck pendente
+123-123-123.o-atalho-dos-fardos;O Atalho dos Fardos;randomEvent;;palha-encantada;rural;;;;;L08 | sem arte | deck pendente
+123-123-123.a-roda-sobressalente;A Roda Sobressalente;randomEvent;;roda-de-queijo-curado;rural;;;;;L08 | sem arte | deck pendente
+123-123-123.porteira-de-contrapeso;Porteira de Contrapeso;randomEvent;;drawRewards;rural;;;;;L08 | sem arte | deck pendente
+123-123-123.um-berco-no-oco;Um Berço no Oco;randomEvent;;effect;swamp;;;;;L08 | sem arte | deck pendente
+123-123-123.o-avesso-do-abrigo;O Avesso do Abrigo;randomEvent;;searchReward;swamp;;;;;L08 | sem arte | deck pendente
+123-123-123.a-mancha-sobe-o-rio;A Mancha Sobe o Rio;randomEvent;;drawRewards;swamp;;;;;L08 | sem arte | deck pendente
+123-123-123.os-dois-foles;Os Dois Foles;randomEvent;;couro-sombrio;swamp;;;;;L08 | sem arte | deck pendente
+123-123-123.banho-de-lama-real;Banho de Lama Real;randomEvent;;effect;swamp;;;;;L08 | sem arte | deck pendente
+123-123-123.luzes-de-marcha-a-re;Luzes de Marcha à Ré;randomEvent;;effect;swamp;;;;;L08 | sem arte | deck pendente
+123-123-123.o-peso-da-lanterna;O Peso da Lanterna;randomEvent;;drawRewards;swamp;;;;;L08 | sem arte | deck pendente
+123-123-123.o-porta-estandarte;O Porta-Estandarte;randomEvent;;drawRewards;grassland;;;;;L08 | sem arte | deck pendente
+123-123-123.a-bainha-da-ponte;A Bainha da Ponte;randomEvent;;searchReward;fluvial;;;;;L08 | sem arte | deck pendente
+123-123-123.o-degrau-seco;O Degrau Seco;randomEvent;;drawRewards;lacustrine;;;;;L08 | sem arte | deck pendente

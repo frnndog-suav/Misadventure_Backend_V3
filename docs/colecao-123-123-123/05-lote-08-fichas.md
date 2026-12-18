@@ -1,8 +1,8 @@
 # O Reino em Obras · Lote 08
 
-[Planejamento](05-lote-04.md) · [JSON proposto](05-lote-08.json) · 18/12/2026
+[Planejamento](05-lote-04.md) · [JSON aprovado](05-lote-08.json) · 18/12/2026
 
-14 eventos para aprovação. Todos os valores são sugeridos. Sem artes, prévia ou importação. Cada âncora inspira o deck inteiro do tipo. As pistas são opcionais. Na ficha 8, o sucesso entrega Couro Sombrio ×2 por `grantReward` mesmo com o deck vazio. As buscas em 6 e 13 dependem das cópias disponíveis.
+14 eventos aprovados e importados como rascunhos sem artes. Cada âncora inspira o deck inteiro do tipo. As pistas são opcionais. Na ficha 8, o sucesso entrega Couro Sombrio ×2 por `grantReward` mesmo com o deck vazio. As buscas em 6 e 13 dependem das cópias disponíveis.
 
 ---
 

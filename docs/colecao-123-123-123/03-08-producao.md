@@ -10,7 +10,7 @@
 
 **Lote 07 importado sem artes.** [Fichas](05-lote-07-fichas.md) · [JSON](05-lote-07.json). Sete montanhosos e sete subterrâneos, sem artes. Com 104 aleatórios, cada tipo tem 10/12. Restam 56 aleatórios e 15 materiais sem entrega fixa. Reservar um montanhoso no lote 09 e o outro junto aos dois subterrâneos no lote 11.
 
-**Lote 08 em aprovação.** [Fichas](05-lote-08-fichas.md) · [JSON](05-lote-08.json). Após importação, rural, grassland, fluvial e lacustrine terão 8/8 e swamp 10/10. Os Dois Foles cobre Couro Sombrio ×2. Projeção de 118 aleatórios, restando 42 e 14 materiais.
+**Lote 08 importado sem artes.** [Fichas](05-lote-08-fichas.md) · [JSON](05-lote-08.json). Rural, grassland, fluvial e lacustrine têm 8/8 e swamp 10/10. Os Dois Foles cobre Couro Sombrio ×2. Total de 118 aleatórios, restando 42 e 14 materiais.
 
 | Lote | Escopo proposto | Novas |
 |---|---|---:|
@@ -21,7 +21,7 @@
 | 05 | Florestal e campestre | 14 |
 | 06 | Costeira, fluvial e lacustre | 14 |
 | 07 | Montanhosa e subterrânea | 14 |
-| 08 | Rural e pantanosa | 14 |
+| 08 | Rural, pantanosa, campestre, fluvial e lacustre | 14 |
 | 09 | Desértica e vulcânica | 14 |
 | 10 | Fortificada, religiosa e industrial | 14 |
 | 11 | Déficits de eventos restantes | 14 |
@@ -47,7 +47,7 @@ Ajustar a divisão temática conforme os déficits reais.
 
 ## 05 e 06 · Eventos e especializações econômicas
 
-Onze das 26 entregas foram criadas nos lotes 04, 05 e 07. Reservar as 15 restantes marcadas “criar evento” em [02-materiais.csv](02-materiais.csv) nos lotes 08 a 11. Para a etapa 07, reservar duas missões especiais para as montarias indicadas na [distribuição econômica](02-economia.md).
+Doze das 26 entregas foram criadas nos lotes 04, 05, 07 e 08. Reservar as 14 restantes marcadas “criar evento” em [02-materiais.csv](02-materiais.csv) nos lotes 09 a 11. Para a etapa 07, reservar duas missões especiais para as montarias indicadas na [distribuição econômica](02-economia.md).
 
 Classificados os [144 eventos existentes](eventos.csv) em 18/12/2026. Registrar afinidades e contar cada título uma vez pela região principal. Ajustar os lotes de 14 conforme os déficits, sem criar excedentes para cumprir uma divisão temática. As metas abaixo são de eventos aleatórios distintos, sem contar os combates.
 

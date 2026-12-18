@@ -77,3 +77,7 @@ Consumíveis em rewardDecks antes e depois, rural 1→4, forest 4→6, undergrou
 ## Lote 07 · 18/12/2026
 
 [14 rascunhos sem arte](05-lote-07-fichas.md). A Costura da Neblina entrega Seda Polar ×2, O Coração do Granizo entrega Núcleo Criogênico ×1, As Janelas da Mina entrega Cristal Puro ×2, O Troco da Montanha entrega Lingote de Ouro ×2 e O Último Contrapeso entrega Lingote de Mithril ×1. Restam 15 materiais marcados “criar evento”. O Desvio Emperrado entrega a Placa de Comando Original ×1 independentemente da missão do lote 12. As buscas de Gema Bruta e Osso Antigo dependem do estoque. Proposta de uma cópia por fonte fixa nova, totalizando 24 cópias de eventos e 648 de recompensas. Conferir na etapa 10.
+
+## Lote 08 · 18/12/2026
+
+[14 rascunhos sem arte](05-lote-08-fichas.md). O Atalho dos Fardos entrega Palha Encantada ×1, A Roda Sobressalente entrega Roda de Queijo Curado ×1 e Os Dois Foles entrega Couro Sombrio ×2. Restam 14 materiais marcados “criar evento”. As buscas de Musgo Brilhante e Fio de Prata dependem do estoque. Proposta de uma cópia por fonte fixa nova, totalizando 27 cópias de eventos e 648 de recompensas. Conferir na etapa 10.

@@ -2,7 +2,7 @@
 
 **18/12/2026 · O Reino em Obras.** [Dossiê](01-dossie.md) aprovado. [Lote 01](03-lote-01.md) concluído com três artes aprovadas e três rascunhos importados. [JSON com vínculos de arte](03-lote-01.json). A [distribuição econômica](02-economia.md) continua em proposta.
 
-O [catálogo local](../../content/123-123-123/) tem 502 cartas em rascunho. A coleção chama-se “OFICIAL MONTANDO PRA VALER”. O nome no catálogo permanece inalterado. A contagem mede conteúdo, não jogabilidade. Nenhuma das nove missões aparece num quadro e ainda não há Carta de Dimensão.
+O [catálogo local](../../content/123-123-123/) tem 516 cartas em rascunho. A coleção chama-se “OFICIAL MONTANDO PRA VALER”. O nome no catálogo permanece inalterado. A contagem mede conteúdo, não jogabilidade. Nenhuma das nove missões aparece num quadro e ainda não há Carta de Dimensão.
 
 ## Ordem de trabalho
 
@@ -20,12 +20,12 @@ O [catálogo local](../../content/123-123-123/) tem 502 cartas em rascunho. A co
 | 10 | Montar e conferir 16 decks de eventos e 16 de recompensas | 0 |
 | 11 | Criar a Carta de Dimensão com objetivo alcançável | 1 |
 | 12 | Conferir artes, publicar dependências, validar composição e testar partidas | 0 |
-| **Total proposto** | **502 existentes + 116 restantes = 618** | **191** |
+| **Total proposto** | **516 existentes + 102 restantes = 618** | **191** |
 
 ## Controle de produção
 
 - [Metas, decisões por categoria e 20 lotes](03-08-producao.md). Cada lote é uma divisão de trabalho. A numeração não substitui a ordem de dependências.
-- [Inventário de 502 cartas](inventario.csv) com IDs, estado, vínculos de arte e campos de acompanhamento.
+- [Inventário de 516 cartas](inventario.csv) com IDs, estado, vínculos de arte e campos de acompanhamento.
 - [Recursos e fontes](recursos.csv), [eventos](eventos.csv), [missões](missoes.csv), [zonas](zonas.csv) e [composição dos decks](baralhos.csv). CSV em UTF-8 com separador ponto e vírgula. Campos de planejamento vazios aguardam definição. Manter uma linha por ID, exceto nos decks, onde a chave é tipo de zona, deck e ID.
 - Ao fechar um lote, registrar data, IDs, quantidade aceita, pendências e verificação. Atualizar as planilhas pelo ID sem perder decisões manuais. Contar títulos distintos separadamente das cópias. Os CSV são instrumentos de revisão, não arquivos de importação.
 - As metas são propostas editoriais. O [guia](../PROMPT-GERACAO-DE-CARTAS.md) §§2, 6 e 8 orienta criação e importação. Consultar [regras](../README.md) §§3, 6.6, 12.6 e 21 e [spec](../SPEC-BACKEND.md) REQ-36, 47, 82, 132, 164 e 166 para validações. Nenhum documento desta pasta altera regras ou contrato.
@@ -48,4 +48,4 @@ Primeiro testar 160 eventos aleatórios. Se a repetição justificar, passar par
 | 18/12/2026 | 05 · lote 05 | [14 fichas](05-lote-05-fichas.md) · [JSON](05-lote-05.json) | 14/14 rascunhos importados sem artes. Restam 84 aleatórios |
 | 18/12/2026 | 05 · lote 06 | [14 fichas](05-lote-06-fichas.md) · [JSON](05-lote-06.json) | 14/14 rascunhos importados sem artes. Restam 70 aleatórios |
 | 18/12/2026 | 05 · lote 07 | [14 fichas](05-lote-07-fichas.md) · [JSON](05-lote-07.json) | 14/14 rascunhos importados sem artes. Restam 56 aleatórios |
-| 18/12/2026 | 05 · lote 08 | [14 fichas](05-lote-08-fichas.md) · [JSON](05-lote-08.json) | Aguardando aprovação antes da prévia, sem artes |
+| 18/12/2026 | 05 · lote 08 | [14 fichas](05-lote-08-fichas.md) · [JSON](05-lote-08.json) | 14/14 rascunhos importados sem artes. Restam 42 aleatórios |
