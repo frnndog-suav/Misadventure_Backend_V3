@@ -27,7 +27,7 @@
         "abilities": [
           {
             "name": "Uivo de Caça",
-            "text": "Poder +3 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 3).",
             "id": "uivo-de-caca",
             "form": "targeted",
             "element": "dark",
@@ -126,7 +126,7 @@
         "abilities": [
           {
             "name": "Caldo Amargo",
-            "text": "Poder +5 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 5).",
             "id": "caldo-amargo",
             "form": "targeted",
             "element": "toxic",
@@ -249,7 +249,7 @@
         "abilities": [
           {
             "name": "Roda Livre",
-            "text": "Poder +2 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 2).",
             "id": "roda-livre",
             "form": "targeted",
             "element": "earth",
@@ -352,7 +352,7 @@
         "abilities": [
           {
             "name": "Brinde Forçado",
-            "text": "Poder +4 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 4).",
             "id": "brinde-forcado",
             "form": "targeted",
             "element": "water",
@@ -475,7 +475,7 @@
         "abilities": [
           {
             "name": "Jardim Submerso",
-            "text": "Poder +4 contra todos os oponentes.",
+            "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 4).",
             "id": "jardim-submerso",
             "form": "area",
             "element": "dark",
@@ -598,7 +598,7 @@
         "abilities": [
           {
             "name": "Erupção Ancestral",
-            "text": "Poder +3 contra todos os oponentes.",
+            "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 3).",
             "id": "erupcao-ancestral",
             "form": "area",
             "element": "draconic",
@@ -727,7 +727,7 @@
         "abilities": [
           {
             "name": "Nó Cego",
-            "text": "Poder +4 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 4).",
             "id": "no-cego",
             "form": "targeted",
             "element": "arcane",
@@ -830,7 +830,7 @@
         "abilities": [
           {
             "name": "Dobra Militar",
-            "text": "Poder +5 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 5).",
             "id": "dobra-militar",
             "form": "targeted",
             "element": "arcane",
@@ -953,7 +953,7 @@
         "abilities": [
           {
             "name": "Segundo Perdido",
-            "text": "Poder +3 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 3).",
             "id": "segundo-perdido",
             "form": "targeted",
             "element": "arcane",
@@ -1078,7 +1078,7 @@
         "abilities": [
           {
             "name": "Voo Balístico",
-            "text": "Poder +1 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
             "id": "voo-balistico",
             "form": "targeted",
             "element": "air",
@@ -1201,7 +1201,7 @@
         "abilities": [
           {
             "name": "Eco Frio",
-            "text": "Poder +1 contra todos os oponentes.",
+            "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 1).",
             "id": "eco-frio",
             "form": "area",
             "element": "frost",
@@ -1304,7 +1304,7 @@
         "abilities": [
           {
             "name": "Presságio Líquido",
-            "text": "Poder +1 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
             "id": "pressagio-liquido",
             "form": "targeted",
             "element": "water",
@@ -1422,7 +1422,7 @@
         "abilities": [
           {
             "name": "Giro de Bandeira",
-            "text": "Poder +4 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 4).",
             "id": "giro-de-bandeira",
             "form": "targeted",
             "element": "air",
@@ -1467,7 +1467,7 @@
         "abilities": [
           {
             "name": "Rasante",
-            "text": "Poder +1 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
             "id": "rasante",
             "form": "targeted",
             "element": "air",
@@ -1590,7 +1590,7 @@
         "abilities": [
           {
             "name": "Jato Amarelo",
-            "text": "Poder +1 contra um oponente.",
+            "text": "O oponente alvo recebe um disparo (Ataque + Poder 1).",
             "id": "jato-amarelo",
             "form": "projectile",
             "element": "toxic",
@@ -1725,7 +1725,7 @@
         "abilities": [
           {
             "name": "Sopa Glacial",
-            "text": "Poder +5 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 5).",
             "id": "sopa-glacial",
             "form": "targeted",
             "element": "frost",
@@ -1770,7 +1770,7 @@
         "abilities": [
           {
             "name": "Mola Solta",
-            "text": "Poder +1 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
             "id": "mola-solta",
             "form": "targeted",
             "element": "organic",
@@ -1883,7 +1883,7 @@
         "abilities": [
           {
             "name": "Mergulho Rosa",
-            "text": "Poder +2 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 2).",
             "id": "mergulho-rosa",
             "form": "targeted",
             "element": "water",
@@ -1985,7 +1985,7 @@
         "abilities": [
           {
             "name": "Pé Preso",
-            "text": "Poder +3 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 3).",
             "id": "pe-preso",
             "form": "targeted",
             "element": "water",
@@ -2088,7 +2088,7 @@
         "abilities": [
           {
             "name": "Bicada Estática",
-            "text": "Poder +4 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 4).",
             "id": "bicada-estatica",
             "form": "targeted",
             "element": "electric",
@@ -2133,7 +2133,7 @@
         "abilities": [
           {
             "name": "Estouro de Penas",
-            "text": "Poder +1 contra todos os oponentes.",
+            "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 1).",
             "id": "estouro-de-penas",
             "form": "area",
             "element": "fire",
@@ -2234,7 +2234,7 @@
         "abilities": [
           {
             "name": "Corte de Siroco",
-            "text": "Poder +4 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 4).",
             "id": "corte-de-siroco",
             "form": "targeted",
             "element": "air",
@@ -2337,7 +2337,7 @@
         "abilities": [
           {
             "name": "Fio Dental",
-            "text": "Poder +1 contra um oponente.",
+            "text": "O oponente alvo recebe um disparo (Ataque + Poder 1).",
             "id": "fio-dental",
             "form": "projectile",
             "element": "organic",
@@ -2446,7 +2446,7 @@
         "abilities": [
           {
             "name": "Pratada",
-            "text": "Poder +2 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 2).",
             "id": "pratada",
             "form": "targeted",
             "element": "water",
@@ -2555,7 +2555,7 @@
         "abilities": [
           {
             "name": "Portão de Prata",
-            "text": "Poder +3 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 3).",
             "id": "portao-de-prata",
             "form": "targeted",
             "element": "spiritual",
@@ -2662,7 +2662,7 @@
         "abilities": [
           {
             "name": "Abraço do Bosque",
-            "text": "Poder +6 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 6).",
             "id": "abraco-do-bosque",
             "form": "targeted",
             "element": "organic",
@@ -2785,7 +2785,7 @@
         "abilities": [
           {
             "name": "Estalo Seco",
-            "text": "Poder +4 contra um oponente.",
+            "text": "O oponente alvo recebe um disparo (Ataque + Poder 4).",
             "id": "estalo-seco",
             "form": "projectile",
             "element": "sonic",
@@ -2888,7 +2888,7 @@
         "abilities": [
           {
             "name": "Salmo Inchado",
-            "text": "Poder +5 contra todos os oponentes.",
+            "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 5).",
             "id": "salmo-inchado",
             "form": "area",
             "element": "sonic",
@@ -3017,7 +3017,7 @@
         "abilities": [
           {
             "name": "Sentença do Abismo",
-            "text": "Poder +7 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 7).",
             "id": "sentenca-do-abismo",
             "form": "targeted",
             "element": "dark",
@@ -3160,7 +3160,7 @@
         "abilities": [
           {
             "name": "Estalo da Concha",
-            "text": "Poder +1 contra um oponente.",
+            "text": "O oponente alvo recebe um disparo (Ataque + Poder 1).",
             "id": "estalo-da-concha",
             "form": "projectile",
             "element": "sonic",
@@ -3273,7 +3273,7 @@
         "abilities": [
           {
             "name": "Mordida de Ferrugem",
-            "text": "Poder +1 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
             "id": "mordida-de-ferrugem",
             "form": "targeted",
             "element": "earth",
@@ -3397,7 +3397,7 @@
         "abilities": [
           {
             "name": "Raízes de Cobrança",
-            "text": "Poder +6 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 6).",
             "id": "raizes-de-cobranca",
             "form": "targeted",
             "element": "dark",
@@ -3519,7 +3519,7 @@
         "abilities": [
           {
             "name": "Mergulho Seco",
-            "text": "Poder +1 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
             "id": "mergulho-seco",
             "form": "targeted",
             "element": "earth",
@@ -3622,7 +3622,7 @@
         "abilities": [
           {
             "name": "Chifrada de Pedra",
-            "text": "Poder +4 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 4).",
             "id": "chifrada-de-pedra",
             "form": "targeted",
             "element": "earth",
@@ -3759,7 +3759,7 @@
         "abilities": [
           {
             "name": "Marcha de Migalhas",
-            "text": "Poder +1 contra todos os oponentes.",
+            "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 1).",
             "id": "marcha-de-migalhas",
             "form": "area",
             "element": "organic",
@@ -3862,7 +3862,7 @@
         "abilities": [
           {
             "name": "Facho Elétrico",
-            "text": "Poder +5 contra um oponente.",
+            "text": "O oponente alvo recebe um disparo (Ataque + Poder 5).",
             "id": "facho-eletrico",
             "form": "projectile",
             "element": "electric",
@@ -3980,7 +3980,7 @@
         "abilities": [
           {
             "name": "Testada Polar",
-            "text": "Poder +5 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 5).",
             "id": "testada-polar",
             "form": "targeted",
             "element": "electric",
@@ -4089,7 +4089,7 @@
         "abilities": [
           {
             "name": "Bordado Venenoso",
-            "text": "Poder +2 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 2).",
             "id": "bordado-venenoso",
             "form": "targeted",
             "element": "toxic",
@@ -4134,7 +4134,7 @@
         "abilities": [
           {
             "name": "Corte de Siroco",
-            "text": "Poder +1 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
             "id": "corte-de-siroco",
             "form": "targeted",
             "element": "air",
@@ -4241,7 +4241,7 @@
         "abilities": [
           {
             "name": "Cuspe de Cinza",
-            "text": "Poder +3 contra um oponente.",
+            "text": "O oponente alvo recebe um disparo (Ataque + Poder 3).",
             "id": "cuspe-de-cinza",
             "form": "projectile",
             "element": "fire",
@@ -4286,7 +4286,7 @@
         "abilities": [
           {
             "name": "Ordem Póstuma",
-            "text": "Poder +1 contra um oponente.",
+            "text": "O oponente alvo recebe um disparo (Ataque + Poder 1).",
             "id": "ordem-postuma",
             "form": "projectile",
             "element": "spiritual",
@@ -4415,7 +4415,7 @@
         "abilities": [
           {
             "name": "Trinca de Ouro",
-            "text": "Poder +4 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 4).",
             "id": "trinca-de-ouro",
             "form": "targeted",
             "element": "earth",
@@ -4534,7 +4534,7 @@
         "abilities": [
           {
             "name": "Teia Prismática",
-            "text": "Poder +5 contra um oponente.",
+            "text": "O oponente alvo recebe um disparo (Ataque + Poder 5).",
             "id": "teia-prismatica",
             "form": "projectile",
             "element": "arcane",
@@ -4643,7 +4643,7 @@
         "abilities": [
           {
             "name": "Multa Divina",
-            "text": "Poder +2 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 2).",
             "id": "multa-divina",
             "form": "targeted",
             "element": "celestial",
@@ -4744,7 +4744,7 @@
         "abilities": [
           {
             "name": "Luz da Sentença",
-            "text": "Poder +3 contra um oponente.",
+            "text": "O oponente alvo recebe um disparo (Ataque + Poder 3).",
             "id": "luz-da-sentenca",
             "form": "projectile",
             "element": "celestial",
@@ -4863,7 +4863,7 @@
         "abilities": [
           {
             "name": "Carga de Nuvem",
-            "text": "Poder +4 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 4).",
             "id": "carga-de-nuvem",
             "form": "targeted",
             "element": "electric",
@@ -4966,7 +4966,7 @@
         "abilities": [
           {
             "name": "Pavio Curto",
-            "text": "Poder +1 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
             "id": "pavio-curto",
             "form": "targeted",
             "element": "fire",
@@ -5075,7 +5075,7 @@
         "abilities": [
           {
             "name": "Lance Final",
-            "text": "Poder +3 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 3).",
             "id": "lance-final",
             "form": "targeted",
             "element": "arcane",
@@ -5193,7 +5193,7 @@
         "abilities": [
           {
             "name": "Cauda Cortante",
-            "text": "Poder +3 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 3).",
             "id": "cauda-cortante",
             "form": "targeted",
             "element": "fire",
@@ -5316,7 +5316,7 @@
         "abilities": [
           {
             "name": "Agulha Azul",
-            "text": "Poder +3 contra um oponente.",
+            "text": "O oponente alvo recebe um disparo (Ataque + Poder 3).",
             "id": "agulha-azul",
             "form": "projectile",
             "element": "arcane",
@@ -5361,7 +5361,7 @@
         "abilities": [
           {
             "name": "Ponto Cruzado",
-            "text": "Poder +1 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
             "id": "ponto-cruzado",
             "form": "targeted",
             "element": "organic",
@@ -5463,7 +5463,7 @@
         "abilities": [
           {
             "name": "Clarão de Pó",
-            "text": "Poder +2 contra todos os oponentes.",
+            "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 2).",
             "id": "clarao-de-po",
             "form": "area",
             "element": "celestial",
@@ -5572,7 +5572,7 @@
         "abilities": [
           {
             "name": "Gancho Salgado",
-            "text": "Poder +4 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 4).",
             "id": "gancho-salgado",
             "form": "targeted",
             "element": "water",
@@ -5691,7 +5691,7 @@
         "abilities": [
           {
             "name": "Sobrecarga Geral",
-            "text": "Poder +8 contra todos os oponentes.",
+            "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 8).",
             "id": "sobrecarga-geral",
             "form": "area",
             "element": "electric",
@@ -5814,7 +5814,7 @@
         "abilities": [
           {
             "name": "Despertar Sísmico",
-            "text": "Poder +7 contra todos os oponentes.",
+            "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 7).",
             "id": "despertar-sismico",
             "form": "area",
             "element": "earth",
@@ -5958,7 +5958,7 @@
         "abilities": [
           {
             "name": "Passo Pesado",
-            "text": "Poder +4 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 4).",
             "id": "passo-pesado",
             "form": "targeted",
             "element": "earth",
@@ -6066,7 +6066,7 @@
         "abilities": [
           {
             "name": "Rasante",
-            "text": "Poder +2 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 2).",
             "id": "rasante",
             "form": "targeted",
             "element": "air",
@@ -6173,7 +6173,7 @@
         "abilities": [
           {
             "name": "Gesto Roubado",
-            "text": "Poder +4 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 4).",
             "id": "gesto-roubado",
             "form": "targeted",
             "element": "psychic",
@@ -6296,7 +6296,7 @@
         "abilities": [
           {
             "name": "Olho do Meio-Dia",
-            "text": "Poder +2 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 2).",
             "id": "olho-do-meio-dia",
             "form": "targeted",
             "element": "celestial",
@@ -6341,7 +6341,7 @@
         "abilities": [
           {
             "name": "Passo Pesado",
-            "text": "Poder +1 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
             "id": "passo-pesado",
             "form": "targeted",
             "element": "earth",
@@ -6458,7 +6458,7 @@
         "abilities": [
           {
             "name": "Galope de Cheia",
-            "text": "Poder +4 contra todos os oponentes.",
+            "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 4).",
             "id": "galope-de-cheia",
             "form": "area",
             "element": "water",
@@ -6581,7 +6581,7 @@
         "abilities": [
           {
             "name": "Manto de Brasas",
-            "text": "Poder +4 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 4).",
             "id": "manto-de-brasas",
             "form": "targeted",
             "element": "fire",
@@ -6699,7 +6699,7 @@
         "abilities": [
           {
             "name": "Investida Subterrânea",
-            "text": "Poder +4 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 4).",
             "id": "investida-subterranea",
             "form": "targeted",
             "element": "earth",
@@ -6828,7 +6828,7 @@
         "abilities": [
           {
             "name": "Bote de Resina",
-            "text": "Poder +2 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 2).",
             "id": "bote-de-resina",
             "form": "targeted",
             "element": "organic",
@@ -6931,7 +6931,7 @@
         "abilities": [
           {
             "name": "Descarrilamento",
-            "text": "Poder +3 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 3).",
             "id": "descarrilamento",
             "form": "targeted",
             "element": "earth",
@@ -7065,7 +7065,7 @@
         "abilities": [
           {
             "name": "Rosácea Partida",
-            "text": "Poder +3 contra todos os oponentes.",
+            "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 3).",
             "id": "rosacea-partida",
             "form": "area",
             "element": "celestial",
@@ -7187,7 +7187,7 @@
         "abilities": [
           {
             "name": "Enigma Incandescente",
-            "text": "Poder +3 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 3).",
             "id": "enigma-incandescente",
             "form": "targeted",
             "element": "celestial",
@@ -7300,7 +7300,7 @@
         "abilities": [
           {
             "name": "Estouro de Penas",
-            "text": "Poder +3 contra todos os oponentes.",
+            "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 3).",
             "id": "estouro-de-penas",
             "form": "area",
             "element": "fire",
@@ -7402,7 +7402,7 @@
         "abilities": [
           {
             "name": "Braçada Seca",
-            "text": "Poder +2 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 2).",
             "id": "bracada-seca",
             "form": "targeted",
             "element": "arcane",
@@ -7500,7 +7500,7 @@
         "abilities": [
           {
             "name": "Carimbo Duplo",
-            "text": "Poder +3 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 3).",
             "id": "carimbo-duplo",
             "form": "targeted",
             "element": "dark",
@@ -7611,7 +7611,7 @@
         "abilities": [
           {
             "name": "Veto Unânime",
-            "text": "Poder +1 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
             "id": "veto-unanime",
             "form": "targeted",
             "element": "psychic",
@@ -7736,7 +7736,7 @@
         "abilities": [
           {
             "name": "Coice de Gelo",
-            "text": "Poder +3 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 3).",
             "id": "coice-de-gelo",
             "form": "targeted",
             "element": "frost",
@@ -7854,7 +7854,7 @@
         "abilities": [
           {
             "name": "Balança Viciada",
-            "text": "Poder +3 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 3).",
             "id": "balanca-viciada",
             "form": "targeted",
             "element": "earth",
@@ -7899,7 +7899,7 @@
         "abilities": [
           {
             "name": "Rede de Popa",
-            "text": "Poder +1 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
             "id": "rede-de-popa",
             "form": "targeted",
             "element": "water",
@@ -8012,7 +8012,7 @@
         "abilities": [
           {
             "name": "Rolamento",
-            "text": "Poder +1 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
             "id": "rolamento",
             "form": "targeted",
             "element": "earth",
@@ -8135,7 +8135,7 @@
         "abilities": [
           {
             "name": "Fisgada Voltaica",
-            "text": "Poder +2 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 2).",
             "id": "fisgada-voltaica",
             "form": "targeted",
             "element": "electric",
@@ -8180,7 +8180,7 @@
         "abilities": [
           {
             "name": "Remada Final",
-            "text": "Poder +1 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
             "id": "remada-final",
             "form": "targeted",
             "element": "spiritual",
@@ -8303,7 +8303,7 @@
         "abilities": [
           {
             "name": "Safra de Estilhaços",
-            "text": "Poder +4 contra todos os oponentes.",
+            "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 4).",
             "id": "safra-de-estilhacos",
             "form": "area",
             "element": "arcane",
@@ -8348,7 +8348,7 @@
         "abilities": [
           {
             "name": "Clarão de Pó",
-            "text": "Poder +1 contra todos os oponentes.",
+            "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 1).",
             "id": "clarao-de-po",
             "form": "area",
             "element": "celestial",
@@ -8455,7 +8455,7 @@
         "abilities": [
           {
             "name": "Volta Dupla",
-            "text": "Poder +2 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 2).",
             "id": "volta-dupla",
             "form": "targeted",
             "element": "organic",
@@ -8573,7 +8573,7 @@
         "abilities": [
           {
             "name": "Espiral Quente",
-            "text": "Poder +5 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 5).",
             "id": "espiral-quente",
             "form": "targeted",
             "element": "fire",
@@ -8676,7 +8676,7 @@
         "abilities": [
           {
             "name": "Degelo Inverso",
-            "text": "Poder +3 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 3).",
             "id": "degelo-inverso",
             "form": "targeted",
             "element": "frost",
@@ -8785,7 +8785,7 @@
         "abilities": [
           {
             "name": "Válvula de Escape",
-            "text": "Poder +1 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
             "id": "valvula-de-escape",
             "form": "targeted",
             "element": "fire",
@@ -8888,7 +8888,7 @@
         "abilities": [
           {
             "name": "Pingo Ardente",
-            "text": "Poder +5 contra um oponente.",
+            "text": "O oponente alvo recebe um disparo (Ataque + Poder 5).",
             "id": "pingo-ardente",
             "form": "projectile",
             "element": "fire",
@@ -8933,7 +8933,7 @@
         "abilities": [
           {
             "name": "Raio Vespertino",
-            "text": "Poder +1 contra um oponente.",
+            "text": "O oponente alvo recebe um disparo (Ataque + Poder 1).",
             "id": "raio-vespertino",
             "form": "projectile",
             "element": "celestial",
@@ -9056,7 +9056,7 @@
         "abilities": [
           {
             "name": "Mola Solta",
-            "text": "Poder +3 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 3).",
             "id": "mola-solta",
             "form": "targeted",
             "element": "organic",
@@ -9157,7 +9157,7 @@
         "abilities": [
           {
             "name": "Sucção Solene",
-            "text": "Poder +2 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 2).",
             "id": "succao-solene",
             "form": "targeted",
             "element": "water",
@@ -9276,7 +9276,7 @@
         "abilities": [
           {
             "name": "Ordem Póstuma",
-            "text": "Poder +5 contra um oponente.",
+            "text": "O oponente alvo recebe um disparo (Ataque + Poder 5).",
             "id": "ordem-postuma",
             "form": "projectile",
             "element": "spiritual",
@@ -9379,7 +9379,7 @@
         "abilities": [
           {
             "name": "Emenda Arcana",
-            "text": "Poder +5 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 5).",
             "id": "emenda-arcana",
             "form": "targeted",
             "element": "arcane",
@@ -9424,7 +9424,7 @@
         "abilities": [
           {
             "name": "Degelo Inverso",
-            "text": "Poder +1 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
             "id": "degelo-inverso",
             "form": "targeted",
             "element": "frost",
@@ -9531,7 +9531,7 @@
         "abilities": [
           {
             "name": "Rajada Festiva",
-            "text": "Poder +5 contra todos os oponentes.",
+            "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 5).",
             "id": "rajada-festiva",
             "form": "area",
             "element": "arcane",
@@ -9576,7 +9576,7 @@
         "abilities": [
           {
             "name": "Luz da Sentença",
-            "text": "Poder +1 contra um oponente.",
+            "text": "O oponente alvo recebe um disparo (Ataque + Poder 1).",
             "id": "luz-da-sentenca",
             "form": "projectile",
             "element": "celestial",
@@ -9699,7 +9699,7 @@
         "abilities": [
           {
             "name": "Laço Cáustico",
-            "text": "Poder +2 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 2).",
             "id": "laco-caustico",
             "form": "targeted",
             "element": "toxic",
@@ -9822,7 +9822,7 @@
         "abilities": [
           {
             "name": "Silêncio Branco",
-            "text": "Poder +1 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
             "id": "silencio-branco",
             "form": "targeted",
             "element": "frost",
@@ -9931,7 +9931,7 @@
         "abilities": [
           {
             "name": "Nota Aguda",
-            "text": "Poder +5 contra um oponente.",
+            "text": "O oponente alvo recebe um disparo (Ataque + Poder 5).",
             "id": "nota-aguda",
             "form": "projectile",
             "element": "sonic",
@@ -9976,7 +9976,7 @@
         "abilities": [
           {
             "name": "Lance Final",
-            "text": "Poder +1 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
             "id": "lance-final",
             "form": "targeted",
             "element": "arcane",
@@ -10089,7 +10089,7 @@
         "abilities": [
           {
             "name": "Preço da Sombra",
-            "text": "Poder +5 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 5).",
             "id": "preco-da-sombra",
             "form": "targeted",
             "element": "dark",
@@ -10202,7 +10202,7 @@
         "abilities": [
           {
             "name": "Língua de Forja",
-            "text": "Poder +2 contra um oponente.",
+            "text": "O oponente alvo recebe um disparo (Ataque + Poder 2).",
             "id": "lingua-de-forja",
             "form": "projectile",
             "element": "fire",
@@ -10247,7 +10247,7 @@
         "abilities": [
           {
             "name": "Manto de Brasas",
-            "text": "Poder +1 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
             "id": "manto-de-brasas",
             "form": "targeted",
             "element": "fire",
@@ -10360,7 +10360,7 @@
         "abilities": [
           {
             "name": "Ponto Cruzado",
-            "text": "Poder +5 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 5).",
             "id": "ponto-cruzado",
             "form": "targeted",
             "element": "organic",
@@ -10495,7 +10495,7 @@
         "abilities": [
           {
             "name": "Remada Final",
-            "text": "Poder +5 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 5).",
             "id": "remada-final",
             "form": "targeted",
             "element": "spiritual",
@@ -10596,7 +10596,7 @@
         "abilities": [
           {
             "name": "Beijo Rubro",
-            "text": "Poder +4 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 4).",
             "id": "beijo-rubro",
             "form": "targeted",
             "element": "blood",
@@ -10641,7 +10641,7 @@
         "abilities": [
           {
             "name": "Laço Cáustico",
-            "text": "Poder +1 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
             "id": "laco-caustico",
             "form": "targeted",
             "element": "toxic",
@@ -10742,7 +10742,7 @@
         "abilities": [
           {
             "name": "Ponta de Ronda",
-            "text": "Poder +3 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 3).",
             "id": "ponta-de-ronda",
             "form": "targeted",
             "element": "earth",
@@ -10845,7 +10845,7 @@
         "abilities": [
           {
             "name": "Chuva de Cobre",
-            "text": "Poder +1 contra todos os oponentes.",
+            "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 1).",
             "id": "chuva-de-cobre",
             "form": "area",
             "element": "earth",
@@ -10948,7 +10948,7 @@
         "abilities": [
           {
             "name": "Prensa Rápida",
-            "text": "Poder +2 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 2).",
             "id": "prensa-rapida",
             "form": "targeted",
             "element": "electric",
@@ -11067,7 +11067,7 @@
         "abilities": [
           {
             "name": "Hora de Fechar",
-            "text": "Poder +6 contra todos os oponentes.",
+            "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 6).",
             "id": "hora-de-fechar",
             "form": "area",
             "element": "sonic",
@@ -11174,7 +11174,7 @@
         "abilities": [
           {
             "name": "Rede de Popa",
-            "text": "Poder +5 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 5).",
             "id": "rede-de-popa",
             "form": "targeted",
             "element": "water",
@@ -11277,7 +11277,7 @@
         "abilities": [
           {
             "name": "Laçada Aérea",
-            "text": "Poder +5 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 5).",
             "id": "lacada-aerea",
             "form": "targeted",
             "element": "air",
@@ -11380,7 +11380,7 @@
         "abilities": [
           {
             "name": "Raio Vespertino",
-            "text": "Poder +3 contra um oponente.",
+            "text": "O oponente alvo recebe um disparo (Ataque + Poder 3).",
             "id": "raio-vespertino",
             "form": "projectile",
             "element": "celestial",
@@ -11499,7 +11499,7 @@
         "abilities": [
           {
             "name": "Arrasto Nupcial",
-            "text": "Poder +1 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
             "id": "arrasto-nupcial",
             "form": "targeted",
             "element": "water",
@@ -11628,7 +11628,7 @@
         "abilities": [
           {
             "name": "Cobrança do Juramento",
-            "text": "Poder +4 contra um oponente.",
+            "text": "O oponente alvo recebe um ataque (Ataque + Poder 4).",
             "id": "cobranca-do-juramento",
             "form": "targeted",
             "element": "spiritual",

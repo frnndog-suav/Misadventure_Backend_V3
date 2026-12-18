@@ -27,7 +27,7 @@
         "abilities": [
           {
             "name": "Defesa solitária",
-            "text": "Passiva de teste.",
+            "text": "Ao sofrer dano de Fogo, você recupera 2 PV e 1 de Vigor.",
             "id": "defesa",
             "form": "passive",
             "element": null,
@@ -35,7 +35,7 @@
             "power": null,
             "effects": [
               {
-                "text": "Reação legada a Fogo.",
+                "text": "Ao sofrer dano de Fogo, você recupera 2 PV e 1 de Vigor.",
                 "trigger": {
                   "kind": "onElementDamageTaken",
                   "element": "fire"
@@ -129,7 +129,7 @@
         "abilities": [
           {
             "name": "Defesa solitária",
-            "text": "Passiva de teste.",
+            "text": "Ao sofrer dano de Fogo, você recupera 2 PV e 1 de Vigor. Enquanto você for o único inimigo vivo, você ganha +4 de Defesa.",
             "id": "defesa",
             "form": "passive",
             "element": null,
@@ -137,7 +137,7 @@
             "power": null,
             "effects": [
               {
-                "text": "Reação legada a Fogo.",
+                "text": "Ao sofrer dano de Fogo, você recupera 2 PV e 1 de Vigor.",
                 "trigger": {
                   "kind": "onElementDamageTaken",
                   "element": "fire"
@@ -159,7 +159,7 @@
                 "mark": null
               },
               {
-                "text": "Aumenta a Defesa conforme a quantidade de inimigos vivos.",
+                "text": "Enquanto você for o único inimigo vivo, você ganha +4 de Defesa.",
                 "trigger": {
                   "kind": "whileEnemyCount",
                   "count": 1,
@@ -255,7 +255,7 @@
         "abilities": [
           {
             "name": "Defesa solitária",
-            "text": "Passiva de teste.",
+            "text": "Ao sofrer dano de Fogo, você recupera 2 PV e 1 de Vigor. Enquanto você for o único inimigo vivo, você ganha +4 de Defesa.",
             "id": "defesa",
             "form": "passive",
             "element": null,
@@ -263,7 +263,7 @@
             "power": null,
             "effects": [
               {
-                "text": "Reação legada a Fogo.",
+                "text": "Ao sofrer dano de Fogo, você recupera 2 PV e 1 de Vigor.",
                 "trigger": {
                   "kind": "onElementDamageTaken",
                   "element": "fire"
@@ -285,7 +285,7 @@
                 "mark": null
               },
               {
-                "text": "Aumenta a Defesa conforme a quantidade de inimigos vivos.",
+                "text": "Enquanto você for o único inimigo vivo, você ganha +4 de Defesa.",
                 "trigger": {
                   "kind": "whileEnemyCount",
                   "count": 1,

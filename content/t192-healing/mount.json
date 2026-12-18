@@ -11,7 +11,7 @@
     "abilities": [
       {
         "name": "Descanso do P?nei",
-        "text": "Recupere 2 PV.",
+        "text": "Você recupera 2 PV.",
         "id": "descanso",
         "form": "targeted",
         "element": null,
@@ -19,7 +19,7 @@
         "power": null,
         "effects": [
           {
-            "text": "Recupere 2 PV.",
+            "text": "Você recupera 2 PV.",
             "trigger": null,
             "cost": [
               {
@@ -61,7 +61,7 @@
     "abilities": [
       {
         "name": "Descanso do P?nei",
-        "text": "Recupere 2 PV.",
+        "text": "Você recupera 3 PV e ganha 2 moedas de ouro. Você conserta seus equipamentos em uso.",
         "id": "descanso",
         "form": "targeted",
         "element": null,
@@ -69,7 +69,7 @@
         "power": null,
         "effects": [
           {
-            "text": "Recupere 2 PV.",
+            "text": "Você recupera 3 PV e ganha 2 moedas de ouro.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -88,7 +88,7 @@
             "mark": null
           },
           {
-            "text": "Conserta os próprios equipamentos em uso.",
+            "text": "Você conserta seus equipamentos em uso.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -113,7 +113,7 @@
       },
       {
         "name": "Investida",
-        "text": "Cause 1 de dano.",
+        "text": "O oponente alvo sofre 2 de dano de efeito.",
         "id": "investida",
         "form": "targeted",
         "element": "fire",
@@ -121,7 +121,7 @@
         "power": null,
         "effects": [
           {
-            "text": "Cause 1 de dano.",
+            "text": "O oponente alvo sofre 2 de dano de efeito.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -158,7 +158,7 @@
     "abilities": [
       {
         "name": "Cura da Água",
-        "text": "Ao sofrer dano de Água, recupere 2 PV.",
+        "text": "Ao sofrer dano de Água, você recupera 2 PV.",
         "id": "cura-da-agua",
         "form": "passive",
         "element": null,
@@ -166,7 +166,7 @@
         "power": null,
         "effects": [
           {
-            "text": "Ao sofrer dano de Água, recupere 2 PV.",
+            "text": "Ao sofrer dano de Água, você recupera 2 PV.",
             "trigger": {
               "kind": "onElementDamageTaken",
               "element": "water"
@@ -206,7 +206,7 @@
     "abilities": [
       {
         "name": "Cura da Água",
-        "text": "Ao sofrer dano de Água, recupere 2 PV.",
+        "text": "Ao sofrer dano de Água, você recupera 2 PV.",
         "id": "cura-da-agua",
         "form": "passive",
         "element": null,
@@ -214,7 +214,7 @@
         "power": null,
         "effects": [
           {
-            "text": "Recupera pontos de vida.",
+            "text": "Ao sofrer dano de Água, você recupera 2 PV.",
             "trigger": {
               "kind": "onElementDamageTaken",
               "element": "water"
@@ -254,7 +254,7 @@
     "abilities": [
       {
         "name": "Cura da Água",
-        "text": "Ao sofrer dano de Água, recupere 2 PV.",
+        "text": "Ao sofrer dano de Água, você recupera 2 PV. Você também recupera mais 4 PV.",
         "id": "cura-da-agua",
         "form": "passive",
         "element": null,
@@ -262,7 +262,7 @@
         "power": null,
         "effects": [
           {
-            "text": "Ao sofrer dano de Água, recupere 2 PV.",
+            "text": "Ao sofrer dano de Água, você recupera 2 PV.",
             "trigger": {
               "kind": "onElementDamageTaken",
               "element": "water"
@@ -280,7 +280,7 @@
             "mark": null
           },
           {
-            "text": "Recupera pontos de vida.",
+            "text": "Ao sofrer dano de Água, você recupera 4 PV.",
             "trigger": {
               "kind": "onElementDamageTaken",
               "element": "water"
@@ -321,7 +321,7 @@
     "abilities": [
       {
         "name": "Onda",
-        "text": "Causa dano de ?gua em ?rea.",
+        "text": "Todos os oponentes recebem metade do dano do ataque de Água (Ataque + Poder 16). Cada oponente atingido com vantagem elemental sofre 4 de dano de efeito.",
         "id": "onda",
         "form": "area",
         "element": "water",
@@ -329,7 +329,7 @@
         "power": 16,
         "effects": [
           {
-            "text": "Dano adicional importado.",
+            "text": "Ao entrar nesta zona, você ganha 1 moeda de ouro e cada oponente atingido sofre 2 de dano de efeito.",
             "trigger": {
               "kind": "onEnterThisZone"
             },
@@ -350,7 +350,7 @@
             "mark": null
           },
           {
-            "text": "Causa dano de efeito ao acertar com vantagem elemental.",
+            "text": "Cada oponente atingido com vantagem elemental sofre 4 de dano de efeito.",
             "trigger": {
               "kind": "onElementalAdvantageHit"
             },

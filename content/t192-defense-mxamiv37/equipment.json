@@ -14,7 +14,7 @@
     "abilities": [
       {
         "name": "Onda de teste",
-        "text": "Atinge todos os oponentes; cada um recebe metade do dano do ataque (Ataque + Poder 16).",
+        "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 16). Cada oponente atingido com vantagem elemental sofre 4 de dano de efeito.",
         "id": "onda",
         "form": "area",
         "element": "water",
@@ -22,7 +22,7 @@
         "power": 16,
         "effects": [
           {
-            "text": "Com vantagem elemental, o alvo sofre 4 de dano de efeito.",
+            "text": "Cada oponente atingido com vantagem elemental sofre 4 de dano de efeito.",
             "trigger": {
               "kind": "onElementalAdvantageHit"
             },
@@ -49,7 +49,7 @@
       },
       {
         "name": "Golpe de teste",
-        "text": "O alvo recebe um ataque (Ataque + Poder 16).",
+        "text": "O oponente alvo recebe um ataque (Ataque + Poder 16).",
         "id": "golpe",
         "form": "targeted",
         "element": null,
@@ -124,7 +124,7 @@
       },
       {
         "name": "Golpe de teste",
-        "text": "O alvo recebe um ataque (Ataque + Poder 16).",
+        "text": "O oponente alvo recebe um ataque (Ataque + Poder 16).",
         "id": "golpe",
         "form": "targeted",
         "element": null,

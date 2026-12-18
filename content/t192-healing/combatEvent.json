@@ -27,7 +27,7 @@
         "abilities": [
           {
             "name": "Pulso elemental",
-            "text": "Causa dano elemental.",
+            "text": "Todos os oponentes recebem metade do dano do ataque de Água (Ataque + Poder 1).",
             "id": "pulso",
             "form": "area",
             "element": "water",
@@ -88,7 +88,7 @@
         "abilities": [
           {
             "name": "Pulso elemental",
-            "text": "Causa dano elemental.",
+            "text": "Todos os oponentes recebem metade do dano do ataque de Água (Ataque + Poder 4).",
             "id": "pulso",
             "form": "area",
             "element": "water",
@@ -149,7 +149,7 @@
         "abilities": [
           {
             "name": "Pulso elemental",
-            "text": "Causa dano elemental.",
+            "text": "Todos os oponentes recebem metade do dano do ataque de Fogo (Ataque + Poder 4).",
             "id": "pulso",
             "form": "area",
             "element": "fire",

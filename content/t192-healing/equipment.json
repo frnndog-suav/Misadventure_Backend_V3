@@ -14,7 +14,7 @@
     "abilities": [
       {
         "name": "Cura reativa",
-        "text": "Ao receber dano de um elemento, você recupera vida.",
+        "text": "Ao sofrer dano de Terra, você recupera 2 PV e ganha 1 moeda de ouro. Ao sofrer dano de Fogo, você paga 1 moeda de ouro e recupera 1 PV.",
         "id": "cura-reativa",
         "form": "passive",
         "element": null,
@@ -97,7 +97,7 @@
     "abilities": [
       {
         "name": "Cura reativa",
-        "text": "Ao receber dano de um elemento, você recupera vida.",
+        "text": "Ao sofrer dano de Terra, você recupera 2 PV e ganha 1 moeda de ouro. Ao sofrer dano de Fogo, você recupera 1 PV.",
         "id": "cura-reativa",
         "form": "passive",
         "element": null,

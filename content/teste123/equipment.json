@@ -23,7 +23,7 @@
     "abilities": [
       {
         "name": "Golpe Rápido",
-        "text": "O alvo recebe um ataque (Ataque + Poder 15).",
+        "text": "O oponente alvo recebe um ataque (Ataque + Poder 15).",
         "id": "golpe-rapido",
         "form": "targeted",
         "element": null,

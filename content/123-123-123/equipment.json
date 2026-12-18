@@ -23,7 +23,7 @@
     "abilities": [
       {
         "name": "Golpe Rápido",
-        "text": "O alvo recebe um ataque (Ataque + Poder 15).",
+        "text": "O oponente alvo recebe um ataque (Ataque + Poder 15).",
         "id": "golpe-rapido",
         "form": "targeted",
         "element": null,
@@ -60,7 +60,7 @@
           "maxUnits": 2,
           "powerPerUnit": 4,
           "effectsPerUnit": [],
-          "text": "Descarte até 2 cartas de Destreza para ganhar +4 de Poder por carta neste uso."
+          "text": "Você pode descartar até 2 cartas de Destreza para ganhar +4 de Poder por carta neste uso."
         }
       }
     ],
@@ -137,7 +137,7 @@
     "abilities": [
       {
         "name": "Varredura de Haste",
-        "text": "Atinge todos os oponentes; cada um recebe metade do dano do ataque (Ataque + Poder 38).",
+        "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 38).",
         "id": "varredura-de-haste",
         "form": "area",
         "element": null,
@@ -174,7 +174,7 @@
           "maxUnits": 2,
           "powerPerUnit": 6,
           "effectsPerUnit": [],
-          "text": "Descarte até 2 cartas de Força para ganhar +6 de Poder por carta neste uso."
+          "text": "Você pode descartar até 2 cartas de Força para ganhar +6 de Poder por carta neste uso."
         }
       }
     ],
@@ -273,7 +273,7 @@
     "abilities": [
       {
         "name": "Acorde Ressonante",
-        "text": "Atinge todos os oponentes; cada um recebe metade do dano do ataque (Ataque + Poder 20). Você ganha +4 de Celeridade por 1 ciclo.",
+        "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 20). Você ganha +4 de Celeridade por 1 ciclo.",
         "id": "acorde-ressonante",
         "form": "area",
         "element": "sonic",
@@ -332,7 +332,7 @@
           "maxUnits": 2,
           "powerPerUnit": 5,
           "effectsPerUnit": [],
-          "text": "Descarte até 2 cartas de Carisma para ganhar +5 de Poder por carta neste uso."
+          "text": "Você pode descartar até 2 cartas de Carisma para ganhar +5 de Poder por carta neste uso."
         }
       }
     ],
@@ -529,7 +529,7 @@
         "power": null,
         "effects": [
           {
-            "text": "Resistência a Gélido.",
+            "text": "Você tem resistência a Gélido.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -656,7 +656,7 @@
     "abilities": [
       {
         "name": "Tentáculo Tático",
-        "text": "O alvo recebe um ataque (Ataque + Poder 50). Você ganha +8 de Precisão por 2 ciclos.",
+        "text": "O oponente alvo recebe um ataque (Ataque + Poder 50). Você ganha +8 de Precisão por 2 ciclos.",
         "id": "tentaculo-tatico",
         "form": "targeted",
         "element": "water",
@@ -786,7 +786,7 @@
     "abilities": [
       {
         "name": "Disparo Perfurante",
-        "text": "O alvo recebe um disparo (Ataque + Poder 25) e perde 5 de Defesa por 1 ciclo.",
+        "text": "O oponente alvo recebe um disparo (Ataque + Poder 25) e perde 5 de Defesa por 1 ciclo.",
         "id": "disparo-perfurante",
         "form": "projectile",
         "element": null,
@@ -799,7 +799,7 @@
         "power": 25,
         "effects": [
           {
-            "text": "O alvo perde 5 de Defesa por 1 ciclo.",
+            "text": "O oponente alvo perde 5 de Defesa por 1 ciclo.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -845,7 +845,7 @@
           "maxUnits": 2,
           "powerPerUnit": 5,
           "effectsPerUnit": [],
-          "text": "Descarte até 2 cartas de Destreza para ganhar +5 de Poder por carta neste uso."
+          "text": "Você pode descartar até 2 cartas de Destreza para ganhar +5 de Poder por carta neste uso."
         }
       }
     ],
@@ -922,7 +922,7 @@
     "abilities": [
       {
         "name": "Julgamento Férreo",
-        "text": "O alvo recebe um ataque (Ataque + Poder 35) e perde 5 de Precisão por 2 ciclos.",
+        "text": "O oponente alvo recebe um ataque (Ataque + Poder 35) e perde 5 de Precisão por 2 ciclos.",
         "id": "julgamento-ferreo",
         "form": "targeted",
         "element": "sonic",
@@ -935,7 +935,7 @@
         "power": 35,
         "effects": [
           {
-            "text": "O alvo perde 5 de Precisão por 2 ciclos.",
+            "text": "O oponente alvo perde 5 de Precisão por 2 ciclos.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -1032,7 +1032,7 @@
     "abilities": [
       {
         "name": "Buraco Conveniente",
-        "text": "Enquanto equipado: +10 de Esquiva.",
+        "text": "Enquanto equipado, você ganha +10 de Esquiva.",
         "id": "buraco-conveniente",
         "form": "passive",
         "element": "earth",
@@ -1040,7 +1040,7 @@
         "power": null,
         "effects": [
           {
-            "text": "+10 de Esquiva.",
+            "text": "Você ganha +10 de Esquiva.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -1295,7 +1295,7 @@
     "abilities": [
       {
         "name": "Doze Badaladas",
-        "text": "Atinge todos os oponentes; cada um recebe metade do dano do ataque (Ataque + Poder 34).",
+        "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 34).",
         "id": "doze-badaladas",
         "form": "area",
         "element": "sonic",
@@ -1600,7 +1600,7 @@
     "abilities": [
       {
         "name": "Cacarejo Incendiário",
-        "text": "O alvo recebe um disparo (Ataque + Poder 44) e sofre 6 de dano de efeito.",
+        "text": "O oponente alvo recebe um disparo (Ataque + Poder 44) e sofre 6 de dano de efeito.",
         "id": "cacarejo-incendiario",
         "form": "projectile",
         "element": "fire",
@@ -1613,7 +1613,7 @@
         "power": 44,
         "effects": [
           {
-            "text": "O alvo sofre 6 de dano de efeito.",
+            "text": "O oponente alvo sofre 6 de dano de efeito.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -1653,7 +1653,7 @@
           "maxUnits": 2,
           "powerPerUnit": 8,
           "effectsPerUnit": [],
-          "text": "Descarte até 2 cartas de Sorte para ganhar +8 de Poder por carta neste uso."
+          "text": "Você pode descartar até 2 cartas de Sorte para ganhar +8 de Poder por carta neste uso."
         }
       }
     ],
@@ -2368,7 +2368,7 @@
     "abilities": [
       {
         "name": "Espinhos Venenosos",
-        "text": "O alvo recebe um disparo (Ataque + Poder 35) e perde 4 de Defesa por 2 ciclos.",
+        "text": "O oponente alvo recebe um disparo (Ataque + Poder 35) e perde 4 de Defesa por 2 ciclos.",
         "id": "espinhos-venenosos",
         "form": "projectile",
         "element": "toxic",
@@ -2381,7 +2381,7 @@
         "power": 35,
         "effects": [
           {
-            "text": "O alvo perde 4 de Defesa por 2 ciclos.",
+            "text": "O oponente alvo perde 4 de Defesa por 2 ciclos.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -2427,7 +2427,7 @@
           "maxUnits": 2,
           "powerPerUnit": 6,
           "effectsPerUnit": [],
-          "text": "Descarte até 2 cartas de Sabedoria para ganhar +6 de Poder por carta neste uso."
+          "text": "Você pode descartar até 2 cartas de Sabedoria para ganhar +6 de Poder por carta neste uso."
         }
       }
     ],
@@ -2637,7 +2637,7 @@
     "abilities": [
       {
         "name": "Festa Surpresa",
-        "text": "O alvo recebe um disparo (Ataque + Poder 52) e perde 10 de Esquiva por 2 ciclos.",
+        "text": "O oponente alvo recebe um disparo (Ataque + Poder 52) e perde 10 de Esquiva por 2 ciclos.",
         "id": "festa-surpresa",
         "form": "projectile",
         "element": "arcane",
@@ -2650,7 +2650,7 @@
         "power": 52,
         "effects": [
           {
-            "text": "O alvo perde 10 de Esquiva por 2 ciclos.",
+            "text": "O oponente alvo perde 10 de Esquiva por 2 ciclos.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -2696,7 +2696,7 @@
           "maxUnits": 2,
           "powerPerUnit": 8,
           "effectsPerUnit": [],
-          "text": "Descarte até 2 cartas de Inteligência para ganhar +8 de Poder por carta neste uso."
+          "text": "Você pode descartar até 2 cartas de Inteligência para ganhar +8 de Poder por carta neste uso."
         }
       }
     ],
@@ -2971,7 +2971,7 @@
     "abilities": [
       {
         "name": "Florescer Ancestral",
-        "text": "Atinge todos os oponentes; cada um recebe metade do dano do ataque (Ataque + Poder 45). Você recupera 12 de vida.",
+        "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 45). Você recupera 12 de vida.",
         "id": "florescer-ancestral",
         "form": "area",
         "element": "organic",
@@ -3153,7 +3153,7 @@
     "abilities": [
       {
         "name": "Corte Crescente",
-        "text": "O alvo recebe um ataque (Ataque + Poder 22).",
+        "text": "O oponente alvo recebe um ataque (Ataque + Poder 22).",
         "id": "corte-crescente",
         "form": "targeted",
         "element": "air",
@@ -3284,7 +3284,7 @@
     "abilities": [
       {
         "name": "Olhar Sepultural",
-        "text": "O alvo recebe um ataque (Ataque + Poder 45) e perde 6 de Defesa por 2 ciclos.",
+        "text": "O oponente alvo recebe um ataque (Ataque + Poder 45) e perde 6 de Defesa por 2 ciclos.",
         "id": "olhar-sepultural",
         "form": "targeted",
         "element": "dark",
@@ -3297,7 +3297,7 @@
         "power": 45,
         "effects": [
           {
-            "text": "O alvo perde 6 de Defesa por 2 ciclos.",
+            "text": "O oponente alvo perde 6 de Defesa por 2 ciclos.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -3343,7 +3343,7 @@
           "maxUnits": 2,
           "powerPerUnit": 7,
           "effectsPerUnit": [],
-          "text": "Descarte até 2 cartas de Espírito para ganhar +7 de Poder por carta neste uso."
+          "text": "Você pode descartar até 2 cartas de Espírito para ganhar +7 de Poder por carta neste uso."
         }
       }
     ],
@@ -3666,7 +3666,7 @@
         "power": null,
         "effects": [
           {
-            "text": "Resistência a Fogo.",
+            "text": "Você tem resistência a Fogo.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -3681,7 +3681,7 @@
             "mark": "buff"
           },
           {
-            "text": "+8 de Reflexão.",
+            "text": "Você ganha +8 de Reflexão.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -4422,7 +4422,7 @@
     "abilities": [
       {
         "name": "Golpe de Pura Imaginação",
-        "text": "O alvo recebe um ataque (Ataque + Poder 80).",
+        "text": "O oponente alvo recebe um ataque (Ataque + Poder 80).",
         "id": "golpe-de-pura-imaginacao",
         "form": "targeted",
         "element": "psychic",
@@ -4459,7 +4459,7 @@
           "maxUnits": 2,
           "powerPerUnit": 10,
           "effectsPerUnit": [],
-          "text": "Descarte até 2 cartas de Sanidade para ganhar +10 de Poder por carta neste uso."
+          "text": "Você pode descartar até 2 cartas de Sanidade para ganhar +10 de Poder por carta neste uso."
         }
       }
     ],
@@ -4575,7 +4575,7 @@
     "abilities": [
       {
         "name": "CLANG! Ensurdecedor",
-        "text": "O alvo recebe um ataque (Ataque + Poder 22) e perde 4 de Precisão por 1 ciclo.",
+        "text": "O oponente alvo recebe um ataque (Ataque + Poder 22) e perde 4 de Precisão por 1 ciclo.",
         "id": "clang-ensurdecedor",
         "form": "targeted",
         "element": "sonic",
@@ -4588,7 +4588,7 @@
         "power": 22,
         "effects": [
           {
-            "text": "O alvo perde 4 de Precisão por 1 ciclo.",
+            "text": "O oponente alvo perde 4 de Precisão por 1 ciclo.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -4810,7 +4810,7 @@
     "abilities": [
       {
         "name": "Sifão Abissal",
-        "text": "O alvo recebe um ataque (Ataque + Poder 38). Você recupera 8 de vida.",
+        "text": "O oponente alvo recebe um ataque (Ataque + Poder 38). Você recupera 8 de vida.",
         "id": "sifao-abissal",
         "form": "targeted",
         "element": "dark",
@@ -4901,7 +4901,7 @@
     "abilities": [
       {
         "name": "Veredito Celestial",
-        "text": "O alvo recebe um ataque (Ataque + Poder 75).",
+        "text": "O oponente alvo recebe um ataque (Ataque + Poder 75).",
         "id": "veredito-celestial",
         "form": "targeted",
         "element": "celestial",
@@ -5420,7 +5420,7 @@
     "abilities": [
       {
         "name": "Esmagar Armadura",
-        "text": "O alvo recebe um ataque (Ataque + Poder 45) e perde 8 de Defesa até o fim do combate.",
+        "text": "O oponente alvo recebe um ataque (Ataque + Poder 45) e perde 8 de Defesa até o fim do combate.",
         "id": "esmagar-armadura",
         "form": "targeted",
         "element": "earth",
@@ -5433,7 +5433,7 @@
         "power": 45,
         "effects": [
           {
-            "text": "O alvo perde 8 de Defesa até o fim do combate.",
+            "text": "O oponente alvo perde 8 de Defesa até o fim do combate.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -5478,7 +5478,7 @@
           "maxUnits": 2,
           "powerPerUnit": 7,
           "effectsPerUnit": [],
-          "text": "Descarte até 2 cartas de Força para ganhar +7 de Poder por carta neste uso."
+          "text": "Você pode descartar até 2 cartas de Força para ganhar +7 de Poder por carta neste uso."
         }
       }
     ],
@@ -5578,7 +5578,7 @@
     "abilities": [
       {
         "name": "Bater o Ponto",
-        "text": "O alvo recebe um ataque (Ataque + Poder 40).",
+        "text": "O oponente alvo recebe um ataque (Ataque + Poder 40).",
         "id": "bater-o-ponto",
         "form": "targeted",
         "element": null,
@@ -5674,7 +5674,7 @@
     "abilities": [
       {
         "name": "Visão do Véu",
-        "text": "Enquanto equipado, suas habilidades de Espiritual e de Obscuro custam 15% menos Vigor.",
+        "text": "Enquanto equipado, você gasta 15% menos Vigor em habilidades de Espiritual e de Obscuro.",
         "id": "visao-do-veu",
         "form": "passive",
         "element": "spiritual",
@@ -5793,7 +5793,7 @@
     "abilities": [
       {
         "name": "Fenda Sísmica",
-        "text": "Atinge todos os oponentes; cada um recebe metade do dano do ataque (Ataque + Poder 50).",
+        "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 50).",
         "id": "fenda-sismica",
         "form": "area",
         "element": "earth",
@@ -5830,7 +5830,7 @@
           "maxUnits": 3,
           "powerPerUnit": 6,
           "effectsPerUnit": [],
-          "text": "Descarte até 3 cartas de Força para ganhar +6 de Poder por carta neste uso."
+          "text": "Você pode descartar até 3 cartas de Força para ganhar +6 de Poder por carta neste uso."
         }
       }
     ],
@@ -5909,7 +5909,7 @@
     "abilities": [
       {
         "name": "Salto Dentuço",
-        "text": "O alvo recebe um ataque (Ataque + Poder 38).",
+        "text": "O oponente alvo recebe um ataque (Ataque + Poder 38).",
         "id": "salto-dentuco",
         "form": "targeted",
         "element": "blood",
@@ -6105,7 +6105,7 @@
     "abilities": [
       {
         "name": "Onda de Freezer",
-        "text": "Atinge todos os oponentes; cada um recebe metade do dano do ataque (Ataque + Poder 30). Você ganha resistência a Gélido por 2 ciclos.",
+        "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 30). Você ganha resistência a Gélido por 2 ciclos.",
         "id": "onda-de-freezer",
         "form": "area",
         "element": "frost",
@@ -6218,7 +6218,7 @@
     "abilities": [
       {
         "name": "Pisada Sísmica",
-        "text": "Atinge todos os oponentes; cada um recebe metade do dano do ataque (Ataque + Poder 25). Cada oponente perde 5 de Celeridade por 1 ciclo.",
+        "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 25). Cada oponente perde 5 de Celeridade por 1 ciclo.",
         "id": "pisada-sismica",
         "form": "area",
         "element": "earth",
@@ -6439,7 +6439,7 @@
     "abilities": [
       {
         "name": "Etiqueta Glacial",
-        "text": "Atinge todos os oponentes; cada um recebe metade do dano do ataque (Ataque + Poder 40). Cada oponente perde 8 de Celeridade por 2 ciclos.",
+        "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 40). Cada oponente perde 8 de Celeridade por 2 ciclos.",
         "id": "etiqueta-glacial",
         "form": "area",
         "element": "frost",
@@ -6576,7 +6576,7 @@
         "power": null,
         "effects": [
           {
-            "text": "Resistência a Fogo.",
+            "text": "Você tem resistência a Fogo.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -6670,7 +6670,7 @@
     "abilities": [
       {
         "name": "Rajada de Switches Azuis",
-        "text": "Atinge todos os oponentes; cada um recebe metade do dano do ataque (Ataque + Poder 36). Cada oponente perde 4 de Precisão por 1 ciclo.",
+        "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 36). Cada oponente perde 4 de Precisão por 1 ciclo.",
         "id": "rajada-de-switches-azuis",
         "form": "area",
         "element": "sonic",
@@ -6683,7 +6683,7 @@
         "power": 36,
         "effects": [
           {
-            "text": "O alvo perde 4 de Precisão por 1 ciclo.",
+            "text": "O oponente alvo perde 4 de Precisão por 1 ciclo.",
             "trigger": null,
             "cost": [],
             "activation": [
@@ -6729,7 +6729,7 @@
           "maxUnits": 2,
           "powerPerUnit": 6,
           "effectsPerUnit": [],
-          "text": "Descarte até 2 cartas de Carisma para ganhar +6 de Poder por carta neste uso."
+          "text": "Você pode descartar até 2 cartas de Carisma para ganhar +6 de Poder por carta neste uso."
         }
       }
     ],
@@ -6783,7 +6783,7 @@
     "abilities": [
       {
         "name": "Foco Arcano",
-        "text": "Enquanto equipado, suas habilidades de Arcano custam 15% menos Vigor.",
+        "text": "Enquanto equipado, você gasta 15% menos Vigor em habilidades de Arcano.",
         "id": "foco-arcano",
         "form": "passive",
         "element": "arcane",
@@ -6961,7 +6961,7 @@
     "abilities": [
       {
         "name": "Varredura Turbinada",
-        "text": "Atinge todos os oponentes; cada um recebe metade do dano do ataque (Ataque + Poder 40).",
+        "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 40).",
         "id": "varredura-turbinada",
         "form": "area",
         "element": "air",
