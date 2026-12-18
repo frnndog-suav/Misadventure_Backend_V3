@@ -1,0 +1,148 @@
+{
+  "boards": {
+    "Abismo dos Ecos Esquecidos": [
+      "123-123-123.a-coroa-do-ossario",
+      "123-123-123.a-ordem-no-eco"
+    ],
+    "Templo do Sol Dourado": [
+      "123-123-123.a-reliquia-do-desentupidor",
+      "123-123-123.o-coro-da-obra",
+      "123-123-123.a-procissao-desviada"
+    ],
+    "Porto de Maré-Alta": [
+      "123-123-123.encomenda-da-estalagem-torta",
+      "123-123-123.a-ponte-que-ainda-nao-existe",
+      "123-123-123.amarras-na-rua"
+    ],
+    "Campos Dourados de Trigo": [
+      "123-123-123.furia-no-galinheiro-rural",
+      "123-123-123.farinha-para-a-caravana"
+    ],
+    "Brejo das Raízes Retorcidas": [
+      "123-123-123.o-canto-da-bruxa-do-mangue",
+      "123-123-123.abrigo-sob-as-raizes"
+    ],
+    "Pico da Coroa Gelada": [
+      "123-123-123.o-despertar-da-serra",
+      "123-123-123.a-forja-no-gelo"
+    ],
+    "Valoria, a Capital Real": [
+      "123-123-123.o-misterio-do-cone-sagrado",
+      "123-123-123.a-fila-da-ultima-caravana",
+      "123-123-123.segunda-via-da-ordem"
+    ],
+    "Forja Arcana dos Golems": [
+      "123-123-123.o-terceiro-turno-da-fabrica",
+      "123-123-123.a-embalagem-de-volta"
+    ],
+    "Bosque dos Sussurros": [
+      "123-123-123.segredos-do-bosque-de-teixo"
+    ],
+    "Clareira da Árvore-Mãe": [
+      "123-123-123.duzentos-invernos"
+    ],
+    "Fortaleza da Muralha de Ferro": [
+      "123-123-123.o-selo-sob-a-grade",
+      "123-123-123.aves-de-plantao",
+      "123-123-123.a-ponte-levadica-cobra-pedagio"
+    ],
+    "Minas Abandonadas de Ferro-Fundo": [
+      "123-123-123.a-matriz-de-ferro-fundo"
+    ],
+    "Pedraforja, a Cidadela Anã": [
+      "123-123-123.o-fecho-da-bigorna",
+      "123-123-123.carga-maxima"
+    ],
+    "Arcana, a Torre dos Magos": [
+      "123-123-123.a-placa-ilegivel",
+      "123-123-123.leilao-as-avessas"
+    ],
+    "Vila do Carvalho Dourado": [
+      "123-123-123.o-queijo-do-concurso",
+      "123-123-123.a-arvore-que-entrou-na-fila"
+    ],
+    "Acampamento dos Batedores": [
+      "123-123-123.mapa-dos-desvios"
+    ],
+    "Aldeia dos Pescadores de Bruma": [
+      "123-123-123.aviso-de-enchente"
+    ],
+    "Castelo das Torres Quebradas": [
+      "123-123-123.o-primeiro-erro",
+      "123-123-123.torre-de-revezamento",
+      "123-123-123.ameias-de-emergencia"
+    ],
+    "Santuário da Lua Silenciosa": [
+      "123-123-123.testemunhos-ao-luar",
+      "123-123-123.o-campanario-sem-sino",
+      "123-123-123.o-dia-em-que-o-sol-chorou"
+    ],
+    "Floresta Negra de Espinhos": [
+      "123-123-123.atalho-entre-espinhos",
+      "123-123-123.armadilhas-da-obra"
+    ],
+    "Fazenda da Colina Verde": [
+      "123-123-123.o-espantalho-sindicalizado",
+      "123-123-123.o-rebanho-desviado"
+    ],
+    "Manguezal da Maré Negra": [
+      "123-123-123.a-mancha-negra",
+      "123-123-123.fogo-que-anda-de-re"
+    ],
+    "Enseada dos Naufrágios": [
+      "123-123-123.o-ultimo-pescador-da-enseada",
+      "123-123-123.lona-de-naufragio"
+    ],
+    "Rio Prateado de Vau-Fundo": [
+      "123-123-123.a-ponte-pela-metade",
+      "123-123-123.balsa-de-emergencia"
+    ],
+    "Lago do Espelho Sombrio": [
+      "123-123-123.o-reflexo-da-capital"
+    ],
+    "Lagoa das Vitórias-Régias": [
+      "123-123-123.flamingo-a-deriva"
+    ],
+    "Encosta das Pedras Cantantes": [
+      "123-123-123.o-sinal-das-pedras",
+      "123-123-123.berrante-perdido"
+    ],
+    "Passagem de Pedra Alta": [
+      "123-123-123.uma-carroca-por-vez"
+    ],
+    "Cavernas de Cristal Azul": [
+      "123-123-123.inscricoes-no-geodo"
+    ],
+    "Deserto das Ruínas Soterradas": [
+      "123-123-123.o-plano-do-aqueduto",
+      "123-123-123.balde-na-fila"
+    ],
+    "Campo de Lava de Obsidiana": [
+      "123-123-123.ferramentas-de-obsidiana"
+    ],
+    "Planície dos Ventos Livres": [
+      "123-123-123.a-rota-das-bandeiras"
+    ],
+    "Falésias do Vento Salgado": [
+      "123-123-123.o-farol-do-turno"
+    ]
+  },
+  "mountRewards": {
+    "123-123-123.a-forja-no-gelo": "123-123-123.grifo-de-vigia",
+    "123-123-123.flamingo-a-deriva": "123-123-123.coaxador-de-aluguel",
+    "123-123-123.a-embalagem-de-volta": "123-123-123.locomula-do-terceiro-turno"
+  },
+  "stables": {
+    "Campos Dourados de Trigo": [
+      "123-123-123.galo-de-pavio-curto",
+      "123-123-123.burro-de-andaime",
+      "123-123-123.lagarto-de-duna-lenta",
+      "123-123-123.tartaruga-de-muralha"
+    ],
+    "Vila do Carvalho Dourado": [
+      "123-123-123.carneiro-de-pedra-solta",
+      "123-123-123.cabra-de-cone",
+      "123-123-123.javali-de-escavacao"
+    ]
+  }
+}

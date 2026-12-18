@@ -27,7 +27,7 @@
           "type": "zoneType",
           "zoneType": "underground"
         },
-        "text": "Derrote o Rei das Catacumbas em Coroa no Escuro.",
+        "text": "Vença um combate no subsolo, de preferência contra o Rei das Catacumbas.",
         "type": "objectives",
         "randomEventSuccesses": 0,
         "combatVictories": 1
@@ -293,7 +293,7 @@
           "type": "zoneType",
           "zoneType": "mountainous"
         },
-        "text": "Enfrente o Dragão de Granito em O Dorso da Serra.",
+        "text": "Vença um combate na montanha, de preferência contra o Dragão de Granito.",
         "type": "objectives",
         "randomEventSuccesses": 0,
         "combatVictories": 1
@@ -414,7 +414,7 @@
           "type": "zoneType",
           "zoneType": "industrial"
         },
-        "text": "Derrote o Golem de Três Turnos em O Coração da Fábrica.",
+        "text": "Vença um combate na indústria, de preferência contra o Golem de Três Turnos.",
         "type": "objectives",
         "randomEventSuccesses": 0,
         "combatVictories": 1
@@ -2219,8 +2219,9 @@
         "copies": 2
       },
       {
-        "type": "drawRewards",
-        "count": 1
+        "type": "grantReward",
+        "cardId": "123-123-123.coaxador-de-aluguel",
+        "copies": 1
       }
     ],
     "status": "draft"
@@ -2361,7 +2362,12 @@
       },
       {
         "type": "drawRewards",
-        "count": 2
+        "count": 1
+      },
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.grifo-de-vigia",
+        "copies": 1
       }
     ],
     "status": "draft"
@@ -2667,8 +2673,9 @@
         "copies": 2
       },
       {
-        "type": "drawRewards",
-        "count": 1
+        "type": "grantReward",
+        "cardId": "123-123-123.locomula-do-terceiro-turno",
+        "copies": 1
       }
     ],
     "status": "draft"

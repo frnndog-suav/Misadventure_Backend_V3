@@ -8,8 +8,11 @@
     "connectionArrows": 1,
     "arrowLayout": null,
     "arrowSides": ["north"],
-    "zoneActions": ["startEvent", "scavenge"],
-    "questDeck": [],
+    "zoneActions": ["startEvent", "scavenge", "takeQuest"],
+    "questDeck": [
+      "123-123-123.a-coroa-do-ossario",
+      "123-123-123.a-ordem-no-eco"
+    ],
     "effects": [],
     "market": null,
     "blacksmith": null,
@@ -24,8 +27,8 @@
     "connectionArrows": 2,
     "arrowLayout": "straight",
     "arrowSides": ["east", "west"],
-    "zoneActions": ["startEvent", "trainWithMentor"],
-    "questDeck": [],
+    "zoneActions": ["startEvent", "trainWithMentor", "takeQuest"],
+    "questDeck": ["123-123-123.mapa-dos-desvios"],
     "effects": [],
     "market": null,
     "blacksmith": null,
@@ -40,8 +43,8 @@
     "connectionArrows": 2,
     "arrowLayout": "straight",
     "arrowSides": ["north", "south"],
-    "zoneActions": ["startEvent", "scavenge", "trainWithMentor"],
-    "questDeck": [],
+    "zoneActions": ["startEvent", "scavenge", "trainWithMentor", "takeQuest"],
+    "questDeck": ["123-123-123.aviso-de-enchente"],
     "effects": [],
     "market": null,
     "blacksmith": null,
@@ -62,9 +65,13 @@
       "visitBlacksmith",
       "visitMarket",
       "trainWithMentor",
-      "saveRespawnPoint"
+      "saveRespawnPoint",
+      "takeQuest"
     ],
-    "questDeck": [],
+    "questDeck": [
+      "123-123-123.a-placa-ilegivel",
+      "123-123-123.leilao-as-avessas"
+    ],
     "effects": [],
     "market": {
       "stock": [],
@@ -85,8 +92,8 @@
     "connectionArrows": 3,
     "arrowLayout": null,
     "arrowSides": ["north", "east", "south"],
-    "zoneActions": ["startEvent", "scavenge"],
-    "questDeck": [],
+    "zoneActions": ["startEvent", "scavenge", "takeQuest"],
+    "questDeck": ["123-123-123.segredos-do-bosque-de-teixo"],
     "effects": [],
     "market": null,
     "blacksmith": null,
@@ -101,8 +108,11 @@
     "connectionArrows": 2,
     "arrowLayout": "straight",
     "arrowSides": ["east", "west"],
-    "zoneActions": ["startEvent"],
-    "questDeck": [],
+    "zoneActions": ["startEvent", "takeQuest"],
+    "questDeck": [
+      "123-123-123.o-canto-da-bruxa-do-mangue",
+      "123-123-123.abrigo-sob-as-raizes"
+    ],
     "effects": [],
     "market": null,
     "blacksmith": null,
@@ -133,8 +143,8 @@
     "connectionArrows": 1,
     "arrowLayout": null,
     "arrowSides": ["east"],
-    "zoneActions": ["startEvent"],
-    "questDeck": [],
+    "zoneActions": ["startEvent", "takeQuest"],
+    "questDeck": ["123-123-123.ferramentas-de-obsidiana"],
     "effects": [],
     "market": null,
     "blacksmith": null,
@@ -149,13 +159,21 @@
     "connectionArrows": 3,
     "arrowLayout": null,
     "arrowSides": ["north", "east", "south"],
-    "zoneActions": ["startEvent", "scavenge", "visitMarket"],
-    "questDeck": [],
+    "zoneActions": ["startEvent", "scavenge", "visitMarket", "takeQuest"],
+    "questDeck": [
+      "123-123-123.furia-no-galinheiro-rural",
+      "123-123-123.farinha-para-a-caravana"
+    ],
     "effects": [],
     "market": {
       "stock": [],
       "singles": false,
-      "mounts": []
+      "mounts": [
+        "123-123-123.galo-de-pavio-curto",
+        "123-123-123.burro-de-andaime",
+        "123-123-123.lagarto-de-duna-lenta",
+        "123-123-123.tartaruga-de-muralha"
+      ]
     },
     "blacksmith": null,
     "status": "draft"
@@ -169,8 +187,12 @@
     "connectionArrows": 2,
     "arrowLayout": "straight",
     "arrowSides": ["east", "west"],
-    "zoneActions": ["startEvent"],
-    "questDeck": [],
+    "zoneActions": ["startEvent", "takeQuest"],
+    "questDeck": [
+      "123-123-123.o-primeiro-erro",
+      "123-123-123.torre-de-revezamento",
+      "123-123-123.ameias-de-emergencia"
+    ],
     "effects": [],
     "market": null,
     "blacksmith": null,
@@ -185,8 +207,8 @@
     "connectionArrows": 2,
     "arrowLayout": "straight",
     "arrowSides": ["north", "south"],
-    "zoneActions": ["startEvent", "scavenge"],
-    "questDeck": [],
+    "zoneActions": ["startEvent", "scavenge", "takeQuest"],
+    "questDeck": ["123-123-123.inscricoes-no-geodo"],
     "effects": [],
     "market": null,
     "blacksmith": null,
@@ -201,8 +223,8 @@
     "connectionArrows": 1,
     "arrowLayout": null,
     "arrowSides": ["south"],
-    "zoneActions": ["startEvent", "scavenge", "trainWithMentor"],
-    "questDeck": [],
+    "zoneActions": ["startEvent", "scavenge", "trainWithMentor", "takeQuest"],
+    "questDeck": ["123-123-123.duzentos-invernos"],
     "effects": [],
     "market": null,
     "blacksmith": null,
@@ -233,8 +255,11 @@
     "connectionArrows": 2,
     "arrowLayout": "corner",
     "arrowSides": ["south", "west"],
-    "zoneActions": ["startEvent"],
-    "questDeck": [],
+    "zoneActions": ["startEvent", "takeQuest"],
+    "questDeck": [
+      "123-123-123.o-plano-do-aqueduto",
+      "123-123-123.balde-na-fila"
+    ],
     "effects": [],
     "market": null,
     "blacksmith": null,
@@ -265,8 +290,11 @@
     "connectionArrows": 2,
     "arrowLayout": "corner",
     "arrowSides": ["north", "west"],
-    "zoneActions": ["startEvent", "scavenge"],
-    "questDeck": [],
+    "zoneActions": ["startEvent", "scavenge", "takeQuest"],
+    "questDeck": [
+      "123-123-123.o-sinal-das-pedras",
+      "123-123-123.berrante-perdido"
+    ],
     "effects": [],
     "market": null,
     "blacksmith": null,
@@ -281,8 +309,11 @@
     "connectionArrows": 2,
     "arrowLayout": "straight",
     "arrowSides": ["east", "west"],
-    "zoneActions": ["startEvent", "scavenge"],
-    "questDeck": [],
+    "zoneActions": ["startEvent", "scavenge", "takeQuest"],
+    "questDeck": [
+      "123-123-123.o-ultimo-pescador-da-enseada",
+      "123-123-123.lona-de-naufragio"
+    ],
     "effects": [],
     "market": null,
     "blacksmith": null,
@@ -297,8 +328,8 @@
     "connectionArrows": 2,
     "arrowLayout": "straight",
     "arrowSides": ["north", "south"],
-    "zoneActions": ["startEvent", "scavenge"],
-    "questDeck": [],
+    "zoneActions": ["startEvent", "scavenge", "takeQuest"],
+    "questDeck": ["123-123-123.o-farol-do-turno"],
     "effects": [],
     "market": null,
     "blacksmith": null,
@@ -313,8 +344,11 @@
     "connectionArrows": 2,
     "arrowLayout": "corner",
     "arrowSides": ["east", "south"],
-    "zoneActions": ["startEvent", "scavenge"],
-    "questDeck": [],
+    "zoneActions": ["startEvent", "scavenge", "takeQuest"],
+    "questDeck": [
+      "123-123-123.o-espantalho-sindicalizado",
+      "123-123-123.o-rebanho-desviado"
+    ],
     "effects": [],
     "market": null,
     "blacksmith": null,
@@ -329,8 +363,11 @@
     "connectionArrows": 2,
     "arrowLayout": "straight",
     "arrowSides": ["east", "west"],
-    "zoneActions": ["startEvent", "scavenge"],
-    "questDeck": [],
+    "zoneActions": ["startEvent", "scavenge", "takeQuest"],
+    "questDeck": [
+      "123-123-123.atalho-entre-espinhos",
+      "123-123-123.armadilhas-da-obra"
+    ],
     "effects": [],
     "market": null,
     "blacksmith": null,
@@ -345,8 +382,11 @@
     "connectionArrows": 2,
     "arrowLayout": "corner",
     "arrowSides": ["north", "west"],
-    "zoneActions": ["startEvent", "scavenge", "visitBlacksmith"],
-    "questDeck": [],
+    "zoneActions": ["startEvent", "scavenge", "visitBlacksmith", "takeQuest"],
+    "questDeck": [
+      "123-123-123.o-terceiro-turno-da-fabrica",
+      "123-123-123.a-embalagem-de-volta"
+    ],
     "effects": [],
     "market": null,
     "blacksmith": {
@@ -363,8 +403,12 @@
     "connectionArrows": 3,
     "arrowLayout": null,
     "arrowSides": ["north", "east", "south"],
-    "zoneActions": ["startEvent", "visitBlacksmith"],
-    "questDeck": [],
+    "zoneActions": ["startEvent", "visitBlacksmith", "takeQuest"],
+    "questDeck": [
+      "123-123-123.o-selo-sob-a-grade",
+      "123-123-123.aves-de-plantao",
+      "123-123-123.a-ponte-levadica-cobra-pedagio"
+    ],
     "effects": [],
     "market": null,
     "blacksmith": {
@@ -381,8 +425,8 @@
     "connectionArrows": 2,
     "arrowLayout": "straight",
     "arrowSides": ["east", "west"],
-    "zoneActions": ["startEvent", "scavenge"],
-    "questDeck": [],
+    "zoneActions": ["startEvent", "scavenge", "takeQuest"],
+    "questDeck": ["123-123-123.o-reflexo-da-capital"],
     "effects": [],
     "market": null,
     "blacksmith": null,
@@ -397,8 +441,8 @@
     "connectionArrows": 2,
     "arrowLayout": "straight",
     "arrowSides": ["north", "south"],
-    "zoneActions": ["startEvent", "scavenge"],
-    "questDeck": [],
+    "zoneActions": ["startEvent", "scavenge", "takeQuest"],
+    "questDeck": ["123-123-123.flamingo-a-deriva"],
     "effects": [],
     "market": null,
     "blacksmith": null,
@@ -413,8 +457,11 @@
     "connectionArrows": 2,
     "arrowLayout": "corner",
     "arrowSides": ["north", "west"],
-    "zoneActions": ["startEvent"],
-    "questDeck": [],
+    "zoneActions": ["startEvent", "takeQuest"],
+    "questDeck": [
+      "123-123-123.a-mancha-negra",
+      "123-123-123.fogo-que-anda-de-re"
+    ],
     "effects": [],
     "market": null,
     "blacksmith": null,
@@ -429,8 +476,8 @@
     "connectionArrows": 2,
     "arrowLayout": "straight",
     "arrowSides": ["east", "west"],
-    "zoneActions": ["startEvent", "scavenge"],
-    "questDeck": [],
+    "zoneActions": ["startEvent", "scavenge", "takeQuest"],
+    "questDeck": ["123-123-123.a-matriz-de-ferro-fundo"],
     "effects": [],
     "market": null,
     "blacksmith": null,
@@ -477,8 +524,8 @@
     "connectionArrows": 3,
     "arrowLayout": null,
     "arrowSides": ["north", "east", "south"],
-    "zoneActions": ["startEvent", "scavenge"],
-    "questDeck": [],
+    "zoneActions": ["startEvent", "scavenge", "takeQuest"],
+    "questDeck": ["123-123-123.uma-carroca-por-vez"],
     "effects": [],
     "market": null,
     "blacksmith": null,
@@ -499,9 +546,10 @@
       "useVault",
       "visitBlacksmith",
       "trainWithMentor",
-      "saveRespawnPoint"
+      "saveRespawnPoint",
+      "takeQuest"
     ],
-    "questDeck": [],
+    "questDeck": ["123-123-123.o-fecho-da-bigorna", "123-123-123.carga-maxima"],
     "effects": [],
     "market": null,
     "blacksmith": {
@@ -518,8 +566,11 @@
     "connectionArrows": 1,
     "arrowLayout": null,
     "arrowSides": ["south"],
-    "zoneActions": ["startEvent", "scavenge"],
-    "questDeck": [],
+    "zoneActions": ["startEvent", "scavenge", "takeQuest"],
+    "questDeck": [
+      "123-123-123.o-despertar-da-serra",
+      "123-123-123.a-forja-no-gelo"
+    ],
     "effects": [],
     "market": null,
     "blacksmith": null,
@@ -534,8 +585,8 @@
     "connectionArrows": 3,
     "arrowLayout": null,
     "arrowSides": ["north", "east", "west"],
-    "zoneActions": ["startEvent"],
-    "questDeck": [],
+    "zoneActions": ["startEvent", "takeQuest"],
+    "questDeck": ["123-123-123.a-rota-das-bandeiras"],
     "effects": [],
     "market": null,
     "blacksmith": null,
@@ -556,9 +607,14 @@
       "useVault",
       "visitMarket",
       "trainWithMentor",
-      "saveRespawnPoint"
+      "saveRespawnPoint",
+      "takeQuest"
     ],
-    "questDeck": [],
+    "questDeck": [
+      "123-123-123.encomenda-da-estalagem-torta",
+      "123-123-123.a-ponte-que-ainda-nao-existe",
+      "123-123-123.amarras-na-rua"
+    ],
     "effects": [],
     "market": {
       "stock": [],
@@ -609,8 +665,11 @@
     "connectionArrows": 3,
     "arrowLayout": null,
     "arrowSides": ["north", "east", "west"],
-    "zoneActions": ["startEvent", "scavenge"],
-    "questDeck": [],
+    "zoneActions": ["startEvent", "scavenge", "takeQuest"],
+    "questDeck": [
+      "123-123-123.a-ponte-pela-metade",
+      "123-123-123.balsa-de-emergencia"
+    ],
     "effects": [],
     "market": null,
     "blacksmith": null,
@@ -625,8 +684,12 @@
     "connectionArrows": 2,
     "arrowLayout": "straight",
     "arrowSides": ["east", "west"],
-    "zoneActions": ["startEvent", "trainWithMentor"],
-    "questDeck": [],
+    "zoneActions": ["startEvent", "trainWithMentor", "takeQuest"],
+    "questDeck": [
+      "123-123-123.testemunhos-ao-luar",
+      "123-123-123.o-campanario-sem-sino",
+      "123-123-123.o-dia-em-que-o-sol-chorou"
+    ],
     "effects": [],
     "market": null,
     "blacksmith": null,
@@ -641,8 +704,12 @@
     "connectionArrows": 2,
     "arrowLayout": "straight",
     "arrowSides": ["north", "south"],
-    "zoneActions": ["startEvent"],
-    "questDeck": [],
+    "zoneActions": ["startEvent", "takeQuest"],
+    "questDeck": [
+      "123-123-123.a-reliquia-do-desentupidor",
+      "123-123-123.o-coro-da-obra",
+      "123-123-123.a-procissao-desviada"
+    ],
     "effects": [],
     "market": null,
     "blacksmith": null,
@@ -663,9 +730,14 @@
       "visitBlacksmith",
       "visitMarket",
       "trainWithMentor",
-      "saveRespawnPoint"
+      "saveRespawnPoint",
+      "takeQuest"
     ],
-    "questDeck": [],
+    "questDeck": [
+      "123-123-123.o-misterio-do-cone-sagrado",
+      "123-123-123.a-fila-da-ultima-caravana",
+      "123-123-123.segunda-via-da-ordem"
+    ],
     "effects": [],
     "market": {
       "stock": [],
@@ -686,13 +758,25 @@
     "connectionArrows": 3,
     "arrowLayout": null,
     "arrowSides": ["north", "east", "south"],
-    "zoneActions": ["startEvent", "visitMarket", "trainWithMentor"],
-    "questDeck": [],
+    "zoneActions": [
+      "startEvent",
+      "visitMarket",
+      "trainWithMentor",
+      "takeQuest"
+    ],
+    "questDeck": [
+      "123-123-123.o-queijo-do-concurso",
+      "123-123-123.a-arvore-que-entrou-na-fila"
+    ],
     "effects": [],
     "market": {
       "stock": [],
       "singles": false,
-      "mounts": []
+      "mounts": [
+        "123-123-123.carneiro-de-pedra-solta",
+        "123-123-123.cabra-de-cone",
+        "123-123-123.javali-de-escavacao"
+      ]
     },
     "blacksmith": null,
     "status": "draft"
