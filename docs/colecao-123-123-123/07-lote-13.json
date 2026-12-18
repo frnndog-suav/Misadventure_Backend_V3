@@ -1,0 +1,544 @@
+{
+  "formatVersion": 1,
+  "mode": "cards",
+  "collectionId": "123-123-123",
+  "cards": [
+    {
+      "type": "zoneQuest",
+      "slug": "a-fila-da-ultima-caravana",
+      "title": "A Fila da Última Caravana",
+      "summary": "Guarde a vez da última caravana sem pagar duas diárias pela mesma capa.",
+      "stages": [
+        {
+          "type": "randomEvent",
+          "text": "Desfaça o negócio da Fila de Aluguel.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "urban"
+          },
+          "eventCardId": "123-123-123.a-fila-de-aluguel"
+        },
+        {
+          "type": "interaction",
+          "text": "Entregue a senha da caravana ao fiscal da praça.",
+          "location": {
+            "type": "zoneTitle",
+            "title": "Valoria, a Capital Real"
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.papelao-reforcado",
+          "copies": 2
+        },
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "type": "zoneQuest",
+      "slug": "segunda-via-da-ordem",
+      "title": "Segunda Via da Ordem",
+      "summary": "A ordem de demolição tem uma cópia a mais. Descubra quem a assinou.",
+      "stages": [
+        {
+          "type": "randomEvent",
+          "text": "Siga a Sombra da Segunda Via pelos becos.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "urban"
+          },
+          "eventCardId": "123-123-123.a-sombra-da-segunda-via"
+        },
+        {
+          "type": "randomEvent",
+          "text": "Recupere a Vírgula Fugitiva que mudou o sentido da ordem.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "urban"
+          },
+          "eventCardId": "123-123-123.a-virgula-fugitiva"
+        },
+        {
+          "type": "interaction",
+          "text": "Entregue a segunda via corrigida aos Fiscais de Valoria.",
+          "location": {
+            "type": "zoneTitle",
+            "title": "Valoria, a Capital Real"
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.fita-adesiva",
+          "copies": 2
+        },
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "type": "zoneQuest",
+      "slug": "o-fecho-da-bigorna",
+      "title": "O Fecho da Bigorna",
+      "summary": "Os fundidores perderam algo valioso entre as lascas da bigorna monumental.",
+      "stages": [
+        {
+          "type": "randomEvent",
+          "text": "Revire os Achados da Bigorna.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "urban"
+          },
+          "eventCardId": "123-123-123.achados-da-bigorna"
+        },
+        {
+          "type": "interaction",
+          "text": "Devolva o que encontrou à oficina da bigorna.",
+          "location": {
+            "type": "zoneTitle",
+            "title": "Pedraforja, a Cidadela Anã"
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "drawRewards",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "type": "zoneQuest",
+      "slug": "carga-maxima",
+      "title": "Carga Máxima",
+      "summary": "Prove que a nova viga de Pedraforja aguenta o peso de um golem.",
+      "stages": [
+        {
+          "type": "randomEvent",
+          "text": "Acompanhe o Ensaio de Carga.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "urban"
+          },
+          "eventCardId": "123-123-123.ensaio-de-carga"
+        },
+        {
+          "type": "objectives",
+          "text": "Vença um combate na cidade para afastar os curiosos do andaime.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "urban"
+          },
+          "randomEventSuccesses": 0,
+          "combatVictories": 1
+        },
+        {
+          "type": "interaction",
+          "text": "Compare a viga com as peças da Forja Arcana dos Golems.",
+          "location": {
+            "type": "zoneTitle",
+            "title": "Forja Arcana dos Golems"
+          }
+        },
+        {
+          "type": "interaction",
+          "text": "Leve o laudo aos Fundidores de Pedraforja.",
+          "location": {
+            "type": "zoneTitle",
+            "title": "Pedraforja, a Cidadela Anã"
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.lingote-de-ferro",
+          "copies": 2
+        },
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "type": "zoneQuest",
+      "slug": "a-ponte-que-ainda-nao-existe",
+      "title": "A Ponte que Ainda Não Existe",
+      "summary": "A maré trouxe destroços de uma ponte que ninguém construiu. Os barqueiros querem saber de onde vieram.",
+      "stages": [
+        {
+          "type": "randomEvent",
+          "text": "Examine o Primeiro Destroço no cais.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "urban"
+          },
+          "eventCardId": "123-123-123.o-primeiro-destroco"
+        },
+        {
+          "type": "randomEvent",
+          "text": "Siga o Canal de Pé até onde a água não deveria estar.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "urban"
+          },
+          "eventCardId": "123-123-123.o-canal-de-pe"
+        },
+        {
+          "type": "objectives",
+          "text": "Resolva um evento na costa procurando o resto da ponte.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "coastal"
+          },
+          "randomEventSuccesses": 1,
+          "combatVictories": 0
+        },
+        {
+          "type": "interaction",
+          "text": "Pergunte aos pescadores pelo novo traçado do rio.",
+          "location": {
+            "type": "zoneTitle",
+            "title": "Aldeia dos Pescadores de Bruma"
+          }
+        },
+        {
+          "type": "interaction",
+          "text": "Mostre o traçado aos Barqueiros de Maré-Alta.",
+          "location": {
+            "type": "zoneTitle",
+            "title": "Porto de Maré-Alta"
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.lona-encerada",
+          "copies": 2
+        },
+        {
+          "type": "drawRewards",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "type": "zoneQuest",
+      "slug": "amarras-na-rua",
+      "title": "Amarras na Rua",
+      "summary": "Uma rua inteira do porto soltou as amarras. Traga-a de volta antes da maré.",
+      "stages": [
+        {
+          "type": "randomEvent",
+          "text": "Segure a Rua que Vai Zarpar.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "urban"
+          },
+          "eventCardId": "123-123-123.a-rua-vai-zarpar"
+        },
+        {
+          "type": "interaction",
+          "text": "Amarre a rua de volta ao Porto de Maré-Alta.",
+          "location": {
+            "type": "zoneTitle",
+            "title": "Porto de Maré-Alta"
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.lona-encerada",
+          "copies": 1
+        },
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "type": "zoneQuest",
+      "slug": "a-placa-ilegivel",
+      "title": "A Placa Ilegível",
+      "summary": "Os magos não conseguem ler a placa da obra. Alguém lacrou a resposta.",
+      "stages": [
+        {
+          "type": "randomEvent",
+          "text": "Abra o Lacre por Dentro.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "urban"
+          },
+          "eventCardId": "123-123-123.o-lacre-por-dentro"
+        },
+        {
+          "type": "randomEvent",
+          "text": "Descubra no Beco dos Sussurros Trocados quem trocou as letras.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "urban"
+          },
+          "eventCardId": "123-123-123.beco-dos-sussurros-trocados"
+        },
+        {
+          "type": "interaction",
+          "text": "Leve a leitura correta à Torre dos Magos.",
+          "location": {
+            "type": "zoneTitle",
+            "title": "Arcana, a Torre dos Magos"
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "drawRewards",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "type": "zoneQuest",
+      "slug": "leilao-as-avessas",
+      "title": "Leilão às Avessas",
+      "summary": "A caixa misteriosa do leilão é de um mago. Recupere-a antes que alguém a abra.",
+      "stages": [
+        {
+          "type": "randomEvent",
+          "text": "Dispute o Leilão da Caixa Misteriosa.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "urban"
+          },
+          "eventCardId": "123-123-123.leilao-da-caixa-misteriosa"
+        },
+        {
+          "type": "objectives",
+          "text": "Vença um combate na cidade contra quem quer a caixa.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "urban"
+          },
+          "randomEventSuccesses": 0,
+          "combatVictories": 1
+        },
+        {
+          "type": "interaction",
+          "text": "Devolva a caixa fechada à Torre dos Magos.",
+          "location": {
+            "type": "zoneTitle",
+            "title": "Arcana, a Torre dos Magos"
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.abotoadura-de-safira",
+          "copies": 1
+        },
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "type": "zoneQuest",
+      "slug": "o-queijo-do-concurso",
+      "title": "O Queijo do Concurso",
+      "summary": "O queijo campeão sumiu na véspera do concurso da vila.",
+      "stages": [
+        {
+          "type": "randomEvent",
+          "text": "Resolva o Concurso de Queijo Curado.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "inhabited"
+          },
+          "eventCardId": "123-123-123.concurso-de-queijo-curado"
+        },
+        {
+          "type": "interaction",
+          "text": "Apresente o resultado aos jurados da Vila do Carvalho Dourado.",
+          "location": {
+            "type": "zoneTitle",
+            "title": "Vila do Carvalho Dourado"
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.couro-curtido",
+          "copies": 1
+        },
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "type": "zoneQuest",
+      "slug": "a-arvore-que-entrou-na-fila",
+      "title": "A Árvore que Entrou na Fila",
+      "summary": "Uma árvore da vila pegou senha para ser demolida. Os guardiões querem saber por quê.",
+      "stages": [
+        {
+          "type": "randomEvent",
+          "text": "Converse com a Árvore na Fila.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "inhabited"
+          },
+          "eventCardId": "123-123-123.a-arvore-na-fila"
+        },
+        {
+          "type": "randomEvent",
+          "text": "Encontre O Avesso da Marca no tronco.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "inhabited"
+          },
+          "eventCardId": "123-123-123.o-avesso-da-marca"
+        },
+        {
+          "type": "interaction",
+          "text": "Avise os guardiões no carvalho central.",
+          "location": {
+            "type": "zoneTitle",
+            "title": "Vila do Carvalho Dourado"
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.rolo-de-linho",
+          "copies": 2
+        },
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "type": "zoneQuest",
+      "slug": "mapa-dos-desvios",
+      "title": "Mapa dos Desvios",
+      "summary": "Os batedores precisam mapear os desvios que o golem abriu durante a noite.",
+      "stages": [
+        {
+          "type": "randomEvent",
+          "text": "Siga A Volta do Atalho.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "inhabited"
+          },
+          "eventCardId": "123-123-123.a-volta-do-atalho"
+        },
+        {
+          "type": "randomEvent",
+          "text": "Fique De Olhos na Estaca de demarcação.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "inhabited"
+          },
+          "eventCardId": "123-123-123.de-olhos-na-estaca"
+        },
+        {
+          "type": "objectives",
+          "text": "Vença um combate perto das vilas para liberar a trilha.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "inhabited"
+          },
+          "randomEventSuccesses": 0,
+          "combatVictories": 1
+        },
+        {
+          "type": "interaction",
+          "text": "Entregue o mapa no Acampamento dos Batedores.",
+          "location": {
+            "type": "zoneTitle",
+            "title": "Acampamento dos Batedores"
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.couro-fino",
+          "copies": 2
+        },
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.pele-de-lobo",
+          "copies": 1
+        },
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "type": "zoneQuest",
+      "slug": "aviso-de-enchente",
+      "title": "Aviso de Enchente",
+      "summary": "O rio desviado vai subir. Avise a aldeia antes da névoa baixar.",
+      "stages": [
+        {
+          "type": "randomEvent",
+          "text": "Suba no Telhado de Pesca para ver o nível da água.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "inhabited"
+          },
+          "eventCardId": "123-123-123.telhado-de-pesca"
+        },
+        {
+          "type": "randomEvent",
+          "text": "Toque O Sino de Baixo.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "inhabited"
+          },
+          "eventCardId": "123-123-123.o-sino-de-baixo"
+        },
+        {
+          "type": "interaction",
+          "text": "Reúna os pescadores na Aldeia dos Pescadores de Bruma.",
+          "location": {
+            "type": "zoneTitle",
+            "title": "Aldeia dos Pescadores de Bruma"
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.lona-encerada",
+          "copies": 1
+        },
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

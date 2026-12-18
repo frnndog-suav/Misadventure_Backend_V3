@@ -55,3 +55,4 @@ Primeiro testar 160 eventos aleatórios. Se a repetição justificar, passar par
 | 18/12/2026 | 06 | [Plano aprovado por ID](06-combates.csv) · [situação atual](eventos.csv) | 61 ajustes, 35 cartas preservadas, 59/96 executáveis. Ver devlog 236 antes do lote 12 |
 | 18/12/2026 | 06 · correções | 30 vitórias marcadas como buff, motor aceita perda de montaria e fuga na derrota, chefe vencido sai da dimensão | 96/96 executáveis. Curva em partida real pendente |
 | 18/12/2026 | 07 · lote 12 | [3 missões principais propostas](07-lote-12-fichas.md) · [JSON](07-lote-12.json) | 3/3 importadas em rascunho com as recomendações aprovadas. 722 cartas válidas. Quadros na etapa 09 |
+| 18/12/2026 | 07 · lote 13 | [12 missões urbanas e habitadas propostas](07-lote-13-fichas.md) · [JSON](07-lote-13.json) | 12/12 importadas em rascunho com as recomendações aprovadas. 734 cartas válidas. Quadros na etapa 09 |
