@@ -1,0 +1,290 @@
+{
+  "formatVersion": 1,
+  "mode": "cards",
+  "collectionId": "123-123-123",
+  "cards": [
+    {
+      "type": "zoneQuest",
+      "slug": "o-sinal-das-pedras",
+      "title": "O Sinal das Pedras",
+      "summary": "Os monólitos cantam um aviso, mas falta uma nota para entender o recado.",
+      "stages": [
+        {
+          "type": "randomEvent",
+          "text": "Encontre A Nota que Falta.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "mountainous"
+          },
+          "eventCardId": "123-123-123.a-nota-que-falta"
+        },
+        {
+          "type": "randomEvent",
+          "text": "Escute A Quarta Nota no vento.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "mountainous"
+          },
+          "eventCardId": "123-123-123.a-quarta-nota"
+        },
+        {
+          "type": "interaction",
+          "text": "Toque o sinal completo para os pastores da Encosta das Pedras Cantantes.",
+          "location": {
+            "type": "zoneTitle",
+            "title": "Encosta das Pedras Cantantes"
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.minerio-de-ferro",
+          "copies": 2
+        },
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "type": "zoneQuest",
+      "slug": "berrante-perdido",
+      "title": "Berrante Perdido",
+      "summary": "O pastor perdeu o berrante, e o rebanho agora só obedece ao eco.",
+      "stages": [
+        {
+          "type": "randomEvent",
+          "text": "Sopre O Berrante de Bolso.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "mountainous"
+          },
+          "eventCardId": "123-123-123.o-berrante-de-bolso"
+        },
+        {
+          "type": "interaction",
+          "text": "Reúna o rebanho na Encosta das Pedras Cantantes.",
+          "location": {
+            "type": "zoneTitle",
+            "title": "Encosta das Pedras Cantantes"
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.carvao-mineral",
+          "copies": 2
+        },
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "type": "zoneQuest",
+      "slug": "a-forja-no-gelo",
+      "title": "A Forja no Gelo",
+      "summary": "Do alto do Pico dá para ver onde fica a forja que fabricou o golem.",
+      "stages": [
+        {
+          "type": "randomEvent",
+          "text": "Atravesse A Costura da Neblina.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "mountainous"
+          },
+          "eventCardId": "123-123-123.a-costura-da-neblina"
+        },
+        {
+          "type": "randomEvent",
+          "text": "Mire pelo Olho do Arco de gelo.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "mountainous"
+          },
+          "eventCardId": "123-123-123.o-olho-do-arco"
+        },
+        {
+          "type": "objectives",
+          "text": "Vença um combate na montanha contra quem guarda o cume.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "mountainous"
+          },
+          "randomEventSuccesses": 0,
+          "combatVictories": 1
+        },
+        {
+          "type": "interaction",
+          "text": "Marque a direção da forja no Pico da Coroa Gelada.",
+          "location": {
+            "type": "zoneTitle",
+            "title": "Pico da Coroa Gelada"
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.seda-polar",
+          "copies": 1
+        },
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.nucleo-criogenico",
+          "copies": 1
+        },
+        {
+          "type": "drawRewards",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "type": "zoneQuest",
+      "slug": "uma-carroca-por-vez",
+      "title": "Uma Carroça por Vez",
+      "summary": "A obra estreitou a passagem e as caravanas brigam pela vez.",
+      "stages": [
+        {
+          "type": "randomEvent",
+          "text": "Organize Uma Carroça de Cada Vez.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "mountainous"
+          },
+          "eventCardId": "123-123-123.uma-carroca-de-cada-vez"
+        },
+        {
+          "type": "objectives",
+          "text": "Vença um combate na montanha para limpar a trilha.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "mountainous"
+          },
+          "randomEventSuccesses": 0,
+          "combatVictories": 1
+        },
+        {
+          "type": "interaction",
+          "text": "Proteja a Passagem de Pedra Alta para a última caravana.",
+          "location": {
+            "type": "zoneTitle",
+            "title": "Passagem de Pedra Alta"
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.gema-bruta",
+          "copies": 2
+        },
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "type": "zoneQuest",
+      "slug": "inscricoes-no-geodo",
+      "title": "Inscrições no Geodo",
+      "summary": "Os mineiros acham que as inscrições no cristal contam como o golem foi montado.",
+      "stages": [
+        {
+          "type": "randomEvent",
+          "text": "Espie pelas Janelas da Mina.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "underground"
+          },
+          "eventCardId": "123-123-123.as-janelas-da-mina"
+        },
+        {
+          "type": "randomEvent",
+          "text": "Ilumine o caminho com O Último Contrapeso.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "underground"
+          },
+          "eventCardId": "123-123-123.o-ultimo-contrapeso"
+        },
+        {
+          "type": "interaction",
+          "text": "Ilumine as inscrições nas Cavernas de Cristal Azul.",
+          "location": {
+            "type": "zoneTitle",
+            "title": "Cavernas de Cristal Azul"
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.lingote-de-prata",
+          "copies": 2
+        },
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "type": "zoneQuest",
+      "slug": "a-ordem-no-eco",
+      "title": "A Ordem no Eco",
+      "summary": "No fundo do abismo, o eco ainda repete a ordem original do golem. Algo não quer que ela seja ouvida.",
+      "stages": [
+        {
+          "type": "randomEvent",
+          "text": "Siga O Eco de Ontem.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "underground"
+          },
+          "eventCardId": "123-123-123.o-eco-de-ontem"
+        },
+        {
+          "type": "objectives",
+          "text": "Vença dois combates no subsolo.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "underground"
+          },
+          "randomEventSuccesses": 0,
+          "combatVictories": 2
+        },
+        {
+          "type": "interaction",
+          "text": "Ouça a ordem completa no Abismo dos Ecos Esquecidos.",
+          "location": {
+            "type": "zoneTitle",
+            "title": "Abismo dos Ecos Esquecidos"
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.osso-antigo",
+          "copies": 2
+        },
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.essencia-sombria",
+          "copies": 1
+        },
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}
