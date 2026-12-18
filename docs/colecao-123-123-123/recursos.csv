@@ -10,7 +10,7 @@ ID;Nome;Categoria;Raridade;Preço estoque;Ferramenta;Coletável por;Equipamentos
 123-123-123.barra-de-ouro-sacro;Barra de Ouro Sacro;material;epic;;;;Badalo do Meio-Dia ×1|Broquel do Sol Cativo ×1|Lâmina Solar do Juízo ×2;;;sem fonte fixa;religious;;Reservar grantReward no lote regional;proposta
 123-123-123.bilhete-de-volta-da-duna;Bilhete de Volta da Duna;consumable;rare;24;;;;;;;desert;;;proposta
 123-123-123.biscoito-de-farofa-compactada;Biscoito de Farofa Compactada;consumable;common;7;;;;;;;inhabited|coastal;Campos Dourados de Trigo;;proposta
-123-123-123.bloco-de-basalto;Bloco de Basalto;material;rare;;;;Baluarte Dracônico de Basalto ×2;;;sem fonte fixa;volcanic;;Reservar grantReward no lote regional;proposta
+123-123-123.bloco-de-basalto;Bloco de Basalto;material;rare;;;;Baluarte Dracônico de Basalto ×2;Dois Calços a Menos;;;volcanic;;;proposta
 123-123-123.borracha-verde;Borracha Verde;material;common;4;;;Carimbo de Indeferir Milagres ×1|Galochas de Sapo Coaxante ×1;Santuário do Sapo Coaxante;;;industrial|volcanic;Porto de Maré-Alta;;proposta
 123-123-123.cabo-de-vassoura;Cabo de Vassoura;material;common;4;;;Desentupidor de Pia Sagrado ×1;Altar do Desentupidor Sagrado;A Relíquia do Desentupidor;;urban|religious;Valoria, a Capital Real;;proposta
 123-123-123.caderno-de-afinacao-da-serra;Caderno de Afinação da Serra;document;rare;;;;;;;;mountainous;;;proposta
@@ -31,7 +31,7 @@ ID;Nome;Categoria;Raridade;Preço estoque;Ferramenta;Coletável por;Equipamentos
 123-123-123.cristal-puro;Cristal Puro;material;rare;;;escova;Diapasão da Pedra Oca ×1|Égide Espelhada de Cristal ×2;As Janelas da Mina;;;underground;;;proposta de coleta L02
 123-123-123.dente-do-pente-da-bruxa;Dente do Pente da Bruxa;relic;rare;;;;;;;;swamp;;;proposta
 123-123-123.ectoplasma;Ectoplasma;material;rare;;;;Capuz do Último Eco ×1|Coturnos do Passo Espectral ×1|Manto da Última Reverência ×2;Fogo-Fátuo do Brejo;O Canto da Bruxa do Mangue;;lacustrine;;;proposta
-123-123-123.escama-draconica;Escama Dracônica;material;epic;;;;Baluarte Dracônico de Basalto ×1|Couraça de Escamas de Dragão ×2;;;sem fonte fixa;volcanic;;Reservar grantReward no lote regional;proposta
+123-123-123.escama-draconica;Escama Dracônica;material;epic;;;;Baluarte Dracônico de Basalto ×1|Couraça de Escamas de Dragão ×2;Goteira de Dragão;;;volcanic;;;proposta
 123-123-123.essencia-sombria;Essência Sombria;material;rare;;;;Coroa de Ossos do Abismo ×1|Grimório Acorrentado do Vazio ×1|Máscara Funerária de Obsidiana ×1;Ossário do Arauto Esquecido;A Coroa do Ossário;;underground;;;proposta
 123-123-123.fecho-de-ouro;Fecho de Ouro;material;rare;;;detector;Capa Invisível (Só o Fecho Aparece) ×1|Sinetes do Voto Partido ×1;Achados da Bigorna;;;urban;;;proposta de coleta L02
 123-123-123.fio-de-eter;Fio de Éter;material;epic;;;;Capa Invisível (Só o Fecho Aparece) ×2|Véu da Lua Minguante ×1;;;sem fonte fixa;industrial;;Reservar grantReward no lote regional;proposta
@@ -41,7 +41,7 @@ ID;Nome;Categoria;Raridade;Preço estoque;Ferramenta;Coletável por;Equipamentos
 123-123-123.fita-adesiva-magica;Fita Adesiva Mágica;material;rare;;;;Elmo de Licitação Fechada ×1|Espada de Papelão do Herói Imaginário ×1;;;sem fonte fixa;industrial;;Reservar grantReward no lote regional;proposta
 123-123-123.folego-engarrafado;Fôlego Engarrafado;consumable;uncommon;15;;;;;;;lacustrine|fluvial;Porto de Maré-Alta;;proposta
 123-123-123.fragmento-de-obsidiana;Fragmento de Obsidiana;material;rare;;;;Máscara Funerária de Obsidiana ×1|Perneiras de Crosta Fria ×1;Fissura de Obsidiana Viva;;;volcanic;;;proposta
-123-123-123.fragmento-estelar;Fragmento Estelar;material;epic;;;;Astrolábio da Duna Fixa ×1|Manto Estelar do Arquimago ×1;;;sem fonte fixa;desert;;Reservar grantReward no lote regional;proposta
+123-123-123.fragmento-estelar;Fragmento Estelar;material;epic;;;;Astrolábio da Duna Fixa ×1|Manto Estelar do Arquimago ×1;A Estrela no Prumo;;;desert;;;proposta
 123-123-123.gancho-de-recuperacao;Gancho de Recuperação;tool;uncommon;25;gancho;;;;;;coastal|fluvial;Porto de Maré-Alta;;proposta
 123-123-123.gel-de-rocha-branda;Gel de Rocha Branda;consumable;uncommon;10;;;;;;;volcanic|mountainous;;;proposta
 123-123-123.gema-bruta;Gema Bruta;material;uncommon;12;;picareta;Tiara de Cristal Arcano ×1;Geodo na Galeria Escura;A Coroa do Ossário;;mountainous|underground;Arcana, a Torre dos Magos;;proposta de coleta L02
@@ -61,7 +61,7 @@ ID;Nome;Categoria;Raridade;Preço estoque;Ferramenta;Coletável por;Equipamentos
 123-123-123.madeira-de-freixo;Madeira de Freixo;material;common;4;;serrote;Carimbo de Indeferir Milagres ×1|Foice do Trigo Dormente ×1|Lança de Freixo de Milícia ×1;Tronco Oco de Teixo|O Avesso da Marca;;;forest|swamp;Vila do Carvalho Dourado;;proposta de coleta L02
 123-123-123.madeira-de-teixo;Madeira de Teixo;material;uncommon;12;;serrote;Arco Longo de Teixo ×1;Tronco Oco de Teixo;Segredos do Bosque de Teixo;;forest|swamp;Vila do Carvalho Dourado;;proposta de coleta L02
 123-123-123.madeira-nobre;Madeira Nobre;material;uncommon;12;;;Alaúde de Cordas Prateadas ×1;;;sem fonte fixa;forest|swamp;Vila do Carvalho Dourado;;proposta
-123-123-123.madeira-petrificada;Madeira Petrificada;material;rare;;;;Cajado Retorcido de Raiz-Morta ×1;;;sem fonte fixa;desert;;Reservar grantReward no lote regional;proposta
+123-123-123.madeira-petrificada;Madeira Petrificada;material;rare;;;;Cajado Retorcido de Raiz-Morta ×1;O Tronco que Quebrou o Machado;;;desert;;;proposta
 123-123-123.madeira-reforcada;Madeira Reforçada;material;uncommon;12;;;Alabarda da Guarda Real ×1|Besta Lançadora de Galinhas Explosivas ×1;Arsenal da Muralha Esquecida;;;industrial|volcanic;Vila do Carvalho Dourado;;proposta
 123-123-123.madeira-viva;Madeira Viva;material;epic;;;;Agulha da Árvore-Mãe ×1|Cetro Primordial da Árvore-Mundo ×2;Escoras em Flor;;;forest;;;proposta
 123-123-123.migalha-de-sorte;Migalha de Sorte;consumable;uncommon;12;;;;;;;inhabited|coastal;;;proposta
@@ -71,7 +71,7 @@ ID;Nome;Categoria;Raridade;Preço estoque;Ferramenta;Coletável por;Equipamentos
 123-123-123.molde-do-paves-suspenso;Molde do Pavês Suspenso;document;uncommon;;;;;;;;fortified|mountainous;;;proposta
 123-123-123.musgo-brilhante;Musgo Brilhante;material;uncommon;12;;;Broche de Luz Perdida ×1|Manto de Camuflagem do Pântano ×1;Clareira do Musgo Fosforescente;Segredos do Bosque de Teixo;;swamp|lacustrine;Arcana, a Torre dos Magos;;proposta
 123-123-123.nucleo-criogenico;Núcleo Criogênico;material;epic;;;;Porta de Geladeira Blindada ×1;O Coração do Granizo;;;mountainous;;;proposta
-123-123-123.nucleo-de-magma;Núcleo de Magma;material;epic;;;;Sudário de Cinzas Vulcânicas ×1;;;sem fonte fixa;volcanic;;Reservar grantReward no lote regional;proposta
+123-123-123.nucleo-de-magma;Núcleo de Magma;material;epic;;;;Sudário de Cinzas Vulcânicas ×1;O Coração do Rolo;;;volcanic;;;proposta
 123-123-123.nucleo-de-terra;Núcleo de Terra;material;epic;;;;Sabatons do Colosso de Ferro ×1;O Peso do Mundo;;;grassland;;;proposta
 123-123-123.oleo-de-trilho-vivo;Óleo de Trilho Vivo;consumable;uncommon;11;;;;;;;industrial|fortified;Porto de Maré-Alta;;proposta
 123-123-123.olho-do-anciao-de-freixo;Olho do Ancião de Freixo;relic;rare;;;pinca;;;;;forest;;Vasculhar com pinca;proposta
@@ -92,10 +92,10 @@ ID;Nome;Categoria;Raridade;Preço estoque;Ferramenta;Coletável por;Equipamentos
 123-123-123.pinca-de-enxertia;Pinça de Enxertia;tool;uncommon;25;pinca;;;;;;forest|mountainous;Vila do Carvalho Dourado;;proposta
 123-123-123.pistao-de-ferro;Pistão de Ferro;material;uncommon;12;;alicate;Marreta do Ponto Final ×1|Régua de Corte do Mestre ×1|Vassoura Voadora com Motor de Popa ×1;Linha de Montagem Emperrada;O Terceiro Turno da Fábrica;;industrial|fortified;Valoria, a Capital Real;;proposta de coleta L02
 123-123-123.placa-de-circuito;Placa de Circuito;material;rare;;;;Gravata da Locomula ×1|Teclado Mecânico Barulhento do Bardo ×1;Sucata da Geladeira Arcana;O Terceiro Turno da Fábrica;;industrial;;;proposta
-123-123-123.pluma-ignea;Pluma Ígnea;material;epic;;;;Asas Tecidas da Fênix ×2;;;sem fonte fixa;volcanic;;Reservar grantReward no lote regional;proposta
+123-123-123.pluma-ignea;Pluma Ígnea;material;epic;;;;Asas Tecidas da Fênix ×2;A Fênix do Semáforo;;;volcanic;;;proposta
 123-123-123.po-arcano;Pó Arcano;material;uncommon;12;;;Tiara de Cristal Arcano ×1;Monólito de Pedra Antiga;;;religious|desert;Arcana, a Torre dos Magos;;proposta
 123-123-123.poeira-de-asa-alta;Poeira de Asa Alta;consumable;uncommon;10;;;;;;;mountainous|underground;;;proposta
-123-123-123.polvora-prismatica;Pólvora Prismática;material;rare;;;;Canhão Portátil de Confete Arcano ×1;;;sem fonte fixa;desert;;Reservar grantReward no lote regional;proposta
+123-123-123.polvora-prismatica;Pólvora Prismática;material;rare;;;;Canhão Portátil de Confete Arcano ×1;Sete Cores de Espirro;;;desert;;;proposta
 123-123-123.pomada-de-espinho-invertido;Pomada de Espinho Invertido;consumable;uncommon;11;;pinca;;;;;forest|swamp;Vila do Carvalho Dourado;Vasculhar com pinca;proposta
 123-123-123.prego-de-ferro;Prego de Ferro;material;common;4;;ima;Broquel de Carvalho Reforçado ×1;Naufrágio da Lona Salgada;;;fortified|underground;Valoria, a Capital Real;;proposta de coleta L02
 123-123-123.presa-afiada;Presa Afiada;material;uncommon;12;;;Pantufas de Coelho Assassino ×2;;;sem fonte fixa;forest|mountainous;Vila do Carvalho Dourado;;proposta

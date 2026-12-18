@@ -1,0 +1,756 @@
+{
+  "formatVersion": 1,
+  "mode": "cards",
+  "collectionId": "123-123-123",
+  "cards": [
+    {
+      "type": "randomEvent",
+      "slug": "o-ultimo-dente",
+      "title": "O Último Dente",
+      "flavorText": "A grade emperra na última carroça. Ajude a guarda a erguê-la mais um dente. No ferro ficou prensado o sinete que o mensageiro perdeu no dia da revogação.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Força + 1 Resistência + 1 qualquer.",
+          "kind": "attributes",
+          "specific": {
+            "strength": 1,
+            "endurance": 1
+          },
+          "any": 1
+        }
+      ],
+      "goodOutcome": {
+        "text": "Receba 1 Selo Real Amassado.",
+        "steps": [
+          {
+            "type": "grantReward",
+            "cardId": "123-123-123.selo-real-amassado",
+            "copies": 1
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 6 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 6 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 6
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 12,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "a-ponte-de-gorjeta",
+      "title": "A Ponte de Gorjeta",
+      "flavorText": "O cobrador insiste que a ponte levadiça trabalha por gorjetas. Aponte o pé dele em cima do freio e cobre sua parte do pedágio.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Destreza + 1 Carisma.",
+          "kind": "attributes",
+          "specific": {
+            "dexterity": 1,
+            "charisma": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Ganhe 5 de ouro.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Ganhe 5 de ouro.",
+              "activation": [
+                {
+                  "kind": "gainGold",
+                  "amount": 5
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 2 de ouro.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 2 de ouro.",
+              "activation": [
+                {
+                  "kind": "loseGold",
+                  "amount": 2
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 8,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "revezamento-de-muralha",
+      "title": "Revezamento de Muralha",
+      "flavorText": "Os sentinelas já carregaram a mesma barricada por três ruas. Convença o cabo a sentar com a tropa enquanto a tinta das setas seca.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Espírito + 1 Carisma.",
+          "kind": "attributes",
+          "specific": {
+            "spirit": 1,
+            "charisma": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Restaure 4 de Vigor.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Restaure 4 de Vigor.",
+              "activation": [
+                {
+                  "kind": "restoreVigor",
+                  "amount": 4
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 3 de ouro.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 3 de ouro.",
+              "activation": [
+                {
+                  "kind": "loseGold",
+                  "amount": 3
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 9,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "a-escada-de-cerco-interno",
+      "title": "A Escada de Cerco Interno",
+      "flavorText": "A equipe de demolição tirou o piso antes de retirar os pedreiros. Segure a escada enquanto eles descem com as ferramentas.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Força + 1 Destreza.",
+          "kind": "attributes",
+          "specific": {
+            "strength": 1,
+            "dexterity": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Compre 1 recompensa da zona.",
+        "steps": [
+          {
+            "type": "drawRewards",
+            "count": 1
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 5 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 5 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 5
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 11,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "ameias-por-um-fio",
+      "title": "Ameias por um Fio",
+      "flavorText": "O guindaste içou o topo da torre com a guarita ocupada. Leia os sinais da vigia e guie a carga até o encaixe antes que ela termine o turno no fosso.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Inteligência + 1 Sabedoria + 1 Espírito.",
+          "kind": "attributes",
+          "specific": {
+            "intelligence": 1,
+            "wisdom": 1,
+            "spirit": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Compre 2 recompensas da zona.",
+        "steps": [
+          {
+            "type": "drawRewards",
+            "count": 2
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 7 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 7 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 7
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 13,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "o-peso-da-devocao",
+      "title": "O Peso da Devoção",
+      "flavorText": "O altar sobe toda vez que o coro se ajoelha. Trave o elevador de oferendas e retire os dois contrapesos de ouro que os noviços instalaram a mais.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Força + 1 Resistência + 1 qualquer.",
+          "kind": "attributes",
+          "specific": {
+            "strength": 1,
+            "endurance": 1
+          },
+          "any": 1
+        }
+      ],
+      "goodOutcome": {
+        "text": "Receba 2 cópias de Barra de Ouro Sacro.",
+        "steps": [
+          {
+            "type": "grantReward",
+            "cardId": "123-123-123.barra-de-ouro-sacro",
+            "copies": 2
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 6 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 6 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 6
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 12,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "o-sol-chora-ao-meio-dia",
+      "title": "O Sol Chora ao Meio-Dia",
+      "flavorText": "Uma gota de luz desce pelo rosto do santo a cada badalada. Calcule onde ela vai cair antes que o servente passe o rodo.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Inteligência + 1 Sabedoria.",
+          "kind": "attributes",
+          "specific": {
+            "intelligence": 1,
+            "wisdom": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Receba 1 Lágrima Solar.",
+        "steps": [
+          {
+            "type": "grantReward",
+            "cardId": "123-123-123.lagrima-solar",
+            "copies": 1
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 4 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 4 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 4
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 10,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "sinal-vermelho-no-ceu",
+      "title": "Sinal Vermelho no Céu",
+      "flavorText": "Os carroceiros pararam ao ver o sol vermelho. Desencaixe a pedra que o vitralista deixou na frente da lente de bênçãos.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Destreza + 1 Inteligência.",
+          "kind": "attributes",
+          "specific": {
+            "dexterity": 1,
+            "intelligence": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Receba 1 Rubi Solar.",
+        "steps": [
+          {
+            "type": "grantReward",
+            "cardId": "123-123-123.rubi-solar",
+            "copies": 1
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 6 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 6 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 6
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 12,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "o-coro-de-marretas",
+      "title": "O Coro de Marretas",
+      "flavorText": "Os monges fizeram voto de silêncio. Os carpinteiros também. Só falta ensinar às marretas a parte das pausas.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Sabedoria + 1 Sanidade.",
+          "kind": "attributes",
+          "specific": {
+            "wisdom": 1,
+            "sanity": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Compre 2 cartas do deck de atributos.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Compre 2 cartas do deck de atributos.",
+              "activation": [
+                {
+                  "kind": "drawCards",
+                  "count": 2
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 4 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 4 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 4
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 10,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "a-procissao-do-desvio",
+      "title": "A Procissão do Desvio",
+      "flavorText": "A procissão já passou quatro vezes pela mesma banca de velas. Leve o andor por cima da vala antes que o vendedor invente outra seta.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Força + 1 Espírito.",
+          "kind": "attributes",
+          "specific": {
+            "strength": 1,
+            "spirit": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Compre 1 recompensa da zona.",
+        "steps": [
+          {
+            "type": "drawRewards",
+            "count": 1
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 4 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 4 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 4
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 10,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "a-sombra-do-campanario",
+      "title": "A Sombra do Campanário",
+      "flavorText": "A torre foi demolida ontem. A sombra continua de pé e acaba de inclinar sobre os fiéis. Prenda a ponta dela com uma estaca.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Inteligência + 1 Resistência.",
+          "kind": "attributes",
+          "specific": {
+            "intelligence": 1,
+            "endurance": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Compre 1 recompensa da zona.",
+        "steps": [
+          {
+            "type": "drawRewards",
+            "count": 1
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 5 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 5 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 5
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": null,
+      "noEscape": true
+    },
+    {
+      "type": "randomEvent",
+      "slug": "favor-devolver-a-embalagem",
+      "title": "Favor Devolver a Embalagem",
+      "flavorText": "A expedição mandou uma ponte inteira pelo correio. Convença o encarregado a abrir o pacote pelo lado de cima para salvar a caixa e a fita.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Destreza + 1 Carisma + 1 qualquer.",
+          "kind": "attributes",
+          "specific": {
+            "dexterity": 1,
+            "charisma": 1
+          },
+          "any": 1
+        }
+      ],
+      "goodOutcome": {
+        "text": "Receba 1 Caixa de Papelão Astral e 1 Fita Adesiva Mágica.",
+        "steps": [
+          {
+            "type": "grantReward",
+            "cardId": "123-123-123.caixa-de-papelao-astral",
+            "copies": 1
+          },
+          {
+            "type": "grantReward",
+            "cardId": "123-123-123.fita-adesiva-magica",
+            "copies": 1
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 5 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 5 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 5
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 11,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "batida-fora-do-ponto",
+      "title": "Batida Fora do Ponto",
+      "flavorText": "Um coração sobressalente pulsa na bancada. A cada batida a prensa desce sozinha. Espere a pausa e puxe a peça pelo suporte.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Força + 1 Resistência.",
+          "kind": "attributes",
+          "specific": {
+            "strength": 1,
+            "endurance": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Receba 1 Coração de Golem.",
+        "steps": [
+          {
+            "type": "grantReward",
+            "cardId": "123-123-123.coracao-de-golem",
+            "copies": 1
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 5 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 5 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 5
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 11,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "ponto-atras",
+      "title": "Ponto Atrás",
+      "flavorText": "O tear automático costurou o avental do mestre à planta da estrada. Desfaça a última carreira sem perder nenhum dos dois fios luminosos.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Destreza + 1 Sanidade + 1 qualquer.",
+          "kind": "attributes",
+          "specific": {
+            "dexterity": 1,
+            "sanity": 1
+          },
+          "any": 1
+        }
+      ],
+      "goodOutcome": {
+        "text": "Receba 2 cópias de Fio de Éter.",
+        "steps": [
+          {
+            "type": "grantReward",
+            "cardId": "123-123-123.fio-de-eter",
+            "copies": 2
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 7 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 7 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 7
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 14,
+      "noEscape": false
+    }
+  ]
+}

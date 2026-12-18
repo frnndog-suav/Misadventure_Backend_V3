@@ -12,7 +12,9 @@
 
 **Lote 08 importado sem artes.** [Fichas](05-lote-08-fichas.md) · [JSON](05-lote-08.json). Rural, grassland, fluvial e lacustrine têm 8/8 e swamp 10/10. Os Dois Foles cobre Couro Sombrio ×2. Total de 118 aleatórios, restando 42 e 14 materiais.
 
-**Lote 09 em revisão.** [Fichas](05-lote-09-fichas.md) · [JSON](05-lote-09.json). Sete desérticos, cinco vulcânicos, um costeiro e um montanhoso. Sete fontes fixas propostas conforme 05-lote-04. Aguardar aprovação antes da importação.
+**Lote 09 importado sem artes.** [Fichas](05-lote-09-fichas.md) · [JSON](05-lote-09.json). Sete desérticos, cinco vulcânicos, um costeiro e um montanhoso. Desert e coastal têm 10/10, volcanic 8/8 e mountainous 11/12. Total de 132 aleatórios, restando 28 e sete materiais.
+
+**Lote 10 em revisão.** [Fichas](05-lote-10-fichas.md) · [JSON](05-lote-10.json). Cinco fortificados, seis religiosos e três industriais. Propostas as sete entregas restantes e a alternativa do Selo Real Amassado. Aguardar aprovação antes da prévia e da importação.
 
 | Lote | Escopo proposto | Novas |
 |---|---|---:|
@@ -24,7 +26,7 @@
 | 06 | Costeira, fluvial e lacustre | 14 |
 | 07 | Montanhosa e subterrânea | 14 |
 | 08 | Rural, pantanosa, campestre, fluvial e lacustre | 14 |
-| 09 | Desértica e vulcânica | 14 |
+| 09 | Desértica, vulcânica, costeira e montanhosa | 14 |
 | 10 | Fortificada, religiosa e industrial | 14 |
 | 11 | Déficits de eventos restantes | 14 |
 | 12 | Missões principais | 3 |
@@ -49,7 +51,7 @@ Ajustar a divisão temática conforme os déficits reais.
 
 ## 05 e 06 · Eventos e especializações econômicas
 
-Doze das 26 entregas foram criadas nos lotes 04, 05, 07 e 08. Reservar as 14 restantes marcadas “criar evento” em [02-materiais.csv](02-materiais.csv) nos lotes 09 a 11. Para a etapa 07, reservar duas missões especiais para as montarias indicadas na [distribuição econômica](02-economia.md).
+Dezenove das 26 entregas foram criadas nos lotes 04, 05, 07, 08 e 09. Reservar as sete restantes marcadas “criar evento” em [02-materiais.csv](02-materiais.csv) no lote 10. Para a etapa 07, reservar duas missões especiais para as montarias indicadas na [distribuição econômica](02-economia.md).
 
 Classificados os [144 eventos existentes](eventos.csv) em 18/12/2026. Registrar afinidades e contar cada título uma vez pela região principal. Ajustar os lotes de 14 conforme os déficits, sem criar excedentes para cumprir uma divisão temática. As metas abaixo são de eventos aleatórios distintos, sem contar os combates.
 

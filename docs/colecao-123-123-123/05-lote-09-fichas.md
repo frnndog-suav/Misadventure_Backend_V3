@@ -1,8 +1,8 @@
 # O Reino em Obras · Lote 09
 
-[Planejamento](05-lote-04.md) · [JSON proposto](05-lote-09.json) · 18/12/2026
+[Planejamento](05-lote-04.md) · [JSON aprovado](05-lote-09.json) · 18/12/2026
 
-Em revisão, sem artes ou importação. Cada âncora inspira todo o deck regional. Pistas opcionais. Os sucessos 1–3 e 8–11 entregam dez cópias por `grantReward` mesmo com o deck vazio.
+14 eventos aprovados e importados como rascunhos sem artes. Cada âncora inspira todo o deck regional. Pistas opcionais. Os sucessos 1–3 e 8–11 entregam dez cópias por `grantReward` mesmo com o deck vazio.
 
 ---
 

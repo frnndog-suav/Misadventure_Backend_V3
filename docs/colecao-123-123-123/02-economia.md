@@ -81,3 +81,7 @@ Consumíveis em rewardDecks antes e depois, rural 1→4, forest 4→6, undergrou
 ## Lote 08 · 18/12/2026
 
 [14 rascunhos sem arte](05-lote-08-fichas.md). O Atalho dos Fardos entrega Palha Encantada ×1, A Roda Sobressalente entrega Roda de Queijo Curado ×1 e Os Dois Foles entrega Couro Sombrio ×2. Restam 14 materiais marcados “criar evento”. As buscas de Musgo Brilhante e Fio de Prata dependem do estoque. Proposta de uma cópia por fonte fixa nova, totalizando 27 cópias de eventos e 648 de recompensas. Conferir na etapa 10.
+
+## Lote 09 · 18/12/2026
+
+[14 rascunhos sem arte](05-lote-09-fichas.md). A Estrela no Prumo entrega Fragmento Estelar ×1. O Tronco que Quebrou o Machado entrega Madeira Petrificada ×1. Sete Cores de Espirro entrega Pólvora Prismática ×1. Dois Calços a Menos entrega Bloco de Basalto ×2. Goteira de Dragão entrega Escama Dracônica ×2. O Coração do Rolo entrega Núcleo de Magma ×1. A Fênix do Semáforo entrega Pluma Ígnea ×2. Restam sete materiais marcados “criar evento”. Uma cópia proposta por nova fonte fixa eleva o total a 34 cópias de eventos e mantém 648 de recompensas. Conferir na etapa 10.
