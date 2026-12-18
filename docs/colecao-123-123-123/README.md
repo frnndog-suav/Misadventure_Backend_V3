@@ -1,6 +1,6 @@
 # Coleção 123-123-123 · Plano de conclusão
 
-**18/12/2026 · O Reino em Obras.** [Dossiê](01-dossie.md) aprovado. [Lote 01](03-lote-01.md) preparado para revisão, com [JSON de importação](03-lote-01.json). Prévia local aceita para os três itens. A [distribuição econômica](02-economia.md) continua em proposta.
+**18/12/2026 · O Reino em Obras.** [Dossiê](01-dossie.md) aprovado. [Lote 01](03-lote-01.md) com as três fichas aprovadas e a primeira arte em revisão, com [JSON de importação](03-lote-01.json). Prévia local aceita para os três itens. A [distribuição econômica](02-economia.md) continua em proposta.
 
 O [catálogo local](../../content/123-123-123/) tem 427 cartas em rascunho. A coleção chama-se “OFICIAL MONTANDO PRA VALER”. O nome no catálogo permanece inalterado. A contagem mede conteúdo, não jogabilidade. Nenhuma das nove missões aparece num quadro e ainda não há Carta de Dimensão.
 
@@ -40,4 +40,4 @@ Primeiro testar 160 eventos aleatórios. Se a repetição justificar, passar par
 |---|---|---|---|
 | 18/12/2026 | Organização e 01 | Inventário inicial, plano e proposta narrativa | Aprovado posteriormente |
 | 18/12/2026 | 01 e 02 | História aprovada, fontes dos 234 recursos mapeadas e custos calculados | Conferência visual, lote 01 e validação em partida nas etapas posteriores |
-| 18/12/2026 | 03 · lote 01 | 3 fichas, 3 prompts e 6 fontes reservadas. Prévia 3/3, 0 importadas | Aprovação editorial, artes e importação. Validar obtenção em partida após integração |
+| 18/12/2026 | 03 · lote 01 | 3 fichas, 3 prompts e 6 fontes reservadas. Prévia 3/3, 0 importadas | Aprovação da arte do Anel, duas artes e importação. Validar obtenção em partida após integração |
