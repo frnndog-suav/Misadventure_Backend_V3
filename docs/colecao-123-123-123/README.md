@@ -41,4 +41,4 @@ Primeiro testar 160 eventos aleatórios. Se a repetição justificar, passar par
 | 18/12/2026 | Organização e 01 | Inventário inicial, plano e proposta narrativa | Aprovado posteriormente |
 | 18/12/2026 | 01 e 02 | História aprovada, fontes dos 234 recursos mapeadas e custos calculados | Conferência visual, lote 01 e validação em partida nas etapas posteriores |
 | 18/12/2026 | 03 · lote 01 | 3/3 itens importados em rascunho com artes aprovadas e 6 fontes reservadas | Criar fontes e vincular à dimensão. Validar obtenção em partida após integração |
-| 18/12/2026 | 04 · lote 02 | [8 ferramentas em revisão](04-lote-02.md) · [JSON](04-lote-02.json) | Aprovar fichas antes das artes. Conferir vínculos antes da integração |
+| 18/12/2026 | 04 · lote 02 | [8 ferramentas aprovadas](04-lote-02.md) · [JSON](04-lote-02.json) | Oito artes em revisão. Conferir vínculos antes da integração |
