@@ -1,0 +1,758 @@
+{
+  "formatVersion": 1,
+  "mode": "cards",
+  "collectionId": "123-123-123",
+  "cards": [
+    {
+      "type": "randomEvent",
+      "slug": "a-quilha-da-ponte",
+      "title": "A Quilha da Ponte",
+      "flavorText": "Os barqueiros viraram um casco na areia. Por dentro, cada nervura traz o número de um arco da ponte que o golem ainda vai erguer.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Inteligência + 1 Sabedoria.",
+          "kind": "attributes",
+          "specific": {
+            "intelligence": 1,
+            "wisdom": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Compre 1 recompensa da zona.",
+        "steps": [
+          {
+            "type": "drawRewards",
+            "count": 1
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 3 de ouro.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 3 de ouro.",
+              "activation": [
+                {
+                  "kind": "loseGold",
+                  "amount": 3
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 9,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "o-no-do-afogado",
+      "title": "O Nó do Afogado",
+      "flavorText": "Uma corda vermelha aperta seu tornozelo. Na outra ponta, um navio que passou vinte anos encalhado acaba de pegar vento.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Força + 1 Destreza.",
+          "kind": "attributes",
+          "specific": {
+            "strength": 1,
+            "dexterity": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Receba 1 Corda Encerada.",
+        "steps": [
+          {
+            "type": "grantReward",
+            "cardId": "123-123-123.corda-encerada",
+            "copies": 1
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 5 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 5 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 5
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": null,
+      "noEscape": true
+    },
+    {
+      "type": "randomEvent",
+      "slug": "o-turno-da-gaivota",
+      "title": "O Turno da Gaivota",
+      "flavorText": "O vigia ensinou uma gaivota a tocar o sino quando avistasse um navio. Agora ela exige um peixe por badalada e há uma frota inteira no horizonte.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Destreza + 1 Carisma.",
+          "kind": "attributes",
+          "specific": {
+            "dexterity": 1,
+            "charisma": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Ganhe 5 de ouro.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Ganhe 5 de ouro.",
+              "activation": [
+                {
+                  "kind": "gainGold",
+                  "amount": 5
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 2 de ouro.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 2 de ouro.",
+              "activation": [
+                {
+                  "kind": "loseGold",
+                  "amount": 2
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 8,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "sal-de-prumo",
+      "title": "Sal de Prumo",
+      "flavorText": "A cada rajada, o prumo do faroleiro bate na parede e solta uma lasca de sal. Hoje a ponta sumiu dentro de um cristal do tamanho de um punho.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Resistência + 1 qualquer.",
+          "kind": "attributes",
+          "specific": {
+            "endurance": 1
+          },
+          "any": 1
+        }
+      ],
+      "goodOutcome": {
+        "text": "Receba 1 Pedra de Sal.",
+        "steps": [
+          {
+            "type": "grantReward",
+            "cardId": "123-123-123.pedra-de-sal",
+            "copies": 1
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 3 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 3 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 3
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 9,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "o-rastro-sem-volta",
+      "title": "O Rastro sem Volta",
+      "flavorText": "Duas fileiras de conchas brancas marcam a passagem do golem até a água. Entre elas, alguma coisa de ferro ainda arranha a areia a cada onda.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Destreza + 1 Sabedoria.",
+          "kind": "attributes",
+          "specific": {
+            "dexterity": 1,
+            "wisdom": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Procure Gancho de Recuperação no deck de recompensas da zona. Receba 1 cópia se encontrar. Embaralhe o deck mesmo se a busca falhar.",
+        "steps": [
+          {
+            "type": "searchReward",
+            "cardId": "123-123-123.gancho-de-recuperacao"
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 4 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 4 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 4
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 10,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "leilao-de-ecos",
+      "title": "Leilão de Ecos",
+      "flavorText": "Os pescadores leiloam conchas pelo som que guardam. Um mestre de obras oferece a bolsa inteira pela que repete a última ordem do rei. É preciso reconhecer a voz.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Espírito + 1 Carisma.",
+          "kind": "attributes",
+          "specific": {
+            "spirit": 1,
+            "charisma": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Compre 1 recompensa da zona.",
+        "steps": [
+          {
+            "type": "drawRewards",
+            "count": 1
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 3 de ouro.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 3 de ouro.",
+              "activation": [
+                {
+                  "kind": "loseGold",
+                  "amount": 3
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 8,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "a-porta-da-seca",
+      "title": "A Porta da Seca",
+      "flavorText": "Um barqueiro aponta uma dobradiça atrás da queda. Quando o sol atravessa os cristais, a sombra de uma chave cai bem no meio da sua mão.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Inteligência + 1 Espírito.",
+          "kind": "attributes",
+          "specific": {
+            "intelligence": 1,
+            "spirit": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Compre 1 recompensa da zona.",
+        "steps": [
+          {
+            "type": "drawRewards",
+            "count": 1
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 3 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 3 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 3
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 10,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "a-goteira-de-baixo",
+      "title": "A Goteira de Baixo",
+      "flavorText": "O teto da gruta está seco. Do chão sobe uma gota por vez, certeira no olho de quem olha para cima. Um barqueiro já armou a rede de dormir de cabeça para baixo.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Sorte + 1 qualquer.",
+          "kind": "attributes",
+          "specific": {
+            "luck": 1
+          },
+          "any": 1
+        }
+      ],
+      "goodOutcome": {
+        "text": "Restaure 4 de Vigor.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Restaure 4 de Vigor.",
+              "activation": [
+                {
+                  "kind": "restoreVigor",
+                  "amount": 4
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 2 de ouro.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 2 de ouro.",
+              "activation": [
+                {
+                  "kind": "loseGold",
+                  "amount": 2
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 8,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "a-emenda-do-vau",
+      "title": "A Emenda do Vau",
+      "flavorText": "Os dois trechos da ponte enfim se encontram. A balsa ficou no meio. O barqueiro estende a faca para você enquanto segura os cabos com os dentes.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Força + 1 Resistência + 1 qualquer.",
+          "kind": "attributes",
+          "specific": {
+            "strength": 1,
+            "endurance": 1
+          },
+          "any": 1
+        }
+      ],
+      "goodOutcome": {
+        "text": "Receba 1 Trança de Junco Seco.",
+        "steps": [
+          {
+            "type": "grantReward",
+            "cardId": "123-123-123.tranca-de-junco-seco",
+            "copies": 1
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 6 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 6 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 6
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 12,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "a-ultima-estaca",
+      "title": "A Última Estaca",
+      "flavorText": "Falta arrancar uma estaca para devolver o rio ao leito antigo. O golem já levantou o malho para cravá-la de novo. Os barqueiros largam os remos e puxam com você.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Força + 1 Sanidade + 1 Resistência.",
+          "kind": "attributes",
+          "specific": {
+            "strength": 1,
+            "sanity": 1,
+            "endurance": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Compre 2 recompensas da zona.",
+        "steps": [
+          {
+            "type": "drawRewards",
+            "count": 2
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 7 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 7 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 7
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 14,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "a-janela-acesa",
+      "title": "A Janela Acesa",
+      "flavorText": "No reflexo da capital, a água já cobre os telhados. Da última janela acesa, um oráculo faz sinais para alguém debaixo do píer. Você sente três batidas na sola do pé.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Espírito + 1 Sanidade.",
+          "kind": "attributes",
+          "specific": {
+            "spirit": 1,
+            "sanity": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Procure Fôlego Engarrafado no deck de recompensas da zona. Receba 1 cópia se encontrar. Embaralhe o deck mesmo se a busca falhar.",
+        "steps": [
+          {
+            "type": "searchReward",
+            "cardId": "123-123-123.folego-engarrafado"
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 6 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 6 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 6
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 12,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "o-troco-da-lua",
+      "title": "O Troco da Lua",
+      "flavorText": "O oráculo deixa uma moeda sobre cada tábua submersa. Quando a lua passa entre as nuvens, só as tábuas firmes devolvem o brilho. Uma delas brilha em dobro.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Inteligência + 1 Sabedoria.",
+          "kind": "attributes",
+          "specific": {
+            "intelligence": 1,
+            "wisdom": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Ganhe 5 de ouro.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Ganhe 5 de ouro.",
+              "activation": [
+                {
+                  "kind": "gainGold",
+                  "amount": 5
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 4 de ouro.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 4 de ouro.",
+              "activation": [
+                {
+                  "kind": "loseGold",
+                  "amount": 4
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 9,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "lotacao-de-uma-ra",
+      "title": "Lotação de Uma Rã",
+      "flavorText": "A folha aguenta seis homens ou uma rã, segundo o balseiro. A rã abre a boca e lá dentro estão os seis bilhetes. Ela aceita negociar.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Carisma + 1 Força.",
+          "kind": "attributes",
+          "specific": {
+            "charisma": 1,
+            "strength": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Receba 1 Argola de Plástico.",
+        "steps": [
+          {
+            "type": "grantReward",
+            "cardId": "123-123-123.argola-de-plastico",
+            "copies": 1
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 3 de ouro.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 3 de ouro.",
+              "activation": [
+                {
+                  "kind": "loseGold",
+                  "amount": 3
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 8,
+      "noEscape": false
+    },
+    {
+      "type": "randomEvent",
+      "slug": "a-dobra-verde",
+      "title": "A Dobra Verde",
+      "flavorText": "Uma sombra passa sobre a lagoa. A vitória-régia começa a fechar pelas bordas e os remos ficam do lado de fora. No centro, duas nervuras ainda cedem sob os pés.",
+      "requirements": [
+        {
+          "id": "resolver",
+          "text": "Pague 1 Destreza + 1 Inteligência.",
+          "kind": "attributes",
+          "specific": {
+            "dexterity": 1,
+            "intelligence": 1
+          },
+          "any": 0
+        }
+      ],
+      "goodOutcome": {
+        "text": "Compre 2 cartas do deck de atributos.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Compre 2 cartas do deck de atributos.",
+              "activation": [
+                {
+                  "kind": "drawCards",
+                  "count": 2
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "badOutcome": {
+        "text": "Perca 5 de vida.",
+        "steps": [
+          {
+            "type": "effect",
+            "effect": {
+              "text": "Perca 5 de vida.",
+              "activation": [
+                {
+                  "kind": "loseLife",
+                  "amount": 5
+                }
+              ],
+              "duration": {
+                "kind": "immediate"
+              },
+              "mark": null
+            }
+          }
+        ]
+      },
+      "escapeThreshold": 11,
+      "noEscape": false
+    }
+  ]
+}

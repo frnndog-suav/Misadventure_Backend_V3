@@ -257,3 +257,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 226 | Coleção 123-123-123 | [Afinidades e lote 04](226-colecao-123-123-123.md) | planejamento em revisão |
 | 227 | Coleção 123-123-123 | [Eventos do lote 04](227-colecao-123-123-123.md) | importado sem artes |
 | 228 | Coleção 123-123-123 | [Eventos do lote 05](228-colecao-123-123-123.md) | importado sem artes |
+| 229 | Coleção 123-123-123 | [Eventos do lote 06](229-colecao-123-123-123.md) | aguardando aprovação |

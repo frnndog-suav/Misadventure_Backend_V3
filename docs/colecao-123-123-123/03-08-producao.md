@@ -4,7 +4,9 @@
 
 [Três fichas e seis fontes reservadas](03-lote-01.md) · [JSON](03-lote-01.json). Em 18/12/2026, 3/3 importadas em rascunho com artes aprovadas. IDs registrados no inventário e em recursos. [Lote 02 concluído](04-lote-02.md) · [JSON](04-lote-02.json). Em 18/12/2026, 8/8 ferramentas importadas em rascunho com artes aprovadas. [Lote 03](04-lote-03.md) · [JSON](04-lote-03.json). Em 18/12/2026, 8/8 consumíveis importados em rascunho com [artes aprovadas](04-lote-03-previa.webp). Inventário atualizado. Distribuição proposta. Etapa 05 iniciada. [Classificação concluída e divisão proposta dos lotes 04 a 11](05-lote-04.md). Plano do lote 04 aprovado. [14 fichas importadas](05-lote-04-fichas.md) · [JSON](05-lote-04.json). Artes pelo autor.
 
-**Lote 05 importado sem artes.** [Fichas](05-lote-05-fichas.md) · [JSON](05-lote-05.json). Com 76 aleatórios, forest tem 12/12 e grassland 7/8, com a última vaga no lote 08. Restam 84 aleatórios. Próximo lote sob autorização, 06 com seis costeiros, quatro fluviais e quatro lacustres.
+**Lote 05 importado sem artes.** [Fichas](05-lote-05-fichas.md) · [JSON](05-lote-05.json). Com 76 aleatórios, forest tem 12/12 e grassland 7/8, com a última vaga no lote 08. Restam 84 aleatórios.
+
+**Lote 06 em aprovação.** [Fichas](05-lote-06-fichas.md) · [JSON](05-lote-06.json). Se importado, leva coastal a 9/10, fluvial e lacustrine a 7/8 cada. As vagas restantes seguem nos lotes 09 e 08, respectivamente.
 
 | Lote | Escopo proposto | Novas |
 |---|---|---:|
