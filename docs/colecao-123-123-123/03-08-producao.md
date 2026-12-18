@@ -10,6 +10,8 @@
 
 **Lote 07 importado sem artes.** [Fichas](05-lote-07-fichas.md) · [JSON](05-lote-07.json). Sete montanhosos e sete subterrâneos, sem artes. Com 104 aleatórios, cada tipo tem 10/12. Restam 56 aleatórios e 15 materiais sem entrega fixa. Reservar um montanhoso no lote 09 e o outro junto aos dois subterrâneos no lote 11.
 
+**Lote 08 em aprovação.** [Fichas](05-lote-08-fichas.md) · [JSON](05-lote-08.json). Após importação, rural, grassland, fluvial e lacustrine terão 8/8 e swamp 10/10. Os Dois Foles cobre Couro Sombrio ×2. Projeção de 118 aleatórios, restando 42 e 14 materiais.
+
 | Lote | Escopo proposto | Novas |
 |---|---|---:|
 | 01 | Itens de conclusão | 3 |
