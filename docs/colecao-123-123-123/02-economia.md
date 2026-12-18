@@ -1,6 +1,6 @@
 # 02 · Economia e obtenção
 
-**Distribuição inicial proposta em 18/12/2026.** A [planilha](recursos.csv) contém 127 itens, 103 equipamentos e 4 montarias. O levantamento considera entregas diretas dos resultados positivos e recompensas das missões. Um vínculo no arquivo não garante acesso em partida.
+**Distribuição inicial proposta em 18/12/2026.** A [planilha](recursos.csv) contém 130 itens, 103 equipamentos e 4 montarias após o lote 01. Os três itens de conclusão ficam fora da oferta inicial e têm fontes reservadas em [missões e eventos](03-lote-01.md). O levantamento considera entregas diretas dos resultados positivos e recompensas das missões. Um vínculo no arquivo não garante acesso em partida.
 
 1. Filtrar “sem fonte fixa”. Dos 87 materiais usados pelas receitas, 34 não aparecem nessas entregas. Priorizar Barra de Ouro Sacro, Lágrima Solar e Couro Sombrio, usados por três equipamentos cada. Verificar custo por nível, consumo acumulado e competição entre jogadores. Há 98 equipamentos com refinamento.
 2. Para cada recurso, escolher região principal, alternativas, mercado elegível, coleta e fontes especiais. Indicar exclusividade intencional. Acrescentar os 27 novos recursos conforme forem aceitos.

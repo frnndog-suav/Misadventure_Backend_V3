@@ -233,3 +233,6 @@ ID;Nome;Categoria;Raridade;Preço estoque;Ferramenta;Coletável por;Equipamentos
 123-123-123.coaxador-de-aluguel;Coaxador de Aluguel;mount;rare;;;;;;;;swamp;;Missão especial a criar na etapa 07;proposta
 123-123-123.galo-de-pavio-curto;Galo de Pavio Curto;mount;uncommon;;;;;;;;rural;Campos Dourados de Trigo;Estábulo;proposta
 123-123-123.locomula-do-terceiro-turno;Locomula do Terceiro Turno;mount;epic;;;;;;;;industrial;;Missão especial a criar na etapa 07;proposta
+123-123-123.anel-da-arvore-mae;Anel da Árvore-Mãe;special;legendary;;;;;;;conclusão;forest;não;Reservados evento do lote 05 e missão do lote 12;arte aprovada
+123-123-123.selo-real-amassado;Selo Real Amassado;special;legendary;;;;;;;conclusão;fortified;não;Reservados evento do lote 10 e missão do lote 12;arte aprovada
+123-123-123.placa-de-comando-original;Placa de Comando Original;special;legendary;;;;;;;conclusão;underground;não;Reservados evento do lote 07 e missão do lote 12;arte aprovada

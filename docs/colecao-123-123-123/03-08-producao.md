@@ -1,8 +1,8 @@
 # 03 a 08 · Produção e controle dos lotes
 
-**Lote 01 com fichas aprovadas. Artes do Anel e do Selo aprovadas. Placa em revisão.** Demais lotes pendentes. Planejar com o dossiê aprovado. Antes de importar, conferir IDs únicos, referências, efeito executável, texto, arte e correspondência com a economia. Guardar os IDs aceitos no [inventário](inventario.csv). Não contar cópias, etapas, inimigos impressos ou encantamentos como cartas.
+**Lote 01 concluído.** Demais lotes pendentes. Planejar com o dossiê aprovado. Antes de importar, conferir IDs únicos, referências, efeito executável, texto, arte e correspondência com a economia. Guardar os IDs aceitos no [inventário](inventario.csv). Não contar cópias, etapas, inimigos impressos ou encantamentos como cartas.
 
-[Três fichas e seis fontes reservadas](03-lote-01.md) · [JSON](03-lote-01.json). Em 18/12/2026, 3/3 aceitas na prévia, 0 importadas. Registrar os IDs no inventário e em recursos após a importação. Próximo lote previsto após autorização, 02 (ferramentas).
+[Três fichas e seis fontes reservadas](03-lote-01.md) · [JSON](03-lote-01.json). Em 18/12/2026, 3/3 importadas em rascunho com artes aprovadas. IDs registrados no inventário e em recursos. Próximo lote previsto após autorização, 02 (ferramentas).
 
 | Lote | Escopo proposto | Novas |
 |---|---|---:|

@@ -426,3 +426,6 @@ ID;Nome;Tipo;Estado inicial;artAssetId presente;Lote;Arte revisada;Publicação;
 123-123-123.vestes-do-eremita-da-montanha;Vestes do Eremita da Montanha;equipment;draft;sim;;;;
 123-123-123.veu-da-lua-minguante;Véu da Lua Minguante;equipment;draft;não;;;;
 123-123-123.viseira-da-via-interditada;Viseira da Via Interditada;equipment;draft;não;;;;
+123-123-123.anel-da-arvore-mae;Anel da Árvore-Mãe;item;draft;sim;01;sim;pendente;Criar fontes e vincular à dimensão
+123-123-123.selo-real-amassado;Selo Real Amassado;item;draft;sim;01;sim;pendente;Criar fontes e vincular à dimensão
+123-123-123.placa-de-comando-original;Placa de Comando Original;item;draft;sim;01;sim;pendente;Criar fontes e vincular à dimensão

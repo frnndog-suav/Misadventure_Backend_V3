@@ -1,8 +1,8 @@
 # Coleção 123-123-123 · Plano de conclusão
 
-**18/12/2026 · O Reino em Obras.** [Dossiê](01-dossie.md) aprovado. [Lote 01](03-lote-01.md) com as três fichas aprovadas. Artes do Anel e do Selo aprovadas. Placa em revisão. Consulte o [JSON de importação](03-lote-01.json). Prévia local aceita para os três itens. A [distribuição econômica](02-economia.md) continua em proposta.
+**18/12/2026 · O Reino em Obras.** [Dossiê](01-dossie.md) aprovado. [Lote 01](03-lote-01.md) concluído com três artes aprovadas e três rascunhos importados. [JSON com vínculos de arte](03-lote-01.json). A [distribuição econômica](02-economia.md) continua em proposta.
 
-O [catálogo local](../../content/123-123-123/) tem 427 cartas em rascunho. A coleção chama-se “OFICIAL MONTANDO PRA VALER”. O nome no catálogo permanece inalterado. A contagem mede conteúdo, não jogabilidade. Nenhuma das nove missões aparece num quadro e ainda não há Carta de Dimensão.
+O [catálogo local](../../content/123-123-123/) tem 430 cartas em rascunho. A coleção chama-se “OFICIAL MONTANDO PRA VALER”. O nome no catálogo permanece inalterado. A contagem mede conteúdo, não jogabilidade. Nenhuma das nove missões aparece num quadro e ainda não há Carta de Dimensão.
 
 ## Ordem de trabalho
 
@@ -20,12 +20,12 @@ O [catálogo local](../../content/123-123-123/) tem 427 cartas em rascunho. A co
 | 10 | Montar e conferir 16 decks de eventos e 16 de recompensas | 0 |
 | 11 | Criar a Carta de Dimensão com objetivo alcançável | 1 |
 | 12 | Conferir artes, publicar dependências, validar composição e testar partidas | 0 |
-| **Total proposto** | **427 existentes + 191 novas = 618** | **191** |
+| **Total proposto** | **430 existentes + 188 restantes = 618** | **191** |
 
 ## Controle de produção
 
 - [Metas, decisões por categoria e 20 lotes](03-08-producao.md). Cada lote é uma divisão de trabalho. A numeração não substitui a ordem de dependências.
-- [Inventário das 427 cartas](inventario.csv) com IDs, estado, vínculos de arte e campos de acompanhamento.
+- [Inventário das 430 cartas](inventario.csv) com IDs, estado, vínculos de arte e campos de acompanhamento.
 - [Recursos e fontes](recursos.csv), [eventos](eventos.csv), [missões](missoes.csv), [zonas](zonas.csv) e [composição dos decks](baralhos.csv). CSV em UTF-8 com separador ponto e vírgula. Campos de planejamento vazios aguardam definição. Manter uma linha por ID, exceto nos decks, onde a chave é tipo de zona, deck e ID.
 - Ao fechar um lote, registrar data, IDs, quantidade aceita, pendências e verificação. Atualizar as planilhas pelo ID sem perder decisões manuais. Contar títulos distintos separadamente das cópias. Os CSV são instrumentos de revisão, não arquivos de importação.
 - As metas são propostas editoriais. O [guia](../PROMPT-GERACAO-DE-CARTAS.md) §§2, 6 e 8 orienta criação e importação. Consultar [regras](../README.md) §§3, 6.6, 12.6 e 21 e [spec](../SPEC-BACKEND.md) REQ-36, 47, 82, 132, 164 e 166 para validações. Nenhum documento desta pasta altera regras ou contrato.
@@ -40,4 +40,4 @@ Primeiro testar 160 eventos aleatórios. Se a repetição justificar, passar par
 |---|---|---|---|
 | 18/12/2026 | Organização e 01 | Inventário inicial, plano e proposta narrativa | Aprovado posteriormente |
 | 18/12/2026 | 01 e 02 | História aprovada, fontes dos 234 recursos mapeadas e custos calculados | Conferência visual, lote 01 e validação em partida nas etapas posteriores |
-| 18/12/2026 | 03 · lote 01 | 3 fichas, 3 prompts e 6 fontes reservadas. Prévia 3/3, 0 importadas | Aprovação da arte da Placa e importação. Validar obtenção em partida após integração |
+| 18/12/2026 | 03 · lote 01 | 3/3 itens importados em rascunho com artes aprovadas e 6 fontes reservadas | Criar fontes e vincular à dimensão. Validar obtenção em partida após integração |

@@ -6,7 +6,7 @@
     {
       "type": "item",
       "slug": "anel-da-arvore-mae",
-      "artAssetId": null,
+      "artAssetId": "7a0dd7700e0c440900be92eb2f1438ba542ed7ddee8451d4ea71f23970dfb455.webp",
       "name": "Anel da Árvore-Mãe",
       "flavorText": "Os guardiões contaram duzentos invernos antes de chegar à primeira lasca de tinta.",
       "itemCategory": "special",
@@ -23,7 +23,7 @@
     {
       "type": "item",
       "slug": "selo-real-amassado",
-      "artAssetId": null,
+      "artAssetId": "d0ff9fae102a26ca2dc1c3d883c1d9d5e4bb8cbddf79ff25dce13b55ac419482.webp",
       "name": "Selo Real Amassado",
       "flavorText": "O fiscal reconheceu a marca da Coroa. A da ferradura era nova.",
       "itemCategory": "special",
@@ -40,7 +40,7 @@
     {
       "type": "item",
       "slug": "placa-de-comando-original",
-      "artAssetId": null,
+      "artAssetId": "04e4289d675405639e79d5b3137aab45beefa34470883a5abcc93dbd9463c129.webp",
       "name": "Placa de Comando Original",
       "flavorText": "Na fábrica, a ordem sai em papel. Aqui embaixo, foi talhada a frio.",
       "itemCategory": "special",
