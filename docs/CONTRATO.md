@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.105 · **Data:** 2026-12-17
+> **Versão do contrato:** 1.106 · **Data:** 2026-12-17
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -5130,7 +5130,7 @@ Contra a `fixture` da FEAT-17. `B` = `fixture.blade-of-dusk` (arma, +3 Ataque, +
 
 Só nos e2e do backend: rolagens exatas com `fixedRng` e limiar padrão; `skipped` (realinhar depois de um refino que falhou e quebrou no mesmo lote); `repair` + `realign` no mesmo lote; principal negativo no `effectiveModifiers`; cópia realinhada no cofre (slot próprio) e na venda (preço igual); saves anteriores.
 
-### FEAT-42 — Amplificar habilidades — `implementado (BE)`
+### FEAT-42 — Amplificar habilidades — `validado`
 
 Regras: README 17.1 e 17.2 (regra 8, Amplificar), 13 (custos `discardFromHand`, `donateLife`, `payGold`), 6.5 (destino das cartas descartadas); Apêndice B AC1 e AC2 (B.28, 2026-12-17). Estende a FEAT-13 (`validado`), a FEAT-18 (habilidade da montaria) e o editor de conteúdo (FEAT-04, FEAT-37) sem mudar o que eles já entregam. Detalhes aprovados pelo autor em 2026-12-17 (ROADMAP §4, P-03 a P-06; README B.28, AC3 a AC6).
 
@@ -5481,3 +5481,4 @@ Decisão do autor de 2026-12-16 (README B.26, AA1 e AA2).
 | 1.103 | 2026-12-17 | BE | FEAT-42 `proposto (BE)`, três ajustes: (1) `amount` fixo em `donateLife`/`payGold` do `unitCost` (`basis: 'fixed'` não existia em `Quantity`); (2) `effectsPerUnit` com `trigger: null` e `cost: []`; (3) `amplify` opcional na entrada (ausente = `null`), para não recusar habilidades já publicadas. Caminhos de `CONTENT_INVALID` novos. Aguarda aceite do FE. |
 | 1.104 | 2026-12-17 | FE | FEAT-42 `acordado`: os três ajustes da v1.103 aceitos sem mudança. |
 | 1.105 | 2026-12-17 | BE | FEAT-42 `implementado (BE)` (SPEC-BACKEND T-199 a T-202). Cenários Catálogo, Opção, Amplificado, Sem Amplificar, Recusas e Formato conferidos com `curl` contra o backend real nas campanhas do preparador `test/prepare-feat-42.cjs` (devlog 213); Editor coberto pelo e2e `import-collection/batch.e2e-spec.ts`; casos “só nos e2e do backend” em `index.amplify-forms.controller.e2e-spec.ts`. Sem mudança de formato. |
+| 1.106 | 2026-12-17 | FE | FEAT-42 validada na T-275 contra a API 1.105, sem mudança de formato (devlog 397). |

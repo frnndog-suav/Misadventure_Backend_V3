@@ -244,3 +244,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 213 | T-202 | [Verificação e entrega da FEAT-42](213-T-202-verificacao-feat-42.md) | FEAT-42 |
 | 214 | T-203 | [Equipamentos e mão (FEAT-42)](214-T-203-equipamentos.md) | REQ-102, REQ-250 a REQ-255 |
 | 215 | FEAT-42 | [Preparação da T-275 do frontend](215-FEAT-42-validacao-real.md) | FEAT-42 |
+| 216 | FEAT-42 | [Validação integrada da T-275](216-FEAT-42-validacao-integrada.md) | concluída |
