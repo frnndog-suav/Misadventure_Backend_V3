@@ -1,0 +1,58 @@
+{
+  "formatVersion": 1,
+  "mode": "cards",
+  "collectionId": "123-123-123",
+  "cards": [
+    {
+      "type": "item",
+      "slug": "anel-da-arvore-mae",
+      "artAssetId": null,
+      "name": "Anel da Árvore-Mãe",
+      "flavorText": "Os guardiões contaram duzentos invernos antes de chegar à primeira lasca de tinta.",
+      "itemCategory": "special",
+      "tags": [
+        "Madeira viva"
+      ],
+      "rarity": "legendary",
+      "effects": [],
+      "toolKind": null,
+      "scavengeZoneTypes": [],
+      "scavengeTool": null,
+      "completionItem": true
+    },
+    {
+      "type": "item",
+      "slug": "selo-real-amassado",
+      "artAssetId": null,
+      "name": "Selo Real Amassado",
+      "flavorText": "O fiscal reconheceu a marca da Coroa. A da ferradura era nova.",
+      "itemCategory": "special",
+      "tags": [
+        "Sinete"
+      ],
+      "rarity": "legendary",
+      "effects": [],
+      "toolKind": null,
+      "scavengeZoneTypes": [],
+      "scavengeTool": null,
+      "completionItem": true
+    },
+    {
+      "type": "item",
+      "slug": "placa-de-comando-original",
+      "artAssetId": null,
+      "name": "Placa de Comando Original",
+      "flavorText": "Na fábrica, a ordem sai em papel. Aqui embaixo, foi talhada a frio.",
+      "itemCategory": "special",
+      "tags": [
+        "Peça de golem"
+      ],
+      "rarity": "legendary",
+      "effects": [],
+      "toolKind": null,
+      "scavengeZoneTypes": [],
+      "scavengeTool": null,
+      "completionItem": true
+    }
+  ]
+}

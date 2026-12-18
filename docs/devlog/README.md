@@ -251,3 +251,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 220 | T-277 | [Retorno do Editor](220-T-277-editor.md) | aguarda revalidação |
 | 221 | Coleção 123-123-123 | [Plano de conclusão e dossiê inicial](221-colecao-123-123-123.md) | organização concluída, dossiê em revisão |
 | 222 | Coleção 123-123-123 | [O Reino em Obras e distribuição econômica](222-colecao-123-123-123.md) | planejamento inicial concluído |
+| 223 | Coleção 123-123-123 | [Itens de conclusão do lote 01](223-colecao-123-123-123.md) | prévia aceita |
