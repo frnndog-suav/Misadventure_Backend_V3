@@ -78,7 +78,7 @@ Classificados os [144 eventos existentes](eventos.csv) em 18/12/2026. Registrar 
 
 **Variedade por dez eventos.** Dois de descoberta, dois cômicos, dois perigos, uma interação, uma coleta, um mistério e um desafio de alto risco. Para resultados predominantes, testar 30% fixos, 30% compra, 10% busca, 20% ouro, recuperação ou efeitos e 10% especiais. Variar atributos e penalidades.
 
-**Combates.** Revisar os 96 antes do lote 12. Referência editorial de 56 comuns, 24 intermediários, 12 elites e 4 chefes de evento. Conferir Pico, inimigos, fuga, vitória, derrota e coerência regional. Associar lobos a peles, autômatos a componentes e criaturas vulcânicas a obsidiana conforme as operações suportadas.
+**Combates.** [Revisão dos 96 aplicada](06-diagnostico.md). Distribuição editorial de 56 comuns, 24 intermediários, 12 elites e 4 chefes de evento. Quatro entregas fixas. Antes do lote 12, resolver os 37 eventos recusados pelo motor e a aparição única dos chefes (devlog 236).
 
 ## 07 · Missões
 

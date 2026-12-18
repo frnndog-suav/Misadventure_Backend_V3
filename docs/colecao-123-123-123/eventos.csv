@@ -47,102 +47,102 @@ ID;Título;Tipo;Inimigos;Passos positivos ou slugs;Tipo de zona planejado;Dificu
 123-123-123.troca-na-estalagem-torta;Troca na Estalagem Torta;randomEvent;;couro-curtido|corda-encerada;inhabited;;;;;Afinidade principal | etapa em urban
 123-123-123.tronco-oco-de-teixo;Tronco Oco de Teixo;randomEvent;;madeira-de-teixo|madeira-de-freixo;forest;;;;;Afinidade principal | etapa em forest
 123-123-123.veio-de-ferro-exposto;Veio de Ferro Exposto;randomEvent;;minerio-de-ferro|carvao-mineral;mountainous;;;;;Afinidade principal | etapa em mountainous
-123-123-123.a-capa-uiva;A Capa Uiva;combatEvent;Lobo sem Sombra;effect;forest;;;;;Afinidade principal
-123-123-123.a-casa-sobre-patas;A Casa sobre Patas;combatEvent;Bruxa do Mangue;drawRewards|effect;swamp;;;;;Afinidade principal
-123-123-123.a-casca-do-campeao;A Casca do Campeão;combatEvent;Queijo de Guarda;effect;inhabited;;;;;Afinidade principal
-123-123-123.a-conta-da-casa;A Conta da Casa;combatEvent;Caneco de Espuma;effect;inhabited;;;;;Afinidade principal
-123-123-123.a-margem-que-respira;A Margem que Respira;combatEvent;Vitória-Régia Abissal;drawRewards|effect;lacustrine;;;;;Afinidade principal
-123-123-123.a-montanha-troca-de-pele;A Montanha Troca de Pele;combatEvent;Matriarca da Caldeira;drawRewards|effect;volcanic;;;;;Afinidade principal
-123-123-123.a-ronda-dos-invisiveis;A Ronda dos Invisíveis;combatEvent;Fecho Fugitivo;effect;urban;;;;;Afinidade principal
-123-123-123.ameias-de-papelao;Ameias de Papelão;combatEvent;Caixa Tática;effect;fortified;;;;;Afinidade principal
-123-123-123.areia-emprestada;Areia Emprestada;combatEvent;Escorpião da Ampulheta;effect;desert;;;;;Afinidade principal
-123-123-123.aves-de-cerco;Aves de Cerco;combatEvent;Galo de Catapulta;drawRewards|effect;fortified;;;;;Afinidade principal
-123-123-123.bafo-da-galeria;Bafo da Galeria;combatEvent;Morcego de Geada;effect;underground;;;;;Afinidade principal
-123-123-123.balde-ao-fundo;Balde ao Fundo;combatEvent;Oráculo Afogado;drawRewards|effect;inhabited;;;;;Afinidade principal
-123-123-123.bandeira-no-pico;Bandeira no Pico;combatEvent;Porta-Estandarte do Vendaval|Grifo de Rajada;drawRewards|effect|effect;mountainous;;;;;Afinidade principal
-123-123-123.banho-de-enxofre;Banho de Enxofre;combatEvent;Gêiser Malcriado;effect|effect;volcanic;;;;;Afinidade principal
-123-123-123.banquete-frio;Banquete Frio;combatEvent;Cozinheiro do Além|Colchão Faminto;drawRewards|effect;inhabited;;;;;Afinidade principal
-123-123-123.boia-a-vista;Boia à Vista;combatEvent;Flamingo Blindado;effect;lacustrine;;;;;Afinidade principal
-123-123-123.botas-na-lama;Botas na Lama;combatEvent;Lodo Sapateiro;effect;swamp;;;;;Afinidade principal
-123-123-123.caca-ao-milho;Caça ao Milho;combatEvent;Corvo de Lata|Galinha de Estopim;drawRewards|effect;rural;;;;;Afinidade principal
-123-123-123.cantis-vazios;Cantis Vazios;combatEvent;Batedor da Miragem;effect;desert;;;;;Afinidade principal
-123-123-123.capulhos-abertos;Capulhos Abertos;combatEvent;Algodão Carnívoro;effect;rural;;;;;Afinidade principal
-123-123-123.casco-de-porcelana;Casco de Porcelana;combatEvent;Cágado Esmaltado;effect;lacustrine;;;;;Afinidade principal
-123-123-123.cerco-pelo-avesso;Cerco pelo Avesso;combatEvent;Castelão de Mithril;drawRewards|effect;fortified;;;;;Afinidade principal
-123-123-123.conselho-das-raizes;Conselho das Raízes;combatEvent;Ancião de Freixo;drawRewards|effect;forest;;;;;Afinidade principal
-123-123-123.controle-de-qualidade;Controle de Qualidade;combatEvent;Inspetor de Bolhas;effect;industrial;;;;;Afinidade principal
-123-123-123.coro-do-brejo;Coro do Brejo;combatEvent;Sapo Sacristão;drawRewards|effect;swamp;;;;;Afinidade principal
-123-123-123.coroa-no-escuro;Coroa no Escuro;combatEvent;Rei das Catacumbas;drawRewards|effect|effect;underground;;;;;Afinidade principal
-123-123-123.debaixo-da-falesia;Debaixo da Falésia;combatEvent;Ostra de Pressão;effect|effect;coastal;;;;;Afinidade principal
-123-123-123.dentes-na-trilha;Dentes na Trilha;combatEvent;Armadilha Andante;effect;forest;;;;;Afinidade principal
-123-123-123.dizimo-da-horta;Dízimo da Horta;combatEvent;Abóbora de Aluguel;drawRewards|effect;rural;;;;;Afinidade principal
-123-123-123.duna-de-navalhas;Duna de Navalhas;combatEvent;Raia de Areia;effect;desert;;;;;Afinidade principal
-123-123-123.estouro-da-manada;Estouro da Manada;combatEvent;Bisão de Basalto;drawRewards|effect;grassland;;;;;Afinidade principal
-123-123-123.farofa-em-perigo;Farofa em Perigo;combatEvent;Formiga de Piquenique;effect;grassland;;;;;Afinidade principal
-123-123-123.farol-a-deriva;Farol à Deriva;combatEvent;Medusa de Tempestade;drawRewards|effect;coastal;;;;;Afinidade principal
-123-123-123.ferro-nervoso;Ferro Nervoso;combatEvent;Cabrito Magnético;effect;mountainous;;;;;Afinidade principal
-123-123-123.flor-do-oasis;Flor do Oásis;combatEvent;Cacto de Seda|Batedor da Miragem;drawRewards|effect;desert;;;;;Afinidade principal
-123-123-123.fome-de-carvao;Fome de Carvão;combatEvent;Salamandra de Fornalha|Arauto Desossado;drawRewards|effect;volcanic;;;;;Afinidade principal
-123-123-123.garimpo-a-dente;Garimpo a Dente;combatEvent;Lontra de Pirita;effect|effect;fluvial;;;;;Afinidade principal
-123-123-123.geodo-com-pulso;Geodo com Pulso;combatEvent;Aranha de Ametista;effect;underground;;;;;Afinidade principal
-123-123-123.interdicao-da-viela;Interdição da Viela;combatEvent;Paladino do Cone;drawRewards|effect;urban;;;;;Afinidade principal
-123-123-123.julgamento-as-cegas;Julgamento às Cegas;combatEvent;Inquisidor Velado;effect|effect;fortified;;;;;Afinidade principal
-123-123-123.la-em-pe;Lã em Pé;combatEvent;Carneiro de Faísca;effect;rural;;;;;Afinidade principal
-123-123-123.lampiao-sem-dono;Lampião sem Dono;combatEvent;Fogo-Fátuo Guloso;effect;swamp;;;;;Afinidade principal
-123-123-123.lance-de-dentro;Lance de Dentro;combatEvent;Baú de Pregão;effect;urban;;;;;Afinidade principal
-123-123-123.lascas-vivas;Lascas Vivas;combatEvent;Lagarto de Obsidiana;drawRewards|effect;volcanic;;;;;Afinidade principal
-123-123-123.luar-no-fundo;Luar no Fundo;combatEvent;Enguia de Éter|Junco Tecelão;drawRewards|effect;lacustrine;;;;;Afinidade principal
-123-123-123.luzes-no-musgo;Luzes no Musgo;combatEvent;Mariposa de Lume;effect;forest;;;;;Afinidade principal
-123-123-123.mare-de-pincas;Maré de Pinças;combatEvent;Camarão Pugilista;effect;coastal;;;;;Afinidade principal
-123-123-123.o-coracao-da-fabrica;O Coração da Fábrica;combatEvent;Golem de Três Turnos;drawRewards|effect|effect;industrial;;;;;Afinidade principal
-123-123-123.o-dorso-da-serra;O Dorso da Serra;combatEvent;Dragão de Granito;drawRewards|effect|effect;mountainous;;;;;Afinidade principal
-123-123-123.o-marco-se-move;O Marco se Move;combatEvent;Monólito Peregrino;effect;grassland;;;;;Afinidade principal
-123-123-123.o-ninho-assobia;O Ninho Assobia;combatEvent;Grifo de Rajada;drawRewards|effect;mountainous;;;;;Afinidade principal
-123-123-123.o-outro-lado-do-lago;O Outro Lado do Lago;combatEvent;Reflexo Impaciente;drawRewards|effect;lacustrine;;;;;Afinidade principal
-123-123-123.o-prado-escuta;O Prado Escuta;combatEvent;Girassol de Vigília|Monólito Peregrino;drawRewards|effect|effect;grassland;;;;;Afinidade principal
-123-123-123.o-rio-da-meia-volta;O Rio Dá Meia-Volta;combatEvent;Cavalo de Torrente;drawRewards|effect|effect;fluvial;;;;;Afinidade principal
-123-123-123.o-sudario-fumega;O Sudário Fumega;combatEvent;Peregrino de Cinza;effect;volcanic;;;;;Afinidade principal
-123-123-123.o-sulco-reverso;O Sulco Reverso;combatEvent;Toupeira de Arado;drawRewards|effect;rural;;;;;Afinidade principal
-123-123-123.o-teixo-oco;O Teixo Oco;combatEvent;Lince da Casca;effect;forest;;;;;Afinidade principal
-123-123-123.o-trilho-termina-aqui;O Trilho Termina Aqui;combatEvent;Vagonete Cego;drawRewards|effect|effect;underground;;;;;Afinidade principal
-123-123-123.o-vitral-desce;O Vitral Desce;combatEvent;Serafim dos Cacos;drawRewards|effect;religious;;;;;Afinidade principal
-123-123-123.oasis-de-vidro;Oásis de Vidro;combatEvent;Esfinge Solar;drawRewards|effect;desert;;;;;Afinidade principal
-123-123-123.ovo-com-pavio;Ovo com Pavio;combatEvent;Galinha de Estopim;effect;rural;;;;;Afinidade principal
-123-123-123.palha-em-pe;Palha em Pé;combatEvent;Espantalho de Estopa;effect;rural;;;;;Afinidade principal
-123-123-123.papelada-pendente;Papelada Pendente;combatEvent;Tabelião de Tinta;drawRewards|effect;urban;;;;;Afinidade principal
-123-123-123.parecer-do-aquario;Parecer do Aquário;combatEvent;Polvo Conselheiro;effect;coastal;;;;;Afinidade principal
-123-123-123.passo-em-falso;Passo em Falso;combatEvent;Bota de Alpinista;effect;mountainous;;;;;Afinidade principal
-123-123-123.pedagio-de-sal;Pedágio de Sal;combatEvent;Caranguejo de Bronze|Corsário de Lona;drawRewards|effect;coastal;;;;;Afinidade principal
-123-123-123.pedras-em-marcha;Pedras em Marcha;combatEvent;Seixo de Sentinela;drawRewards|effect;mountainous;;;;;Afinidade principal
-123-123-123.pesca-reversa;Pesca Reversa;combatEvent;Bagre de Bigode|Barqueiro Oco;drawRewards|effect;fluvial;;;;;Afinidade principal
-123-123-123.pomar-de-vidro;Pomar de Vidro;combatEvent;Macieira de Cristal|Mariposa de Lume;drawRewards|effect;forest;;;;;Afinidade principal
-123-123-123.ponte-de-cordas;Ponte de Cordas;combatEvent;Serpente Encerada;effect;mountainous;;;;;Afinidade principal
-123-123-123.ponte-de-crosta;Ponte de Crosta;combatEvent;Caracol de Magma;effect;volcanic;;;;;Afinidade principal
-123-123-123.porta-entreaberta;Porta Entreaberta;combatEvent;Geladeira Arcana;effect;industrial;;;;;Afinidade principal
-123-123-123.pressao-no-vermelho;Pressão no Vermelho;combatEvent;Caldeira de Rebite;effect;industrial;;;;;Afinidade principal
-123-123-123.procissao-sem-fim;Procissão sem Fim;combatEvent;Acólito de Cera|Sacerdote do Poente;drawRewards|effect;religious;;;;;Afinidade principal
-123-123-123.quarto-ocupado;Quarto Ocupado;combatEvent;Colchão Faminto;drawRewards|effect;inhabited;;;;;Afinidade principal
-123-123-123.ralo-do-santuario;Ralo do Santuário;combatEvent;Guardião da Ventosa;effect|effect;religious;;;;;Afinidade principal
-123-123-123.recado-do-ossario;Recado do Ossário;combatEvent;Arauto Desossado;effect;underground;;;;;Afinidade principal
-123-123-123.remendo-permanente;Remendo Permanente;combatEvent;Gosma Adesiva|Geladeira Arcana;drawRewards|effect;industrial;;;;;Afinidade principal
-123-123-123.salva-de-honra;Salva de Honra;combatEvent;Artilheiro de Confete|Inquisidor Velado;drawRewards|effect;fortified;;;;;Afinidade principal
-123-123-123.sangria-verde;Sangria Verde;combatEvent;Cipó de Seiva;effect;swamp;;;;;Afinidade principal
-123-123-123.segredo-de-confissao;Segredo de Confissão;combatEvent;Máscara de Gelo;effect;religious;;;;;Afinidade principal
-123-123-123.serenata-na-contramao;Serenata na Contramão;combatEvent;Trovador Desafinado|Baú de Pregão;drawRewards|effect;urban;;;;;Afinidade principal
-123-123-123.sombra-a-venda;Sombra à Venda;combatEvent;Mercador de Eclipse;effect|effect;desert;;;;;Afinidade principal
-123-123-123.sopro-da-fenda;Sopro da Fenda;combatEvent;Fole Infernal|Peregrino de Cinza;drawRewards|effect;volcanic;;;;;Afinidade principal
-123-123-123.tranca-apertada;Trança Apertada;combatEvent;Junco Tecelão;effect|effect;lacustrine;;;;;Afinidade principal
-123-123-123.travessia-de-ida;Travessia de Ida;combatEvent;Barqueiro Oco;drawRewards|effect;fluvial;;;;;Afinidade principal
-123-123-123.tributo-de-sangue;Tributo de Sangue;combatEvent;Sanguessuga Real|Cipó de Seiva;drawRewards|effect;swamp;;;;;Afinidade principal
-123-123-123.troca-da-guarda;Troca da Guarda;combatEvent;Alabardeiro de Latão;effect;fortified;;;;;Afinidade principal
-123-123-123.troco-miudo;Troco Miúdo;combatEvent;Duende da Sarjeta;effect;urban;;;;;Afinidade principal
-123-123-123.turno-extra;Turno Extra;combatEvent;Braço de Montagem;effect;industrial;;;;;Afinidade principal
-123-123-123.ultima-chamada;Última Chamada;combatEvent;Sino da Pensão;drawRewards|effect;inhabited;;;;;Afinidade principal
-123-123-123.velas-ao-chao;Velas ao Chão;combatEvent;Corsário de Lona;effect;coastal;;;;;Afinidade principal
-123-123-123.vento-de-cauda;Vento de Cauda;combatEvent;Lebre de Pipa;effect;grassland;;;;;Afinidade principal
-123-123-123.vesperas-de-ouro;Vésperas de Ouro;combatEvent;Sacerdote do Poente;effect;religious;;;;;Afinidade principal
-123-123-123.veu-da-cascata;Véu da Cascata;combatEvent;Noiva de Espuma;drawRewards|effect;fluvial;;;;;Afinidade principal
-123-123-123.voto-quebrado;Voto Quebrado;combatEvent;Cavaleiro do Bracelete;effect;fortified;;;;;Afinidade principal
+123-123-123.a-capa-uiva;A Capa Uiva;combatEvent;Lobo sem Sombra;effect|pele-de-lobo;forest;comum;1;6;A dificuldade de fuga aumenta em 2 por 2 vezes suas.;06 · fleeTargetModifier
+123-123-123.a-casa-sobre-patas;A Casa sobre Patas;combatEvent;Bruxa do Mangue;drawRewards|effect;swamp;elite;3;16;Perca a montaria em uso. | A dificuldade de fuga aumenta em 1 por 2 vezes suas.;06 · falta buff | loseMount | fleeTargetModifier
+123-123-123.a-casca-do-campeao;A Casca do Campeão;combatEvent;Queijo de Guarda;effect;inhabited;comum;1;padrão;-2 de Reflexão por 2 vezes suas.;06 · executável
+123-123-123.a-conta-da-casa;A Conta da Casa;combatEvent;Caneco de Espuma;effect;inhabited;comum;1;7;Perca 3 de ouro. | -20% de Precisão até sair da zona.;06 · falta buff
+123-123-123.a-margem-que-respira;A Margem que Respira;combatEvent;Vitória-Régia Abissal;drawRewards|effect;lacustrine;elite;3;16;-2 de Celeridade por 2 vezes suas. | Perca 2 de ouro.;06 · executável
+123-123-123.a-montanha-troca-de-pele;A Montanha Troca de Pele;combatEvent;Matriarca da Caldeira;drawRewards|effect;volcanic;elite;3;16;-2 de Defesa por 2 vezes suas. | -2 de Esquiva por 2 vezes suas.;06 · executável
+123-123-123.a-ronda-dos-invisiveis;A Ronda dos Invisíveis;combatEvent;Fecho Fugitivo;effect;urban;comum;1;9;-3 de Esquiva por 2 vezes suas.;06 · executável
+123-123-123.ameias-de-papelao;Ameias de Papelão;combatEvent;Caixa Tática;effect;fortified;comum;1;10;Perca 3 de ouro. | -25% de Celeridade até sair da zona.;06 · falta buff
+123-123-123.areia-emprestada;Areia Emprestada;combatEvent;Escorpião da Ampulheta;effect;desert;comum;1;padrão;Perca 3 de ouro. | -3 de Esquiva por 2 vezes suas.;06 · falta buff
+123-123-123.aves-de-cerco;Aves de Cerco;combatEvent;Galo de Catapulta;drawRewards|effect;fortified;comum;2;5;Perca 1 de ouro. | -2 de Precisão por 2 vezes suas.;06 · executável
+123-123-123.bafo-da-galeria;Bafo da Galeria;combatEvent;Morcego de Geada;effect;underground;intermediário;2;12;-10% de Esquiva por 2 vezes suas.;06 · executável
+123-123-123.balde-ao-fundo;Balde ao Fundo;combatEvent;Oráculo Afogado;drawRewards|effect;inhabited;comum;2;10;Perca 1 de ouro. | A dificuldade de fuga aumenta em 1 por 2 vezes suas.;06 · fleeTargetModifier
+123-123-123.bandeira-no-pico;Bandeira no Pico;combatEvent;Porta-Estandarte do Vendaval|Grifo de Rajada;drawRewards|effect|effect;mountainous;intermediário;2;9;-2 de Reflexão por 2 vezes suas.;06 · executável
+123-123-123.banho-de-enxofre;Banho de Enxofre;combatEvent;Gêiser Malcriado;effect|effect;volcanic;comum;2;7;Perca 3 de ouro. | -2 de Celeridade por 2 vezes suas.;06 · executável
+123-123-123.banquete-frio;Banquete Frio;combatEvent;Cozinheiro do Além|Colchão Faminto;drawRewards|effect;inhabited;intermediário;2;12;-2 de Esquiva por 2 vezes suas.;06 · falta buff
+123-123-123.boia-a-vista;Boia à Vista;combatEvent;Flamingo Blindado;effect;lacustrine;comum;1;10;Perca 2 de ouro.;06 · falta buff
+123-123-123.botas-na-lama;Botas na Lama;combatEvent;Lodo Sapateiro;effect;swamp;comum;1;10;-3 de Reflexão por 2 vezes suas.;06 · executável
+123-123-123.caca-ao-milho;Caça ao Milho;combatEvent;Corvo de Lata|Galinha de Estopim;drawRewards|effect;rural;intermediário;2;5;Perca 1 de ouro.;06 · executável
+123-123-123.cantis-vazios;Cantis Vazios;combatEvent;Batedor da Miragem;effect;desert;comum;1;9;-20% de Celeridade por 2 vezes suas.;06 · executável
+123-123-123.capulhos-abertos;Capulhos Abertos;combatEvent;Algodão Carnívoro;effect;rural;intermediário;2;8;-15% de Ataque por 2 vezes suas.;06 · falta buff
+123-123-123.casco-de-porcelana;Casco de Porcelana;combatEvent;Cágado Esmaltado;effect;lacustrine;comum;1;9;-3 de Precisão por 2 vezes suas.;06 · falta buff
+123-123-123.cerco-pelo-avesso;Cerco pelo Avesso;combatEvent;Castelão de Mithril;drawRewards|effect;fortified;chefe;15;16;-2 de Reflexão por 2 vezes suas.;06 · executável
+123-123-123.conselho-das-raizes;Conselho das Raízes;combatEvent;Ancião de Freixo;drawRewards|effect;forest;elite;3;16;Perca 1 de ouro. | -2 de Celeridade por 2 vezes suas.;06 · executável
+123-123-123.controle-de-qualidade;Controle de Qualidade;combatEvent;Inspetor de Bolhas;effect;industrial;comum;1;10;-2 de Defesa por 2 vezes suas.;06 · executável
+123-123-123.coro-do-brejo;Coro do Brejo;combatEvent;Sapo Sacristão;drawRewards|effect;swamp;comum;1;padrão;Perca 1 de ouro. | -2 de Ataque por 2 vezes suas.;06 · falta buff
+123-123-123.coroa-no-escuro;Coroa no Escuro;combatEvent;Rei das Catacumbas;drawRewards|effect;underground;chefe;15;bloqueada;Perca 3 de ouro. | -3 de Reflexão até sair da zona.;06 · falta buff
+123-123-123.debaixo-da-falesia;Debaixo da Falésia;combatEvent;Ostra de Pressão;effect|effect;coastal;comum;2;10;Perca 2 de ouro.;06 · executável
+123-123-123.dentes-na-trilha;Dentes na Trilha;combatEvent;Armadilha Andante;effect;forest;comum;2;6;-1 de Celeridade por 2 vezes suas.;06 · falta buff
+123-123-123.dizimo-da-horta;Dízimo da Horta;combatEvent;Abóbora de Aluguel;drawRewards|effect;rural;elite;3;16;Perca 3 de ouro. | -3 de Esquiva até sair da zona.;06 · executável
+123-123-123.duna-de-navalhas;Duna de Navalhas;combatEvent;Raia de Areia;effect;desert;comum;2;6;-2 de Defesa por 2 vezes suas.;06 · executável
+123-123-123.estouro-da-manada;Estouro da Manada;combatEvent;Bisão de Basalto;drawRewards|effect;grassland;elite;3;16;-3 de Precisão até sair da zona. | Perca a montaria em uso.;06 · loseMount
+123-123-123.farofa-em-perigo;Farofa em Perigo;combatEvent;Formiga de Piquenique;effect;grassland;intermediário;2;8;-25% de Reflexão por 2 vezes suas.;06 · executável
+123-123-123.farol-a-deriva;Farol à Deriva;combatEvent;Medusa de Tempestade;drawRewards|effect;coastal;elite;3;16;Perca 1 de ouro. | A dificuldade de fuga aumenta em 2 por 2 vezes suas.;06 · fleeTargetModifier
+123-123-123.ferro-nervoso;Ferro Nervoso;combatEvent;Cabrito Magnético;effect;mountainous;comum;1;padrão;-2 de Precisão por 2 vezes suas.;06 · falta buff
+123-123-123.flor-do-oasis;Flor do Oásis;combatEvent;Cacto de Seda|Batedor da Miragem;drawRewards|effect;desert;intermediário;2;12;-3 de Ataque por 2 vezes suas.;06 · executável
+123-123-123.fome-de-carvao;Fome de Carvão;combatEvent;Salamandra de Fornalha|Arauto Desossado;drawRewards|effect;volcanic;intermediário;2;10;Perca 1 de ouro. | -2 de Perfuração por 2 vezes suas.;06 · falta buff
+123-123-123.garimpo-a-dente;Garimpo a Dente;combatEvent;Lontra de Pirita;effect|effect;fluvial;comum;1;padrão;-2 de Perfuração por 2 vezes suas.;06 · executável
+123-123-123.geodo-com-pulso;Geodo com Pulso;combatEvent;Aranha de Ametista;effect;underground;comum;1;padrão;-2 de Perfuração por 2 vezes suas.;06 · falta buff
+123-123-123.interdicao-da-viela;Interdição da Viela;combatEvent;Paladino do Cone;drawRewards|effect;urban;comum;1;padrão;Perca 1 de ouro.;06 · executável
+123-123-123.julgamento-as-cegas;Julgamento às Cegas;combatEvent;Inquisidor Velado;effect|effect;fortified;comum;1;8;-2 de Precisão por 2 vezes suas.;06 · executável
+123-123-123.la-em-pe;Lã em Pé;combatEvent;Carneiro de Faísca;effect;rural;comum;1;padrão;-2 de Precisão por 2 vezes suas.;06 · executável
+123-123-123.lampiao-sem-dono;Lampião sem Dono;combatEvent;Fogo-Fátuo Guloso;effect;swamp;intermediário;2;12;-3 de Perfuração por 2 vezes suas.;06 · falta buff
+123-123-123.lance-de-dentro;Lance de Dentro;combatEvent;Baú de Pregão;effect;urban;comum;1;10;Perca 3 de ouro. | -2 de Defesa até sair da zona.;06 · executável
+123-123-123.lascas-vivas;Lascas Vivas;combatEvent;Lagarto de Obsidiana;fragmento-de-obsidiana|effect;volcanic;comum;1;padrão;Perca 1 de ouro. | -2 de Esquiva por 2 vezes suas.;06 · executável
+123-123-123.luar-no-fundo;Luar no Fundo;combatEvent;Enguia de Éter|Junco Tecelão;drawRewards|effect;lacustrine;intermediário;2;6;A dificuldade de fuga aumenta em 1 por 2 vezes suas.;06 · fleeTargetModifier
+123-123-123.luzes-no-musgo;Luzes no Musgo;combatEvent;Mariposa de Lume;effect;forest;comum;1;9;-10% de Perfuração por 2 vezes suas.;06 · falta buff
+123-123-123.mare-de-pincas;Maré de Pinças;combatEvent;Camarão Pugilista;effect;coastal;comum;1;padrão;Perca 3 de ouro. | -3 de Ataque por 2 vezes suas.;06 · executável
+123-123-123.o-coracao-da-fabrica;O Coração da Fábrica;combatEvent;Golem de Três Turnos;drawRewards|effect;industrial;chefe;15;bloqueada;-3 de Celeridade por 2 vezes suas.;06 · executável
+123-123-123.o-dorso-da-serra;O Dorso da Serra;combatEvent;Dragão de Granito;drawRewards|effect;mountainous;chefe;15;18;-2 de Ataque por 2 vezes suas. | Perca a montaria em uso.;06 · falta buff | loseMount
+123-123-123.o-marco-se-move;O Marco se Move;combatEvent;Monólito Peregrino;effect;grassland;comum;1;10;-2 de Celeridade por 2 vezes suas.;06 · falta buff
+123-123-123.o-ninho-assobia;O Ninho Assobia;combatEvent;Grifo de Rajada;drawRewards|effect;mountainous;comum;1;5;Perca 1 de ouro.;06 · falta buff
+123-123-123.o-outro-lado-do-lago;O Outro Lado do Lago;combatEvent;Reflexo Impaciente;drawRewards|effect;lacustrine;comum;1;padrão;Perca 1 de ouro. | -2 de Defesa por 2 vezes suas.;06 · executável
+123-123-123.o-prado-escuta;O Prado Escuta;combatEvent;Girassol de Vigília|Monólito Peregrino;drawRewards|effect|effect;grassland;intermediário;2;5;Perca 1 de ouro.;06 · executável
+123-123-123.o-rio-da-meia-volta;O Rio Dá Meia-Volta;combatEvent;Cavalo de Torrente;drawRewards|effect|effect;fluvial;elite;3;16;-2 de Esquiva por 2 vezes suas.;06 · executável
+123-123-123.o-sudario-fumega;O Sudário Fumega;combatEvent;Peregrino de Cinza;effect;volcanic;comum;1;7;Perca 3 de ouro. | -2 de Esquiva até sair da zona.;06 · executável
+123-123-123.o-sulco-reverso;O Sulco Reverso;combatEvent;Toupeira de Arado;drawRewards|effect;rural;comum;1;5;Perca 1 de ouro. | -2 de Celeridade por 2 vezes suas.;06 · falta buff
+123-123-123.o-teixo-oco;O Teixo Oco;combatEvent;Lince da Casca;effect;forest;comum;1;padrão;-10% de Celeridade por 2 vezes suas.;06 · executável
+123-123-123.o-trilho-termina-aqui;O Trilho Termina Aqui;combatEvent;Vagonete Cego;drawRewards|effect|effect;underground;comum;1;10;Perca 1 de ouro. | A dificuldade de fuga aumenta em 1 por 2 vezes suas.;06 · fleeTargetModifier
+123-123-123.o-vitral-desce;O Vitral Desce;combatEvent;Serafim dos Cacos;drawRewards|effect;religious;elite;3;16;Perca 3 de ouro. | -3 de Perfuração até sair da zona.;06 · executável
+123-123-123.oasis-de-vidro;Oásis de Vidro;combatEvent;Esfinge Solar;drawRewards|effect;desert;elite;3;16;-3 de Defesa por 2 vezes suas.;06 · falta buff
+123-123-123.ovo-com-pavio;Ovo com Pavio;combatEvent;Galinha de Estopim;effect;rural;comum;1;8;-15% de Reflexão até sair da zona.;06 · executável
+123-123-123.palha-em-pe;Palha em Pé;combatEvent;Espantalho de Estopa;effect;rural;comum;1;padrão;A dificuldade de fuga aumenta em 2 por 2 vezes suas.;06 · fleeTargetModifier
+123-123-123.papelada-pendente;Papelada Pendente;combatEvent;Tabelião de Tinta;drawRewards|effect;urban;elite;3;16;-2 de Perfuração até sair da zona.;06 · falta buff
+123-123-123.parecer-do-aquario;Parecer do Aquário;combatEvent;Polvo Conselheiro;effect;coastal;intermediário;2;12;Perca 3 de ouro. | -2 de Defesa por 2 vezes suas.;06 · falta buff
+123-123-123.passo-em-falso;Passo em Falso;combatEvent;Bota de Alpinista;effect;mountainous;comum;1;10;Perca 3 de ouro. | -15% de Perfuração até sair da zona.;06 · executável
+123-123-123.pedagio-de-sal;Pedágio de Sal;combatEvent;Caranguejo de Bronze|Corsário de Lona;drawRewards|effect;coastal;intermediário;2;8;-3 de Celeridade por 2 vezes suas.;06 · falta buff
+123-123-123.pedras-em-marcha;Pedras em Marcha;combatEvent;Seixo de Sentinela;drawRewards|effect;mountainous;comum;2;5;Perca 1 de ouro. | -2 de Defesa por 2 vezes suas.;06 · executável
+123-123-123.pesca-reversa;Pesca Reversa;combatEvent;Bagre de Bigode|Barqueiro Oco;drawRewards|effect;fluvial;intermediário;2;7;Perca 3 de ouro. | -10% de Precisão por 2 vezes suas.;06 · executável
+123-123-123.pomar-de-vidro;Pomar de Vidro;combatEvent;Macieira de Cristal|Mariposa de Lume;drawRewards|effect;forest;intermediário;2;12;-3 de Defesa por 2 vezes suas.;06 · executável
+123-123-123.ponte-de-cordas;Ponte de Cordas;combatEvent;Serpente Encerada;effect;mountainous;comum;1;7;Perca 3 de ouro. | -10% de Defesa até sair da zona.;06 · executável
+123-123-123.ponte-de-crosta;Ponte de Crosta;combatEvent;Caracol de Magma;effect;volcanic;comum;1;10;-3 de Perfuração por 2 vezes suas.;06 · executável
+123-123-123.porta-entreaberta;Porta Entreaberta;combatEvent;Geladeira Arcana;effect|mola-de-aco;industrial;comum;1;10;-15% de Ataque por 2 vezes suas.;06 · falta buff
+123-123-123.pressao-no-vermelho;Pressão no Vermelho;combatEvent;Caldeira de Rebite;effect;industrial;intermediário;2;12;-15% de Defesa por 2 vezes suas.;06 · executável
+123-123-123.procissao-sem-fim;Procissão sem Fim;combatEvent;Acólito de Cera|Sacerdote do Poente;drawRewards|effect;religious;intermediário;2;10;Perca 1 de ouro. | -2 de Precisão por 2 vezes suas.;06 · executável
+123-123-123.quarto-ocupado;Quarto Ocupado;combatEvent;Colchão Faminto;drawRewards|effect;inhabited;comum;1;10;Perca 1 de ouro.;06 · executável
+123-123-123.ralo-do-santuario;Ralo do Santuário;combatEvent;Guardião da Ventosa;effect|effect;religious;comum;1;padrão;-2 de Ataque por 2 vezes suas.;06 · executável
+123-123-123.recado-do-ossario;Recado do Ossário;combatEvent;Arauto Desossado;effect;underground;comum;1;6;-2 de Ataque por 2 vezes suas.;06 · executável
+123-123-123.remendo-permanente;Remendo Permanente;combatEvent;Gosma Adesiva|Geladeira Arcana;drawRewards|effect;industrial;intermediário;2;8;-3 de Esquiva por 2 vezes suas.;06 · executável
+123-123-123.salva-de-honra;Salva de Honra;combatEvent;Artilheiro de Confete|Inquisidor Velado;drawRewards|effect;fortified;intermediário;2;12;Perca 3 de ouro. | -25% de Perfuração por 2 vezes suas.;06 · executável
+123-123-123.sangria-verde;Sangria Verde;combatEvent;Cipó de Seiva;effect;swamp;comum;1;7;Perca 3 de ouro. | -2 de Celeridade até sair da zona.;06 · falta buff
+123-123-123.segredo-de-confissao;Segredo de Confissão;combatEvent;Máscara de Gelo;effect;religious;intermediário;2;12;-20% de Precisão por 2 vezes suas.;06 · falta buff
+123-123-123.serenata-na-contramao;Serenata na Contramão;combatEvent;Trovador Desafinado|Baú de Pregão;drawRewards|effect;urban;intermediário;2;6;-2 de Precisão por 2 vezes suas.;06 · falta buff
+123-123-123.sombra-a-venda;Sombra à Venda;combatEvent;Mercador de Eclipse;effect|effect;desert;comum;1;6;Perca 4 de ouro.;06 · executável
+123-123-123.sopro-da-fenda;Sopro da Fenda;combatEvent;Fole Infernal|Peregrino de Cinza;drawRewards|effect;volcanic;intermediário;2;11;-2 de Esquiva por 2 vezes suas.;06 · falta buff
+123-123-123.tranca-apertada;Trança Apertada;combatEvent;Junco Tecelão;effect|effect;lacustrine;comum;1;10;Perca 3 de ouro. | -2 de Ataque até sair da zona.;06 · executável
+123-123-123.travessia-de-ida;Travessia de Ida;combatEvent;Barqueiro Oco;drawRewards|effect;fluvial;comum;1;10;Perca 1 de ouro.;06 · executável
+123-123-123.tributo-de-sangue;Tributo de Sangue;combatEvent;Sanguessuga Real|Cipó de Seiva;drawRewards|effect;swamp;intermediário;2;11;Perca 3 de ouro.;06 · executável
+123-123-123.troca-da-guarda;Troca da Guarda;combatEvent;Alabardeiro de Latão;effect;fortified;comum;1;padrão;-2 de Defesa por 2 vezes suas.;06 · executável
+123-123-123.troco-miudo;Troco Miúdo;combatEvent;Duende da Sarjeta;effect;urban;intermediário;2;9;-3 de Precisão por 2 vezes suas.;06 · executável
+123-123-123.turno-extra;Turno Extra;combatEvent;Braço de Montagem;effect|pistao-de-ferro;industrial;comum;1;padrão;Perca 3 de ouro. | -3 de Reflexão por 2 vezes suas.;06 · executável
+123-123-123.ultima-chamada;Última Chamada;combatEvent;Sino da Pensão;drawRewards|effect;inhabited;elite;3;16;-2 de Celeridade por 2 vezes suas.;06 · executável
+123-123-123.velas-ao-chao;Velas ao Chão;combatEvent;Corsário de Lona;effect;coastal;comum;1;10;-25% de Defesa por 2 vezes suas.;06 · executável
+123-123-123.vento-de-cauda;Vento de Cauda;combatEvent;Lebre de Pipa;effect;grassland;comum;1;8;-25% de Ataque por 2 vezes suas.;06 · executável
+123-123-123.vesperas-de-ouro;Vésperas de Ouro;combatEvent;Sacerdote do Poente;effect;religious;comum;1;6;-2 de Precisão por 2 vezes suas. | Perca 1 de ouro.;06 · executável
+123-123-123.veu-da-cascata;Véu da Cascata;combatEvent;Noiva de Espuma;drawRewards|effect;fluvial;comum;2;10;Perca 1 de ouro. | -2 de Esquiva por 2 vezes suas.;06 · falta buff
+123-123-123.voto-quebrado;Voto Quebrado;combatEvent;Cavaleiro do Bracelete;effect;fortified;comum;1;10;-20% de Esquiva por 2 vezes suas.;06 · executável
 123-123-123.a-manga-interditada;A Manga Interditada;randomEvent;;abotoadura-de-safira;urban;;;;;L04 | arte pelo autor | deck pendente
 123-123-123.diaria-de-cavalete;Diária de Cavalete;randomEvent;;effect;urban;;;;;L04 | arte pelo autor | deck pendente
 123-123-123.o-lacre-por-dentro;O Lacre por Dentro;randomEvent;;searchReward;urban;;;;;L04 | arte pelo autor | deck pendente

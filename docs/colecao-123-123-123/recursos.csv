@@ -40,7 +40,7 @@ ID;Nome;Categoria;Raridade;Preço estoque;Ferramenta;Coletável por;Equipamentos
 123-123-123.fita-adesiva;Fita Adesiva;material;common;4;;;Caixa de Papelão Tática Militar ×1|Gravata da Locomula ×1;Leilão da Caixa Misteriosa;;;urban|religious;Valoria, a Capital Real;;proposta
 123-123-123.fita-adesiva-magica;Fita Adesiva Mágica;material;rare;;;;Elmo de Licitação Fechada ×1|Espada de Papelão do Herói Imaginário ×1;Favor Devolver a Embalagem;;;industrial;;;proposta
 123-123-123.folego-engarrafado;Fôlego Engarrafado;consumable;uncommon;15;;;;;;;lacustrine|fluvial;Porto de Maré-Alta;;proposta
-123-123-123.fragmento-de-obsidiana;Fragmento de Obsidiana;material;rare;;;;Máscara Funerária de Obsidiana ×1|Perneiras de Crosta Fria ×1;Fissura de Obsidiana Viva;;;volcanic;;;proposta
+123-123-123.fragmento-de-obsidiana;Fragmento de Obsidiana;material;rare;;;;Máscara Funerária de Obsidiana ×1|Perneiras de Crosta Fria ×1;Fissura de Obsidiana Viva|Lascas Vivas;;;volcanic;;;proposta
 123-123-123.fragmento-estelar;Fragmento Estelar;material;epic;;;;Astrolábio da Duna Fixa ×1|Manto Estelar do Arquimago ×1;A Estrela no Prumo;;;desert;;;proposta
 123-123-123.gancho-de-recuperacao;Gancho de Recuperação;tool;uncommon;25;gancho;;;;;;coastal|fluvial;Porto de Maré-Alta;;proposta
 123-123-123.gel-de-rocha-branda;Gel de Rocha Branda;consumable;uncommon;10;;;;;;;volcanic|mountainous;;;proposta
@@ -67,7 +67,7 @@ ID;Nome;Categoria;Raridade;Preço estoque;Ferramenta;Coletável por;Equipamentos
 123-123-123.migalha-de-sorte;Migalha de Sorte;consumable;uncommon;12;;;;;;;inhabited|coastal;;;proposta
 123-123-123.minerio-de-ferro;Minério de Ferro;material;common;4;;picareta;Botas Ferradas de Alpinista ×1|Brigantina de Couro Fervido ×1|Cota de Malha Enferrujada ×2|Elmo de Ferro Rebitado ×1|Escudo Redondo de Pinho e Ferro ×1|Lança de Freixo de Milícia ×1;Veio de Ferro Exposto;O Despertar da Serra;;mountainous|underground;Valoria, a Capital Real;;proposta de coleta L02
 123-123-123.miolo-do-marco-errante;Miolo do Marco Errante;relic;uncommon;;;;;;;;desert|underground;;;proposta
-123-123-123.mola-de-aco;Mola de Aço;material;uncommon;12;;alicate;Calças de Lastro Variável ×1|Calções do Pulo Parcelado ×1|Escudo de Molas da Estalagem ×2|Teclado Mecânico Barulhento do Bardo ×1;Catapulta de Aves Improvisada;;;industrial|fortified;Valoria, a Capital Real;;proposta de coleta L02
+123-123-123.mola-de-aco;Mola de Aço;material;uncommon;12;;alicate;Calças de Lastro Variável ×1|Calções do Pulo Parcelado ×1|Escudo de Molas da Estalagem ×2|Teclado Mecânico Barulhento do Bardo ×1;Catapulta de Aves Improvisada|Porta Entreaberta;;;industrial|fortified;Valoria, a Capital Real;;proposta de coleta L02
 123-123-123.molde-do-paves-suspenso;Molde do Pavês Suspenso;document;uncommon;;;;;;;;fortified|mountainous;;;proposta
 123-123-123.musgo-brilhante;Musgo Brilhante;material;uncommon;12;;;Broche de Luz Perdida ×1|Manto de Camuflagem do Pântano ×1;Clareira do Musgo Fosforescente;Segredos do Bosque de Teixo;;swamp|lacustrine;Arcana, a Torre dos Magos;;proposta
 123-123-123.nucleo-criogenico;Núcleo Criogênico;material;epic;;;;Porta de Geladeira Blindada ×1;O Coração do Granizo;;;mountainous;;;proposta
@@ -83,14 +83,14 @@ ID;Nome;Categoria;Raridade;Preço estoque;Ferramenta;Coletável por;Equipamentos
 123-123-123.pavio-de-orvalho;Pavio de Orvalho;consumable;uncommon;10;;;;;;;fluvial|lacustrine;;;proposta
 123-123-123.pedagio-do-farol-afundado;Pedágio do Farol Afundado;treasure;rare;;;;;;;;coastal;;;proposta
 123-123-123.pedra-de-sal;Pedra de Sal;material;common;4;;gancho;Armadura de Queijo Suíço Petrificado ×1;Banco de Camarões na Maré Baixa|Geodo na Galeria Escura|Sal de Prumo;;;coastal|desert;Porto de Maré-Alta;;proposta de coleta L02
-123-123-123.pele-de-lobo;Pele de Lobo;material;uncommon;12;;;Capa de Pele de Lobo ×1;Armadilha de Caça Enferrujada;;;inhabited|coastal;Vila do Carvalho Dourado;;proposta
+123-123-123.pele-de-lobo;Pele de Lobo;material;uncommon;12;;;Capa de Pele de Lobo ×1;Armadilha de Caça Enferrujada|A Capa Uiva;;;inhabited|coastal|forest;Vila do Carvalho Dourado;;proposta
 123-123-123.pena-chamuscada;Pena Chamuscada;material;uncommon;12;;;Besta Lançadora de Galinhas Explosivas ×1|Chapéu de Ovo em Plantão ×1;Catapulta de Aves Improvisada|Galinheiro em Fuga;Fúria no Galinheiro Rural;;rural|swamp;Campos Dourados de Trigo;;proposta
 123-123-123.pena-de-grifo;Pena de Grifo;material;rare;;;;Sandálias do Vento Ligeiro ×1;Ninho no Penhasco Ventoso;O Despertar da Serra;;mountainous;;;proposta
 123-123-123.pendulo-de-pressao;Pêndulo de Pressão;relic;rare;;;;;;;;industrial;;;proposta
 123-123-123.pente-de-colheita-tardia;Pente de Colheita Tardia;tool;common;20;pente;;;;;;rural|swamp;Campos Dourados de Trigo;;proposta
 123-123-123.pergaminho-antigo;Pergaminho Antigo;material;uncommon;12;;;Grimório Acorrentado do Vazio ×1;Relicário do Sol Poente;A Relíquia do Desentupidor;;desert|volcanic;Arcana, a Torre dos Magos;;proposta
 123-123-123.pinca-de-enxertia;Pinça de Enxertia;tool;uncommon;25;pinca;;;;;;forest|mountainous;Vila do Carvalho Dourado;;proposta
-123-123-123.pistao-de-ferro;Pistão de Ferro;material;uncommon;12;;alicate;Marreta do Ponto Final ×1|Régua de Corte do Mestre ×1|Vassoura Voadora com Motor de Popa ×1;Linha de Montagem Emperrada;O Terceiro Turno da Fábrica;;industrial|fortified;Valoria, a Capital Real;;proposta de coleta L02
+123-123-123.pistao-de-ferro;Pistão de Ferro;material;uncommon;12;;alicate;Marreta do Ponto Final ×1|Régua de Corte do Mestre ×1|Vassoura Voadora com Motor de Popa ×1;Linha de Montagem Emperrada|Turno Extra;O Terceiro Turno da Fábrica;;industrial|fortified;Valoria, a Capital Real;;proposta de coleta L02
 123-123-123.placa-de-circuito;Placa de Circuito;material;rare;;;;Gravata da Locomula ×1|Teclado Mecânico Barulhento do Bardo ×1;Sucata da Geladeira Arcana;O Terceiro Turno da Fábrica;;industrial;;;proposta
 123-123-123.pluma-ignea;Pluma Ígnea;material;epic;;;;Asas Tecidas da Fênix ×2;A Fênix do Semáforo;;;volcanic;;;proposta
 123-123-123.po-arcano;Pó Arcano;material;uncommon;12;;;Tiara de Cristal Arcano ×1;Monólito de Pedra Antiga;;;religious|desert;Arcana, a Torre dos Magos;;proposta

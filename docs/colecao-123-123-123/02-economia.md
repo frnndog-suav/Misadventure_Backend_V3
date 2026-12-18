@@ -93,3 +93,7 @@ Consumíveis em rewardDecks antes e depois, rural 1→4, forest 4→6, undergrou
 ## Lote 11 · 18/12/2026
 
 [14 rascunhos sem arte](05-lote-11-fichas.md). O Guarda de Cal, Quilômetro de Comer e Lágrimas de Dobradiça entregam respectivamente Soldo do Guarda Ausente, Biscoito de Farofa Compactada e Cera de Portão. Uma cópia por fonte eleva a proposta a 44 cópias de eventos e 648 de recompensas. As buscas de Detector de Troco Real e Giz de Saída dependem do estoque. Vincular na etapa 10.
+
+## Etapa 06 · 18/12/2026
+
+O retrato inicial de 45 compras passa a 44 instruções para 60 unidades por uma vitória de cada título. A Capa Uiva, Lascas Vivas, Porta Entreaberta e Turno Extra concedem respectivamente Pele de Lobo, Fragmento de Obsidiana, Mola de Aço e Pistão de Ferro, uma unidade cada. A primeira e a terceira fontes dependem da correção de execução do registro 236. Sem mudança de cópias nos decks.

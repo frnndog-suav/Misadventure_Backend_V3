@@ -54,7 +54,7 @@
     "escapeThreshold": 6,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Quando o uivo se dissipa na neblina, você encontra moedas de ouro abandonadas na raiz da árvore.",
+      "text": "O lobo se desfaz na neblina. Você recolhe 5 de ouro entre as raízes e tira uma Pele de Lobo do galho.",
       "steps": [
         {
           "type": "effect",
@@ -71,11 +71,16 @@
             },
             "mark": null
           }
+        },
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.pele-de-lobo",
+          "copies": 1
         }
       ]
     },
     "badOutcome": {
-      "text": "O sopro gelado do espírito atravessa seu peito, dissipando imediatamente seus efeitos positivos.",
+      "text": "O sopro do lobo congela suas botas. A dificuldade de fuga aumenta em 2 por duas vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -102,7 +107,7 @@
     "id": "123-123-123.a-casa-sobre-patas",
     "artAssetId": null,
     "title": "A Casa sobre Patas",
-    "flavorText": "A madeira podre range alto enquanto o alpendre dobra os joelhos gigantes para dar passagem à sua dona. A Bruxa do Mangue desce os degraus com um caldeirão tóxico fumegante, fechando qualquer rota de fuga.",
+    "flavorText": "A madeira podre range alto enquanto o alpendre dobra os joelhos gigantes para dar passagem à sua dona. A Bruxa do Mangue desce os degraus com um caldeirão tóxico fumegante, deixando livre apenas uma trilha estreita entre as raízes.",
     "enemies": [
       {
         "name": "Bruxa do Mangue",
@@ -150,8 +155,8 @@
         "behavior": "hunter"
       }
     ],
-    "escapeThreshold": null,
-    "noEscape": true,
+    "escapeThreshold": 16,
+    "noEscape": false,
     "goodOutcome": {
       "text": "Vencida a dona do mangue, você saqueia duas recompensas da cabana e ganha celeridade extra nesta zona. ",
       "steps": [
@@ -183,7 +188,7 @@
       ]
     },
     "badOutcome": {
-      "text": "O vapor amargo do caldeirão envolve seus ombros e dissipa todos os seus efeitos positivos.",
+      "text": "A bruxa leva a montaria em uso para puxar a casa. O lodo nas suas botas aumenta a dificuldade de fuga em 1 por duas vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -499,7 +504,7 @@
         "behavior": "hunter"
       }
     ],
-    "escapeThreshold": 17,
+    "escapeThreshold": 16,
     "noEscape": false,
     "goodOutcome": {
       "text": "Vencida a guardiã do lago, você obtém duas recompensas e restaura boa parte do seu vigor.",
@@ -527,7 +532,7 @@
       ]
     },
     "badOutcome": {
-      "text": "O fechar lento das pétalas sombrias dissipa todos os seus efeitos positivos.",
+      "text": "As raízes prendem seus tornozelos e arrancam duas moedas da bolsa. Você perde 2 de Celeridade por duas vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -650,7 +655,7 @@
       ]
     },
     "badOutcome": {
-      "text": "As cinzas espessas da erupção dissipam todos os seus efeitos positivos.",
+      "text": "A crosta de lava endurece nas juntas da armadura. Você perde 2 de Defesa e 2 de Esquiva por duas vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -854,7 +859,7 @@
         "behavior": "hunter"
       }
     ],
-    "escapeThreshold": 12,
+    "escapeThreshold": 10,
     "noEscape": false,
     "goodOutcome": {
       "text": "Desmontada a caixa, você sente a confiança crescer e aumenta seu ataque nesta zona.",
@@ -1130,7 +1135,7 @@
       ]
     },
     "badOutcome": {
-      "text": "A confusão nas ameias faz você perder uma moeda de ouro durante a esquiva.",
+      "text": "Uma moeda de ouro voa da bolsa e uma pena fica bem na frente do seu olho. Você perde 2 de Precisão por duas vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -1225,7 +1230,7 @@
         "behavior": "hunter"
       }
     ],
-    "escapeThreshold": 13,
+    "escapeThreshold": 12,
     "noEscape": false,
     "goodOutcome": {
       "text": "Superado o frio cortante, você encontra abrigo seco atrás de uma viga e restaura parte do seu vigor.",
@@ -1356,7 +1361,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Uma mão úmida roça sua bolsa antes de afundar de volta, levando consigo uma moeda de ouro.",
+      "text": "Uma mão puxa uma moeda de ouro para o poço. A corda enrolada no seu pé aumenta a dificuldade de fuga em 1 por duas vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -1794,7 +1799,7 @@
         "behavior": "aggressive"
       }
     ],
-    "escapeThreshold": 14,
+    "escapeThreshold": 12,
     "noEscape": false,
     "goodOutcome": {
       "text": "Encerrado o jantar sombrio, você reivindica uma recompensa da cozinha e se sente mais preparado para refletir ataques.",
@@ -1907,7 +1912,7 @@
         "behavior": "defensive"
       }
     ],
-    "escapeThreshold": 11,
+    "escapeThreshold": 10,
     "noEscape": false,
     "goodOutcome": {
       "text": "Após desinflar a ameaça costeira, você se sente mais alerta e aumenta sua reflexão nesta zona.",
@@ -1936,7 +1941,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Um choque d'água inesperado apaga sua guarda e dissipa seus efeitos positivos.",
+      "text": "O flamingo arranca duas moedas de ouro da sua bolsa e as encaixa na blindagem.",
       "steps": [
         {
           "type": "effect",
@@ -2009,7 +2014,7 @@
         "behavior": "aggressive"
       }
     ],
-    "escapeThreshold": 14,
+    "escapeThreshold": 10,
     "noEscape": false,
     "goodOutcome": {
       "text": "Livre da lama traidora, você encontra terreno firme para respirar e recuperar uma boa quantidade de vida.",
@@ -2531,7 +2536,7 @@
   {
     "id": "123-123-123.cerco-pelo-avesso",
     "title": "Cerco pelo Avesso",
-    "flavorText": "A ponte levadiça sobe ao mesmo tempo dos dois lados do fosso, trancando todos lá dentro. O Castelão de Mithril protege o portão de prata em um duelo inevitável.",
+    "flavorText": "A ponte levadiça sobe dos dois lados do fosso. O Castelão de Mithril guarda o portão de prata, mas uma corrente ainda balança ao alcance das suas mãos.",
     "enemies": [
       {
         "name": "Castelão de Mithril",
@@ -2539,12 +2544,12 @@
         "count": 1,
         "enemyTypes": ["construct"],
         "creature": "Castelão de Mithril",
-        "enemyCategory": "elite",
+        "enemyCategory": "boss",
         "element": "spiritual",
-        "health": 66,
+        "health": 120,
         "modifiers": {
-          "attack": 10,
-          "defense": 7,
+          "attack": 18,
+          "defense": 8,
           "accuracy": 4,
           "evasion": 2,
           "celerity": 5,
@@ -2579,8 +2584,8 @@
         "behavior": "defensive"
       }
     ],
-    "escapeThreshold": null,
-    "noEscape": true,
+    "escapeThreshold": 16,
+    "noEscape": false,
     "goodOutcome": {
       "text": "Vencido o senhor do castelo, você saqueia duas recompensas e embolsa ouro.",
       "steps": [
@@ -2607,7 +2612,7 @@
       ]
     },
     "badOutcome": {
-      "text": "A energia do portão dissipa seus efeitos positivos e reduz sua reflexão por alguns turnos.",
+      "text": "O portão de prata fica com parte do seu reflexo. Você perde 2 de Reflexão por duas vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -2686,7 +2691,7 @@
         "behavior": "hunter"
       }
     ],
-    "escapeThreshold": 19,
+    "escapeThreshold": 16,
     "noEscape": false,
     "goodOutcome": {
       "text": "Respeitado pela floresta após o duelo, você recebe duas recompensas e restaura parte do seu vigor.",
@@ -2714,7 +2719,7 @@
       ]
     },
     "badOutcome": {
-      "text": "As raízes severas dissipam seus efeitos positivos e exigem uma pequena taxa de ouro pela invasão.",
+      "text": "O conselho cobra uma moeda de ouro pela invasão. As raízes nos seus pés reduzem sua Celeridade em 2 por duas vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -2809,7 +2814,7 @@
         "behavior": "defensive"
       }
     ],
-    "escapeThreshold": 11,
+    "escapeThreshold": 10,
     "noEscape": false,
     "goodOutcome": {
       "text": "Aprovado na inspeção rígida, você recebe uma pequena gratificação em ouro.",
@@ -2833,7 +2838,7 @@
       ]
     },
     "badOutcome": {
-      "text": "O estalo repetitivo tira seu foco e remove todos os seus efeitos positivos.",
+      "text": "O inspetor encontra uma bolha na sua guarda e a estoura. Você perde 2 de Defesa por duas vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -2946,7 +2951,7 @@
       ]
     },
     "badOutcome": {
-      "text": "O eco sônico abala sua bolsa e faz uma moeda de ouro escapar para dentro da lama.",
+      "text": "O coaxar sacode uma moeda de ouro da sua bolsa e deixa seus braços dormentes. Você perde 2 de Ataque por duas vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -3044,7 +3049,7 @@
     "escapeThreshold": null,
     "noEscape": true,
     "goodOutcome": {
-      "text": "Derrubado o monarca das sombras, você conquista duas recompensas, aumenta sua precisão e ganha 1 de Pico.",
+      "text": "Você derruba o monarca das sombras, recebe duas recompensas e ganha 3 de Precisão até sair da zona.",
       "steps": [
         {
           "type": "drawRewards",
@@ -3070,27 +3075,11 @@
             },
             "mark": null
           }
-        },
-        {
-          "type": "effect",
-          "effect": {
-            "text": "Ganhe 1 de Pico.",
-            "activation": [
-              {
-                "kind": "gainPeak",
-                "amount": 1
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": null
-          }
         }
       ]
     },
     "badOutcome": {
-      "text": "O peso da coroa anula seus efeitos positivos, consome parte do seu ouro e reduz sua reflexão na zona.",
+      "text": "O rei exige três moedas de ouro de tributo. A sombra da coroa reduz sua Reflexão em 3 até você sair da zona.",
       "steps": [
         {
           "type": "effect",
@@ -3184,7 +3173,7 @@
         "behavior": "defensive"
       }
     ],
-    "escapeThreshold": 11,
+    "escapeThreshold": 10,
     "noEscape": false,
     "goodOutcome": {
       "text": "Terminada a maré sonora, você limpa seus efeitos negativos e recolhe moedas brilhantes entre as pedras.",
@@ -3224,7 +3213,7 @@
       ]
     },
     "badOutcome": {
-      "text": "A vibração aguda na caverna costeira remove imediatamente todos os seus efeitos positivos.",
+      "text": "Duas moedas de ouro ficam presas entre as conchas. As ostras se recusam a dar troco.",
       "steps": [
         {
           "type": "effect",
@@ -3327,23 +3316,8 @@
       ]
     },
     "badOutcome": {
-      "text": "O estalo súbito do metal quebra sua concentração e remove todos os seus efeitos positivos.",
+      "text": "Os dentes da armadilha prendem a barra da sua roupa. Você perde 1 de Celeridade por duas vezes suas.",
       "steps": [
-        {
-          "type": "effect",
-          "effect": {
-            "text": "Perca a montaria em uso.",
-            "activation": [
-              {
-                "kind": "loseMount"
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": null
-          }
-        },
         {
           "type": "effect",
           "effect": {
@@ -3421,7 +3395,7 @@
         "behavior": "aggressive"
       }
     ],
-    "escapeThreshold": 19,
+    "escapeThreshold": 16,
     "noEscape": false,
     "goodOutcome": {
       "text": "Derrubada a gigante da horta, você colhe duas recompensas da plantação e recupera uma boa quantia de vida.",
@@ -3449,7 +3423,7 @@
       ]
     },
     "badOutcome": {
-      "text": "As raízes de cobrança arrancam seus buffs, levam parte do seu ouro e deixam sua esquiva comprometida na zona.",
+      "text": "A abóbora cobra três moedas de ouro de aluguel. As ramas reduzem sua Esquiva em 3 até você sair da zona.",
       "steps": [
         {
           "type": "effect",
@@ -3567,7 +3541,7 @@
       ]
     },
     "badOutcome": {
-      "text": "A tempestade de areia leve dissipa imediatamente todos os seus efeitos positivos.",
+      "text": "As raias abrem cortes na sua proteção. Você perde 2 de Defesa por duas vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -3598,7 +3572,7 @@
   {
     "id": "123-123-123.estouro-da-manada",
     "title": "Estouro da Manada",
-    "flavorText": "O chão inteiro começa a tremer e uma montanha cinzenta de pelo atravessa a porteira de madeira. O Bisão de Basalto dispara em chifrada de pedra sem deixar qualquer rota de fuga.",
+    "flavorText": "O chão inteiro começa a tremer e uma montanha cinzenta de pelo atravessa a porteira de madeira. O Bisão de Basalto abaixa os chifres e avança, deixando uma brecha junto à cerca.",
     "enemies": [
       {
         "name": "Bisão de Basalto",
@@ -3646,8 +3620,8 @@
         "behavior": "aggressive"
       }
     ],
-    "escapeThreshold": null,
-    "noEscape": true,
+    "escapeThreshold": 16,
+    "noEscape": false,
     "goodOutcome": {
       "text": "Encerrada a corrida selvagem, você recebe duas recompensas e compra uma nova carta.",
       "steps": [
@@ -3674,24 +3648,8 @@
       ]
     },
     "badOutcome": {
-      "text": "A poeira pesada remove seus efeitos positivos, custa ouro e reduz sua precisão na zona.",
+      "text": "A poeira da manada reduz sua Precisão em 3 até você sair da zona. A montaria em uso dispara com os bisões e se perde.",
       "steps": [
-        {
-          "type": "effect",
-          "effect": {
-            "text": "Perca 3 de ouro.",
-            "activation": [
-              {
-                "kind": "loseGold",
-                "amount": 3
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": null
-          }
-        },
         {
           "type": "effect",
           "effect": {
@@ -3886,7 +3844,7 @@
         "behavior": "hunter"
       }
     ],
-    "escapeThreshold": 18,
+    "escapeThreshold": 16,
     "noEscape": false,
     "goodOutcome": {
       "text": "Afastada a tempestade flutuante, você recolhe duas recompensas na praia e encontra ouro perdido.",
@@ -3914,7 +3872,7 @@
       ]
     },
     "badOutcome": {
-      "text": "A descarga elétrica estala na superfície, removendo seus efeitos positivos e custando ouro.",
+      "text": "Um raio derrete uma moeda de ouro. As pernas tremem e a dificuldade de fuga aumenta em 2 por duas vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -4158,7 +4116,7 @@
         "behavior": "hunter"
       }
     ],
-    "escapeThreshold": 13,
+    "escapeThreshold": 12,
     "noEscape": false,
     "goodOutcome": {
       "text": "Superada a emboscada florida, você coleta uma recompensa e compra uma nova carta.",
@@ -4344,7 +4302,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Um respingo de cinzas obriga você a recuar, perdendo uma moeda de ouro no processo.",
+      "text": "Uma moeda de ouro cai na fornalha. O calor entorta a ponta da sua arma e reduz sua Perfuração em 2 por duas vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -4588,7 +4546,7 @@
       ]
     },
     "badOutcome": {
-      "text": "O brilho intenso do geodo quebra sua concentração e remove seus efeitos positivos.",
+      "text": "A teia de ametista envolve a ponta da sua arma. Você perde 2 de Perfuração por duas vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -4911,7 +4869,7 @@
       ]
     },
     "badOutcome": {
-      "text": "O choque estático arrepia seus cabelos e remove todos os seus efeitos positivos.",
+      "text": "A descarga deixa pontos brilhantes na sua visão. Você perde 2 de Precisão por duas vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -4990,7 +4948,7 @@
         "behavior": "aggressive"
       }
     ],
-    "escapeThreshold": 14,
+    "escapeThreshold": 12,
     "noEscape": false,
     "goodOutcome": {
       "text": "Com os fogos finalmente apagados, você aproveita o calor residual para firmar sua defesa temporariamente.",
@@ -5099,7 +5057,7 @@
         "behavior": "defensive"
       }
     ],
-    "escapeThreshold": 12,
+    "escapeThreshold": 10,
     "noEscape": false,
     "goodOutcome": {
       "text": "Ao arrombar as trancas mágicas do baú, moedas de lances antigos transbordam pelo chão, rendendo um bom lucro imediato.",
@@ -5220,11 +5178,12 @@
     "escapeThreshold": null,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Passado o perigo das lascas, você coleta uma recompensa e encontra ouro reluzente nas fendas.",
+      "text": "Entre as lascas da carapaça, você encontra um Fragmento de Obsidiana e 4 de ouro.",
       "steps": [
         {
-          "type": "drawRewards",
-          "count": 1
+          "type": "grantReward",
+          "cardId": "123-123-123.fragmento-de-obsidiana",
+          "copies": 1
         },
         {
           "type": "effect",
@@ -5245,7 +5204,7 @@
       ]
     },
     "badOutcome": {
-      "text": "O calor excessivo desgasta sua bolsa, fazendo você perder uma moeda de ouro.",
+      "text": "Uma lasca rasga sua bolsa e outra entra na bota. Você perde uma moeda de ouro e 2 de Esquiva por duas vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -5413,7 +5372,7 @@
       ]
     },
     "badOutcome": {
-      "text": "A luz fria da água dissolve rapidamente todos os seus efeitos positivos.",
+      "text": "A descarga da enguia contrai suas pernas. A dificuldade de fuga aumenta em 1 por duas vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -5718,7 +5677,7 @@
     "escapeThreshold": null,
     "noEscape": true,
     "goodOutcome": {
-      "text": "Com a fábrica finalmente desligada, você recebe duas recompensas, compra 1 carta e ganha 1 de Pico.",
+      "text": "Com a fábrica desligada, você recebe duas recompensas e compra uma carta.",
       "steps": [
         {
           "type": "drawRewards",
@@ -5739,27 +5698,11 @@
             },
             "mark": null
           }
-        },
-        {
-          "type": "effect",
-          "effect": {
-            "text": "Ganhe 1 de Pico.",
-            "activation": [
-              {
-                "kind": "gainPeak",
-                "amount": 1
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": null
-          }
         }
       ]
     },
     "badOutcome": {
-      "text": "A descarga final dissipa seus efeitos positivos e reduz sua celeridade nos próximos turnos.",
+      "text": "O golem carimba seu ponto para mais um turno. Você perde 3 de Celeridade por duas vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -5841,7 +5784,7 @@
     "escapeThreshold": 18,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Com a lenda de pedra novamente em repouso, você ganha duas recompensas, melhora sua esquiva e sobe 1 de Pico.",
+      "text": "Com o dragão em repouso, você recebe duas recompensas e ganha 2 de Esquiva por duas vezes suas.",
       "steps": [
         {
           "type": "drawRewards",
@@ -5868,27 +5811,11 @@
             },
             "mark": null
           }
-        },
-        {
-          "type": "effect",
-          "effect": {
-            "text": "Ganhe 1 de Pico.",
-            "activation": [
-              {
-                "kind": "gainPeak",
-                "amount": 1
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": null
-          }
         }
       ]
     },
     "badOutcome": {
-      "text": "A onda de choque dissipa seus efeitos positivos e abala seu ataque por algumas vezes.",
+      "text": "A onda de choque reduz seu Ataque em 2 por duas vezes suas. Você perde a montaria em uso na debandada.",
       "steps": [
         {
           "type": "effect",
@@ -5982,7 +5909,7 @@
         "behavior": "aggressive"
       }
     ],
-    "escapeThreshold": 11,
+    "escapeThreshold": 10,
     "noEscape": false,
     "goodOutcome": {
       "text": "Parada a pedra errante, você usa a rocha como abrigo e aumenta sua defesa nesta zona.",
@@ -6011,7 +5938,7 @@
       ]
     },
     "badOutcome": {
-      "text": "O impacto surdo no chão dissipa os efeitos positivos que o acompanhavam.",
+      "text": "Cada passo pesa como um bloco de pedra. Você perde 2 de Celeridade por duas vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -6225,7 +6152,7 @@
       ]
     },
     "badOutcome": {
-      "text": "A confusão mental causada pelo reflexo custa uma moeda de ouro que cai na água.",
+      "text": "Seu reflexo atira uma moeda de ouro na água antes que você consiga reagir. A guarda aberta custa 2 de Defesa por duas vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -6482,7 +6409,7 @@
         "behavior": "defensive"
       }
     ],
-    "escapeThreshold": 17,
+    "escapeThreshold": 16,
     "noEscape": false,
     "goodOutcome": {
       "text": "Acalmadas as águas do rio, você obtém duas recompensas, remove efeitos negativos e ganha ouro.",
@@ -6526,7 +6453,7 @@
       ]
     },
     "badOutcome": {
-      "text": "A correnteza inversa dissipa seus efeitos positivos e reduz sua esquiva temporariamente.",
+      "text": "A correnteza enche suas botas de cascalho. Você perde 2 de Esquiva por duas vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -6757,7 +6684,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Um buraco aberto sob seus pés faz você tropeçar e deixar cair uma moeda de ouro na terra fofa.",
+      "text": "Uma moeda de ouro cai no buraco da toupeira. A torção no pé reduz sua Celeridade em 2 por duas vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -6999,7 +6926,7 @@
       ]
     },
     "badOutcome": {
-      "text": "O impacto da frenagem derruba uma moeda da sua bolsa na escuridão da galeria.",
+      "text": "A freada lança uma moeda de ouro na galeria. Os trilhos retorcidos aumentam a dificuldade de fuga em 1 por duas vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -7117,7 +7044,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Os cacos luminosos dissipam seus efeitos positivos, custam ouro e reduzem sua perfuração.",
+      "text": "O serafim exige três moedas de ouro pelo vitral. Os cacos reduzem sua Perfuração em 3 até você sair da zona.",
       "steps": [
         {
           "type": "effect",
@@ -7245,7 +7172,7 @@
       ]
     },
     "badOutcome": {
-      "text": "A luz solar intensa remove seus efeitos positivos e reduz sua defesa temporariamente.",
+      "text": "A esfinge concentra o sol na sua proteção até ela ceder. Você perde 3 de Defesa por duas vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -7450,7 +7377,7 @@
       ]
     },
     "badOutcome": {
-      "text": "A poeira de palha seca invade sua respiração, dissipando os efeitos positivos que o protegiam.",
+      "text": "A estopa se enrosca nas suas botas. A dificuldade de fuga aumenta em 2 por duas vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -7557,7 +7484,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Um carimbo negro atinge seu registro, anulando todos os seus efeitos positivos e reduzindo sua perfuração até deixar a zona.",
+      "text": "O tabelião carimba a ponta da sua arma com a palavra “Indeferido”. Sua Perfuração diminui em 2 até você sair da zona.",
       "steps": [
         {
           "type": "effect",
@@ -7760,7 +7687,7 @@
         "behavior": "hunter"
       }
     ],
-    "escapeThreshold": 12,
+    "escapeThreshold": 10,
     "noEscape": false,
     "goodOutcome": {
       "text": "Conquistado o trecho difícil, você descansa em uma saliência e restaura seu vigor.",
@@ -8064,7 +7991,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Uma pedra solta acerta sua algibeira e leva consigo uma moeda de ouro rolando encosta abaixo.",
+      "text": "Uma moeda de ouro rola encosta abaixo. Ao tentar pegá-la, você abre a guarda e perde 2 de Defesa por duas vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -8372,7 +8299,7 @@
         "behavior": "hunter"
       }
     ],
-    "escapeThreshold": 13,
+    "escapeThreshold": 12,
     "noEscape": false,
     "goodOutcome": {
       "text": "Terminada a chuva de vidro, você recolhe uma recompensa entre os galhos e trata seus ferimentos para recuperar vida.",
@@ -8597,7 +8524,7 @@
         "behavior": "aggressive"
       }
     ],
-    "escapeThreshold": 14,
+    "escapeThreshold": 10,
     "noEscape": false,
     "goodOutcome": {
       "text": "Com a passagem estabilizada, você aproveita o respiro para comprar uma nova carta.",
@@ -8700,10 +8627,10 @@
         "behavior": "hunter"
       }
     ],
-    "escapeThreshold": 14,
+    "escapeThreshold": 10,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Fechada a porta de vez, você se move com mais cautela e aumenta sua esquiva.",
+      "text": "Você recupera uma Mola de Aço da dobradiça. A prática de desviar da porta aumenta sua Esquiva em 15% por duas vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -8726,6 +8653,11 @@
             },
             "mark": null
           }
+        },
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.mola-de-aco",
+          "copies": 1
         }
       ]
     },
@@ -8809,7 +8741,7 @@
         "behavior": "hunter"
       }
     ],
-    "escapeThreshold": 14,
+    "escapeThreshold": 12,
     "noEscape": false,
     "goodOutcome": {
       "text": "Normalizada a pressão da sala, você recolhe algumas moedas de ouro perto do painel.",
@@ -8985,7 +8917,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Uma gota de cera quente surpreende você, fazendo cair uma moeda de ouro no chão.",
+      "text": "Uma gota de cera faz você soltar uma moeda de ouro. A fumaça reduz sua Precisão em 2 por duas vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -9324,7 +9256,7 @@
       ]
     },
     "badOutcome": {
-      "text": "A ordem fantasmagórica ecoa em sua mente, removendo todos os seus efeitos positivos.",
+      "text": "O arauto anuncia sua derrota antes do último golpe. Você perde 2 de Ataque por duas vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -9846,7 +9778,7 @@
         "behavior": "hunter"
       }
     ],
-    "escapeThreshold": 13,
+    "escapeThreshold": 12,
     "noEscape": false,
     "goodOutcome": {
       "text": "Superado o frio confessional, você sente seus golpes mais diretos e ganha perfuração.",
@@ -10034,7 +9966,7 @@
       ]
     },
     "badOutcome": {
-      "text": "O som desafinado atravessa seus ouvidos como um choque, dissipando imediatamente todos os seus efeitos positivos.",
+      "text": "O refrão desafinado continua ecoando na sua cabeça. Você perde 2 de Precisão por duas vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -10153,7 +10085,7 @@
       ]
     },
     "badOutcome": {
-      "text": "A escuridão repentina sob o toldo apaga todos os seus efeitos positivos.",
+      "text": "O mercador cobra quatro moedas de ouro pelo privilégio de ver o eclipse de olhos fechados.",
       "steps": [
         {
           "type": "effect",
@@ -10305,7 +10237,7 @@
       ]
     },
     "badOutcome": {
-      "text": "A lufada de calor seco dissipa imediatamente todos os seus efeitos positivos.",
+      "text": "Uma rajada de ar quente desequilibra você. Sua Esquiva diminui em 2 por duas vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -10384,7 +10316,7 @@
         "behavior": "defensive"
       }
     ],
-    "escapeThreshold": 12,
+    "escapeThreshold": 10,
     "noEscape": false,
     "goodOutcome": {
       "text": "Livre das amarras vegetais, você se livra de efeitos negativos e recolhe ouro entre as pedras.",
@@ -10693,7 +10625,7 @@
       ]
     },
     "badOutcome": {
-      "text": "O frio úmido drena sua energia e remove todos os seus efeitos positivos.",
+      "text": "A sanguessuga recolhe três moedas de ouro em nome da Coroa e engole o recibo.",
       "steps": [
         {
           "type": "effect",
@@ -10975,7 +10907,7 @@
     "escapeThreshold": null,
     "noEscape": false,
     "goodOutcome": {
-      "text": "Desligada a linha de montagem, você aproveita a pausa para comprar uma nova carta.",
+      "text": "Você compra uma carta durante a pausa e retira um Pistão de Ferro do braço de montagem.",
       "steps": [
         {
           "type": "effect",
@@ -10992,6 +10924,11 @@
             },
             "mark": null
           }
+        },
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.pistao-de-ferro",
+          "copies": 1
         }
       ]
     },
@@ -11043,7 +10980,7 @@
   {
     "id": "123-123-123.ultima-chamada",
     "title": "Última Chamada",
-    "flavorText": "O sino de bronze toca sozinho no alto da escada e todas as portas do corredor batem no mesmo compasso. O Sino da Pensão vibra com energia sônica de elite, anunciando que não há mais fuga para os atrasados.",
+    "flavorText": "O sino de bronze toca sozinho no alto da escada e todas as portas do corredor batem no mesmo compasso. O Sino da Pensão anuncia a última chamada. Só a janela dos fundos continua aberta.",
     "enemies": [
       {
         "name": "Sino da Pensão",
@@ -11091,8 +11028,8 @@
         "behavior": "defensive"
       }
     ],
-    "escapeThreshold": null,
-    "noEscape": true,
+    "escapeThreshold": 16,
+    "noEscape": false,
     "goodOutcome": {
       "text": "Após silenciar a badalada final, você recolhe duas recompensas da recepção e encontra ouro esquecido no balcão.",
       "steps": [
@@ -11119,7 +11056,7 @@
       ]
     },
     "badOutcome": {
-      "text": "A onda sonora ressoa em seus ossos, removendo seus efeitos positivos e reduzindo sua celeridade.",
+      "text": "O último toque do sino deixa suas pernas bambas. Você perde 2 de Celeridade por duas vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -11198,7 +11135,7 @@
         "behavior": "hunter"
       }
     ],
-    "escapeThreshold": 14,
+    "escapeThreshold": 10,
     "noEscape": false,
     "goodOutcome": {
       "text": "Com o velho navio pacificado, você respira o ar do mar e restaura uma boa parcela de vigor.",
@@ -11428,7 +11365,7 @@
       ]
     },
     "badOutcome": {
-      "text": "O clarão dourado dissolve imediatamente todos os seus efeitos positivos.",
+      "text": "O clarão do poente reduz sua Precisão em 2 por duas vezes suas. Uma moeda de ouro cai na bandeja de ofertas.",
       "steps": [
         {
           "type": "effect",
@@ -11557,7 +11494,7 @@
       ]
     },
     "badOutcome": {
-      "text": "Um anzol perdido rasga sua bolsa e deixa uma moeda de ouro afundar no rio.",
+      "text": "Um anzol rasga sua bolsa e uma moeda de ouro afunda no rio. A linha presa ao seu pé reduz sua Esquiva em 2 por duas vezes suas.",
       "steps": [
         {
           "type": "effect",
@@ -11652,7 +11589,7 @@
         "behavior": "hunter"
       }
     ],
-    "escapeThreshold": 13,
+    "escapeThreshold": 10,
     "noEscape": false,
     "goodOutcome": {
       "text": "Liberto da dívida espiritual, você encontra moedas de ouro deixadas junto ao altar.",

@@ -13,7 +13,7 @@ O [catálogo local](../../content/123-123-123/) tem 558 cartas em rascunho. A co
 | 03 | Criar os três itens de conclusão e reservar duas fontes por item | 3 |
 | 04 | Completar ferramentas e consumíveis, conferir coleta real nos decks planejados | 16 |
 | 05 | Classificar 144 eventos e preencher os déficits de aleatórios | 112 |
-| 06 | [Diagnóstico dos 96 combates](06-diagnostico.md) e [propostas por ID](06-combates.csv) aguardando aprovação | 0 |
+| 06 | [Revisão aprovada e aplicada](06-diagnostico.md) · 37 eventos bloqueados e reaparição de chefes pendente de correção | 0 |
 | 07 | Definir origem, etapas e recompensas de 60 missões, incluindo as nove atuais | 51 |
 | 08 | Distribuir 12 montarias entre estábulos e prêmios | 8 |
 | 09 | [Revisar 40 zonas](09-12-integracao.md), vincular missões, mercados e ferreiros | 0 |
@@ -52,3 +52,4 @@ Primeiro testar 160 eventos aleatórios. Se a repetição justificar, passar par
 | 18/12/2026 | 05 · lote 09 | [14 fichas](05-lote-09-fichas.md) · [JSON](05-lote-09.json) | 14/14 rascunhos importados sem artes. Restam 28 aleatórios |
 | 18/12/2026 | 05 · lote 10 | [14 fichas](05-lote-10-fichas.md) · [JSON](05-lote-10.json) | 14/14 rascunhos importados sem artes. Restam 14 aleatórios |
 | 18/12/2026 | 05 · lote 11 | [14 fichas](05-lote-11-fichas.md) · [JSON](05-lote-11.json) | 14/14 rascunhos importados sem artes. Etapa 05 concluída com 160 aleatórios |
+| 18/12/2026 | 06 | [Plano aprovado por ID](06-combates.csv) · [situação atual](eventos.csv) | 61 ajustes, 35 cartas preservadas, 59/96 executáveis. Ver devlog 236 antes do lote 12 |
