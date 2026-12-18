@@ -1017,7 +1017,7 @@ describe('REQ-189 e REQ-190 — recompensas e desfecho em grupo', () => {
     },
   })
 
-  it('REQ-189 aplica Pico e Vigor aos sobreviventes e reserva ouro ao iniciador', () => {
+  it('REQ-189 e REQ-258 aplicam Pico e Vigor, reservam ouro ao iniciador e retiram o chefe', () => {
     const battle = makeCombatEventCard({
       enemies: [target],
       badOutcome: { text: '', steps: [] },
@@ -1062,6 +1062,7 @@ describe('REQ-189 e REQ-190 — recompensas e desfecho em grupo', () => {
       },
     ])
     expect(party.members.map(({ player }) => player.gold)).toEqual([7, 0])
+    expect(party.eventDecks[0]).toMatchObject({ cards: [], discard: [] })
   })
 
   it('REQ-189 divide ouro e pausa o rodízio até o humano resolver a carta', () => {

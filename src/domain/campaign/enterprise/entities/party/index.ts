@@ -610,6 +610,8 @@ export interface TPartyProps {
   marketPool?: readonly TMarketPoolEntry[]
   eventDecks?: readonly TEventDeck[]
   upgradedCombatDecks?: readonly TEventDeck['zoneType'][]
+  /** Chefes de evento vencidos nesta dimensão (README 18.3, REQ-258). */
+  defeatedEventBossIds?: readonly string[]
   eventEncounter?: TEventEncounter | null
   combat?: TCombatState | null
   combatRecruitment?: CombatRecruitment
@@ -1197,6 +1199,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       pendingTriggeredEffects,
       triggeredEffectSequence,
       upgradedCombatDecks,
+      defeatedEventBossIds,
     } = this.props
     return {
       combat,
@@ -1209,6 +1212,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       pendingTriggeredEffects,
       triggeredEffectSequence,
       upgradedCombatDecks,
+      defeatedEventBossIds,
     }
   }
 
@@ -1974,6 +1978,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       }
     )
     this.props.upgradedCombatDecks = undefined
+    this.props.defeatedEventBossIds = undefined
     const markets = drawMarkets(
       marketZonesOf(
         mapWithQuestDecks.zones.map(({ zoneId }) => zoneId),
@@ -2781,7 +2786,11 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       dimension.eventDecks?.find((entry) => entry.zoneType === zoneType)
         ?.cards ?? []
     )
-      .filter(({ cardId }) => isExecutableCombatEvent(cards.get(cardId)))
+      .filter(
+        ({ cardId }) =>
+          isExecutableCombatEvent(cards.get(cardId)) &&
+          !this.isDefeatedEventBoss(cardId)
+      )
       .flatMap(({ cardId, copies }) =>
         Array.from({ length: copies }, () => cardId)
       )
@@ -3327,7 +3336,12 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       return
     }
     this.props.combatOutcome = null
-    this.releaseEventCard(result.combatId, zoneType, card.id)
+    this.releaseEventCard(
+      result.combatId,
+      zoneType,
+      card.id,
+      result.resolution === 'victory' && !result.finalBoss && hasBoss(card)
+    )
   }
 
   private useCombatAbility(
@@ -4570,10 +4584,11 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         const configured = dimension?.eventDecks?.find(
           (entry) => entry.zoneType === zone.zoneType
         )
-        const initial =
+        const initial = (
           configured?.cards.flatMap(({ cardId, copies }) =>
             Array.from({ length: copies }, () => cardId)
           ) ?? []
+        ).filter((id) => !this.isDefeatedEventBoss(id))
         const eligible = (id: string) =>
           combatEnabled && !this.props.upgradedCombatDecks
             ? isPlayableEvent(cards.get(id))
@@ -6058,7 +6073,12 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     )!.peakDelta
     this.props.combatOutcome = null
     if (zoneType !== undefined && !result.finalBoss)
-      this.releaseEventCard(result.combatId, zoneType, card.id)
+      this.releaseEventCard(
+        result.combatId,
+        zoneType,
+        card.id,
+        result.resolution === 'victory' && hasBoss(card)
+      )
     this.recordCombatUpdates({
       type: 'combatEnded',
       combatId: result.combatId,
@@ -6385,15 +6405,33 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
   private releaseEventCard(
     encounterId: string,
     zoneType: TEventDeck['zoneType'],
-    cardId: string
+    cardId: string,
+    bossDefeated = false
   ) {
     if (this.questAttempt?.encounterId === encounterId) {
       this.props.questAttempt = undefined
       return
     }
+    if (bossDefeated) {
+      // REQ-258: o chefe vencido sai de todas as compras e descartes da dimensão.
+      this.props.defeatedEventBossIds = [
+        ...(this.props.defeatedEventBossIds ?? []),
+        cardId,
+      ]
+      this.props.eventDecks = this.eventDecks.map((entry) => ({
+        ...entry,
+        cards: entry.cards.filter((id) => id !== cardId),
+        discard: entry.discard.filter((id) => id !== cardId),
+      }))
+      return
+    }
     const deck = this.eventDecks.find((entry) => entry.zoneType === zoneType)
     if (deck)
       this.updateEventDeck({ ...deck, discard: [...deck.discard, cardId] })
+  }
+
+  private isDefeatedEventBoss(cardId: string): boolean {
+    return this.props.defeatedEventBossIds?.includes(cardId) === true
   }
 
   private resolveOutcomeSteps(
@@ -9457,4 +9495,8 @@ function prepareDimensionMap(
   }
 
   return right({ startingCityZoneId, map, mapWithQuestDecks })
+}
+
+function hasBoss(card: TCombatEventCard): boolean {
+  return card.enemies.some(({ enemyCategory }) => enemyCategory === 'boss')
 }

@@ -3587,6 +3587,58 @@ describe('TakePartyActionUseCase — chefe final (T-83)', () => {
     ])
   })
 
+  it.each(['victory', 'escaped'] as const)(
+    'REQ-258: cópias do chefe na dimensão após %s',
+    async (resolution) => {
+      const card = makeCombatEventCard({
+        enemies: [enemy],
+        goodOutcome: emptyOutcome,
+        badOutcome: emptyOutcome,
+        noEscape: false,
+        escapeThreshold: 0,
+      })
+      const game = setup({
+        combatOnly: true,
+        combatCard: card,
+        actionPoints: 2,
+        eventDecks: [
+          { zoneType: 'urban', cards: [card.id, card.id], discard: [card.id] },
+          {
+            zoneType: 'forest',
+            cards: [ore.id, card.id],
+            discard: [card.id, potion.id],
+          },
+        ],
+      })
+      await game.reveal()
+      const battle = game.party().combat!
+      const turn = { combatId: battle.id, turnId: battle.turn.id }
+      await game.accept(
+        resolution === 'escaped'
+          ? { type: 'escapeCombat', ...turn }
+          : { type: 'combatAttack', ...turn, targetId: battle.enemies[0].id }
+      )
+      expect(game.party().lastCombatResult?.resolution).toBe(resolution)
+      const decks = game.party().eventDecks
+      if (resolution === 'escaped') {
+        expect(decks.find((d) => d.zoneType === 'urban')?.discard).toEqual([
+          card.id,
+          card.id,
+        ])
+        return
+      }
+      expect(decks.find((d) => d.zoneType === 'urban')).toMatchObject({
+        cards: [],
+        discard: [],
+      })
+      expect(decks.find((d) => d.zoneType === 'forest')).toMatchObject({
+        cards: [ore.id],
+        discard: [potion.id],
+      })
+      await game.refuse({ type: 'startEvent' }, { reason: 'eventDeckEmpty' })
+    }
+  )
+
   it.each([0, 37])(
     'REQ-165: aplica bossPeakGain = %i por chefe em evento',
     async (bossPeakGain) => {

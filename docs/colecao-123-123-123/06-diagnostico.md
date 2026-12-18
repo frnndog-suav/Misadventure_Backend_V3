@@ -2,6 +2,8 @@
 
 **A a D aprovados e aplicados em 18/12/2026.** A [planilha por ID](06-combates.csv) preserva a comparação com o catálogo de 80bf981. 61 cartas alteradas, inclusive só de texto, e 35 preservadas. V/A/D indica vida, ataque e defesa por unidade. A vida total inclui multiplicidade.
 
+**Pendências resolvidas em 18/12/2026 (REQ-257, REQ-258).** 30 vitórias receberam a marca buff, o validador aceita perda de montaria e modificador de fuga na derrota e o chefe de evento vencido sai das compras e descartes da dimensão. 96/96 executáveis. Histórico abaixo.
+
 **Pendências encontradas na execução.** Consultar [eventos.csv](eventos.csv) para o estado atual e o [registro 236](../devlog/236-colecao-123-123-123.md) para os testes. Os mesmos 37 IDs já falhavam antes da revisão. A marca de benefício falta em 30 vitórias e as penalidades de fuga ou montaria impedem 9 eventos, com duas interseções. A aparição única descrita abaixo é a regra esperada. O motor devolveu chefes vencidos ao descarte reciclável. A etapa permanece aberta.
 
 ## A · Dificuldade e distribuição

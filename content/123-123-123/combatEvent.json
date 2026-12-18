@@ -182,7 +182,7 @@
             "duration": {
               "kind": "untilLeaveZone"
             },
-            "mark": null
+            "mark": "buff"
           }
         }
       ]
@@ -404,7 +404,7 @@
             "duration": {
               "kind": "untilLeaveZone"
             },
-            "mark": null
+            "mark": "buff"
           }
         }
       ]
@@ -882,7 +882,7 @@
             "duration": {
               "kind": "untilLeaveZone"
             },
-            "mark": null
+            "mark": "buff"
           }
         }
       ]
@@ -1006,7 +1006,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "buff"
           }
         }
       ]
@@ -1827,7 +1827,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "buff"
           }
         }
       ]
@@ -1935,7 +1935,7 @@
             "duration": {
               "kind": "untilLeaveZone"
             },
-            "mark": null
+            "mark": "buff"
           }
         }
       ]
@@ -2390,7 +2390,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "buff"
           }
         }
       ]
@@ -2499,7 +2499,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "buff"
           }
         }
       ]
@@ -2945,7 +2945,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "buff"
           }
         }
       ]
@@ -3073,7 +3073,7 @@
             "duration": {
               "kind": "untilLeaveZone"
             },
-            "mark": null
+            "mark": "buff"
           }
         }
       ]
@@ -3310,7 +3310,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "buff"
           }
         }
       ]
@@ -3986,7 +3986,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "buff"
           }
         }
       ]
@@ -4296,7 +4296,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "buff"
           }
         }
       ]
@@ -4540,7 +4540,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "buff"
           }
         }
       ]
@@ -4972,7 +4972,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "buff"
           }
         }
       ]
@@ -5470,7 +5470,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "buff"
           }
         }
       ]
@@ -5809,7 +5809,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "buff"
           }
         }
       ]
@@ -5932,7 +5932,7 @@
             "duration": {
               "kind": "untilLeaveZone"
             },
-            "mark": null
+            "mark": "buff"
           }
         }
       ]
@@ -6045,7 +6045,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "buff"
           }
         }
       ]
@@ -6678,7 +6678,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "buff"
           }
         }
       ]
@@ -7166,7 +7166,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "buff"
           }
         }
       ]
@@ -7478,7 +7478,7 @@
             "duration": {
               "kind": "untilLeaveZone"
             },
-            "mark": null
+            "mark": "buff"
           }
         }
       ]
@@ -7586,7 +7586,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "buff"
           }
         }
       ]
@@ -7878,7 +7878,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "buff"
           }
         }
       ]
@@ -8651,7 +8651,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "buff"
           }
         },
         {
@@ -9678,7 +9678,7 @@
             "duration": {
               "kind": "untilLeaveZone"
             },
-            "mark": null
+            "mark": "buff"
           }
         }
       ]
@@ -9802,7 +9802,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "buff"
           }
         }
       ]
@@ -9960,7 +9960,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "buff"
           }
         }
       ]
@@ -10231,7 +10231,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "buff"
           }
         }
       ]
@@ -11488,7 +11488,7 @@
               "kind": "forOwnTurns",
               "turns": 2
             },
-            "mark": null
+            "mark": "buff"
           }
         }
       ]

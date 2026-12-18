@@ -1273,6 +1273,7 @@ const v9Fields = {
   pendingTriggeredEffects: triggeredEffects.nullable().optional(),
   triggeredEffectSequence: count.optional(),
   upgradedCombatDecks: z.array(zoneType).optional(),
+  defeatedEventBossIds: z.array(z.string()).optional(),
 }
 
 const legacyStates = [
@@ -1461,6 +1462,7 @@ export class DrizzlePartyMapper {
                 state.pendingTriggeredEffects as TPartyProps['pendingTriggeredEffects'],
               triggeredEffectSequence: state.triggeredEffectSequence,
               upgradedCombatDecks: state.upgradedCombatDecks,
+              defeatedEventBossIds: state.defeatedEventBossIds,
             }
           : { upgradedCombatDecks: [] }),
         turnOrder,
@@ -1718,6 +1720,9 @@ export class DrizzlePartyMapper {
         }),
         ...(snapshot.upgradedCombatDecks && {
           upgradedCombatDecks: [...snapshot.upgradedCombatDecks],
+        }),
+        ...(snapshot.defeatedEventBossIds && {
+          defeatedEventBossIds: [...snapshot.defeatedEventBossIds],
         }),
         turnOrder: party.turnOrder.map((m) => m.toString()),
         turn: {

@@ -700,6 +700,9 @@ const EVENT_ACTIVATIONS = [
   'drawCards',
   'removeDebuffs',
   'removeBuffs',
+  // REQ-257: penalidades de derrota em combate.
+  'loseMount',
+  'fleeTargetModifier',
 ]
 const EVENT_DURATIONS = [
   'immediate',

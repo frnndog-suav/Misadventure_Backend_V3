@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.88 · **Data:** 2026-12-17
+> **Versão da spec:** 1.89 · **Data:** 2026-12-18
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -630,6 +630,11 @@ Planejamento de 2026-12-17. Base: CONTRATO v1.104, seção FEAT-42 (`acordado`);
 - **REQ-254 — Ganho.** Dado um uso aceito com `units` = N, então o Poder da habilidade é `power` + N × `powerPerUnit` e segue o cálculo normal do dano (README 17.2 regra 4, 19.2; Área divide por alvo como sempre), e cada efeito de `effectsPerUnit` é aplicado N vezes depois dos `effects` da habilidade, cada aplicação com as regras normais de acúmulo do README 13 (AC4). `combatAbilityUsed.amplifiedUnits` = N (0 sem Amplificar) e o `domainEvent` do uso carrega `amplifiedUnits`. Ex.: `rune-axe`, N = 2 → dano calculado com Poder 13; N = 0 → Poder 5 e `amplifiedUnits: 0`.
 - **REQ-255 — Formas e momentos.** Dado o Amplificar, então: Canalizada → oferecido e pago só no uso que completa as cargas, e o ganho entra na liberação; Contínua → pago na ativação, e os efeitos por unidade nascem com a duração da habilidade; fora do combate (`prepare` `useAbility`) e na habilidade da montaria valem as mesmas regras (REQ-251 a REQ-254). Ex.: Canalizada com 2 cargas, 1º uso com `units: 1` → `notAmplifiable`; 2º uso com `units: 1` → aceito.
 - **REQ-256 — Ajudantes de IA.** Dado o turno de um ajudante de IA, quando ele usa uma habilidade com Amplificar, então o backend envia `units: 0` (AC3): nada além do custo normal é cobrado e `amplifiedUnits: 0`.
+
+### Coleção 123-123-123 · etapa 06 · combates
+
+- **REQ-257 — Desfechos de combate (REQ-163, REQ-241, REQ-242).** Dado um evento de combate, quando validar e executar a derrota, então aceitar perda imediata de montaria e modificador temporário da dificuldade de fuga. Sem montaria, executar os demais passos. Preservar o debuff após nocaute. Dados os 96 combates da coleção, quando conferir a execução, então todos passam, com os benefícios temporários marcados como buff.
+- **REQ-258 — Chefe de evento único (README §18.3, REQ-165 e REQ-189).** Dado um evento com pelo menos um chefe, quando concluir a vitória solo ou em grupo, inclusive após entregar recompensas pendentes, então retirar todas as cópias desse ID das compras e descartes da dimensão para todos os jogadores. A retirada sobrevive à recarga e à abertura de outros decks e termina na próxima dimensão. Dada fuga ou derrota, quando fechar o combate, então descartar normalmente. Preservar combates sem chefe, missões e chefe final.
 
 ## Decisões
 
@@ -1390,3 +1395,4 @@ Pré-requisito cumprido: seção FEAT-42 `acordado` no CONTRATO v1.104 (`Executa
 | 1.86 | 2026-12-17 | T-201 concluída (FEAT-42): Canalizada só amplifica no uso que completa as cargas (`releasesCharges`), `amplify` em `prepare` `useAbility` e `usableAbilities`, montaria, IA com `units: 0`; D-206. Sem migração do Drizzle. |
 | 1.87 | 2026-12-17 | T-202 concluída (FEAT-42): preparador `test/prepare-feat-42.cjs` (4 campanhas de combate), cenários do contrato conferidos com `curl` na API real, `CONTRACT_VERSION` 1.105; CONTRATO v1.105 `implementado (BE)`. |
 | 1.88 | 2026-12-17 | T-203 — coleção e seleção delegada pelo autor, condição de mão em modificadores de equipamento. |
+| 1.89 | 2026-12-18 | Etapa 06 da coleção 123-123-123 · REQ-257 e REQ-258 aprovados, desfechos executáveis e aparição única de chefes de evento. |

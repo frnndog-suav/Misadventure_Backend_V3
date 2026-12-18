@@ -23,6 +23,17 @@ import {
 } from '../../../../../test/factories/make-party'
 import { DrizzlePartyMapper, type TPartyRow } from './drizzle-party-mapper'
 
+it('REQ-258 preserva os chefes de evento vencidos ao reabrir o save', () => {
+  const ids = ['fixture.guardian']
+  const party = makeParty({ defeatedEventBossIds: ids })
+  const row = DrizzlePartyMapper.toDrizzle(party)
+  const restored = DrizzlePartyMapper.toDomain({
+    ...row,
+    state: JSON.parse(JSON.stringify(row.state)),
+  })
+  expect(restored.combatSnapshot().defeatedEventBossIds).toEqual(ids)
+})
+
 function usedRngParty() {
   const rng = SeededRng.fromSeed(7)
   for (let i = 0; i < 5; i++) rng.nextUint32()

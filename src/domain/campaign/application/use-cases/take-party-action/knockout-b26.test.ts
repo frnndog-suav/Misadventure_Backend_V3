@@ -204,6 +204,52 @@ function knockoutState(): Partial<TPlayerState> {
 }
 
 describe('TakePartyActionUseCase — aditivo B.26 de ponta a ponta (T-196)', () => {
+  it('REQ-257 e REQ-258: sem montaria mantém o debuff de fuga e descarta o chefe na derrota', async () => {
+    const enemy = makeEnemy({ count: 1, health: 500, enemyCategory: 'boss' })
+    const card = makeCombatEventCard({
+      goodOutcome: empty,
+      badOutcome: {
+        text: 'Perca a montaria e aumente a dificuldade de fuga.',
+        steps: [
+          {
+            type: 'effect',
+            effect: makeEffect({
+              cost: [],
+              activation: [{ kind: 'loseMount' }],
+            }),
+          },
+          {
+            type: 'effect',
+            effect: makeEffect({
+              cost: [],
+              activation: [{ kind: 'fleeTargetModifier', amount: 2 }],
+              // Dura mais que a espera do nocaute solo (soloKnockoutWaitRounds).
+              duration: { kind: 'forOwnTurns', turns: 5 },
+              mark: 'debuff',
+            }),
+          },
+        ],
+      },
+      enemies: [
+        {
+          ...enemy,
+          modifiers: { ...enemy.modifiers, attack: 500, accuracy: 100 },
+        },
+      ],
+    })
+    const game = setup({ combatCard: card, player: knockoutState() })
+    await game.reveal()
+    await game.accept({ type: 'endCombatTurn', ...game.turn() })
+    expect(game.party().lastCombatResult?.resolution).toBe('defeat')
+    expect(game.party().eventDecks[0].discard).toEqual([card.id])
+    expect(game.playerState().statuses).toContainEqual(
+      expect.objectContaining({
+        mark: 'debuff',
+        activation: [{ kind: 'fleeTargetModifier', amount: 2 }],
+      })
+    )
+  })
+
   it('REQ-242: combate solo vencido com goodOutcome vazio só encerra o combate', async () => {
     const enemy = makeEnemy({ count: 1, health: 1 })
     const game = setup({
