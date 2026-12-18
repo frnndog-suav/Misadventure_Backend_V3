@@ -1,5 +1,6 @@
 Tipo de zona;Deck;ID completo;Cópias;Justificativa;Validado
-coastal;eventDecks;;;Completar na etapa 10;pendente
+coastal;eventDecks;123-123-123.o-no-do-afogado;1;Renovar Corda Encerada;proposta
+coastal;eventDecks;123-123-123.sal-de-prumo;1;Renovar Pedra de Sal;proposta
 coastal;rewardDecks;123-123-123.biscoito-de-farofa-compactada;2;Alternativa;proposta
 coastal;rewardDecks;123-123-123.camarao-fresco;3;Principal;proposta
 coastal;rewardDecks;123-123-123.concha-de-duas-mares;2;Principal;proposta
@@ -42,7 +43,7 @@ desert;rewardDecks;123-123-123.cimitarra-das-dunas-cortantes;2;Principal;propost
 desert;rewardDecks;123-123-123.desentupidor-de-pia-sagrado;2;Alternativa;proposta
 desert;rewardDecks;123-123-123.manto-de-vidro-fiado;1;Principal;proposta
 desert;rewardDecks;123-123-123.sinetes-do-voto-partido;1;Alternativa;proposta
-fluvial;eventDecks;;;Completar na etapa 10;pendente
+fluvial;eventDecks;123-123-123.a-emenda-do-vau;1;Renovar Trança de Junco Seco;proposta
 fluvial;rewardDecks;123-123-123.agua-de-vau-ao-contrario;2;Principal;proposta
 fluvial;rewardDecks;123-123-123.argola-de-plastico;2;Alternativa;proposta
 fluvial;rewardDecks;123-123-123.aro-enferrujado;3;Principal;proposta
@@ -179,7 +180,7 @@ inhabited;rewardDecks;123-123-123.frigideira-de-ferro-fundido-da-vovo;3;Principa
 inhabited;rewardDecks;123-123-123.manto-de-la-de-vigia;3;Principal;proposta
 inhabited;rewardDecks;123-123-123.toalha-de-mesa-de-cantina-quadriculada;3;Principal;proposta
 inhabited;rewardDecks;123-123-123.tunica-de-linho-rustico;3;Principal;proposta
-lacustrine;eventDecks;;;Completar na etapa 10;pendente
+lacustrine;eventDecks;123-123-123.lotacao-de-uma-ra;1;Renovar Argola de Plástico;proposta
 lacustrine;rewardDecks;123-123-123.agua-de-vau-ao-contrario;1;Alternativa;proposta
 lacustrine;rewardDecks;123-123-123.argola-de-plastico;3;Principal;proposta
 lacustrine;rewardDecks;123-123-123.aro-enferrujado;2;Alternativa;proposta

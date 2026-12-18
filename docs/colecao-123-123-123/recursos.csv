@@ -3,7 +3,7 @@ ID;Nome;Categoria;Raridade;Preço estoque;Ferramenta;Coletável por;Equipamentos
 123-123-123.agua-de-vau-ao-contrario;Água de Vau ao Contrário;consumable;uncommon;13;;;;;;;fluvial|lacustrine;Porto de Maré-Alta;;proposta
 123-123-123.algodao-macio;Algodão Macio;material;common;4;;pente;Pantufas de Coelho Assassino ×1;Colheita de Algodão Tardio;;;rural|swamp;Campos Dourados de Trigo;;proposta de coleta L02
 123-123-123.ampola-de-ceu-raso;Ampola de Céu Raso;consumable;uncommon;12;;;;;;;grassland|rural;Arcana, a Torre dos Magos;;proposta
-123-123-123.argola-de-plastico;Argola de Plástico;material;common;4;;peneira;Capa de Fila Preferencial ×1|Cortina de Banheiro do Arquimago ×1;;;sem fonte fixa;lacustrine|fluvial;Valoria, a Capital Real;;proposta de coleta L02
+123-123-123.argola-de-plastico;Argola de Plástico;material;common;4;;peneira;Capa de Fila Preferencial ×1|Cortina de Banheiro do Arquimago ×1;Lotação de Uma Rã;;;lacustrine|fluvial;Valoria, a Capital Real;;proposta de coleta L02
 123-123-123.aro-enferrujado;Aro Enferrujado;material;common;4;;;Balde de Madeira Furado do Oráculo ×1;Armadilha de Caça Enferrujada;;;fluvial|lacustrine;Porto de Maré-Alta;;proposta
 123-123-123.banha-curada;Banha Curada;material;common;4;;;Frigideira de Ferro Fundido da Vovó ×1;Rebanho de Lã Grossa;;;rural|swamp;Campos Dourados de Trigo;;proposta
 123-123-123.barra-de-aco;Barra de Aço;material;uncommon;12;;;Alabarda da Guarda Real ×2|Armadura de Placas do Inquisidor ×2|Bacinete de Aço Temperado ×1|Cimitarra das Dunas Cortantes ×1|Couraça de Escamas de Dragão ×1|Escudo-Torre da Muralha ×2|Marreta de Guerra da Forja ×2|Marreta do Ponto Final ×2|Montante do Matador de Titãs ×3|Régua de Corte do Mestre ×1|Sabatons do Colosso de Ferro ×2;Arsenal da Muralha Esquecida;;;fortified|volcanic;Valoria, a Capital Real;;proposta
@@ -23,7 +23,7 @@ ID;Nome;Categoria;Raridade;Preço estoque;Ferramenta;Coletável por;Equipamentos
 123-123-123.chapa-esmaltada;Chapa Esmaltada;material;uncommon;12;;;Colher de Provar Caldeira ×1|Porta de Geladeira Blindada ×2;Sucata da Geladeira Arcana;;;fortified|volcanic;Valoria, a Capital Real;;proposta
 123-123-123.concha-de-duas-mares;Concha de Duas Marés;relic;uncommon;;;gancho;;;;;coastal|fluvial;;Vasculhar com gancho;proposta
 123-123-123.coracao-de-golem;Coração de Golem;material;epic;;;;Montante do Matador de Titãs ×1;;;sem fonte fixa;industrial;;Reservar grantReward no lote regional;proposta
-123-123-123.corda-encerada;Corda Encerada;material;common;4;;rede;Arco Longo de Teixo ×1|Pavês da Ponte Suspensa ×1|Tamancos de Balsa Individual ×1;Junco Trançado da Margem|Troca na Estalagem Torta;Encomenda da Estalagem Torta;;coastal|fluvial;Porto de Maré-Alta;;proposta de coleta L02
+123-123-123.corda-encerada;Corda Encerada;material;common;4;;rede;Arco Longo de Teixo ×1|Pavês da Ponte Suspensa ×1|Tamancos de Balsa Individual ×1;Junco Trançado da Margem|Troca na Estalagem Torta|O Nó do Afogado;Encomenda da Estalagem Torta;;coastal|fluvial;Porto de Maré-Alta;;proposta de coleta L02
 123-123-123.coroa-de-leite-vencido;Coroa de Leite Vencido;treasure;uncommon;;;;;;;;rural|swamp;;;proposta
 123-123-123.couro-curtido;Couro Curtido;material;common;4;;descosturador;Botas de Caminhante Enlameadas ×1|Botas Ferradas de Alpinista ×1|Brigantina de Couro Fervido ×1|Calças de Caçador Reforçadas ×1|Calças de Lastro Variável ×1|Capuz de Couro Gasto ×1|Colete de Queijo de Emergência ×1|Cota de Sangria Verde ×1|Escudo de Molas da Estalagem ×1;Troca na Estalagem Torta;Encomenda da Estalagem Torta;;inhabited|mountainous;Vila do Carvalho Dourado;;proposta de coleta L02
 123-123-123.couro-fino;Couro Fino;material;uncommon;12;;;Sandálias do Vento Ligeiro ×1;Caravana do Batedor Sedento;;;inhabited|coastal;Vila do Carvalho Dourado;;proposta
@@ -82,7 +82,7 @@ ID;Nome;Categoria;Raridade;Preço estoque;Ferramenta;Coletável por;Equipamentos
 123-123-123.patente-do-ovo-de-guarda;Patente do Ovo de Guarda;document;uncommon;;;;;;;;rural|swamp;;;proposta
 123-123-123.pavio-de-orvalho;Pavio de Orvalho;consumable;uncommon;10;;;;;;;fluvial|lacustrine;;;proposta
 123-123-123.pedagio-do-farol-afundado;Pedágio do Farol Afundado;treasure;rare;;;;;;;;coastal;;;proposta
-123-123-123.pedra-de-sal;Pedra de Sal;material;common;4;;gancho;Armadura de Queijo Suíço Petrificado ×1;Banco de Camarões na Maré Baixa|Geodo na Galeria Escura;;;coastal|desert;Porto de Maré-Alta;;proposta de coleta L02
+123-123-123.pedra-de-sal;Pedra de Sal;material;common;4;;gancho;Armadura de Queijo Suíço Petrificado ×1;Banco de Camarões na Maré Baixa|Geodo na Galeria Escura|Sal de Prumo;;;coastal|desert;Porto de Maré-Alta;;proposta de coleta L02
 123-123-123.pele-de-lobo;Pele de Lobo;material;uncommon;12;;;Capa de Pele de Lobo ×1;Armadilha de Caça Enferrujada;;;inhabited|coastal;Vila do Carvalho Dourado;;proposta
 123-123-123.pena-chamuscada;Pena Chamuscada;material;uncommon;12;;;Besta Lançadora de Galinhas Explosivas ×1|Chapéu de Ovo em Plantão ×1;Catapulta de Aves Improvisada|Galinheiro em Fuga;Fúria no Galinheiro Rural;;rural|swamp;Campos Dourados de Trigo;;proposta
 123-123-123.pena-de-grifo;Pena de Grifo;material;rare;;;;Sandálias do Vento Ligeiro ×1;Ninho no Penhasco Ventoso;O Despertar da Serra;;mountainous;;;proposta
@@ -121,7 +121,7 @@ ID;Nome;Categoria;Raridade;Preço estoque;Ferramenta;Coletável por;Equipamentos
 123-123-123.tecido-ignifugo;Tecido Ignífugo;material;rare;;;;Perneiras de Crosta Fria ×1|Sudário de Cinzas Vulcânicas ×2;Cinzas do Sudário Antigo;;;volcanic;;;proposta
 123-123-123.tecido-impermeavel;Tecido Impermeável;material;uncommon;12;;gancho;Manto de Camuflagem do Pântano ×1;;;sem fonte fixa;coastal|fluvial;Porto de Maré-Alta;;proposta de coleta L02
 123-123-123.tira-de-borracha;Tira de Borracha;material;common;4;;;Calções do Pulo Parcelado ×1|Chinelos de Dedo com Meia Branca ×1;Santuário do Sapo Coaxante;;;swamp|lacustrine;Porto de Maré-Alta;;proposta
-123-123-123.tranca-de-junco-seco;Trança de Junco Seco;consumable;common;6;;;;;;;fluvial|lacustrine;Porto de Maré-Alta;;proposta
+123-123-123.tranca-de-junco-seco;Trança de Junco Seco;consumable;common;6;;;;A Emenda do Vau;;;fluvial|lacustrine;Porto de Maré-Alta;;proposta
 123-123-123.tubo-de-latao;Tubo de Latão;material;uncommon;12;;alicate;Canhão Portátil de Confete Arcano ×2|Colher de Provar Caldeira ×1;Linha de Montagem Emperrada;;;industrial|fortified;Valoria, a Capital Real;;proposta de coleta L02
 123-123-123.vela-de-cera-negra;Vela de Cera Negra;consumable;rare;22;;;;;;;religious;Arcana, a Torre dos Magos;;proposta
 123-123-123.ventosa;Ventosa;material;common;4;;detector;Desentupidor de Pia Sagrado ×1|Escudo de Atendimento ao Polvo ×1;Altar do Desentupidor Sagrado|Poço dos Desejos Entupido;A Relíquia do Desentupidor;;urban|coastal;Valoria, a Capital Real;;proposta de coleta L02

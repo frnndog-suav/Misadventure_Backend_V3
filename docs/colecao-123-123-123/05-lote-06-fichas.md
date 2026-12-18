@@ -1,8 +1,8 @@
 # O Reino em Obras · Lote 06
 
-[Planejamento](05-lote-04.md) · [JSON proposto](05-lote-06.json) · 18/12/2026
+[Planejamento](05-lote-04.md) · [JSON aprovado](05-lote-06.json) · 18/12/2026
 
-14 eventos aleatórios para aprovação. Sem artes ou importação. Cada par parte de uma zona do atlas e pode aparecer em todo o deck do tipo. As pistas são opcionais. As fichas 2, 4, 9 e 13 entregam itens diretamente. As buscas 5 e 11 dependem do estoque do deck.
+14 eventos aleatórios aprovados e importados como rascunhos sem artes. Cada par parte de uma zona do atlas e pode aparecer em todo o deck do tipo. As pistas são opcionais. As fichas 2, 4, 9 e 13 entregam itens diretamente. As buscas 5 e 11 dependem do estoque do deck.
 
 ---
 

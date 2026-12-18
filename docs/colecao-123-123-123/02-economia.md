@@ -69,3 +69,7 @@ Consumíveis em rewardDecks antes e depois, rural 1→4, forest 4→6, undergrou
 ## Lote 05 · 18/12/2026
 
 [14 rascunhos sem arte](05-lote-05-fichas.md). Escoras em Flor entrega Madeira Viva ×2, O Peso do Mundo entrega Núcleo de Terra ×1, A Flor que Pisca entrega Semente Estelar ×1 e A Bainha da Noite entrega Tecido Astral ×2. Restam 20 materiais com “criar evento”. A Estaca que Criou Raiz entrega o Anel da Árvore-Mãe ×1. Proposta de uma cópia de cada um desses cinco eventos, totalizando 14 cópias de eventos e 648 de recompensas. As buscas de Pomada de Espinho Invertido e Pétala de Rumo dependem do estoque. Conferir na etapa 10.
+
+## Lote 06 · 18/12/2026
+
+[14 rascunhos sem arte](05-lote-06-fichas.md). O Nó do Afogado entrega Corda Encerada, Sal de Prumo entrega Pedra de Sal, A Emenda do Vau entrega Trança de Junco Seco e Lotação de Uma Rã entrega Argola de Plástico. Uma unidade por sucesso. A Argola ganha fonte fixa além do mercado planejado. Restam 20 materiais marcados “criar evento”. Proposta de uma cópia por fonte nova, totalizando 18 cópias de eventos e 648 de recompensas. As buscas de Gancho de Recuperação e Fôlego Engarrafado dependem do estoque. Conferir na etapa 10.

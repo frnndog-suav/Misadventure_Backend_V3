@@ -171,3 +171,17 @@ ID;Título;Tipo;Inimigos;Passos positivos ou slugs;Tipo de zona planejado;Dificu
 123-123-123.a-flor-que-pisca;A Flor que Pisca;randomEvent;;semente-estelar;grassland;;;;;L05 | sem arte | deck pendente
 123-123-123.a-bainha-da-noite;A Bainha da Noite;randomEvent;;tecido-astral;grassland;;;;;L05 | sem arte | deck pendente
 123-123-123.uma-luz-de-cada-vez;Uma Luz de Cada Vez;randomEvent;;searchReward;grassland;;;;;L05 | sem arte | deck pendente
+123-123-123.a-quilha-da-ponte;A Quilha da Ponte;randomEvent;;drawRewards;coastal;;;;;L06 | sem arte | deck pendente
+123-123-123.o-no-do-afogado;O Nó do Afogado;randomEvent;;corda-encerada;coastal;;;;;L06 | sem arte | deck pendente
+123-123-123.o-turno-da-gaivota;O Turno da Gaivota;randomEvent;;effect;coastal;;;;;L06 | sem arte | deck pendente
+123-123-123.sal-de-prumo;Sal de Prumo;randomEvent;;pedra-de-sal;coastal;;;;;L06 | sem arte | deck pendente
+123-123-123.o-rastro-sem-volta;O Rastro sem Volta;randomEvent;;searchReward;coastal;;;;;L06 | sem arte | deck pendente
+123-123-123.leilao-de-ecos;Leilão de Ecos;randomEvent;;drawRewards;coastal;;;;;L06 | sem arte | deck pendente
+123-123-123.a-porta-da-seca;A Porta da Seca;randomEvent;;drawRewards;fluvial;;;;;L06 | sem arte | deck pendente
+123-123-123.a-goteira-de-baixo;A Goteira de Baixo;randomEvent;;effect;fluvial;;;;;L06 | sem arte | deck pendente
+123-123-123.a-emenda-do-vau;A Emenda do Vau;randomEvent;;tranca-de-junco-seco;fluvial;;;;;L06 | sem arte | deck pendente
+123-123-123.a-ultima-estaca;A Última Estaca;randomEvent;;drawRewards;fluvial;;;;;L06 | sem arte | deck pendente
+123-123-123.a-janela-acesa;A Janela Acesa;randomEvent;;searchReward;lacustrine;;;;;L06 | sem arte | deck pendente
+123-123-123.o-troco-da-lua;O Troco da Lua;randomEvent;;effect;lacustrine;;;;;L06 | sem arte | deck pendente
+123-123-123.lotacao-de-uma-ra;Lotação de Uma Rã;randomEvent;;argola-de-plastico;lacustrine;;;;;L06 | sem arte | deck pendente
+123-123-123.a-dobra-verde;A Dobra Verde;randomEvent;;effect;lacustrine;;;;;L06 | sem arte | deck pendente

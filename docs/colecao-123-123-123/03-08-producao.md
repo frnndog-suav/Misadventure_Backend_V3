@@ -6,7 +6,7 @@
 
 **Lote 05 importado sem artes.** [Fichas](05-lote-05-fichas.md) · [JSON](05-lote-05.json). Com 76 aleatórios, forest tem 12/12 e grassland 7/8, com a última vaga no lote 08. Restam 84 aleatórios.
 
-**Lote 06 em aprovação.** [Fichas](05-lote-06-fichas.md) · [JSON](05-lote-06.json). Se importado, leva coastal a 9/10, fluvial e lacustrine a 7/8 cada. As vagas restantes seguem nos lotes 09 e 08, respectivamente.
+**Lote 06 importado sem artes.** [Fichas](05-lote-06-fichas.md) · [JSON](05-lote-06.json). Com 90 aleatórios, coastal tem 9/10, fluvial e lacustrine têm 7/8 cada. As vagas restantes seguem nos lotes 09 e 08, respectivamente. Restam 70 aleatórios. Próximo lote sob autorização, 07 com sete montanhosos e sete subterrâneos.
 
 | Lote | Escopo proposto | Novas |
 |---|---|---:|
@@ -43,7 +43,7 @@ Ajustar a divisão temática conforme os déficits reais.
 
 ## 05 e 06 · Eventos e especializações econômicas
 
-Seis das 26 entregas foram criadas nos lotes 04 e 05. Reservar as 20 restantes marcadas “criar evento” em [02-materiais.csv](02-materiais.csv) nos lotes 06 a 11. Para a etapa 07, reservar duas missões especiais para as montarias indicadas na [distribuição econômica](02-economia.md).
+Seis das 26 entregas foram criadas nos lotes 04 e 05. Reservar as 20 restantes marcadas “criar evento” em [02-materiais.csv](02-materiais.csv) nos lotes 07 a 11. Para a etapa 07, reservar duas missões especiais para as montarias indicadas na [distribuição econômica](02-economia.md).
 
 Classificados os [144 eventos existentes](eventos.csv) em 18/12/2026. Registrar afinidades e contar cada título uma vez pela região principal. Ajustar os lotes de 14 conforme os déficits, sem criar excedentes para cumprir uma divisão temática. As metas abaixo são de eventos aleatórios distintos, sem contar os combates.
 
