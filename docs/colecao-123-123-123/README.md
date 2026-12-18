@@ -42,3 +42,4 @@ Primeiro testar 160 eventos aleatórios. Se a repetição justificar, passar par
 | 18/12/2026 | 01 e 02 | História aprovada, fontes dos 234 recursos mapeadas e custos calculados | Conferência visual, lote 01 e validação em partida nas etapas posteriores |
 | 18/12/2026 | 03 · lote 01 | 3/3 itens importados em rascunho com artes aprovadas e 6 fontes reservadas | Criar fontes e vincular à dimensão. Validar obtenção em partida após integração |
 | 18/12/2026 | 04 · lote 02 | [8 ferramentas aprovadas](04-lote-02.md) · [JSON](04-lote-02.json) | 8/8 rascunhos importados com artes aprovadas. Pendentes vínculos de coleta, mercados e decks |
+| 18/12/2026 | 04 · lote 03 | [8 consumíveis para aprovação](04-lote-03.md) · [JSON](04-lote-03.json) | Aguardar aprovação das fichas antes das artes. Sem importação |

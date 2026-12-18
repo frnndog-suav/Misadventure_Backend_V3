@@ -50,4 +50,14 @@ Exemplo de risco, Barra de Ouro Sacro tem duas cópias propostas no deck religio
 
 ## Proposta do lote 02 · 18/12/2026
 
-[Mapa de coleta](04-lote-02.md). Oito novos vínculos de mercado e 16 cópias adicionais nos decks levam o planejamento a 635 cópias, incluindo o lote 01. As regiões em recursos.csv indicam distribuição. Para Vasculhar, usar apenas os tipos das fichas. A coluna Coletável por inclui 32 propostas marcadas na revisão, além dos quatro vínculos existentes. Com elas, 12 ferramentas teriam três alvos distintos cada nas 22 zonas com a ação. Nenhuma mudança de ação necessária. Conferir o estoque restante após compras de recompensas na integração.
+[Mapa de coleta](04-lote-02.md). Oito novos vínculos de mercado e 16 cópias adicionais nos decks levam o planejamento a 635 cópias (628 recompensas e sete eventos de renovação). As regiões em recursos.csv indicam distribuição. Para Vasculhar, usar apenas os tipos das fichas. A coluna Coletável por inclui 32 propostas marcadas na revisão, além dos quatro vínculos existentes. Com elas, 12 ferramentas teriam três alvos distintos cada nas 22 zonas com a ação. Nenhuma mudança de ação necessária. Conferir o estoque restante após compras de recompensas na integração.
+
+## Proposta do lote 03 · 18/12/2026
+
+[Oito fichas](04-lote-03.md) após revisão dos 24 consumíveis. Broa e Curativo ficam abaixo e entre Caldo (16 por 6) e Gota (32 por 20), respectivamente. A Rapadura concentra mais Vigor por ação que o Café (15 por 8), com custo maior por ponto. Sabão soma 6 de vida ao efeito do Leite (12), por mais 5. Cera troca a proteção de um impacto da Trança por +4 durante a vez. Pimenta introduz Ataque direto na mesma escala. Testar acúmulo antes de publicar.
+
+Para exploração, Facho facilita a fuga antes do primeiro pagamento e Pétala troca uma das duas compras de Fôlego Engarrafado (15) por 4 de Vigor e desconto de 5. Evitar deslocamentos ainda ausentes da ativação pelo inventário. Nenhuma carta exige uma prova da história.
+
+Oito vínculos propostos, uma unidade por compra. Estoques de Arcana 17→18, Campos 13→15, Porto 16→18, Valoria 22→23 e Vila 14→16. Distribuição por afinidade e acesso. Conferir a diretriz de poções e munição na etapa 09. Nenhuma das oito tem essas etiquetas.
+
+Consumíveis em rewardDecks antes e depois, rural 1→4, forest 4→6, underground 2→4, swamp 3→5, fortified 1→4, urban 2→4, coastal 3→6 e grassland 2→5. São 20 cópias novas, 648 recompensas (oito acima da referência flexível) e sete eventos separados. Na etapa 10, reavaliar sobretudo forest (44) e inhabited (50), preservando os alvos de coleta.

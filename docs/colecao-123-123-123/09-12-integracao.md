@@ -5,7 +5,7 @@
 Usar [zonas.csv](zonas.csv). O retrato inicial tem 40 ações de iniciar evento, 22 de vasculhar, 9 de mentor, 4 cofres, 4 ações de salvar respawn, 5 mercados e 5 ferreiros. Estoques, montarias, encantamentos e os 40 decks de missões estão vazios.
 
 - [ ] Inserir os 60 IDs em ordem nos 19 quadros planejados com `questDeck` e `takeQuest`. A origem é configurada na zona. Cada missão só pode aparecer uma vez no mapa.
-- [ ] Distribuir os 74 vínculos sugeridos entre os 82 itens atuais com preço de estoque, admitindo repetição entre mercados. Conferir preço, quantidade, vitrine e dois estábulos elegíveis, Campos Dourados de Trigo e Vila do Carvalho Dourado (D-142).
+- [ ] Distribuir os 90 vínculos sugeridos entre os 98 itens planejados (incluindo L02 e L03) com preço de estoque, admitindo repetição entre mercados. Conferir preço, quantidade, vitrine e dois estábulos elegíveis, Campos Dourados de Trigo e Vila do Carvalho Dourado (D-142).
 - [ ] Em cada ferreiro, propor cinco encantamentos, um ofensivo, um defensivo, um elemental, um de utilidade e um regional. Conferir IDs, custos obtíveis e compatibilidade dos efeitos. São 25 configurações internas.
 - [ ] Revisar Vasculhar e destinos das etapas. As 91 setas superam o mínimo de 78 para 40 zonas. Testar conectividade real com sementes diferentes.
 

@@ -1,0 +1,361 @@
+{
+  "formatVersion": 1,
+  "mode": "cards",
+  "collectionId": "123-123-123",
+  "cards": [
+    {
+      "type": "item",
+      "slug": "broa-de-quilometro",
+      "artAssetId": null,
+      "name": "Broa de Quilômetro",
+      "flavorText": "Cada fatia devia durar uma légua. O moinho já fica na terceira.",
+      "itemCategory": "consumable",
+      "tags": [
+        "Comida"
+      ],
+      "rarity": "common",
+      "effects": [
+        {
+          "text": "Usar: recupere 9 de vida.",
+          "trigger": null,
+          "cost": [
+            {
+              "kind": "consumeSelf"
+            }
+          ],
+          "activation": [
+            {
+              "kind": "heal",
+              "amount": 9
+            }
+          ],
+          "duration": {
+            "kind": "immediate"
+          },
+          "mark": null
+        }
+      ],
+      "toolKind": null,
+      "scavengeZoneTypes": [],
+      "scavengeTool": null,
+      "completionItem": false,
+      "stockPrice": 4,
+      "stockQuantity": 1,
+      "priceMultiplier": 1,
+      "recipe": null,
+      "boosterCollectionId": null
+    },
+    {
+      "type": "item",
+      "slug": "curativo-de-casca-viva",
+      "artAssetId": null,
+      "name": "Curativo de Casca Viva",
+      "flavorText": "Os guardiões pedem que devolvam a casca assim que ela criar raízes.",
+      "itemCategory": "consumable",
+      "tags": [
+        "Curativo"
+      ],
+      "rarity": "uncommon",
+      "effects": [
+        {
+          "text": "Usar: recupere 24 de vida.",
+          "trigger": null,
+          "cost": [
+            {
+              "kind": "consumeSelf"
+            }
+          ],
+          "activation": [
+            {
+              "kind": "heal",
+              "amount": 24
+            }
+          ],
+          "duration": {
+            "kind": "immediate"
+          },
+          "mark": null
+        }
+      ],
+      "toolKind": null,
+      "scavengeZoneTypes": [],
+      "scavengeTool": null,
+      "completionItem": false,
+      "stockPrice": 12,
+      "stockQuantity": 1,
+      "priceMultiplier": 1,
+      "recipe": null,
+      "boosterCollectionId": null
+    },
+    {
+      "type": "item",
+      "slug": "rapadura-de-escora",
+      "artAssetId": null,
+      "name": "Rapadura de Escora",
+      "flavorText": "Aguenta o peso de uma galeria. Para partir, use os molares.",
+      "itemCategory": "consumable",
+      "tags": [
+        "Comida"
+      ],
+      "rarity": "uncommon",
+      "effects": [
+        {
+          "text": "Usar: recupere 24 de Vigor.",
+          "trigger": null,
+          "cost": [
+            {
+              "kind": "consumeSelf"
+            }
+          ],
+          "activation": [
+            {
+              "kind": "restoreVigor",
+              "amount": 24
+            }
+          ],
+          "duration": {
+            "kind": "immediate"
+          },
+          "mark": null
+        }
+      ],
+      "toolKind": null,
+      "scavengeZoneTypes": [],
+      "scavengeTool": null,
+      "completionItem": false,
+      "stockPrice": 16,
+      "stockQuantity": 1,
+      "priceMultiplier": 1,
+      "recipe": null,
+      "boosterCollectionId": null
+    },
+    {
+      "type": "item",
+      "slug": "sabao-de-mare-negra",
+      "artAssetId": null,
+      "name": "Sabão de Maré Negra",
+      "flavorText": "Tira piche, mau-olhado e, com duas lavagens, o cheiro do brejo.",
+      "itemCategory": "consumable",
+      "tags": [
+        "Sabão"
+      ],
+      "rarity": "uncommon",
+      "effects": [
+        {
+          "text": "Usar: remova todos os seus debuffs e recupere 6 de vida.",
+          "trigger": null,
+          "cost": [
+            {
+              "kind": "consumeSelf"
+            }
+          ],
+          "activation": [
+            {
+              "kind": "removeDebuffs",
+              "target": "self"
+            },
+            {
+              "kind": "heal",
+              "amount": 6
+            }
+          ],
+          "duration": {
+            "kind": "immediate"
+          },
+          "mark": null
+        }
+      ],
+      "toolKind": null,
+      "scavengeZoneTypes": [],
+      "scavengeTool": null,
+      "completionItem": false,
+      "stockPrice": 17,
+      "stockQuantity": 1,
+      "priceMultiplier": 1,
+      "recipe": null,
+      "boosterCollectionId": null
+    },
+    {
+      "type": "item",
+      "slug": "cera-de-portao",
+      "artAssetId": null,
+      "name": "Cera de Portão",
+      "flavorText": "O fiscal garantiu que nada atravessava. Ainda está do lado de fora.",
+      "itemCategory": "consumable",
+      "tags": [
+        "Cera"
+      ],
+      "rarity": "common",
+      "effects": [
+        {
+          "text": "Usar: receba +4 de Defesa até o fim desta vez sua.",
+          "trigger": null,
+          "cost": [
+            {
+              "kind": "consumeSelf"
+            }
+          ],
+          "activation": [
+            {
+              "kind": "modifierFlat",
+              "changes": [
+                {
+                  "modifier": "defense",
+                  "amount": 4
+                }
+              ]
+            }
+          ],
+          "duration": {
+            "kind": "untilEndOfTurn"
+          },
+          "mark": "buff"
+        }
+      ],
+      "toolKind": null,
+      "scavengeZoneTypes": [],
+      "scavengeTool": null,
+      "completionItem": false,
+      "stockPrice": 10,
+      "stockQuantity": 1,
+      "priceMultiplier": 1,
+      "recipe": null,
+      "boosterCollectionId": null
+    },
+    {
+      "type": "item",
+      "slug": "pimenta-de-estopim",
+      "artAssetId": null,
+      "name": "Pimenta de Estopim",
+      "flavorText": "O primeiro espirro abriu a praça. O segundo interditou a rua de trás.",
+      "itemCategory": "consumable",
+      "tags": [
+        "Tempero"
+      ],
+      "rarity": "uncommon",
+      "effects": [
+        {
+          "text": "Usar: receba +4 de Ataque até o fim desta vez sua.",
+          "trigger": null,
+          "cost": [
+            {
+              "kind": "consumeSelf"
+            }
+          ],
+          "activation": [
+            {
+              "kind": "modifierFlat",
+              "changes": [
+                {
+                  "modifier": "attack",
+                  "amount": 4
+                }
+              ]
+            }
+          ],
+          "duration": {
+            "kind": "untilEndOfTurn"
+          },
+          "mark": "buff"
+        }
+      ],
+      "toolKind": null,
+      "scavengeZoneTypes": [],
+      "scavengeTool": null,
+      "completionItem": false,
+      "stockPrice": 11,
+      "stockQuantity": 1,
+      "priceMultiplier": 1,
+      "recipe": null,
+      "boosterCollectionId": null
+    },
+    {
+      "type": "item",
+      "slug": "facho-de-cerracao",
+      "artAssetId": null,
+      "name": "Facho de Cerração",
+      "flavorText": "Os vigias acendem a ponta verde para entrar no porto. A laranja é para sair depressa.",
+      "itemCategory": "consumable",
+      "tags": [
+        "Sinalizador"
+      ],
+      "rarity": "common",
+      "effects": [
+        {
+          "text": "Usar: reduza em 2 o valor necessário para fugir deste evento aleatório até o fim dele.",
+          "trigger": null,
+          "cost": [
+            {
+              "kind": "consumeSelf"
+            }
+          ],
+          "activation": [
+            {
+              "kind": "fleeTargetModifier",
+              "amount": -2
+            }
+          ],
+          "duration": {
+            "kind": "untilEventEnd"
+          },
+          "mark": "buff"
+        }
+      ],
+      "toolKind": null,
+      "scavengeZoneTypes": [],
+      "scavengeTool": null,
+      "completionItem": false,
+      "stockPrice": 9,
+      "stockQuantity": 1,
+      "priceMultiplier": 1,
+      "recipe": null,
+      "boosterCollectionId": null
+    },
+    {
+      "type": "item",
+      "slug": "petala-de-rumo",
+      "artAssetId": null,
+      "name": "Pétala de Rumo",
+      "flavorText": "A flor se vira para a estrada que ainda vai existir amanhã.",
+      "itemCategory": "consumable",
+      "tags": [
+        "Erva"
+      ],
+      "rarity": "common",
+      "effects": [
+        {
+          "text": "Usar: compre 1 carta do seu deck de atributos para a mão e recupere 4 de Vigor.",
+          "trigger": null,
+          "cost": [
+            {
+              "kind": "consumeSelf"
+            }
+          ],
+          "activation": [
+            {
+              "kind": "drawCards",
+              "count": 1
+            },
+            {
+              "kind": "restoreVigor",
+              "amount": 4
+            }
+          ],
+          "duration": {
+            "kind": "immediate"
+          },
+          "mark": null
+        }
+      ],
+      "toolKind": null,
+      "scavengeZoneTypes": [],
+      "scavengeTool": null,
+      "completionItem": false,
+      "stockPrice": 10,
+      "stockQuantity": 1,
+      "priceMultiplier": 1,
+      "recipe": null,
+      "boosterCollectionId": null
+    }
+  ]
+}
