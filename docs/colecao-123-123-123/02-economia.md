@@ -89,3 +89,7 @@ Consumíveis em rewardDecks antes e depois, rural 1→4, forest 4→6, undergrou
 ## Lote 10 · 18/12/2026
 
 [14 rascunhos sem arte](05-lote-10-fichas.md). Barra de Ouro Sacro ×2, Lágrima Solar ×1 e Rubi Solar ×1 em religious. Em industrial, Favor Devolver a Embalagem concede Caixa de Papelão Astral ×1 e Fita Adesiva Mágica ×1 no mesmo sucesso. As outras duas fontes concedem Coração de Golem ×1 e Fio de Éter ×2. Completas as 26 entregas em 25 eventos dos lotes 04 a 10. O Último Dente oferece o Selo Real Amassado em fortified. Uma cópia por nova fonte leva a proposta a 41 cópias de eventos e 648 de recompensas. Vincular na etapa 10.
+
+## Lote 11 · 18/12/2026
+
+[14 rascunhos sem arte](05-lote-11-fichas.md). O Guarda de Cal, Quilômetro de Comer e Lágrimas de Dobradiça entregam respectivamente Soldo do Guarda Ausente, Biscoito de Farofa Compactada e Cera de Portão. Uma cópia por fonte eleva a proposta a 44 cópias de eventos e 648 de recompensas. As buscas de Detector de Troco Real e Giz de Saída dependem do estoque. Vincular na etapa 10.

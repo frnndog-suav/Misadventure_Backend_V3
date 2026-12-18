@@ -9,7 +9,7 @@ ID;Nome;Categoria;Raridade;Preço estoque;Ferramenta;Coletável por;Equipamentos
 123-123-123.barra-de-aco;Barra de Aço;material;uncommon;12;;;Alabarda da Guarda Real ×2|Armadura de Placas do Inquisidor ×2|Bacinete de Aço Temperado ×1|Cimitarra das Dunas Cortantes ×1|Couraça de Escamas de Dragão ×1|Escudo-Torre da Muralha ×2|Marreta de Guerra da Forja ×2|Marreta do Ponto Final ×2|Montante do Matador de Titãs ×3|Régua de Corte do Mestre ×1|Sabatons do Colosso de Ferro ×2;Arsenal da Muralha Esquecida;;;fortified|volcanic;Valoria, a Capital Real;;proposta
 123-123-123.barra-de-ouro-sacro;Barra de Ouro Sacro;material;epic;;;;Badalo do Meio-Dia ×1|Broquel do Sol Cativo ×1|Lâmina Solar do Juízo ×2;O Peso da Devoção;;;religious;;;proposta
 123-123-123.bilhete-de-volta-da-duna;Bilhete de Volta da Duna;consumable;rare;24;;;;;;;desert;;;proposta
-123-123-123.biscoito-de-farofa-compactada;Biscoito de Farofa Compactada;consumable;common;7;;;;;;;inhabited|coastal;Campos Dourados de Trigo;;proposta
+123-123-123.biscoito-de-farofa-compactada;Biscoito de Farofa Compactada;consumable;common;7;;;;Quilômetro de Comer;;;inhabited|coastal;Campos Dourados de Trigo;;proposta
 123-123-123.bloco-de-basalto;Bloco de Basalto;material;rare;;;;Baluarte Dracônico de Basalto ×2;Dois Calços a Menos;;;volcanic;;;proposta
 123-123-123.borracha-verde;Borracha Verde;material;common;4;;;Carimbo de Indeferir Milagres ×1|Galochas de Sapo Coaxante ×1;Santuário do Sapo Coaxante;;;industrial|volcanic;Porto de Maré-Alta;;proposta
 123-123-123.cabo-de-vassoura;Cabo de Vassoura;material;common;4;;;Desentupidor de Pia Sagrado ×1;Altar do Desentupidor Sagrado;A Relíquia do Desentupidor;;urban|religious;Valoria, a Capital Real;;proposta
@@ -112,7 +112,7 @@ ID;Nome;Categoria;Raridade;Preço estoque;Ferramenta;Coletável por;Equipamentos
 123-123-123.seiva-toxica;Seiva Tóxica;material;uncommon;12;;;Cajado Retorcido de Raiz-Morta ×1|Cota de Sangria Verde ×1;Extração de Seiva Venenosa;O Canto da Bruxa do Mangue;;swamp|lacustrine;Campos Dourados de Trigo;;proposta
 123-123-123.semente-de-segunda-folha;Semente de Segunda Folha;consumable;uncommon;12;;pinca;;;;;forest|mountainous;;Vasculhar com pinca;proposta
 123-123-123.semente-estelar;Semente Estelar;material;epic;;;;Cetro Primordial da Árvore-Mundo ×1;A Flor que Pisca;;;grassland;;;proposta
-123-123-123.soldo-do-guarda-ausente;Soldo do Guarda Ausente;relic;uncommon;;;;;;;;urban|religious;;;proposta
+123-123-123.soldo-do-guarda-ausente;Soldo do Guarda Ausente;relic;uncommon;;;;;O Guarda de Cal;;;urban|religious;;;proposta
 123-123-123.sucata-plastica;Sucata Plástica;material;common;4;;peneira;Cone de Sinalização do Paladino ×1|Viseira da Via Interditada ×1;Boia de Flamingo à Deriva;;;lacustrine|fluvial;Valoria, a Capital Real;;proposta de coleta L02
 123-123-123.tabua-de-carvalho;Tábua de Carvalho;material;common;4;;;Broquel de Carvalho Reforçado ×1|Pavês da Ponte Suspensa ×1;;;sem fonte fixa;forest|mountainous;Vila do Carvalho Dourado;;proposta
 123-123-123.tabua-de-pinho;Tábua de Pinho;material;common;4;;serrote;Escudo Redondo de Pinho e Ferro ×1;;;sem fonte fixa;forest|mountainous;Vila do Carvalho Dourado;;proposta de coleta L02
@@ -248,7 +248,7 @@ ID;Nome;Categoria;Raridade;Preço estoque;Ferramenta;Coletável por;Equipamentos
 123-123-123.curativo-de-casca-viva;Curativo de Casca Viva;consumable;uncommon;12;;;;;;;forest;Vila do Carvalho Dourado;;arte aprovada, distribuição proposta L03
 123-123-123.rapadura-de-escora;Rapadura de Escora;consumable;uncommon;16;;;;;;;underground;Valoria, a Capital Real;;arte aprovada, distribuição proposta L03
 123-123-123.sabao-de-mare-negra;Sabão de Maré Negra;consumable;uncommon;17;;;;;;;swamp;Arcana, a Torre dos Magos;;arte aprovada, distribuição proposta L03
-123-123-123.cera-de-portao;Cera de Portão;consumable;common;10;;;;;;;fortified;Vila do Carvalho Dourado;;arte aprovada, distribuição proposta L03
+123-123-123.cera-de-portao;Cera de Portão;consumable;common;10;;;;Lágrimas de Dobradiça;;;fortified;Vila do Carvalho Dourado;;arte aprovada, distribuição proposta L03
 123-123-123.pimenta-de-estopim;Pimenta de Estopim;consumable;uncommon;11;;;;;;;urban;Campos Dourados de Trigo;;arte aprovada, distribuição proposta L03
 123-123-123.facho-de-cerracao;Facho de Cerração;consumable;common;9;;;;;;;coastal;Porto de Maré-Alta;;arte aprovada, distribuição proposta L03
 123-123-123.petala-de-rumo;Pétala de Rumo;consumable;common;10;;;;;;;grassland;Porto de Maré-Alta;;arte aprovada, distribuição proposta L03

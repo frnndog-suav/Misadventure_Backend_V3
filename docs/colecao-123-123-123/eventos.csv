@@ -241,3 +241,17 @@ ID;Título;Tipo;Inimigos;Passos positivos ou slugs;Tipo de zona planejado;Dificu
 123-123-123.favor-devolver-a-embalagem;Favor Devolver a Embalagem;randomEvent;;caixa-de-papelao-astral|fita-adesiva-magica;industrial;;;;;L10 | sem arte | deck pendente
 123-123-123.batida-fora-do-ponto;Batida Fora do Ponto;randomEvent;;coracao-de-golem;industrial;;;;;L10 | sem arte | deck pendente
 123-123-123.ponto-atras;Ponto Atrás;randomEvent;;fio-de-eter;industrial;;;;;L10 | sem arte | deck pendente
+123-123-123.a-fila-de-aluguel;A Fila de Aluguel;randomEvent;;effect;urban;;;;;L11 | sem arte | deck pendente
+123-123-123.o-guarda-de-cal;O Guarda de Cal;randomEvent;;soldo-do-guarda-ausente;urban;;;;;L11 | sem arte | deck pendente
+123-123-123.a-virgula-fugitiva;A Vírgula Fugitiva;randomEvent;;drawRewards;urban;;;;;L11 | sem arte | deck pendente
+123-123-123.moedas-de-dois-fundos;Moedas de Dois Fundos;randomEvent;;searchReward;urban;;;;;L11 | sem arte | deck pendente
+123-123-123.a-rua-vai-zarpar;A Rua Vai Zarpar;randomEvent;;drawRewards;urban;;;;;L11 | sem arte | deck pendente
+123-123-123.quilometro-de-comer;Quilômetro de Comer;randomEvent;;biscoito-de-farofa-compactada;inhabited;;;;;L11 | sem arte | deck pendente
+123-123-123.correio-de-varal;Correio de Varal;randomEvent;;drawRewards;inhabited;;;;;L11 | sem arte | deck pendente
+123-123-123.o-banco-dos-reus;O Banco dos Réus;randomEvent;;effect;inhabited;;;;;L11 | sem arte | deck pendente
+123-123-123.uma-carroca-de-cada-vez;Uma Carroça de Cada Vez;randomEvent;;drawRewards;mountainous;;;;;L11 | sem arte | deck pendente
+123-123-123.a-saida-de-bolso;A Saída de Bolso;randomEvent;;searchReward;underground;;;;;L11 | sem arte | deck pendente
+123-123-123.o-turno-que-falta;O Turno que Falta;randomEvent;;effect;underground;;;;;L11 | sem arte | deck pendente
+123-123-123.a-torre-de-mao-em-mao;A Torre de Mão em Mão;randomEvent;;drawRewards;fortified;;;;;L11 | sem arte | deck pendente
+123-123-123.lagrimas-de-dobradica;Lágrimas de Dobradiça;randomEvent;;cera-de-portao;fortified;;;;;L11 | sem arte | deck pendente
+123-123-123.um-minuto-de-silencio;Um Minuto de Silêncio;randomEvent;;effect;religious;;;;;L11 | sem arte | deck pendente

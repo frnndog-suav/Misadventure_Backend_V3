@@ -1,8 +1,8 @@
 # O Reino em Obras · Lote 11
 
-[Planejamento](05-lote-04.md) · [JSON proposto](05-lote-11.json) · 18/12/2026
+[Planejamento](05-lote-04.md) · [JSON aprovado](05-lote-11.json) · 18/12/2026
 
-14 eventos para aprovação. As âncoras inspiram o deck regional inteiro. Pistas opcionais, sem entregas obrigatórias. As buscas em 4 e 10 dependem do deck. Os prompts são apenas sugestões para o autor.
+14 eventos aprovados e importados como rascunhos sem artes. As âncoras inspiram o deck regional inteiro. Pistas opcionais, sem entregas obrigatórias. As buscas em 4 e 10 dependem do deck. Os prompts são apenas sugestões para o autor.
 
 ---
 

@@ -89,6 +89,7 @@ forest;rewardDecks;123-123-123.foice-do-trigo-dormente;1;Alternativa;proposta
 forest;rewardDecks;123-123-123.lanca-de-freixo-de-milicia;3;Principal;proposta
 forest;rewardDecks;123-123-123.perneiras-das-sombras-silenciosas;1;Principal;proposta
 fortified;eventDecks;123-123-123.o-ultimo-dente;1;Selo Real Amassado;proposta
+fortified;eventDecks;123-123-123.lagrimas-de-dobradica;1;Renovar Cera de Portão;proposta
 fortified;rewardDecks;123-123-123.barra-de-aco;3;Principal;proposta
 fortified;rewardDecks;123-123-123.chapa-esmaltada;2;Principal;proposta
 fortified;rewardDecks;123-123-123.lingote-de-bronze;3;Principal;proposta
@@ -164,7 +165,7 @@ industrial;rewardDecks;123-123-123.porta-de-geladeira-blindada;1;Principal;propo
 industrial;rewardDecks;123-123-123.regua-de-corte-do-mestre;1;Principal;proposta
 industrial;rewardDecks;123-123-123.sabatons-do-colosso-de-ferro;1;Principal;proposta
 industrial;rewardDecks;123-123-123.teclado-mecanico-barulhento-do-bardo;1;Principal;proposta
-inhabited;eventDecks;;;Completar na etapa 10;pendente
+inhabited;eventDecks;123-123-123.quilometro-de-comer;1;Renovar Biscoito de Farofa Compactada;proposta
 inhabited;rewardDecks;123-123-123.biscoito-de-farofa-compactada;3;Principal;proposta
 inhabited;rewardDecks;123-123-123.caldo-de-casca-dourada;3;Principal;proposta
 inhabited;rewardDecks;123-123-123.couro-curtido;3;Principal;proposta
@@ -342,6 +343,7 @@ underground;rewardDecks;123-123-123.tiara-de-cristal-arcano;1;Principal;proposta
 underground;rewardDecks;123-123-123.vestes-do-eremita-da-montanha;1;Alternativa;proposta
 urban;eventDecks;123-123-123.a-manga-interditada;1;Renovar Abotoadura de Safira;proposta
 urban;eventDecks;123-123-123.achados-da-bigorna;1;Renovar Fecho de Ouro;proposta
+urban;eventDecks;123-123-123.o-guarda-de-cal;1;Renovar Soldo do Guarda Ausente;proposta
 urban;rewardDecks;123-123-123.abotoadura-de-safira;1;Principal;proposta
 urban;rewardDecks;123-123-123.cabo-de-vassoura;3;Principal;proposta
 urban;rewardDecks;123-123-123.fecho-de-ouro;1;Principal;proposta

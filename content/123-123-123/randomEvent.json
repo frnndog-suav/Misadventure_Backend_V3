@@ -592,6 +592,68 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.a-fila-de-aluguel",
+    "title": "A Fila de Aluguel",
+    "flavorText": "O fiscal paga por cabeça para guardar a vez da última caravana. Convença os dois homens debaixo da mesma capa a aceitar uma diária só.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Destreza + 1 Carisma.",
+        "kind": "attributes",
+        "specific": {
+          "dexterity": 1,
+          "charisma": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Ganhe 5 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Ganhe 5 de ouro.",
+            "activation": [
+              {
+                "kind": "gainGold",
+                "amount": 5
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 3 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 3 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 3
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.a-flor-que-pisca",
     "title": "A Flor que Pisca",
     "flavorText": "Os coletores cercam uma flor que apaga toda vez que alguém se aproxima. É no breve escuro que ela solta a semente.",
@@ -1319,6 +1381,106 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.a-rua-vai-zarpar",
+    "title": "A Rua Vai Zarpar",
+    "flavorText": "O golem calçou o cais por cima de três barcaças e a maré está subindo. Solte as amarras antes que a rua leve os armazéns junto.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Força + 1 Resistência + 1 qualquer.",
+        "kind": "attributes",
+        "specific": {
+          "strength": 1,
+          "endurance": 1
+        },
+        "any": 1
+      }
+    ],
+    "goodOutcome": {
+      "text": "Compre 2 recompensas da zona.",
+      "steps": [
+        {
+          "type": "drawRewards",
+          "count": 2
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 6 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 6 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 6
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 12,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.a-saida-de-bolso",
+    "title": "A Saída de Bolso",
+    "flavorText": "Os mineiros desenharam centenas de setas num geodo para fugir da escavação. Ache a única que deixa pó no dedo e siga o risco até a bolsa do guia.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Destreza + 1 Sabedoria.",
+        "kind": "attributes",
+        "specific": {
+          "dexterity": 1,
+          "wisdom": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Procure Giz de Saída no deck de recompensas da zona. Receba 1 cópia se encontrar. Embaralhe o deck mesmo se a busca falhar.",
+      "steps": [
+        {
+          "type": "searchReward",
+          "cardId": "123-123-123.giz-de-saida"
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 3 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 3 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 3
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.a-sesta-do-agrimensor",
     "title": "A Sesta do Agrimensor",
     "flavorText": "Um agrimensor adormeceu na rede armada entre duas mudas. Os guardiões já trouxeram uma escada para buscar o homem e oferecem a rede para descanso de quem o trouxer de volta.",
@@ -1480,6 +1642,56 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.a-torre-de-mao-em-mao",
+    "title": "A Torre de Mão em Mão",
+    "flavorText": "A torre tombada só para de rolar quando os soldados enfiam os escudos por baixo dela. Segure a fileira enquanto o último pelotão sai pela janela.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Força + 1 Resistência + 1 qualquer.",
+        "kind": "attributes",
+        "specific": {
+          "strength": 1,
+          "endurance": 1
+        },
+        "any": 1
+      }
+    ],
+    "goodOutcome": {
+      "text": "Compre 2 recompensas da zona.",
+      "steps": [
+        {
+          "type": "drawRewards",
+          "count": 2
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 7 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 7 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 7
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
+    "noEscape": true,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.a-ultima-estaca",
     "title": "A Última Estaca",
     "flavorText": "Falta arrancar uma estaca para devolver o rio ao leito antigo. O golem já levantou o malho para cravá-la de novo. Os barqueiros largam os remos e puxam com você.",
@@ -1589,6 +1801,56 @@
       ]
     },
     "escapeThreshold": 9,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.a-virgula-fugitiva",
+    "title": "A Vírgula Fugitiva",
+    "flavorText": "Uma vírgula pula de linha em linha na cópia da ordem de demolição. Prenda a danada entre duas runas antes que os magos mandem eliminar todos os fiscais.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Espírito + 1 Sanidade.",
+        "kind": "attributes",
+        "specific": {
+          "spirit": 1,
+          "sanity": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Compre 1 recompensa da zona.",
+      "steps": [
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 4 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 4 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
     "noEscape": false,
     "status": "draft"
   },
@@ -3309,6 +3571,56 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.correio-de-varal",
+    "title": "Correio de Varal",
+    "flavorText": "A enchente isolou as palafitas e uma família ainda dorme. Ajude os pescadores a mandar uma panela batendo de janela em janela pelo varal.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Carisma + 1 Força.",
+        "kind": "attributes",
+        "specific": {
+          "charisma": 1,
+          "strength": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Compre 1 recompensa da zona.",
+      "steps": [
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 3 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 3 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 3
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 9,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.corrente-de-ar-gelido",
     "title": "Corrente de Ar Gélido",
     "flavorText": "Um sopro congelante sobe de uma fenda sem fundo, cobrindo o chão de geada azul.",
@@ -4489,6 +4801,57 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.lagrimas-de-dobradica",
+    "title": "Lágrimas de Dobradiça",
+    "flavorText": "Cada vez que o portão se abre para uma carroça, escorre um fio de cera quente. Apare as gotas na lata do fiscal sem deixar a tampa presa nos dentes da grade.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Força + 1 Destreza.",
+        "kind": "attributes",
+        "specific": {
+          "strength": 1,
+          "dexterity": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Cera de Portão.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.cera-de-portao",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 5 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 5 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 5
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 11,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.leilao-da-caixa-misteriosa",
     "artAssetId": "363b9d11b0dee69f1fc11bbe1945d552b393c91d81c0f358e41e2db81b637ac6.jpg",
     "title": "Leilão da Caixa Misteriosa",
@@ -4824,6 +5187,56 @@
       ]
     },
     "escapeThreshold": 11,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.moedas-de-dois-fundos",
+    "title": "Moedas de Dois Fundos",
+    "flavorText": "Os fundidores recolhem o troco da obra com uma pá. Separe as moedas de verdade dos rebites que levam a cara do rei dos dois lados.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Inteligência + 1 Sabedoria.",
+        "kind": "attributes",
+        "specific": {
+          "intelligence": 1,
+          "wisdom": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Procure Detector de Troco Real no deck de recompensas da zona. Receba 1 cópia se encontrar. Embaralhe o deck mesmo se a busca falhar.",
+      "steps": [
+        {
+          "type": "searchReward",
+          "cardId": "123-123-123.detector-de-troco-real"
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 3 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 3 de ouro.",
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 3
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 9,
     "noEscape": false,
     "status": "draft"
   },
@@ -5201,6 +5614,68 @@
       ]
     },
     "escapeThreshold": 10,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.o-banco-dos-reus",
+    "title": "O Banco dos Réus",
+    "flavorText": "Os guardiões trouxeram um banco de praça para depor em defesa do carvalho marcado. Arranque dele um rangido que a assembleia aceite como testemunho.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Espírito + 1 Carisma.",
+        "kind": "attributes",
+        "specific": {
+          "spirit": 1,
+          "charisma": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Restaure 4 de Vigor.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Restaure 4 de Vigor.",
+            "activation": [
+              {
+                "kind": "restoreVigor",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 4 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 4 de ouro.",
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
     "noEscape": false,
     "status": "draft"
   },
@@ -5741,6 +6216,57 @@
               {
                 "kind": "loseLife",
                 "amount": 3
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.o-guarda-de-cal",
+    "title": "O Guarda de Cal",
+    "flavorText": "A chuva lava a guarita e revela um guarda pintado na parede. Confira a folha de pagamento antes que alguém venha buscar o soldo dele.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Destreza + 1 Inteligência.",
+        "kind": "attributes",
+        "specific": {
+          "dexterity": 1,
+          "intelligence": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Soldo do Guarda Ausente.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.soldo-do-guarda-ausente",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 4 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 4 de ouro.",
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 4
               }
             ],
             "duration": {
@@ -6637,6 +7163,67 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.o-turno-que-falta",
+    "title": "O Turno que Falta",
+    "flavorText": "Os mineiros gritam seus nomes no abismo e o eco responde com um nome a mais. Espere o fim da chamada para ouvir onde ficou a turma da ponte.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Sorte + 1 qualquer.",
+        "kind": "attributes",
+        "specific": {
+          "luck": 1
+        },
+        "any": 1
+      }
+    ],
+    "goodOutcome": {
+      "text": "Compre 2 cartas do deck de atributos.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Compre 2 cartas do deck de atributos.",
+            "activation": [
+              {
+                "kind": "drawCards",
+                "count": 2
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 5 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 5 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 5
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 11,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.o-ultimo-contrapeso",
     "title": "O Último Contrapeso",
     "flavorText": "Só resta uma barra de mithril na gaiola que sustenta o elevador. Para tirá-la, os mineiros precisam calçar a roda enquanto a cabine passa.",
@@ -7280,6 +7867,56 @@
       ]
     },
     "escapeThreshold": 11,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.quilometro-de-comer",
+    "title": "Quilômetro de Comer",
+    "flavorText": "Um batedor marcou o desvio com migalhas e agora os pardais sabem o caminho. Refaça a trilha com pedras e guarde a última ração inteira.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Sorte + 1 qualquer.",
+        "kind": "attributes",
+        "specific": {
+          "luck": 1
+        },
+        "any": 1
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Biscoito de Farofa Compactada.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.biscoito-de-farofa-compactada",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 2 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 2 de ouro.",
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 2
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 8,
     "noEscape": false,
     "status": "draft"
   },
@@ -8017,6 +8654,119 @@
       ]
     },
     "escapeThreshold": 8,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.um-minuto-de-silencio",
+    "title": "Um Minuto de Silêncio",
+    "flavorText": "Cada devoto tem um minuto para contar o que perdeu na obra. Cubra com as mãos a chama da última testemunha até que ela consiga começar.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Espírito + 1 Carisma.",
+        "kind": "attributes",
+        "specific": {
+          "spirit": 1,
+          "charisma": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Remova seus debuffs.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Remova seus debuffs.",
+            "activation": [
+              {
+                "kind": "removeDebuffs",
+                "target": "self"
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 3 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 3 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 3
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 9,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.uma-carroca-de-cada-vez",
+    "title": "Uma Carroça de Cada Vez",
+    "flavorText": "Na neblina, duas parelhas entram no arco por lados opostos. Faça uma delas recuar antes que a roda de fora perca o chão.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Força + 1 Sanidade + 1 Resistência.",
+        "kind": "attributes",
+        "specific": {
+          "strength": 1,
+          "sanity": 1,
+          "endurance": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Compre 2 recompensas da zona.",
+      "steps": [
+        {
+          "type": "drawRewards",
+          "count": 2
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 7 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 7 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 7
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 14,
     "noEscape": false,
     "status": "draft"
   },

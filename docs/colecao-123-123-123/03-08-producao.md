@@ -16,7 +16,7 @@
 
 **Lote 10 importado sem artes.** [Fichas](05-lote-10-fichas.md) · [JSON](05-lote-10.json). Cinco fortificados, seis religiosos e três industriais. Fortified 8/10, religious 9/10 e industrial 6/6. Total de 146 aleatórios. Restam 14 no lote 11.
 
-**Lote 11 em revisão.** [Fichas](05-lote-11-fichas.md) · [JSON](05-lote-11.json). Cinco urbanos, três habitados, um montanhoso, dois subterrâneos, dois fortificados e um religioso. Após aprovação e importação, previsão de 160 aleatórios. Sem entregas obrigatórias.
+**Lote 11 importado sem artes.** [Fichas](05-lote-11-fichas.md) · [JSON](05-lote-11.json). Cinco urbanos, três habitados, um montanhoso, dois subterrâneos, dois fortificados e um religioso. Etapa 05 concluída com 160 aleatórios nas 16 regiões. Sem entregas obrigatórias.
 
 | Lote | Escopo proposto | Novas |
 |---|---|---:|
