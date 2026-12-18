@@ -1,0 +1,374 @@
+{
+  "formatVersion": 1,
+  "mode": "cards",
+  "collectionId": "123-123-123",
+  "cards": [
+    {
+      "type": "zoneQuest",
+      "slug": "o-primeiro-erro",
+      "title": "O Primeiro Erro",
+      "summary": "A primeira torre que o golem derrubou guarda a prova de que a ordem foi mal escrita.",
+      "stages": [
+        {
+          "type": "randomEvent",
+          "text": "Suba A Escada de Cerco Interno da torre tombada.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "fortified"
+          },
+          "eventCardId": "123-123-123.a-escada-de-cerco-interno"
+        },
+        {
+          "type": "randomEvent",
+          "text": "Vasculhe o Arsenal da Muralha Esquecida atrás do registro da obra.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "fortified"
+          },
+          "eventCardId": "123-123-123.arsenal-da-muralha-esquecida"
+        },
+        {
+          "type": "interaction",
+          "text": "Mostre o primeiro erro aos soldados do Castelo das Torres Quebradas.",
+          "location": {
+            "type": "zoneTitle",
+            "title": "Castelo das Torres Quebradas"
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.lingote-de-bronze",
+          "copies": 2
+        },
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "type": "zoneQuest",
+      "slug": "torre-de-revezamento",
+      "title": "Torre de Revezamento",
+      "summary": "Os soldados se revezam para segurar o que restou das torres. Falta gente para o último turno.",
+      "stages": [
+        {
+          "type": "randomEvent",
+          "text": "Assuma um posto no Revezamento de Muralha.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "fortified"
+          },
+          "eventCardId": "123-123-123.revezamento-de-muralha"
+        },
+        {
+          "type": "objectives",
+          "text": "Vença dois combates nas muralhas durante o turno.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "fortified"
+          },
+          "randomEventSuccesses": 0,
+          "combatVictories": 2
+        },
+        {
+          "type": "interaction",
+          "text": "Passe o posto aos soldados do Castelo das Torres Quebradas.",
+          "location": {
+            "type": "zoneTitle",
+            "title": "Castelo das Torres Quebradas"
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.barra-de-aco",
+          "copies": 1
+        },
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.prego-de-ferro",
+          "copies": 2
+        },
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "type": "zoneQuest",
+      "slug": "aves-de-plantao",
+      "title": "Aves de Plantão",
+      "summary": "A catapulta de aves da Fortaleza dispara sozinha toda vez que alguém espirra.",
+      "stages": [
+        {
+          "type": "randomEvent",
+          "text": "Desarme a Catapulta de Aves Improvisada.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "fortified"
+          },
+          "eventCardId": "123-123-123.catapulta-de-aves-improvisada"
+        },
+        {
+          "type": "interaction",
+          "text": "Entregue as aves ao portão da Fortaleza da Muralha de Ferro.",
+          "location": {
+            "type": "zoneTitle",
+            "title": "Fortaleza da Muralha de Ferro"
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.chapa-esmaltada",
+          "copies": 1
+        },
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "type": "zoneQuest",
+      "slug": "a-ponte-levadica-cobra-pedagio",
+      "title": "A Ponte Levadiça Cobra Pedágio",
+      "summary": "A ponte da Fortaleza só baixa com gorjeta. Os fiscais querem saber quem embolsa.",
+      "stages": [
+        {
+          "type": "randomEvent",
+          "text": "Atravesse A Ponte de Gorjeta.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "fortified"
+          },
+          "eventCardId": "123-123-123.a-ponte-de-gorjeta"
+        },
+        {
+          "type": "randomEvent",
+          "text": "Siga a moeda pela Torre de Mão em Mão.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "fortified"
+          },
+          "eventCardId": "123-123-123.a-torre-de-mao-em-mao"
+        },
+        {
+          "type": "interaction",
+          "text": "Relate o esquema aos Fiscais de Valoria.",
+          "location": {
+            "type": "zoneTitle",
+            "title": "Valoria, a Capital Real"
+          }
+        },
+        {
+          "type": "interaction",
+          "text": "Feche o caixa da ponte na Fortaleza da Muralha de Ferro.",
+          "location": {
+            "type": "zoneTitle",
+            "title": "Fortaleza da Muralha de Ferro"
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.lingote-de-ferro",
+          "copies": 2
+        },
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "type": "zoneQuest",
+      "slug": "testemunhos-ao-luar",
+      "title": "Testemunhos ao Luar",
+      "summary": "Os devotos do Santuário guardam testemunhos de quem viu o golem passar.",
+      "stages": [
+        {
+          "type": "randomEvent",
+          "text": "Ouça o Confessionário das Máscaras Frias.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "religious"
+          },
+          "eventCardId": "123-123-123.confessionario-das-mascaras-frias"
+        },
+        {
+          "type": "randomEvent",
+          "text": "Respeite Um Minuto de Silêncio pelos que perderam a casa.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "religious"
+          },
+          "eventCardId": "123-123-123.um-minuto-de-silencio"
+        },
+        {
+          "type": "interaction",
+          "text": "Guarde os testemunhos no altar do Santuário da Lua Silenciosa.",
+          "location": {
+            "type": "zoneTitle",
+            "title": "Santuário da Lua Silenciosa"
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.po-arcano",
+          "copies": 2
+        },
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "type": "zoneQuest",
+      "slug": "o-campanario-sem-sino",
+      "title": "O Campanário sem Sino",
+      "summary": "Algo vive na sombra do campanário e espanta os devotos.",
+      "stages": [
+        {
+          "type": "randomEvent",
+          "text": "Investigue A Sombra do Campanário.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "religious"
+          },
+          "eventCardId": "123-123-123.a-sombra-do-campanario"
+        },
+        {
+          "type": "objectives",
+          "text": "Vença um combate em zona religiosa.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "religious"
+          },
+          "randomEventSuccesses": 0,
+          "combatVictories": 1
+        },
+        {
+          "type": "objectives",
+          "text": "Resolva um evento religioso para reconsagrar o lugar.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "religious"
+          },
+          "randomEventSuccesses": 1,
+          "combatVictories": 0
+        },
+        {
+          "type": "interaction",
+          "text": "Devolva a paz ao Santuário da Lua Silenciosa.",
+          "location": {
+            "type": "zoneTitle",
+            "title": "Santuário da Lua Silenciosa"
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.rubi-solar",
+          "copies": 1
+        },
+        {
+          "type": "drawRewards",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "type": "zoneQuest",
+      "slug": "o-coro-da-obra",
+      "title": "O Coro da Obra",
+      "summary": "Os operários ensaiam o hino do Templo com marretas. O sacerdote quer o silêncio de volta.",
+      "stages": [
+        {
+          "type": "randomEvent",
+          "text": "Reja O Coro de Marretas.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "religious"
+          },
+          "eventCardId": "123-123-123.o-coro-de-marretas"
+        },
+        {
+          "type": "interaction",
+          "text": "Apresente o coro afinado ao Templo do Sol Dourado.",
+          "location": {
+            "type": "zoneTitle",
+            "title": "Templo do Sol Dourado"
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.lagrima-solar",
+          "copies": 1
+        },
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "type": "zoneQuest",
+      "slug": "a-procissao-desviada",
+      "title": "A Procissão Desviada",
+      "summary": "O desvio da obra mandou a procissão do Sol para dentro do canteiro.",
+      "stages": [
+        {
+          "type": "randomEvent",
+          "text": "Guie A Procissão do Desvio de volta à rota.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "religious"
+          },
+          "eventCardId": "123-123-123.a-procissao-do-desvio"
+        },
+        {
+          "type": "randomEvent",
+          "text": "Reconheça o Relicário do Sol Poente perdido no caminho.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "religious"
+          },
+          "eventCardId": "123-123-123.relicario-do-sol-poente"
+        },
+        {
+          "type": "interaction",
+          "text": "Conduza os devotos ao disco do Templo do Sol Dourado.",
+          "location": {
+            "type": "zoneTitle",
+            "title": "Templo do Sol Dourado"
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.barra-de-ouro-sacro",
+          "copies": 1
+        },
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}
