@@ -51,3 +51,4 @@ Primeiro testar 160 eventos aleatórios. Se a repetição justificar, passar par
 | 18/12/2026 | 05 · lote 08 | [14 fichas](05-lote-08-fichas.md) · [JSON](05-lote-08.json) | 14/14 rascunhos importados sem artes. Restam 42 aleatórios |
 | 18/12/2026 | 05 · lote 09 | [14 fichas](05-lote-09-fichas.md) · [JSON](05-lote-09.json) | 14/14 rascunhos importados sem artes. Restam 28 aleatórios |
 | 18/12/2026 | 05 · lote 10 | [14 fichas](05-lote-10-fichas.md) · [JSON](05-lote-10.json) | 14/14 rascunhos importados sem artes. Restam 14 aleatórios |
+| 18/12/2026 | 05 · lote 11 | [14 fichas](05-lote-11-fichas.md) · [JSON](05-lote-11.json) | Aguardando aprovação, sem artes ou importação |
