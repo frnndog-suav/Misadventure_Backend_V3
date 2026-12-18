@@ -66,3 +66,4 @@ Primeiro testar 160 eventos aleatórios. Se a repetição justificar, passar par
 | 18/12/2026 | 09 · parte B | [Estoque dos 5 mercados proposto](09-parte-b.md) · [dados](09-parte-b.json) | Aplicada com as recomendações: 98 vínculos, 8 consumíveis acrescentados, singles desligados. 778 cartas válidas |
 | 18/12/2026 | 09 · parte C | [25 encantamentos](09-parte-c.md) · [dados](09-parte-c.json) | Aplicada com as recomendações. 778 cartas válidas. Falta D (vasculhar e conectividade) |
 | 18/12/2026 | 09 · parte D | [Vasculhar, destinos e conectividade](09-parte-d.md) · [dados](09-parte-d.json) | Aplicada: 32 coletáveis ligados às ferramentas (36 no total). Mapa conectado em 100/100 sementes. Etapa 09 concluída |
+| 18/12/2026 | 10 | [32 decks propostos](10-decks.md) · [dados](10-decks.json) | Aplicada com as recomendações: baralhos.csv com 256 eventos e 648 cópias de recompensa, O Degrau Seco entrega o Flamingo de Boia. Decks entram na Carta na etapa 11 |

@@ -1,0 +1,2695 @@
+{
+  "eventDecks": [
+    {
+      "zoneType": "urban",
+      "cards": [
+        {
+          "cardId": "123-123-123.beco-dos-sussurros-trocados",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.fiscal-do-cone-sagrado",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.leilao-da-caixa-misteriosa",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-ronda-dos-invisiveis",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.interdicao-da-viela",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.lance-de-dentro",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.papelada-pendente",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.serenata-na-contramao",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.troco-miudo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-manga-interditada",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.diaria-de-cavalete",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-lacre-por-dentro",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-sombra-da-segunda-via",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.achados-da-bigorna",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.ensaio-de-carga",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-primeiro-destroco",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-canal-de-pe",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-fila-de-aluguel",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-guarda-de-cal",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-virgula-fugitiva",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.moedas-de-dois-fundos",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-rua-vai-zarpar",
+          "copies": 1
+        }
+      ]
+    },
+    {
+      "zoneType": "inhabited",
+      "cards": [
+        {
+          "cardId": "123-123-123.concurso-de-queijo-curado",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.poco-dos-desejos-entupido",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.troca-na-estalagem-torta",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-casca-do-campeao",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-conta-da-casa",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.balde-ao-fundo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.banquete-frio",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.quarto-ocupado",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.ultima-chamada",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-volta-do-atalho",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.de-olhos-na-estaca",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-sino-de-baixo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.telhado-de-pesca",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-arvore-na-fila",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-avesso-da-marca",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.quilometro-de-comer",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.correio-de-varal",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-banco-dos-reus",
+          "copies": 1
+        }
+      ]
+    },
+    {
+      "zoneType": "coastal",
+      "cards": [
+        {
+          "cardId": "123-123-123.banco-de-camaroes-na-mare-baixa",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.mare-subita-nas-falesias",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.naufragio-da-lona-salgada",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.debaixo-da-falesia",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.farol-a-deriva",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.mare-de-pincas",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.parecer-do-aquario",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.pedagio-de-sal",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.velas-ao-chao",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-quilha-da-ponte",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-no-do-afogado",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-turno-da-gaivota",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.sal-de-prumo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-rastro-sem-volta",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.leilao-de-ecos",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-mare-bate-ponto",
+          "copies": 1
+        }
+      ]
+    },
+    {
+      "zoneType": "fortified",
+      "cards": [
+        {
+          "cardId": "123-123-123.arsenal-da-muralha-esquecida",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.catapulta-de-aves-improvisada",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.inspecao-do-inquisidor-cego",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.ameias-de-papelao",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.aves-de-cerco",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.cerco-pelo-avesso",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.julgamento-as-cegas",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.salva-de-honra",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.troca-da-guarda",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.voto-quebrado",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-ultimo-dente",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-ponte-de-gorjeta",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.revezamento-de-muralha",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-escada-de-cerco-interno",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.ameias-por-um-fio",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-torre-de-mao-em-mao",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.lagrimas-de-dobradica",
+          "copies": 1
+        }
+      ]
+    },
+    {
+      "zoneType": "religious",
+      "cards": [
+        {
+          "cardId": "123-123-123.altar-do-desentupidor-sagrado",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.confessionario-das-mascaras-frias",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.relicario-do-sol-poente",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-vitral-desce",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.procissao-sem-fim",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.ralo-do-santuario",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.segredo-de-confissao",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.vesperas-de-ouro",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-peso-da-devocao",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-sol-chora-ao-meio-dia",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.sinal-vermelho-no-ceu",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-coro-de-marretas",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-procissao-do-desvio",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-sombra-do-campanario",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.um-minuto-de-silencio",
+          "copies": 1
+        }
+      ]
+    },
+    {
+      "zoneType": "forest",
+      "cards": [
+        {
+          "cardId": "123-123-123.armadilha-de-caca-enferrujada",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.clareira-do-musgo-fosforescente",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.tronco-oco-de-teixo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-capa-uiva",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.conselho-das-raizes",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.dentes-na-trilha",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.luzes-no-musgo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-teixo-oco",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.pomar-de-vidro",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-eco-da-chamada",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.vaga-para-pica-pau",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.correio-de-cupim",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-estaca-que-criou-raiz",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.escoras-em-flor",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-sesta-do-agrimensor",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-atalho-da-alcateia",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-cerca-de-mola",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-estojo-do-mateiro",
+          "copies": 1
+        }
+      ]
+    },
+    {
+      "zoneType": "rural",
+      "cards": [
+        {
+          "cardId": "123-123-123.colheita-de-algodao-tardio",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.espantalho-de-palha-arcana",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.galinheiro-em-fuga",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.rebanho-de-la-grossa",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.caca-ao-milho",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.capulhos-abertos",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.dizimo-da-horta",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.la-em-pe",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-sulco-reverso",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.ovo-com-pavio",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.palha-em-pe",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.farinha-de-primeira-mao",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-atalho-dos-fardos",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-roda-sobressalente",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.porteira-de-contrapeso",
+          "copies": 1
+        }
+      ]
+    },
+    {
+      "zoneType": "swamp",
+      "cards": [
+        {
+          "cardId": "123-123-123.extracao-de-seiva-venenosa",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.fogo-fatuo-do-brejo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.santuario-do-sapo-coaxante",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-casa-sobre-patas",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.botas-na-lama",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.coro-do-brejo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.lampiao-sem-dono",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.sangria-verde",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.tributo-de-sangue",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.um-berco-no-oco",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-avesso-do-abrigo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-mancha-sobe-o-rio",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.os-dois-foles",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.banho-de-lama-real",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.luzes-de-marcha-a-re",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-peso-da-lanterna",
+          "copies": 1
+        }
+      ]
+    },
+    {
+      "zoneType": "lacustrine",
+      "cards": [
+        {
+          "cardId": "123-123-123.boia-de-flamingo-a-deriva",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.espelho-dagua-hipnotico",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.junco-trancado-da-margem",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-margem-que-respira",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.boia-a-vista",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.casco-de-porcelana",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.luar-no-fundo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-outro-lado-do-lago",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.tranca-apertada",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-janela-acesa",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-troco-da-lua",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.lotacao-de-uma-ra",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-dobra-verde",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-degrau-seco",
+          "copies": 1
+        }
+      ]
+    },
+    {
+      "zoneType": "fluvial",
+      "cards": [
+        {
+          "cardId": "123-123-123.balsa-de-tabuas-podres",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.cascata-do-veu-prateado",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.pepitas-na-corredeira",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.garimpo-a-dente",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-rio-da-meia-volta",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.pesca-reversa",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.travessia-de-ida",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.veu-da-cascata",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-porta-da-seca",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-goteira-de-baixo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-emenda-do-vau",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-ultima-estaca",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-bainha-da-ponte",
+          "copies": 1
+        }
+      ]
+    },
+    {
+      "zoneType": "mountainous",
+      "cards": [
+        {
+          "cardId": "123-123-123.avalanche-de-pedras-soltas",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.ninho-no-penhasco-ventoso",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.veio-de-ferro-exposto",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.bandeira-no-pico",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.ferro-nervoso",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-dorso-da-serra",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-ninho-assobia",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.passo-em-falso",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.pedras-em-marcha",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.ponte-de-cordas",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-quarta-nota",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-berrante-de-bolso",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-costura-da-neblina",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-peso-da-palavra",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-olho-do-arco",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-coracao-do-granizo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.aposento-de-cabeca-para-baixo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-nota-que-falta",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.uma-carroca-de-cada-vez",
+          "copies": 1
+        }
+      ]
+    },
+    {
+      "zoneType": "underground",
+      "cards": [
+        {
+          "cardId": "123-123-123.corrente-de-ar-gelido",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.geodo-na-galeria-escura",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.ossario-do-arauto-esquecido",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.bafo-da-galeria",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.coroa-no-escuro",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.geodo-com-pulso",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-trilho-termina-aqui",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.recado-do-ossario",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.as-janelas-da-mina",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-troco-da-montanha",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-eco-de-ontem",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-ponte-de-costelas",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-ultimo-contrapeso",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-desvio-emperrado",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.descida-sem-estacao",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-saida-de-bolso",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-turno-que-falta",
+          "copies": 1
+        }
+      ]
+    },
+    {
+      "zoneType": "industrial",
+      "cards": [
+        {
+          "cardId": "123-123-123.caldeira-de-pressao-critica",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.linha-de-montagem-emperrada",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.sucata-da-geladeira-arcana",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.controle-de-qualidade",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-coracao-da-fabrica",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.porta-entreaberta",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.pressao-no-vermelho",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.remendo-permanente",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.turno-extra",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.favor-devolver-a-embalagem",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.batida-fora-do-ponto",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.ponto-atras",
+          "copies": 1
+        }
+      ]
+    },
+    {
+      "zoneType": "desert",
+      "cards": [
+        {
+          "cardId": "123-123-123.ampulheta-enterrada-na-duna",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.caravana-do-batedor-sedento",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.tempestade-de-areia-cortante",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.areia-emprestada",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.cantis-vazios",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.duna-de-navalhas",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.flor-do-oasis",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.oasis-de-vidro",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.sombra-a-venda",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-estrela-no-prumo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-tronco-que-quebrou-o-machado",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.sete-cores-de-espirro",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.pedagio-de-sombra",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.pegadas-de-amanha",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-vez-do-balde",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-porao-do-viaduto",
+          "copies": 1
+        }
+      ]
+    },
+    {
+      "zoneType": "volcanic",
+      "cards": [
+        {
+          "cardId": "123-123-123.cinzas-do-sudario-antigo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.fissura-de-obsidiana-viva",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.geiser-de-vapor-sulfuroso",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-montanha-troca-de-pele",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.banho-de-enxofre",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.fome-de-carvao",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.lascas-vivas",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-sudario-fumega",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.ponte-de-crosta",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.sopro-da-fenda",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.dois-calcos-a-menos",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.goteira-de-dragao",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-coracao-do-rolo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-fenix-do-semaforo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.adicional-de-cinza",
+          "copies": 1
+        }
+      ]
+    },
+    {
+      "zoneType": "grassland",
+      "cards": [
+        {
+          "cardId": "123-123-123.monolito-de-pedra-antiga",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.piquenique-abandonado-na-colina",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.estouro-da-manada",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.farofa-em-perigo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-marco-se-move",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-prado-escuta",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.vento-de-cauda",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-peso-do-mundo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.biruta-de-aluguel",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-flor-que-pisca",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.a-bainha-da-noite",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.uma-luz-de-cada-vez",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.o-porta-estandarte",
+          "copies": 1
+        }
+      ]
+    }
+  ],
+  "rewardDecks": [
+    {
+      "zoneType": "urban",
+      "cards": [
+        {
+          "cardId": "123-123-123.abotoadura-de-safira",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.cabo-de-vassoura",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.fecho-de-ouro",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.fita-adesiva",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.lacre-de-lance-unico",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.papelao-reforcado",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.soldo-do-guarda-ausente",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.ventosa",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.anel-de-cobre-da-sorte",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.bacinete-de-aco-temperado",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.bracelete-de-prata-do-juramento",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.caixa-de-papelao-tatica-militar",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.canhao-portatil-de-confete-arcano",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.capa-de-fila-preferencial",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.capa-invisivel-so-o-fecho-aparece",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.carimbo-de-indeferir-milagres",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.cone-de-sinalizacao-do-paladino",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.cota-de-malha-enferrujada",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.elmo-de-ferro-rebitado",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.elmo-de-licitacao-fechada",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.escudo-redondo-de-pinho-e-ferro",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.espada-de-papelao-do-heroi-imaginario",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.grevas-de-bronze-antigo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.viseira-da-via-interditada",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.detector-de-troco-real",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.pimenta-de-estopim",
+          "copies": 2
+        }
+      ]
+    },
+    {
+      "zoneType": "inhabited",
+      "cards": [
+        {
+          "cardId": "123-123-123.biscoito-de-farofa-compactada",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.caldo-de-casca-dourada",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.couro-curtido",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.couro-fino",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.lona-encerada",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.migalha-de-sorte",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.pele-de-lobo",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.rolo-de-linho",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.alaude-de-cordas-prateadas",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.balde-de-madeira-furado-do-oraculo",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.brigantina-de-couro-fervido",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.calcas-de-cacador-reforcadas",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.capuz-de-couro-gasto",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.escudo-de-molas-da-estalagem",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.frigideira-de-ferro-fundido-da-vovo",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.manto-de-la-de-vigia",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.toalha-de-mesa-de-cantina-quadriculada",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.tunica-de-linho-rustico",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.descosturador-de-palafita",
+          "copies": 2
+        }
+      ]
+    },
+    {
+      "zoneType": "coastal",
+      "cards": [
+        {
+          "cardId": "123-123-123.biscoito-de-farofa-compactada",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.camarao-fresco",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.concha-de-duas-mares",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.corda-encerada",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.couro-fino",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.gancho-de-recuperacao",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.migalha-de-sorte",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.pedagio-do-farol-afundado",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.pedra-de-sal",
+          "copies": 5
+        },
+        {
+          "cardId": "123-123-123.pele-de-lobo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.tabua-podre",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.tecido-impermeavel",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.ventosa",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.aquario-portatil-de-polvo-conselheiro",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.boia-de-flamingo-inflavel-blindada",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.botins-da-mare-vazada",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.capa-de-fila-preferencial",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.escudo-de-atendimento-ao-polvo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.vassoura-voadora-com-motor-de-popa",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.facho-de-cerracao",
+          "copies": 3
+        }
+      ]
+    },
+    {
+      "zoneType": "fortified",
+      "cards": [
+        {
+          "cardId": "123-123-123.barra-de-aco",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.chapa-esmaltada",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.lingote-de-bronze",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.lingote-de-ferro",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.mola-de-aco",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.molde-do-paves-suspenso",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.oleo-de-trilho-vivo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.pistao-de-ferro",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.prego-de-ferro",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.remendo-de-borracha",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.tubo-de-latao",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.adaga-serrilhada-de-latao",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.alabarda-da-guarda-real",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.bacinete-de-aco-temperado",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.bracelete-de-prata-do-juramento",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.cota-de-malha-enferrujada",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.elmo-de-ferro-rebitado",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.escudo-redondo-de-pinho-e-ferro",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.escudo-torre-da-muralha",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.gravata-da-locomula",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.grevas-de-bronze-antigo",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.cera-de-portao",
+          "copies": 3
+        }
+      ]
+    },
+    {
+      "zoneType": "religious",
+      "cards": [
+        {
+          "cardId": "123-123-123.barra-de-ouro-sacro",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.cabo-de-vassoura",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.fita-adesiva",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.gota-de-meio-dia",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.lacre-de-lance-unico",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.lagrima-solar",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.papelao-reforcado",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.pastilha-do-coro-mudo",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.po-arcano",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.rubi-solar",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.sal-de-vigilia",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.soldo-do-guarda-ausente",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.vela-de-cera-negra",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.anel-de-cobre-da-sorte",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.armadura-de-placas-do-inquisidor",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.badalo-do-meio-dia",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.broche-de-luz-perdida",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.broquel-do-sol-cativo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.cone-de-sinalizacao-do-paladino",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.desentupidor-de-pia-sagrado",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.diadema-do-sol-poente",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.lamina-solar-do-juizo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.manto-da-ultima-reverencia",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.sinetes-do-voto-partido",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.veu-da-lua-minguante",
+          "copies": 1
+        }
+      ]
+    },
+    {
+      "zoneType": "forest",
+      "cards": [
+        {
+          "cardId": "123-123-123.madeira-de-freixo",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.madeira-de-teixo",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.madeira-nobre",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.madeira-viva",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.olho-do-anciao-de-freixo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.pinca-de-enxertia",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.pomada-de-espinho-invertido",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.presa-afiada",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.semente-de-segunda-folha",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.tabua-de-carvalho",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.tabua-de-pinho",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.agulha-da-arvore-mae",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.arco-longo-de-teixo",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.broquel-de-carvalho-reforcado",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.capa-de-pele-de-lobo",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.cetro-primordial-da-arvore-mundo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.chapeu-de-ovo-em-plantao",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.colete-de-queijo-de-emergencia",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.foice-do-trigo-dormente",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.lanca-de-freixo-de-milicia",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.perneiras-das-sombras-silenciosas",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.serrote-dos-desvios",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.curativo-de-casca-viva",
+          "copies": 2
+        }
+      ]
+    },
+    {
+      "zoneType": "rural",
+      "cards": [
+        {
+          "cardId": "123-123-123.algodao-macio",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.ampola-de-ceu-raso",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.banha-curada",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.coroa-de-leite-vencido",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.fio-de-seda",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.palha-encantada",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.patente-do-ovo-de-guarda",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.pena-chamuscada",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.pente-de-colheita-tardia",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.retalho-de-algodao",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.roda-de-queijo-curado",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.rolo-de-la-grossa",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.armadura-de-queijo-suico-petrificado",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.besta-lancadora-de-galinhas-explosivas",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.calcoes-do-pulo-parcelado",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.chapeu-de-ovo-em-plantao",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.chinelos-de-dedo-com-meia-branca",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.colete-de-queijo-de-emergencia",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.foice-do-trigo-dormente",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.broa-de-quilometro",
+          "copies": 3
+        }
+      ]
+    },
+    {
+      "zoneType": "swamp",
+      "cards": [
+        {
+          "cardId": "123-123-123.algodao-macio",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.banha-curada",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.coroa-de-leite-vencido",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.couro-sombrio",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.dente-do-pente-da-bruxa",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.leite-de-raiz-amarga",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.madeira-de-freixo",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.madeira-de-teixo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.madeira-nobre",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.musgo-brilhante",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.patente-do-ovo-de-guarda",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.pena-chamuscada",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.pente-de-colheita-tardia",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.pomada-de-espinho-invertido",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.retalho-de-algodao",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.roda-de-queijo-curado",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.rolo-de-la-grossa",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.seiva-toxica",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.tira-de-borracha",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.arco-longo-de-teixo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.botas-de-caminhante-enlameadas",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.cajado-retorcido-de-raiz-morta",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.cota-de-sangria-verde",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.galochas-de-sapo-coaxante",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.manto-de-camuflagem-do-pantano",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.sabao-de-mare-negra",
+          "copies": 2
+        }
+      ]
+    },
+    {
+      "zoneType": "lacustrine",
+      "cards": [
+        {
+          "cardId": "123-123-123.agua-de-vau-ao-contrario",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.argola-de-plastico",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.aro-enferrujado",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.cha-do-reflexo-torto",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.ectoplasma",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.fio-de-prata",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.folego-engarrafado",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.leite-de-raiz-amarga",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.musgo-brilhante",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.pavio-de-orvalho",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.seiva-toxica",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.sucata-plastica",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.tira-de-borracha",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.tranca-de-junco-seco",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.bolha-de-plastico-infinita-antiestresse",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.botas-de-caminhante-enlameadas",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.calcas-de-lastro-variavel",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.cortina-de-banheiro-do-arquimago",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.galochas-de-sapo-coaxante",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.paves-da-ponte-suspensa",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.smoking-de-pinguim-aristocrata",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.tamancos-de-balsa-individual",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.peneira-de-luar",
+          "copies": 2
+        }
+      ]
+    },
+    {
+      "zoneType": "fluvial",
+      "cards": [
+        {
+          "cardId": "123-123-123.agua-de-vau-ao-contrario",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.argola-de-plastico",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.aro-enferrujado",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.camarao-fresco",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.cha-do-reflexo-torto",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.concha-de-duas-mares",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.corda-encerada",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.fio-de-prata",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.folego-engarrafado",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.gancho-de-recuperacao",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.pavio-de-orvalho",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.sucata-plastica",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.tabua-podre",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.tecido-impermeavel",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.tranca-de-junco-seco",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.boia-de-flamingo-inflavel-blindada",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.botins-da-mare-vazada",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.calcas-de-lastro-variavel",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.cortina-de-banheiro-do-arquimago",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.paves-da-ponte-suspensa",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.tamancos-de-balsa-individual",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.rede-de-meia-ponte",
+          "copies": 2
+        }
+      ]
+    },
+    {
+      "zoneType": "mountainous",
+      "cards": [
+        {
+          "cardId": "123-123-123.caderno-de-afinacao-da-serra",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.carvao-mineral",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.couro-curtido",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.gel-de-rocha-branda",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.gema-bruta",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.ima-de-ferro-fundo",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.lingote-de-prata",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.minerio-de-ferro",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.molde-do-paves-suspenso",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.nucleo-criogenico",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.osso-antigo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.pena-de-grifo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.pinca-de-enxertia",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.poeira-de-asa-alta",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.presa-afiada",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.raspadinha-de-nucleo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.seda-polar",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.semente-de-segunda-folha",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.tabua-de-carvalho",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.tabua-de-pinho",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.amuleto-do-coracao-congelado",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.botas-ferradas-de-alpinista",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.coxotes-de-malha-de-mithril",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.diapasao-da-pedra-oca",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.montante-do-matador-de-titas",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.vestes-do-eremita-da-montanha",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.picareta-de-contracanto",
+          "copies": 2
+        }
+      ]
+    },
+    {
+      "zoneType": "underground",
+      "cards": [
+        {
+          "cardId": "123-123-123.carvao-mineral",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.cristal-puro",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.essencia-sombria",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.gema-bruta",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.giz-de-saida",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.ima-de-ferro-fundo",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.lingote-de-latao",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.lingote-de-mithril",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.lingote-de-ouro",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.lingote-de-prata",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.minerio-de-ferro",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.miolo-do-marco-errante",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.osso-antigo",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.poeira-de-asa-alta",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.prego-de-ferro",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.botas-ferradas-de-alpinista",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.capuz-do-ultimo-eco",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.coroa-de-ossos-do-abismo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.coturnos-do-passo-espectral",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.egide-espelhada-de-cristal",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.grimorio-acorrentado-do-vazio",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.tiara-de-cristal-arcano",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.vestes-do-eremita-da-montanha",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.escova-de-escavacao-real",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.rapadura-de-escora",
+          "copies": 2
+        }
+      ]
+    },
+    {
+      "zoneType": "industrial",
+      "cards": [
+        {
+          "cardId": "123-123-123.borracha-verde",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.cafe-do-quarto-turno",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.caixa-de-papelao-astral",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.coracao-de-golem",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.fio-de-eter",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.fita-adesiva-magica",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.lingote-de-latao",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.madeira-reforcada",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.mola-de-aco",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.oleo-de-trilho-vivo",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.pendulo-de-pressao",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.pistao-de-ferro",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.placa-de-circuito",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.primeiro-rebite-do-golem",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.remendo-de-borracha",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.tubo-de-latao",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.colher-de-provar-caldeira",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.gravata-da-locomula",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.marreta-de-guerra-da-forja",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.marreta-do-ponto-final",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.porta-de-geladeira-blindada",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.regua-de-corte-do-mestre",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.sabatons-do-colosso-de-ferro",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.teclado-mecanico-barulhento-do-bardo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.alicate-do-terceiro-turno",
+          "copies": 2
+        }
+      ]
+    },
+    {
+      "zoneType": "desert",
+      "cards": [
+        {
+          "cardId": "123-123-123.bilhete-de-volta-da-duna",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.caldo-de-casca-dourada",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.fragmento-estelar",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.lona-encerada",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.madeira-petrificada",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.miolo-do-marco-errante",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.pastilha-do-coro-mudo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.pedra-de-sal",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.pergaminho-antigo",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.po-arcano",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.polvora-prismatica",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.rolo-de-linho",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.sal-de-vigilia",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.vidro-reforcado",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.alaude-de-cordas-prateadas",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.ampulheta-do-tempo-partido",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.astrolabio-da-duna-fixa",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.calcoes-de-batedor-do-deserto",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.cimitarra-das-dunas-cortantes",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.desentupidor-de-pia-sagrado",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.manto-de-vidro-fiado",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.sinetes-do-voto-partido",
+          "copies": 1
+        }
+      ]
+    },
+    {
+      "zoneType": "volcanic",
+      "cards": [
+        {
+          "cardId": "123-123-123.barra-de-aco",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.bloco-de-basalto",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.borracha-verde",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.cafe-do-quarto-turno",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.chapa-esmaltada",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.escama-draconica",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.fragmento-de-obsidiana",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.gel-de-rocha-branda",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.lingote-de-bronze",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.lingote-de-ferro",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.madeira-reforcada",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.nucleo-de-magma",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.pergaminho-antigo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.pluma-ignea",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.raspadinha-de-nucleo",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.tecido-ignifugo",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.vidro-reforcado",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.adaga-serrilhada-de-latao",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.asas-tecidas-da-fenix",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.baluarte-draconico-de-basalto",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.couraca-de-escamas-de-dragao",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.mascara-funeraria-de-obsidiana",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.perneiras-de-crosta-fria",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.sudario-de-cinzas-vulcanicas",
+          "copies": 1
+        }
+      ]
+    },
+    {
+      "zoneType": "grassland",
+      "cards": [
+        {
+          "cardId": "123-123-123.ampola-de-ceu-raso",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.fio-de-seda",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.nucleo-de-terra",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.semente-estelar",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.tecido-astral",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.balde-de-madeira-furado-do-oraculo",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.brigantina-de-couro-fervido",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.broquel-de-carvalho-reforcado",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.calcas-de-cacador-reforcadas",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.calcoes-de-batedor-do-deserto",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.calcoes-do-pulo-parcelado",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.capa-de-pele-de-lobo",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.capuz-de-couro-gasto",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.chinelos-de-dedo-com-meia-branca",
+          "copies": 3
+        },
+        {
+          "cardId": "123-123-123.cimitarra-das-dunas-cortantes",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.frigideira-de-ferro-fundido-da-vovo",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.lanca-de-freixo-de-milicia",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.manto-de-la-de-vigia",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.manto-estelar-do-arquimago",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.pantufas-de-coelho-assassino",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.sandalias-do-vento-ligeiro",
+          "copies": 1
+        },
+        {
+          "cardId": "123-123-123.toalha-de-mesa-de-cantina-quadriculada",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.tunica-de-linho-rustico",
+          "copies": 2
+        },
+        {
+          "cardId": "123-123-123.petala-de-rumo",
+          "copies": 3
+        }
+      ]
+    }
+  ],
+  "flamingo": {
+    "eventCardId": "123-123-123.o-degrau-seco",
+    "goodOutcome": {
+      "text": "Receba o Flamingo de Boia.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.flamingo-de-boia",
+          "copies": 1
+        }
+      ]
+    }
+  }
+}

@@ -5984,11 +5984,12 @@
       }
     ],
     "goodOutcome": {
-      "text": "Compre 1 recompensa da zona.",
+      "text": "Receba o Flamingo de Boia.",
       "steps": [
         {
-          "type": "drawRewards",
-          "count": 1
+          "type": "grantReward",
+          "cardId": "123-123-123.flamingo-de-boia",
+          "copies": 1
         }
       ]
     },
