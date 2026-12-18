@@ -1,12 +1,34 @@
 # 02 · Economia e obtenção
 
-**Planejamento para depois da aprovação do dossiê.** A [planilha](recursos.csv) contém 127 itens, 103 equipamentos e 4 montarias. O levantamento considera entregas diretas dos resultados positivos e recompensas das missões. Um vínculo no arquivo não garante acesso em partida.
+**Distribuição inicial proposta em 18/12/2026.** A [planilha](recursos.csv) contém 127 itens, 103 equipamentos e 4 montarias. O levantamento considera entregas diretas dos resultados positivos e recompensas das missões. Um vínculo no arquivo não garante acesso em partida.
 
 1. Filtrar “sem fonte fixa”. Dos 87 materiais usados pelas receitas, 34 não aparecem nessas entregas. Priorizar Barra de Ouro Sacro, Lágrima Solar e Couro Sombrio, usados por três equipamentos cada. Verificar custo por nível, consumo acumulado e competição entre jogadores. Há 98 equipamentos com refinamento.
 2. Para cada recurso, escolher região principal, alternativas, mercado elegível, coleta e fontes especiais. Indicar exclusividade intencional. Acrescentar os 27 novos recursos conforme forem aceitos.
 3. Registrar cada inclusão em [baralhos.csv](baralhos.csv) com ID e cópias. Confrontar oferta e demanda. Exemplo de teste para Pedra de Sal, cinco cópias costeiras e três desérticas, venda no Porto se elegível e entrega direta no Banco de Camarões na Maré Baixa.
 4. Verificar acesso à ferramenta antes da coleta e ao material antes do refinamento necessário. Eliminar dependências circulares. Incluir custos dos encantamentos quando definidos.
 5. Conferir se eventos estão em decks acessíveis ou em etapas e se as missões têm origem. Encerrar quando cada recurso tiver fonte viável ou justificativa explícita de exclusão e cada receita puder ser paga.
+
+## Primeira distribuição de O Reino em Obras
+
+Os campos de região, mercado e outras fontes são propostas. Em [zonas.csv](zonas.csv), estoque e montarias também são propostas. Os IDs completos estão separados por barras verticais. Nada foi importado.
+
+| Oferta renovável proposta | Materiais | Ação futura |
+|---|---:|---|
+| Estoque ilimitado | 54 | Aplicar as listas dos cinco mercados na etapa 09 |
+| Evento existente | 7 | Manter os sete vínculos em eventDecks na etapa 10 |
+| Novo resultado positivo | 26 | Reservar entregas fixas nos 112 eventos previstos, sem aumentar a meta |
+
+A divisão acima prioriza mercado, depois evento. Dos 34 sem fonte fixa, oito têm preço de estoque e os demais 26 precisam de nova entrega renovável. Os eventos voltam pelo reembaralhamento do descarte, mas o sucesso e a frequência não são garantidos. Evitar exigir o próprio material ou um equipamento refinado com ele para obter a recompensa.
+
+**Para o lote regional**, filtrar “criar evento” em [02-materiais.csv](02-materiais.csv). Usar a região e a quantidade sugerida por sucesso, suficiente para a tentativa individual mais cara. As 26 entregas podem coexistir com outros efeitos. Na etapa 05, registrar os IDs criados e na 10 incluí-los nos decks de eventos. As demais linhas vazias de eventDecks reservam tipos ainda sem seleção. Não importar linhas vazias.
+
+**Oferta inicial.** Os 127 itens e 103 equipamentos ocupam 357 combinações de carta e região, com 612 cópias em 16 decks. A distribuição privilegia afinidade regional e coloca parte dos comuns e incomuns numa região alternativa. Nenhum material fica abaixo de uma tentativa da receita mais cara somando os decks. Isso não assegura que o jogador encontrará todas as cópias. Rever proporções, valores, itens de alta raridade e espaço para cartas novas na etapa 10. A referência de 640 cópias é flexível.
+
+**Mercados.** Os 74 vínculos propostos cobrem 54 materiais, quatro ferramentas e 16 outros itens elegíveis. Comprar ferramentas dispensa coleta prévia. Só Campos Dourados de Trigo e Vila do Carvalho Dourado aceitam estábulos (D-142). Foram propostos Galo de Pavio Curto e Carneiro de Pedra Solta respectivamente. Reservar duas das missões especiais para Coaxador de Aluguel e Locomula do Terceiro Turno.
+
+**Custos.** [02-refinamentos.csv](02-refinamentos.csv) detalha 174 pares de equipamento e material para 98 equipamentos. Cada tentativa consome a receita inteira. Para alcançar +N sem falhas, multiplicar a quantidade por N e reservar 5 × N × (N + 1) de ouro por peça no valor padrão. O ouro é repetido em cada linha da mesma peça. Falhas, quebra a partir de +7 e competição podem elevar os custos. Ver regras §25 e conferir os valores do laboratório antes do teste.
+
+Exemplo de risco, Barra de Ouro Sacro tem duas cópias propostas no deck religioso. Uma peça pode consumir 20 até o máximo, mesmo sem falhar. A entrega planejada de duas barras por sucesso exigiria nove sucessos adicionais se o jogador já tivesse obtido as duas cópias do deck. Testar o tempo de progressão e ajustar quantidades antes de publicar. Não somar compras, buscas e Vasculhar como fontes independentes quando consomem o mesmo deck.
 
 ## Referências de balanceamento propostas
 

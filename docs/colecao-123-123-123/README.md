@@ -1,8 +1,8 @@
 # Coleção 123-123-123 · Plano de conclusão
 
-**18/12/2026 · Etapa 01 em revisão.** Comece pelo [dossiê](01-dossie.md) e pelo [atlas das 40 zonas](01-atlas.md). O autor ainda precisa decidir a história e a vitória. Não gerar cartas até aprovar o dossiê. Depois, iniciar a etapa 02 somente com autorização.
+**18/12/2026 · O Reino em Obras.** [Dossiê](01-dossie.md) aprovado e [atlas](01-atlas.md) disponível para conferência visual. A [distribuição econômica](02-economia.md) está proposta para os recursos atuais. A próxima etapa é o lote 01, com os três itens de conclusão, após autorização.
 
-O [catálogo local](../../content/123-123-123/) tem 427 cartas em rascunho. A coleção chama-se “OFICIAL MONTANDO PRA VALER”. O nome da dimensão continua aberto. A contagem mede conteúdo, não jogabilidade. Nenhuma das nove missões aparece num quadro e ainda não há Carta de Dimensão.
+O [catálogo local](../../content/123-123-123/) tem 427 cartas em rascunho. A coleção chama-se “OFICIAL MONTANDO PRA VALER”. O nome no catálogo permanece inalterado. A contagem mede conteúdo, não jogabilidade. Nenhuma das nove missões aparece num quadro e ainda não há Carta de Dimensão.
 
 ## Ordem de trabalho
 
@@ -38,4 +38,5 @@ Primeiro testar 160 eventos aleatórios. Se a repetição justificar, passar par
 
 | Data | Etapa | Resultado | Pendente |
 |---|---|---|---|
-| 18/12/2026 | Organização e 01 | Inventário inicial, plano e proposta narrativa | Revisão do autor antes de fixar o dossiê |
+| 18/12/2026 | Organização e 01 | Inventário inicial, plano e proposta narrativa | Aprovado posteriormente |
+| 18/12/2026 | 01 e 02 | História aprovada, fontes dos 234 recursos mapeadas e custos calculados | Conferência visual, lote 01 e validação em partida nas etapas posteriores |

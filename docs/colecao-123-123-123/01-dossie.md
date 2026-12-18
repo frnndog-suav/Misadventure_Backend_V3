@@ -1,6 +1,6 @@
 # 01 · Dossiê de criação · O Reino em Obras
 
-**Proposta para aprovação.** O nome acima é provisório. As zonas, criaturas e cartas citadas existem no catálogo. A ligação entre elas, os grupos, as imagens sugeridas e o desfecho são propostas. Conferir com as artes existentes antes de fixar o visual.
+**Direção narrativa aprovada em 18/12/2026.** O Reino em Obras é o nome adotado no planejamento. A proposta visual do atlas ainda deve ser conferida com as artes existentes.
 
 ## A. Mundo e história
 
@@ -16,7 +16,7 @@
 | Coroa | Selo Real Amassado | Fortaleza da Muralha de Ferro | Fortificada | Autentica a revogação |
 | Subsolo | Placa de Comando Original | Minas Abandonadas de Ferro-Fundo | Subterrânea | Permite ler a ordem gravada no golem |
 
-**Chefe final proposto.** O Empreiteiro Perpétuo, golem de ferro com uma régua de agrimensor no lugar do braço e uma fornalha cheia de decretos. Ao receber a revogação, tenta cumprir sua última tarefa antes de desligar. Usar o combate final da dimensão. A vitória encerra a obra. Prêmio sugerido para cada jogador, um equipamento especial, uma montaria e ouro. Escolher IDs e valor na etapa 11.
+**Chefe final.** O Empreiteiro Perpétuo, golem de ferro com uma régua de agrimensor no lugar do braço e uma fornalha cheia de decretos. Ao receber a revogação, tenta cumprir sua última tarefa antes de desligar. Usar o combate final da dimensão. A vitória encerra a obra. Prêmio sugerido para cada jogador, um equipamento especial, uma montaria e ouro. Escolher IDs e valor na etapa 11.
 
 | Grupo proposto | Interesse | Identidade visual |
 |---|---|---|
@@ -48,8 +48,8 @@ Usar o [atlas](01-atlas.md) como parte deste dossiê. Em cada pedido de lote inc
 
 ## Decisão de encerramento
 
-- [ ] Autor aprovou ou corrigiu nome, premissa, tom, povos e direção visual.
-- [ ] Autor confirmou chegada, três objetivos, fontes alternativas, conclusão, chefe e perfil do prêmio.
+- [x] Autor aprovou a proposta narrativa e o nome de trabalho.
+- [x] Adotados chegada, três objetivos, conclusão e chefe da proposta. Ajustar fontes e prêmio no balanceamento.
 - [ ] Conferir compatibilidade com as artes e registrar a versão aprovada antes de pedir o primeiro lote.
 
-Até a aprovação, manter o nome cadastrado e todas as cartas intactas.
+O catálogo permanece intacto. A aprovação vale para o planejamento.

@@ -1,0 +1,175 @@
+ID;Equipamento;Nível máximo;Material;Por tentativa;Até nível máximo sem falhas;Ouro acumulado da peça sem falhas (não somar por material)
+123-123-123.smoking-de-pinguim-aristocrata;Smoking de Pinguim Aristocrata;10;Abotoadura de Safira;1;10;550
+123-123-123.pantufas-de-coelho-assassino;Pantufas de Coelho Assassino;9;Algodão Macio;1;9;450
+123-123-123.capa-de-fila-preferencial;Capa de Fila Preferencial;5;Argola de Plástico;1;5;150
+123-123-123.cortina-de-banheiro-do-arquimago;Cortina de Banheiro do Arquimago;6;Argola de Plástico;1;6;210
+123-123-123.balde-de-madeira-furado-do-oraculo;Balde de Madeira Furado do Oráculo;5;Aro Enferrujado;1;5;150
+123-123-123.frigideira-de-ferro-fundido-da-vovo;Frigideira de Ferro Fundido da Vovó;7;Banha Curada;1;7;280
+123-123-123.alabarda-da-guarda-real;Alabarda da Guarda Real;10;Barra de Aço;2;20;550
+123-123-123.armadura-de-placas-do-inquisidor;Armadura de Placas do Inquisidor;10;Barra de Aço;2;20;550
+123-123-123.bacinete-de-aco-temperado;Bacinete de Aço Temperado;8;Barra de Aço;1;8;360
+123-123-123.cimitarra-das-dunas-cortantes;Cimitarra das Dunas Cortantes;8;Barra de Aço;1;8;360
+123-123-123.couraca-de-escamas-de-dragao;Couraça de Escamas de Dragão;10;Barra de Aço;1;10;550
+123-123-123.escudo-torre-da-muralha;Escudo-Torre da Muralha;10;Barra de Aço;2;20;550
+123-123-123.marreta-de-guerra-da-forja;Marreta de Guerra da Forja;10;Barra de Aço;2;20;550
+123-123-123.marreta-do-ponto-final;Marreta do Ponto Final;10;Barra de Aço;2;20;550
+123-123-123.montante-do-matador-de-titas;Montante do Matador de Titãs;10;Barra de Aço;3;30;550
+123-123-123.regua-de-corte-do-mestre;Régua de Corte do Mestre;7;Barra de Aço;1;7;280
+123-123-123.sabatons-do-colosso-de-ferro;Sabatons do Colosso de Ferro;10;Barra de Aço;2;20;550
+123-123-123.badalo-do-meio-dia;Badalo do Meio-Dia;10;Barra de Ouro Sacro;1;10;550
+123-123-123.broquel-do-sol-cativo;Broquel do Sol Cativo;9;Barra de Ouro Sacro;1;9;450
+123-123-123.lamina-solar-do-juizo;Lâmina Solar do Juízo;10;Barra de Ouro Sacro;2;20;550
+123-123-123.baluarte-draconico-de-basalto;Baluarte Dracônico de Basalto;10;Bloco de Basalto;2;20;550
+123-123-123.carimbo-de-indeferir-milagres;Carimbo de Indeferir Milagres;7;Borracha Verde;1;7;280
+123-123-123.galochas-de-sapo-coaxante;Galochas de Sapo Coaxante;7;Borracha Verde;1;7;280
+123-123-123.desentupidor-de-pia-sagrado;Desentupidor de Pia Sagrado;6;Cabo de Vassoura;1;6;210
+123-123-123.elmo-de-licitacao-fechada;Elmo de Licitação Fechada;7;Caixa de Papelão Astral;1;7;280
+123-123-123.espada-de-papelao-do-heroi-imaginario;Espada de Papelão do Herói Imaginário;10;Caixa de Papelão Astral;1;10;550
+123-123-123.aquario-portatil-de-polvo-conselheiro;Aquário Portátil de Polvo Conselheiro;10;Camarão Fresco;1;10;550
+123-123-123.marreta-de-guerra-da-forja;Marreta de Guerra da Forja;10;Carvão Mineral;1;10;550
+123-123-123.colher-de-provar-caldeira;Colher de Provar Caldeira;7;Chapa Esmaltada;1;7;280
+123-123-123.porta-de-geladeira-blindada;Porta de Geladeira Blindada;10;Chapa Esmaltada;2;20;550
+123-123-123.montante-do-matador-de-titas;Montante do Matador de Titãs;10;Coração de Golem;1;10;550
+123-123-123.arco-longo-de-teixo;Arco Longo de Teixo;8;Corda Encerada;1;8;360
+123-123-123.paves-da-ponte-suspensa;Pavês da Ponte Suspensa;5;Corda Encerada;1;5;150
+123-123-123.tamancos-de-balsa-individual;Tamancos de Balsa Individual;3;Corda Encerada;1;3;60
+123-123-123.botas-de-caminhante-enlameadas;Botas de Caminhante Enlameadas;5;Couro Curtido;1;5;150
+123-123-123.botas-ferradas-de-alpinista;Botas Ferradas de Alpinista;7;Couro Curtido;1;7;280
+123-123-123.brigantina-de-couro-fervido;Brigantina de Couro Fervido;6;Couro Curtido;1;6;210
+123-123-123.calcas-de-cacador-reforcadas;Calças de Caçador Reforçadas;5;Couro Curtido;1;5;150
+123-123-123.calcas-de-lastro-variavel;Calças de Lastro Variável;5;Couro Curtido;1;5;150
+123-123-123.capuz-de-couro-gasto;Capuz de Couro Gasto;5;Couro Curtido;1;5;150
+123-123-123.colete-de-queijo-de-emergencia;Colete de Queijo de Emergência;5;Couro Curtido;1;5;150
+123-123-123.cota-de-sangria-verde;Cota de Sangria Verde;7;Couro Curtido;1;7;280
+123-123-123.escudo-de-molas-da-estalagem;Escudo de Molas da Estalagem;8;Couro Curtido;1;8;360
+123-123-123.sandalias-do-vento-ligeiro;Sandálias do Vento Ligeiro;10;Couro Fino;1;10;550
+123-123-123.capuz-do-ultimo-eco;Capuz do Último Eco;7;Couro Sombrio;1;7;280
+123-123-123.coturnos-do-passo-espectral;Coturnos do Passo Espectral;10;Couro Sombrio;2;20;550
+123-123-123.perneiras-das-sombras-silenciosas;Perneiras das Sombras Silenciosas;10;Couro Sombrio;1;10;550
+123-123-123.diapasao-da-pedra-oca;Diapasão da Pedra Oca;7;Cristal Puro;1;7;280
+123-123-123.egide-espelhada-de-cristal;Égide Espelhada de Cristal;10;Cristal Puro;2;20;550
+123-123-123.capuz-do-ultimo-eco;Capuz do Último Eco;7;Ectoplasma;1;7;280
+123-123-123.coturnos-do-passo-espectral;Coturnos do Passo Espectral;10;Ectoplasma;1;10;550
+123-123-123.manto-da-ultima-reverencia;Manto da Última Reverência;10;Ectoplasma;2;20;550
+123-123-123.baluarte-draconico-de-basalto;Baluarte Dracônico de Basalto;10;Escama Dracônica;1;10;550
+123-123-123.couraca-de-escamas-de-dragao;Couraça de Escamas de Dragão;10;Escama Dracônica;2;20;550
+123-123-123.coroa-de-ossos-do-abismo;Coroa de Ossos do Abismo;10;Essência Sombria;1;10;550
+123-123-123.grimorio-acorrentado-do-vazio;Grimório Acorrentado do Vazio;10;Essência Sombria;1;10;550
+123-123-123.mascara-funeraria-de-obsidiana;Máscara Funerária de Obsidiana;10;Essência Sombria;1;10;550
+123-123-123.capa-invisivel-so-o-fecho-aparece;Capa Invisível (Só o Fecho Aparece);10;Fecho de Ouro;1;10;550
+123-123-123.sinetes-do-voto-partido;Sinetes do Voto Partido;5;Fecho de Ouro;1;5;150
+123-123-123.capa-invisivel-so-o-fecho-aparece;Capa Invisível (Só o Fecho Aparece);10;Fio de Éter;2;20;550
+123-123-123.veu-da-lua-minguante;Véu da Lua Minguante;9;Fio de Éter;1;9;450
+123-123-123.agulha-da-arvore-mae;Agulha da Árvore-Mãe;9;Fio de Prata;1;9;450
+123-123-123.alaude-de-cordas-prateadas;Alaúde de Cordas Prateadas;8;Fio de Prata;1;8;360
+123-123-123.broche-de-luz-perdida;Broche de Luz Perdida;8;Fio de Prata;1;8;360
+123-123-123.manto-de-vidro-fiado;Manto de Vidro Fiado;7;Fio de Prata;1;7;280
+123-123-123.perneiras-das-sombras-silenciosas;Perneiras das Sombras Silenciosas;10;Fio de Seda;1;10;550
+123-123-123.veu-da-lua-minguante;Véu da Lua Minguante;9;Fio de Seda;1;9;450
+123-123-123.caixa-de-papelao-tatica-militar;Caixa de Papelão Tática Militar;8;Fita Adesiva;1;8;360
+123-123-123.gravata-da-locomula;Gravata da Locomula;5;Fita Adesiva;1;5;150
+123-123-123.elmo-de-licitacao-fechada;Elmo de Licitação Fechada;7;Fita Adesiva Mágica;1;7;280
+123-123-123.espada-de-papelao-do-heroi-imaginario;Espada de Papelão do Herói Imaginário;10;Fita Adesiva Mágica;1;10;550
+123-123-123.mascara-funeraria-de-obsidiana;Máscara Funerária de Obsidiana;10;Fragmento de Obsidiana;1;10;550
+123-123-123.perneiras-de-crosta-fria;Perneiras de Crosta Fria;7;Fragmento de Obsidiana;1;7;280
+123-123-123.astrolabio-da-duna-fixa;Astrolábio da Duna Fixa;7;Fragmento Estelar;1;7;280
+123-123-123.manto-estelar-do-arquimago;Manto Estelar do Arquimago;10;Fragmento Estelar;1;10;550
+123-123-123.tiara-de-cristal-arcano;Tiara de Cristal Arcano;10;Gema Bruta;1;10;550
+123-123-123.broquel-do-sol-cativo;Broquel do Sol Cativo;9;Lágrima Solar;1;9;450
+123-123-123.diadema-do-sol-poente;Diadema do Sol Poente;10;Lágrima Solar;1;10;550
+123-123-123.lamina-solar-do-juizo;Lâmina Solar do Juízo;10;Lágrima Solar;1;10;550
+123-123-123.diapasao-da-pedra-oca;Diapasão da Pedra Oca;7;Lingote de Bronze;1;7;280
+123-123-123.grevas-de-bronze-antigo;Grevas de Bronze Antigo;8;Lingote de Bronze;1;8;360
+123-123-123.foice-do-trigo-dormente;Foice do Trigo Dormente;5;Lingote de Ferro;1;5;150
+123-123-123.frigideira-de-ferro-fundido-da-vovo;Frigideira de Ferro Fundido da Vovó;7;Lingote de Ferro;1;7;280
+123-123-123.adaga-serrilhada-de-latao;Adaga Serrilhada de Latão;6;Lingote de Latão;1;6;210
+123-123-123.astrolabio-da-duna-fixa;Astrolábio da Duna Fixa;7;Lingote de Latão;1;7;280
+123-123-123.viseira-da-via-interditada;Viseira da Via Interditada;8;Lingote de Latão;1;8;360
+123-123-123.coxotes-de-malha-de-mithril;Coxotes de Malha de Mithril;10;Lingote de Mithril;1;10;550
+123-123-123.diadema-do-sol-poente;Diadema do Sol Poente;10;Lingote de Ouro;2;20;550
+123-123-123.egide-espelhada-de-cristal;Égide Espelhada de Cristal;10;Lingote de Prata;1;10;550
+123-123-123.sinetes-do-voto-partido;Sinetes do Voto Partido;5;Lingote de Prata;1;5;150
+123-123-123.botins-da-mare-vazada;Botins da Maré Vazada;5;Lona Encerada;1;5;150
+123-123-123.cortina-de-banheiro-do-arquimago;Cortina de Banheiro do Arquimago;6;Lona Encerada;1;6;210
+123-123-123.carimbo-de-indeferir-milagres;Carimbo de Indeferir Milagres;7;Madeira de Freixo;1;7;280
+123-123-123.foice-do-trigo-dormente;Foice do Trigo Dormente;5;Madeira de Freixo;1;5;150
+123-123-123.lanca-de-freixo-de-milicia;Lança de Freixo de Milícia;5;Madeira de Freixo;1;5;150
+123-123-123.arco-longo-de-teixo;Arco Longo de Teixo;8;Madeira de Teixo;1;8;360
+123-123-123.alaude-de-cordas-prateadas;Alaúde de Cordas Prateadas;8;Madeira Nobre;1;8;360
+123-123-123.cajado-retorcido-de-raiz-morta;Cajado Retorcido de Raiz-Morta;10;Madeira Petrificada;1;10;550
+123-123-123.alabarda-da-guarda-real;Alabarda da Guarda Real;10;Madeira Reforçada;1;10;550
+123-123-123.besta-lancadora-de-galinhas-explosivas;Besta Lançadora de Galinhas Explosivas;10;Madeira Reforçada;1;10;550
+123-123-123.agulha-da-arvore-mae;Agulha da Árvore-Mãe;9;Madeira Viva;1;9;450
+123-123-123.cetro-primordial-da-arvore-mundo;Cetro Primordial da Árvore-Mundo;10;Madeira Viva;2;20;550
+123-123-123.botas-ferradas-de-alpinista;Botas Ferradas de Alpinista;7;Minério de Ferro;1;7;280
+123-123-123.brigantina-de-couro-fervido;Brigantina de Couro Fervido;6;Minério de Ferro;1;6;210
+123-123-123.cota-de-malha-enferrujada;Cota de Malha Enferrujada;8;Minério de Ferro;2;16;360
+123-123-123.elmo-de-ferro-rebitado;Elmo de Ferro Rebitado;7;Minério de Ferro;1;7;280
+123-123-123.escudo-redondo-de-pinho-e-ferro;Escudo Redondo de Pinho e Ferro;7;Minério de Ferro;1;7;280
+123-123-123.lanca-de-freixo-de-milicia;Lança de Freixo de Milícia;5;Minério de Ferro;1;5;150
+123-123-123.calcas-de-lastro-variavel;Calças de Lastro Variável;5;Mola de Aço;1;5;150
+123-123-123.calcoes-do-pulo-parcelado;Calções do Pulo Parcelado;5;Mola de Aço;1;5;150
+123-123-123.escudo-de-molas-da-estalagem;Escudo de Molas da Estalagem;8;Mola de Aço;2;16;360
+123-123-123.teclado-mecanico-barulhento-do-bardo;Teclado Mecânico Barulhento do Bardo;10;Mola de Aço;1;10;550
+123-123-123.broche-de-luz-perdida;Broche de Luz Perdida;8;Musgo Brilhante;1;8;360
+123-123-123.manto-de-camuflagem-do-pantano;Manto de Camuflagem do Pântano;9;Musgo Brilhante;1;9;450
+123-123-123.porta-de-geladeira-blindada;Porta de Geladeira Blindada;10;Núcleo Criogênico;1;10;550
+123-123-123.sudario-de-cinzas-vulcanicas;Sudário de Cinzas Vulcânicas;10;Núcleo de Magma;1;10;550
+123-123-123.sabatons-do-colosso-de-ferro;Sabatons do Colosso de Ferro;10;Núcleo de Terra;1;10;550
+123-123-123.coroa-de-ossos-do-abismo;Coroa de Ossos do Abismo;10;Osso Antigo;2;20;550
+123-123-123.chapeu-de-ovo-em-plantao;Chapéu de Ovo em Plantão;5;Palha Encantada;1;5;150
+123-123-123.vassoura-voadora-com-motor-de-popa;Vassoura Voadora com Motor de Popa;10;Palha Encantada;2;20;550
+123-123-123.caixa-de-papelao-tatica-militar;Caixa de Papelão Tática Militar;8;Papelão Reforçado;1;8;360
+123-123-123.armadura-de-queijo-suico-petrificado;Armadura de Queijo Suíço Petrificado;10;Pedra de Sal;1;10;550
+123-123-123.capa-de-pele-de-lobo;Capa de Pele de Lobo;7;Pele de Lobo;1;7;280
+123-123-123.besta-lancadora-de-galinhas-explosivas;Besta Lançadora de Galinhas Explosivas;10;Pena Chamuscada;1;10;550
+123-123-123.chapeu-de-ovo-em-plantao;Chapéu de Ovo em Plantão;5;Pena Chamuscada;1;5;150
+123-123-123.sandalias-do-vento-ligeiro;Sandálias do Vento Ligeiro;10;Pena de Grifo;1;10;550
+123-123-123.grimorio-acorrentado-do-vazio;Grimório Acorrentado do Vazio;10;Pergaminho Antigo;1;10;550
+123-123-123.marreta-do-ponto-final;Marreta do Ponto Final;10;Pistão de Ferro;1;10;550
+123-123-123.regua-de-corte-do-mestre;Régua de Corte do Mestre;7;Pistão de Ferro;1;7;280
+123-123-123.vassoura-voadora-com-motor-de-popa;Vassoura Voadora com Motor de Popa;10;Pistão de Ferro;1;10;550
+123-123-123.gravata-da-locomula;Gravata da Locomula;5;Placa de Circuito;1;5;150
+123-123-123.teclado-mecanico-barulhento-do-bardo;Teclado Mecânico Barulhento do Bardo;10;Placa de Circuito;1;10;550
+123-123-123.asas-tecidas-da-fenix;Asas Tecidas da Fênix;10;Pluma Ígnea;2;20;550
+123-123-123.tiara-de-cristal-arcano;Tiara de Cristal Arcano;10;Pó Arcano;1;10;550
+123-123-123.canhao-portatil-de-confete-arcano;Canhão Portátil de Confete Arcano;10;Pólvora Prismática;1;10;550
+123-123-123.broquel-de-carvalho-reforcado;Broquel de Carvalho Reforçado;6;Prego de Ferro;1;6;210
+123-123-123.pantufas-de-coelho-assassino;Pantufas de Coelho Assassino;9;Presa Afiada;2;18;450
+123-123-123.boia-de-flamingo-inflavel-blindada;Boia de Flamingo Inflável Blindada;7;Remendo de Borracha;1;7;280
+123-123-123.botins-da-mare-vazada;Botins da Maré Vazada;5;Remendo de Borracha;1;5;150
+123-123-123.toalha-de-mesa-de-cantina-quadriculada;Toalha de Mesa de Cantina Quadriculada;5;Retalho de Algodão;1;5;150
+123-123-123.armadura-de-queijo-suico-petrificado;Armadura de Queijo Suíço Petrificado;10;Roda de Queijo Curado;2;20;550
+123-123-123.colete-de-queijo-de-emergencia;Colete de Queijo de Emergência;5;Roda de Queijo Curado;1;5;150
+123-123-123.manto-de-la-de-vigia;Manto de Lã de Vigia;5;Rolo de Lã Grossa;1;5;150
+123-123-123.vestes-do-eremita-da-montanha;Vestes do Eremita da Montanha;7;Rolo de Lã Grossa;1;7;280
+123-123-123.calcoes-de-batedor-do-deserto;Calções de Batedor do Deserto;5;Rolo de Linho;1;5;150
+123-123-123.capa-de-fila-preferencial;Capa de Fila Preferencial;5;Rolo de Linho;1;5;150
+123-123-123.tunica-de-linho-rustico;Túnica de Linho Rústico;5;Rolo de Linho;1;5;150
+123-123-123.asas-tecidas-da-fenix;Asas Tecidas da Fênix;10;Rubi Solar;1;10;550
+123-123-123.badalo-do-meio-dia;Badalo do Meio-Dia;10;Rubi Solar;1;10;550
+123-123-123.smoking-de-pinguim-aristocrata;Smoking de Pinguim Aristocrata;10;Seda Polar;2;20;550
+123-123-123.cajado-retorcido-de-raiz-morta;Cajado Retorcido de Raiz-Morta;10;Seiva Tóxica;1;10;550
+123-123-123.cota-de-sangria-verde;Cota de Sangria Verde;7;Seiva Tóxica;1;7;280
+123-123-123.cetro-primordial-da-arvore-mundo;Cetro Primordial da Árvore-Mundo;10;Semente Estelar;1;10;550
+123-123-123.cone-de-sinalizacao-do-paladino;Cone de Sinalização do Paladino;5;Sucata Plástica;1;5;150
+123-123-123.viseira-da-via-interditada;Viseira da Via Interditada;8;Sucata Plástica;1;8;360
+123-123-123.broquel-de-carvalho-reforcado;Broquel de Carvalho Reforçado;6;Tábua de Carvalho;1;6;210
+123-123-123.paves-da-ponte-suspensa;Pavês da Ponte Suspensa;5;Tábua de Carvalho;1;5;150
+123-123-123.escudo-redondo-de-pinho-e-ferro;Escudo Redondo de Pinho e Ferro;7;Tábua de Pinho;1;7;280
+123-123-123.balde-de-madeira-furado-do-oraculo;Balde de Madeira Furado do Oráculo;5;Tábua Podre;1;5;150
+123-123-123.tamancos-de-balsa-individual;Tamancos de Balsa Individual;3;Tábua Podre;1;3;60
+123-123-123.manto-da-ultima-reverencia;Manto da Última Reverência;10;Tecido Astral;1;10;550
+123-123-123.manto-estelar-do-arquimago;Manto Estelar do Arquimago;10;Tecido Astral;2;20;550
+123-123-123.perneiras-de-crosta-fria;Perneiras de Crosta Fria;7;Tecido Ignífugo;1;7;280
+123-123-123.sudario-de-cinzas-vulcanicas;Sudário de Cinzas Vulcânicas;10;Tecido Ignífugo;2;20;550
+123-123-123.manto-de-camuflagem-do-pantano;Manto de Camuflagem do Pântano;9;Tecido Impermeável;1;9;450
+123-123-123.calcoes-do-pulo-parcelado;Calções do Pulo Parcelado;5;Tira de Borracha;1;5;150
+123-123-123.chinelos-de-dedo-com-meia-branca;Chinelos de Dedo com Meia Branca;5;Tira de Borracha;1;5;150
+123-123-123.canhao-portatil-de-confete-arcano;Canhão Portátil de Confete Arcano;10;Tubo de Latão;2;20;550
+123-123-123.colher-de-provar-caldeira;Colher de Provar Caldeira;7;Tubo de Latão;1;7;280
+123-123-123.desentupidor-de-pia-sagrado;Desentupidor de Pia Sagrado;6;Ventosa;1;6;210
+123-123-123.escudo-de-atendimento-ao-polvo;Escudo de Atendimento ao Polvo;7;Ventosa;1;7;280
+123-123-123.aquario-portatil-de-polvo-conselheiro;Aquário Portátil de Polvo Conselheiro;10;Vidro Reforçado;1;10;550
+123-123-123.escudo-de-atendimento-ao-polvo;Escudo de Atendimento ao Polvo;7;Vidro Reforçado;1;7;280
+123-123-123.manto-de-vidro-fiado;Manto de Vidro Fiado;7;Vidro Reforçado;1;7;280

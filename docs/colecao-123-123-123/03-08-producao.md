@@ -37,6 +37,8 @@ Ajustar a divisão temática conforme os déficits reais.
 
 ## 05 e 06 · Eventos e especializações econômicas
 
+Reservar as 26 entregas marcadas “criar evento” em [02-materiais.csv](02-materiais.csv) nos lotes 04 a 11. Para a etapa 07, reservar duas missões especiais para as montarias indicadas na [distribuição econômica](02-economia.md).
+
 Classificar os [144 eventos existentes](eventos.csv) antes de gerar. Registrar afinidades e contar cada título uma vez pela região principal. Ajustar os lotes de 14 conforme os déficits, sem criar excedentes para cumprir uma divisão temática. As metas abaixo são de eventos aleatórios distintos, sem contar os combates.
 
 | Tipo | Zonas | Meta | Afinidade de recursos |
