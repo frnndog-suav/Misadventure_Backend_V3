@@ -263,3 +263,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 232 | Coleção 123-123-123 | [Eventos do lote 09](232-colecao-123-123-123.md) | importado sem artes |
 | 233 | Coleção 123-123-123 | [Eventos do lote 10](233-colecao-123-123-123.md) | importado sem artes |
 | 234 | Coleção 123-123-123 | [Eventos do lote 11](234-colecao-123-123-123.md) | importado sem artes, etapa 05 concluída |
+| 235 | Coleção 123-123-123 | [Diagnóstico dos 96 combates](235-colecao-123-123-123.md) | etapa 06 aguardando aprovação |
