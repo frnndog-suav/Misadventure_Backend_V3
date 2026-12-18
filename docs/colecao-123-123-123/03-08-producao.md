@@ -8,7 +8,7 @@
 
 **Lote 06 importado sem artes.** [Fichas](05-lote-06-fichas.md) · [JSON](05-lote-06.json). Com 90 aleatórios, coastal tem 9/10, fluvial e lacustrine têm 7/8 cada. As vagas restantes seguem nos lotes 09 e 08, respectivamente. Restam 70 aleatórios.
 
-**Lote 07 em revisão.** [Fichas](05-lote-07-fichas.md) · [JSON](05-lote-07.json). Sete montanhosos e sete subterrâneos, sem artes. Após aprovação e importação, cada tipo terá 10/12. Restarão 56 aleatórios e 15 materiais sem entrega fixa. Reservar um montanhoso no lote 09 e o outro junto aos dois subterrâneos no lote 11.
+**Lote 07 importado sem artes.** [Fichas](05-lote-07-fichas.md) · [JSON](05-lote-07.json). Sete montanhosos e sete subterrâneos, sem artes. Com 104 aleatórios, cada tipo tem 10/12. Restam 56 aleatórios e 15 materiais sem entrega fixa. Reservar um montanhoso no lote 09 e o outro junto aos dois subterrâneos no lote 11.
 
 | Lote | Escopo proposto | Novas |
 |---|---|---:|
@@ -45,7 +45,7 @@ Ajustar a divisão temática conforme os déficits reais.
 
 ## 05 e 06 · Eventos e especializações econômicas
 
-Seis das 26 entregas foram criadas nos lotes 04 e 05. Reservar as 20 restantes marcadas “criar evento” em [02-materiais.csv](02-materiais.csv) nos lotes 07 a 11. Para a etapa 07, reservar duas missões especiais para as montarias indicadas na [distribuição econômica](02-economia.md).
+Onze das 26 entregas foram criadas nos lotes 04, 05 e 07. Reservar as 15 restantes marcadas “criar evento” em [02-materiais.csv](02-materiais.csv) nos lotes 08 a 11. Para a etapa 07, reservar duas missões especiais para as montarias indicadas na [distribuição econômica](02-economia.md).
 
 Classificados os [144 eventos existentes](eventos.csv) em 18/12/2026. Registrar afinidades e contar cada título uma vez pela região principal. Ajustar os lotes de 14 conforme os déficits, sem criar excedentes para cumprir uma divisão temática. As metas abaixo são de eventos aleatórios distintos, sem contar os combates.
 

@@ -204,6 +204,8 @@ lacustrine;rewardDecks;123-123-123.paves-da-ponte-suspensa;1;Alternativa;propost
 lacustrine;rewardDecks;123-123-123.smoking-de-pinguim-aristocrata;1;Principal;proposta
 lacustrine;rewardDecks;123-123-123.tamancos-de-balsa-individual;2;Alternativa;proposta
 mountainous;eventDecks;123-123-123.ninho-no-penhasco-ventoso;1;Renovar Pena de Grifo;proposta
+mountainous;eventDecks;123-123-123.o-coracao-do-granizo;1;Renovar Núcleo Criogênico;proposta
+mountainous;eventDecks;123-123-123.a-costura-da-neblina;1;Renovar Seda Polar;proposta
 mountainous;rewardDecks;123-123-123.caderno-de-afinacao-da-serra;1;Principal;proposta
 mountainous;rewardDecks;123-123-123.carvao-mineral;3;Principal;proposta
 mountainous;rewardDecks;123-123-123.couro-curtido;2;Alternativa;proposta
@@ -303,6 +305,10 @@ swamp;rewardDecks;123-123-123.cota-de-sangria-verde;1;Principal;proposta
 swamp;rewardDecks;123-123-123.galochas-de-sapo-coaxante;2;Principal;proposta
 swamp;rewardDecks;123-123-123.manto-de-camuflagem-do-pantano;1;Principal;proposta
 underground;eventDecks;123-123-123.ossario-do-arauto-esquecido;1;Renovar Essência Sombria;proposta
+underground;eventDecks;123-123-123.as-janelas-da-mina;1;Renovar Cristal Puro;proposta
+underground;eventDecks;123-123-123.o-ultimo-contrapeso;1;Renovar Lingote de Mithril;proposta
+underground;eventDecks;123-123-123.o-troco-da-montanha;1;Renovar Lingote de Ouro;proposta
+underground;eventDecks;123-123-123.o-desvio-emperrado;1;Placa de Comando Original;proposta
 underground;rewardDecks;123-123-123.carvao-mineral;2;Alternativa;proposta
 underground;rewardDecks;123-123-123.cristal-puro;2;Principal;proposta
 underground;rewardDecks;123-123-123.essencia-sombria;1;Principal;proposta

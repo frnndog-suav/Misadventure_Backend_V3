@@ -1,8 +1,8 @@
 # O Reino em Obras · Lote 07
 
-[Planejamento](05-lote-04.md) · [JSON para revisão](05-lote-07.json) · 18/12/2026
+[Planejamento](05-lote-04.md) · [JSON aprovado](05-lote-07.json) · 18/12/2026
 
-Proposta sem artes e sem importação. As âncoras inspiram o texto e cada evento vale para todo o deck do tipo. As fichas 3, 6, 8, 9 e 12 entregam os materiais por `grantReward`. A 13 entrega a Placa pelo mesmo mecanismo, independente da missão de Ferro-Fundo. As pistas são opcionais.
+14 eventos aprovados e importados como rascunhos sem artes. As âncoras inspiram o texto e cada evento vale para todo o deck do tipo. As fichas 3, 6, 8, 9 e 12 entregam os materiais por `grantReward`. A 13 entrega a Placa pelo mesmo mecanismo, independente da missão de Ferro-Fundo. As pistas são opcionais.
 
 ---
 

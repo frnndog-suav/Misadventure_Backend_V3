@@ -185,3 +185,17 @@ ID;Título;Tipo;Inimigos;Passos positivos ou slugs;Tipo de zona planejado;Dificu
 123-123-123.o-troco-da-lua;O Troco da Lua;randomEvent;;effect;lacustrine;;;;;L06 | sem arte | deck pendente
 123-123-123.lotacao-de-uma-ra;Lotação de Uma Rã;randomEvent;;argola-de-plastico;lacustrine;;;;;L06 | sem arte | deck pendente
 123-123-123.a-dobra-verde;A Dobra Verde;randomEvent;;effect;lacustrine;;;;;L06 | sem arte | deck pendente
+123-123-123.a-quarta-nota;A Quarta Nota;randomEvent;;drawRewards;mountainous;;;;;L07 | sem arte | deck pendente
+123-123-123.o-berrante-de-bolso;O Berrante de Bolso;randomEvent;;effect;mountainous;;;;;L07 | sem arte | deck pendente
+123-123-123.a-costura-da-neblina;A Costura da Neblina;randomEvent;;seda-polar;mountainous;;;;;L07 | sem arte | deck pendente
+123-123-123.o-peso-da-palavra;O Peso da Palavra;randomEvent;;drawRewards;mountainous;;;;;L07 | sem arte | deck pendente
+123-123-123.o-olho-do-arco;O Olho do Arco;randomEvent;;searchReward;mountainous;;;;;L07 | sem arte | deck pendente
+123-123-123.o-coracao-do-granizo;O Coração do Granizo;randomEvent;;nucleo-criogenico;mountainous;;;;;L07 | sem arte | deck pendente
+123-123-123.aposento-de-cabeca-para-baixo;Aposento de Cabeça para Baixo;randomEvent;;effect;mountainous;;;;;L07 | sem arte | deck pendente
+123-123-123.as-janelas-da-mina;As Janelas da Mina;randomEvent;;cristal-puro;underground;;;;;L07 | sem arte | deck pendente
+123-123-123.o-troco-da-montanha;O Troco da Montanha;randomEvent;;lingote-de-ouro;underground;;;;;L07 | sem arte | deck pendente
+123-123-123.o-eco-de-ontem;O Eco de Ontem;randomEvent;;effect;underground;;;;;L07 | sem arte | deck pendente
+123-123-123.a-ponte-de-costelas;A Ponte de Costelas;randomEvent;;searchReward;underground;;;;;L07 | sem arte | deck pendente
+123-123-123.o-ultimo-contrapeso;O Último Contrapeso;randomEvent;;lingote-de-mithril;underground;;;;;L07 | sem arte | deck pendente
+123-123-123.o-desvio-emperrado;O Desvio Emperrado;randomEvent;;placa-de-comando-original;underground;;;;;L07 | sem arte | deck pendente
+123-123-123.descida-sem-estacao;Descida sem Estação;randomEvent;;drawRewards;underground;;;;;L07 | sem arte | deck pendente

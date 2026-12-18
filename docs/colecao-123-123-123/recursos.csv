@@ -28,7 +28,7 @@ ID;Nome;Categoria;Raridade;Preço estoque;Ferramenta;Coletável por;Equipamentos
 123-123-123.couro-curtido;Couro Curtido;material;common;4;;descosturador;Botas de Caminhante Enlameadas ×1|Botas Ferradas de Alpinista ×1|Brigantina de Couro Fervido ×1|Calças de Caçador Reforçadas ×1|Calças de Lastro Variável ×1|Capuz de Couro Gasto ×1|Colete de Queijo de Emergência ×1|Cota de Sangria Verde ×1|Escudo de Molas da Estalagem ×1;Troca na Estalagem Torta;Encomenda da Estalagem Torta;;inhabited|mountainous;Vila do Carvalho Dourado;;proposta de coleta L02
 123-123-123.couro-fino;Couro Fino;material;uncommon;12;;;Sandálias do Vento Ligeiro ×1;Caravana do Batedor Sedento;;;inhabited|coastal;Vila do Carvalho Dourado;;proposta
 123-123-123.couro-sombrio;Couro Sombrio;material;rare;;;;Capuz do Último Eco ×1|Coturnos do Passo Espectral ×2|Perneiras das Sombras Silenciosas ×1;;;sem fonte fixa;swamp;;Reservar grantReward no lote regional;proposta
-123-123-123.cristal-puro;Cristal Puro;material;rare;;;escova;Diapasão da Pedra Oca ×1|Égide Espelhada de Cristal ×2;;;sem fonte fixa;underground;;Reservar grantReward no lote regional;proposta de coleta L02
+123-123-123.cristal-puro;Cristal Puro;material;rare;;;escova;Diapasão da Pedra Oca ×1|Égide Espelhada de Cristal ×2;As Janelas da Mina;;;underground;;;proposta de coleta L02
 123-123-123.dente-do-pente-da-bruxa;Dente do Pente da Bruxa;relic;rare;;;;;;;;swamp;;;proposta
 123-123-123.ectoplasma;Ectoplasma;material;rare;;;;Capuz do Último Eco ×1|Coturnos do Passo Espectral ×1|Manto da Última Reverência ×2;Fogo-Fátuo do Brejo;O Canto da Bruxa do Mangue;;lacustrine;;;proposta
 123-123-123.escama-draconica;Escama Dracônica;material;epic;;;;Baluarte Dracônico de Basalto ×1|Couraça de Escamas de Dragão ×2;;;sem fonte fixa;volcanic;;Reservar grantReward no lote regional;proposta
@@ -54,8 +54,8 @@ ID;Nome;Categoria;Raridade;Preço estoque;Ferramenta;Coletável por;Equipamentos
 123-123-123.lingote-de-bronze;Lingote de Bronze;material;common;4;;;Diapasão da Pedra Oca ×1|Grevas de Bronze Antigo ×1;;;sem fonte fixa;fortified|volcanic;Valoria, a Capital Real;;proposta
 123-123-123.lingote-de-ferro;Lingote de Ferro;material;common;4;;;Foice do Trigo Dormente ×1|Frigideira de Ferro Fundido da Vovó ×1;Caldeira de Pressão Crítica;;;fortified|volcanic;Valoria, a Capital Real;;proposta
 123-123-123.lingote-de-latao;Lingote de Latão;material;common;4;;ima;Adaga Serrilhada de Latão ×1|Astrolábio da Duna Fixa ×1|Viseira da Via Interditada ×1;Pepitas na Corredeira;;;industrial|underground;Valoria, a Capital Real;;proposta de coleta L02
-123-123-123.lingote-de-mithril;Lingote de Mithril;material;rare;;;;Coxotes de Malha de Mithril ×1;;;sem fonte fixa;underground;;Reservar grantReward no lote regional;proposta
-123-123-123.lingote-de-ouro;Lingote de Ouro;material;rare;;;escova;Diadema do Sol Poente ×2;;;sem fonte fixa;underground;;Reservar grantReward no lote regional;proposta de coleta L02
+123-123-123.lingote-de-mithril;Lingote de Mithril;material;rare;;;;Coxotes de Malha de Mithril ×1;O Último Contrapeso;;;underground;;;proposta
+123-123-123.lingote-de-ouro;Lingote de Ouro;material;rare;;;escova;Diadema do Sol Poente ×2;O Troco da Montanha;;;underground;;;proposta de coleta L02
 123-123-123.lingote-de-prata;Lingote de Prata;material;uncommon;12;;ima;Égide Espelhada de Cristal ×1|Sinetes do Voto Partido ×1;Relicário do Sol Poente;;;underground|mountainous;Arcana, a Torre dos Magos;;proposta de coleta L02
 123-123-123.lona-encerada;Lona Encerada;material;common;4;;descosturador;Botins da Maré Vazada ×1|Cortina de Banheiro do Arquimago ×1;Naufrágio da Lona Salgada;;;inhabited|desert;Porto de Maré-Alta;;proposta de coleta L02
 123-123-123.madeira-de-freixo;Madeira de Freixo;material;common;4;;serrote;Carimbo de Indeferir Milagres ×1|Foice do Trigo Dormente ×1|Lança de Freixo de Milícia ×1;Tronco Oco de Teixo|O Avesso da Marca;;;forest|swamp;Vila do Carvalho Dourado;;proposta de coleta L02
@@ -70,7 +70,7 @@ ID;Nome;Categoria;Raridade;Preço estoque;Ferramenta;Coletável por;Equipamentos
 123-123-123.mola-de-aco;Mola de Aço;material;uncommon;12;;alicate;Calças de Lastro Variável ×1|Calções do Pulo Parcelado ×1|Escudo de Molas da Estalagem ×2|Teclado Mecânico Barulhento do Bardo ×1;Catapulta de Aves Improvisada;;;industrial|fortified;Valoria, a Capital Real;;proposta de coleta L02
 123-123-123.molde-do-paves-suspenso;Molde do Pavês Suspenso;document;uncommon;;;;;;;;fortified|mountainous;;;proposta
 123-123-123.musgo-brilhante;Musgo Brilhante;material;uncommon;12;;;Broche de Luz Perdida ×1|Manto de Camuflagem do Pântano ×1;Clareira do Musgo Fosforescente;Segredos do Bosque de Teixo;;swamp|lacustrine;Arcana, a Torre dos Magos;;proposta
-123-123-123.nucleo-criogenico;Núcleo Criogênico;material;epic;;;;Porta de Geladeira Blindada ×1;;;sem fonte fixa;mountainous;;Reservar grantReward no lote regional;proposta
+123-123-123.nucleo-criogenico;Núcleo Criogênico;material;epic;;;;Porta de Geladeira Blindada ×1;O Coração do Granizo;;;mountainous;;;proposta
 123-123-123.nucleo-de-magma;Núcleo de Magma;material;epic;;;;Sudário de Cinzas Vulcânicas ×1;;;sem fonte fixa;volcanic;;Reservar grantReward no lote regional;proposta
 123-123-123.nucleo-de-terra;Núcleo de Terra;material;epic;;;;Sabatons do Colosso de Ferro ×1;O Peso do Mundo;;;grassland;;;proposta
 123-123-123.oleo-de-trilho-vivo;Óleo de Trilho Vivo;consumable;uncommon;11;;;;;;;industrial|fortified;Porto de Maré-Alta;;proposta
@@ -108,7 +108,7 @@ ID;Nome;Categoria;Raridade;Preço estoque;Ferramenta;Coletável por;Equipamentos
 123-123-123.rolo-de-linho;Rolo de Linho;material;common;4;;descosturador;Calções de Batedor do Deserto ×1|Capa de Fila Preferencial ×1|Túnica de Linho Rústico ×1;Caravana do Batedor Sedento|Galinheiro em Fuga|Junco Trançado da Margem;;;inhabited|desert;Campos Dourados de Trigo;;proposta de coleta L02
 123-123-123.rubi-solar;Rubi Solar;material;epic;;;;Asas Tecidas da Fênix ×1|Badalo do Meio-Dia ×1;;;sem fonte fixa;religious;;Reservar grantReward no lote regional;proposta
 123-123-123.sal-de-vigilia;Sal de Vigília;consumable;common;5;;;;;;;religious|desert;Arcana, a Torre dos Magos;;proposta
-123-123-123.seda-polar;Seda Polar;material;epic;;;;Smoking de Pinguim Aristocrata ×2;;;sem fonte fixa;mountainous;;Reservar grantReward no lote regional;proposta
+123-123-123.seda-polar;Seda Polar;material;epic;;;;Smoking de Pinguim Aristocrata ×2;A Costura da Neblina;;;mountainous;;;proposta
 123-123-123.seiva-toxica;Seiva Tóxica;material;uncommon;12;;;Cajado Retorcido de Raiz-Morta ×1|Cota de Sangria Verde ×1;Extração de Seiva Venenosa;O Canto da Bruxa do Mangue;;swamp|lacustrine;Campos Dourados de Trigo;;proposta
 123-123-123.semente-de-segunda-folha;Semente de Segunda Folha;consumable;uncommon;12;;pinca;;;;;forest|mountainous;;Vasculhar com pinca;proposta
 123-123-123.semente-estelar;Semente Estelar;material;epic;;;;Cetro Primordial da Árvore-Mundo ×1;A Flor que Pisca;;;grassland;;;proposta
@@ -235,7 +235,7 @@ ID;Nome;Categoria;Raridade;Preço estoque;Ferramenta;Coletável por;Equipamentos
 123-123-123.locomula-do-terceiro-turno;Locomula do Terceiro Turno;mount;epic;;;;;;;;industrial;;Missão especial a criar na etapa 07;proposta
 123-123-123.anel-da-arvore-mae;Anel da Árvore-Mãe;special;legendary;;;;;A Estaca que Criou Raiz;;conclusão;forest;não;Missão reservada no lote 12;arte aprovada
 123-123-123.selo-real-amassado;Selo Real Amassado;special;legendary;;;;;;;conclusão;fortified;não;Reservados evento do lote 10 e missão do lote 12;arte aprovada
-123-123-123.placa-de-comando-original;Placa de Comando Original;special;legendary;;;;;;;conclusão;underground;não;Reservados evento do lote 07 e missão do lote 12;arte aprovada
+123-123-123.placa-de-comando-original;Placa de Comando Original;special;legendary;;;;;O Desvio Emperrado;;conclusão;underground;não;Missão reservada no lote 12;arte aprovada
 123-123-123.picareta-de-contracanto;Picareta de Contracanto;tool;common;20;picareta;;;;;;mountainous;Valoria, a Capital Real;;arte aprovada, distribuição proposta L02
 123-123-123.rede-de-meia-ponte;Rede de Meia Ponte;tool;common;20;rede;;;;;;fluvial;Porto de Maré-Alta;;arte aprovada, distribuição proposta L02
 123-123-123.peneira-de-luar;Peneira de Luar;tool;uncommon;25;peneira;;;;;;lacustrine;Arcana, a Torre dos Magos;;arte aprovada, distribuição proposta L02

@@ -18,7 +18,7 @@ ID;Material;Região;Pico de consumo por tentativa;Maior custo até máximo sem f
 123-123-123.couro-curtido;Couro Curtido;inhabited;1;8;53;5;Vila do Carvalho Dourado;;planejar estoque
 123-123-123.couro-fino;Couro Fino;inhabited;1;10;10;3;Vila do Carvalho Dourado;;planejar estoque
 123-123-123.couro-sombrio;Couro Sombrio;swamp;2;20;37;2;Novo evento em swamp;2;criar evento
-123-123-123.cristal-puro;Cristal Puro;underground;2;20;27;2;Novo evento em underground;2;criar evento
+123-123-123.cristal-puro;Cristal Puro;underground;2;20;27;2;As Janelas da Mina;2;vincular evento
 123-123-123.ectoplasma;Ectoplasma;lacustrine;2;20;37;2;Fogo-Fátuo do Brejo;1;vincular evento
 123-123-123.escama-draconica;Escama Dracônica;volcanic;2;20;30;2;Novo evento em volcanic;2;criar evento
 123-123-123.essencia-sombria;Essência Sombria;underground;1;10;30;1;Ossário do Arauto Esquecido;1;vincular evento
@@ -35,8 +35,8 @@ ID;Material;Região;Pico de consumo por tentativa;Maior custo até máximo sem f
 123-123-123.lingote-de-bronze;Lingote de Bronze;fortified;1;8;15;5;Valoria, a Capital Real;;planejar estoque
 123-123-123.lingote-de-ferro;Lingote de Ferro;fortified;1;7;12;5;Valoria, a Capital Real;;planejar estoque
 123-123-123.lingote-de-latao;Lingote de Latão;industrial;1;8;21;5;Valoria, a Capital Real;;planejar estoque
-123-123-123.lingote-de-mithril;Lingote de Mithril;underground;1;10;10;1;Novo evento em underground;1;criar evento
-123-123-123.lingote-de-ouro;Lingote de Ouro;underground;2;20;20;2;Novo evento em underground;2;criar evento
+123-123-123.lingote-de-mithril;Lingote de Mithril;underground;1;10;10;1;O Último Contrapeso;1;vincular evento
+123-123-123.lingote-de-ouro;Lingote de Ouro;underground;2;20;20;2;O Troco da Montanha;2;vincular evento
 123-123-123.lingote-de-prata;Lingote de Prata;underground;1;10;15;3;Arcana, a Torre dos Magos;;planejar estoque
 123-123-123.lona-encerada;Lona Encerada;inhabited;1;6;11;5;Porto de Maré-Alta;;planejar estoque
 123-123-123.madeira-de-freixo;Madeira de Freixo;forest;1;7;17;5;Vila do Carvalho Dourado;;planejar estoque
@@ -48,7 +48,7 @@ ID;Material;Região;Pico de consumo por tentativa;Maior custo até máximo sem f
 123-123-123.minerio-de-ferro;Minério de Ferro;mountainous;2;16;48;5;Valoria, a Capital Real;;planejar estoque
 123-123-123.mola-de-aco;Mola de Aço;industrial;2;16;36;3;Valoria, a Capital Real;;planejar estoque
 123-123-123.musgo-brilhante;Musgo Brilhante;swamp;1;9;17;3;Arcana, a Torre dos Magos;;planejar estoque
-123-123-123.nucleo-criogenico;Núcleo Criogênico;mountainous;1;10;10;1;Novo evento em mountainous;1;criar evento
+123-123-123.nucleo-criogenico;Núcleo Criogênico;mountainous;1;10;10;1;O Coração do Granizo;1;vincular evento
 123-123-123.nucleo-de-magma;Núcleo de Magma;volcanic;1;10;10;1;Novo evento em volcanic;1;criar evento
 123-123-123.nucleo-de-terra;Núcleo de Terra;grassland;1;10;10;1;O Peso do Mundo;1;vincular evento
 123-123-123.osso-antigo;Osso Antigo;underground;2;20;20;3;Arcana, a Torre dos Magos;;planejar estoque
@@ -72,7 +72,7 @@ ID;Material;Região;Pico de consumo por tentativa;Maior custo até máximo sem f
 123-123-123.rolo-de-la-grossa;Rolo de Lã Grossa;rural;1;7;12;5;Campos Dourados de Trigo;;planejar estoque
 123-123-123.rolo-de-linho;Rolo de Linho;inhabited;1;5;15;5;Campos Dourados de Trigo;;planejar estoque
 123-123-123.rubi-solar;Rubi Solar;religious;1;10;20;1;Novo evento em religious;1;criar evento
-123-123-123.seda-polar;Seda Polar;mountainous;2;20;20;2;Novo evento em mountainous;2;criar evento
+123-123-123.seda-polar;Seda Polar;mountainous;2;20;20;2;A Costura da Neblina;2;vincular evento
 123-123-123.seiva-toxica;Seiva Tóxica;swamp;1;10;17;3;Campos Dourados de Trigo;;planejar estoque
 123-123-123.semente-estelar;Semente Estelar;grassland;1;10;10;1;A Flor que Pisca;1;vincular evento
 123-123-123.sucata-plastica;Sucata Plástica;lacustrine;1;8;13;5;Valoria, a Capital Real;;planejar estoque

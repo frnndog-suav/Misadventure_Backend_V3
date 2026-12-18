@@ -73,3 +73,7 @@ Consumíveis em rewardDecks antes e depois, rural 1→4, forest 4→6, undergrou
 ## Lote 06 · 18/12/2026
 
 [14 rascunhos sem arte](05-lote-06-fichas.md). O Nó do Afogado entrega Corda Encerada, Sal de Prumo entrega Pedra de Sal, A Emenda do Vau entrega Trança de Junco Seco e Lotação de Uma Rã entrega Argola de Plástico. Uma unidade por sucesso. A Argola ganha fonte fixa além do mercado planejado. Restam 20 materiais marcados “criar evento”. Proposta de uma cópia por fonte nova, totalizando 18 cópias de eventos e 648 de recompensas. As buscas de Gancho de Recuperação e Fôlego Engarrafado dependem do estoque. Conferir na etapa 10.
+
+## Lote 07 · 18/12/2026
+
+[14 rascunhos sem arte](05-lote-07-fichas.md). A Costura da Neblina entrega Seda Polar ×2, O Coração do Granizo entrega Núcleo Criogênico ×1, As Janelas da Mina entrega Cristal Puro ×2, O Troco da Montanha entrega Lingote de Ouro ×2 e O Último Contrapeso entrega Lingote de Mithril ×1. Restam 15 materiais marcados “criar evento”. O Desvio Emperrado entrega a Placa de Comando Original ×1 independentemente da missão do lote 12. As buscas de Gema Bruta e Osso Antigo dependem do estoque. Proposta de uma cópia por fonte fixa nova, totalizando 24 cópias de eventos e 648 de recompensas. Conferir na etapa 10.

@@ -175,6 +175,57 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.a-costura-da-neblina",
+    "title": "A Costura da Neblina",
+    "flavorText": "Uma fileira de pontos brancos atravessa a névoa. Um batedor corta o primeiro e a encosta inteira começa a descosturar. Enrole os fios depressa.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Destreza + 1 Inteligência.",
+        "kind": "attributes",
+        "specific": {
+          "dexterity": 1,
+          "intelligence": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 2 Seda Polar.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.seda-polar",
+          "copies": 2
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 6 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 6 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 6
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 12,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.a-dobra-verde",
     "title": "A Dobra Verde",
     "flavorText": "Uma sombra passa sobre a lagoa. A vitória-régia começa a fechar pelas bordas e os remos ficam do lado de fora. No centro, duas nervuras ainda cedem sob os pés.",
@@ -552,6 +603,56 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.a-ponte-de-costelas",
+    "title": "A Ponte de Costelas",
+    "flavorText": "Os mineiros amarraram costelas imensas para vencer o vão. Na metade da travessia, a ponte inspira.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Força + 1 Destreza.",
+        "kind": "attributes",
+        "specific": {
+          "strength": 1,
+          "dexterity": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Procure Osso Antigo no deck de recompensas da zona. Receba 1 cópia se encontrar. Embaralhe o deck mesmo se a busca falhar.",
+      "steps": [
+        {
+          "type": "searchReward",
+          "cardId": "123-123-123.osso-antigo"
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 5 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 5 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 5
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": null,
+    "noEscape": true,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.a-porta-da-seca",
     "title": "A Porta da Seca",
     "flavorText": "Um barqueiro aponta uma dobradiça atrás da queda. Quando o sol atravessa os cristais, a sombra de uma chave cai bem no meio da sua mão.",
@@ -598,6 +699,56 @@
       ]
     },
     "escapeThreshold": 10,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.a-quarta-nota",
+    "title": "A Quarta Nota",
+    "flavorText": "O vento toca três pedras por vez. Hoje uma quarta nota vem do vale. Um pastor encosta o ouvido no chão e reconhece o passo do golem.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Inteligência + 1 Sabedoria.",
+        "kind": "attributes",
+        "specific": {
+          "intelligence": 1,
+          "wisdom": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Compre 1 recompensa da zona.",
+      "steps": [
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 3 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 3 de ouro.",
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 3
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 9,
     "noEscape": false,
     "status": "draft"
   },
@@ -1071,6 +1222,67 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.aposento-de-cabeca-para-baixo",
+    "title": "Aposento de Cabeça para Baixo",
+    "flavorText": "Os morcegos cederam o canto mais quente da gruta. A diária inclui dois ganchos para as botas e uma almofada no chão, por precaução.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Sorte + 1 qualquer.",
+        "kind": "attributes",
+        "specific": {
+          "luck": 1
+        },
+        "any": 1
+      }
+    ],
+    "goodOutcome": {
+      "text": "Restaure 4 de Vigor.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Restaure 4 de Vigor.",
+            "activation": [
+              {
+                "kind": "restoreVigor",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 2 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 2 de ouro.",
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 2
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 8,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.armadilha-de-caca-enferrujada",
     "artAssetId": "7d5d440ee080ecb9d83af7ea82d57666df98a1178a567cc3310360c3c0730aeb.jpg",
     "title": "Armadilha de Caça Enferrujada",
@@ -1201,6 +1413,57 @@
       ]
     },
     "escapeThreshold": 11,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.as-janelas-da-mina",
+    "title": "As Janelas da Mina",
+    "flavorText": "Os mineiros encaixaram duas lâminas de cristal na parede do abrigo. A luz que passa por elas desenha a planta da mina até no pão da merenda.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Inteligência + 1 Sabedoria.",
+        "kind": "attributes",
+        "specific": {
+          "intelligence": 1,
+          "wisdom": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 2 Cristal Puro.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.cristal-puro",
+          "copies": 2
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 4 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 4 de ouro.",
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 9,
     "noEscape": false,
     "status": "draft"
   },
@@ -2268,6 +2531,57 @@
     "id": "123-123-123.de-olhos-na-estaca",
     "title": "De Olhos na Estaca",
     "flavorText": "Toda vez que alguém pisca, a estaca do desvio avança um palmo em direção ao barranco. Os batedores precisam arrancá-la antes que a primeira carroça faça a curva.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Força + 1 Sanidade + 1 Resistência.",
+        "kind": "attributes",
+        "specific": {
+          "strength": 1,
+          "sanity": 1,
+          "endurance": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Compre 2 recompensas da zona.",
+      "steps": [
+        {
+          "type": "drawRewards",
+          "count": 2
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 7 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 7 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 7
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 14,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.descida-sem-estacao",
+    "title": "Descida sem Estação",
+    "flavorText": "O vagão de ferramentas passou pelo fim dos trilhos e continuou descendo. A corrente presa ao seu cinto acaba de ficar esticada.",
     "requirements": [
       {
         "id": "resolver",
@@ -3656,6 +3970,68 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.o-berrante-de-bolso",
+    "title": "O Berrante de Bolso",
+    "flavorText": "O pastor jura que a pedrinha assobia sozinha. A cabra que a engoliu agora chama o rebanho toda vez que soluça.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Destreza + 1 Carisma.",
+        "kind": "attributes",
+        "specific": {
+          "dexterity": 1,
+          "charisma": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Ganhe 5 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Ganhe 5 de ouro.",
+            "activation": [
+              {
+                "kind": "gainGold",
+                "amount": 5
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 2 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 2 de ouro.",
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 2
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 8,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.o-canal-de-pe",
     "title": "O Canal de Pé",
     "flavorText": "A comporta gira de lado e o canal sobe feito uma parede. Do alto, um barqueiro joga uma corda vermelha para quem ainda tem os pés no cais.",
@@ -3718,6 +4094,108 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.o-coracao-do-granizo",
+    "title": "O Coração do Granizo",
+    "flavorText": "No centro de uma bola de granizo gira uma peça da forja. Cada volta acrescenta uma camada de gelo. Quebre a casca antes que ela alcance suas botas.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Força + 1 Resistência + 1 qualquer.",
+        "kind": "attributes",
+        "specific": {
+          "strength": 1,
+          "endurance": 1
+        },
+        "any": 1
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Núcleo Criogênico.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.nucleo-criogenico",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 5 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 5 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 5
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 11,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.o-desvio-emperrado",
+    "title": "O Desvio Emperrado",
+    "flavorText": "Os mineiros travaram os trilhos com a matriz de ferro escondida pelos fundidores. Um puxão na alavanca solta a placa. Nos sulcos, a ordem do Empreiteiro Perpétuo.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Inteligência + 1 Espírito.",
+        "kind": "attributes",
+        "specific": {
+          "intelligence": 1,
+          "spirit": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Placa de Comando Original.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.placa-de-comando-original",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 6 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 6 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 6
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 12,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.o-eco-da-chamada",
     "title": "O Eco da Chamada",
     "flavorText": "Os guardiões ouviram o golem numerar as árvores para o corte. Agora um tronco oco repete a lista de trás para a frente e engasga sempre no mesmo número.",
@@ -3764,6 +4242,68 @@
       ]
     },
     "escapeThreshold": 9,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.o-eco-de-ontem",
+    "title": "O Eco de Ontem",
+    "flavorText": "Do outro lado da ponte partida, sua voz pede silêncio. Logo depois, uma voz de ferro repete “eliminar todos os obstáculos”. Você ainda nem abriu a boca.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Espírito + 1 Sanidade.",
+        "kind": "attributes",
+        "specific": {
+          "spirit": 1,
+          "sanity": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Compre 2 cartas do deck de atributos.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Compre 2 cartas do deck de atributos.",
+            "activation": [
+              {
+                "kind": "drawCards",
+                "count": 2
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 6 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 6 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 6
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 11,
     "noEscape": false,
     "status": "draft"
   },
@@ -3916,6 +4456,106 @@
     },
     "escapeThreshold": null,
     "noEscape": true,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.o-olho-do-arco",
+    "title": "O Olho do Arco",
+    "flavorText": "Por uma fresta no arco, um batedor viu o sol nascer duas vezes. A segunda luz ainda está lá, presa entre as pedras.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Destreza + 1 Sabedoria.",
+        "kind": "attributes",
+        "specific": {
+          "dexterity": 1,
+          "wisdom": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Procure Gema Bruta no deck de recompensas da zona. Receba 1 cópia se encontrar. Embaralhe o deck mesmo se a busca falhar.",
+      "steps": [
+        {
+          "type": "searchReward",
+          "cardId": "123-123-123.gema-bruta"
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 4 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 4 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 10,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.o-peso-da-palavra",
+    "title": "O Peso da Palavra",
+    "flavorText": "Os batedores oferecem provisões por notícias do outro lado do desfiladeiro. Para cada mentira, põem uma pedra na sua mochila. Já separaram uma bem grande.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Espírito + 1 Carisma.",
+        "kind": "attributes",
+        "specific": {
+          "spirit": 1,
+          "charisma": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Compre 1 recompensa da zona.",
+      "steps": [
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 3 de ouro.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 3 de ouro.",
+            "activation": [
+              {
+                "kind": "loseGold",
+                "amount": 3
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 8,
+    "noEscape": false,
     "status": "draft"
   },
   {
@@ -4182,6 +4822,57 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.o-troco-da-montanha",
+    "title": "O Troco da Montanha",
+    "flavorText": "O caixa da mina ficou sem moedas. Para acertar a diferença, oferece duas barras de ouro e pede que você leve também o carrinho de mão.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Carisma + 1 Força.",
+        "kind": "attributes",
+        "specific": {
+          "charisma": 1,
+          "strength": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 2 Lingote de Ouro.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.lingote-de-ouro",
+          "copies": 2
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 6 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 6 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 6
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 12,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.o-turno-da-gaivota",
     "title": "O Turno da Gaivota",
     "flavorText": "O vigia ensinou uma gaivota a tocar o sino quando avistasse um navio. Agora ela exige um peixe por badalada e há uma frota inteira no horizonte.",
@@ -4240,6 +4931,58 @@
       ]
     },
     "escapeThreshold": 8,
+    "noEscape": false,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.o-ultimo-contrapeso",
+    "title": "O Último Contrapeso",
+    "flavorText": "Só resta uma barra de mithril na gaiola que sustenta o elevador. Para tirá-la, os mineiros precisam calçar a roda enquanto a cabine passa.",
+    "requirements": [
+      {
+        "id": "resolver",
+        "text": "Pague 1 Força + 1 Sanidade + 1 Resistência.",
+        "kind": "attributes",
+        "specific": {
+          "strength": 1,
+          "sanity": 1,
+          "endurance": 1
+        },
+        "any": 0
+      }
+    ],
+    "goodOutcome": {
+      "text": "Receba 1 Lingote de Mithril.",
+      "steps": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.lingote-de-mithril",
+          "copies": 1
+        }
+      ]
+    },
+    "badOutcome": {
+      "text": "Perca 7 de vida.",
+      "steps": [
+        {
+          "type": "effect",
+          "effect": {
+            "text": "Perca 7 de vida.",
+            "activation": [
+              {
+                "kind": "loseLife",
+                "amount": 7
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        }
+      ]
+    },
+    "escapeThreshold": 14,
     "noEscape": false,
     "status": "draft"
   },
