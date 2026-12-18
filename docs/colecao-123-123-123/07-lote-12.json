@@ -1,0 +1,184 @@
+{
+  "formatVersion": 1,
+  "mode": "cards",
+  "collectionId": "123-123-123",
+  "cards": [
+    {
+      "type": "zoneQuest",
+      "slug": "duzentos-invernos",
+      "title": "Duzentos Invernos",
+      "summary": "Prove aos Guardiões do Carvalho que a floresta é mais antiga que a estrada e receba o Anel da Árvore-Mãe.",
+      "stages": [
+        {
+          "type": "randomEvent",
+          "text": "Acorde o agrimensor que cochila sobre o mapa da nova estrada.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "forest"
+          },
+          "eventCardId": "123-123-123.a-sesta-do-agrimensor"
+        },
+        {
+          "type": "interaction",
+          "text": "Anote os números de lote que as árvores repetem no Bosque dos Sussurros.",
+          "location": {
+            "type": "zoneTitle",
+            "title": "Bosque dos Sussurros"
+          }
+        },
+        {
+          "type": "objectives",
+          "text": "Afaste da mata quem já marca troncos para derrubar.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "forest"
+          },
+          "randomEventSuccesses": 0,
+          "combatVictories": 1
+        },
+        {
+          "type": "interaction",
+          "text": "Leia os números aos Guardiões do Carvalho na Clareira da Árvore-Mãe.",
+          "location": {
+            "type": "zoneTitle",
+            "title": "Clareira da Árvore-Mãe"
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.anel-da-arvore-mae",
+          "copies": 1
+        },
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.madeira-viva",
+          "copies": 1
+        },
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "type": "zoneQuest",
+      "slug": "o-selo-sob-a-grade",
+      "title": "O Selo sob a Grade",
+      "summary": "Consiga uma ordem de busca em Valoria e recupere o Selo Real Amassado antes que a Fortaleza o perca de vez.",
+      "stages": [
+        {
+          "type": "interaction",
+          "text": "Peça aos Fiscais de Valoria uma ordem de busca carimbada.",
+          "location": {
+            "type": "zoneTitle",
+            "title": "Valoria, a Capital Real"
+          }
+        },
+        {
+          "type": "randomEvent",
+          "text": "Passe pela Inspeção do Inquisidor Cego com a ordem em mãos.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "fortified"
+          },
+          "eventCardId": "123-123-123.inspecao-do-inquisidor-cego"
+        },
+        {
+          "type": "objectives",
+          "text": "Resolva um evento e vença um combate nas muralhas enquanto procura o mensageiro.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "fortified"
+          },
+          "randomEventSuccesses": 1,
+          "combatVictories": 1
+        },
+        {
+          "type": "interaction",
+          "text": "Apresente a ordem ao portão da Fortaleza da Muralha de Ferro.",
+          "location": {
+            "type": "zoneTitle",
+            "title": "Fortaleza da Muralha de Ferro"
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.selo-real-amassado",
+          "copies": 1
+        },
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.lingote-de-ferro",
+          "copies": 1
+        },
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "type": "zoneQuest",
+      "slug": "a-matriz-de-ferro-fundo",
+      "title": "A Matriz de Ferro-Fundo",
+      "summary": "Ajude os Fundidores de Pedraforja a resgatar a Placa de Comando Original escondida nas minas.",
+      "stages": [
+        {
+          "type": "interaction",
+          "text": "Ouça dos Fundidores de Pedraforja onde a matriz foi escondida.",
+          "location": {
+            "type": "zoneTitle",
+            "title": "Pedraforja, a Cidadela Anã"
+          }
+        },
+        {
+          "type": "randomEvent",
+          "text": "Desça pelo poço que perdeu a última estação.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "underground"
+          },
+          "eventCardId": "123-123-123.descida-sem-estacao"
+        },
+        {
+          "type": "objectives",
+          "text": "Abra caminho por duas galerias ocupadas.",
+          "location": {
+            "type": "zoneType",
+            "zoneType": "underground"
+          },
+          "randomEventSuccesses": 0,
+          "combatVictories": 2
+        },
+        {
+          "type": "interaction",
+          "text": "Destrave a matriz dos trilhos nas Minas Abandonadas de Ferro-Fundo.",
+          "location": {
+            "type": "zoneTitle",
+            "title": "Minas Abandonadas de Ferro-Fundo"
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.placa-de-comando-original",
+          "copies": 1
+        },
+        {
+          "type": "grantReward",
+          "cardId": "123-123-123.minerio-de-ferro",
+          "copies": 2
+        },
+        {
+          "type": "drawRewards",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}
