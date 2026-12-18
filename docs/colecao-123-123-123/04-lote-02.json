@@ -6,7 +6,7 @@
     {
       "type": "item",
       "slug": "picareta-de-contracanto",
-      "artAssetId": null,
+      "artAssetId": "3044ca4835e29f4032d59ebe21482144ea30dffcb01aa08eb79514cc222ccfe9.webp",
       "name": "Picareta de Contracanto",
       "flavorText": "Na Encosta, a pedra canta primeiro. O mineiro só precisa acertar o tempo.",
       "itemCategory": "tool",
@@ -27,7 +27,7 @@
     {
       "type": "item",
       "slug": "rede-de-meia-ponte",
-      "artAssetId": null,
+      "artAssetId": "e85a066f31bc9070524eed2dc26fc66bfa3cbc54e0ab84180a5854e0ea873478.webp",
       "name": "Rede de Meia Ponte",
       "flavorText": "Os barqueiros cobram meia passagem. A outra metade vem na rede.",
       "itemCategory": "tool",
@@ -48,7 +48,7 @@
     {
       "type": "item",
       "slug": "peneira-de-luar",
-      "artAssetId": null,
+      "artAssetId": "3dad3e044f44eed97ab19f0bae5adccbcf7b6d0b9699e7dca9d4e62242aed3b9.webp",
       "name": "Peneira de Luar",
       "flavorText": "O oráculo pediu que guardassem tudo o que brilhasse. Já encheu três sacos de plástico.",
       "itemCategory": "tool",
@@ -69,7 +69,7 @@
     {
       "type": "item",
       "slug": "alicate-do-terceiro-turno",
-      "artAssetId": null,
+      "artAssetId": "82fb1e54f6562053e306d686c3bd72537bd99f6dcf91551334ad64561a98a5af.webp",
       "name": "Alicate do Terceiro Turno",
       "flavorText": "O golem pediu uma folga. O mestre apertou a junta.",
       "itemCategory": "tool",
@@ -90,7 +90,7 @@
     {
       "type": "item",
       "slug": "descosturador-de-palafita",
-      "artAssetId": null,
+      "artAssetId": "eadbcb78c5316fc3dfae9ac23b46ca2fe209412d47bdff0d2420f7e415e852a1.webp",
       "name": "Descosturador de Palafita",
       "flavorText": "Bastou puxar a linha certa para a barraca do fiscal voltar a ser vela.",
       "itemCategory": "tool",
@@ -111,7 +111,7 @@
     {
       "type": "item",
       "slug": "detector-de-troco-real",
-      "artAssetId": null,
+      "artAssetId": "b2d26b20c096c65e5507c90365be269a157be06f3da4c92415efa81fabaf341d.webp",
       "name": "Detector de Troco Real",
       "flavorText": "Apita perto de qualquer objeto de valor. A ventosa custou oito impostos.",
       "itemCategory": "tool",
@@ -132,7 +132,7 @@
     {
       "type": "item",
       "slug": "serrote-dos-desvios",
-      "artAssetId": null,
+      "artAssetId": "53a21d136b9edd480b1d13c61d269a5c7e2bdc2bb01035487f946746b74dacc8.webp",
       "name": "Serrote dos Desvios",
       "flavorText": "A estrada fez a curva. O andaime seguiu reto.",
       "itemCategory": "tool",
@@ -153,7 +153,7 @@
     {
       "type": "item",
       "slug": "escova-de-escavacao-real",
-      "artAssetId": null,
+      "artAssetId": "a8baa01443446436bedf9bb4f7972b42934c12e892aaa09c28034516ef7d5172.webp",
       "name": "Escova de Escavação Real",
       "flavorText": "Sob a terceira camada de poeira apareceu a verba da primeira obra.",
       "itemCategory": "tool",

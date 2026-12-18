@@ -236,11 +236,11 @@ ID;Nome;Categoria;Raridade;Preço estoque;Ferramenta;Coletável por;Equipamentos
 123-123-123.anel-da-arvore-mae;Anel da Árvore-Mãe;special;legendary;;;;;;;conclusão;forest;não;Reservados evento do lote 05 e missão do lote 12;arte aprovada
 123-123-123.selo-real-amassado;Selo Real Amassado;special;legendary;;;;;;;conclusão;fortified;não;Reservados evento do lote 10 e missão do lote 12;arte aprovada
 123-123-123.placa-de-comando-original;Placa de Comando Original;special;legendary;;;;;;;conclusão;underground;não;Reservados evento do lote 07 e missão do lote 12;arte aprovada
-123-123-123.picareta-de-contracanto;Picareta de Contracanto;tool;common;20;picareta;;;;;;mountainous;Valoria, a Capital Real;;proposta L02
-123-123-123.rede-de-meia-ponte;Rede de Meia Ponte;tool;common;20;rede;;;;;;fluvial;Porto de Maré-Alta;;proposta L02
-123-123-123.peneira-de-luar;Peneira de Luar;tool;uncommon;25;peneira;;;;;;lacustrine;Arcana, a Torre dos Magos;;proposta L02
-123-123-123.alicate-do-terceiro-turno;Alicate do Terceiro Turno;tool;common;20;alicate;;;;;;industrial;Valoria, a Capital Real;;proposta L02
-123-123-123.descosturador-de-palafita;Descosturador de Palafita;tool;common;20;descosturador;;;;;;inhabited;Vila do Carvalho Dourado;;proposta L02
-123-123-123.detector-de-troco-real;Detector de Troco Real;tool;uncommon;25;detector;;;;;;urban;Arcana, a Torre dos Magos;;proposta L02
-123-123-123.serrote-dos-desvios;Serrote dos Desvios;tool;common;20;serrote;;;;;;forest;Vila do Carvalho Dourado;;proposta L02
-123-123-123.escova-de-escavacao-real;Escova de Escavação Real;tool;uncommon;25;escova;;;;;;underground;Campos Dourados de Trigo;;proposta L02
+123-123-123.picareta-de-contracanto;Picareta de Contracanto;tool;common;20;picareta;;;;;;mountainous;Valoria, a Capital Real;;arte aprovada, distribuição proposta L02
+123-123-123.rede-de-meia-ponte;Rede de Meia Ponte;tool;common;20;rede;;;;;;fluvial;Porto de Maré-Alta;;arte aprovada, distribuição proposta L02
+123-123-123.peneira-de-luar;Peneira de Luar;tool;uncommon;25;peneira;;;;;;lacustrine;Arcana, a Torre dos Magos;;arte aprovada, distribuição proposta L02
+123-123-123.alicate-do-terceiro-turno;Alicate do Terceiro Turno;tool;common;20;alicate;;;;;;industrial;Valoria, a Capital Real;;arte aprovada, distribuição proposta L02
+123-123-123.descosturador-de-palafita;Descosturador de Palafita;tool;common;20;descosturador;;;;;;inhabited;Vila do Carvalho Dourado;;arte aprovada, distribuição proposta L02
+123-123-123.detector-de-troco-real;Detector de Troco Real;tool;uncommon;25;detector;;;;;;urban;Arcana, a Torre dos Magos;;arte aprovada, distribuição proposta L02
+123-123-123.serrote-dos-desvios;Serrote dos Desvios;tool;common;20;serrote;;;;;;forest;Vila do Carvalho Dourado;;arte aprovada, distribuição proposta L02
+123-123-123.escova-de-escavacao-real;Escova de Escavação Real;tool;uncommon;25;escova;;;;;;underground;Campos Dourados de Trigo;;arte aprovada, distribuição proposta L02

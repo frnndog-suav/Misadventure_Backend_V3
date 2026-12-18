@@ -2,7 +2,7 @@
 
 **Lote 01 concluído.** Demais lotes pendentes. Planejar com o dossiê aprovado. Antes de importar, conferir IDs únicos, referências, efeito executável, texto, arte e correspondência com a economia. Guardar os IDs aceitos no [inventário](inventario.csv). Não contar cópias, etapas, inimigos impressos ou encantamentos como cartas.
 
-[Três fichas e seis fontes reservadas](03-lote-01.md) · [JSON](03-lote-01.json). Em 18/12/2026, 3/3 importadas em rascunho com artes aprovadas. IDs registrados no inventário e em recursos. [Lote 02 em revisão](04-lote-02.md) · [JSON](04-lote-02.json). Oito fichas aprovadas e oito artes em revisão. Importação pendente.
+[Três fichas e seis fontes reservadas](03-lote-01.md) · [JSON](03-lote-01.json). Em 18/12/2026, 3/3 importadas em rascunho com artes aprovadas. IDs registrados no inventário e em recursos. [Lote 02 concluído](04-lote-02.md) · [JSON](04-lote-02.json). Em 18/12/2026, 8/8 ferramentas importadas em rascunho com artes aprovadas. Próximo lote sob autorização, 03 (oito consumíveis).
 
 | Lote | Escopo proposto | Novas |
 |---|---|---:|
@@ -35,7 +35,7 @@ Ajustar a divisão temática conforme os déficits reais.
 - Reservar uma missão e um evento alternativo por objetivo do dossiê. Testar obtenção com inventário cheio e reunir os três com o mesmo jogador.
 - Consumíveis sugeridos após revisar lacunas, dois de vida, um de vigor, um de remoção de penalidades, um de defesa, um de ataque e dois de exploração. Usar apenas efeitos suportados.
 - O Gancho de Recuperação encontra uma carta compatível e a Pinça de Enxertia encontra três em potencial. Ímã de Ferro-Fundo e Pente de Colheita Tardia ainda não têm alvos. Dar a cada ferramenta 3–4 alvos, ao todo 36–48, aproveitando cartas existentes. Cruzar `toolKind`, `scavengeZoneTypes`, `scavengeTool`, ação na zona e cópias disponíveis.
-- Ideias para as oito novas ferramentas, picareta de montanha, rede para rios e lagos, peneira de areia, alicate industrial, pá de brejo, luva vulcânica, detector de relíquias e foice campestre. Hoje só há Vasculhar em 22 zonas de dez tipos. Antes de fechar os nomes, cobrir as lacunas de zonas habitadas e urbanas e substituir ideias sem local utilizável ou propor revisão da ação na etapa 09.
+- Ideias iniciais substituídas pelas fichas aprovadas do lote 02, picareta de montanha, rede para rios e lagos, peneira de areia, alicate industrial, pá de brejo, luva vulcânica, detector de relíquias e foice campestre. Hoje só há Vasculhar em 22 zonas de dez tipos. Antes de fechar os nomes, cobrir as lacunas de zonas habitadas e urbanas e substituir ideias sem local utilizável ou propor revisão da ação na etapa 09.
 
 ## 05 e 06 · Eventos e especializações econômicas
 
