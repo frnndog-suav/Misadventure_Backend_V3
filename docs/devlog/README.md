@@ -258,3 +258,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 227 | Coleção 123-123-123 | [Eventos do lote 04](227-colecao-123-123-123.md) | importado sem artes |
 | 228 | Coleção 123-123-123 | [Eventos do lote 05](228-colecao-123-123-123.md) | importado sem artes |
 | 229 | Coleção 123-123-123 | [Eventos do lote 06](229-colecao-123-123-123.md) | importado sem artes |
+| 230 | Coleção 123-123-123 | [Eventos do lote 07](230-colecao-123-123-123.md) | fichas em revisão |

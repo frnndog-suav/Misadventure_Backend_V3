@@ -6,7 +6,9 @@
 
 **Lote 05 importado sem artes.** [Fichas](05-lote-05-fichas.md) · [JSON](05-lote-05.json). Com 76 aleatórios, forest tem 12/12 e grassland 7/8, com a última vaga no lote 08. Restam 84 aleatórios.
 
-**Lote 06 importado sem artes.** [Fichas](05-lote-06-fichas.md) · [JSON](05-lote-06.json). Com 90 aleatórios, coastal tem 9/10, fluvial e lacustrine têm 7/8 cada. As vagas restantes seguem nos lotes 09 e 08, respectivamente. Restam 70 aleatórios. Próximo lote sob autorização, 07 com sete montanhosos e sete subterrâneos.
+**Lote 06 importado sem artes.** [Fichas](05-lote-06-fichas.md) · [JSON](05-lote-06.json). Com 90 aleatórios, coastal tem 9/10, fluvial e lacustrine têm 7/8 cada. As vagas restantes seguem nos lotes 09 e 08, respectivamente. Restam 70 aleatórios.
+
+**Lote 07 em revisão.** [Fichas](05-lote-07-fichas.md) · [JSON](05-lote-07.json). Sete montanhosos e sete subterrâneos, sem artes. Após aprovação e importação, cada tipo terá 10/12. Restarão 56 aleatórios e 15 materiais sem entrega fixa. Reservar um montanhoso no lote 09 e o outro junto aos dois subterrâneos no lote 11.
 
 | Lote | Escopo proposto | Novas |
 |---|---|---:|
