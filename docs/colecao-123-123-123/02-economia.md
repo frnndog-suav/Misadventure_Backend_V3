@@ -47,3 +47,7 @@ Exemplo de risco, Barra de Ouro Sacro tem duas cópias propostas no deck religio
 - `searchReward` procura uma carta específica, retira se encontrar e embaralha. Nenhum evento aleatório atual a utiliza. Vasculhar também depende do estoque real e da ferramenta. Nenhuma dessas buscas usa a reserva.
 - Exemplo existente de múltiplas fontes, Ventosa aparece em Altar do Desentupidor Sagrado, Poço dos Desejos Entupido e A Relíquia do Desentupidor. A missão ainda precisa entrar num quadro.
 - Para uma recompensa exclusiva, conferir também mercados, estábulos, prêmio máximo e todas as referências em outros decks. Para material comum, evitar depender de uma missão que sai do jogo.
+
+## Proposta do lote 02 · 18/12/2026
+
+[Mapa de coleta](04-lote-02.md). Oito novos vínculos de mercado e 16 cópias adicionais nos decks levam o planejamento a 635 cópias, incluindo o lote 01. As regiões em recursos.csv indicam distribuição. Para Vasculhar, usar apenas os tipos das fichas. A coluna Coletável por inclui 32 propostas marcadas na revisão, além dos quatro vínculos existentes. Com elas, 12 ferramentas teriam três alvos distintos cada nas 22 zonas com a ação. Nenhuma mudança de ação necessária. Conferir o estoque restante após compras de recompensas na integração.

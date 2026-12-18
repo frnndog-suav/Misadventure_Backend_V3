@@ -1,0 +1,175 @@
+{
+  "formatVersion": 1,
+  "mode": "cards",
+  "collectionId": "123-123-123",
+  "cards": [
+    {
+      "type": "item",
+      "slug": "picareta-de-contracanto",
+      "artAssetId": null,
+      "name": "Picareta de Contracanto",
+      "flavorText": "Na Encosta, a pedra canta primeiro. O mineiro só precisa acertar o tempo.",
+      "itemCategory": "tool",
+      "tags": [
+        "Picareta"
+      ],
+      "rarity": "common",
+      "effects": [],
+      "toolKind": "picareta",
+      "scavengeZoneTypes": [
+        "mountainous"
+      ],
+      "scavengeTool": null,
+      "completionItem": false,
+      "stockPrice": 20,
+      "stockQuantity": 1
+    },
+    {
+      "type": "item",
+      "slug": "rede-de-meia-ponte",
+      "artAssetId": null,
+      "name": "Rede de Meia Ponte",
+      "flavorText": "Os barqueiros cobram meia passagem. A outra metade vem na rede.",
+      "itemCategory": "tool",
+      "tags": [
+        "Rede"
+      ],
+      "rarity": "common",
+      "effects": [],
+      "toolKind": "rede",
+      "scavengeZoneTypes": [
+        "fluvial"
+      ],
+      "scavengeTool": null,
+      "completionItem": false,
+      "stockPrice": 20,
+      "stockQuantity": 1
+    },
+    {
+      "type": "item",
+      "slug": "peneira-de-luar",
+      "artAssetId": null,
+      "name": "Peneira de Luar",
+      "flavorText": "O oráculo pediu que guardassem tudo o que brilhasse. Já encheu três sacos de plástico.",
+      "itemCategory": "tool",
+      "tags": [
+        "Peneira"
+      ],
+      "rarity": "uncommon",
+      "effects": [],
+      "toolKind": "peneira",
+      "scavengeZoneTypes": [
+        "lacustrine"
+      ],
+      "scavengeTool": null,
+      "completionItem": false,
+      "stockPrice": 25,
+      "stockQuantity": 1
+    },
+    {
+      "type": "item",
+      "slug": "alicate-do-terceiro-turno",
+      "artAssetId": null,
+      "name": "Alicate do Terceiro Turno",
+      "flavorText": "O golem pediu uma folga. O mestre apertou a junta.",
+      "itemCategory": "tool",
+      "tags": [
+        "Alicate"
+      ],
+      "rarity": "common",
+      "effects": [],
+      "toolKind": "alicate",
+      "scavengeZoneTypes": [
+        "industrial"
+      ],
+      "scavengeTool": null,
+      "completionItem": false,
+      "stockPrice": 20,
+      "stockQuantity": 1
+    },
+    {
+      "type": "item",
+      "slug": "descosturador-de-palafita",
+      "artAssetId": null,
+      "name": "Descosturador de Palafita",
+      "flavorText": "Bastou puxar a linha certa para a barraca do fiscal voltar a ser vela.",
+      "itemCategory": "tool",
+      "tags": [
+        "Descosturador"
+      ],
+      "rarity": "common",
+      "effects": [],
+      "toolKind": "descosturador",
+      "scavengeZoneTypes": [
+        "inhabited"
+      ],
+      "scavengeTool": null,
+      "completionItem": false,
+      "stockPrice": 20,
+      "stockQuantity": 1
+    },
+    {
+      "type": "item",
+      "slug": "detector-de-troco-real",
+      "artAssetId": null,
+      "name": "Detector de Troco Real",
+      "flavorText": "Apita perto de qualquer objeto de valor. A ventosa custou oito impostos.",
+      "itemCategory": "tool",
+      "tags": [
+        "Detector"
+      ],
+      "rarity": "uncommon",
+      "effects": [],
+      "toolKind": "detector",
+      "scavengeZoneTypes": [
+        "urban"
+      ],
+      "scavengeTool": null,
+      "completionItem": false,
+      "stockPrice": 25,
+      "stockQuantity": 1
+    },
+    {
+      "type": "item",
+      "slug": "serrote-dos-desvios",
+      "artAssetId": null,
+      "name": "Serrote dos Desvios",
+      "flavorText": "A estrada fez a curva. O andaime seguiu reto.",
+      "itemCategory": "tool",
+      "tags": [
+        "Serrote"
+      ],
+      "rarity": "common",
+      "effects": [],
+      "toolKind": "serrote",
+      "scavengeZoneTypes": [
+        "forest"
+      ],
+      "scavengeTool": null,
+      "completionItem": false,
+      "stockPrice": 20,
+      "stockQuantity": 1
+    },
+    {
+      "type": "item",
+      "slug": "escova-de-escavacao-real",
+      "artAssetId": null,
+      "name": "Escova de Escavação Real",
+      "flavorText": "Sob a terceira camada de poeira apareceu a verba da primeira obra.",
+      "itemCategory": "tool",
+      "tags": [
+        "Escova"
+      ],
+      "rarity": "uncommon",
+      "effects": [],
+      "toolKind": "escova",
+      "scavengeZoneTypes": [
+        "underground"
+      ],
+      "scavengeTool": null,
+      "completionItem": false,
+      "stockPrice": 25,
+      "stockQuantity": 1
+    }
+  ]
+}

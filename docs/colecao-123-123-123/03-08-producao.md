@@ -2,7 +2,7 @@
 
 **Lote 01 concluído.** Demais lotes pendentes. Planejar com o dossiê aprovado. Antes de importar, conferir IDs únicos, referências, efeito executável, texto, arte e correspondência com a economia. Guardar os IDs aceitos no [inventário](inventario.csv). Não contar cópias, etapas, inimigos impressos ou encantamentos como cartas.
 
-[Três fichas e seis fontes reservadas](03-lote-01.md) · [JSON](03-lote-01.json). Em 18/12/2026, 3/3 importadas em rascunho com artes aprovadas. IDs registrados no inventário e em recursos. Próximo lote previsto após autorização, 02 (ferramentas).
+[Três fichas e seis fontes reservadas](03-lote-01.md) · [JSON](03-lote-01.json). Em 18/12/2026, 3/3 importadas em rascunho com artes aprovadas. IDs registrados no inventário e em recursos. [Lote 02 em revisão](04-lote-02.md) · [JSON](04-lote-02.json). Oito fichas, nenhuma arte gerada ou carta importada.
 
 | Lote | Escopo proposto | Novas |
 |---|---|---:|
