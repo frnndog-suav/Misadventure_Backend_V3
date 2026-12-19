@@ -46,8 +46,13 @@ export class ImportPreview implements TContentReader {
     return this.cards.get(id) ?? this.current.findEditorCard(id)
   }
 
-  listAbilities() {
-    return this.current.listAbilities()
+  async listAbilities() {
+    return [
+      ...(await this.current.listAbilities()),
+      ...Array.from(this.collections.values()).flatMap(
+        (plan) => plan.abilities
+      ),
+    ]
   }
 
   async listEditorClasses() {

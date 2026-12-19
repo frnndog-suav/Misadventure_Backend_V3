@@ -297,18 +297,36 @@ export class FileContentStore extends ContentStore implements CardCatalog {
       collection: TContentCollection
       cards: readonly TEditorCard[]
       classes: readonly TEditorClass[]
+      abilities?: readonly TStoredAbility[]
     },
     replace: boolean
   ): Promise<void> {
     return this.mutate(async (state) => {
       const { collection, cards, classes } = file
       const exists = state.collections.some((c) => c.id === collection.id)
-      await this.writeCollectionDir(
-        collection,
-        cards,
-        classes,
-        replace && exists
+      const updates = new Map(
+        file.abilities?.map((entry) => [entry.ability.id, entry])
       )
+      const abilities = updates.size
+        ? [
+            ...state.abilities.filter(
+              ({ ability }) => !updates.has(ability.id)
+            ),
+            ...updates.values(),
+          ]
+        : state.abilities
+      if (updates.size) await this.writeAbilitiesFile({ ...state, abilities })
+      try {
+        await this.writeCollectionDir(
+          collection,
+          cards,
+          classes,
+          replace && exists
+        )
+      } catch (error) {
+        if (updates.size) await this.writeAbilitiesFile(state)
+        throw error
+      }
       return {
         collections: [
           ...state.collections.filter((c) => c.id !== collection.id),
@@ -322,7 +340,7 @@ export class FileContentStore extends ContentStore implements CardCatalog {
           ...withoutClassesOf(state.classes, collection.id),
           ...classes,
         ],
-        abilities: state.abilities,
+        abilities,
       }
     })
   }

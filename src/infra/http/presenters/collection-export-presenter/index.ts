@@ -19,6 +19,7 @@ export interface TCollectionExportHttp {
     coverAssetId?: string
   }
   cards: TEditorCardHttp[]
+  abilities: TCollectionExport['abilities']
   classes: TEditorClassHttp[]
   assets: TAssetFileHttp[]
 }
@@ -46,6 +47,7 @@ export class CollectionExportPresenter {
           : {}),
       },
       cards: file.cards.map((entry) => EditorCardPresenter.toHTTP(entry, urls)),
+      abilities: file.abilities,
       classes: file.classes.map((entry) =>
         EditorClassPresenter.toHTTP(entry, urls)
       ),

@@ -135,10 +135,12 @@ export class InMemoryContentStore implements ContentStore, CardCatalog {
       collection: TContentCollection
       cards: readonly TEditorCard[]
       classes: readonly TEditorClass[]
+      abilities?: readonly TStoredAbility[]
     },
     replace: boolean
   ): Promise<void> {
     if (replace) await this.deleteCollection(file.collection.id)
+    for (const entry of file.abilities ?? []) await this.saveAbility(entry)
     this.collections.push(file.collection)
     this.cards.push(...file.cards)
     this.classes.push(...file.classes)

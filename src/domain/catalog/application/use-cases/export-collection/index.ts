@@ -1,3 +1,4 @@
+import { abilityUses } from '@/domain/catalog/enterprise/ability-references'
 import { type Either, left, right } from '@/core/error/either'
 import { AssetStorage } from '@/core/ports/asset-storage'
 import { AssetCatalog } from '@/domain/catalog/application/repositories/asset-catalog'
@@ -34,6 +35,15 @@ export class ExportCollectionUseCase {
     if (!collection) return left(new CollectionNotFoundError())
 
     const entries = await this.contentStore.listEditorCards(collectionId)
+    const cited = new Set(
+      entries.flatMap(({ card }) =>
+        abilityUses(card).map((use) => use.abilityId)
+      )
+    )
+    const abilities = (await this.contentStore.listAbilities())
+      .filter(({ ability }) => cited.has(ability.id))
+      .map(({ ability }) => ability)
+      .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
     const classes = (await this.contentStore.listEditorClasses())
       .filter(
         ({ classDefinition }) => classDefinition.collectionId === collectionId
@@ -60,6 +70,7 @@ export class ExportCollectionUseCase {
         cards: [...entries].sort((a, b) =>
           a.card.id < b.card.id ? -1 : a.card.id > b.card.id ? 1 : 0
         ),
+        abilities,
         classes,
         assets: await this.citedAssets([
           collection,

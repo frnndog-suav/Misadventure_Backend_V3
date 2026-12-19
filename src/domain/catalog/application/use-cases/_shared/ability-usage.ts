@@ -39,8 +39,12 @@ function toUsage(card: TCard, use: TAbilityUse): TAbilityUsage {
 export async function loadAbilityUsages(
   contentStore: TContentReader
 ): Promise<Map<string, TAbilityUsageEntry[]>> {
+  return indexAbilityUsages(await loadAllCards(contentStore))
+}
+
+export function indexAbilityUsages(cards: readonly { card: TCard }[]) {
   const usages = new Map<string, TAbilityUsageEntry[]>()
-  for (const { card } of await loadAllCards(contentStore)) {
+  for (const { card } of cards) {
     for (const use of abilityUses(card)) {
       const list = usages.get(use.abilityId) ?? []
       list.push({ usage: toUsage(card, use), card })

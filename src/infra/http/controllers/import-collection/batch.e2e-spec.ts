@@ -1,3 +1,4 @@
+import { makeLibraryAbility } from '../../../../../test/factories/make-library-ability'
 import { cp, mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -24,6 +25,7 @@ import {
 } from '../../../../../test/factories/make-asset-file'
 import type { TZoneCard } from '@/domain/catalog/enterprise/value-objects/card'
 import {
+  makeEquipmentCard,
   makeCombatEventCard,
   makeZoneCard,
   toCardInput,
@@ -142,6 +144,74 @@ describe('Importação de lotes pela API', () => {
   afterAll(async () => {
     await app?.close()
     if (root) await rm(root, { recursive: true, force: true })
+  })
+
+  it('REQ-265: prévia e lote reaproveitam iguais e recusam conflitos', async () => {
+    const ability = makeLibraryAbility({ id: 'batch-cut' })
+    const bundle = (id: string, power = 6) => ({
+      ...file(id),
+      abilities: [{ ...ability, power }],
+    })
+    const body = collections(
+      bundle('batch-one'),
+      bundle('batch-two'),
+      bundle('batch-three', 9)
+    )
+    for (const preview of [true, false]) {
+      const result = await send(body, preview)
+      const status = preview ? 'accepted' : 'imported'
+      expect(result.body.items).toMatchObject([
+        { status },
+        { status },
+        {
+          status: 'rejected',
+          error: {
+            code: 'CONTENT_ID_TAKEN',
+            fields: [{ path: 'collections.2.abilities.0.id' }],
+          },
+        },
+      ])
+    }
+  })
+
+  it('REQ-265: avulso exporta, protege uso externo e permite troca compatível', async () => {
+    const ability = makeLibraryAbility({ id: 'single-cut' })
+    const card = makeEquipmentCard({
+      collectionId: 'single-one',
+      id: 'single-one.sword',
+      abilityIds: [ability.id],
+    })
+    const url = '/lab/content/import'
+    await post(url)
+      .send({
+        ...file('single-one', [{ status: 'published', card }]),
+        abilities: [ability],
+      })
+      .expect(201)
+    const read = () =>
+      request(app.getHttpServer())
+        .get('/lab/content/collections/single-one/export')
+        .expect(200)
+    expect((await read()).body.abilities).toEqual([ability])
+    const changed = {
+      ...file('single-two'),
+      abilities: [{ ...ability, holder: 'enemy' }],
+    }
+    await post(url).send(changed).expect(409)
+    const rejected = await post(url + '?replace=true')
+      .send(changed)
+      .expect(400)
+    expect(rejected.body.error.details.usedBy).toMatchObject([
+      { cardId: card.id },
+    ])
+    expect((await read()).body.abilities).toEqual([ability])
+    await post(url)
+      .send({ ...file('single-two'), abilities: [ability] })
+      .expect(201)
+    await post(url + '?replace=true')
+      .send({ ...file('single-two'), abilities: [{ ...ability, power: 9 }] })
+      .expect(201)
+    expect((await read()).body.abilities[0].power).toBe(9)
   })
 
   it('T-192 / REQ-43, REQ-48, REQ-217 e REQ-218: expõe o caminho da duração recusada', async () => {
@@ -512,6 +582,7 @@ describe('Importação de lotes pela API', () => {
   it('REQ-217 e REQ-218: coleção é uma unidade, referências vão só para trás e falha reverte imagem exclusiva', async () => {
     const store = app.get(ContentStore)
     const assets = app.get(AssetCatalog)
+    const initialAssets = await assets.list()
     const storage = app.get(AssetStorage)
     const bytes = makeSeededPng(91)
     const id = pngAssetId(bytes)
@@ -558,7 +629,7 @@ describe('Importação de lotes pela API', () => {
       error: { fields: [{ path: 'collections.6.cards.0' }] },
     })
     expect(await store.findCollection('anterior')).toBeNull()
-    expect(await assets.list()).toEqual([])
+    expect(await assets.list()).toEqual(initialAssets)
     expect(await storage.exists(id)).toBe(false)
 
     const originalImport = store.importCollection.bind(store)

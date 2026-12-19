@@ -58,6 +58,7 @@ export abstract class ContentStore {
       collection: TContentCollection
       cards: readonly TEditorCard[]
       classes: readonly TEditorClass[]
+      abilities?: readonly TStoredAbility[]
     },
     replace: boolean
   ): Promise<void>

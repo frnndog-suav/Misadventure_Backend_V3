@@ -1,3 +1,4 @@
+import { makeStoredAbility } from '../../../../../../test/factories/make-library-ability'
 import { beforeEach, describe, expect, it } from 'vitest'
 
 import { CollectionNotFoundError } from '@/domain/catalog/application/use-cases/_errors/collection-not-found-error'
@@ -5,6 +6,8 @@ import {
   makeAttributeCard,
   makeClassDefinition,
   makeItemCard,
+  makeEquipmentCard,
+  makeUrbanZoneCard,
 } from '../../../../../../test/factories/make-card'
 import { InMemoryContentStore } from '../../../../../../test/fakes/in-memory-content-store'
 
@@ -31,6 +34,33 @@ describe('ExportCollectionUseCase', () => {
     sut = new ExportCollectionUseCase(store)
   })
 
+  it('REQ-265: exporta somente habilidades citadas por cartas e ferreiros, sem repetir', async () => {
+    const a = makeStoredAbility({ id: 'a' }),
+      b = makeStoredAbility({ id: 'b' })
+    store.abilities = [b, a, makeStoredAbility()]
+    store.cards = [
+      { status: 'draft', card: makeEquipmentCard({ abilityIds: ['a'] }) },
+      {
+        status: 'draft',
+        card: makeUrbanZoneCard({
+          blacksmith: {
+            enchantments: ['b', 'a'].map((id) => ({
+              id,
+              name: id,
+              kind: 'ability',
+              abilityId: id,
+              materials: [],
+            })),
+          },
+        }),
+      },
+    ]
+    const result = await sut.execute({ collectionId: 'fixture' })
+    expect(result.value).toMatchObject({
+      file: { abilities: [a.ability, b.ability] },
+    })
+  })
+
   it('REQ-48: exporta a coleção com todas as cartas (todos os status) por id e sem classes quando não há', async () => {
     const result = await sut.execute({ collectionId: 'fixture' })
 
@@ -48,6 +78,7 @@ describe('ExportCollectionUseCase', () => {
         { status: 'published', card: makeAttributeCard() },
       ],
       classes: [],
+      abilities: [],
       assets: [],
     })
   })

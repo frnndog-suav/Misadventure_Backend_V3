@@ -73,6 +73,7 @@ export type TExportedAsset = Readonly<{
 
 /** `CollectionExport` (CONTRATO FEAT-31 e FEAT-35: o export sai sempre na versão 2). */
 export type TCollectionExport = Readonly<{
+  abilities: readonly import('../library-ability').TLibraryAbility[]
   formatVersion: 2
   collection: TContentCollection
   cards: readonly TEditorCard[]

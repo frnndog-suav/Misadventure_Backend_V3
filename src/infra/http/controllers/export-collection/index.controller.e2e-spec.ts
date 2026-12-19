@@ -65,6 +65,7 @@ describe('GET /lab/content/collections/:collectionId/export (e2e)', () => {
         },
       ],
       classes: [],
+      abilities: [],
       assets: [],
     })
   })

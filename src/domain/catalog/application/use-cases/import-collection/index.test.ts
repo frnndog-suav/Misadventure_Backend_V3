@@ -9,6 +9,9 @@ import {
   makeItemCard,
   makeZoneCard,
 } from '../../../../../../test/factories/make-card'
+import { makeStoredAbility } from '../../../../../../test/factories/make-library-ability'
+import { FakeAbilityInputParser } from '../../../../../../test/fakes/fake-ability-input-parser'
+import { fixedClock } from '../../../../../../test/fakes/fixed-clock'
 import { FakeCardInputParser } from '../../../../../../test/fakes/fake-card-input-parser'
 import { FakeClassInputParser } from '../../../../../../test/fakes/fake-class-input-parser'
 import { InMemoryContentStore } from '../../../../../../test/fakes/in-memory-content-store'
@@ -54,8 +57,31 @@ describe('ImportCollectionUseCase', () => {
       store,
       parser,
       new FakeClassInputParser(),
-      new InMemoryPartiesRepository()
+      new InMemoryPartiesRepository(),
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      { parser: new FakeAbilityInputParser(), clock: fixedClock() }
     )
+  })
+
+  it('REQ-265: reaproveita sem alterar data ou status, recusa divergentes sem gravar', async () => {
+    const old = makeStoredAbility({}, 'published', '2025-01-01T00:00:00.000Z')
+    store.abilities = [old]
+    const { name, ...rest } = old.ability
+    const fresh = makeStoredAbility({ id: 'fresh' })
+    const conflict = await fieldsOf(
+      file({ abilities: [fresh.ability, { ...rest, name: 'Outro' }] })
+    )
+    expect(conflict?.error).toBeInstanceOf(ContentIdTakenError)
+    expect(store.abilities).toEqual([old])
+    expect(store.collections).toEqual([])
+    const result = await sut.execute({
+      body: file({ abilities: [fresh.ability, { ...rest, name }] }),
+    })
+    expect(result.isRight()).toBe(true)
+    expect(store.abilities).toEqual([old, fresh])
   })
 
   it('REQ-48: importa a coleção nova, com o status de cada carta vindo do arquivo', async () => {

@@ -309,6 +309,8 @@ const avatarProviders: Provider[] = [
         AssetStorage,
         ContentHasher,
         ThumbnailGenerator,
+        AbilityInputParser,
+        Clock,
       ],
       useFactory: (
         store: ContentStore,
@@ -318,7 +320,9 @@ const avatarProviders: Provider[] = [
         assets: AssetCatalog,
         storage: AssetStorage,
         hasher: ContentHasher,
-        thumbnails: ThumbnailGenerator
+        thumbnails: ThumbnailGenerator,
+        parser: AbilityInputParser,
+        clock: Clock
       ) =>
         new ImportCollectionUseCase(
           store,
@@ -328,7 +332,8 @@ const avatarProviders: Provider[] = [
           assets,
           storage,
           hasher,
-          thumbnails
+          thumbnails,
+          { parser, clock }
         ),
     },
     withStore(ListEditorCardsUseCase),

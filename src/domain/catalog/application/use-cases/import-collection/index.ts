@@ -1,3 +1,9 @@
+import {
+  readAbilities,
+  planAbilities,
+  type AbilityImportPorts,
+} from './abilities'
+import type { TStoredAbility } from '@/domain/catalog/enterprise/value-objects/library-ability'
 import { type Either, left, right } from '@/core/error/either'
 import {
   abilityPublicationIssues,
@@ -101,6 +107,7 @@ export type TCollectionImportPlan = {
   collection: TCollectionInput
   cards: TEditorCard[]
   classes: TEditorClass[]
+  abilities: TStoredAbility[]
   fileAssets: TParsedAssetFile[]
   replaceExisting: boolean
 }
@@ -125,7 +132,8 @@ export class ImportCollectionUseCase {
     private readonly assetCatalog?: AssetCatalog,
     private readonly assetStorage?: AssetStorage,
     private readonly contentHasher?: ContentHasher,
-    private readonly thumbnailGenerator?: ThumbnailGenerator
+    private readonly thumbnailGenerator?: ThumbnailGenerator,
+    private readonly abilityPorts?: AbilityImportPorts
   ) {}
 
   async execute(
@@ -217,6 +225,23 @@ export class ImportCollectionUseCase {
       }
     }
 
+    const taken: TContentIssue[] = []
+    const definitions = [
+      ...parsedClasses.map(({ definition }) => definition),
+      ...otherClasses.map(({ classDefinition }) => classDefinition),
+    ]
+    const current = toAbilityLibrary(await contentStore.listAbilities())
+    const changes = readAbilities(
+      body.abilities,
+      this.abilityPorts,
+      current,
+      definitions,
+      replace === 'true',
+      issues,
+      taken
+    )
+    const library = new Map(current)
+    for (const [id, { entry }] of changes) library.set(id, entry)
     let parsedCards: TParsedCard[] = []
     if (!Array.isArray(body.cards)) {
       issues.push({ path: 'cards', reason: 'invalidFormat' })
@@ -228,11 +253,8 @@ export class ImportCollectionUseCase {
         outside.map(({ card }) => card),
         (await contentStore.listCollections()).map(({ id }) => id),
         assetIds,
-        toAbilityLibrary(await contentStore.listAbilities()),
-        [
-          ...parsedClasses.map(({ definition }) => definition),
-          ...otherClasses.map(({ classDefinition }) => classDefinition),
-        ]
+        library,
+        definitions
       )
       const editorCards = [
         ...outside,
@@ -284,7 +306,6 @@ export class ImportCollectionUseCase {
 
     const replaceExisting = replace === 'true'
 
-    const taken: TContentIssue[] = []
     if (
       !replaceExisting &&
       (await contentStore.findCollection(collection.id))
@@ -322,7 +343,16 @@ export class ImportCollectionUseCase {
     const classes: TEditorClass[] = parsedClasses.map(
       ({ definition, status }) => ({ status, classDefinition: definition })
     )
-    return right({ collection, cards, classes, fileAssets, replaceExisting })
+    const abilities = planAbilities(changes, current, cards, outside)
+    if (abilities instanceof ContentInvalidError) return left(abilities)
+    return right({
+      collection,
+      cards,
+      classes,
+      abilities,
+      fileAssets,
+      replaceExisting,
+    })
   }
 
   async saveBatchUnit(plan: TCollectionImportPlan): Promise<boolean> {
