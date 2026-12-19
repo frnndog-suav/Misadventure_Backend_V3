@@ -1,3 +1,5 @@
+import { equipmentAbility } from '@/domain/catalog/enterprise/ability-references'
+import { satisfiesEquipmentRestriction } from '@/domain/catalog/enterprise/library-ability'
 import { type Either, left, right } from '@/core/error/either'
 import type { SeededRng } from '@/core/rng/seeded-rng'
 import {
@@ -208,6 +210,26 @@ const enchantCost = (
       }
 
 /** Índices dos slots da carta do tipo do encantamento com o refino exigido. */
+function offeredFor(card: TEquipmentCard, entry: TBlacksmithEnchantment) {
+  if (entry.kind !== 'ability') return true
+  const ability = equipmentAbility(card, entry.abilityId)
+  return (
+    ability !== undefined &&
+    ability.holder !== 'enemy' &&
+    satisfiesEquipmentRestriction(ability.equipmentRestriction, {
+      slot: card.slot,
+      tags: card.tags,
+      rarity: card.rarity,
+      classes: card.classRestriction,
+      specializations: card.specializationRestriction ?? [],
+    })
+  )
+}
+function appliedCopy(entry: TBlacksmithEnchantment): TBlacksmithEnchantment {
+  if (entry.kind !== 'ability') return entry
+  const { id, name, materials, kind, abilityId } = entry
+  return { id, name, materials, kind, abilityId }
+}
 const eligibleSlots = (
   card: TEquipmentCard,
   enchantment: TBlacksmithEnchantment,
@@ -439,7 +461,8 @@ function plan(
       const enchantment = input.enchantments.find(
         ({ id }) => id === operation.enchantmentId
       )
-      if (!enchantment) return { reason: 'enchantmentNotOffered', cardId }
+      if (!enchantment || !offeredFor(card, enchantment))
+        return { reason: 'enchantmentNotOffered', cardId }
       if (card.enchantment === null) return { reason: 'notEnchantable', cardId }
       let slotIndex: number | null = null
       let replaceAt: number | null = null
@@ -454,6 +477,7 @@ function plan(
           const old = state.enchantments[operation.replaceIndex]
           if (
             !old ||
+            old.enchantment.kind !== enchantment.kind ||
             old.slotIndex === null ||
             !eligible.includes(old.slotIndex)
           )
@@ -499,7 +523,11 @@ function plan(
               ...state,
               enchantments: [
                 ...state.enchantments.filter((_, i) => i !== replaceAt),
-                { enchantment, zoneId: input.zoneId, slotIndex },
+                {
+                  enchantment: appliedCopy(enchantment),
+                  zoneId: input.zoneId,
+                  slotIndex,
+                },
               ],
             })
           return {
@@ -890,6 +918,7 @@ function enchantOptionsOf(
   const slots = card.enchantment.slots
   const reachable = steps.at(-1)?.targetLevel ?? state.refinement
   return enchantments.flatMap((enchantment): TEnchantOption[] => {
+    if (!offeredFor(card, enchantment)) return []
     const now = eligibleSlots(card, enchantment, state.refinement)
     if (now.length > 0)
       return [

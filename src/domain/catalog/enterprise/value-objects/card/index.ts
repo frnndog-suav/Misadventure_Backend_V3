@@ -314,7 +314,7 @@ export type TMaterialRequirement = Readonly<{
 }>
 
 /** README 25.3: o encantamento é de elemento ou de efeito/habilidade. */
-export const ENCHANTMENT_KINDS = ['element', 'effect'] as const
+export const ENCHANTMENT_KINDS = ['element', 'effect', 'ability'] as const
 export type TEnchantmentKind = (typeof ENCHANTMENT_KINDS)[number]
 
 /** REQ-145 (README 3.4, 25.3): `id` único na zona. */

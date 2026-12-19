@@ -120,6 +120,14 @@ function resolveIds(
   })
 }
 
+const libraryKey = Symbol('abilityLibrary')
+type Equipment = Extract<TCard, { type: 'equipment' }>
+export function equipmentAbility(card: Equipment, id: string) {
+  return (card as Equipment & { [libraryKey]?: TAbilityLibrary })[
+    libraryKey
+  ]?.get(id)?.ability
+}
+
 /**
  * Preenche `abilities` com as habilidades de `abilityIds` e `ability` do
  * encantamento `ability`. Carta sem `abilityIds` (conteúdo em memória de antes
@@ -130,6 +138,15 @@ export function resolveCardAbilities<T extends TCard>(
   card: T,
   library: TAbilityLibrary
 ): T {
+  // A lista acompanha a leitura do equipamento sem entrar no JSON da carta ou do save.
+  if (card.type === 'equipment') {
+    if (card.abilityIds === undefined) return card
+    const resolved = {
+      ...card,
+      abilities: resolveIds(card.abilityIds, library),
+    }
+    return Object.defineProperty(resolved, libraryKey, { value: library }) as T
+  }
   return transformCard(
     card,
     (value) =>

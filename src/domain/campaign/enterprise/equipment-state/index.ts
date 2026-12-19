@@ -1,3 +1,7 @@
+import {
+  equipmentAbility,
+  toExecutableAbility,
+} from '@/domain/catalog/enterprise/ability-references'
 import type {
   TBlacksmithEnchantment,
   TElement,
@@ -201,14 +205,20 @@ export function applyEquipmentState(
   refineBonusPercent: number
 ): TEquipmentCard {
   if (state === undefined) return card
-  const enchantments = activeEnchantments(card, state).flatMap((entry) =>
-    entry.kind === 'effect' ? [entry] : []
-  )
+  const active = activeEnchantments(card, state)
+  const enchantments = active.filter((entry) => entry.kind === 'effect')
+  const abilities = active.flatMap((entry) => {
+    if (entry.kind === 'effect') return entry.abilities ?? []
+    if (entry.kind !== 'ability') return []
+    const ability = equipmentAbility(card, entry.abilityId)
+    return ability ? [toExecutableAbility(ability)] : []
+  })
   const refined = state.refinement > 0 && card.modifiers.length > 0
   // D-199: índice fora da carta (editada depois) cai para o 1º.
   const wanted = state.primaryModifierIndex ?? 0
   const primary = wanted >= 0 && wanted < card.modifiers.length ? wanted : 0
-  if (!refined && enchantments.length === 0) return card
+  if (!refined && enchantments.length === 0 && abilities.length === 0)
+    return card
   return {
     ...card,
     modifiers: refined
@@ -230,9 +240,6 @@ export function applyEquipmentState(
       ...card.effects,
       ...enchantments.flatMap(({ effects }) => effects),
     ],
-    abilities: [
-      ...card.abilities,
-      ...enchantments.flatMap(({ abilities = [] }) => abilities),
-    ],
+    abilities: [...card.abilities, ...abilities],
   }
 }

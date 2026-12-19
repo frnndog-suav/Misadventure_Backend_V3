@@ -270,3 +270,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 239 | T-205 | [Cartas por referência e migração (FEAT-43)](239-T-205-cartas-por-referencia.md) | aguardando revisão |
 | 240 | T-206 | [Uso, edição viva e remoção de habilidades (FEAT-43)](240-T-206-uso-e-edicao-viva.md) | REQ-262 |
 | 241 | T-207 | [Especializações nas restrições (FEAT-43)](241-T-207-especializacoes.md) | concluída |
+| 242 | T-208 | [Slot de habilidade no ferreiro (FEAT-43)](242-T-208-slot-de-habilidade.md) | concluída |

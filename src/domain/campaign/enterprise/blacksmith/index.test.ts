@@ -1,3 +1,9 @@
+import {
+  resolveCardAbilities,
+  toAbilityLibrary,
+} from '@/domain/catalog/enterprise/ability-references'
+import { makeStoredAbility } from '../../../../../test/factories/make-library-ability'
+import { applyEquipmentState } from '../equipment-state'
 import { describe, expect, it } from 'vitest'
 
 import type {
@@ -708,6 +714,57 @@ describe('Encantar (REQ-151)', () => {
     target: inv(0),
     enchantmentId,
     ...options,
+  })
+  it('REQ-264: D20 13 aplica por 100, salva o id e acompanha a lista', () => {
+    const entry = makeStoredAbility({}, 'published')
+    const raw = {
+      ...RUNE,
+      abilityIds: [],
+      enchantment: {
+        ...RUNE.enchantment!,
+        slots: [{ kind: 'ability' as const, minRefinement: 0 }],
+      },
+    }
+    const bind = (item: typeof entry) =>
+      resolveCardAbilities(raw, toAbilityLibrary([item]))
+    const enchantment = {
+      id: 'skill',
+      name: 'Skill',
+      kind: 'ability' as const,
+      abilityId: entry.ability.id,
+      materials: [],
+    }
+    const attempt = (item: typeof entry, roll: number) =>
+      applyBlacksmithOperations({
+        player: makePlayerState({ gold: 100, inventory: [rune()] }),
+        config,
+        cards: new Map([[RUNE.id, bind(item)]]),
+        operations: [enchant('skill')],
+        zoneId: 'fixture.gray-harbor',
+        enchantments: [{ ...enchantment, ability: item.ability }],
+        actionPointsSpent: 2,
+        rng: rolls(roll),
+      })
+    expect(
+      attempt(makeStoredAbility({ holder: 'enemy' }, 'published'), 13).value
+    ).toMatchObject({ reason: 'enchantmentNotOffered' })
+    expect(
+      ok(attempt(entry, 12)).player.inventory[0].equipmentState?.enchantments ??
+        []
+    ).toEqual([])
+    const { player } = ok(attempt(entry, 13))
+    expect(player.gold).toBe(0)
+    const state = player.inventory[0].equipmentState
+    expect(state?.enchantments[0].enchantment).toEqual(enchantment)
+    expect(
+      applyEquipmentState(
+        bind(makeStoredAbility({ power: 9 }, 'published')),
+        state,
+        0
+      ).abilities
+    ).toContainEqual(
+      expect.objectContaining({ id: entry.ability.id, power: 9 })
+    )
   })
   const ARCANE = {
     playerClasses: ARTIFICER,
