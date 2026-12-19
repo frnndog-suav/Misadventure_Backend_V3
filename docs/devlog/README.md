@@ -268,3 +268,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 237 | Coleção 123-123-123 | [Texto de Amplificar](237-colecao-123-123-123.md) | concluída |
 | 238 | T-204 | [Lista global de habilidades (FEAT-43)](238-T-204-lista-global-habilidades.md) | aguardando revisão |
 | 239 | T-205 | [Cartas por referência e migração (FEAT-43)](239-T-205-cartas-por-referencia.md) | aguardando revisão |
+| 240 | T-206 | [Uso, edição viva e remoção de habilidades (FEAT-43)](240-T-206-uso-e-edicao-viva.md) | REQ-262 |

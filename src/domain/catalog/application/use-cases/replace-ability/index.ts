@@ -6,10 +6,12 @@ import { AbilityNotFoundError } from '@/domain/catalog/application/use-cases/_er
 import { ContentIdTakenError } from '@/domain/catalog/application/use-cases/_errors/content-id-taken-error'
 import { ContentInvalidError } from '@/domain/catalog/application/use-cases/_errors/content-invalid-error'
 import { ContentLockedError } from '@/domain/catalog/application/use-cases/_errors/content-locked-error'
+import { loadAbilityUsages } from '@/domain/catalog/application/use-cases/_shared/ability-usage'
 import {
   toEditorAbility,
   withoutSpecializationNames,
 } from '@/domain/catalog/application/use-cases/_shared/editor-ability'
+import { abilityEditFields } from '@/domain/catalog/enterprise/ability-references'
 import { libraryAbilityIssues } from '@/domain/catalog/enterprise/library-ability'
 import type { TEditorAbility } from '@/domain/catalog/enterprise/value-objects/library-ability'
 
@@ -27,9 +29,11 @@ export type TReplaceAbilityUseCaseResponse = Either<
 >
 
 /**
- * REQ-259. Ordem: habilidade (404), formato e regras (400), id novo de
- * habilidade publicada (409 `CONTENT_LOCKED`), id novo já usado (409).
- * Substitui inteira e mantém o status; rascunho com id novo é renomeado.
+ * REQ-259, REQ-262. Ordem: habilidade (404), formato e regras (400), id novo
+ * de habilidade publicada (409 `CONTENT_LOCKED`), id novo já usado (409),
+ * carta que a usa e ficaria inválida (400 com `details.usedBy`). Substitui
+ * inteira e mantém o status; rascunho com id novo é renomeado, a menos que
+ * cartas o usem (D-215 a).
  */
 export class ReplaceAbilityUseCase {
   constructor(
@@ -61,6 +65,34 @@ export class ReplaceAbilityUseCase {
       if (await this.contentStore.findAbility(ability.id)) {
         return left(
           new ContentIdTakenError([{ path: 'id', reason: 'idTaken' }])
+        )
+      }
+    }
+
+    const users =
+      (await loadAbilityUsages(this.contentStore)).get(abilityId) ?? []
+    if (users.length > 0) {
+      // Renomear deixaria as cartas com o id velho (D-215 a); senão, só quem quebra.
+      const broken = renamed
+        ? { fields: ['id'], affected: users }
+        : users.reduce(
+            (acc, { usage, card }) => {
+              const fields = abilityEditFields(card, ability)
+              return fields.length === 0
+                ? acc
+                : {
+                    fields: [...new Set([...acc.fields, ...fields])],
+                    affected: [...acc.affected, { usage, card }],
+                  }
+            },
+            { fields: [] as string[], affected: [] as typeof users }
+          )
+      if (broken.affected.length > 0) {
+        return left(
+          new ContentInvalidError(
+            broken.fields.map((path) => ({ path, reason: 'abilityInUse' })),
+            broken.affected.map(({ usage }) => usage)
+          )
         )
       }
     }

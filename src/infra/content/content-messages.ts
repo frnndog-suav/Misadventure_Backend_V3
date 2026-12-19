@@ -224,6 +224,8 @@ export function contentIssueMessage(issue: TContentIssue): string {
       return 'O equipamento não cumpre a restrição de equipamento da habilidade.'
     case 'abilityNotPublished':
       return 'Carta publicada só usa habilidade publicada.'
+    case 'abilityInUse':
+      return 'Cartas que usam esta habilidade ficariam inválidas com essa mudança.'
     case 'unknownSpecialization':
       return 'A especialização não existe nesta classe.'
     case 'invalidFormat':

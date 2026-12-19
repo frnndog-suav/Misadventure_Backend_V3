@@ -1,8 +1,9 @@
-import type { ContentStore } from '@/domain/catalog/application/repositories/content-store'
+import type { TContentReader } from '@/domain/catalog/application/repositories/content-store'
 import type {
   TClassDefinition,
   TSpecializationRef,
 } from '@/domain/catalog/enterprise/value-objects/card'
+import { loadAbilityUsages } from '@/domain/catalog/application/use-cases/_shared/ability-usage'
 import type {
   TEditorAbility,
   TLibraryAbility,
@@ -41,11 +42,11 @@ export function withoutSpecializationNames(
 }
 
 /**
- * `EditorAbility`: a habilidade com os `name` das especializações. `usedBy`
- * ainda é vazio: as cartas só passam a citar a lista na T-205 (D-212 a).
+ * `EditorAbility`: a habilidade com os `name` das especializações e o
+ * `usedBy` real (REQ-262).
  */
 export async function toEditorAbility(
-  contentStore: Pick<ContentStore, 'listEditorClasses'>,
+  contentStore: TContentReader,
   { ability, status, updatedAt }: TStoredAbility
 ): Promise<TEditorAbility> {
   const classes = (await contentStore.listEditorClasses()).map(
@@ -68,6 +69,9 @@ export async function toEditorAbility(
     },
     status,
     updatedAt,
-    usedBy: [],
+    usedBy:
+      (await loadAbilityUsages(contentStore))
+        .get(ability.id)
+        ?.map(({ usage }) => usage) ?? [],
   }
 }

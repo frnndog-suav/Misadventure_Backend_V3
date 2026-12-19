@@ -1,6 +1,7 @@
 import { type Either, left, right } from '@/core/error/either'
 import { ContentStore } from '@/domain/catalog/application/repositories/content-store'
 import { ContentInvalidError } from '@/domain/catalog/application/use-cases/_errors/content-invalid-error'
+import { loadAbilityUsages } from '@/domain/catalog/application/use-cases/_shared/ability-usage'
 import { normalizeText } from '@/domain/catalog/application/use-cases/_shared/normalize-text'
 import { satisfiesEquipmentRestriction } from '@/domain/catalog/enterprise/library-ability'
 import {
@@ -196,6 +197,8 @@ export class ListEditorAbilitiesUseCase {
       fitSpecialization,
     ].some((value) => value !== undefined)
     const search = q === undefined ? '' : normalizeText(q)
+    const usages = await loadAbilityUsages(this.contentStore)
+    const countOf = (id: string) => usages.get(id)?.length ?? 0
 
     const filtered = (await this.contentStore.listAbilities())
       .filter(({ ability, status: current }) => {
@@ -247,8 +250,13 @@ export class ListEditorAbilitiesUseCase {
         if (rarity !== undefined && !restriction.rarities.includes(rarity)) {
           return false
         }
-        // REQ-262: `usedBy` real só na T-206; até lá ninguém usa a habilidade.
-        if (inUse === 'true') return false
+        // REQ-262
+        if (
+          inUse !== undefined &&
+          countOf(ability.id) > 0 !== (inUse === 'true')
+        ) {
+          return false
+        }
         if (!fits) return true
         if (fitHolder === 'enemy') return ability.holder !== 'player'
         return (
@@ -280,7 +288,7 @@ export class ListEditorAbilitiesUseCase {
             form: ability.form,
             element: ability.element,
             timing: ability.timing,
-            usedByCount: 0,
+            usedByCount: countOf(ability.id),
           })),
         total: filtered.length,
         page,

@@ -110,6 +110,8 @@ export type TContentIssueReason =
   | 'abilityHolderMismatch'
   | 'abilityRestricted'
   | 'abilityNotPublished'
+  // REQ-262
+  | 'abilityInUse'
 
 /**
  * Problema de conteúdo. `path` com pontos e índices (`enemies.0.health`);

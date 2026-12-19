@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.109 · **Data:** 2026-12-19
+> **Versão do contrato:** 1.110 · **Data:** 2026-12-19
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -5255,6 +5255,8 @@ Com qualquer `fit*` na query, só voltam habilidades que podem ser colocadas no 
 
 `PUT` que tornaria inválida uma carta que já usa a habilidade (`holder`, `equipmentRestriction` ou Amplificar incompatível com inimigo) → `400 CONTENT_INVALID` com o campo e `details.usedBy` listando as cartas afetadas. Carta publicada só referencia habilidade publicada; rascunho pode referenciar rascunho (mesma regra de referências da FEAT-31). Publicar uma carta cujo `abilityIds` aponta para rascunho → `400 CONTENT_INVALID` em `abilityIds.N`.
 
+**Uso da habilidade (v1.110, BE):** o `400` do `PUT` traz em `fields` o campo **da habilidade** (`holder`, `equipmentRestriction`, `amplify`) e `usedBy` só com as cartas afetadas. Renomear um rascunho que cartas usam → `400 CONTENT_INVALID` em `id`, com `usedBy`. No `409 CONTENT_IN_USE` de habilidade, a mensagem é "Esta habilidade é usada por cartas ou encantamentos e não pode ser apagada.". No `usedBy`, o encantamento do ferreiro leva `cardId` = zona e `name` = nome do encantamento; a lista sai ordenada por `cardId` e depois `enchantmentId`, e `usedByCount` conta as citações.
+
 **Encantamento `ability` aplicado (v1.108, BE):** a cópia em `AppliedEnchantment.enchantment` guarda só o `abilityId`; a habilidade é lida da lista na hora, como nas cartas. Encantamentos `effect` aplicados antes da migração, com habilidades dentro, continuam funcionando como foram gravados.
 
 **Exportar e importar:** `CollectionExport` ganha `abilities: LibraryAbility[]` com as habilidades referenciadas pela coleção (e pelos ferreiros dela). Na importação, habilidade com id existente e conteúdo igual é reaproveitada; com conteúdo diferente → `409 CONTENT_ID_TAKEN`, a menos que `replace=true`. Com `replace=true`, se a habilidade nova deixar inválida uma carta **fora** do arquivo importado → `400 CONTENT_INVALID` com `details.usedBy`, como no `PUT` (v1.108, BE).
@@ -5628,3 +5630,4 @@ Decisão do autor de 2026-12-16 (README B.26, AA1 e AA2).
 | 1.107 | 2026-12-19 | FE | FEAT-43 `proposto (FE)` (README B.29, SPEC-FRONTEND v2.83): lista global de habilidades (`/lab/content/abilities`, paginada, filtros e `fit*`), `holder`, `equipmentRestriction`, `specializationRestriction` em equipamento e habilidade, `EnchantmentKind` `ability`, entrada do editor por `abilityIds`, exportação com `abilities`, migração dos dados existentes com relatório; glossário §2.23; código `ABILITY_NOT_FOUND`. |
 | 1.108 | 2026-12-19 | BE | FEAT-43 `proposto (BE)`: migração em todas as coleções (a `base` não tem habilidades; cenário passa a `123-123-123`); `abilityIds` também em montarias, inimigos de etapa de missão e chefe final; ids renomeados trocados na leitura de saves antigos; legados não convertidos (nenhum encontrado); encantamento `ability` aplicado guarda só o id; `replace=true` recusa o que invalida cartas de fora do arquivo. |
 | 1.109 | 2026-12-19 | FE | FEAT-43 `acordado`: os seis ajustes da v1.108 aceitos sem mudança. |
+| 1.110 | 2026-12-19 | BE | FEAT-43 (T-206, aprovado pelo autor): detalhes de `usedBy`, `400` ao renomear rascunho em uso e mensagem própria do `409 CONTENT_IN_USE` de habilidade. Seção continua `acordado`. |

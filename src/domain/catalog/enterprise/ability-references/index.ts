@@ -203,6 +203,8 @@ type TReference = {
   card?: Extract<TCard, { type: 'equipment' }>
   /** `true` quando é um único `abilityId`. */
   single?: boolean
+  /** Só no encantamento `ability` do ferreiro (REQ-262, `usedBy`). */
+  enchantment?: { id: string; name: string }
 }
 
 function enemyReferences(
@@ -265,6 +267,7 @@ function referencesOf(card: TCard): TReference[] {
                   ids: [enchantment.abilityId],
                   target: 'enchantment',
                   single: true,
+                  enchantment: { id: enchantment.id, name: enchantment.name },
                 },
               ]
             : []
@@ -278,6 +281,38 @@ function referencesOf(card: TCard): TReference[] {
       return _exhaustive
     }
   }
+}
+
+/**
+ * O que impede a habilidade de ficar neste lugar da carta: `holder` que não
+ * serve (README 17.5) ou equipamento fora da `equipmentRestriction` (montaria
+ * e inimigo não conferem). `null` = serve.
+ */
+function incompatibility(
+  reference: TReference,
+  ability: TLibraryAbility
+): 'abilityHolderMismatch' | 'abilityRestricted' | null {
+  if (
+    reference.target === 'enemy'
+      ? ability.holder === 'player'
+      : ability.holder === 'enemy'
+  ) {
+    return 'abilityHolderMismatch'
+  }
+  if (
+    reference.target === 'equipment' &&
+    reference.card &&
+    !satisfiesEquipmentRestriction(ability.equipmentRestriction, {
+      slot: reference.card.slot,
+      tags: reference.card.tags,
+      rarity: reference.card.rarity,
+      classes: reference.card.classRestriction,
+      specializations: [],
+    })
+  ) {
+    return 'abilityRestricted'
+  }
+  return null
 }
 
 /**
@@ -308,26 +343,8 @@ export function abilityReferenceIssues(
         return
       }
       seen.add(id)
-      const { holder } = entry.ability
-      if (
-        reference.target === 'enemy' ? holder === 'player' : holder === 'enemy'
-      ) {
-        issues.push({ path, reason: 'abilityHolderMismatch' })
-        return
-      }
-      if (
-        reference.target === 'equipment' &&
-        reference.card &&
-        !satisfiesEquipmentRestriction(entry.ability.equipmentRestriction, {
-          slot: reference.card.slot,
-          tags: reference.card.tags,
-          rarity: reference.card.rarity,
-          classes: reference.card.classRestriction,
-          specializations: [],
-        })
-      ) {
-        issues.push({ path, reason: 'abilityRestricted' })
-      }
+      const reason = incompatibility(reference, entry.ability)
+      if (reason !== null) issues.push({ path, reason })
     })
   }
   return issues
@@ -354,7 +371,48 @@ export function abilityPublicationIssues(
   )
 }
 
-/** Os ids citados pela carta, com onde (para `usedBy`, T-206). */
-export function citedAbilityIds(card: TCard): string[] {
-  return referencesOf(card).flatMap(({ ids }) => ids)
+/** Onde a carta cita uma habilidade da lista (REQ-262, `usedBy`). */
+export type TAbilityUse = Readonly<{
+  abilityId: string
+  /** Só no encantamento `ability` do ferreiro. */
+  enchantment?: Readonly<{ id: string; name: string }>
+}>
+
+/** Cada citação da carta à lista, sem repetir o mesmo par (habilidade, encantamento). */
+export function abilityUses(card: TCard): TAbilityUse[] {
+  const seen = new Set<string>()
+  return referencesOf(card).flatMap(({ ids, enchantment }) =>
+    ids.flatMap((abilityId): TAbilityUse[] => {
+      const key = `${abilityId}|${enchantment?.id ?? ''}`
+      if (seen.has(key)) return []
+      seen.add(key)
+      return [enchantment ? { abilityId, enchantment } : { abilityId }]
+    })
+  )
+}
+
+/** Campos do corpo da habilidade que a edição viva pode quebrar (REQ-262). */
+const EDIT_FIELD = {
+  abilityHolderMismatch: 'holder',
+  abilityRestricted: 'equipmentRestriction',
+} as const
+
+/**
+ * REQ-262: a carta usa a habilidade `ability` (versão nova do `PUT`); devolve
+ * os campos da **habilidade** que a deixariam inválida ali (`holder`,
+ * `equipmentRestriction`, `amplify` em inimigo, README 17.2 regra 8), vazio =
+ * a carta continua válida. Só olha as citações a `ability.id`.
+ */
+export function abilityEditFields(
+  card: TCard,
+  ability: TLibraryAbility
+): ('holder' | 'equipmentRestriction' | 'amplify')[] {
+  const fields = new Set<'holder' | 'equipmentRestriction' | 'amplify'>()
+  for (const reference of referencesOf(card)) {
+    if (!reference.ids.includes(ability.id)) continue
+    const reason = incompatibility(reference, ability)
+    if (reason !== null) fields.add(EDIT_FIELD[reason])
+    if (reference.target === 'enemy' && ability.amplify) fields.add('amplify')
+  }
+  return [...fields]
 }

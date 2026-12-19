@@ -132,10 +132,14 @@ const INVALID_BODY_BY_PATH: readonly {
  * como `{ path, reason }` e ganham o texto pt-BR aqui (D-49).
  */
 function presentDetails(error: DomainError): unknown {
-  if (
-    error instanceof ContentInvalidError ||
-    error instanceof ContentIdTakenError
-  ) {
+  if (error instanceof ContentInvalidError) {
+    const fields = ContentIssuesPresenter.toHTTP(error.details.fields)
+    // REQ-262: edição de habilidade em uso leva as cartas afetadas.
+    return error.details.usedBy === undefined
+      ? fields
+      : { ...fields, usedBy: error.details.usedBy }
+  }
+  if (error instanceof ContentIdTakenError) {
     return ContentIssuesPresenter.toHTTP(error.details.fields)
   }
   return error.details
