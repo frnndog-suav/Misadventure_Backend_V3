@@ -103,6 +103,8 @@ export type TContentIssueReason =
   | 'invalidAsset'
   | 'invalidNickname'
   | 'invalidAssetOrigin'
+  | 'enemyAbilityRestricted'
+  | 'unknownSpecialization'
 
 /**
  * Problema de conteúdo. `path` com pontos e índices (`enemies.0.health`);

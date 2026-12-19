@@ -1,0 +1,172 @@
+import { describe, expect, it } from 'vitest'
+
+import { makeClassDefinition } from '../../../../../test/factories/make-card'
+import { makeLibraryAbility } from '../../../../../test/factories/make-library-ability'
+import {
+  libraryAbilityIssues,
+  satisfiesEquipmentRestriction,
+  type TEquipmentDescription,
+} from '.'
+
+const knight = {
+  id: 'knight',
+  name: 'Cavaleiro',
+  additionalAttributes: [],
+  reinforcedAttributes: [],
+  effects: [],
+}
+const classes = [makeClassDefinition({ specializations: [knight] })]
+const none = {
+  slots: [],
+  tags: [],
+  classes: [],
+  specializations: [],
+  rarities: [],
+}
+
+describe('libraryAbilityIssues (REQ-259)', () => {
+  it('REQ-259: habilidade válida de jogador não tem problemas', () => {
+    expect(libraryAbilityIssues(makeLibraryAbility(), classes)).toEqual([])
+  })
+
+  it('REQ-259: holder enemy com classRestriction e specializationRestriction → um problema por campo', () => {
+    const issues = libraryAbilityIssues(
+      makeLibraryAbility({
+        holder: 'enemy',
+        classRestriction: ['warrior'],
+        specializationRestriction: [
+          { classId: 'warrior', specializationId: 'knight' },
+        ],
+      }),
+      classes
+    )
+
+    expect(issues).toEqual([
+      { path: 'classRestriction', reason: 'enemyAbilityRestricted' },
+      { path: 'specializationRestriction', reason: 'enemyAbilityRestricted' },
+    ])
+  })
+
+  it('REQ-259: holder enemy com amplify → amplifyNotAllowed em amplify; holder both não', () => {
+    const amplify = {
+      unitCost: [{ kind: 'payGold' as const, amount: 1 }],
+      maxUnits: 2,
+      powerPerUnit: 1,
+      effectsPerUnit: [],
+      text: 'Mais fogo.',
+    }
+
+    expect(
+      libraryAbilityIssues(
+        makeLibraryAbility({ holder: 'enemy', amplify }),
+        classes
+      )
+    ).toEqual([{ path: 'amplify', reason: 'amplifyNotAllowed' }])
+    expect(
+      libraryAbilityIssues(
+        makeLibraryAbility({ holder: 'both', amplify }),
+        classes
+      )
+    ).toEqual([])
+  })
+
+  it('REQ-259: regras da FEAT-13 valem (Contínua sem duração) com o caminho a partir da raiz', () => {
+    const issues = libraryAbilityIssues(
+      makeLibraryAbility({ form: 'continuous', duration: null }),
+      classes
+    )
+
+    expect(issues).toEqual([{ path: 'duration', reason: 'invalidAbility' }])
+  })
+
+  it('REQ-259: especialização inexistente na classe → unknownSpecialization nos dois lugares', () => {
+    const issues = libraryAbilityIssues(
+      makeLibraryAbility({
+        specializationRestriction: [
+          { classId: 'warrior', specializationId: 'knight' },
+          { classId: 'warrior', specializationId: 'ghost' },
+        ],
+        equipmentRestriction: {
+          ...none,
+          specializations: [{ classId: 'rogue', specializationId: 'knight' }],
+        },
+      }),
+      classes
+    )
+
+    expect(issues).toEqual([
+      { path: 'specializationRestriction.1', reason: 'unknownSpecialization' },
+      {
+        path: 'equipmentRestriction.specializations.0',
+        reason: 'unknownSpecialization',
+      },
+    ])
+  })
+})
+
+const sword: TEquipmentDescription = {
+  slot: 'weapon',
+  tags: ['espada'],
+  rarity: 'rare',
+  classes: [],
+  specializations: [],
+}
+
+describe('satisfiesEquipmentRestriction (REQ-260, README 17.3)', () => {
+  it('REQ-260: restrição vazia não restringe', () => {
+    expect(satisfiesEquipmentRestriction(none, sword)).toBe(true)
+  })
+
+  it('REQ-260: "ou" dentro do critério e etiqueta sem diferenciar maiúsculas e acentos', () => {
+    const restriction = {
+      ...none,
+      slots: ['weapon', 'shield'] as const,
+      tags: ['Espada', 'Adaga'],
+    }
+
+    expect(satisfiesEquipmentRestriction(restriction, sword)).toBe(true)
+    expect(
+      satisfiesEquipmentRestriction(restriction, { ...sword, tags: ['arco'] })
+    ).toBe(false)
+  })
+
+  it('REQ-260: "E" entre critérios preenchidos; equipamento sem o dado não cumpre', () => {
+    const restriction = {
+      ...none,
+      slots: ['weapon' as const],
+      rarities: ['epic' as const],
+    }
+
+    expect(satisfiesEquipmentRestriction(restriction, sword)).toBe(false)
+    expect(
+      satisfiesEquipmentRestriction(
+        { ...none, slots: ['weapon'] },
+        { ...sword, slot: null }
+      )
+    ).toBe(false)
+  })
+
+  it('REQ-260: critério de classe casa por classe ou por especialização listada', () => {
+    const restriction = {
+      ...none,
+      classes: ['mage' as const],
+      specializations: [
+        { classId: 'warrior' as const, specializationId: 'knight' },
+      ],
+    }
+
+    expect(
+      satisfiesEquipmentRestriction(restriction, {
+        ...sword,
+        classes: ['mage'],
+      })
+    ).toBe(true)
+    expect(
+      satisfiesEquipmentRestriction(restriction, {
+        ...sword,
+        specializations: [{ classId: 'warrior', specializationId: 'knight' }],
+      })
+    ).toBe(true)
+    expect(satisfiesEquipmentRestriction(restriction, sword)).toBe(false)
+  })
+})

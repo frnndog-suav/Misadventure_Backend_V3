@@ -245,6 +245,12 @@ export type TAbilityAmplify = Readonly<{
   effectsPerUnit: readonly TEffect[]
   text: string
 }>
+/** REQ-263 (README 17.3): classe e especialização; `name` só na saída (pt-BR, da classe). */
+export type TSpecializationRef = Readonly<{
+  classId: TPlayerClass
+  specializationId: string
+  name?: string
+}>
 export type TExecutableAbility = Readonly<{
   id: string
   name: string
@@ -266,6 +272,8 @@ export type TExecutableAbility = Readonly<{
   }> | null
   /** REQ-250: ausente = `null` (D-203); a leitura do conteúdo sempre o preenche. */
   amplify?: TAbilityAmplify | null
+  /** REQ-263: ausente = `[]` (D-207); a leitura do conteúdo sempre o preenche. */
+  specializationRestriction?: readonly TSpecializationRef[]
 }>
 export type TAbility =
   Readonly<{ name: string; text: string; id?: never }> | TExecutableAbility

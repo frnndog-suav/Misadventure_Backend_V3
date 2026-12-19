@@ -1,4 +1,21 @@
 import { Module, type Provider } from '@nestjs/common'
+import { Clock } from '@/core/ports/clock'
+import { AbilityInputParser } from '@/domain/catalog/application/repositories/ability-input-parser'
+import { SystemClock } from '../clock/system-clock'
+import { CreateAbilityUseCase } from '@/domain/catalog/application/use-cases/create-ability'
+import { CreateAbilityController } from './controllers/create-ability/index.controller'
+import { GetEditorAbilityUseCase } from '@/domain/catalog/application/use-cases/get-editor-ability'
+import { GetEditorAbilityController } from './controllers/get-editor-ability/index.controller'
+import { ReplaceAbilityUseCase } from '@/domain/catalog/application/use-cases/replace-ability'
+import { ReplaceAbilityController } from './controllers/replace-ability/index.controller'
+import { PublishAbilityUseCase } from '@/domain/catalog/application/use-cases/publish-ability'
+import { PublishAbilityController } from './controllers/publish-ability/index.controller'
+import { DuplicateAbilityUseCase } from '@/domain/catalog/application/use-cases/duplicate-ability'
+import { DuplicateAbilityController } from './controllers/duplicate-ability/index.controller'
+import { DeleteAbilityUseCase } from '@/domain/catalog/application/use-cases/delete-ability'
+import { DeleteAbilityController } from './controllers/delete-ability/index.controller'
+import { ListEditorAbilitiesUseCase } from '@/domain/catalog/application/use-cases/list-editor-abilities'
+import { ListEditorAbilitiesController } from './controllers/list-editor-abilities/index.controller'
 import { APP_INTERCEPTOR } from '@nestjs/core'
 import { AssetStorage } from '@/core/ports/asset-storage'
 import { ContentHasher } from '@/core/ports/content-hasher'
@@ -226,6 +243,13 @@ const avatarProviders: Provider[] = [
     PublishCardController,
     DuplicateCardController,
     DeleteCardController,
+    ListEditorAbilitiesController,
+    CreateAbilityController,
+    GetEditorAbilityController,
+    ReplaceAbilityController,
+    PublishAbilityController,
+    DuplicateAbilityController,
+    DeleteAbilityController,
     ListEditorClassesController,
     CreateClassController,
     GetEditorClassController,
@@ -330,6 +354,40 @@ const avatarProviders: Provider[] = [
         new PublishClassUseCase(store, assets),
     },
     withStoreAndParties(DeleteClassUseCase),
+    { provide: Clock, useClass: SystemClock },
+    withStore(ListEditorAbilitiesUseCase),
+    withStore(GetEditorAbilityUseCase),
+    withStore(DeleteAbilityUseCase),
+    {
+      provide: CreateAbilityUseCase,
+      inject: [ContentStore, AbilityInputParser, Clock],
+      useFactory: (
+        store: ContentStore,
+        parser: AbilityInputParser,
+        clock: Clock
+      ) => new CreateAbilityUseCase(store, parser, clock),
+    },
+    {
+      provide: ReplaceAbilityUseCase,
+      inject: [ContentStore, AbilityInputParser, Clock],
+      useFactory: (
+        store: ContentStore,
+        parser: AbilityInputParser,
+        clock: Clock
+      ) => new ReplaceAbilityUseCase(store, parser, clock),
+    },
+    {
+      provide: PublishAbilityUseCase,
+      inject: [ContentStore, Clock],
+      useFactory: (store: ContentStore, clock: Clock) =>
+        new PublishAbilityUseCase(store, clock),
+    },
+    {
+      provide: DuplicateAbilityUseCase,
+      inject: [ContentStore, Clock],
+      useFactory: (store: ContentStore, clock: Clock) =>
+        new DuplicateAbilityUseCase(store, clock),
+    },
   ],
 })
 export class ContentEditorModule {}

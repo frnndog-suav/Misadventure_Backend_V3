@@ -10,6 +10,7 @@ import { AvatarCatalog } from '@/domain/catalog/application/repositories/avatar-
 import { PlayerUploadsRepository } from '@/domain/catalog/application/repositories/player-uploads-repository'
 import { CardCatalog } from '@/domain/catalog/application/repositories/card-catalog'
 import { CardInputParser } from '@/domain/catalog/application/repositories/card-input-parser'
+import { AbilityInputParser } from '@/domain/catalog/application/repositories/ability-input-parser'
 import { ClassInputParser } from '@/domain/catalog/application/repositories/class-input-parser'
 import { ContentStore } from '@/domain/catalog/application/repositories/content-store'
 
@@ -22,6 +23,7 @@ import { EnvService } from '../env/env.service'
 import { FileAvatarCatalog, loadAvatars } from './file-avatar-catalog'
 import { FileContentStore } from './file-content-store'
 import { InvalidContentError, loadContent } from './load-content'
+import { ZodAbilityInputParser } from './zod-ability-input-parser'
 import { ZodCardInputParser } from './zod-card-input-parser'
 import { ZodClassInputParser } from './zod-class-input-parser'
 
@@ -89,6 +91,7 @@ import { ZodClassInputParser } from './zod-class-input-parser'
     { provide: ContentStore, useExisting: FileContentStore },
     { provide: CardInputParser, useClass: ZodCardInputParser },
     { provide: ClassInputParser, useClass: ZodClassInputParser },
+    { provide: AbilityInputParser, useClass: ZodAbilityInputParser },
   ],
   exports: [
     AssetCatalog,
@@ -101,6 +104,7 @@ import { ZodClassInputParser } from './zod-class-input-parser'
     ContentStore,
     CardInputParser,
     ClassInputParser,
+    AbilityInputParser,
   ],
 })
 export class ContentModule {}

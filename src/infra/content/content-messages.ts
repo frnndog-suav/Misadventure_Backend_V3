@@ -212,6 +212,10 @@ export function contentIssueMessage(issue: TContentIssue): string {
       return 'Envie este campo uma única vez, com texto não vazio, junto com o outro campo de origem.'
     case 'invalidNickname':
       return 'Informe um apelido de 1 a 80 caracteres ou null para limpá-lo.'
+    case 'enemyAbilityRestricted':
+      return 'Habilidade exclusiva de inimigo não tem restrição de classe nem de especialização.'
+    case 'unknownSpecialization':
+      return 'A especialização não existe nesta classe.'
     case 'invalidFormat':
       return issue.path === 'cards'
         ? 'Informe a lista de cartas.'

@@ -15,7 +15,9 @@ import type {
   TEditorCard,
   TEditorClass,
 } from '@/domain/catalog/enterprise/value-objects/content'
+import type { TStoredAbility } from '@/domain/catalog/enterprise/value-objects/library-ability'
 
+import { ABILITIES_FILE, fileAbility } from './abilities-file'
 import { formatContentJson } from './format-content-json'
 import type { TLoadedContent } from './load-content'
 
@@ -38,6 +40,7 @@ type TState = {
   readonly collections: readonly TContentCollection[]
   readonly cards: readonly TEditorCard[]
   readonly classes: readonly TEditorClass[]
+  readonly abilities: readonly TStoredAbility[]
 }
 
 const COLLECTION_FILE = 'collection.json'
@@ -64,6 +67,7 @@ export class FileContentStore extends ContentStore implements CardCatalog {
       collections: content.collections,
       cards: content.cards,
       classes: content.classes,
+      abilities: content.abilities,
     }
   }
 
@@ -123,6 +127,14 @@ export class FileContentStore extends ContentStore implements CardCatalog {
     )
   }
 
+  async listAbilities(): Promise<TStoredAbility[]> {
+    return [...this.state.abilities]
+  }
+
+  async findAbility(id: string): Promise<TStoredAbility | null> {
+    return this.state.abilities.find((e) => e.ability.id === id) ?? null
+  }
+
   // Gravação
 
   createCollection(collection: TContentCollection): Promise<void> {
@@ -152,6 +164,7 @@ export class FileContentStore extends ContentStore implements CardCatalog {
         collections: state.collections.filter((c) => c.id !== id),
         cards: state.cards.filter((e) => e.card.collectionId !== id),
         classes: withoutClassesOf(state.classes, id),
+        abilities: state.abilities,
       }
     })
   }
@@ -240,6 +253,33 @@ export class FileContentStore extends ContentStore implements CardCatalog {
     })
   }
 
+  saveAbility(entry: TStoredAbility, replacedId?: string): Promise<void> {
+    return this.mutate(async (state) => {
+      const oldId = replacedId ?? entry.ability.id
+      const next: TState = {
+        ...state,
+        abilities: [
+          ...state.abilities.filter((e) => e.ability.id !== oldId),
+          entry,
+        ],
+      }
+      await this.writeAbilitiesFile(next)
+      return next
+    })
+  }
+
+  deleteAbility(id: string): Promise<void> {
+    return this.mutate(async (state) => {
+      if (!state.abilities.some((e) => e.ability.id === id)) return state
+      const next: TState = {
+        ...state,
+        abilities: state.abilities.filter((e) => e.ability.id !== id),
+      }
+      await this.writeAbilitiesFile(next)
+      return next
+    })
+  }
+
   importCollection(
     file: {
       collection: TContentCollection
@@ -270,6 +310,7 @@ export class FileContentStore extends ContentStore implements CardCatalog {
           ...withoutClassesOf(state.classes, collection.id),
           ...classes,
         ],
+        abilities: state.abilities,
       }
     })
   }
@@ -302,6 +343,18 @@ export class FileContentStore extends ContentStore implements CardCatalog {
       return
     }
     await this.writeAtomic(dir, `${type}.json`, entries.map(fileCard))
+  }
+
+  /** Reescreve o `abilities.json` da raiz, por `id`; vazio = arquivo apagado (D-207). */
+  private async writeAbilitiesFile(state: TState): Promise<void> {
+    if (state.abilities.length === 0) {
+      await this.fs.rm(join(this.root, ABILITIES_FILE))
+      return
+    }
+    const entries = [...state.abilities].sort((a, b) =>
+      a.ability.id < b.ability.id ? -1 : a.ability.id > b.ability.id ? 1 : 0
+    )
+    await this.writeAtomic(this.root, ABILITIES_FILE, entries.map(fileAbility))
   }
 
   /** Reescreve o `class.json` da coleção; vazio = arquivo apagado (D-47). */

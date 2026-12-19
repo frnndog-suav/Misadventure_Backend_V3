@@ -8,6 +8,7 @@ import type {
   TEditorCard,
   TEditorClass,
 } from '@/domain/catalog/enterprise/value-objects/content'
+import type { TStoredAbility } from '@/domain/catalog/enterprise/value-objects/library-ability'
 
 /**
  * Leitura e gravação do conteúdo com `status` (D-46). Sem ordem garantida.
@@ -23,6 +24,9 @@ export abstract class ContentStore {
   /** As classes de **todas** as coleções (o `playerClass` é único no conteúdo todo). */
   abstract listEditorClasses(): Promise<TEditorClass[]>
   abstract findEditorClass(playerClass: string): Promise<TEditorClass | null>
+  /** A lista global de habilidades (D-207), fora das coleções. */
+  abstract listAbilities(): Promise<TStoredAbility[]>
+  abstract findAbility(id: string): Promise<TStoredAbility | null>
 
   abstract createCollection(collection: TContentCollection): Promise<void>
   abstract updateCollection(collection: TContentCollection): Promise<void>
@@ -42,6 +46,12 @@ export abstract class ContentStore {
     replacedPlayerClass?: string
   ): Promise<void>
   abstract deleteClass(playerClass: string): Promise<void>
+  /** Grava a habilidade; `replacedId` é o id antigo quando um rascunho é renomeado. */
+  abstract saveAbility(
+    entry: TStoredAbility,
+    replacedId?: string
+  ): Promise<void>
+  abstract deleteAbility(id: string): Promise<void>
   /** Cria a coleção ou, com `replace`, troca a existente inteira (cartas e classes). */
   abstract importCollection(
     file: {

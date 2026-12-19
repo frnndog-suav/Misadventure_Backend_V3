@@ -27,6 +27,7 @@ import {
   type TModifier,
 } from '@/domain/catalog/enterprise/value-objects/card'
 import { CONTENT_STATUSES } from '@/domain/catalog/enterprise/value-objects/content'
+import { ABILITY_HOLDERS } from '@/domain/catalog/enterprise/value-objects/library-ability'
 
 import {
   costSchema,
@@ -56,6 +57,14 @@ const abilityAmplify = z.strictObject({
   effectsPerUnit: z.array(effectSchema),
   text: z.string(),
 })
+/** REQ-263: o `name` só existe na saída; na entrada é aceito e descartado. */
+const specializationRef = z
+  .strictObject({
+    classId: z.enum(PLAYER_CLASSES),
+    specializationId: text,
+    name: z.string().optional(),
+  })
+  .transform(({ classId, specializationId }) => ({ classId, specializationId }))
 const executableAbility = legacyAbility.extend({
   id: text,
   form: z.enum(ABILITY_FORMS),
@@ -76,6 +85,18 @@ const executableAbility = legacyAbility.extend({
     })
     .nullable(),
   amplify: abilityAmplify.nullable().default(null),
+  specializationRestriction: z.array(specializationRef).default([]),
+})
+/** REQ-259: a habilidade da lista global (`AbilityInput` e item de `abilities.json`). */
+export const libraryAbilitySchema = executableAbility.extend({
+  holder: z.enum(ABILITY_HOLDERS),
+  equipmentRestriction: z.strictObject({
+    slots: z.array(z.enum(EQUIPMENT_SLOTS)),
+    tags: z.array(text),
+    classes: z.array(z.enum(PLAYER_CLASSES)),
+    specializations: z.array(specializationRef),
+    rarities: z.array(z.enum(RARITIES)),
+  }),
 })
 const ability = z.unknown().transform((value, ctx) => {
   const schema =

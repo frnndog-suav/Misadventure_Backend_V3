@@ -124,6 +124,7 @@ describe('loadContent', () => {
     expect(result).toEqual({
       ok: true,
       content: {
+        abilities: [],
         collections: [
           { id: 'fixture', name: 'Coleção de Teste', description: '' },
         ],
@@ -180,6 +181,7 @@ describe('loadContent', () => {
     expect(result).toEqual({
       ok: true,
       content: {
+        abilities: [],
         collections: [
           {
             id: 'fixture',

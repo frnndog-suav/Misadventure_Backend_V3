@@ -1257,28 +1257,53 @@ function checkAbilities(
   abilities.forEach((ability, index) => {
     if (ability.id === undefined) return
     const field = `${path}[${index}]`
-    checkAbilityPaymentRestrictions(ability, field, report)
-    checkAbilityDurations(ability, field, report)
+    checkAbility(ability, field, report, ofEnemy)
     if (ids.has(ability.id)) report(`${field}.id`, 'duplicateValue')
     ids.add(ability.id)
-    if ((ability.form === 'channeled') !== (ability.channel !== null)) {
-      report(`${field}.channel`, 'invalidAbility')
-    }
-    if ((ability.form === 'continuous') === (ability.duration === null)) {
-      report(`${field}.duration`, 'invalidAbility')
-    }
-    if (ability.form === 'passive' && ability.cost.length > 0) {
-      report(`${field}.cost`, 'invalidAbility')
-    }
-    if (
-      (ability.form === 'area' || ability.channel?.releaseForm === 'area') &&
-      ability.power !== null &&
-      ability.target !== 'allOpponents'
-    ) {
-      report(`${field}.target`, 'invalidAbility')
-    }
-    checkAbilityAmplify(ability, field, ofEnemy, report)
   })
+}
+
+/** As regras de uma habilidade sozinha (FEAT-13, FEAT-42); `field` vazio = a raiz. */
+function checkAbility(
+  ability: TExecutableAbility,
+  field: string,
+  report: TReport,
+  ofEnemy: boolean
+): void {
+  checkAbilityPaymentRestrictions(ability, field, report)
+  checkAbilityDurations(ability, field, report)
+  if ((ability.form === 'channeled') !== (ability.channel !== null)) {
+    report(`${field}.channel`, 'invalidAbility')
+  }
+  if ((ability.form === 'continuous') === (ability.duration === null)) {
+    report(`${field}.duration`, 'invalidAbility')
+  }
+  if (ability.form === 'passive' && ability.cost.length > 0) {
+    report(`${field}.cost`, 'invalidAbility')
+  }
+  if (
+    (ability.form === 'area' || ability.channel?.releaseForm === 'area') &&
+    ability.power !== null &&
+    ability.target !== 'allOpponents'
+  ) {
+    report(`${field}.target`, 'invalidAbility')
+  }
+  checkAbilityAmplify(ability, field, ofEnemy, report)
+}
+
+/** REQ-259: as regras da habilidade da lista global, com o caminho a partir da raiz dela. */
+export function abilityRuleIssues(
+  ability: TExecutableAbility,
+  ofEnemy: boolean
+): { field: string; reason: TCatalogIssueReason }[] {
+  const issues: { field: string; reason: TCatalogIssueReason }[] = []
+  checkAbility(
+    ability,
+    '',
+    (field, reason) => issues.push({ field: field.replace(/^\./, ''), reason }),
+    ofEnemy
+  )
+  return issues
 }
 
 /** REQ-250 (README 17.2 regra 8, D-203). */

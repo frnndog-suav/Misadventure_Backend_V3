@@ -5,6 +5,7 @@ import { z } from 'zod'
 import { checkCatalogIntegrity } from '@/domain/catalog/enterprise/catalog-integrity'
 import { questPublicationIssues } from '@/domain/catalog/enterprise/card-validation'
 import { specializationCitationIssues } from '@/domain/catalog/enterprise/class-validation'
+import { libraryAbilityIssues } from '@/domain/catalog/enterprise/library-ability'
 import {
   CARD_TYPES,
   type TCard,
@@ -15,6 +16,7 @@ import type {
   TEditorCard,
   TEditorClass,
 } from '@/domain/catalog/enterprise/value-objects/content'
+import type { TStoredAbility } from '@/domain/catalog/enterprise/value-objects/library-ability'
 
 import {
   cardFileSchemas,
@@ -23,6 +25,7 @@ import {
   classFileSchema,
   collectionFileSchema,
 } from './card-schemas'
+import { ABILITIES_FILE, loadAbilities } from './abilities-file'
 import { ASSETS_DIR, ASSETS_FILE } from '../assets/asset-paths'
 import { loadAssets } from '../assets/file-asset-catalog'
 import { AVATARS_FILE } from './file-avatar-catalog'
@@ -45,6 +48,8 @@ export type TLoadedContent = {
   collections: TContentCollection[]
   cards: TEditorCard[]
   classes: TEditorClass[]
+  /** A lista global de habilidades (D-207), fora das coleções. */
+  abilities: TStoredAbility[]
 }
 
 export type TLoadContentResult =
@@ -95,9 +100,14 @@ export async function loadContent(
       if (entry.isDirectory()) {
         if (entry.name !== ASSETS_DIR)
           collectionDirs.push(join(path, entry.name))
-      } else if (entry.name !== AVATARS_FILE && entry.name !== ASSETS_FILE) {
+      } else if (
+        entry.name !== AVATARS_FILE &&
+        entry.name !== ASSETS_FILE &&
+        entry.name !== ABILITIES_FILE
+      ) {
         // `avatars.json` é a galeria (REQ-201), lida por `loadAvatars`;
-        // `assets.json` é o catálogo de imagens (D-168), lido por `loadAssets`.
+        // `assets.json` é o catálogo de imagens (D-168), lido por `loadAssets`;
+        // `abilities.json` é a lista global de habilidades (D-207).
         problems.push(
           problem(
             join(path, entry.name),
@@ -120,6 +130,10 @@ export async function loadContent(
   const assetIds = new Set(
     loadedAssets.ok ? loadedAssets.assets.map(({ id }) => id) : []
   )
+
+  const loadedAbilities = await loadAbilities(assetsRoot)
+  if (!loadedAbilities.ok) problems.push(...loadedAbilities.problems)
+  const abilities = loadedAbilities.ok ? loadedAbilities.abilities : []
 
   for (const dir of collectionDirs) {
     const collectionId = basename(dir)
@@ -232,9 +246,23 @@ export async function loadContent(
     }
   }
 
+  for (const { ability } of abilities) {
+    for (const issue of libraryAbilityIssues(
+      ability,
+      classes.map(({ classDefinition }) => classDefinition)
+    )) {
+      problems.push({
+        file: normalize(join(assetsRoot, ABILITIES_FILE)),
+        cardId: null,
+        field: `${ability.id}.${issue.path}`,
+        message: contentIssueMessage(issue),
+      })
+    }
+  }
+
   return problems.length > 0
     ? { ok: false, problems }
-    : { ok: true, content: { collections, cards, classes } }
+    : { ok: true, content: { collections, cards, classes, abilities } }
 }
 
 /** Texto do relatório de REQ-11 (boot e `validate:content`). */

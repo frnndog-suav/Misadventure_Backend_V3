@@ -1,0 +1,95 @@
+[
+  {
+    "ability": {
+      "id": "fixture.flame-cut",
+      "name": "Corte Flamejante",
+      "text": "Corta o alvo com fogo.",
+      "form": "targeted",
+      "element": "fire",
+      "cost": [],
+      "power": 6,
+      "effects": [],
+      "cooldown": 0,
+      "timing": "combat",
+      "classRestriction": [],
+      "usesPerTurn": 1,
+      "target": "opponent",
+      "duration": null,
+      "channel": null,
+      "amplify": null,
+      "specializationRestriction": [],
+      "holder": "player",
+      "equipmentRestriction": {
+        "slots": [],
+        "tags": [],
+        "classes": [],
+        "specializations": [],
+        "rarities": []
+      }
+    },
+    "status": "published",
+    "updatedAt": "2026-12-19T12:00:00.000Z"
+  },
+  {
+    "ability": {
+      "id": "fixture.shatter",
+      "name": "Estilhaçar",
+      "text": "Quebra o equipamento do alvo.",
+      "form": "targeted",
+      "element": null,
+      "cost": [],
+      "power": 8,
+      "effects": [],
+      "cooldown": 0,
+      "timing": "combat",
+      "classRestriction": [],
+      "usesPerTurn": 1,
+      "target": "opponent",
+      "duration": null,
+      "channel": null,
+      "amplify": null,
+      "specializationRestriction": [],
+      "holder": "enemy",
+      "equipmentRestriction": {
+        "slots": [],
+        "tags": [],
+        "classes": [],
+        "specializations": [],
+        "rarities": []
+      }
+    },
+    "status": "published",
+    "updatedAt": "2026-12-19T12:00:00.000Z"
+  },
+  {
+    "ability": {
+      "id": "fixture.sword-only",
+      "name": "Só Espada",
+      "text": "Golpe de espada.",
+      "form": "targeted",
+      "element": null,
+      "cost": [],
+      "power": 6,
+      "effects": [],
+      "cooldown": 0,
+      "timing": "combat",
+      "classRestriction": [],
+      "usesPerTurn": 1,
+      "target": "opponent",
+      "duration": null,
+      "channel": null,
+      "amplify": null,
+      "specializationRestriction": [],
+      "holder": "player",
+      "equipmentRestriction": {
+        "slots": ["weapon"],
+        "tags": ["Espada"],
+        "classes": [],
+        "specializations": [],
+        "rarities": []
+      }
+    },
+    "status": "published",
+    "updatedAt": "2026-12-19T12:00:00.000Z"
+  }
+]

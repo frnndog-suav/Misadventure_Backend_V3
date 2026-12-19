@@ -99,11 +99,17 @@ describe('ZodCardInputParser (D-46)', () => {
     }
     const result = parser.parse(input)
     expect(result.isRight()).toBe(true)
-    // REQ-250: a leitura sempre devolve `amplify` (ausente = null).
+    // REQ-250, REQ-263: a leitura sempre devolve `amplify` (ausente = null) e
+    // `specializationRestriction` (ausente = []).
     expect(result.value).toEqual({
       ...input,
       enemies: [
-        { ...input.enemies[0], abilities: [{ ...ability, amplify: null }] },
+        {
+          ...input.enemies[0],
+          abilities: [
+            { ...ability, amplify: null, specializationRestriction: [] },
+          ],
+        },
       ],
     })
   })

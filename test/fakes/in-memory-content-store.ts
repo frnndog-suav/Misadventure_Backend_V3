@@ -10,6 +10,7 @@ import type {
   TEditorCard,
   TEditorClass,
 } from '@/domain/catalog/enterprise/value-objects/content'
+import type { TStoredAbility } from '@/domain/catalog/enterprise/value-objects/library-ability'
 
 /**
  * Conteúdo em memória: serve o editor (`ContentStore`) e o catálogo
@@ -19,6 +20,7 @@ export class InMemoryContentStore implements ContentStore, CardCatalog {
   public collections: TContentCollection[] = []
   public cards: TEditorCard[] = []
   public classes: TEditorClass[] = []
+  public abilities: TStoredAbility[] = []
 
   // ContentStore
 
@@ -50,6 +52,27 @@ export class InMemoryContentStore implements ContentStore, CardCatalog {
         (entry) => entry.classDefinition.playerClass === playerClass
       ) ?? null
     )
+  }
+
+  async listAbilities(): Promise<TStoredAbility[]> {
+    return [...this.abilities]
+  }
+
+  async findAbility(id: string): Promise<TStoredAbility | null> {
+    return this.abilities.find((entry) => entry.ability.id === id) ?? null
+  }
+
+  async saveAbility(entry: TStoredAbility, replacedId?: string): Promise<void> {
+    const oldId = replacedId ?? entry.ability.id
+    const index = this.abilities.findIndex(
+      (current) => current.ability.id === oldId
+    )
+    if (index === -1) this.abilities.push(entry)
+    else this.abilities[index] = entry
+  }
+
+  async deleteAbility(id: string): Promise<void> {
+    this.abilities = this.abilities.filter((entry) => entry.ability.id !== id)
   }
 
   async createCollection(collection: TContentCollection): Promise<void> {
