@@ -330,7 +330,7 @@ Ex.: *Corte Flamejante — Direcionada, Fogo, 20 Vigor, Poder +40, recarga 1, em
 - Efeitos de habilidade **não** usam a duração "enquanto a fonte estiver ativa".
 - Classes não têm habilidades (só efeitos). A habilidade usa o Requisito de Pico do equipamento.
 - Arma de munição (arco, pistola): a habilidade consome "X de munição"; o ataque básico, não.
-- **Amplificar (opcional, só equipamento e montaria; nunca inimigo nem Passiva):** custo extra que o jogador **escolhe** pagar no mesmo uso, em **unidades** de 0 até o máximo (1 a 5). Cada unidade tem o mesmo custo (descartar cartas de atributo da mão, doar vida ou pagar ouro; até 3 itens) e o mesmo ganho (+N de Poder e/ou efeitos). Ganho de Poder só em habilidade que tem Poder. Escreva o texto assim: "Amplificar (até {max}×): {custo de 1 unidade}: {ganho de 1 unidade}." Ex.: "Amplificar (até 3×): descarte 1 carta de Força: +4 de Poder."; "Amplificar (até 2×): descarte 1 carta de Espírito: o alvo sofre 5 de dano de Fogo no início de cada turno de combate dele, por 2 turnos de combate."; "Amplificar (1×): doe 5 de vida: atinge também um segundo oponente…" (só se houver efeito que faça isso). Sempre o número, como no texto da habilidade. O Amplificar **não** é custo obrigatório: nunca escreva "descarte… ou a habilidade falha".
+- **Amplificar (opcional, só equipamento e montaria; nunca inimigo nem Passiva):** custo extra que o jogador **escolhe** pagar no mesmo uso, em **unidades** de 0 até o máximo (1 a 5). Cada unidade tem o mesmo custo (descartar cartas de atributo da mão, doar vida ou pagar ouro; até 3 itens) e o mesmo ganho (+N de Poder e/ou efeitos). Ganho de Poder só em habilidade que tem Poder. Escreva a opção apenas em `amplify.text`. A face já mostra esse campo depois de `ability.text`, que descreve somente o efeito básico. Indique o limite e o ganho por pagamento. Exemplo para descarte de uma carta por unidade — “Amplificar: Você pode descartar até 2 cartas de Força para ganhar +3 de Poder por carta neste uso.” Para custos compostos, explicite o custo completo e o ganho de cada repetição. O Amplificar **não** é custo obrigatório: nunca escreva "descarte… ou a habilidade falha".
 - **O atributo do custo combina com a habilidade:** Força e Resistência em golpes físicos e de defesa; Destreza em arcos, lâminas leves e golpes rápidos; Espírito, Sabedoria e Sanidade em habilidades mágicas e elementais; Carisma em apoio a aliados; Sorte em efeitos de sorte e dados. Assim a build de atributos pesa na escolha do equipamento.
 
 ### 5.2.1 Cartas de atributo da mão como recurso (README B.28)
@@ -1380,7 +1380,7 @@ type ExecutableAbility = {
     maxUnits: Int /* 1 a 5 */
     powerPerUnit: Int /* mín 0; > 0 exige power não nulo */
     effectsPerUnit: Array<Effect> /* powerPerUnit > 0 ou ao menos 1 efeito; cada efeito com trigger: null e cost: [] */
-    text: string /* "Amplificar (até N×): {custo}: {ganho}." */
+    text: string /* Texto obrigatório quando há Amplificar, exibido uma única vez na face. */
   } | null
 }
 
@@ -1772,7 +1772,7 @@ Imagem pendente
 | Requisito de Pico | Pico 30 (sugerido) |
 | Restrição de classe | — |
 | Bloqueia escudo | Não (sugerido) |
-| Habilidades | Corte Flamejante — Direcionada, Fogo, 20 Vigor, Poder +40, recarga 1, em combate. Texto: "O oponente alvo recebe um ataque de Fogo (Ataque + Poder 40)." Amplificar (até 3×): descarte 1 carta de Força: +6 de Poder. (sugerido) |
+| Habilidades | Corte Flamejante — Direcionada, Fogo, 20 Vigor, Poder +40, recarga 1, em combate. Texto: "O oponente alvo recebe um ataque de Fogo (Ataque + Poder 40)." Campo `amplify.text` — “Amplificar: Você pode descartar até 3 cartas de Força para ganhar +6 de Poder por carta neste uso.” (sugerido) |
 | Efeitos | — |
 | Refino | Refinável, máx. +10; 1 minério de ferro + 1 gema bruta por tentativa (sugerido) |
 | Encantamentos | 1 elemental a partir de +3 (sugerido) |

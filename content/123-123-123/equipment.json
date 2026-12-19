@@ -111,7 +111,7 @@
   },
   {
     "id": "123-123-123.agulha-da-arvore-mae",
-    "artAssetId": null,
+    "artAssetId": "c8193fd7c2418112fbddcbf7fa96f5fe5e713e6e6a7b007ad0b921a6f9ee794f.webp",
     "name": "Agulha da Árvore-Mãe",
     "flavorText": "A prata fecha a ferida por onde o galho entrou.",
     "rarity": "epic",
@@ -1345,7 +1345,7 @@
   },
   {
     "id": "123-123-123.astrolabio-da-duna-fixa",
-    "artAssetId": null,
+    "artAssetId": "4958a618bbe5c8b8afd026ab0e0537e7e407102f175347f079b12a0ce9b4185f.webp",
     "name": "Astrolábio da Duna Fixa",
     "flavorText": "A areia corre. A estrela fica.",
     "rarity": "rare",
@@ -1500,6 +1500,7 @@
   },
   {
     "id": "123-123-123.badalo-do-meio-dia",
+    "artAssetId": "23466504092de2b2a9b6568376f499ac9850b06077cb1f28ab2f758953ef175d.webp",
     "name": "Badalo do Meio-Dia",
     "flavorText": "O sino foi roubado há três invernos. O meio-dia continua pontual.",
     "rarity": "epic",
@@ -1516,7 +1517,7 @@
       }
     ],
     "peakRequirement": 50,
-    "classRestriction": ["bard", "cleric"],
+    "classRestriction": ["cleric", "bard"],
     "blocksShield": false,
     "abilities": [
       {
@@ -2212,7 +2213,7 @@
   },
   {
     "id": "123-123-123.botins-da-mare-vazada",
-    "artAssetId": null,
+    "artAssetId": "2da6c9c406655b930785e808948ae307e0235a6b9e25c7547e5725041293a8e3.webp",
     "name": "Botins da Maré Vazada",
     "flavorText": "A água sai pelo calcanhar antes de a onda voltar.",
     "rarity": "uncommon",
@@ -2437,6 +2438,7 @@
   },
   {
     "id": "123-123-123.broche-de-luz-perdida",
+    "artAssetId": "35e4c7a84c709b7bdff417ad9440ce09d6b643165a8206bd1bdb77bbb6e9fdf8.webp",
     "name": "Broche de Luz Perdida",
     "flavorText": "O musgo só acende depois que o último coletor admite que se perdeu.",
     "rarity": "rare",
@@ -2578,7 +2580,7 @@
   },
   {
     "id": "123-123-123.broquel-do-sol-cativo",
-    "artAssetId": null,
+    "artAssetId": "35e4c7a84c709b7bdff417ad9440ce09d6b643165a8206bd1bdb77bbb6e9fdf8.webp",
     "name": "Broquel do Sol Cativo",
     "flavorText": "O último raio fica sob o umbigo do escudo até a próxima vigília.",
     "rarity": "epic",
@@ -2997,7 +2999,7 @@
   },
   {
     "id": "123-123-123.calcas-de-lastro-variavel",
-    "artAssetId": null,
+    "artAssetId": "bb29bbce231f238cbfbb931d18bdc9f35b427784b70a4c3bdf3833524c468acf.webp",
     "name": "Calças de Lastro Variável",
     "flavorText": "Na descida, o peso muda de joelho.",
     "rarity": "uncommon",
@@ -3169,7 +3171,7 @@
   },
   {
     "id": "123-123-123.calcoes-do-pulo-parcelado",
-    "artAssetId": null,
+    "artAssetId": "338aeff692dd003ca2da5eec80512f1ea95e3f8738fe14b5bab710ff47081db8.webp",
     "name": "Calções do Pulo Parcelado",
     "flavorText": "A subida é grátis. A descida vence amanhã.",
     "rarity": "uncommon",
@@ -3427,7 +3429,7 @@
   },
   {
     "id": "123-123-123.capa-de-fila-preferencial",
-    "artAssetId": null,
+    "artAssetId": "4c5bb74b4ef2c09fde40ff1358d3d5961b24cfb9013fe9b850a8af64ec71c9fc.webp",
     "name": "Capa de Fila Preferencial",
     "flavorText": "A fila anda assim que alguém veste a frente dela.",
     "rarity": "uncommon",
@@ -3749,7 +3751,7 @@
   },
   {
     "id": "123-123-123.capuz-do-ultimo-eco",
-    "artAssetId": null,
+    "artAssetId": "16238a9af0375b5f87563f4f4704c153acd612c3cc918b199fdf5f4448046177.webp",
     "name": "Capuz do Último Eco",
     "flavorText": "O forro repete a última ordem de quem caiu.",
     "rarity": "rare",
@@ -3858,7 +3860,7 @@
   },
   {
     "id": "123-123-123.carimbo-de-indeferir-milagres",
-    "artAssetId": null,
+    "artAssetId": "4fd92635785801c85ac6bfb777e782be737dea14c0075658dd62fe12a21a40d6.webp",
     "name": "Carimbo de Indeferir Milagres",
     "flavorText": "O pedido de invencibilidade voltou por falta de mortalidade reconhecida.",
     "rarity": "rare",
@@ -4116,7 +4118,7 @@
     "abilities": [
       {
         "name": "Nascer adiantado",
-        "text": "O oponente alvo recebe um ataque (Ataque + Poder 10). Sua próxima habilidade neste combate passa a ser de Fogo. Amplificar (até 2×): descarte 1 carta de Força da mão para a pilha de descarte de atributos: +3 de Poder.",
+        "text": "O oponente alvo recebe um ataque (Ataque + Poder 10). Sua próxima habilidade neste combate passa a ser de Fogo.",
         "id": "nascer-adiantado",
         "form": "targeted",
         "element": "fire",
@@ -4170,7 +4172,7 @@
           "maxUnits": 2,
           "powerPerUnit": 3,
           "effectsPerUnit": [],
-          "text": "Amplificar (até 2×): descarte 1 carta de Força da mão para a pilha de descarte de atributos: +3 de Poder."
+          "text": "Amplificar: Você pode descartar até 2 cartas de Força para ganhar +3 de Poder por carta neste uso."
         }
       }
     ],
@@ -4486,7 +4488,7 @@
     "abilities": [
       {
         "name": "Ruptura harmônica",
-        "text": "O oponente alvo recebe um ataque (Ataque + Poder 12). Você reduz a Precisão do oponente alvo em 6 por 1 ciclo. Amplificar (até 2×): descarte 1 carta de Espírito da mão para a pilha de descarte de atributos: +3 de Poder.",
+        "text": "O oponente alvo recebe um ataque (Ataque + Poder 12). Você reduz a Precisão do oponente alvo em 6 por 1 ciclo.",
         "id": "ruptura-harmonica",
         "form": "targeted",
         "element": "sonic",
@@ -4545,7 +4547,7 @@
           "maxUnits": 2,
           "powerPerUnit": 3,
           "effectsPerUnit": [],
-          "text": "Amplificar (até 2×): descarte 1 carta de Espírito da mão para a pilha de descarte de atributos: +3 de Poder."
+          "text": "Amplificar: Você pode descartar até 2 cartas de Espírito para ganhar +3 de Poder por carta neste uso."
         }
       }
     ],
@@ -5505,7 +5507,7 @@
     "abilities": [
       {
         "name": "Ruptura harmônica",
-        "text": "O oponente alvo recebe um ataque (Ataque + Poder 12). Você reduz a Precisão do oponente alvo em 6 por 1 ciclo. Amplificar (até 2×): descarte 1 carta de Espírito da mão para a pilha de descarte de atributos: +3 de Poder.",
+        "text": "O oponente alvo recebe um ataque (Ataque + Poder 12). Você reduz a Precisão do oponente alvo em 6 por 1 ciclo.",
         "id": "ruptura-harmonica",
         "form": "targeted",
         "element": "sonic",
@@ -5564,7 +5566,7 @@
           "maxUnits": 2,
           "powerPerUnit": 3,
           "effectsPerUnit": [],
-          "text": "Amplificar (até 2×): descarte 1 carta de Espírito da mão para a pilha de descarte de atributos: +3 de Poder."
+          "text": "Amplificar: Você pode descartar até 2 cartas de Espírito para ganhar +3 de Poder por carta neste uso."
         }
       }
     ],
@@ -6431,7 +6433,7 @@
     "abilities": [
       {
         "name": "Ceifa rente",
-        "text": "O oponente alvo recebe um ataque (Ataque + Poder 14). O oponente alvo perde 5 de Esquiva até o fim deste turno. Amplificar (até 2×): descarte 1 carta de Destreza da mão para a pilha de descarte de atributos: +4 de Poder.",
+        "text": "O oponente alvo recebe um ataque (Ataque + Poder 14). O oponente alvo perde 5 de Esquiva até o fim deste turno.",
         "id": "ceifa-rente",
         "form": "targeted",
         "element": "organic",
@@ -6489,7 +6491,7 @@
           "maxUnits": 2,
           "powerPerUnit": 4,
           "effectsPerUnit": [],
-          "text": "Amplificar (até 2×): descarte 1 carta de Destreza da mão para a pilha de descarte de atributos: +4 de Poder."
+          "text": "Amplificar: Você pode descartar até 2 cartas de Destreza para ganhar +4 de Poder por carta neste uso."
         }
       }
     ],
