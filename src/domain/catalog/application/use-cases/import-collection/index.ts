@@ -204,6 +204,19 @@ export class ImportCollectionUseCase {
       })
     }
 
+    const otherClasses = collection
+      ? await this.classesOutside(contentStore, collection.id)
+      : []
+    const classIssues: TContentIssue[] = []
+    let parsedClasses: TParsedClass[] = []
+    if (body.classes !== undefined) {
+      if (!Array.isArray(body.classes)) {
+        classIssues.push({ path: 'classes', reason: 'invalidFormat' })
+      } else {
+        parsedClasses = this.readClasses(body.classes, collection, classIssues)
+      }
+    }
+
     let parsedCards: TParsedCard[] = []
     if (!Array.isArray(body.cards)) {
       issues.push({ path: 'cards', reason: 'invalidFormat' })
@@ -215,7 +228,11 @@ export class ImportCollectionUseCase {
         outside.map(({ card }) => card),
         (await contentStore.listCollections()).map(({ id }) => id),
         assetIds,
-        toAbilityLibrary(await contentStore.listAbilities())
+        toAbilityLibrary(await contentStore.listAbilities()),
+        [
+          ...parsedClasses.map(({ definition }) => definition),
+          ...otherClasses.map(({ classDefinition }) => classDefinition),
+        ]
       )
       const editorCards = [
         ...outside,
@@ -243,14 +260,7 @@ export class ImportCollectionUseCase {
       }
     }
 
-    let parsedClasses: TParsedClass[] = []
-    if (body.classes !== undefined) {
-      if (!Array.isArray(body.classes)) {
-        issues.push({ path: 'classes', reason: 'invalidFormat' })
-      } else {
-        parsedClasses = this.readClasses(body.classes, collection, issues)
-      }
-    }
+    issues.push(...classIssues)
 
     if (replace !== undefined && replace !== 'true' && replace !== 'false') {
       issues.push({ path: 'replace', reason: 'invalidReplace' })
@@ -288,7 +298,6 @@ export class ImportCollectionUseCase {
       }
     }
 
-    const otherClasses = await this.classesOutside(contentStore, collection.id)
     const seenClasses = new Set<string>()
     for (const { index, definition } of parsedClasses) {
       if (
@@ -734,7 +743,8 @@ export class ImportCollectionUseCase {
     referenceCards: readonly TCard[],
     referenceCollectionIds: readonly string[],
     assetIds: ReadonlySet<string> | undefined,
-    abilityLibrary: TAbilityLibrary
+    abilityLibrary: TAbilityLibrary,
+    classes: readonly TClassDefinition[]
   ): TParsedCard[] {
     const parsedCards: TParsedCard[] = []
     const seenIds = new Set<string>()
@@ -832,6 +842,7 @@ export class ImportCollectionUseCase {
         parsedCards.map(({ index, card }) => [card.id, index])
       )
       const integrity = checkCatalogIntegrity({
+        classes,
         collections: [collection],
         cards: sortByCardId(parsedCards.map(({ card }) => card)),
         referenceCards,

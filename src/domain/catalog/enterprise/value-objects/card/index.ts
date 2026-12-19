@@ -399,6 +399,8 @@ export type TEquipmentCard = Readonly<{
   modifiers: readonly Readonly<{ modifier: TModifier; value: number }>[]
   peakRequirement: number | null
   classRestriction: readonly TPlayerClass[]
+  /** REQ-263: ausente = `[]` (D-207); a leitura do conteúdo sempre o preenche. */
+  specializationRestriction?: readonly TSpecializationRef[]
   blocksShield: boolean
   abilities: readonly TAbility[]
   /** REQ-261: ordem impressa; ausente = ids de `abilities` (D-213). A leitura do conteúdo sempre o preenche. */

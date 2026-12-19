@@ -8,7 +8,8 @@ import type { TModifier } from '@/domain/catalog/enterprise/value-objects/card'
 import type { TEffect } from '@/domain/catalog/enterprise/value-objects/effect'
 
 import type { TPlayerStatus } from '../player-status'
-import { effectiveModifiers } from '.'
+import { makeLibraryAbility } from '../../../../../test/factories/make-library-ability'
+import { abilityMatchesOwner, effectiveModifiers } from '.'
 
 const BASE: Record<TModifier, number> = {
   attack: 5,
@@ -448,5 +449,79 @@ describe('effectiveModifiers (REQ-71)', () => {
       expect(run(2)).toBe(10)
       expect(run(3)).toBe(12) // passivo de +20% de Defesa
     })
+  })
+})
+
+describe('abilityMatchesOwner — especializações (REQ-263)', () => {
+  const knight = { classId: 'warrior', specializationId: 'knight' } as const
+  const warrior = (deckLockMet: boolean) =>
+    ({ playerClass: 'warrior', deckLockMet }) as const
+  const knightState = (deckLockMet: boolean) =>
+    ({
+      playerClass: 'warrior',
+      specializationId: 'knight',
+      deckLockMet,
+    }) as const
+
+  it('REQ-263: as duas restrições vazias não restringem', () => {
+    expect(
+      abilityMatchesOwner(makeLibraryAbility(), { playerClasses: [] }, true)
+    ).toBe(true)
+  })
+
+  it('REQ-263: só specializationRestriction — Guerreiro sem especialização não usa', () => {
+    const ability = makeLibraryAbility({ specializationRestriction: [knight] })
+    expect(
+      abilityMatchesOwner(
+        ability,
+        { playerClasses: [warrior(true)], specializations: [] },
+        true
+      )
+    ).toBe(false)
+  })
+
+  it('REQ-263: Cavaleiro com a trava não cumprida não usa; com ela cumprida usa', () => {
+    const ability = makeLibraryAbility({ specializationRestriction: [knight] })
+    expect(
+      abilityMatchesOwner(
+        ability,
+        {
+          playerClasses: [warrior(false)],
+          specializations: [knightState(false)],
+        },
+        true
+      )
+    ).toBe(false)
+    expect(
+      abilityMatchesOwner(
+        ability,
+        {
+          playerClasses: [warrior(true)],
+          specializations: [knightState(true)],
+        },
+        true
+      )
+    ).toBe(true)
+  })
+
+  it('REQ-263: classe ativa OU especialização ativa basta', () => {
+    const ability = makeLibraryAbility({
+      classRestriction: ['mage'],
+      specializationRestriction: [knight],
+    })
+    expect(
+      abilityMatchesOwner(
+        ability,
+        { playerClasses: [{ playerClass: 'mage', deckLockMet: true }] },
+        true
+      )
+    ).toBe(true)
+    expect(
+      abilityMatchesOwner(
+        ability,
+        { playerClasses: [warrior(true)], specializations: [] },
+        true
+      )
+    ).toBe(false)
   })
 })

@@ -1,5 +1,6 @@
 import {
   checkCatalogIntegrity,
+  type TClassEntry,
   checkQuestReferences,
   combatExecutionFields,
 } from '@/domain/catalog/enterprise/catalog-integrity'
@@ -87,7 +88,8 @@ export function validateCandidate(
   referenceCards: readonly TCard[] = [],
   referenceCollectionIds: readonly string[] = [],
   assetIds?: ReadonlySet<string>,
-  abilityLibrary?: TAbilityLibrary
+  abilityLibrary?: TAbilityLibrary,
+  classes: readonly TClassEntry[] = []
 ): TContentIssue[] {
   const issues: TContentIssue[] = []
 
@@ -110,6 +112,7 @@ export function validateCandidate(
     collections: [collection],
     cards: [...otherDimensions, ...cards],
     referenceCards,
+    classes,
     referenceCollectionIds,
     assetIds,
   })) {

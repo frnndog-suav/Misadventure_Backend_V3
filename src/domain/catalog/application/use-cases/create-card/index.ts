@@ -10,6 +10,7 @@ import {
   loadAllCards,
 } from '@/domain/catalog/application/use-cases/_shared/all-cards'
 import { loadAssetIds } from '@/domain/catalog/application/use-cases/_shared/asset-ids'
+import { loadRestrictionClasses } from '@/domain/catalog/application/use-cases/_shared/class-validation'
 import { loadOtherDimensions } from '@/domain/catalog/application/use-cases/_shared/other-dimensions'
 import { CollectionNotFoundError } from '@/domain/catalog/application/use-cases/_errors/collection-not-found-error'
 import { ContentIdTakenError } from '@/domain/catalog/application/use-cases/_errors/content-id-taken-error'
@@ -90,7 +91,8 @@ export class CreateCardUseCase {
         ? (await contentStore.listCollections()).map(({ id }) => id)
         : [],
       await loadAssetIds(this.assetCatalog),
-      abilityLibrary
+      abilityLibrary,
+      await loadRestrictionClasses(contentStore, card)
     )
     if (issues.length > 0) return left(new ContentInvalidError(issues))
 

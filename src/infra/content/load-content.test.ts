@@ -165,7 +165,7 @@ describe('loadContent', () => {
         cards: [
           { ...makeZoneCard(), questDeck: [] },
           makeAttributeCard(),
-          loaded(makeEquipmentCard()),
+          loaded(makeEquipmentCard({ specializationRestriction: [] })),
           makeItemCard({ completionItem: false }),
           makeRandomEventCard(),
           loaded(makeCombatEventCard()),

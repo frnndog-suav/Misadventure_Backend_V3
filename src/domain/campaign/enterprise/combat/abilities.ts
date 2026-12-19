@@ -77,8 +77,7 @@ export function equippedAbility(
   const ability = resolved.abilities.find(
     (entry): entry is TExecutableAbility => entry.id === abilityId
   )
-  if (!ability || !abilityMatchesOwner(ability, player.playerClasses, inCombat))
-    return null
+  if (!ability || !abilityMatchesOwner(ability, player, inCombat)) return null
   if (
     !inCombat &&
     (ability.target !== 'self' ||

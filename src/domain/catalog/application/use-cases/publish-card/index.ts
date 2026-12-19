@@ -12,6 +12,7 @@ import {
   loadAllCards,
   statusById,
 } from '@/domain/catalog/application/use-cases/_shared/all-cards'
+import { loadRestrictionClasses } from '@/domain/catalog/application/use-cases/_shared/class-validation'
 import { loadOtherDimensions } from '@/domain/catalog/application/use-cases/_shared/other-dimensions'
 import { CardNotFoundError } from '@/domain/catalog/application/use-cases/_errors/card-not-found-error'
 import { CollectionNotFoundError } from '@/domain/catalog/application/use-cases/_errors/collection-not-found-error'
@@ -73,7 +74,8 @@ export class PublishCardUseCase {
           ? (await this.contentStore.listCollections()).map(({ id }) => id)
           : [],
         await loadAssetIds(this.assetCatalog),
-        abilityLibrary
+        abilityLibrary,
+        await loadRestrictionClasses(this.contentStore, card)
       ),
       ...abilityPublicationIssues(card, abilityLibrary),
       ...commercialCollectionPublicationIssues(card, allCards),

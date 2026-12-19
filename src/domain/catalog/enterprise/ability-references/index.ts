@@ -307,7 +307,7 @@ function incompatibility(
       tags: reference.card.tags,
       rarity: reference.card.rarity,
       classes: reference.card.classRestriction,
-      specializations: [],
+      specializations: reference.card.specializationRestriction ?? [],
     })
   ) {
     return 'abilityRestricted'

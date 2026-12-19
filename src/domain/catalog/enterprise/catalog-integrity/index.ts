@@ -136,6 +136,8 @@ export type TCatalogIssueReason =
   | 'stableNotAllowed'
   | 'notAMount'
   | 'duplicateMount'
+  // REQ-263
+  | 'unknownSpecialization'
   // REQ-145
   | TBlacksmithIssueReason
 
@@ -277,7 +279,7 @@ export function checkCatalogIntegrity({
         checkPriceMultiplier(card.priceMultiplier, report)
         break
       case 'equipment':
-        checkEquipment(card, report)
+        checkEquipment(card, report, classes)
         checkEquipmentForge(card, cardsById, report)
         checkEffects(card, report)
         break
@@ -661,8 +663,25 @@ function checkAttribute(
 }
 
 /** README 5.1 */
-function checkEquipment(card: TEquipmentCard, report: TReport): void {
+function checkEquipment(
+  card: TEquipmentCard,
+  report: TReport,
+  classes: readonly TClassEntry[]
+): void {
   checkAbilities(card.abilities, 'abilities', report)
+  // REQ-263: a especialização citada precisa existir na classe.
+  card.specializationRestriction?.forEach((ref, index) => {
+    const exists = classes.some(
+      (definition) =>
+        definition.playerClass === ref.classId &&
+        (definition.specializations ?? []).some(
+          ({ id }) => id === ref.specializationId
+        )
+    )
+    if (!exists) {
+      report(`specializationRestriction[${index}]`, 'unknownSpecialization')
+    }
+  })
   if (card.blocksShield && card.slot !== 'weapon') {
     report('blocksShield', 'onlyForWeapons')
   }

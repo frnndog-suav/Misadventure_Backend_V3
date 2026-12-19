@@ -364,6 +364,7 @@ const cardSchemas = {
     ),
     peakRequirement: z.number().nullable(),
     classRestriction: z.array(z.enum(PLAYER_CLASSES)),
+    specializationRestriction: z.array(specializationRef).default([]),
     blocksShield: z.boolean(),
     abilityIds: z.array(text),
     effects: z.array(effectSchema),

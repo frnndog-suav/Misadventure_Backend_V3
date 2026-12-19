@@ -1,9 +1,15 @@
-import { ContentStore } from '@/domain/catalog/application/repositories/content-store'
+import {
+  ContentStore,
+  type TContentReader,
+} from '@/domain/catalog/application/repositories/content-store'
 import {
   specializationCitationIssues,
   validateClassCandidate,
 } from '@/domain/catalog/enterprise/class-validation'
-import type { TClassDefinition } from '@/domain/catalog/enterprise/value-objects/card'
+import type {
+  TCard,
+  TClassDefinition,
+} from '@/domain/catalog/enterprise/value-objects/card'
 import type {
   TContentIssue,
   TContentStatus,
@@ -62,4 +68,15 @@ export async function isPlayerClassTaken(
   playerClass: string
 ): Promise<boolean> {
   return (await contentStore.findEditorClass(playerClass)) !== null
+}
+
+export async function loadRestrictionClasses(
+  store: TContentReader,
+  card: TCard
+): Promise<TClassDefinition[]> {
+  if (card.type !== 'equipment' || !card.specializationRestriction?.length)
+    return []
+  return (await store.listEditorClasses()).map(
+    ({ classDefinition }) => classDefinition
+  )
 }

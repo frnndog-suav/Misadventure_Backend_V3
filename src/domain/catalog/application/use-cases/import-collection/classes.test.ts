@@ -7,6 +7,7 @@ import { ContentReferencedError } from '@/domain/catalog/application/use-cases/_
 import { ExportCollectionUseCase } from '@/domain/catalog/application/use-cases/export-collection'
 import {
   makeAttributeCard,
+  makeEquipmentCard,
   makeClassDefinition,
 } from '../../../../../../test/factories/make-card'
 import { makeParty } from '../../../../../../test/factories/make-party'
@@ -70,6 +71,30 @@ describe('ImportCollectionUseCase: classes (REQ-38, REQ-48)', () => {
       classParser,
       parties
     )
+  })
+
+  it('REQ-263: aceita equipamento restrito a uma especialização do arquivo', async () => {
+    const specializations = ['knight', 'guard', 'champion', 'duelist'].map(
+      (id) => ({
+        id,
+        name: id,
+        additionalAttributes: [],
+        reinforcedAttributes: [],
+        effects: [],
+      })
+    )
+    const body = file([
+      { status: 'published', classDefinition: { ...warrior, specializations } },
+    ])
+    body.cards.push({
+      status: 'published',
+      card: makeEquipmentCard({
+        specializationRestriction: [
+          { classId: warrior.playerClass, specializationId: 'knight' },
+        ],
+      }),
+    })
+    expect((await sut.execute({ body })).isRight()).toBe(true)
   })
 
   it('REQ-48: importa as classes com o status do arquivo e o collectionId da coleção; classCount = nº de classes', async () => {

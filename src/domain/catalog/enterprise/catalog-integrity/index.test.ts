@@ -425,6 +425,46 @@ describe('checkCatalogIntegrity', () => {
         check([makeEquipmentCard({ tags: ['Espada', 'Espada'] })])
       ).toEqual([issue('tags', 'duplicateValue')])
     })
+
+    it('REQ-263: specializationRestriction com especialização que não existe na classe', () => {
+      const classes = [
+        makeClassDefinition({
+          specializations: [
+            {
+              id: 'knight',
+              name: 'Cavaleiro',
+              additionalAttributes: [],
+              reinforcedAttributes: [],
+              effects: [],
+            },
+          ],
+        }),
+      ]
+      const run = (
+        specializationRestriction: {
+          classId: 'warrior' | 'mage'
+          specializationId: string
+        }[]
+      ) =>
+        checkCatalogIntegrity({
+          collections: [makeCollection()],
+          cards: [makeEquipmentCard({ specializationRestriction })],
+          classes,
+        }).filter((entry) => entry.cardId === 'fixture.blade-of-dusk')
+      expect(
+        run([
+          { classId: 'warrior', specializationId: 'knight' },
+          { classId: 'warrior', specializationId: 'ghost' },
+          { classId: 'mage', specializationId: 'knight' },
+        ])
+      ).toEqual([
+        issue('specializationRestriction[1]', 'unknownSpecialization'),
+        issue('specializationRestriction[2]', 'unknownSpecialization'),
+      ])
+      expect(run([{ classId: 'warrior', specializationId: 'knight' }])).toEqual(
+        []
+      )
+    })
   })
 
   describe('item (README 5.2)', () => {

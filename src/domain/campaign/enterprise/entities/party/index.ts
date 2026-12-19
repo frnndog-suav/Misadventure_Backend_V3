@@ -8867,10 +8867,21 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
           return left({ reason: 'peakRequirementNotMet' })
         }
         // 8.2: a classe conta mesmo inativa.
+        // REQ-263: classe listada OU especialização listada; basta ter.
+        const specializationRestriction = card.specializationRestriction ?? []
         if (
-          card.classRestriction.length > 0 &&
+          (card.classRestriction.length > 0 ||
+            specializationRestriction.length > 0) &&
           !player.playerClasses.some(({ playerClass }) =>
             card.classRestriction.includes(playerClass)
+          ) &&
+          !(player.specializations ?? []).some(
+            ({ playerClass, specializationId }) =>
+              specializationRestriction.some(
+                (ref) =>
+                  ref.classId === playerClass &&
+                  ref.specializationId === specializationId
+              )
           )
         ) {
           return left({ reason: 'classRestricted' })

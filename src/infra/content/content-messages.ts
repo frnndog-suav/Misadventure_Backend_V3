@@ -92,6 +92,7 @@ const CATALOG_MESSAGES: Record<TCatalogIssueReason, string> = {
     'A afinidade essencial vale exatamente para os atributos essenciais da classe.',
   invalidAbility: 'O campo é incompatível com a habilidade.',
   unknownAbility: 'A habilidade informada não existe neste bloco.',
+  unknownSpecialization: 'A especialização não existe nesta classe.',
   amplifyNotAllowed:
     'Só habilidades de equipamento e de montaria que não sejam Passivas podem ter Amplificar.',
   amplifyCostKindInvalid:

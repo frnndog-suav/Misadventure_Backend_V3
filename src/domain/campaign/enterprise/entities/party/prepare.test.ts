@@ -340,6 +340,69 @@ describe('Party.prepare', () => {
       ).toEqual({ reason: 'classRestricted' })
     })
 
+    describe('REQ-263: specializationRestriction ao equipar', () => {
+      const knightOnly = makeEquipmentCard({
+        id: 'fixture.knight-blade',
+        classRestriction: [],
+        specializationRestriction: [
+          { classId: 'warrior', specializationId: 'knight' },
+        ],
+      })
+      const withCards = (player: Partial<TPlayerState>) => {
+        const party = partyOf({ inventory: [slot(knightOnly.id)], ...player })
+        return party.prepare(
+          { operation: 'equip', cardId: knightOnly.id },
+          { cards: [...CARDS, knightOnly] },
+          LATER
+        )
+      }
+
+      it('REQ-263: Guerreiro sem especialização → classRestricted', () => {
+        const result = withCards({
+          playerClasses: [{ playerClass: 'warrior', deckLockMet: true }],
+          specializations: [],
+        })
+        expect(result.value).toEqual({ reason: 'classRestricted' })
+      })
+
+      it('REQ-263: Cavaleiro com a trava não cumprida equipa (basta ter)', () => {
+        const result = withCards({
+          playerClasses: [{ playerClass: 'warrior', deckLockMet: false }],
+          specializations: [
+            {
+              playerClass: 'warrior',
+              specializationId: 'knight',
+              deckLockMet: false,
+            },
+          ],
+        })
+        expect(result.isRight()).toBe(true)
+      })
+
+      it('REQ-263: classe listada OU especialização listada basta', () => {
+        const either = makeEquipmentCard({
+          id: 'fixture.either',
+          classRestriction: ['mage'],
+          specializationRestriction: [
+            { classId: 'warrior', specializationId: 'knight' },
+          ],
+        })
+        const party = partyOf({
+          inventory: [slot(either.id)],
+          playerClasses: [{ playerClass: 'mage', deckLockMet: false }],
+        })
+        expect(
+          party
+            .prepare(
+              { operation: 'equip', cardId: either.id },
+              { cards: [either] },
+              LATER
+            )
+            .isRight()
+        ).toBe(true)
+      })
+    })
+
     it('REQ-74 (5.1): escudo com arma que bloqueia escudo em uso → shieldBlocked', () => {
       expect(
         refused(

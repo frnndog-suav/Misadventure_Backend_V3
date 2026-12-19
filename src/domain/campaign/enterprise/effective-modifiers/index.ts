@@ -29,7 +29,10 @@ export type TEffectiveModifiersInput = Readonly<{
   equipmentStates?: TWornStates
   /** `refineBonusPercent` do laboratório (README 25.2). */
   refineBonusPercent?: number
-  abilityOwner?: Pick<TPlayerState, 'playerClasses' | 'brokenEquipment'>
+  abilityOwner?: Pick<
+    TPlayerState,
+    'playerClasses' | 'specializations' | 'brokenEquipment'
+  >
   combat?: Readonly<{
     power?: number
     exhaustionPenaltyPercent: number
@@ -79,18 +82,33 @@ export function mountAbilitiesWork(
   )
 }
 
+/**
+ * Usar a habilidade (REQ-263): as duas restrições vazias = livre; senão a
+ * classe ou a especialização listada precisa estar ativa (trava cumprida).
+ */
 export function abilityMatchesOwner(
   ability: TExecutableAbility,
-  playerClasses: TPlayerState['playerClasses'],
+  owner: Pick<TPlayerState, 'playerClasses' | 'specializations'>,
   inCombat: boolean
 ) {
+  const specializationRestriction = ability.specializationRestriction ?? []
   return (
     (ability.timing === 'both' ||
       ability.timing === (inCombat ? 'combat' : 'outsideCombat')) &&
-    (ability.classRestriction.length === 0 ||
-      playerClasses.some(
+    ((ability.classRestriction.length === 0 &&
+      specializationRestriction.length === 0) ||
+      owner.playerClasses.some(
         ({ playerClass, deckLockMet }) =>
           deckLockMet && ability.classRestriction.includes(playerClass)
+      ) ||
+      (owner.specializations ?? []).some(
+        ({ playerClass, specializationId, deckLockMet }) =>
+          deckLockMet &&
+          specializationRestriction.some(
+            (ref) =>
+              ref.classId === playerClass &&
+              ref.specializationId === specializationId
+          )
       ))
   )
 }
@@ -243,11 +261,7 @@ function compose(
         if (
           ability.id === undefined ||
           ability.form !== 'passive' ||
-          !abilityMatchesOwner(
-            ability,
-            abilityOwner.playerClasses,
-            Boolean(combat)
-          )
+          !abilityMatchesOwner(ability, abilityOwner, Boolean(combat))
         )
           continue
         open(() => ability.name)
