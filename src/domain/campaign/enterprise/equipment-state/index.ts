@@ -232,7 +232,7 @@ export function applyEquipmentState(
     ],
     abilities: [
       ...card.abilities,
-      ...enchantments.flatMap(({ abilities }) => abilities),
+      ...enchantments.flatMap(({ abilities = [] }) => abilities),
     ],
   }
 }

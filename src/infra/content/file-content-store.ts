@@ -1,6 +1,11 @@
 import { mkdir, rename, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
+import {
+  resolveCardAbilities,
+  stripResolvedAbilities,
+  toAbilityLibrary,
+} from '@/domain/catalog/enterprise/ability-references'
 import type { CardCatalog } from '@/domain/catalog/application/repositories/card-catalog'
 import { ContentStore } from '@/domain/catalog/application/repositories/content-store'
 import {
@@ -56,6 +61,11 @@ const CLASS_FILE = 'class.json'
 export class FileContentStore extends ContentStore implements CardCatalog {
   private state: TState
   private queue: Promise<void> = Promise.resolve()
+  private resolved?: {
+    cards: TState['cards']
+    abilities: TState['abilities']
+    entries: readonly TEditorCard[]
+  }
 
   constructor(
     private readonly root: string,
@@ -82,15 +92,17 @@ export class FileContentStore extends ContentStore implements CardCatalog {
   }
 
   async listEditorCards(collectionId: string): Promise<TEditorCard[]> {
-    return this.state.cards.filter((e) => e.card.collectionId === collectionId)
+    return this.resolvedCards().filter(
+      (e) => e.card.collectionId === collectionId
+    )
   }
 
   async findEditorCard(id: string): Promise<TEditorCard | null> {
-    return this.state.cards.find((e) => e.card.id === id) ?? null
+    return this.resolvedCards().find((e) => e.card.id === id) ?? null
   }
 
   async listCards(collectionId: string): Promise<TCard[]> {
-    return this.state.cards
+    return this.resolvedCards()
       .filter(
         (e) => e.status === 'published' && e.card.collectionId === collectionId
       )
@@ -98,7 +110,7 @@ export class FileContentStore extends ContentStore implements CardCatalog {
   }
 
   async findCard(id: string): Promise<TCard | null> {
-    const entry = this.state.cards.find((e) => e.card.id === id)
+    const entry = this.resolvedCards().find((e) => e.card.id === id)
     return entry?.status === 'published' ? entry.card : null
   }
 
@@ -317,6 +329,30 @@ export class FileContentStore extends ContentStore implements CardCatalog {
 
   // Apoio
 
+  /**
+   * As cartas com as habilidades resolvidas na lista de agora (D-208): a
+   * leitura sempre traz o valor atual (REQ-262). Refeita só quando as cartas
+   * ou a lista mudam.
+   */
+  private resolvedCards(): readonly TEditorCard[] {
+    const { cards, abilities } = this.state
+    if (
+      this.resolved?.cards !== cards ||
+      this.resolved.abilities !== abilities
+    ) {
+      const library = toAbilityLibrary(abilities)
+      this.resolved = {
+        cards,
+        abilities,
+        entries: cards.map(({ status, card }) => ({
+          status,
+          card: resolveCardAbilities(card, library),
+        })),
+      }
+    }
+    return this.resolved.entries
+  }
+
   /** Fila única: uma mudança por vez; a memória só muda se o disco gravou. */
   private mutate(change: (state: TState) => Promise<TState>): Promise<void> {
     const run = this.queue.then(async () => {
@@ -472,7 +508,7 @@ function collectionFile(collection: TContentCollection): object {
  * caminho), `id` primeiro, `status` só no rascunho (ausente = publicada).
  */
 function fileCard({ status, card }: TEditorCard): object {
-  const { type, collectionId, id, ...fields } = card
+  const { type, collectionId, id, ...fields } = stripResolvedAbilities(card)
   void type
   void collectionId
   return status === 'draft' ? { id, ...fields, status } : { id, ...fields }

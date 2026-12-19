@@ -1,10 +1,11 @@
 import { isDeepStrictEqual } from 'node:util'
-import { Inject, Injectable } from '@nestjs/common'
+import { Inject, Injectable, Optional } from '@nestjs/common'
 import { and, eq, isNull } from 'drizzle-orm'
 import { PartiesRepository } from '@/domain/campaign/application/repositories/parties-repository'
 import type { Party } from '@/domain/campaign/enterprise/entities/party'
 import { GameConfigRepository } from '@/domain/lab/application/repositories/game-config-repository'
-import { type Database, DRIZZLE } from '../../database.tokens'
+import { ABILITY_RENAMES, type Database, DRIZZLE } from '../../database.tokens'
+import type { TAbilityRename } from '../mappers/ability-renames'
 import { DrizzlePartyMapper } from '../mappers/drizzle-party-mapper'
 import { parties, partyActionReceipts } from '../schema'
 
@@ -23,7 +24,10 @@ interface TLockedReceipts {
 export class DrizzlePartiesRepository implements PartiesRepository {
   constructor(
     @Inject(DRIZZLE) private readonly db: Database,
-    private readonly gameConfigRepository: GameConfigRepository
+    private readonly gameConfigRepository: GameConfigRepository,
+    @Optional()
+    @Inject(ABILITY_RENAMES)
+    private readonly abilityRenames: readonly TAbilityRename[] = []
   ) {}
 
   async create(party: Party): Promise<void> {
@@ -41,7 +45,7 @@ export class DrizzlePartiesRepository implements PartiesRepository {
     // A coluna é `uuid`: outro texto faria o Postgres lançar; não existe, logo `null`.
     if (!UUID.test(id)) return null
     const [row] = await this.db.select().from(parties).where(eq(parties.id, id))
-    return row ? DrizzlePartyMapper.toDomain(row) : null
+    return row ? DrizzlePartyMapper.toDomain(row, this.abilityRenames) : null
   }
 
   async withLockedParty<T>(
@@ -60,7 +64,9 @@ export class DrizzlePartiesRepository implements PartiesRepository {
             .where(eq(parties.id, id))
             .for('update')
         : []
-      const current = row ? DrizzlePartyMapper.toDomain(row) : null
+      const current = row
+        ? DrizzlePartyMapper.toDomain(row, this.abilityRenames)
+        : null
       const revision = current?.revision ?? 1
       const before = current
         ? JSON.stringify(DrizzlePartyMapper.toDrizzle(current))
@@ -144,7 +150,9 @@ export class DrizzlePartiesRepository implements PartiesRepository {
 
   async findAll(): Promise<Party[]> {
     const rows = await this.db.select().from(parties)
-    return rows.map((row) => DrizzlePartyMapper.toDomain(row))
+    return rows.map((row) =>
+      DrizzlePartyMapper.toDomain(row, this.abilityRenames)
+    )
   }
 
   /** REQ-39: lê todos os saves; o editor só existe em dev (II.6). */

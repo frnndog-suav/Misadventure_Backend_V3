@@ -12,6 +12,7 @@ import {
   makeItemCard,
   makeUrbanZoneCard,
   toCardInput,
+  withAbilityIds,
 } from '../../../test/factories/make-card'
 import { InMemoryContentStore } from '../../../test/fakes/in-memory-content-store'
 import { InMemoryPartiesRepository } from '../../../test/repositories/in-memory-parties-repository'
@@ -85,7 +86,7 @@ describe('REQ-164 — conteúdo de conclusão da dimensão', () => {
         finalBoss: {
           title: 'Guardião',
           flavorText: null,
-          enemies: [makeEnemy({ health: 0 })],
+          enemies: [withAbilityIds(makeEnemy({ health: 0 }))],
           noEscape: true,
         },
       },

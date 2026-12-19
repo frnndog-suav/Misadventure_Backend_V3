@@ -6,7 +6,13 @@ import { PlayerPreferencesRepository } from '@/domain/catalog/application/reposi
 import { PlayerUploadsRepository } from '@/domain/catalog/application/repositories/player-uploads-repository'
 import { GameConfigRepository } from '@/domain/lab/application/repositories/game-config-repository'
 import { EnvService } from '../env/env.service'
-import { type Database, DRIZZLE, PG_POOL } from './database.tokens'
+import { loadAbilityRenames } from '../content/ability-renames-file'
+import {
+  ABILITY_RENAMES,
+  type Database,
+  DRIZZLE,
+  PG_POOL,
+} from './database.tokens'
 import { DrizzleGameConfigRepository } from './drizzle/repositories/drizzle-game-config-repository'
 import { DrizzlePartiesRepository } from './drizzle/repositories/drizzle-parties-repository'
 import { DrizzlePlayerPreferencesRepository } from './drizzle/repositories/drizzle-player-preferences-repository'
@@ -29,6 +35,12 @@ import { DrizzlePlayerUploadsRepository } from './drizzle/repositories/drizzle-p
       provide: DRIZZLE,
       inject: [PG_POOL],
       useFactory: (pool: Pool): Database => drizzle(pool),
+    },
+    {
+      provide: ABILITY_RENAMES,
+      inject: [EnvService],
+      useFactory: (env: EnvService) =>
+        loadAbilityRenames(env.get('CONTENT_DIR')),
     },
     { provide: GameConfigRepository, useClass: DrizzleGameConfigRepository },
     DrizzlePartiesRepository,

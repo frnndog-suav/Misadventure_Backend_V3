@@ -1,15 +1,17 @@
 import { z } from 'zod'
 import { activationSchema } from '@/infra/content/effect-schemas'
 import {
-  blacksmithEnchantment,
+  appliedBlacksmithEnchantment,
   cardFileSchemas,
   eventOutcome,
   eventRequirement,
+  savedEnemy,
 } from '@/infra/content/card-schemas'
 import {
   EFFECT_MARKS,
   EVENT_PHASES,
 } from '@/domain/catalog/enterprise/value-objects/effect'
+import { applyAbilityRenames, type TAbilityRename } from './ability-renames'
 import { UniqueEntityID } from '@/core/entities/unique-entity-id'
 import type { RngState } from '@/core/rng/seeded-rng'
 import {
@@ -67,7 +69,8 @@ import {
 } from '@/domain/lab/enterprise/value-objects/game-config/defaults'
 
 // REQ-107: saves v2 a v6 ganham a lista de status na leitura.
-const SCHEMA_VERSION = 11
+// REQ-266 (FEAT-43, D-209): v12 = habilidades por id da lista global; a leitura troca os ids renomeados pela migração.
+const SCHEMA_VERSION = 12
 
 const uint32 = z
   .number()
@@ -616,6 +619,8 @@ const element = z.enum(ELEMENTS)
 const combatCard = cardFileSchemas.combatEvent.omit({ status: true }).extend({
   type: z.literal('combatEvent'),
   collectionId: id,
+  // D-209: o combate em andamento guarda a cópia com as habilidades resolvidas.
+  enemies: z.array(savedEnemy),
   goodOutcome: z.union([
     cardFileSchemas.combatEvent.shape.goodOutcome,
     z.strictObject({ text: z.literal('') }),
@@ -1051,7 +1056,7 @@ const stateFields = <TConfig extends z.ZodType, TPlayer extends z.ZodType>(
 
 // REQ-147, D-131: estado por cópia de equipamento (save v10).
 const appliedEnchantmentSchema = z.strictObject({
-  enchantment: blacksmithEnchantment,
+  enchantment: appliedBlacksmithEnchantment,
   zoneId: id,
   slotIndex: z.number().int().min(0).nullable(),
 })
@@ -1322,7 +1327,7 @@ const v10State = v8State.extend({
 })
 // REQ-157, D-146: a montaria (`null` sem montaria).
 const v11State = v8State.extend({
-  schemaVersion: z.literal(SCHEMA_VERSION),
+  schemaVersion: z.literal(11),
   pendingTrade: pendingTrade.optional(),
   automaticTradeAttempted: z.literal(true).optional(),
   grandPrizeRewards: z.array(pendingReward).optional(),
@@ -1337,12 +1342,17 @@ const v11State = v8State.extend({
   ),
 })
 
+// REQ-266: a mesma forma da v11; a v12 marca os saves cujos ids de habilidade já passaram pela tabela de renomeações.
+const v12State = v11State.extend({ schemaVersion: z.literal(SCHEMA_VERSION) })
+
 type TLegacyState = z.infer<(typeof legacyStates)[number]>
 type TV8State = z.infer<typeof v8State>
 type TV9State = z.infer<typeof v9State>
 type TV10State = z.infer<typeof v10State>
-type TPartyState = z.infer<typeof v11State>
-type TStoredState = TLegacyState | TV8State | TV9State | TV10State | TPartyState
+type TV11State = z.infer<typeof v11State>
+type TPartyState = z.infer<typeof v12State>
+type TStoredState =
+  TLegacyState | TV8State | TV9State | TV10State | TV11State | TPartyState
 
 // Anotado: o tipo inferido da união passa do limite do compilador (TS7056).
 const stateSchema: z.ZodType<TStoredState> = z
@@ -1352,6 +1362,7 @@ const stateSchema: z.ZodType<TStoredState> = z
     v9State,
     v10State,
     v11State,
+    v12State,
   ])
   .refine((state) => state.members.some((m) => m.id === state.hostMemberId), {
     message: 'hostMemberId fora dos membros',
@@ -1375,11 +1386,26 @@ export interface TPartyRow {
   savedAt: Date
 }
 
+const isV11OrLater = (state: TStoredState): state is TV11State | TPartyState =>
+  state.schemaVersion === 11 || state.schemaVersion === SCHEMA_VERSION
+
 export class DrizzlePartyMapper {
   /** Save corrompido lança: é falha de infraestrutura, não regra do jogo. */
-  static toDomain(row: TPartyRow): Party {
+  static toDomain(
+    row: TPartyRow,
+    abilityRenames: readonly TAbilityRename[] = []
+  ): Party {
     const status = partyStatusSchema.parse(row.status)
-    const state = stateSchema.parse(row.state)
+    // Save de antes da FEAT-43 (versão < 12): ids antigos → ids da migração (D-209 b).
+    const raw =
+      typeof row.state === 'object' &&
+      row.state !== null &&
+      'schemaVersion' in row.state &&
+      typeof row.state.schemaVersion === 'number' &&
+      row.state.schemaVersion < SCHEMA_VERSION
+        ? applyAbilityRenames(row.state, abilityRenames)
+        : row.state
+    const state = stateSchema.parse(raw)
     const turnOrder = state.turnOrder.map((m) => new UniqueEntityID(m))
     const savedConfig =
       state.schemaVersion >= 6
@@ -1419,7 +1445,7 @@ export class DrizzlePartyMapper {
         dimension: state.dimension,
         // D-87: save antigo fica sem decks de recompensas.
         rewardDecks: 'rewardDecks' in state ? (state.rewardDecks ?? []) : [],
-        ...(state.schemaVersion === SCHEMA_VERSION && {
+        ...(isV11OrLater(state) && {
           grandPrizeRewards: state.grandPrizeRewards?.flatMap((reward) => {
             const upgraded = upgradePendingReward(reward)
             return upgraded ? [upgraded] : []
@@ -1431,7 +1457,7 @@ export class DrizzlePartyMapper {
         ...((state.schemaVersion === 8 ||
           state.schemaVersion === 9 ||
           state.schemaVersion === 10 ||
-          state.schemaVersion === SCHEMA_VERSION) && {
+          isV11OrLater(state)) && {
           eventDecks: state.eventDecks,
           eventEncounter: state.eventEncounter as
             TEventEncounter | null | undefined,
@@ -1440,7 +1466,7 @@ export class DrizzlePartyMapper {
         }),
         ...(state.schemaVersion === 9 ||
         state.schemaVersion === 10 ||
-        state.schemaVersion === SCHEMA_VERSION
+        isV11OrLater(state)
           ? {
               markets: state.markets,
               marketPool: state.marketPool,

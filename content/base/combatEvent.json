@@ -23,7 +23,7 @@
           "reflection": 0
         },
         "vigor": null,
-        "abilities": [],
+        "abilityIds": [],
         "behavior": "aggressive"
       }
     ],
@@ -83,7 +83,7 @@
           "reflection": 0
         },
         "vigor": null,
-        "abilities": [],
+        "abilityIds": [],
         "behavior": "aggressive"
       }
     ],
@@ -143,7 +143,7 @@
           "reflection": 0
         },
         "vigor": null,
-        "abilities": [],
+        "abilityIds": [],
         "behavior": "defensive"
       }
     ],
@@ -203,7 +203,7 @@
           "reflection": 0
         },
         "vigor": null,
-        "abilities": [],
+        "abilityIds": [],
         "behavior": "hunter"
       }
     ],

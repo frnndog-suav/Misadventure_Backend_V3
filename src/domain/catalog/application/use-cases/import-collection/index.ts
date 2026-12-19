@@ -1,4 +1,12 @@
 import { type Either, left, right } from '@/core/error/either'
+import {
+  abilityPublicationIssues,
+  abilityReferenceIssues,
+  resolveCardAbilities,
+  toAbilityLibrary,
+  withoutResolvedAbilities,
+  type TAbilityLibrary,
+} from '@/domain/catalog/enterprise/ability-references'
 import { AssetStorage, thumbnailId } from '@/core/ports/asset-storage'
 import { ContentHasher } from '@/core/ports/content-hasher'
 import { ThumbnailGenerator } from '@/core/ports/thumbnail-generator'
@@ -206,7 +214,8 @@ export class ImportCollectionUseCase {
         issues,
         outside.map(({ card }) => card),
         (await contentStore.listCollections()).map(({ id }) => id),
-        assetIds
+        assetIds,
+        toAbilityLibrary(await contentStore.listAbilities())
       )
       const editorCards = [
         ...outside,
@@ -724,7 +733,8 @@ export class ImportCollectionUseCase {
     issues: TContentIssue[],
     referenceCards: readonly TCard[],
     referenceCollectionIds: readonly string[],
-    assetIds: ReadonlySet<string> | undefined
+    assetIds: ReadonlySet<string> | undefined,
+    abilityLibrary: TAbilityLibrary
   ): TParsedCard[] {
     const parsedCards: TParsedCard[] = []
     const seenIds = new Set<string>()
@@ -774,7 +784,7 @@ export class ImportCollectionUseCase {
       const parsed = this.cardInputParser.parse(
         {
           ...Object.fromEntries(
-            Object.entries(raw).filter(
+            Object.entries(withoutResolvedAbilities(raw)).filter(
               // `imageUrl` e `thumbnailUrl` só existem na resposta (REQ-208, REQ-237): o export as traz e o import as ignora.
               ([key]) =>
                 key !== 'id' &&
@@ -802,11 +812,19 @@ export class ImportCollectionUseCase {
         return
       }
 
-      parsedCards.push({
-        index,
-        card: buildCard(parsed.value, collection.id),
-        status,
-      })
+      const card = resolveCardAbilities(
+        buildCard(parsed.value, collection.id),
+        abilityLibrary
+      )
+      for (const issue of [
+        ...abilityReferenceIssues(card, abilityLibrary),
+        ...(status === 'published'
+          ? abilityPublicationIssues(card, abilityLibrary)
+          : []),
+      ]) {
+        issues.push({ ...issue, path: `${base}.card.${issue.path}` })
+      }
+      parsedCards.push({ index, card, status })
     })
 
     if (collection) {

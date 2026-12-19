@@ -28,7 +28,7 @@
         "mark": "buff"
       }
     ],
-    "abilities": [],
+    "abilityIds": [],
     "status": "draft"
   },
   {
@@ -60,7 +60,7 @@
         "mark": "buff"
       }
     ],
-    "abilities": [],
+    "abilityIds": [],
     "status": "draft"
   },
   {
@@ -92,7 +92,7 @@
         "mark": "buff"
       }
     ],
-    "abilities": [],
+    "abilityIds": [],
     "status": "draft"
   },
   {
@@ -128,7 +128,7 @@
         "mark": "buff"
       }
     ],
-    "abilities": [],
+    "abilityIds": [],
     "status": "draft"
   },
   {
@@ -164,7 +164,7 @@
         "mark": "buff"
       }
     ],
-    "abilities": [],
+    "abilityIds": [],
     "status": "draft"
   },
   {
@@ -200,7 +200,7 @@
         "mark": "buff"
       }
     ],
-    "abilities": [],
+    "abilityIds": [],
     "status": "draft"
   },
   {
@@ -236,7 +236,7 @@
         "mark": "buff"
       }
     ],
-    "abilities": [],
+    "abilityIds": [],
     "status": "draft"
   },
   {
@@ -272,7 +272,7 @@
         "mark": "buff"
       }
     ],
-    "abilities": [],
+    "abilityIds": [],
     "status": "draft"
   },
   {
@@ -308,7 +308,7 @@
         "mark": "buff"
       }
     ],
-    "abilities": [],
+    "abilityIds": [],
     "status": "draft"
   },
   {
@@ -348,7 +348,7 @@
         "mark": "buff"
       }
     ],
-    "abilities": [],
+    "abilityIds": [],
     "status": "draft"
   },
   {
@@ -384,7 +384,7 @@
         "mark": "buff"
       }
     ],
-    "abilities": [],
+    "abilityIds": [],
     "status": "draft"
   },
   {
@@ -424,7 +424,7 @@
         "mark": "buff"
       }
     ],
-    "abilities": [],
+    "abilityIds": [],
     "status": "draft"
   }
 ]

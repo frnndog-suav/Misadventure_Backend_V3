@@ -24,6 +24,7 @@ import {
   makeRandomEventCard,
   makeUrbanZoneCard,
   toCardInput,
+  withAbilityIds,
 } from '../../../test/factories/make-card'
 import { InMemoryContentStore } from '../../../test/fakes/in-memory-content-store'
 import { InMemoryPartiesRepository } from '../../../test/repositories/in-memory-parties-repository'
@@ -145,7 +146,7 @@ describe('REQ-135 — conteúdo de missões e especializações', () => {
       text: 'Defenda o Porto',
       location: stage.location,
       combat: {
-        enemies: [makeEnemy({ count: 0 })],
+        enemies: [withAbilityIds(makeEnemy({ count: 0 }))],
         goodOutcome: { text: 'Vitória', steps: [] },
         badOutcome: { text: 'Derrota', steps: [] },
         noEscape: false,

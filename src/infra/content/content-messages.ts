@@ -214,6 +214,16 @@ export function contentIssueMessage(issue: TContentIssue): string {
       return 'Informe um apelido de 1 a 80 caracteres ou null para limpá-lo.'
     case 'enemyAbilityRestricted':
       return 'Habilidade exclusiva de inimigo não tem restrição de classe nem de especialização.'
+    case 'abilityNotFound':
+      return 'A habilidade não existe na lista.'
+    case 'abilityHolderMismatch':
+      return issue.path.includes('enemies')
+        ? 'Habilidade exclusiva do jogador não vai em inimigo.'
+        : 'Habilidade exclusiva de inimigo não vai em equipamento, montaria ou encantamento.'
+    case 'abilityRestricted':
+      return 'O equipamento não cumpre a restrição de equipamento da habilidade.'
+    case 'abilityNotPublished':
+      return 'Carta publicada só usa habilidade publicada.'
     case 'unknownSpecialization':
       return 'A especialização não existe nesta classe.'
     case 'invalidFormat':

@@ -46,6 +46,10 @@ export class ImportPreview implements TContentReader {
     return this.cards.get(id) ?? this.current.findEditorCard(id)
   }
 
+  listAbilities() {
+    return this.current.listAbilities()
+  }
+
   async listEditorClasses() {
     return [
       ...(await this.current.listEditorClasses()),

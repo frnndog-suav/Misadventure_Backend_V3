@@ -15,6 +15,7 @@ import {
   makeUrbanZoneCard,
   toCardInput,
 } from '../../../test/factories/make-card'
+import { makeStoredAbility } from '../../../test/factories/make-library-ability'
 import { FakeClassInputParser } from '../../../test/fakes/fake-class-input-parser'
 import { InMemoryContentStore } from '../../../test/fakes/in-memory-content-store'
 import { InMemoryPartiesRepository } from '../../../test/repositories/in-memory-parties-repository'
@@ -285,84 +286,15 @@ describe('REQ-145 — conteúdo do ferreiro no editor', () => {
     })
   })
 
-  it('REQ-145: habilidade do encantamento passa pelas regras de habilidade vigentes', async () => {
+  it('REQ-261: o encantamento ability guarda só o id e ele precisa existir na lista', async () => {
     const body = toCardInput(harbor)
-    const ability = {
-      id: 'flare',
-      name: 'Clarão',
-      text: 'Canaliza.',
-      form: 'channeled',
-      element: null,
-      cost: [],
-      power: null,
-      effects: [],
-      cooldown: 0,
-      timing: 'combat',
-      classRestriction: [],
-      usesPerTurn: 1,
-      target: 'opponent',
-      duration: null,
-      channel: null,
-    }
     body.blacksmith = {
       enchantments: [
         {
           id: 'flare',
           name: 'Clarão',
-          kind: 'effect',
-          effects: [],
-          abilities: [ability],
-          materials: [{ cardId: shard.id, quantity: 1 }],
-        },
-      ],
-    }
-    const result = await new CreateCardUseCase(store, parser).execute({
-      collectionId: 'fixture',
-      body,
-    })
-    expect(messages(result.value)).toContainEqual(
-      expect.objectContaining({
-        path: 'blacksmith.enchantments.0.abilities.0.channel',
-      })
-    )
-  })
-
-  it('REQ-145: recusa habilidade da pool exclusiva de inimigos no encantamento', async () => {
-    const enemyAbility = {
-      id: 'shatter',
-      name: 'Estilhaçar',
-      text: 'Quebra um equipamento.',
-      form: 'targeted',
-      element: null,
-      cost: [],
-      power: null,
-      effects: [
-        {
-          text: 'Quebre um equipamento.',
-          trigger: null,
-          cost: [],
-          activation: [{ kind: 'breakEquipment', slots: [] }],
-          duration: { kind: 'immediate' },
-          mark: null,
-        },
-      ],
-      cooldown: 0,
-      timing: 'combat',
-      classRestriction: [],
-      usesPerTurn: 1,
-      target: 'opponent',
-      duration: null,
-      channel: null,
-    }
-    const body = toCardInput(harbor)
-    body.blacksmith = {
-      enchantments: [
-        {
-          id: 'shatter',
-          name: 'Estilhaço',
-          kind: 'effect',
-          effects: [],
-          abilities: [{ name: 'Golpe', text: 'Dano.' }, enemyAbility],
+          kind: 'ability',
+          abilityId: 'fixture.nao-existe',
           materials: [{ cardId: shard.id, quantity: 1 }],
         },
       ],
@@ -372,8 +304,69 @@ describe('REQ-145 — conteúdo do ferreiro no editor', () => {
       body,
     })
     expect(messages(result.value)).toContainEqual({
-      path: 'blacksmith.enchantments.0.abilities.1',
-      message: 'Habilidades exclusivas de inimigos não podem ser encantadas.',
+      path: 'blacksmith.enchantments.0.abilityId',
+      message: 'A habilidade não existe na lista.',
+    })
+  })
+
+  it('REQ-261: o encantamento ability aceita habilidade da lista e a devolve resolvida', async () => {
+    store.abilities = [
+      makeStoredAbility({ id: 'fixture.flame-cut' }, 'published'),
+    ]
+    const body = toCardInput(harbor)
+    body.blacksmith = {
+      enchantments: [
+        {
+          id: 'flare',
+          name: 'Clarão',
+          kind: 'ability',
+          abilityId: 'fixture.flame-cut',
+          materials: [{ cardId: shard.id, quantity: 1 }],
+        },
+      ],
+    }
+    const result = await new CreateCardUseCase(store, parser).execute({
+      collectionId: 'fixture',
+      body,
+    })
+    expect(result.isRight()).toBe(true)
+    if (result.isLeft() || result.value.editorCard.card.type !== 'zone') return
+    expect(
+      result.value.editorCard.card.blacksmith?.enchantments[0]
+    ).toMatchObject({
+      kind: 'ability',
+      abilityId: 'fixture.flame-cut',
+      ability: { id: 'fixture.flame-cut', name: 'Corte Flamejante' },
+    })
+  })
+
+  it('REQ-261: recusa habilidade exclusiva de inimigo no encantamento (README 17.5)', async () => {
+    store.abilities = [
+      makeStoredAbility(
+        { id: 'fixture.shatter', holder: 'enemy' },
+        'published'
+      ),
+    ]
+    const body = toCardInput(harbor)
+    body.blacksmith = {
+      enchantments: [
+        {
+          id: 'shatter',
+          name: 'Estilhaço',
+          kind: 'ability',
+          abilityId: 'fixture.shatter',
+          materials: [{ cardId: shard.id, quantity: 1 }],
+        },
+      ],
+    }
+    const result = await new CreateCardUseCase(store, parser).execute({
+      collectionId: 'fixture',
+      body,
+    })
+    expect(messages(result.value)).toContainEqual({
+      path: 'blacksmith.enchantments.0.abilityId',
+      message:
+        'Habilidade exclusiva de inimigo não vai em equipamento, montaria ou encantamento.',
     })
   })
 

@@ -80,7 +80,7 @@ describe('DrizzlePartyMapper — save v11 (REQ-157, D-146)', () => {
     const row = rowOf(party)
     const restored = read(party, row)
 
-    expect(row.state.schemaVersion).toBe(11)
+    expect(row.state.schemaVersion).toBe(12)
     expect(row.state.members[0].player.mount).toEqual(MOUNT)
     expect(mountOf(restored)).toEqual(MOUNT)
     expect(restored.rngState).toEqual(party.rngState)
@@ -91,13 +91,13 @@ describe('DrizzlePartyMapper — save v11 (REQ-157, D-146)', () => {
 
     const row = rowOf(party)
 
-    expect(row.state.schemaVersion).toBe(11)
+    expect(row.state.schemaVersion).toBe(12)
     expect(row.state.members[0].player.mount).toBeNull()
     expect(mountOf(read(party, row))).toBeNull()
   })
 
   it.each([6, 7, 8, 9, 10])(
-    'REQ-157/D-146: o save v%i (sem a chave mount) lê mount: null, sem usar o RNG, e regrava como v11',
+    'REQ-157/D-146: o save v%i (sem a chave mount) lê mount: null, sem usar o RNG, e regrava como v12',
     (version) => {
       const party = partyWith({})
       const row = rowOf(party)
@@ -124,8 +124,52 @@ describe('DrizzlePartyMapper — save v11 (REQ-157, D-146)', () => {
       expect(mountOf(restored)).toBeNull()
       expect(restored.rngState).toEqual(party.rngState)
       expect(DrizzlePartyMapper.toDrizzle(restored).state.schemaVersion).toBe(
-        11
+        12
       )
     }
   )
+})
+
+describe('DrizzlePartyMapper — save v12 (REQ-266, D-209 b)', () => {
+  const oldKey = JSON.stringify(['weapon', 'fixture.short-sword', 'corte'])
+  const newKey = JSON.stringify(['weapon', 'fixture.short-sword', 'corte-2'])
+  const renames = [
+    { cardId: 'fixture.short-sword', oldId: 'corte', newId: 'corte-2' },
+  ]
+  const abilityUsageOf = (party: Party) =>
+    DrizzlePartyMapper.toDrizzle(party).state.members[0].player.abilityUsage
+
+  it('REQ-266: o save v11 sobe para v12 com o id da habilidade trocado pela tabela de renomeações', () => {
+    const party = partyWith({
+      abilityUsage: { [oldKey]: { uses: 1, cooldown: 2 } },
+    })
+    const row = rowOf(party)
+    row.state.schemaVersion = 11
+
+    const restored = DrizzlePartyMapper.toDomain(
+      { ...row, createdAt: party.createdAt, savedAt: party.savedAt },
+      renames
+    )
+
+    expect(abilityUsageOf(restored)).toEqual({
+      [newKey]: { uses: 1, cooldown: 2 },
+    })
+    expect(DrizzlePartyMapper.toDrizzle(restored).state.schemaVersion).toBe(12)
+  })
+
+  it('REQ-266: o save já v12 não passa pela tabela (cada save é convertido uma vez)', () => {
+    const party = partyWith({
+      abilityUsage: { [oldKey]: { uses: 1, cooldown: 2 } },
+    })
+    const row = rowOf(party)
+
+    const restored = DrizzlePartyMapper.toDomain(
+      { ...row, createdAt: party.createdAt, savedAt: party.savedAt },
+      renames
+    )
+
+    expect(abilityUsageOf(restored)).toEqual({
+      [oldKey]: { uses: 1, cooldown: 2 },
+    })
+  })
 })

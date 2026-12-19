@@ -24,30 +24,7 @@
           "reflection": 0
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Uivo de Caça",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 3).",
-            "id": "uivo-de-caca",
-            "form": "targeted",
-            "element": "dark",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 3,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["uivo-de-caca"],
         "behavior": "defensive"
       }
     ],
@@ -128,30 +105,7 @@
           "reflection": 0
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Caldo Amargo",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 5).",
-            "id": "caldo-amargo",
-            "form": "targeted",
-            "element": "toxic",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 5,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["caldo-amargo"],
         "behavior": "hunter"
       }
     ],
@@ -251,30 +205,7 @@
           "reflection": 2
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Roda Livre",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 2).",
-            "id": "roda-livre",
-            "form": "targeted",
-            "element": "earth",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 2,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["roda-livre"],
         "behavior": "defensive"
       }
     ],
@@ -354,30 +285,7 @@
           "reflection": 0
         },
         "vigor": 4,
-        "abilities": [
-          {
-            "name": "Brinde Forçado",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 4).",
-            "id": "brinde-forcado",
-            "form": "targeted",
-            "element": "water",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 4,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["brinde-forcado"],
         "behavior": "hunter"
       }
     ],
@@ -477,30 +385,7 @@
           "reflection": 0
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Jardim Submerso",
-            "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 4).",
-            "id": "jardim-submerso",
-            "form": "area",
-            "element": "dark",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 4,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "allOpponents",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["jardim-submerso"],
         "behavior": "hunter"
       }
     ],
@@ -600,30 +485,7 @@
           "reflection": 2
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Erupção Ancestral",
-            "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 3).",
-            "id": "erupcao-ancestral",
-            "form": "area",
-            "element": "draconic",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 3,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "allOpponents",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["erupcao-ancestral"],
         "behavior": "hunter"
       }
     ],
@@ -729,30 +591,7 @@
           "reflection": 0
         },
         "vigor": 8,
-        "abilities": [
-          {
-            "name": "Nó Cego",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 4).",
-            "id": "no-cego",
-            "form": "targeted",
-            "element": "arcane",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 4,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["no-cego"],
         "behavior": "aggressive"
       }
     ],
@@ -832,30 +671,7 @@
           "reflection": 0
         },
         "vigor": 4,
-        "abilities": [
-          {
-            "name": "Dobra Militar",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 5).",
-            "id": "dobra-militar",
-            "form": "targeted",
-            "element": "arcane",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 5,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["dobra-militar"],
         "behavior": "hunter"
       }
     ],
@@ -955,30 +771,7 @@
           "reflection": 0
         },
         "vigor": 8,
-        "abilities": [
-          {
-            "name": "Segundo Perdido",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 3).",
-            "id": "segundo-perdido",
-            "form": "targeted",
-            "element": "arcane",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 3,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["segundo-perdido"],
         "behavior": "aggressive"
       }
     ],
@@ -1080,30 +873,7 @@
           "reflection": 0
         },
         "vigor": 8,
-        "abilities": [
-          {
-            "name": "Voo Balístico",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
-            "id": "voo-balistico",
-            "form": "targeted",
-            "element": "air",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 1,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["voo-balistico"],
         "behavior": "aggressive"
       }
     ],
@@ -1203,30 +973,7 @@
           "reflection": 2
         },
         "vigor": 4,
-        "abilities": [
-          {
-            "name": "Eco Frio",
-            "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 1).",
-            "id": "eco-frio",
-            "form": "area",
-            "element": "frost",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 1,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "allOpponents",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["eco-frio"],
         "behavior": "hunter"
       }
     ],
@@ -1306,30 +1053,7 @@
           "reflection": 0
         },
         "vigor": 8,
-        "abilities": [
-          {
-            "name": "Presságio Líquido",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
-            "id": "pressagio-liquido",
-            "form": "targeted",
-            "element": "water",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 1,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["pressagio-liquido"],
         "behavior": "aggressive"
       }
     ],
@@ -1424,30 +1148,7 @@
           "reflection": 0
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Giro de Bandeira",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 4).",
-            "id": "giro-de-bandeira",
-            "form": "targeted",
-            "element": "air",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 4,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["giro-de-bandeira"],
         "behavior": "defensive"
       },
       {
@@ -1469,30 +1170,7 @@
           "reflection": 2
         },
         "vigor": 8,
-        "abilities": [
-          {
-            "name": "Rasante",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
-            "id": "rasante",
-            "form": "targeted",
-            "element": "air",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 1,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["rasante"],
         "behavior": "aggressive"
       }
     ],
@@ -1592,30 +1270,7 @@
           "reflection": 0
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Jato Amarelo",
-            "text": "O oponente alvo recebe um disparo (Ataque + Poder 1).",
-            "id": "jato-amarelo",
-            "form": "projectile",
-            "element": "toxic",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 1,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["jato-amarelo"],
         "behavior": "defensive"
       }
     ],
@@ -1727,30 +1382,7 @@
           "reflection": 0
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Sopa Glacial",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 5).",
-            "id": "sopa-glacial",
-            "form": "targeted",
-            "element": "frost",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 5,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["sopa-glacial"],
         "behavior": "defensive"
       },
       {
@@ -1772,30 +1404,7 @@
           "reflection": 0
         },
         "vigor": 8,
-        "abilities": [
-          {
-            "name": "Mola Solta",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
-            "id": "mola-solta",
-            "form": "targeted",
-            "element": "organic",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 1,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["mola-solta"],
         "behavior": "aggressive"
       }
     ],
@@ -1885,30 +1494,7 @@
           "reflection": 2
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Mergulho Rosa",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 2).",
-            "id": "mergulho-rosa",
-            "form": "targeted",
-            "element": "water",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 2,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["mergulho-rosa"],
         "behavior": "defensive"
       }
     ],
@@ -1987,30 +1573,7 @@
           "reflection": 0
         },
         "vigor": 8,
-        "abilities": [
-          {
-            "name": "Pé Preso",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 3).",
-            "id": "pe-preso",
-            "form": "targeted",
-            "element": "water",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 3,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["pe-preso"],
         "behavior": "aggressive"
       }
     ],
@@ -2090,30 +1653,7 @@
           "reflection": 0
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Bicada Estática",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 4).",
-            "id": "bicada-estatica",
-            "form": "targeted",
-            "element": "electric",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 4,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["bicada-estatica"],
         "behavior": "defensive"
       },
       {
@@ -2135,30 +1675,7 @@
           "reflection": 0
         },
         "vigor": 4,
-        "abilities": [
-          {
-            "name": "Estouro de Penas",
-            "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 1).",
-            "id": "estouro-de-penas",
-            "form": "area",
-            "element": "fire",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 1,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "allOpponents",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["estouro-de-penas"],
         "behavior": "hunter"
       }
     ],
@@ -2236,30 +1753,7 @@
           "reflection": 0
         },
         "vigor": 4,
-        "abilities": [
-          {
-            "name": "Corte de Siroco",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 4).",
-            "id": "corte-de-siroco",
-            "form": "targeted",
-            "element": "air",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 4,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["corte-de-siroco"],
         "behavior": "hunter"
       }
     ],
@@ -2339,30 +1833,7 @@
           "reflection": 0
         },
         "vigor": 4,
-        "abilities": [
-          {
-            "name": "Fio Dental",
-            "text": "O oponente alvo recebe um disparo (Ataque + Poder 1).",
-            "id": "fio-dental",
-            "form": "projectile",
-            "element": "organic",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 1,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["fio-dental"],
         "behavior": "hunter"
       }
     ],
@@ -2448,30 +1919,7 @@
           "reflection": 2
         },
         "vigor": 8,
-        "abilities": [
-          {
-            "name": "Pratada",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 2).",
-            "id": "pratada",
-            "form": "targeted",
-            "element": "water",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 2,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["pratada"],
         "behavior": "aggressive"
       }
     ],
@@ -2557,30 +2005,7 @@
           "reflection": 2
         },
         "vigor": 9,
-        "abilities": [
-          {
-            "name": "Portão de Prata",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 3).",
-            "id": "portao-de-prata",
-            "form": "targeted",
-            "element": "spiritual",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 3,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["portao-de-prata"],
         "behavior": "defensive"
       }
     ],
@@ -2664,30 +2089,7 @@
           "reflection": 0
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Abraço do Bosque",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 6).",
-            "id": "abraco-do-bosque",
-            "form": "targeted",
-            "element": "organic",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 6,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["abraco-do-bosque"],
         "behavior": "hunter"
       }
     ],
@@ -2787,30 +2189,7 @@
           "reflection": 0
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Estalo Seco",
-            "text": "O oponente alvo recebe um disparo (Ataque + Poder 4).",
-            "id": "estalo-seco",
-            "form": "projectile",
-            "element": "sonic",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 4,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["estalo-seco"],
         "behavior": "defensive"
       }
     ],
@@ -2890,30 +2269,7 @@
           "reflection": 0
         },
         "vigor": 4,
-        "abilities": [
-          {
-            "name": "Salmo Inchado",
-            "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 5).",
-            "id": "salmo-inchado",
-            "form": "area",
-            "element": "sonic",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 5,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "allOpponents",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["salmo-inchado"],
         "behavior": "hunter"
       }
     ],
@@ -3019,30 +2375,7 @@
           "reflection": 0
         },
         "vigor": 20,
-        "abilities": [
-          {
-            "name": "Sentença do Abismo",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 7).",
-            "id": "sentenca-do-abismo",
-            "form": "targeted",
-            "element": "dark",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 7,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["sentenca-do-abismo"],
         "behavior": "aggressive"
       }
     ],
@@ -3146,30 +2479,7 @@
           "reflection": 2
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Estalo da Concha",
-            "text": "O oponente alvo recebe um disparo (Ataque + Poder 1).",
-            "id": "estalo-da-concha",
-            "form": "projectile",
-            "element": "sonic",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 1,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["estalo-da-concha"],
         "behavior": "defensive"
       }
     ],
@@ -3259,30 +2569,7 @@
           "reflection": 0
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Mordida de Ferrugem",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
-            "id": "mordida-de-ferrugem",
-            "form": "targeted",
-            "element": "earth",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 1,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["mordida-de-ferrugem"],
         "behavior": "defensive"
       }
     ],
@@ -3368,30 +2655,7 @@
           "reflection": 0
         },
         "vigor": 12,
-        "abilities": [
-          {
-            "name": "Raízes de Cobrança",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 6).",
-            "id": "raizes-de-cobranca",
-            "form": "targeted",
-            "element": "dark",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 6,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["raizes-de-cobranca"],
         "behavior": "aggressive"
       }
     ],
@@ -3490,30 +2754,7 @@
           "reflection": 0
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Mergulho Seco",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
-            "id": "mergulho-seco",
-            "form": "targeted",
-            "element": "earth",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 1,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["mergulho-seco"],
         "behavior": "defensive"
       }
     ],
@@ -3593,30 +2834,7 @@
           "reflection": 0
         },
         "vigor": 12,
-        "abilities": [
-          {
-            "name": "Chifrada de Pedra",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 4).",
-            "id": "chifrada-de-pedra",
-            "form": "targeted",
-            "element": "earth",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 4,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["chifrada-de-pedra"],
         "behavior": "aggressive"
       }
     ],
@@ -3714,30 +2932,7 @@
           "reflection": 0
         },
         "vigor": 4,
-        "abilities": [
-          {
-            "name": "Marcha de Migalhas",
-            "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 1).",
-            "id": "marcha-de-migalhas",
-            "form": "area",
-            "element": "organic",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 1,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "allOpponents",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["marcha-de-migalhas"],
         "behavior": "hunter"
       }
     ],
@@ -3817,30 +3012,7 @@
           "reflection": 0
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Facho Elétrico",
-            "text": "O oponente alvo recebe um disparo (Ataque + Poder 5).",
-            "id": "facho-eletrico",
-            "form": "projectile",
-            "element": "electric",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 5,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["facho-eletrico"],
         "behavior": "hunter"
       }
     ],
@@ -3935,30 +3107,7 @@
           "reflection": 0
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Testada Polar",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 5).",
-            "id": "testada-polar",
-            "form": "targeted",
-            "element": "electric",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 5,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["testada-polar"],
         "behavior": "defensive"
       }
     ],
@@ -4044,30 +3193,7 @@
           "reflection": 2
         },
         "vigor": 8,
-        "abilities": [
-          {
-            "name": "Bordado Venenoso",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 2).",
-            "id": "bordado-venenoso",
-            "form": "targeted",
-            "element": "toxic",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 2,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["bordado-venenoso"],
         "behavior": "aggressive"
       },
       {
@@ -4089,30 +3215,7 @@
           "reflection": 0
         },
         "vigor": 4,
-        "abilities": [
-          {
-            "name": "Corte de Siroco",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
-            "id": "corte-de-siroco",
-            "form": "targeted",
-            "element": "air",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 1,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["corte-de-siroco-2"],
         "behavior": "hunter"
       }
     ],
@@ -4196,30 +3299,7 @@
           "reflection": 0
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Cuspe de Cinza",
-            "text": "O oponente alvo recebe um disparo (Ataque + Poder 3).",
-            "id": "cuspe-de-cinza",
-            "form": "projectile",
-            "element": "fire",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 3,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["cuspe-de-cinza"],
         "behavior": "defensive"
       },
       {
@@ -4241,30 +3321,7 @@
           "reflection": 0
         },
         "vigor": 8,
-        "abilities": [
-          {
-            "name": "Ordem Póstuma",
-            "text": "O oponente alvo recebe um disparo (Ataque + Poder 1).",
-            "id": "ordem-postuma",
-            "form": "projectile",
-            "element": "spiritual",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 1,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["ordem-postuma"],
         "behavior": "aggressive"
       }
     ],
@@ -4370,30 +3427,7 @@
           "reflection": 0
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Trinca de Ouro",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 4).",
-            "id": "trinca-de-ouro",
-            "form": "targeted",
-            "element": "earth",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 4,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["trinca-de-ouro"],
         "behavior": "defensive"
       }
     ],
@@ -4489,30 +3523,7 @@
           "reflection": 0
         },
         "vigor": 8,
-        "abilities": [
-          {
-            "name": "Teia Prismática",
-            "text": "O oponente alvo recebe um disparo (Ataque + Poder 5).",
-            "id": "teia-prismatica",
-            "form": "projectile",
-            "element": "arcane",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 5,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["teia-prismatica"],
         "behavior": "aggressive"
       }
     ],
@@ -4598,30 +3609,7 @@
           "reflection": 2
         },
         "vigor": 4,
-        "abilities": [
-          {
-            "name": "Multa Divina",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 2).",
-            "id": "multa-divina",
-            "form": "targeted",
-            "element": "celestial",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 2,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["multa-divina"],
         "behavior": "hunter"
       }
     ],
@@ -4699,30 +3687,7 @@
           "reflection": 0
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Luz da Sentença",
-            "text": "O oponente alvo recebe um disparo (Ataque + Poder 3).",
-            "id": "luz-da-sentenca",
-            "form": "projectile",
-            "element": "celestial",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 3,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["luz-da-sentenca"],
         "behavior": "defensive"
       }
     ],
@@ -4818,30 +3783,7 @@
           "reflection": 0
         },
         "vigor": 8,
-        "abilities": [
-          {
-            "name": "Carga de Nuvem",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 4).",
-            "id": "carga-de-nuvem",
-            "form": "targeted",
-            "element": "electric",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 4,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["carga-de-nuvem"],
         "behavior": "aggressive"
       }
     ],
@@ -4921,30 +3863,7 @@
           "reflection": 0
         },
         "vigor": 8,
-        "abilities": [
-          {
-            "name": "Pavio Curto",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
-            "id": "pavio-curto",
-            "form": "targeted",
-            "element": "fire",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 1,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["pavio-curto"],
         "behavior": "aggressive"
       }
     ],
@@ -5030,30 +3949,7 @@
           "reflection": 0
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Lance Final",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 3).",
-            "id": "lance-final",
-            "form": "targeted",
-            "element": "arcane",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 3,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["lance-final"],
         "behavior": "defensive"
       }
     ],
@@ -5148,30 +4044,7 @@
           "reflection": 0
         },
         "vigor": 4,
-        "abilities": [
-          {
-            "name": "Cauda Cortante",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 3).",
-            "id": "cauda-cortante",
-            "form": "targeted",
-            "element": "fire",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 3,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["cauda-cortante"],
         "behavior": "hunter"
       }
     ],
@@ -5272,30 +4145,7 @@
           "reflection": 0
         },
         "vigor": 4,
-        "abilities": [
-          {
-            "name": "Agulha Azul",
-            "text": "O oponente alvo recebe um disparo (Ataque + Poder 3).",
-            "id": "agulha-azul",
-            "form": "projectile",
-            "element": "arcane",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 3,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["agulha-azul"],
         "behavior": "hunter"
       },
       {
@@ -5317,30 +4167,7 @@
           "reflection": 0
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Ponto Cruzado",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
-            "id": "ponto-cruzado",
-            "form": "targeted",
-            "element": "organic",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 1,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["ponto-cruzado"],
         "behavior": "defensive"
       }
     ],
@@ -5419,30 +4246,7 @@
           "reflection": 2
         },
         "vigor": 4,
-        "abilities": [
-          {
-            "name": "Clarão de Pó",
-            "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 2).",
-            "id": "clarao-de-po",
-            "form": "area",
-            "element": "celestial",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 2,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "allOpponents",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["clarao-de-po"],
         "behavior": "hunter"
       }
     ],
@@ -5528,30 +4332,7 @@
           "reflection": 0
         },
         "vigor": 8,
-        "abilities": [
-          {
-            "name": "Gancho Salgado",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 4).",
-            "id": "gancho-salgado",
-            "form": "targeted",
-            "element": "water",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 4,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["gancho-salgado"],
         "behavior": "aggressive"
       }
     ],
@@ -5647,30 +4428,7 @@
           "reflection": 0
         },
         "vigor": 20,
-        "abilities": [
-          {
-            "name": "Sobrecarga Geral",
-            "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 8).",
-            "id": "sobrecarga-geral",
-            "form": "area",
-            "element": "electric",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 8,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "allOpponents",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["sobrecarga-geral"],
         "behavior": "aggressive"
       }
     ],
@@ -5754,30 +4512,7 @@
           "reflection": 0
         },
         "vigor": 15,
-        "abilities": [
-          {
-            "name": "Despertar Sísmico",
-            "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 7).",
-            "id": "despertar-sismico",
-            "form": "area",
-            "element": "earth",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 7,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "allOpponents",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["despertar-sismico"],
         "behavior": "defensive"
       }
     ],
@@ -5882,30 +4617,7 @@
           "reflection": 0
         },
         "vigor": 8,
-        "abilities": [
-          {
-            "name": "Passo Pesado",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 4).",
-            "id": "passo-pesado",
-            "form": "targeted",
-            "element": "earth",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 4,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["passo-pesado"],
         "behavior": "aggressive"
       }
     ],
@@ -5990,30 +4702,7 @@
           "reflection": 2
         },
         "vigor": 8,
-        "abilities": [
-          {
-            "name": "Rasante",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 2).",
-            "id": "rasante",
-            "form": "targeted",
-            "element": "air",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 2,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["rasante-2"],
         "behavior": "aggressive"
       }
     ],
@@ -6097,30 +4786,7 @@
           "reflection": 0
         },
         "vigor": 4,
-        "abilities": [
-          {
-            "name": "Gesto Roubado",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 4).",
-            "id": "gesto-roubado",
-            "form": "targeted",
-            "element": "psychic",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 4,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["gesto-roubado"],
         "behavior": "hunter"
       }
     ],
@@ -6220,30 +4886,7 @@
           "reflection": 2
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Olho do Meio-Dia",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 2).",
-            "id": "olho-do-meio-dia",
-            "form": "targeted",
-            "element": "celestial",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 2,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["olho-do-meio-dia"],
         "behavior": "defensive"
       },
       {
@@ -6265,30 +4908,7 @@
           "reflection": 0
         },
         "vigor": 8,
-        "abilities": [
-          {
-            "name": "Passo Pesado",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
-            "id": "passo-pesado",
-            "form": "targeted",
-            "element": "earth",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 1,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["passo-pesado-2"],
         "behavior": "aggressive"
       }
     ],
@@ -6382,30 +5002,7 @@
           "reflection": 0
         },
         "vigor": 9,
-        "abilities": [
-          {
-            "name": "Galope de Cheia",
-            "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 4).",
-            "id": "galope-de-cheia",
-            "form": "area",
-            "element": "water",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 4,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "allOpponents",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["galope-de-cheia"],
         "behavior": "defensive"
       }
     ],
@@ -6505,30 +5102,7 @@
           "reflection": 0
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Manto de Brasas",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 4).",
-            "id": "manto-de-brasas",
-            "form": "targeted",
-            "element": "fire",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 4,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["manto-de-brasas"],
         "behavior": "defensive"
       }
     ],
@@ -6623,30 +5197,7 @@
           "reflection": 0
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Investida Subterrânea",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 4).",
-            "id": "investida-subterranea",
-            "form": "targeted",
-            "element": "earth",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 4,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["investida-subterranea"],
         "behavior": "defensive"
       }
     ],
@@ -6752,30 +5303,7 @@
           "reflection": 2
         },
         "vigor": 4,
-        "abilities": [
-          {
-            "name": "Bote de Resina",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 2).",
-            "id": "bote-de-resina",
-            "form": "targeted",
-            "element": "organic",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 2,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["bote-de-resina"],
         "behavior": "hunter"
       }
     ],
@@ -6855,30 +5383,7 @@
           "reflection": 0
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Descarrilamento",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 3).",
-            "id": "descarrilamento",
-            "form": "targeted",
-            "element": "earth",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 3,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["descarrilamento"],
         "behavior": "defensive"
       }
     ],
@@ -6989,30 +5494,7 @@
           "reflection": 2
         },
         "vigor": 12,
-        "abilities": [
-          {
-            "name": "Rosácea Partida",
-            "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 3).",
-            "id": "rosacea-partida",
-            "form": "area",
-            "element": "celestial",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 3,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "allOpponents",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["rosacea-partida"],
         "behavior": "aggressive"
       }
     ],
@@ -7111,30 +5593,7 @@
           "reflection": 2
         },
         "vigor": 12,
-        "abilities": [
-          {
-            "name": "Enigma Incandescente",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 3).",
-            "id": "enigma-incandescente",
-            "form": "targeted",
-            "element": "celestial",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 3,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["enigma-incandescente"],
         "behavior": "aggressive"
       }
     ],
@@ -7224,30 +5683,7 @@
           "reflection": 0
         },
         "vigor": 4,
-        "abilities": [
-          {
-            "name": "Estouro de Penas",
-            "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 3).",
-            "id": "estouro-de-penas",
-            "form": "area",
-            "element": "fire",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 3,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "allOpponents",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["estouro-de-penas-2"],
         "behavior": "hunter"
       }
     ],
@@ -7326,30 +5762,7 @@
           "reflection": 2
         },
         "vigor": 8,
-        "abilities": [
-          {
-            "name": "Braçada Seca",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 2).",
-            "id": "bracada-seca",
-            "form": "targeted",
-            "element": "arcane",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 2,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["bracada-seca"],
         "behavior": "aggressive"
       }
     ],
@@ -7424,30 +5837,7 @@
           "reflection": 2
         },
         "vigor": 9,
-        "abilities": [
-          {
-            "name": "Carimbo Duplo",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 3).",
-            "id": "carimbo-duplo",
-            "form": "targeted",
-            "element": "dark",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 3,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["carimbo-duplo"],
         "behavior": "defensive"
       }
     ],
@@ -7535,30 +5925,7 @@
           "reflection": 0
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Veto Unânime",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
-            "id": "veto-unanime",
-            "form": "targeted",
-            "element": "psychic",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 1,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["veto-unanime"],
         "behavior": "defensive"
       }
     ],
@@ -7660,30 +6027,7 @@
           "reflection": 0
         },
         "vigor": 4,
-        "abilities": [
-          {
-            "name": "Coice de Gelo",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 3).",
-            "id": "coice-de-gelo",
-            "form": "targeted",
-            "element": "frost",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 3,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["coice-de-gelo"],
         "behavior": "hunter"
       }
     ],
@@ -7778,30 +6122,7 @@
           "reflection": 0
         },
         "vigor": 8,
-        "abilities": [
-          {
-            "name": "Balança Viciada",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 3).",
-            "id": "balanca-viciada",
-            "form": "targeted",
-            "element": "earth",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 3,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["balanca-viciada"],
         "behavior": "aggressive"
       },
       {
@@ -7823,30 +6144,7 @@
           "reflection": 0
         },
         "vigor": 4,
-        "abilities": [
-          {
-            "name": "Rede de Popa",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
-            "id": "rede-de-popa",
-            "form": "targeted",
-            "element": "water",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 1,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["rede-de-popa"],
         "behavior": "hunter"
       }
     ],
@@ -7936,30 +6234,7 @@
           "reflection": 2
         },
         "vigor": 8,
-        "abilities": [
-          {
-            "name": "Rolamento",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
-            "id": "rolamento",
-            "form": "targeted",
-            "element": "earth",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 1,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["rolamento"],
         "behavior": "aggressive"
       }
     ],
@@ -8059,30 +6334,7 @@
           "reflection": 2
         },
         "vigor": 4,
-        "abilities": [
-          {
-            "name": "Fisgada Voltaica",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 2).",
-            "id": "fisgada-voltaica",
-            "form": "targeted",
-            "element": "electric",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 2,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["fisgada-voltaica"],
         "behavior": "hunter"
       },
       {
@@ -8104,30 +6356,7 @@
           "reflection": 0
         },
         "vigor": 8,
-        "abilities": [
-          {
-            "name": "Remada Final",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
-            "id": "remada-final",
-            "form": "targeted",
-            "element": "spiritual",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 1,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["remada-final"],
         "behavior": "aggressive"
       }
     ],
@@ -8227,30 +6456,7 @@
           "reflection": 0
         },
         "vigor": 8,
-        "abilities": [
-          {
-            "name": "Safra de Estilhaços",
-            "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 4).",
-            "id": "safra-de-estilhacos",
-            "form": "area",
-            "element": "arcane",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 4,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "allOpponents",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["safra-de-estilhacos"],
         "behavior": "aggressive"
       },
       {
@@ -8272,30 +6478,7 @@
           "reflection": 2
         },
         "vigor": 4,
-        "abilities": [
-          {
-            "name": "Clarão de Pó",
-            "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 1).",
-            "id": "clarao-de-po",
-            "form": "area",
-            "element": "celestial",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 1,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "allOpponents",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["clarao-de-po-2"],
         "behavior": "hunter"
       }
     ],
@@ -8379,30 +6562,7 @@
           "reflection": 2
         },
         "vigor": 4,
-        "abilities": [
-          {
-            "name": "Volta Dupla",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 2).",
-            "id": "volta-dupla",
-            "form": "targeted",
-            "element": "organic",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 2,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["volta-dupla"],
         "behavior": "hunter"
       }
     ],
@@ -8497,30 +6657,7 @@
           "reflection": 0
         },
         "vigor": 8,
-        "abilities": [
-          {
-            "name": "Espiral Quente",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 5).",
-            "id": "espiral-quente",
-            "form": "targeted",
-            "element": "fire",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 5,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["espiral-quente"],
         "behavior": "aggressive"
       }
     ],
@@ -8600,30 +6737,7 @@
           "reflection": 0
         },
         "vigor": 4,
-        "abilities": [
-          {
-            "name": "Degelo Inverso",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 3).",
-            "id": "degelo-inverso",
-            "form": "targeted",
-            "element": "frost",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 3,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["degelo-inverso"],
         "behavior": "hunter"
       }
     ],
@@ -8714,30 +6828,7 @@
           "reflection": 0
         },
         "vigor": 4,
-        "abilities": [
-          {
-            "name": "Válvula de Escape",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
-            "id": "valvula-de-escape",
-            "form": "targeted",
-            "element": "fire",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 1,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["valvula-de-escape"],
         "behavior": "hunter"
       }
     ],
@@ -8817,30 +6908,7 @@
           "reflection": 0
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Pingo Ardente",
-            "text": "O oponente alvo recebe um disparo (Ataque + Poder 5).",
-            "id": "pingo-ardente",
-            "form": "projectile",
-            "element": "fire",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 5,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["pingo-ardente"],
         "behavior": "defensive"
       },
       {
@@ -8862,30 +6930,7 @@
           "reflection": 0
         },
         "vigor": 8,
-        "abilities": [
-          {
-            "name": "Raio Vespertino",
-            "text": "O oponente alvo recebe um disparo (Ataque + Poder 1).",
-            "id": "raio-vespertino",
-            "form": "projectile",
-            "element": "celestial",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 1,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["raio-vespertino"],
         "behavior": "aggressive"
       }
     ],
@@ -8985,30 +7030,7 @@
           "reflection": 0
         },
         "vigor": 8,
-        "abilities": [
-          {
-            "name": "Mola Solta",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 3).",
-            "id": "mola-solta",
-            "form": "targeted",
-            "element": "organic",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 3,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["mola-solta-2"],
         "behavior": "aggressive"
       }
     ],
@@ -9086,30 +7108,7 @@
           "reflection": 2
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Sucção Solene",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 2).",
-            "id": "succao-solene",
-            "form": "targeted",
-            "element": "water",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 2,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["succao-solene"],
         "behavior": "defensive"
       }
     ],
@@ -9205,30 +7204,7 @@
           "reflection": 0
         },
         "vigor": 8,
-        "abilities": [
-          {
-            "name": "Ordem Póstuma",
-            "text": "O oponente alvo recebe um disparo (Ataque + Poder 5).",
-            "id": "ordem-postuma",
-            "form": "projectile",
-            "element": "spiritual",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 5,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["ordem-postuma-2"],
         "behavior": "aggressive"
       }
     ],
@@ -9308,30 +7284,7 @@
           "reflection": 0
         },
         "vigor": 8,
-        "abilities": [
-          {
-            "name": "Emenda Arcana",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 5).",
-            "id": "emenda-arcana",
-            "form": "targeted",
-            "element": "arcane",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 5,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["emenda-arcana"],
         "behavior": "aggressive"
       },
       {
@@ -9353,30 +7306,7 @@
           "reflection": 0
         },
         "vigor": 4,
-        "abilities": [
-          {
-            "name": "Degelo Inverso",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
-            "id": "degelo-inverso",
-            "form": "targeted",
-            "element": "frost",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 1,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["degelo-inverso-2"],
         "behavior": "hunter"
       }
     ],
@@ -9460,30 +7390,7 @@
           "reflection": 0
         },
         "vigor": 4,
-        "abilities": [
-          {
-            "name": "Rajada Festiva",
-            "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 5).",
-            "id": "rajada-festiva",
-            "form": "area",
-            "element": "arcane",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 5,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "allOpponents",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["rajada-festiva"],
         "behavior": "hunter"
       },
       {
@@ -9505,30 +7412,7 @@
           "reflection": 0
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Luz da Sentença",
-            "text": "O oponente alvo recebe um disparo (Ataque + Poder 1).",
-            "id": "luz-da-sentenca",
-            "form": "projectile",
-            "element": "celestial",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 1,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["luz-da-sentenca-2"],
         "behavior": "defensive"
       }
     ],
@@ -9628,30 +7512,7 @@
           "reflection": 2
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Laço Cáustico",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 2).",
-            "id": "laco-caustico",
-            "form": "targeted",
-            "element": "toxic",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 2,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["laco-caustico"],
         "behavior": "defensive"
       }
     ],
@@ -9751,30 +7612,7 @@
           "reflection": 0
         },
         "vigor": 4,
-        "abilities": [
-          {
-            "name": "Silêncio Branco",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
-            "id": "silencio-branco",
-            "form": "targeted",
-            "element": "frost",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 1,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["silencio-branco"],
         "behavior": "hunter"
       }
     ],
@@ -9860,30 +7698,7 @@
           "reflection": 0
         },
         "vigor": 4,
-        "abilities": [
-          {
-            "name": "Nota Aguda",
-            "text": "O oponente alvo recebe um disparo (Ataque + Poder 5).",
-            "id": "nota-aguda",
-            "form": "projectile",
-            "element": "sonic",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 5,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["nota-aguda"],
         "behavior": "hunter"
       },
       {
@@ -9905,30 +7720,7 @@
           "reflection": 0
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Lance Final",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
-            "id": "lance-final",
-            "form": "targeted",
-            "element": "arcane",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 1,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["lance-final-2"],
         "behavior": "defensive"
       }
     ],
@@ -10018,30 +7810,7 @@
           "reflection": 0
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Preço da Sombra",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 5).",
-            "id": "preco-da-sombra",
-            "form": "targeted",
-            "element": "dark",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 5,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["preco-da-sombra"],
         "behavior": "defensive"
       }
     ],
@@ -10131,30 +7900,7 @@
           "reflection": 2
         },
         "vigor": 4,
-        "abilities": [
-          {
-            "name": "Língua de Forja",
-            "text": "O oponente alvo recebe um disparo (Ataque + Poder 2).",
-            "id": "lingua-de-forja",
-            "form": "projectile",
-            "element": "fire",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 2,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["lingua-de-forja"],
         "behavior": "hunter"
       },
       {
@@ -10176,30 +7922,7 @@
           "reflection": 0
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Manto de Brasas",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
-            "id": "manto-de-brasas",
-            "form": "targeted",
-            "element": "fire",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 1,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["manto-de-brasas-2"],
         "behavior": "defensive"
       }
     ],
@@ -10289,30 +8012,7 @@
           "reflection": 0
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Ponto Cruzado",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 5).",
-            "id": "ponto-cruzado",
-            "form": "targeted",
-            "element": "organic",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 5,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["ponto-cruzado-2"],
         "behavior": "defensive"
       }
     ],
@@ -10424,30 +8124,7 @@
           "reflection": 0
         },
         "vigor": 8,
-        "abilities": [
-          {
-            "name": "Remada Final",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 5).",
-            "id": "remada-final",
-            "form": "targeted",
-            "element": "spiritual",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 5,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["remada-final-2"],
         "behavior": "aggressive"
       }
     ],
@@ -10525,30 +8202,7 @@
           "reflection": 0
         },
         "vigor": 4,
-        "abilities": [
-          {
-            "name": "Beijo Rubro",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 4).",
-            "id": "beijo-rubro",
-            "form": "targeted",
-            "element": "blood",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 4,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["beijo-rubro"],
         "behavior": "hunter"
       },
       {
@@ -10570,30 +8224,7 @@
           "reflection": 2
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Laço Cáustico",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
-            "id": "laco-caustico",
-            "form": "targeted",
-            "element": "toxic",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 1,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["laco-caustico-2"],
         "behavior": "defensive"
       }
     ],
@@ -10671,30 +8302,7 @@
           "reflection": 0
         },
         "vigor": 6,
-        "abilities": [
-          {
-            "name": "Ponta de Ronda",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 3).",
-            "id": "ponta-de-ronda",
-            "form": "targeted",
-            "element": "earth",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 3,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["ponta-de-ronda"],
         "behavior": "defensive"
       }
     ],
@@ -10774,30 +8382,7 @@
           "reflection": 0
         },
         "vigor": 8,
-        "abilities": [
-          {
-            "name": "Chuva de Cobre",
-            "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 1).",
-            "id": "chuva-de-cobre",
-            "form": "area",
-            "element": "earth",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 1,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "allOpponents",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["chuva-de-cobre"],
         "behavior": "aggressive"
       }
     ],
@@ -10877,30 +8462,7 @@
           "reflection": 2
         },
         "vigor": 8,
-        "abilities": [
-          {
-            "name": "Prensa Rápida",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 2).",
-            "id": "prensa-rapida",
-            "form": "targeted",
-            "element": "electric",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 2,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["prensa-rapida"],
         "behavior": "aggressive"
       }
     ],
@@ -11001,30 +8563,7 @@
           "reflection": 0
         },
         "vigor": 9,
-        "abilities": [
-          {
-            "name": "Hora de Fechar",
-            "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 6).",
-            "id": "hora-de-fechar",
-            "form": "area",
-            "element": "sonic",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "power": 6,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "allOpponents",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["hora-de-fechar"],
         "behavior": "defensive"
       }
     ],
@@ -11108,30 +8647,7 @@
           "reflection": 0
         },
         "vigor": 4,
-        "abilities": [
-          {
-            "name": "Rede de Popa",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 5).",
-            "id": "rede-de-popa",
-            "form": "targeted",
-            "element": "water",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 5,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["rede-de-popa-2"],
         "behavior": "hunter"
       }
     ],
@@ -11211,30 +8727,7 @@
           "reflection": 0
         },
         "vigor": 4,
-        "abilities": [
-          {
-            "name": "Laçada Aérea",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 5).",
-            "id": "lacada-aerea",
-            "form": "targeted",
-            "element": "air",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 5,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["lacada-aerea"],
         "behavior": "hunter"
       }
     ],
@@ -11314,30 +8807,7 @@
           "reflection": 0
         },
         "vigor": 8,
-        "abilities": [
-          {
-            "name": "Raio Vespertino",
-            "text": "O oponente alvo recebe um disparo (Ataque + Poder 3).",
-            "id": "raio-vespertino",
-            "form": "projectile",
-            "element": "celestial",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 3,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["raio-vespertino-2"],
         "behavior": "aggressive"
       }
     ],
@@ -11433,30 +8903,7 @@
           "reflection": 0
         },
         "vigor": 8,
-        "abilities": [
-          {
-            "name": "Arrasto Nupcial",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 1).",
-            "id": "arrasto-nupcial",
-            "form": "targeted",
-            "element": "water",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 4
-              }
-            ],
-            "power": 1,
-            "effects": [],
-            "cooldown": 2,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["arrasto-nupcial"],
         "behavior": "aggressive"
       }
     ],
@@ -11562,30 +9009,7 @@
           "reflection": 0
         },
         "vigor": 4,
-        "abilities": [
-          {
-            "name": "Cobrança do Juramento",
-            "text": "O oponente alvo recebe um ataque (Ataque + Poder 4).",
-            "id": "cobranca-do-juramento",
-            "form": "targeted",
-            "element": "spiritual",
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 2
-              }
-            ],
-            "power": 4,
-            "effects": [],
-            "cooldown": 1,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "opponent",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["cobranca-do-juramento"],
         "behavior": "hunter"
       }
     ],

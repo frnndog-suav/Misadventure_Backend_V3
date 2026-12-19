@@ -20,25 +20,7 @@
     "peakRequirement": 10,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Golpe Rápido",
-        "text": "O oponente alvo recebe um ataque (Ataque + Poder 15).",
-        "id": "golpe-rapido",
-        "form": "targeted",
-        "element": null,
-        "cost": [],
-        "power": 15,
-        "effects": [],
-        "cooldown": 1,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "opponent",
-        "duration": null,
-        "channel": null
-      }
-    ],
+    "abilityIds": ["golpe-rapido-2"],
     "effects": [],
     "refinement": null,
     "enchantment": null,

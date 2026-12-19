@@ -11,60 +11,7 @@
     "peakRequirement": null,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Onda de teste",
-        "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 16). Cada oponente atingido com vantagem elemental sofre 4 de dano de efeito.",
-        "id": "onda",
-        "form": "area",
-        "element": "water",
-        "cost": [],
-        "power": 16,
-        "effects": [
-          {
-            "text": "Cada oponente atingido com vantagem elemental sofre 4 de dano de efeito.",
-            "trigger": {
-              "kind": "onElementalAdvantageHit"
-            },
-            "cost": [],
-            "activation": [
-              {
-                "kind": "effectDamage",
-                "amount": 4
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": null
-          }
-        ],
-        "cooldown": 0,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "allOpponents",
-        "duration": null,
-        "channel": null
-      },
-      {
-        "name": "Golpe de teste",
-        "text": "O oponente alvo recebe um ataque (Ataque + Poder 16).",
-        "id": "golpe",
-        "form": "targeted",
-        "element": null,
-        "cost": [],
-        "power": 16,
-        "effects": [],
-        "cooldown": 0,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "opponent",
-        "duration": null,
-        "channel": null
-      }
-    ],
+    "abilityIds": ["onda", "golpe"],
     "effects": [],
     "refinement": null,
     "enchantment": null,
@@ -83,63 +30,7 @@
     "peakRequirement": null,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Fúria",
-        "text": "Você ganha +2 de Ataque até fazer um ataque.",
-        "id": "furia",
-        "form": "targeted",
-        "element": null,
-        "cost": [],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você ganha +2 de Ataque até fazer um ataque.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "modifierFlat",
-                "changes": [
-                  {
-                    "modifier": "attack",
-                    "amount": 2
-                  }
-                ]
-              }
-            ],
-            "duration": {
-              "kind": "untilAttackMade"
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 0,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": null,
-        "channel": null
-      },
-      {
-        "name": "Golpe de teste",
-        "text": "O oponente alvo recebe um ataque (Ataque + Poder 16).",
-        "id": "golpe",
-        "form": "targeted",
-        "element": null,
-        "cost": [],
-        "power": 16,
-        "effects": [],
-        "cooldown": 0,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "opponent",
-        "duration": null,
-        "channel": null
-      }
-    ],
+    "abilityIds": ["furia", "golpe"],
     "effects": [],
     "refinement": null,
     "enchantment": null,

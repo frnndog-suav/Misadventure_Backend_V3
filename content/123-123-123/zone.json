@@ -136,8 +136,7 @@
               },
               "mark": "buff"
             }
-          ],
-          "abilities": []
+          ]
         },
         {
           "id": "selo-de-prata",
@@ -174,8 +173,7 @@
               },
               "mark": "buff"
             }
-          ],
-          "abilities": []
+          ]
         },
         {
           "id": "centelha-arcana",
@@ -221,8 +219,7 @@
               },
               "mark": "buff"
             }
-          ],
-          "abilities": []
+          ]
         },
         {
           "id": "pergaminho-de-revogacao",
@@ -259,8 +256,7 @@
               },
               "mark": "buff"
             }
-          ],
-          "abilities": []
+          ]
         }
       ]
     },
@@ -626,8 +622,7 @@
               },
               "mark": "buff"
             }
-          ],
-          "abilities": []
+          ]
         },
         {
           "id": "casco-de-golem",
@@ -660,8 +655,7 @@
               },
               "mark": "buff"
             }
-          ],
-          "abilities": []
+          ]
         },
         {
           "id": "faisca-de-fornalha",
@@ -711,8 +705,7 @@
               },
               "mark": "buff"
             }
-          ],
-          "abilities": []
+          ]
         },
         {
           "id": "coracao-de-golem",
@@ -757,8 +750,7 @@
               },
               "mark": "buff"
             }
-          ],
-          "abilities": []
+          ]
         }
       ]
     },
@@ -822,8 +814,7 @@
               },
               "mark": "buff"
             }
-          ],
-          "abilities": []
+          ]
         },
         {
           "id": "muralha-portatil",
@@ -860,8 +851,7 @@
               },
               "mark": "buff"
             }
-          ],
-          "abilities": []
+          ]
         },
         {
           "id": "fagulha-de-ameia",
@@ -915,8 +905,7 @@
               },
               "mark": "buff"
             }
-          ],
-          "abilities": []
+          ]
         },
         {
           "id": "grade-do-ultimo-dente",
@@ -957,8 +946,7 @@
               },
               "mark": "buff"
             }
-          ],
-          "abilities": []
+          ]
         }
       ]
     },
@@ -1137,8 +1125,7 @@
               },
               "mark": "buff"
             }
-          ],
-          "abilities": []
+          ]
         },
         {
           "id": "rebite-duplo",
@@ -1175,8 +1162,7 @@
               },
               "mark": "buff"
             }
-          ],
-          "abilities": []
+          ]
         },
         {
           "id": "tempera-de-terra",
@@ -1226,8 +1212,7 @@
               },
               "mark": "buff"
             }
-          ],
-          "abilities": []
+          ]
         },
         {
           "id": "matriz-de-ferro-fundo",
@@ -1268,8 +1253,7 @@
               },
               "mark": "buff"
             }
-          ],
-          "abilities": []
+          ]
         }
       ]
     },
@@ -1542,8 +1526,7 @@
               },
               "mark": "buff"
             }
-          ],
-          "abilities": []
+          ]
         },
         {
           "id": "placa-de-interdicao",
@@ -1576,8 +1559,7 @@
               },
               "mark": "buff"
             }
-          ],
-          "abilities": []
+          ]
         },
         {
           "id": "brasa-de-lacre",
@@ -1627,8 +1609,7 @@
               },
               "mark": "buff"
             }
-          ],
-          "abilities": []
+          ]
         },
         {
           "id": "cone-sagrado",
@@ -1669,8 +1650,7 @@
               },
               "mark": "buff"
             }
-          ],
-          "abilities": []
+          ]
         }
       ]
     },

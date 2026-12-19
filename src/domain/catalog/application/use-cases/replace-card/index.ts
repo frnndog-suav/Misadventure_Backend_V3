@@ -1,4 +1,9 @@
 import { type Either, left, right } from '@/core/error/either'
+import {
+  abilityPublicationIssues,
+  resolveCardAbilities,
+  toAbilityLibrary,
+} from '@/domain/catalog/enterprise/ability-references'
 import { breaksCommercialCollectionReferences } from '@/domain/catalog/enterprise/commercial-collections'
 import { AssetCatalog } from '@/domain/catalog/application/repositories/asset-catalog'
 import { CardInputParser } from '@/domain/catalog/application/repositories/card-input-parser'
@@ -79,7 +84,13 @@ export class ReplaceCardUseCase {
     const parsed = this.cardInputParser.parse(body)
     if (parsed.isLeft()) return left(new ContentInvalidError(parsed.value))
 
-    const card = buildCard(parsed.value, collectionId)
+    const abilityLibrary = toAbilityLibrary(
+      await this.contentStore.listAbilities()
+    )
+    const card = resolveCardAbilities(
+      buildCard(parsed.value, collectionId),
+      abilityLibrary
+    )
     const localEntries = await this.contentStore.listEditorCards(collectionId)
     const others = localEntries
       .map((entry) => entry.card)
@@ -153,10 +164,12 @@ export class ReplaceCardUseCase {
         card.type === 'item'
           ? (await this.contentStore.listCollections()).map(({ id }) => id)
           : [],
-        await loadAssetIds(this.assetCatalog)
+        await loadAssetIds(this.assetCatalog),
+        abilityLibrary
       ),
       ...(current.status === 'published'
         ? [
+            ...abilityPublicationIssues(card, abilityLibrary),
             ...commercialCollectionPublicationIssues(card, allCards),
             ...rewardDeckPublicationIssues(card, statusById(allCards)),
             ...questPublicationIssues(card, allCards),

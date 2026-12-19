@@ -15,6 +15,10 @@ import { zodLocale } from './zod-card-input-parser'
 /** A lista global de habilidades, na raiz do conteúdo e fora das coleções (D-207). */
 export const ABILITIES_FILE = 'abilities.json'
 
+/** Tabela de renomeações e relatório da migração da FEAT-43 (D-209, D-210), também na raiz. */
+export const ABILITY_RENAMES_FILE = 'ability-renames.json'
+export const ABILITY_MIGRATION_REPORT_FILE = 'ability-migration-report.json'
+
 const abilitiesFileSchema = z.array(
   z.strictObject({
     ability: libraryAbilitySchema,

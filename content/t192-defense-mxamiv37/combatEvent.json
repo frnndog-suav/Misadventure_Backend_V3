@@ -24,48 +24,7 @@
           "reflection": 0
         },
         "vigor": null,
-        "abilities": [
-          {
-            "name": "Defesa solitária",
-            "text": "Ao sofrer dano de Fogo, você recupera 2 PV e 1 de Vigor.",
-            "id": "defesa",
-            "form": "passive",
-            "element": null,
-            "cost": [],
-            "power": null,
-            "effects": [
-              {
-                "text": "Ao sofrer dano de Fogo, você recupera 2 PV e 1 de Vigor.",
-                "trigger": {
-                  "kind": "onElementDamageTaken",
-                  "element": "fire"
-                },
-                "cost": [],
-                "activation": [
-                  {
-                    "kind": "heal",
-                    "amount": 2
-                  },
-                  {
-                    "kind": "restoreVigor",
-                    "amount": 1
-                  }
-                ],
-                "duration": {
-                  "kind": "immediate"
-                },
-                "mark": null
-              }
-            ],
-            "cooldown": 0,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "self",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["defesa"],
         "behavior": "aggressive"
       }
     ],
@@ -126,72 +85,7 @@
           "reflection": 0
         },
         "vigor": null,
-        "abilities": [
-          {
-            "name": "Defesa solitária",
-            "text": "Ao sofrer dano de Fogo, você recupera 2 PV e 1 de Vigor. Enquanto você for o único inimigo vivo, você ganha +4 de Defesa.",
-            "id": "defesa",
-            "form": "passive",
-            "element": null,
-            "cost": [],
-            "power": null,
-            "effects": [
-              {
-                "text": "Ao sofrer dano de Fogo, você recupera 2 PV e 1 de Vigor.",
-                "trigger": {
-                  "kind": "onElementDamageTaken",
-                  "element": "fire"
-                },
-                "cost": [],
-                "activation": [
-                  {
-                    "kind": "heal",
-                    "amount": 2
-                  },
-                  {
-                    "kind": "restoreVigor",
-                    "amount": 1
-                  }
-                ],
-                "duration": {
-                  "kind": "immediate"
-                },
-                "mark": null
-              },
-              {
-                "text": "Enquanto você for o único inimigo vivo, você ganha +4 de Defesa.",
-                "trigger": {
-                  "kind": "whileEnemyCount",
-                  "count": 1,
-                  "op": "eq"
-                },
-                "cost": [],
-                "activation": [
-                  {
-                    "kind": "modifierFlat",
-                    "changes": [
-                      {
-                        "modifier": "defense",
-                        "amount": 4
-                      }
-                    ]
-                  }
-                ],
-                "duration": {
-                  "kind": "immediate"
-                },
-                "mark": null
-              }
-            ],
-            "cooldown": 0,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "self",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["defesa-2"],
         "behavior": "aggressive"
       }
     ],
@@ -252,72 +146,7 @@
           "reflection": 0
         },
         "vigor": null,
-        "abilities": [
-          {
-            "name": "Defesa solitária",
-            "text": "Ao sofrer dano de Fogo, você recupera 2 PV e 1 de Vigor. Enquanto você for o único inimigo vivo, você ganha +4 de Defesa.",
-            "id": "defesa",
-            "form": "passive",
-            "element": null,
-            "cost": [],
-            "power": null,
-            "effects": [
-              {
-                "text": "Ao sofrer dano de Fogo, você recupera 2 PV e 1 de Vigor.",
-                "trigger": {
-                  "kind": "onElementDamageTaken",
-                  "element": "fire"
-                },
-                "cost": [],
-                "activation": [
-                  {
-                    "kind": "heal",
-                    "amount": 2
-                  },
-                  {
-                    "kind": "restoreVigor",
-                    "amount": 1
-                  }
-                ],
-                "duration": {
-                  "kind": "immediate"
-                },
-                "mark": null
-              },
-              {
-                "text": "Enquanto você for o único inimigo vivo, você ganha +4 de Defesa.",
-                "trigger": {
-                  "kind": "whileEnemyCount",
-                  "count": 1,
-                  "op": "eq"
-                },
-                "cost": [],
-                "activation": [
-                  {
-                    "kind": "modifierFlat",
-                    "changes": [
-                      {
-                        "modifier": "defense",
-                        "amount": 4
-                      }
-                    ]
-                  }
-                ],
-                "duration": {
-                  "kind": "immediate"
-                },
-                "mark": null
-              }
-            ],
-            "cooldown": 0,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "self",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["defesa-2"],
         "behavior": "aggressive"
       },
       {
@@ -339,7 +168,7 @@
           "reflection": 0
         },
         "vigor": null,
-        "abilities": [],
+        "abilityIds": [],
         "behavior": "aggressive"
       }
     ],
@@ -400,7 +229,7 @@
           "reflection": 0
         },
         "vigor": null,
-        "abilities": [],
+        "abilityIds": [],
         "behavior": "aggressive"
       }
     ],
@@ -461,7 +290,7 @@
           "reflection": 0
         },
         "vigor": null,
-        "abilities": [],
+        "abilityIds": [],
         "behavior": "aggressive"
       }
     ],

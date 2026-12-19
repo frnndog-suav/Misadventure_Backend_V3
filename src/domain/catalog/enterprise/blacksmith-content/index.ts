@@ -3,7 +3,6 @@ import {
   type TEffectIssueReason,
 } from '@/domain/catalog/enterprise/effect-rules'
 import type {
-  TAbility,
   TCard,
   TEquipmentCard,
   TItemCard,
@@ -122,10 +121,6 @@ function breaksEquipment(effects: readonly TEffect[]): boolean {
   )
 }
 
-function isEnemyOnly(ability: TAbility): boolean {
-  return ability.id !== undefined && breaksEquipment(ability.effects)
-}
-
 /** README 3.4, 25.3: o ferreiro da zona e a lista de encantamentos. */
 export function checkBlacksmith(
   card: TZoneCard,
@@ -161,7 +156,10 @@ export function checkBlacksmith(
       return
     }
 
-    if (enchantment.effects.length + enchantment.abilities.length === 0) {
+    // FEAT-43: o encantamento `ability` guarda só o id; a referência é conferida em `abilityReferenceIssues`.
+    if (enchantment.kind === 'ability') return
+
+    if (enchantment.effects.length === 0) {
       report(`${path}.effects`, 'empty')
     }
     checkEffects(
@@ -171,11 +169,6 @@ export function checkBlacksmith(
     enchantment.effects.forEach((effect, effectIndex) => {
       if (breaksEquipment([effect])) {
         report(`${path}.effects.${effectIndex}`, 'enemyOnlyAbility')
-      }
-    })
-    enchantment.abilities.forEach((ability, abilityIndex) => {
-      if (isEnemyOnly(ability)) {
-        report(`${path}.abilities.${abilityIndex}`, 'enemyOnlyAbility')
       }
     })
   })

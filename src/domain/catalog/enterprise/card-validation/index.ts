@@ -3,6 +3,10 @@ import {
   checkQuestReferences,
   combatExecutionFields,
 } from '@/domain/catalog/enterprise/catalog-integrity'
+import {
+  abilityReferenceIssues,
+  type TAbilityLibrary,
+} from '@/domain/catalog/enterprise/ability-references'
 import { effectCitations } from '@/domain/catalog/enterprise/effect-rules'
 import {
   classifyAttributeArt,
@@ -71,6 +75,8 @@ export function sortByCardId<T extends { readonly id: string }>(
  * `boosterCollectionId` (REQ-136).
  * `assetIds` = ids dos assets existentes, para conferir `artAssetId`
  * (REQ-208); ausente = a arte não é conferida.
+ * `abilityLibrary` = a lista global de habilidades (REQ-261): confere os ids
+ * da carta; ausente = as referências não são conferidas.
  */
 export function validateCandidate(
   collection: TContentCollection,
@@ -80,7 +86,8 @@ export function validateCandidate(
   otherDimensions: readonly TDimensionCard[] = [],
   referenceCards: readonly TCard[] = [],
   referenceCollectionIds: readonly string[] = [],
-  assetIds?: ReadonlySet<string>
+  assetIds?: ReadonlySet<string>,
+  abilityLibrary?: TAbilityLibrary
 ): TContentIssue[] {
   const issues: TContentIssue[] = []
 
@@ -110,6 +117,9 @@ export function validateCandidate(
     // `id` e `collectionId` saem do `slug` e da rota, não do corpo.
     if (issue.field === 'id' || issue.field === 'collectionId') continue
     issues.push({ path: toContentPath(issue.field), reason: issue.reason })
+  }
+  if (abilityLibrary) {
+    issues.push(...abilityReferenceIssues(candidate, abilityLibrary))
   }
 
   return issues

@@ -137,19 +137,36 @@ const blacksmithEnchantmentBase = {
   name: text,
   materials: z.array(materialRequirement),
 }
+const elementEnchantment = z.strictObject({
+  ...blacksmithEnchantmentBase,
+  kind: z.literal('element'),
+  element: z.enum(ELEMENTS),
+  bonusPercent: z.number(),
+})
+const abilityEnchantment = z.strictObject({
+  ...blacksmithEnchantmentBase,
+  kind: z.literal('ability'),
+  abilityId: text,
+})
 export const blacksmithEnchantment = z.discriminatedUnion('kind', [
-  z.strictObject({
-    ...blacksmithEnchantmentBase,
-    kind: z.literal('element'),
-    element: z.enum(ELEMENTS),
-    bonusPercent: z.number(),
-  }),
+  elementEnchantment,
   z.strictObject({
     ...blacksmithEnchantmentBase,
     kind: z.literal('effect'),
     effects: z.array(effectSchema),
-    abilities: z.array(ability),
   }),
+  abilityEnchantment,
+])
+/** O encantamento aplicado como o save o guarda: o `effect` de antes da FEAT-43 pode ter habilidades (D-209 a). */
+export const appliedBlacksmithEnchantment = z.discriminatedUnion('kind', [
+  elementEnchantment,
+  z.strictObject({
+    ...blacksmithEnchantmentBase,
+    kind: z.literal('effect'),
+    effects: z.array(effectSchema),
+    abilities: z.array(ability).optional(),
+  }),
+  abilityEnchantment,
 ])
 
 const eventRequirementBase = { id: text, text }
@@ -225,26 +242,34 @@ const enemyModifiers = z.strictObject(
   }
 )
 
-const enemy = z.strictObject({
-  name: text,
-  flavorText,
-  count: z.number(),
-  enemyTypes: z.array(z.enum(ENEMY_TYPES)),
-  creature: text,
-  enemyCategory: z.enum(ENEMY_CATEGORIES),
-  element: z.enum(ELEMENTS).nullable(),
-  health: z.number(),
-  modifiers: enemyModifiers,
-  vigor: z.number().nullable(),
+/** REQ-261: no arquivo e na entrada o inimigo guarda só `abilityIds`; o save (D-209) guarda também as habilidades resolvidas. */
+const enemyOf = <T extends z.core.$ZodShape>(abilityFields: T) =>
+  z.strictObject({
+    name: text,
+    flavorText,
+    count: z.number(),
+    enemyTypes: z.array(z.enum(ENEMY_TYPES)),
+    creature: text,
+    enemyCategory: z.enum(ENEMY_CATEGORIES),
+    element: z.enum(ELEMENTS).nullable(),
+    health: z.number(),
+    modifiers: enemyModifiers,
+    vigor: z.number().nullable(),
+    ...abilityFields,
+    behavior: z.enum(ENEMY_BEHAVIORS),
+    combatRules: z
+      .strictObject({
+        abilityUsesPerTurn: z.number().int().positive().optional(),
+        abilityPriority: z.array(z.enum(ENEMY_ABILITY_PRIORITIES)).optional(),
+        preferredAbilityIds: z.array(text).optional(),
+      })
+      .optional(),
+  })
+const enemy = enemyOf({ abilityIds: z.array(text) })
+/** O inimigo como o save o guarda: habilidades resolvidas e, desde a FEAT-43, os ids. */
+export const savedEnemy = enemyOf({
   abilities: z.array(ability),
-  behavior: z.enum(ENEMY_BEHAVIORS),
-  combatRules: z
-    .strictObject({
-      abilityUsesPerTurn: z.number().int().positive().optional(),
-      abilityPriority: z.array(z.enum(ENEMY_ABILITY_PRIORITIES)).optional(),
-      preferredAbilityIds: z.array(text).optional(),
-    })
-    .optional(),
+  abilityIds: z.array(text).optional(),
 })
 
 const combatFields = {
@@ -340,7 +365,7 @@ const cardSchemas = {
     peakRequirement: z.number().nullable(),
     classRestriction: z.array(z.enum(PLAYER_CLASSES)),
     blocksShield: z.boolean(),
-    abilities: z.array(ability),
+    abilityIds: z.array(text),
     effects: z.array(effectSchema),
     refinement: z
       .strictObject({ maxLevel: z.number(), materials: refinementMaterials })
@@ -443,7 +468,7 @@ const cardSchemas = {
     mountTypes: z.array(z.enum(ENEMY_TYPES)),
     creature: z.string(),
     effects: z.array(effectSchema),
-    abilities: z.array(ability),
+    abilityIds: z.array(text),
   }),
 } satisfies Record<TCardType, z.ZodType>
 

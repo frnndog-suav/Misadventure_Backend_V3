@@ -70,4 +70,5 @@ export type TContentReader = Pick<
   | 'listEditorCards'
   | 'findEditorCard'
   | 'listEditorClasses'
+  | 'listAbilities'
 >

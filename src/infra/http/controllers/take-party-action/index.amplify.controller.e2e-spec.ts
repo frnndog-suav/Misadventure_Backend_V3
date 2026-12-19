@@ -7,6 +7,7 @@ import { DRIZZLE, type Database } from '@/infra/database/database.tokens'
 import { DrizzlePartyMapper } from '@/infra/database/drizzle/mappers/drizzle-party-mapper'
 import { parties } from '@/infra/database/drizzle/schema'
 import { createContentApp } from '../../../../../test/content-app'
+import { addLibraryVariants } from '../../../../../test/library-abilities'
 import {
   postParty,
   resetCampaign,
@@ -19,6 +20,8 @@ import {
 const wolves = 'fixture.howling-wolves'
 const axe = 'fixture.rune-axe'
 const plainAxe = 'fixture.plain-axe'
+/** cleave sem Amplificar, variação na lista global (ids únicos, D-208). */
+const PLAIN_CLEAVE = 'plain-cleave'
 const strength = 'fixture.strength-basic'
 const dexterity = 'fixture.dexterity-basic'
 
@@ -58,11 +61,10 @@ describe('FEAT-42 — Amplificar no combate (e2e, T-200)', () => {
       const equipmentPath = join(root, 'fixture', 'equipment.json')
       const equipment = JSON.parse(await readFile(equipmentPath, 'utf8'))
       const rune = equipment.find(({ id }: { id: string }) => id === axe)
-      equipment.push({
-        ...rune,
-        id: plainAxe,
-        abilities: [{ ...rune.abilities[0], amplify: null }],
-      })
+      await addLibraryVariants(root, 'cleave', [
+        { id: PLAIN_CLEAVE, amplify: null },
+      ])
+      equipment.push({ ...rune, id: plainAxe, abilityIds: [PLAIN_CLEAVE] })
       await writeFile(equipmentPath, JSON.stringify(equipment))
     })
   })
@@ -256,11 +258,14 @@ describe('FEAT-42 — Amplificar no combate (e2e, T-200)', () => {
     async function refused(
       amplify: object,
       reason: string,
-      player: Record<string, unknown> = {}
+      player: Record<string, unknown> = {},
+      action: object = {}
     ) {
       const { id, party } = await combat(player)
       const before = (await get(id).expect(200)).body
-      const response = await act(id, use(party, { amplify })).expect(409)
+      const response = await act(id, use(party, { amplify, ...action })).expect(
+        409
+      )
 
       expect(response.body).toEqual({
         error: {
@@ -320,13 +325,18 @@ describe('FEAT-42 — Amplificar no combate (e2e, T-200)', () => {
     it('REQ-253: units 1 numa habilidade sem amplify → 409 notAmplifiable, nada cobrado', async () => {
       const { id: probe } = await combat()
       const row = await stored(probe)
-      await refused({ units: 1 }, 'notAmplifiable', {
-        equipment: {
-          ...(row.state as { members: { player: { equipment: object } }[] })
-            .members[0].player.equipment,
-          weapon: plainAxe,
+      await refused(
+        { units: 1 },
+        'notAmplifiable',
+        {
+          equipment: {
+            ...(row.state as { members: { player: { equipment: object } }[] })
+              .members[0].player.equipment,
+            weapon: plainAxe,
+          },
         },
-      })
+        { abilityId: PLAIN_CLEAVE }
+      )
     })
 
     it('REQ-253: o custo normal vem antes (sem Vigor → notEnoughVigor)', async () => {

@@ -319,7 +319,7 @@ describe('FEAT-11 — efeitos e status (e2e)', () => {
       peakRequirement: 10,
       classRestriction: [],
       blocksShield: false,
-      abilities: [],
+      abilityIds: [],
       effects: [
         {
           text: '+20% de Defesa enquanto estiver em uso.',
@@ -792,7 +792,7 @@ describe('FEAT-11 — efeitos e status (e2e)', () => {
       config: { escapeVigorPercent?: number; reserveDeck?: unknown }
       members: { player: { statuses?: unknown } }[]
     }
-    expect(state.schemaVersion).toBe(11)
+    expect(state.schemaVersion).toBe(12)
     expect(state.members[0].player.statuses).toEqual(activeStatuses)
 
     state.schemaVersion = 6
@@ -812,7 +812,7 @@ describe('FEAT-11 — efeitos e status (e2e)', () => {
       .from(parties)
       .where(eq(parties.id, party.id))
     expect(rewritten.state).toMatchObject({
-      schemaVersion: 11,
+      schemaVersion: 12,
       members: [{ player: { statuses: [] } }],
     })
   })

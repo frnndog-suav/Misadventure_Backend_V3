@@ -24,7 +24,7 @@
           "reflection": 0
         },
         "vigor": null,
-        "abilities": [],
+        "abilityIds": [],
         "behavior": "defensive"
       }
     ],

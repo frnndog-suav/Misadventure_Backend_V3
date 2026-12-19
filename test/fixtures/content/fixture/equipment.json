@@ -6,11 +6,16 @@
     "rarity": "uncommon",
     "slot": "weapon",
     "tags": ["varinha"],
-    "modifiers": [{ "modifier": "attack", "value": 1 }],
+    "modifiers": [
+      {
+        "modifier": "attack",
+        "value": 1
+      }
+    ],
     "peakRequirement": null,
     "classRestriction": ["mage"],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [],
     "refinement": null,
     "enchantment": null,
@@ -25,17 +30,28 @@
     "slot": "weapon",
     "tags": ["espada", "duas mãos"],
     "modifiers": [
-      { "modifier": "attack", "value": 3 },
-      { "modifier": "accuracy", "value": 1 }
+      {
+        "modifier": "attack",
+        "value": 3
+      },
+      {
+        "modifier": "accuracy",
+        "value": 1
+      }
     ],
     "peakRequirement": null,
     "classRestriction": [],
     "blocksShield": true,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [],
     "refinement": {
       "maxLevel": 3,
-      "materials": [{ "cardId": "fixture.iron-ore", "quantity": 1 }]
+      "materials": [
+        {
+          "cardId": "fixture.iron-ore",
+          "quantity": 1
+        }
+      ]
     },
     "enchantment": null,
     "priceMultiplier": 1,
@@ -48,26 +64,55 @@
     "rarity": "uncommon",
     "slot": "accessory",
     "tags": [],
-    "modifiers": [{ "modifier": "evasion", "value": 1 }],
+    "modifiers": [
+      {
+        "modifier": "evasion",
+        "value": 1
+      }
+    ],
     "peakRequirement": null,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [
       {
         "text": "Gaste 5 de Vigor: ganhe 10 moedas de ouro.",
         "trigger": null,
-        "cost": [{ "kind": "spendVigor", "amount": 5 }],
-        "activation": [{ "kind": "gainGold", "amount": 10 }],
-        "duration": { "kind": "immediate" },
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 5
+          }
+        ],
+        "activation": [
+          {
+            "kind": "gainGold",
+            "amount": 10
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
         "mark": null
       },
       {
         "text": "Doe 5 de vida: restaure 5 de Vigor.",
         "trigger": null,
-        "cost": [{ "kind": "donateLife", "amount": 5 }],
-        "activation": [{ "kind": "restoreVigor", "amount": 5 }],
-        "duration": { "kind": "immediate" },
+        "cost": [
+          {
+            "kind": "donateLife",
+            "amount": 5
+          }
+        ],
+        "activation": [
+          {
+            "kind": "restoreVigor",
+            "amount": 5
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
         "mark": null
       },
       {
@@ -76,14 +121,26 @@
         "cost": [
           {
             "kind": "discardFromHand",
-            "requirements": [{ "attribute": "strength", "count": 1 }],
+            "requirements": [
+              {
+                "attribute": "strength",
+                "count": 1
+              }
+            ],
             "excludeAttributes": [],
             "constraint": "none",
             "random": false
           }
         ],
-        "activation": [{ "kind": "drawCards", "count": 2 }],
-        "duration": { "kind": "immediate" },
+        "activation": [
+          {
+            "kind": "drawCards",
+            "count": 2
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
         "mark": null
       }
     ],
@@ -99,11 +156,16 @@
     "rarity": "rare",
     "slot": "torso",
     "tags": [],
-    "modifiers": [{ "modifier": "defense", "value": 10 }],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 10
+      }
+    ],
     "peakRequirement": null,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [
       {
         "text": "+20% de Defesa enquanto estiver em uso.",
@@ -112,10 +174,17 @@
         "activation": [
           {
             "kind": "modifierPercent",
-            "changes": [{ "modifier": "defense", "percent": 20 }]
+            "changes": [
+              {
+                "modifier": "defense",
+                "percent": 20
+              }
+            ]
           }
         ],
-        "duration": { "kind": "whileSourceActive" },
+        "duration": {
+          "kind": "whileSourceActive"
+        },
         "mark": "buff"
       }
     ],
@@ -131,11 +200,16 @@
     "rarity": "uncommon",
     "slot": "head",
     "tags": ["elmo"],
-    "modifiers": [{ "modifier": "defense", "value": 1 }],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 1
+      }
+    ],
     "peakRequirement": 50,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [],
     "refinement": null,
     "enchantment": null,
@@ -149,11 +223,16 @@
     "rarity": "common",
     "slot": "shield",
     "tags": ["escudo"],
-    "modifiers": [{ "modifier": "defense", "value": 2 }],
+    "modifiers": [
+      {
+        "modifier": "defense",
+        "value": 2
+      }
+    ],
     "peakRequirement": null,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [],
     "refinement": null,
     "enchantment": null,
@@ -167,17 +246,34 @@
     "rarity": "common",
     "slot": "weapon",
     "tags": ["espada"],
-    "modifiers": [{ "modifier": "attack", "value": 2 }],
+    "modifiers": [
+      {
+        "modifier": "attack",
+        "value": 2
+      }
+    ],
     "peakRequirement": null,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [],
     "refinement": {
       "maxLevel": 10,
-      "materials": [{ "cardId": "fixture.iron-ore", "quantity": 1 }]
+      "materials": [
+        {
+          "cardId": "fixture.iron-ore",
+          "quantity": 1
+        }
+      ]
     },
-    "enchantment": { "slots": [{ "kind": "element", "minRefinement": 2 }] },
+    "enchantment": {
+      "slots": [
+        {
+          "kind": "element",
+          "minRefinement": 2
+        }
+      ]
+    },
     "priceMultiplier": 1.2,
     "scavengeTool": null
   },
@@ -188,44 +284,16 @@
     "rarity": "rare",
     "slot": "weapon",
     "tags": ["machado"],
-    "modifiers": [{ "modifier": "attack", "value": 3 }],
+    "modifiers": [
+      {
+        "modifier": "attack",
+        "value": 3
+      }
+    ],
     "peakRequirement": null,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [
-      {
-        "id": "cleave",
-        "name": "Golpe Rúnico",
-        "text": "Golpeia um oponente com Poder 5.",
-        "form": "targeted",
-        "element": null,
-        "cost": [{ "kind": "spendVigor", "amount": 2 }],
-        "power": 5,
-        "effects": [],
-        "cooldown": 0,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "opponent",
-        "duration": null,
-        "channel": null,
-        "amplify": {
-          "unitCost": [
-            {
-              "kind": "discardFromHand",
-              "requirements": [{ "attribute": "strength", "count": 1 }],
-              "excludeAttributes": [],
-              "constraint": "none",
-              "random": false
-            }
-          ],
-          "maxUnits": 3,
-          "powerPerUnit": 4,
-          "effectsPerUnit": [],
-          "text": "Amplificar (até 3×): descarte 1 carta de Força: +4 de Poder."
-        }
-      }
-    ],
+    "abilityIds": ["cleave"],
     "effects": [],
     "refinement": null,
     "enchantment": null,

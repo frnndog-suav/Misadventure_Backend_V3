@@ -2,6 +2,12 @@ import { readdir, readFile, stat } from 'node:fs/promises'
 import { basename, dirname, join, resolve } from 'node:path'
 import { z } from 'zod'
 
+import {
+  abilityPublicationIssues,
+  abilityReferenceIssues,
+  resolveCardAbilities,
+  toAbilityLibrary,
+} from '@/domain/catalog/enterprise/ability-references'
 import { checkCatalogIntegrity } from '@/domain/catalog/enterprise/catalog-integrity'
 import { questPublicationIssues } from '@/domain/catalog/enterprise/card-validation'
 import { specializationCitationIssues } from '@/domain/catalog/enterprise/class-validation'
@@ -25,7 +31,12 @@ import {
   classFileSchema,
   collectionFileSchema,
 } from './card-schemas'
-import { ABILITIES_FILE, loadAbilities } from './abilities-file'
+import {
+  ABILITIES_FILE,
+  ABILITY_MIGRATION_REPORT_FILE,
+  ABILITY_RENAMES_FILE,
+  loadAbilities,
+} from './abilities-file'
 import { ASSETS_DIR, ASSETS_FILE } from '../assets/asset-paths'
 import { loadAssets } from '../assets/file-asset-catalog'
 import { AVATARS_FILE } from './file-avatar-catalog'
@@ -103,7 +114,9 @@ export async function loadContent(
       } else if (
         entry.name !== AVATARS_FILE &&
         entry.name !== ASSETS_FILE &&
-        entry.name !== ABILITIES_FILE
+        entry.name !== ABILITIES_FILE &&
+        entry.name !== ABILITY_RENAMES_FILE &&
+        entry.name !== ABILITY_MIGRATION_REPORT_FILE
       ) {
         // `avatars.json` é a galeria (REQ-201), lida por `loadAvatars`;
         // `assets.json` é o catálogo de imagens (D-168), lido por `loadAssets`;
@@ -134,6 +147,7 @@ export async function loadContent(
   const loadedAbilities = await loadAbilities(assetsRoot)
   if (!loadedAbilities.ok) problems.push(...loadedAbilities.problems)
   const abilities = loadedAbilities.ok ? loadedAbilities.abilities : []
+  const abilityLibrary = toAbilityLibrary(abilities)
 
   for (const dir of collectionDirs) {
     const collectionId = basename(dir)
@@ -151,8 +165,13 @@ export async function loadContent(
       const file = join(dir, `${type}.json`)
       if (!(await exists(file))) continue
       for (const entry of await readCards(file, type, collectionId, problems)) {
-        cards.push(entry)
-        cardFiles.push({ card: entry.card, file })
+        // REQ-261 (D-208): o arquivo guarda só os ids; a carta em memória traz as habilidades resolvidas.
+        const resolved = {
+          status: entry.status,
+          card: resolveCardAbilities(entry.card, abilityLibrary),
+        }
+        cards.push(resolved)
+        cardFiles.push({ card: resolved.card, file })
       }
     }
 
@@ -216,6 +235,22 @@ export async function loadContent(
   }
 
   for (const { card, status } of cards) {
+    const abilityIssues = [
+      ...abilityReferenceIssues(card, abilityLibrary),
+      ...(status === 'published'
+        ? abilityPublicationIssues(card, abilityLibrary)
+        : []),
+    ]
+    for (const issue of abilityIssues) {
+      problems.push({
+        file: normalize(
+          join(dirOf(collectionDirs, card.collectionId), `${card.type}.json`)
+        ),
+        cardId: card.id,
+        field: issue.path,
+        message: contentIssueMessage(issue),
+      })
+    }
     if (status !== 'published') continue
     for (const issue of questPublicationIssues(card, cards)) {
       problems.push({

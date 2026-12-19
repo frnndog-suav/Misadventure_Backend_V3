@@ -20,50 +20,7 @@
     "peakRequirement": 10,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Golpe Rápido",
-        "text": "O oponente alvo recebe um ataque (Ataque + Poder 15).",
-        "id": "golpe-rapido",
-        "form": "targeted",
-        "element": null,
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 10
-          }
-        ],
-        "power": 15,
-        "effects": [],
-        "cooldown": 1,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "opponent",
-        "duration": null,
-        "channel": null,
-        "amplify": {
-          "unitCost": [
-            {
-              "kind": "discardFromHand",
-              "requirements": [
-                {
-                  "attribute": "dexterity",
-                  "count": 1
-                }
-              ],
-              "excludeAttributes": [],
-              "constraint": "none",
-              "random": false
-            }
-          ],
-          "maxUnits": 2,
-          "powerPerUnit": 4,
-          "effectsPerUnit": [],
-          "text": "Amplificar: Você pode descartar até 2 cartas de Destreza para ganhar +4 de Poder por carta neste uso."
-        }
-      }
-    ],
+    "abilityIds": ["golpe-rapido"],
     "effects": [
       {
         "text": "Enquanto equipado, +4 de Precisão se tiver pelo menos 3 cartas de Destreza na mão.",
@@ -126,51 +83,7 @@
     "peakRequirement": 45,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Enxerto vital",
-        "text": "Você doa 6 de vida como custo. O aliado alvo recupera 28 de vida.",
-        "id": "enxerto-vital",
-        "form": "targeted",
-        "element": "organic",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 24
-          },
-          {
-            "kind": "donateLife",
-            "amount": 6
-          }
-        ],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você doa 6 de vida como custo. O aliado alvo recupera 28 de vida.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "heal",
-                "amount": 28
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 4,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "ally",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["enxerto-vital"],
     "effects": [
       {
         "text": "Enquanto equipado, habilidades de Orgânico custam 12% menos Vigor.",
@@ -243,50 +156,7 @@
     "peakRequirement": 52,
     "classRestriction": ["warrior"],
     "blocksShield": true,
-    "abilities": [
-      {
-        "name": "Varredura de Haste",
-        "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 38).",
-        "id": "varredura-de-haste",
-        "form": "area",
-        "element": null,
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 30
-          }
-        ],
-        "power": 38,
-        "effects": [],
-        "cooldown": 2,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "allOpponents",
-        "duration": null,
-        "channel": null,
-        "amplify": {
-          "unitCost": [
-            {
-              "kind": "discardFromHand",
-              "requirements": [
-                {
-                  "attribute": "strength",
-                  "count": 1
-                }
-              ],
-              "excludeAttributes": [],
-              "constraint": "none",
-              "random": false
-            }
-          ],
-          "maxUnits": 2,
-          "powerPerUnit": 6,
-          "effectsPerUnit": [],
-          "text": "Amplificar: Você pode descartar até 2 cartas de Força para ganhar +6 de Poder por carta neste uso."
-        }
-      }
-    ],
+    "abilityIds": ["varredura-de-haste"],
     "effects": [
       {
         "text": "Enquanto equipado: −10% de Celeridade.",
@@ -379,72 +249,7 @@
     "peakRequirement": 20,
     "classRestriction": ["bard"],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Acorde Ressonante",
-        "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 20). Você ganha +4 de Celeridade por 1 ciclo.",
-        "id": "acorde-ressonante",
-        "form": "area",
-        "element": "sonic",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 18
-          }
-        ],
-        "power": 20,
-        "effects": [
-          {
-            "text": "Você ganha +4 de Celeridade por 1 ciclo.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "modifierFlat",
-                "changes": [
-                  {
-                    "modifier": "celerity",
-                    "amount": 4
-                  }
-                ]
-              }
-            ],
-            "duration": {
-              "kind": "forCombatCycles",
-              "cycles": 1
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 2,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "allOpponents",
-        "duration": null,
-        "channel": null,
-        "amplify": {
-          "unitCost": [
-            {
-              "kind": "discardFromHand",
-              "requirements": [
-                {
-                  "attribute": "charisma",
-                  "count": 1
-                }
-              ],
-              "excludeAttributes": [],
-              "constraint": "none",
-              "random": false
-            }
-          ],
-          "maxUnits": 2,
-          "powerPerUnit": 5,
-          "effectsPerUnit": [],
-          "text": "Amplificar: Você pode descartar até 2 cartas de Carisma para ganhar +5 de Poder por carta neste uso."
-        }
-      }
-    ],
+    "abilityIds": ["acorde-ressonante"],
     "effects": [
       {
         "text": "Enquanto equipado, suas habilidades de Sônico custam 10% menos Vigor.",
@@ -535,47 +340,7 @@
     "peakRequirement": 82,
     "classRestriction": ["mage", "artificer", "sorcerer"],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Distorção Temporal",
-        "text": "Você ganha 1 ataque extra neste turno.",
-        "id": "distorcao-temporal",
-        "form": "targeted",
-        "element": "arcane",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 45
-          }
-        ],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você ganha 1 ataque extra neste turno.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "extraAttack",
-                "count": 1
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": null
-          }
-        ],
-        "cooldown": 4,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["distorcao-temporal"],
     "effects": [
       {
         "text": "Enquanto equipado, suas habilidades de Arcano custam 10% menos Vigor.",
@@ -628,58 +393,7 @@
     "peakRequirement": 30,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Aura Glacial",
-        "text": "Enquanto equipado, você tem resistência a Gélido e suas habilidades de Gélido custam 15% menos Vigor.",
-        "id": "aura-glacial",
-        "form": "passive",
-        "element": "frost",
-        "cost": [],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você tem resistência a Gélido.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "elementResistance",
-                "element": "frost"
-              }
-            ],
-            "duration": {
-              "kind": "infinite"
-            },
-            "mark": "buff"
-          },
-          {
-            "text": "Suas habilidades de Gélido custam 15% menos Vigor.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "elementVigorCostModifier",
-                "element": "frost",
-                "percent": -15
-              }
-            ],
-            "duration": {
-              "kind": "infinite"
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 0,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["aura-glacial"],
     "effects": [],
     "refinement": null,
     "enchantment": {
@@ -715,7 +429,7 @@
     "peakRequirement": 10,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [
       {
         "text": "Enquanto equipado: +1 no resultado dos seus dados fora de combate.",
@@ -764,53 +478,7 @@
     "peakRequirement": 78,
     "classRestriction": ["mage", "alchemist", "artificer"],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Tentáculo Tático",
-        "text": "O oponente alvo recebe um ataque (Ataque + Poder 50). Você ganha +8 de Precisão por 2 ciclos.",
-        "id": "tentaculo-tatico",
-        "form": "targeted",
-        "element": "water",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 32
-          }
-        ],
-        "power": 50,
-        "effects": [
-          {
-            "text": "Você ganha +8 de Precisão por 2 ciclos.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "modifierFlat",
-                "changes": [
-                  {
-                    "modifier": "accuracy",
-                    "amount": 8
-                  }
-                ]
-              }
-            ],
-            "duration": {
-              "kind": "forCombatCycles",
-              "cycles": 2
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 2,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "opponent",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["tentaculo-tatico"],
     "effects": [
       {
         "text": "Enquanto equipado, suas habilidades de Água custam 20% menos Vigor.",
@@ -895,72 +563,7 @@
     "peakRequirement": 18,
     "classRestriction": ["warrior", "rogue", "ranger"],
     "blocksShield": true,
-    "abilities": [
-      {
-        "name": "Disparo Perfurante",
-        "text": "O oponente alvo recebe um disparo (Ataque + Poder 25) e perde 5 de Defesa por 1 ciclo.",
-        "id": "disparo-perfurante",
-        "form": "projectile",
-        "element": null,
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 15
-          }
-        ],
-        "power": 25,
-        "effects": [
-          {
-            "text": "O oponente alvo perde 5 de Defesa por 1 ciclo.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "enemyModifierFlat",
-                "changes": [
-                  {
-                    "modifier": "defense",
-                    "amount": -5
-                  }
-                ]
-              }
-            ],
-            "duration": {
-              "kind": "forCombatCycles",
-              "cycles": 1
-            },
-            "mark": "debuff"
-          }
-        ],
-        "cooldown": 1,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "opponent",
-        "duration": null,
-        "channel": null,
-        "amplify": {
-          "unitCost": [
-            {
-              "kind": "discardFromHand",
-              "requirements": [
-                {
-                  "attribute": "dexterity",
-                  "count": 1
-                }
-              ],
-              "excludeAttributes": [],
-              "constraint": "none",
-              "random": false
-            }
-          ],
-          "maxUnits": 2,
-          "powerPerUnit": 5,
-          "effectsPerUnit": [],
-          "text": "Amplificar: Você pode descartar até 2 cartas de Destreza para ganhar +5 de Poder por carta neste uso."
-        }
-      }
-    ],
+    "abilityIds": ["disparo-perfurante"],
     "effects": [
       {
         "text": "Enquanto equipado, +4 de Ataque se tiver pelo menos 3 cartas de Destreza na mão.",
@@ -1031,53 +634,7 @@
     "peakRequirement": 35,
     "classRestriction": ["warrior", "cleric"],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Julgamento Férreo",
-        "text": "O oponente alvo recebe um ataque (Ataque + Poder 35) e perde 5 de Precisão por 2 ciclos.",
-        "id": "julgamento-ferreo",
-        "form": "targeted",
-        "element": "sonic",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 20
-          }
-        ],
-        "power": 35,
-        "effects": [
-          {
-            "text": "O oponente alvo perde 5 de Precisão por 2 ciclos.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "enemyModifierFlat",
-                "changes": [
-                  {
-                    "modifier": "accuracy",
-                    "amount": -5
-                  }
-                ]
-              }
-            ],
-            "duration": {
-              "kind": "forCombatCycles",
-              "cycles": 2
-            },
-            "mark": "debuff"
-          }
-        ],
-        "cooldown": 2,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "opponent",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["julgamento-ferreo"],
     "effects": [
       {
         "text": "Enquanto equipado: −10% de Celeridade.",
@@ -1142,47 +699,7 @@
     "peakRequirement": 52,
     "classRestriction": ["warrior", "cleric", "monk"],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Buraco Conveniente",
-        "text": "Enquanto equipado, você ganha +10 de Esquiva.",
-        "id": "buraco-conveniente",
-        "form": "passive",
-        "element": "earth",
-        "cost": [],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você ganha +10 de Esquiva.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "modifierFlat",
-                "changes": [
-                  {
-                    "modifier": "evasion",
-                    "amount": 10
-                  }
-                ]
-              }
-            ],
-            "duration": {
-              "kind": "infinite"
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 0,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["buraco-conveniente"],
     "effects": [
       {
         "text": "Enquanto equipado: −10% de Celeridade.",
@@ -1255,47 +772,7 @@
     "peakRequirement": 80,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Renascimento Cinzento",
-        "text": "Você recupera 30 de vida.",
-        "id": "renascimento-cinzento",
-        "form": "targeted",
-        "element": "fire",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 30
-          }
-        ],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você recupera 30 de vida.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "heal",
-                "amount": 30
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": null
-          }
-        ],
-        "cooldown": 4,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["renascimento-cinzento"],
     "effects": [
       {
         "text": "Enquanto equipado, suas habilidades de Fogo custam 25% menos Vigor.",
@@ -1360,47 +837,7 @@
     "peakRequirement": 30,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Norte imóvel",
-        "text": "Você ignora a desvantagem elemental nas próximas 2 habilidades deste combate.",
-        "id": "norte-imovel",
-        "form": "targeted",
-        "element": "cosmic",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 13
-          }
-        ],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você ignora a desvantagem elemental nas próximas 2 habilidades deste combate.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "ignoreElementalDisadvantage"
-              }
-            ],
-            "duration": {
-              "kind": "forAbilitiesUsed",
-              "count": 2
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 2,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["norte-imovel"],
     "effects": [
       {
         "text": "Enquanto equipado, em zona Desértica, +7 de Esquiva.",
@@ -1475,7 +912,7 @@
     "peakRequirement": 20,
     "classRestriction": ["warrior", "ranger"],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [],
     "refinement": {
       "maxLevel": 8,
@@ -1519,31 +956,7 @@
     "peakRequirement": 50,
     "classRestriction": ["cleric", "bard"],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Doze Badaladas",
-        "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 34).",
-        "id": "doze-badaladas",
-        "form": "area",
-        "element": "sonic",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 28
-          }
-        ],
-        "power": 34,
-        "effects": [],
-        "cooldown": 2,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "allOpponents",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["doze-badaladas"],
     "effects": [],
     "refinement": {
       "maxLevel": 10,
@@ -1595,7 +1008,7 @@
     "peakRequirement": 10,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [
       {
         "text": "Enquanto equipado: −5% de Precisão.",
@@ -1672,88 +1085,7 @@
     "peakRequirement": 72,
     "classRestriction": ["warrior"],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Muralha de Magma",
-        "text": "Você ganha resistência a Fogo e a Dracônico e +12 de Defesa por 3 turnos seus.",
-        "id": "muralha-de-magma",
-        "form": "continuous",
-        "element": "draconic",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 30
-          }
-        ],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você ganha resistência a Fogo por 3 turnos seus.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "elementResistance",
-                "element": "fire"
-              }
-            ],
-            "duration": {
-              "kind": "forOwnCombatTurns",
-              "turns": 3
-            },
-            "mark": "buff"
-          },
-          {
-            "text": "Você ganha resistência a Dracônico por 3 turnos seus.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "elementResistance",
-                "element": "draconic"
-              }
-            ],
-            "duration": {
-              "kind": "forOwnCombatTurns",
-              "turns": 3
-            },
-            "mark": "buff"
-          },
-          {
-            "text": "Você ganha +12 de Defesa por 3 turnos seus.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "modifierFlat",
-                "changes": [
-                  {
-                    "modifier": "defense",
-                    "amount": 12
-                  }
-                ]
-              }
-            ],
-            "duration": {
-              "kind": "forOwnCombatTurns",
-              "turns": 3
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 3,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": {
-          "kind": "forOwnCombatTurns",
-          "turns": 3
-        },
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["muralha-de-magma"],
     "effects": [
       {
         "text": "Enquanto equipado: −10% de Esquiva.",
@@ -1826,66 +1158,7 @@
     "peakRequirement": 35,
     "classRestriction": ["ranger", "alchemist", "artificer"],
     "blocksShield": true,
-    "abilities": [
-      {
-        "name": "Cacarejo Incendiário",
-        "text": "O oponente alvo recebe um disparo (Ataque + Poder 44) e sofre 6 de dano de efeito.",
-        "id": "cacarejo-incendiario",
-        "form": "projectile",
-        "element": "fire",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 24
-          }
-        ],
-        "power": 44,
-        "effects": [
-          {
-            "text": "O oponente alvo sofre 6 de dano de efeito.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "effectDamage",
-                "amount": 6
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": null
-          }
-        ],
-        "cooldown": 2,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "opponent",
-        "duration": null,
-        "channel": null,
-        "amplify": {
-          "unitCost": [
-            {
-              "kind": "discardFromHand",
-              "requirements": [
-                {
-                  "attribute": "luck",
-                  "count": 1
-                }
-              ],
-              "excludeAttributes": [],
-              "constraint": "none",
-              "random": false
-            }
-          ],
-          "maxUnits": 2,
-          "powerPerUnit": 8,
-          "effectsPerUnit": [],
-          "text": "Amplificar: Você pode descartar até 2 cartas de Sorte para ganhar +8 de Poder por carta neste uso."
-        }
-      }
-    ],
+    "abilityIds": ["cacarejo-incendiario"],
     "effects": [
       {
         "text": "Enquanto equipado: −5% de Celeridade.",
@@ -1958,7 +1231,7 @@
     "peakRequirement": 20,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [
       {
         "text": "Enquanto equipado, numa zona Costeira, Lacustre ou Fluvial: +7 de Defesa.",
@@ -2029,62 +1302,7 @@
     "peakRequirement": 30,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Estouro Terapêutico",
-        "text": "Você recupera 8 de vida e remove todos os seus debuffs.",
-        "id": "estouro-terapeutico",
-        "form": "targeted",
-        "element": "psychic",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 10
-          }
-        ],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você recupera 8 de vida.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "heal",
-                "amount": 8
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": null
-          },
-          {
-            "text": "Você remove todos os seus debuffs.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "removeDebuffs",
-                "target": "self"
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": null
-          }
-        ],
-        "cooldown": 1,
-        "timing": "both",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["estouro-terapeutico"],
     "effects": [],
     "refinement": null,
     "enchantment": {
@@ -2120,7 +1338,7 @@
     "peakRequirement": 10,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [],
     "refinement": {
       "maxLevel": 5,
@@ -2157,7 +1375,7 @@
     "peakRequirement": 18,
     "classRestriction": ["warrior", "ranger"],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [
       {
         "text": "Enquanto equipado, numa zona Montanhosa ou Subterrânea: +4 de Precisão.",
@@ -2228,47 +1446,7 @@
     "peakRequirement": 15,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Rastro de espuma",
-        "text": "Você reduz em 2 o valor necessário para fugir até o fim deste combate.",
-        "id": "rastro-de-espuma",
-        "form": "targeted",
-        "element": "water",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 9
-          }
-        ],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você reduz em 2 o valor necessário para fugir até o fim deste combate.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "fleeTargetModifier",
-                "amount": -2
-              }
-            ],
-            "duration": {
-              "kind": "untilNextCombatEnd"
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 2,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["rastro-de-espuma"],
     "effects": [
       {
         "text": "Enquanto equipado, em zona Costeira, +5 de Esquiva.",
@@ -2343,7 +1521,7 @@
     "peakRequirement": 20,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [
       {
         "text": "Ao enfrentar um inimigo: você ganha +4 de Defesa por 2 turnos seus.",
@@ -2416,7 +1594,7 @@
     "peakRequirement": 12,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [],
     "refinement": {
       "maxLevel": 6,
@@ -2457,7 +1635,7 @@
     "peakRequirement": 32,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [],
     "refinement": {
       "maxLevel": 8,
@@ -2505,53 +1683,7 @@
     "peakRequirement": 10,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Aparar Golpe",
-        "text": "Você ganha +6 de Defesa por 1 ciclo.",
-        "id": "aparar-golpe",
-        "form": "targeted",
-        "element": null,
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 10
-          }
-        ],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você ganha +6 de Defesa por 1 ciclo.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "modifierFlat",
-                "changes": [
-                  {
-                    "modifier": "defense",
-                    "amount": 6
-                  }
-                ]
-              }
-            ],
-            "duration": {
-              "kind": "forCombatCycles",
-              "cycles": 1
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 1,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["aparar-golpe"],
     "effects": [],
     "refinement": {
       "maxLevel": 6,
@@ -2595,47 +1727,7 @@
     "peakRequirement": 45,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Reserva do poente",
-        "text": "O aliado alvo nocauteado retorna com 20% da vida máxima.",
-        "id": "reserva-do-poente",
-        "form": "targeted",
-        "element": "celestial",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 28
-          }
-        ],
-        "power": null,
-        "effects": [
-          {
-            "text": "O aliado alvo nocauteado retorna com 20% da vida máxima.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "reviveAlly",
-                "healthPercent": 20
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 5,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "ally",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["reserva-do-poente"],
     "effects": [
       {
         "text": "Enquanto equipado, resistência a Celestial.",
@@ -2703,53 +1795,7 @@
     "peakRequirement": 30,
     "classRestriction": ["rogue", "ranger"],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Camuflagem de Depósito",
-        "text": "Você ganha +18 de Esquiva por 1 ciclo.",
-        "id": "camuflagem-de-deposito",
-        "form": "targeted",
-        "element": null,
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 15
-          }
-        ],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você ganha +18 de Esquiva por 1 ciclo.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "modifierFlat",
-                "changes": [
-                  {
-                    "modifier": "evasion",
-                    "amount": 18
-                  }
-                ]
-              }
-            ],
-            "duration": {
-              "kind": "forCombatCycles",
-              "cycles": 1
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 2,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["camuflagem-de-deposito"],
     "effects": [
       {
         "text": "Enquanto equipado, você é vulnerável a Fogo: o dano de Fogo que você recebe conta como vantagem elemental.",
@@ -2813,72 +1859,7 @@
     "peakRequirement": 28,
     "classRestriction": ["mage", "druid", "warlock"],
     "blocksShield": true,
-    "abilities": [
-      {
-        "name": "Espinhos Venenosos",
-        "text": "O oponente alvo recebe um disparo (Ataque + Poder 35) e perde 4 de Defesa por 2 ciclos.",
-        "id": "espinhos-venenosos",
-        "form": "projectile",
-        "element": "toxic",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 22
-          }
-        ],
-        "power": 35,
-        "effects": [
-          {
-            "text": "O oponente alvo perde 4 de Defesa por 2 ciclos.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "enemyModifierFlat",
-                "changes": [
-                  {
-                    "modifier": "defense",
-                    "amount": -4
-                  }
-                ]
-              }
-            ],
-            "duration": {
-              "kind": "forCombatCycles",
-              "cycles": 2
-            },
-            "mark": "debuff"
-          }
-        ],
-        "cooldown": 1,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "opponent",
-        "duration": null,
-        "channel": null,
-        "amplify": {
-          "unitCost": [
-            {
-              "kind": "discardFromHand",
-              "requirements": [
-                {
-                  "attribute": "wisdom",
-                  "count": 1
-                }
-              ],
-              "excludeAttributes": [],
-              "constraint": "none",
-              "random": false
-            }
-          ],
-          "maxUnits": 2,
-          "powerPerUnit": 6,
-          "effectsPerUnit": [],
-          "text": "Amplificar: Você pode descartar até 2 cartas de Sabedoria para ganhar +6 de Poder por carta neste uso."
-        }
-      }
-    ],
+    "abilityIds": ["espinhos-venenosos"],
     "effects": [
       {
         "text": "Enquanto equipado, suas habilidades de Tóxico custam 15% menos Vigor.",
@@ -2981,7 +1962,7 @@
     "peakRequirement": 10,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [],
     "refinement": {
       "maxLevel": 5,
@@ -3014,46 +1995,7 @@
     "peakRequirement": 15,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Contrapeso",
-        "text": "Você troca de posição com o oponente alvo na ordem de combate neste ciclo.",
-        "id": "contrapeso",
-        "form": "targeted",
-        "element": null,
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 12
-          }
-        ],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você troca de posição com o oponente alvo na ordem de combate neste ciclo.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "swapCombatOrder"
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 3,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "opponent",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["contrapeso"],
     "effects": [
       {
         "text": "Enquanto equipado, com até 2 cartas na mão, +5 de Defesa.",
@@ -3126,7 +2068,7 @@
     "peakRequirement": 10,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [
       {
         "text": "Enquanto equipado, numa zona Desértica: +4 de Celeridade.",
@@ -3186,77 +2128,7 @@
     "peakRequirement": 15,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Prestação vencida",
-        "text": "Você recebe +15 de Celeridade por 1 ciclo e −5 de Defesa por 1 ciclo.",
-        "id": "prestacao-vencida",
-        "form": "continuous",
-        "element": "air",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 16
-          }
-        ],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você recebe +15 de Celeridade por 1 ciclo.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "modifierFlat",
-                "changes": [
-                  {
-                    "modifier": "celerity",
-                    "amount": 15
-                  }
-                ]
-              }
-            ],
-            "duration": {
-              "kind": "forCombatCycles",
-              "cycles": 1
-            },
-            "mark": "buff"
-          },
-          {
-            "text": "Você recebe −5 de Defesa por 1 ciclo.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "modifierFlat",
-                "changes": [
-                  {
-                    "modifier": "defense",
-                    "amount": -5
-                  }
-                ]
-              }
-            ],
-            "duration": {
-              "kind": "forCombatCycles",
-              "cycles": 1
-            },
-            "mark": "debuff"
-          }
-        ],
-        "cooldown": 3,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": {
-          "kind": "forCombatCycles",
-          "cycles": 1
-        },
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["prestacao-vencida"],
     "effects": [
       {
         "text": "Enquanto equipado, em zona Lacustre, +6 de Esquiva.",
@@ -3331,72 +2203,7 @@
     "peakRequirement": 52,
     "classRestriction": ["bard", "alchemist", "artificer"],
     "blocksShield": true,
-    "abilities": [
-      {
-        "name": "Festa Surpresa",
-        "text": "O oponente alvo recebe um disparo (Ataque + Poder 52) e perde 10 de Esquiva por 2 ciclos.",
-        "id": "festa-surpresa",
-        "form": "projectile",
-        "element": "arcane",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 25
-          }
-        ],
-        "power": 52,
-        "effects": [
-          {
-            "text": "O oponente alvo perde 10 de Esquiva por 2 ciclos.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "enemyModifierFlat",
-                "changes": [
-                  {
-                    "modifier": "evasion",
-                    "amount": -10
-                  }
-                ]
-              }
-            ],
-            "duration": {
-              "kind": "forCombatCycles",
-              "cycles": 2
-            },
-            "mark": "debuff"
-          }
-        ],
-        "cooldown": 2,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "opponent",
-        "duration": null,
-        "channel": null,
-        "amplify": {
-          "unitCost": [
-            {
-              "kind": "discardFromHand",
-              "requirements": [
-                {
-                  "attribute": "intelligence",
-                  "count": 1
-                }
-              ],
-              "excludeAttributes": [],
-              "constraint": "none",
-              "random": false
-            }
-          ],
-          "maxUnits": 2,
-          "powerPerUnit": 8,
-          "effectsPerUnit": [],
-          "text": "Amplificar: Você pode descartar até 2 cartas de Inteligência para ganhar +8 de Poder por carta neste uso."
-        }
-      }
-    ],
+    "abilityIds": ["festa-surpresa"],
     "effects": [],
     "refinement": {
       "maxLevel": 10,
@@ -3444,46 +2251,7 @@
     "peakRequirement": 15,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Contrapeso",
-        "text": "Você troca de posição com o oponente alvo na ordem de combate neste ciclo.",
-        "id": "contrapeso",
-        "form": "targeted",
-        "element": null,
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 12
-          }
-        ],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você troca de posição com o oponente alvo na ordem de combate neste ciclo.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "swapCombatOrder"
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 3,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "opponent",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["contrapeso"],
     "effects": [
       {
         "text": "Enquanto equipado, com apenas 1 carta na mão, +6 de Esquiva.",
@@ -3556,7 +2324,7 @@
     "peakRequirement": 16,
     "classRestriction": ["warrior", "ranger", "druid"],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [
       {
         "text": "Enquanto equipado, você tem resistência a Gélido.",
@@ -3620,56 +2388,7 @@
     "peakRequirement": 80,
     "classRestriction": ["mage", "rogue", "bard"],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Onde Foi Parar?",
-        "text": "Você ganha +25 de Esquiva por 2 turnos seus.",
-        "id": "onde-foi-parar",
-        "form": "continuous",
-        "element": "arcane",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 35
-          }
-        ],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você ganha +25 de Esquiva por 2 turnos seus.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "modifierFlat",
-                "changes": [
-                  {
-                    "modifier": "evasion",
-                    "amount": 25
-                  }
-                ]
-              }
-            ],
-            "duration": {
-              "kind": "forOwnCombatTurns",
-              "turns": 2
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 3,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": {
-          "kind": "forOwnCombatTurns",
-          "turns": 2
-        },
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["onde-foi-parar"],
     "effects": [
       {
         "text": "Enquanto equipado: o valor de fuga aumenta em 3.",
@@ -3733,7 +2452,7 @@
     "peakRequirement": 10,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [],
     "refinement": {
       "maxLevel": 5,
@@ -3766,47 +2485,7 @@
     "peakRequirement": 30,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Voz devolvida",
-        "text": "Você devolve 2 cartas da pilha de descarte de atributos ao topo do seu deck de atributos.",
-        "id": "voz-devolvida",
-        "form": "targeted",
-        "element": "spiritual",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 14
-          }
-        ],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você devolve 2 cartas da pilha de descarte de atributos ao topo do seu deck de atributos.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "returnDiscardToDeckTop",
-                "count": 2
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 3,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["voz-devolvida"],
     "effects": [
       {
         "text": "Enquanto equipado, com a mão vazia, +8 de Celeridade.",
@@ -3875,47 +2554,7 @@
     "peakRequirement": 30,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Fora do molde",
-        "text": "O oponente alvo perde todos os buffs.",
-        "id": "fora-do-molde",
-        "form": "targeted",
-        "element": null,
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 17
-          }
-        ],
-        "power": null,
-        "effects": [
-          {
-            "text": "O oponente alvo perde todos os buffs.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "removeBuffs",
-                "target": "enemy"
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": "debuff"
-          }
-        ],
-        "cooldown": 3,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "opponent",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["fora-do-molde"],
     "effects": [
       {
         "text": "Enquanto equipado, em zona Urbana, +6 de Precisão.",
@@ -3994,47 +2633,7 @@
     "peakRequirement": 75,
     "classRestriction": ["mage", "cleric", "druid"],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Florescer Ancestral",
-        "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 45). Você recupera 12 de vida.",
-        "id": "florescer-ancestral",
-        "form": "area",
-        "element": "organic",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 35
-          }
-        ],
-        "power": 45,
-        "effects": [
-          {
-            "text": "Você recupera 12 de vida.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "heal",
-                "amount": 12
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": null
-          }
-        ],
-        "cooldown": 3,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "allOpponents",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["florescer-ancestral"],
     "effects": [
       {
         "text": "Enquanto equipado, suas habilidades de Orgânico custam 20% menos Vigor.",
@@ -4115,67 +2714,7 @@
     "peakRequirement": 15,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Nascer adiantado",
-        "text": "O oponente alvo recebe um ataque (Ataque + Poder 10). Sua próxima habilidade neste combate passa a ser de Fogo.",
-        "id": "nascer-adiantado",
-        "form": "targeted",
-        "element": "fire",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 12
-          }
-        ],
-        "power": 10,
-        "effects": [
-          {
-            "text": "Sua próxima habilidade neste combate passa a ser de Fogo.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "changeNextAbilityElement",
-                "element": "fire"
-              }
-            ],
-            "duration": {
-              "kind": "untilAbilityUsed",
-              "element": null
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 2,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "opponent",
-        "duration": null,
-        "channel": null,
-        "amplify": {
-          "unitCost": [
-            {
-              "kind": "discardFromHand",
-              "requirements": [
-                {
-                  "attribute": "strength",
-                  "count": 1
-                }
-              ],
-              "excludeAttributes": [],
-              "constraint": "none",
-              "random": false
-            }
-          ],
-          "maxUnits": 2,
-          "powerPerUnit": 3,
-          "effectsPerUnit": [],
-          "text": "Amplificar: Você pode descartar até 2 cartas de Força para ganhar +3 de Poder por carta neste uso."
-        }
-      }
-    ],
+    "abilityIds": ["nascer-adiantado"],
     "effects": [
       {
         "text": "Enquanto equipado, com 2 cartas de Força ou mais na mão, +5 de Ataque.",
@@ -4250,7 +2789,7 @@
     "peakRequirement": 10,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [
       {
         "text": "Enquanto equipado: +3 de Reflexão.",
@@ -4308,31 +2847,7 @@
     "peakRequirement": 22,
     "classRestriction": ["warrior", "rogue", "ranger"],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Corte Crescente",
-        "text": "O oponente alvo recebe um ataque (Ataque + Poder 22).",
-        "id": "corte-crescente",
-        "form": "targeted",
-        "element": "air",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 15
-          }
-        ],
-        "power": 22,
-        "effects": [],
-        "cooldown": 1,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "opponent",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["corte-crescente"],
     "effects": [],
     "refinement": {
       "maxLevel": 8,
@@ -4372,51 +2887,7 @@
     "peakRequirement": 15,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Ração de reserva",
-        "text": "Você paga 3 de ouro como custo e recupera 18 de vida.",
-        "id": "racao-de-reserva",
-        "form": "targeted",
-        "element": null,
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 10
-          },
-          {
-            "kind": "payGold",
-            "amount": 3
-          }
-        ],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você paga 3 de ouro como custo e recupera 18 de vida.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "heal",
-                "amount": 18
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 3,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["racao-de-reserva"],
     "effects": [
       {
         "text": "Enquanto equipado, com até 3 de ouro, +6 de Defesa.",
@@ -4485,72 +2956,7 @@
     "peakRequirement": 30,
     "classRestriction": [],
     "blocksShield": true,
-    "abilities": [
-      {
-        "name": "Ruptura harmônica",
-        "text": "O oponente alvo recebe um ataque (Ataque + Poder 12). Você reduz a Precisão do oponente alvo em 6 por 1 ciclo.",
-        "id": "ruptura-harmonica",
-        "form": "targeted",
-        "element": "sonic",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 18
-          }
-        ],
-        "power": 12,
-        "effects": [
-          {
-            "text": "Você reduz a Precisão do oponente alvo em 6 por 1 ciclo.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "enemyModifierFlat",
-                "changes": [
-                  {
-                    "modifier": "accuracy",
-                    "amount": -6
-                  }
-                ]
-              }
-            ],
-            "duration": {
-              "kind": "forCombatCycles",
-              "cycles": 1
-            },
-            "mark": "debuff"
-          }
-        ],
-        "cooldown": 2,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "opponent",
-        "duration": null,
-        "channel": null,
-        "amplify": {
-          "unitCost": [
-            {
-              "kind": "discardFromHand",
-              "requirements": [
-                {
-                  "attribute": "spirit",
-                  "count": 1
-                }
-              ],
-              "excludeAttributes": [],
-              "constraint": "none",
-              "random": false
-            }
-          ],
-          "maxUnits": 2,
-          "powerPerUnit": 3,
-          "effectsPerUnit": [],
-          "text": "Amplificar: Você pode descartar até 2 cartas de Espírito para ganhar +3 de Poder por carta neste uso."
-        }
-      }
-    ],
+    "abilityIds": ["ruptura-harmonica"],
     "effects": [
       {
         "text": "Enquanto equipado, resistência a Fogo.",
@@ -4614,7 +3020,7 @@
     "peakRequirement": 10,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [
       {
         "text": "Enquanto equipado, numa zona Urbana ou Industrial: +4 de Defesa.",
@@ -4678,72 +3084,7 @@
     "peakRequirement": 50,
     "classRestriction": ["cleric", "warlock"],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Olhar Sepultural",
-        "text": "O oponente alvo recebe um ataque (Ataque + Poder 45) e perde 6 de Defesa por 2 ciclos.",
-        "id": "olhar-sepultural",
-        "form": "targeted",
-        "element": "dark",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 25
-          }
-        ],
-        "power": 45,
-        "effects": [
-          {
-            "text": "O oponente alvo perde 6 de Defesa por 2 ciclos.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "enemyModifierFlat",
-                "changes": [
-                  {
-                    "modifier": "defense",
-                    "amount": -6
-                  }
-                ]
-              }
-            ],
-            "duration": {
-              "kind": "forCombatCycles",
-              "cycles": 2
-            },
-            "mark": "debuff"
-          }
-        ],
-        "cooldown": 2,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "opponent",
-        "duration": null,
-        "channel": null,
-        "amplify": {
-          "unitCost": [
-            {
-              "kind": "discardFromHand",
-              "requirements": [
-                {
-                  "attribute": "spirit",
-                  "count": 1
-                }
-              ],
-              "excludeAttributes": [],
-              "constraint": "none",
-              "random": false
-            }
-          ],
-          "maxUnits": 2,
-          "powerPerUnit": 7,
-          "effectsPerUnit": [],
-          "text": "Amplificar: Você pode descartar até 2 cartas de Espírito para ganhar +7 de Poder por carta neste uso."
-        }
-      }
-    ],
+    "abilityIds": ["olhar-sepultural"],
     "effects": [
       {
         "text": "Ao derrotar um inimigo: você recupera 10 de Vigor.",
@@ -4815,7 +3156,7 @@
     "peakRequirement": 16,
     "classRestriction": ["mage", "alchemist", "sorcerer"],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [
       {
         "text": "Enquanto equipado, você tem resistência a Água.",
@@ -4894,7 +3235,7 @@
     "peakRequirement": 20,
     "classRestriction": ["warrior", "cleric", "ranger"],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [
       {
         "text": "Enquanto equipado: −5% de Esquiva.",
@@ -4955,47 +3296,7 @@
     "peakRequirement": 30,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Sangria limpa",
-        "text": "Você remove todos os seus debuffs.",
-        "id": "sangria-limpa",
-        "form": "targeted",
-        "element": "organic",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 16
-          }
-        ],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você remove todos os seus debuffs.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "removeDebuffs",
-                "target": "self"
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 3,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["sangria-limpa"],
     "effects": [
       {
         "text": "Enquanto equipado, resistência a Tóxico.",
@@ -5059,53 +3360,7 @@
     "peakRequirement": 52,
     "classRestriction": ["rogue", "monk", "warlock"],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Desvanecer",
-        "text": "Você ganha +20 de Esquiva por 1 ciclo.",
-        "id": "desvanecer",
-        "form": "targeted",
-        "element": "spiritual",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 25
-          }
-        ],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você ganha +20 de Esquiva por 1 ciclo.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "modifierFlat",
-                "changes": [
-                  {
-                    "modifier": "evasion",
-                    "amount": 20
-                  }
-                ]
-              }
-            ],
-            "duration": {
-              "kind": "forCombatCycles",
-              "cycles": 1
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 3,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["desvanecer"],
     "effects": [],
     "refinement": {
       "maxLevel": 10,
@@ -5153,62 +3408,7 @@
     "peakRequirement": 55,
     "classRestriction": ["warrior"],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Escamas Ardentes",
-        "text": "Enquanto equipado, você tem resistência a Fogo e +8 de Reflexão.",
-        "id": "escamas-ardentes",
-        "form": "passive",
-        "element": "fire",
-        "cost": [],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você tem resistência a Fogo.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "elementResistance",
-                "element": "fire"
-              }
-            ],
-            "duration": {
-              "kind": "infinite"
-            },
-            "mark": "buff"
-          },
-          {
-            "text": "Você ganha +8 de Reflexão.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "modifierFlat",
-                "changes": [
-                  {
-                    "modifier": "reflection",
-                    "amount": 8
-                  }
-                ]
-              }
-            ],
-            "duration": {
-              "kind": "infinite"
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 0,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["escamas-ardentes"],
     "effects": [
       {
         "text": "Enquanto equipado: −10% de Celeridade.",
@@ -5281,7 +3481,7 @@
     "peakRequirement": 32,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [],
     "refinement": {
       "maxLevel": 10,
@@ -5325,7 +3525,7 @@
     "peakRequirement": 10,
     "classRestriction": ["warrior", "cleric"],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [
       {
         "text": "Ao enfrentar uma Aberração ou um Elemental: você ganha +5 de Ataque até o fim do combate.",
@@ -5390,56 +3590,7 @@
     "peakRequirement": 48,
     "classRestriction": ["cleric", "bard"],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Aura Solar",
-        "text": "Você ganha +6 de Defesa por 3 turnos seus.",
-        "id": "aura-solar",
-        "form": "continuous",
-        "element": "celestial",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 25
-          }
-        ],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você ganha +6 de Defesa por 3 turnos seus.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "modifierFlat",
-                "changes": [
-                  {
-                    "modifier": "defense",
-                    "amount": 6
-                  }
-                ]
-              }
-            ],
-            "duration": {
-              "kind": "forOwnCombatTurns",
-              "turns": 3
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 3,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": {
-          "kind": "forOwnCombatTurns",
-          "turns": 3
-        },
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["aura-solar"],
     "effects": [
       {
         "text": "Enquanto equipado, suas habilidades de Celestial custam 10% menos Vigor.",
@@ -5504,72 +3655,7 @@
     "peakRequirement": 30,
     "classRestriction": ["bard"],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Ruptura harmônica",
-        "text": "O oponente alvo recebe um ataque (Ataque + Poder 12). Você reduz a Precisão do oponente alvo em 6 por 1 ciclo.",
-        "id": "ruptura-harmonica",
-        "form": "targeted",
-        "element": "sonic",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 18
-          }
-        ],
-        "power": 12,
-        "effects": [
-          {
-            "text": "Você reduz a Precisão do oponente alvo em 6 por 1 ciclo.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "enemyModifierFlat",
-                "changes": [
-                  {
-                    "modifier": "accuracy",
-                    "amount": -6
-                  }
-                ]
-              }
-            ],
-            "duration": {
-              "kind": "forCombatCycles",
-              "cycles": 1
-            },
-            "mark": "debuff"
-          }
-        ],
-        "cooldown": 2,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "opponent",
-        "duration": null,
-        "channel": null,
-        "amplify": {
-          "unitCost": [
-            {
-              "kind": "discardFromHand",
-              "requirements": [
-                {
-                  "attribute": "spirit",
-                  "count": 1
-                }
-              ],
-              "excludeAttributes": [],
-              "constraint": "none",
-              "random": false
-            }
-          ],
-          "maxUnits": 2,
-          "powerPerUnit": 3,
-          "effectsPerUnit": [],
-          "text": "Amplificar: Você pode descartar até 2 cartas de Espírito para ganhar +3 de Poder por carta neste uso."
-        }
-      }
-    ],
+    "abilityIds": ["ruptura-harmonica"],
     "effects": [
       {
         "text": "Enquanto equipado, com pelo menos 2 cartas de Espírito na mão, +6 de Perfuração.",
@@ -5644,53 +3730,7 @@
     "peakRequirement": 56,
     "classRestriction": ["mage", "cleric", "artificer"],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Refletir Feitiço",
-        "text": "Você ganha +20 de Reflexão por 1 ciclo.",
-        "id": "refletir-feitico",
-        "form": "targeted",
-        "element": "arcane",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 26
-          }
-        ],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você ganha +20 de Reflexão por 1 ciclo.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "modifierFlat",
-                "changes": [
-                  {
-                    "modifier": "reflection",
-                    "amount": 20
-                  }
-                ]
-              }
-            ],
-            "duration": {
-              "kind": "forCombatCycles",
-              "cycles": 1
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 2,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["refletir-feitico"],
     "effects": [
       {
         "text": "Enquanto equipado: +10 de Reflexão.",
@@ -5759,7 +3799,7 @@
     "peakRequirement": 18,
     "classRestriction": ["warrior", "cleric"],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [
       {
         "text": "Enquanto equipado: −5% de Celeridade.",
@@ -5840,51 +3880,7 @@
     "peakRequirement": 30,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Lance às cegas",
-        "text": "Você coloca 1 carta da mão no topo do seu deck de atributos e compra 2 cartas desse deck para a mão.",
-        "id": "lance-as-cegas",
-        "form": "targeted",
-        "element": "arcane",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 14
-          }
-        ],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você coloca 1 carta da mão no topo do seu deck de atributos e compra 2 cartas desse deck para a mão.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "handToDeckTop",
-                "count": 1
-              },
-              {
-                "kind": "drawCards",
-                "count": 2
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 2,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["lance-as-cegas"],
     "effects": [
       {
         "text": "Enquanto equipado, com 3 ou mais cartas de Sorte na mão, +9 de Defesa.",
@@ -5955,47 +3951,7 @@
     "peakRequirement": 30,
     "classRestriction": ["alchemist", "warlock", "sorcerer"],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Parecer unânime",
-        "text": "O oponente alvo perde 1 turno de combate.",
-        "id": "parecer-unanime",
-        "form": "targeted",
-        "element": "psychic",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 20
-          }
-        ],
-        "power": null,
-        "effects": [
-          {
-            "text": "O oponente alvo perde 1 turno de combate.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "skipEnemyTurn",
-                "count": 1
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": "debuff"
-          }
-        ],
-        "cooldown": 4,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "opponent",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["parecer-unanime"],
     "effects": [
       {
         "text": "Enquanto equipado, com 4 atributos diferentes na mão, +7 de Reflexão.",
@@ -6068,7 +4024,7 @@
     "peakRequirement": 34,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [],
     "refinement": {
       "maxLevel": 8,
@@ -6116,7 +4072,7 @@
     "peakRequirement": 18,
     "classRestriction": ["warrior", "cleric", "ranger"],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [],
     "refinement": {
       "maxLevel": 7,
@@ -6164,56 +4120,7 @@
     "peakRequirement": 32,
     "classRestriction": ["warrior", "cleric"],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Postura Inabalável",
-        "text": "Você ganha +15 de Defesa por 2 turnos seus.",
-        "id": "postura-inabalavel",
-        "form": "continuous",
-        "element": "earth",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 22
-          }
-        ],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você ganha +15 de Defesa por 2 turnos seus.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "modifierFlat",
-                "changes": [
-                  {
-                    "modifier": "defense",
-                    "amount": 15
-                  }
-                ]
-              }
-            ],
-            "duration": {
-              "kind": "forOwnCombatTurns",
-              "turns": 2
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 3,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": {
-          "kind": "forOwnCombatTurns",
-          "turns": 2
-        },
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["postura-inabalavel"],
     "effects": [
       {
         "text": "Enquanto equipado: −10% de Celeridade.",
@@ -6282,50 +4189,7 @@
     "peakRequirement": 85,
     "classRestriction": ["warrior", "bard", "sorcerer"],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Golpe de Pura Imaginação",
-        "text": "O oponente alvo recebe um ataque (Ataque + Poder 80).",
-        "id": "golpe-de-pura-imaginacao",
-        "form": "targeted",
-        "element": "psychic",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 38
-          }
-        ],
-        "power": 80,
-        "effects": [],
-        "cooldown": 2,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "opponent",
-        "duration": null,
-        "channel": null,
-        "amplify": {
-          "unitCost": [
-            {
-              "kind": "discardFromHand",
-              "requirements": [
-                {
-                  "attribute": "sanity",
-                  "count": 1
-                }
-              ],
-              "excludeAttributes": [],
-              "constraint": "none",
-              "random": false
-            }
-          ],
-          "maxUnits": 2,
-          "powerPerUnit": 10,
-          "effectsPerUnit": [],
-          "text": "Amplificar: Você pode descartar até 2 cartas de Sanidade para ganhar +10 de Poder por carta neste uso."
-        }
-      }
-    ],
+    "abilityIds": ["golpe-de-pura-imaginacao"],
     "effects": [
       {
         "text": "Enquanto equipado, suas habilidades de Psíquico custam 25% menos Vigor.",
@@ -6431,71 +4295,7 @@
     "peakRequirement": 15,
     "classRestriction": [],
     "blocksShield": true,
-    "abilities": [
-      {
-        "name": "Ceifa rente",
-        "text": "O oponente alvo recebe um ataque (Ataque + Poder 14). O oponente alvo perde 5 de Esquiva até o fim deste turno.",
-        "id": "ceifa-rente",
-        "form": "targeted",
-        "element": "organic",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 14
-          }
-        ],
-        "power": 14,
-        "effects": [
-          {
-            "text": "O oponente alvo perde 5 de Esquiva até o fim deste turno.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "enemyModifierFlat",
-                "changes": [
-                  {
-                    "modifier": "evasion",
-                    "amount": -5
-                  }
-                ]
-              }
-            ],
-            "duration": {
-              "kind": "untilOwnCombatTurnEnd"
-            },
-            "mark": "debuff"
-          }
-        ],
-        "cooldown": 2,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "opponent",
-        "duration": null,
-        "channel": null,
-        "amplify": {
-          "unitCost": [
-            {
-              "kind": "discardFromHand",
-              "requirements": [
-                {
-                  "attribute": "dexterity",
-                  "count": 1
-                }
-              ],
-              "excludeAttributes": [],
-              "constraint": "none",
-              "random": false
-            }
-          ],
-          "maxUnits": 2,
-          "powerPerUnit": 4,
-          "effectsPerUnit": [],
-          "text": "Amplificar: Você pode descartar até 2 cartas de Destreza para ganhar +4 de Poder por carta neste uso."
-        }
-      }
-    ],
+    "abilityIds": ["ceifa-rente"],
     "effects": [
       {
         "text": "Enquanto equipado, ao enfrentar um inimigo do tipo Planta, +5 de Ataque até o fim dele.",
@@ -6567,53 +4367,7 @@
     "peakRequirement": 10,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "CLANG! Ensurdecedor",
-        "text": "O oponente alvo recebe um ataque (Ataque + Poder 22) e perde 4 de Precisão por 1 ciclo.",
-        "id": "clang-ensurdecedor",
-        "form": "targeted",
-        "element": "sonic",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 12
-          }
-        ],
-        "power": 22,
-        "effects": [
-          {
-            "text": "O oponente alvo perde 4 de Precisão por 1 ciclo.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "enemyModifierFlat",
-                "changes": [
-                  {
-                    "modifier": "accuracy",
-                    "amount": -4
-                  }
-                ]
-              }
-            ],
-            "duration": {
-              "kind": "forCombatCycles",
-              "cycles": 1
-            },
-            "mark": "debuff"
-          }
-        ],
-        "cooldown": 1,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "opponent",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["clang-ensurdecedor"],
     "effects": [],
     "refinement": {
       "maxLevel": 7,
@@ -6661,7 +4415,7 @@
     "peakRequirement": 20,
     "classRestriction": ["ranger", "druid", "alchemist"],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [
       {
         "text": "Enquanto equipado, numa zona Pantanosa: +6 de Esquiva.",
@@ -6728,53 +4482,7 @@
     "peakRequirement": 15,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Apito de saída",
-        "text": "O aliado alvo recebe +12 de Celeridade por 2 ciclos.",
-        "id": "apito-de-saida",
-        "form": "targeted",
-        "element": "sonic",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 12
-          }
-        ],
-        "power": null,
-        "effects": [
-          {
-            "text": "O aliado alvo recebe +12 de Celeridade por 2 ciclos.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "modifierFlat",
-                "changes": [
-                  {
-                    "modifier": "celerity",
-                    "amount": 12
-                  }
-                ]
-              }
-            ],
-            "duration": {
-              "kind": "forCombatCycles",
-              "cycles": 2
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 3,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "ally",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["apito-de-saida"],
     "effects": [
       {
         "text": "Enquanto equipado, em zona Industrial, +6 de Celeridade.",
@@ -6849,7 +4557,7 @@
     "peakRequirement": 22,
     "classRestriction": ["warrior", "cleric", "monk"],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [
       {
         "text": "Enquanto equipado, numa zona Montanhosa: +4 de Defesa.",
@@ -6920,47 +4628,7 @@
     "peakRequirement": 34,
     "classRestriction": ["mage", "warlock"],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Sifão Abissal",
-        "text": "O oponente alvo recebe um ataque (Ataque + Poder 38). Você recupera 8 de vida.",
-        "id": "sifao-abissal",
-        "form": "targeted",
-        "element": "dark",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 20
-          }
-        ],
-        "power": 38,
-        "effects": [
-          {
-            "text": "Você recupera 8 de vida.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "heal",
-                "amount": 8
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": null
-          }
-        ],
-        "cooldown": 2,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "opponent",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["sifao-abissal"],
     "effects": [],
     "refinement": {
       "maxLevel": 10,
@@ -7012,31 +4680,7 @@
     "peakRequirement": 85,
     "classRestriction": ["warrior", "cleric"],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Veredito Celestial",
-        "text": "O oponente alvo recebe um ataque (Ataque + Poder 75).",
-        "id": "veredito-celestial",
-        "form": "targeted",
-        "element": "celestial",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 40
-          }
-        ],
-        "power": 75,
-        "effects": [],
-        "cooldown": 2,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "opponent",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["veredito-celestial"],
     "effects": [
       {
         "text": "Enquanto equipado, suas habilidades de Celestial custam 25% menos Vigor.",
@@ -7105,7 +4749,7 @@
     "peakRequirement": 10,
     "classRestriction": [],
     "blocksShield": true,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [],
     "refinement": {
       "maxLevel": 5,
@@ -7146,7 +4790,7 @@
     "peakRequirement": 48,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [
       {
         "text": "Enquanto equipado: +8 de Reflexão.",
@@ -7219,56 +4863,7 @@
     "peakRequirement": 30,
     "classRestriction": ["rogue", "ranger", "druid"],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Sumir na Névoa",
-        "text": "Você ganha +15 de Esquiva por 2 turnos seus.",
-        "id": "sumir-na-nevoa",
-        "form": "continuous",
-        "element": "organic",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 20
-          }
-        ],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você ganha +15 de Esquiva por 2 turnos seus.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "modifierFlat",
-                "changes": [
-                  {
-                    "modifier": "evasion",
-                    "amount": 15
-                  }
-                ]
-              }
-            ],
-            "duration": {
-              "kind": "forOwnCombatTurns",
-              "turns": 2
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 3,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": {
-          "kind": "forOwnCombatTurns",
-          "turns": 2
-        },
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["sumir-na-nevoa"],
     "effects": [
       {
         "text": "Enquanto equipado, numa zona Pantanosa: +5 de Esquiva.",
@@ -7339,7 +4934,7 @@
     "peakRequirement": 10,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [
       {
         "text": "Enquanto equipado: +2 de Defesa.",
@@ -7393,50 +4988,7 @@
     "peakRequirement": 30,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Refração inversa",
-        "text": "Você inverte as relações elementais por 1 ciclo.",
-        "id": "refracao-inversa",
-        "form": "continuous",
-        "element": "arcane",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 14
-          }
-        ],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você inverte as relações elementais por 1 ciclo.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "invertElementalRelations"
-              }
-            ],
-            "duration": {
-              "kind": "forCombatCycles",
-              "cycles": 1
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 3,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": {
-          "kind": "forCombatCycles",
-          "cycles": 1
-        },
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["refracao-inversa"],
     "effects": [
       {
         "text": "Enquanto equipado, com 2 ou mais cartas de Inteligência na mão, +6 de Reflexão.",
@@ -7515,56 +5067,7 @@
     "peakRequirement": 75,
     "classRestriction": ["mage", "sorcerer"],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Véu Cósmico",
-        "text": "Você ganha +10 de Defesa por 3 turnos seus.",
-        "id": "veu-cosmico",
-        "form": "continuous",
-        "element": "cosmic",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 35
-          }
-        ],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você ganha +10 de Defesa por 3 turnos seus.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "modifierFlat",
-                "changes": [
-                  {
-                    "modifier": "defense",
-                    "amount": 10
-                  }
-                ]
-              }
-            ],
-            "duration": {
-              "kind": "forOwnCombatTurns",
-              "turns": 3
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 3,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": {
-          "kind": "forOwnCombatTurns",
-          "turns": 3
-        },
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["veu-cosmico"],
     "effects": [
       {
         "text": "Enquanto equipado, suas habilidades de Cósmico custam 20% menos Vigor.",
@@ -7649,71 +5152,7 @@
     "peakRequirement": 35,
     "classRestriction": ["warrior", "artificer"],
     "blocksShield": true,
-    "abilities": [
-      {
-        "name": "Esmagar Armadura",
-        "text": "O oponente alvo recebe um ataque (Ataque + Poder 45) e perde 8 de Defesa até o fim do combate.",
-        "id": "esmagar-armadura",
-        "form": "targeted",
-        "element": "earth",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 25
-          }
-        ],
-        "power": 45,
-        "effects": [
-          {
-            "text": "O oponente alvo perde 8 de Defesa até o fim do combate.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "enemyModifierFlat",
-                "changes": [
-                  {
-                    "modifier": "defense",
-                    "amount": -8
-                  }
-                ]
-              }
-            ],
-            "duration": {
-              "kind": "untilNextCombatEnd"
-            },
-            "mark": "debuff"
-          }
-        ],
-        "cooldown": 2,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "opponent",
-        "duration": null,
-        "channel": null,
-        "amplify": {
-          "unitCost": [
-            {
-              "kind": "discardFromHand",
-              "requirements": [
-                {
-                  "attribute": "strength",
-                  "count": 1
-                }
-              ],
-              "excludeAttributes": [],
-              "constraint": "none",
-              "random": false
-            }
-          ],
-          "maxUnits": 2,
-          "powerPerUnit": 7,
-          "effectsPerUnit": [],
-          "text": "Amplificar: Você pode descartar até 2 cartas de Força para ganhar +7 de Poder por carta neste uso."
-        }
-      }
-    ],
+    "abilityIds": ["esmagar-armadura"],
     "effects": [
       {
         "text": "Enquanto equipado: −10% de Celeridade.",
@@ -7808,31 +5247,7 @@
     "peakRequirement": 52,
     "classRestriction": ["warrior", "artificer"],
     "blocksShield": true,
-    "abilities": [
-      {
-        "name": "Bater o Ponto",
-        "text": "O oponente alvo recebe um ataque (Ataque + Poder 40).",
-        "id": "bater-o-ponto",
-        "form": "targeted",
-        "element": null,
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 30
-          }
-        ],
-        "power": 40,
-        "effects": [],
-        "cooldown": 2,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "opponent",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["bater-o-ponto"],
     "effects": [
       {
         "text": "Enquanto equipado: −10% de Celeridade.",
@@ -7905,59 +5320,7 @@
     "peakRequirement": 30,
     "classRestriction": ["rogue", "warlock"],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Visão do Véu",
-        "text": "Enquanto equipado, você gasta 15% menos Vigor em habilidades de Espiritual e de Obscuro.",
-        "id": "visao-do-veu",
-        "form": "passive",
-        "element": "spiritual",
-        "cost": [],
-        "power": null,
-        "effects": [
-          {
-            "text": "Suas habilidades de Espiritual custam 15% menos Vigor.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "elementVigorCostModifier",
-                "element": "spiritual",
-                "percent": -15
-              }
-            ],
-            "duration": {
-              "kind": "infinite"
-            },
-            "mark": "buff"
-          },
-          {
-            "text": "Suas habilidades de Obscuro custam 15% menos Vigor.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "elementVigorCostModifier",
-                "element": "dark",
-                "percent": -15
-              }
-            ],
-            "duration": {
-              "kind": "infinite"
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 0,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["visao-do-veu"],
     "effects": [
       {
         "text": "Ao derrotar um inimigo: compre 1 carta do deck de atributos.",
@@ -8025,50 +5388,7 @@
     "peakRequirement": 55,
     "classRestriction": ["warrior"],
     "blocksShield": true,
-    "abilities": [
-      {
-        "name": "Fenda Sísmica",
-        "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 50).",
-        "id": "fenda-sismica",
-        "form": "area",
-        "element": "earth",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 30
-          }
-        ],
-        "power": 50,
-        "effects": [],
-        "cooldown": 3,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "allOpponents",
-        "duration": null,
-        "channel": null,
-        "amplify": {
-          "unitCost": [
-            {
-              "kind": "discardFromHand",
-              "requirements": [
-                {
-                  "attribute": "strength",
-                  "count": 1
-                }
-              ],
-              "excludeAttributes": [],
-              "constraint": "none",
-              "random": false
-            }
-          ],
-          "maxUnits": 3,
-          "powerPerUnit": 6,
-          "effectsPerUnit": [],
-          "text": "Amplificar: Você pode descartar até 3 cartas de Força para ganhar +6 de Poder por carta neste uso."
-        }
-      }
-    ],
+    "abilityIds": ["fenda-sismica"],
     "effects": [
       {
         "text": "Enquanto equipado: −15% de Celeridade.",
@@ -8141,31 +5461,7 @@
     "peakRequirement": 34,
     "classRestriction": ["rogue", "monk", "bard"],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Salto Dentuço",
-        "text": "O oponente alvo recebe um ataque (Ataque + Poder 38).",
-        "id": "salto-dentuco",
-        "form": "targeted",
-        "element": "blood",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 20
-          }
-        ],
-        "power": 38,
-        "effects": [],
-        "cooldown": 2,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "opponent",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["salto-dentuco"],
     "effects": [
       {
         "text": "Enquanto equipado: o valor de fuga aumenta em 3.",
@@ -8225,52 +5521,7 @@
     "peakRequirement": 15,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Sustentar a linha",
-        "text": "O aliado alvo recebe +9 de Defesa até sofrer dano.",
-        "id": "sustentar-a-linha",
-        "form": "targeted",
-        "element": null,
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 12
-          }
-        ],
-        "power": null,
-        "effects": [
-          {
-            "text": "O aliado alvo recebe +9 de Defesa até sofrer dano.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "modifierFlat",
-                "changes": [
-                  {
-                    "modifier": "defense",
-                    "amount": 9
-                  }
-                ]
-              }
-            ],
-            "duration": {
-              "kind": "untilDamageTaken"
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 2,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "ally",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["sustentar-a-linha"],
     "effects": [
       {
         "text": "Enquanto equipado, em zona Fluvial, +5 de Defesa.",
@@ -8345,53 +5596,7 @@
     "peakRequirement": 35,
     "classRestriction": ["rogue", "ranger"],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Passo Espectral",
-        "text": "Você ganha +20 de Esquiva por 1 ciclo.",
-        "id": "passo-espectral",
-        "form": "targeted",
-        "element": "dark",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 18
-          }
-        ],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você ganha +20 de Esquiva por 1 ciclo.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "modifierFlat",
-                "changes": [
-                  {
-                    "modifier": "evasion",
-                    "amount": 20
-                  }
-                ]
-              }
-            ],
-            "duration": {
-              "kind": "forCombatCycles",
-              "cycles": 1
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 2,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["passo-espectral"],
     "effects": [
       {
         "text": "Enquanto equipado: o valor de fuga aumenta em 2.",
@@ -8451,51 +5656,7 @@
     "peakRequirement": 30,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Têmpera súbita",
-        "text": "Você recebe imunidade a Fogo por 1 ciclo.",
-        "id": "tempera-subita",
-        "form": "continuous",
-        "element": "frost",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 15
-          }
-        ],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você recebe imunidade a Fogo por 1 ciclo.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "elementImmunity",
-                "element": "fire"
-              }
-            ],
-            "duration": {
-              "kind": "forCombatCycles",
-              "cycles": 1
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 3,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": {
-          "kind": "forCombatCycles",
-          "cycles": 1
-        },
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["tempera-subita"],
     "effects": [
       {
         "text": "Enquanto equipado, em zona Vulcânica, +7 de Defesa.",
@@ -8570,48 +5731,7 @@
     "peakRequirement": 54,
     "classRestriction": ["warrior", "artificer"],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Onda de Freezer",
-        "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 30). Você ganha resistência a Gélido por 2 ciclos.",
-        "id": "onda-de-freezer",
-        "form": "area",
-        "element": "frost",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 25
-          }
-        ],
-        "power": 30,
-        "effects": [
-          {
-            "text": "Você ganha resistência a Gélido por 2 ciclos.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "elementResistance",
-                "element": "frost"
-              }
-            ],
-            "duration": {
-              "kind": "forCombatCycles",
-              "cycles": 2
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 3,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "allOpponents",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["onda-de-freezer"],
     "effects": [
       {
         "text": "Enquanto equipado: −15% de Celeridade.",
@@ -8680,47 +5800,7 @@
     "peakRequirement": 30,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Fora do molde",
-        "text": "O oponente alvo perde todos os buffs.",
-        "id": "fora-do-molde",
-        "form": "targeted",
-        "element": null,
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 17
-          }
-        ],
-        "power": null,
-        "effects": [
-          {
-            "text": "O oponente alvo perde todos os buffs.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "removeBuffs",
-                "target": "enemy"
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": "debuff"
-          }
-        ],
-        "cooldown": 3,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "opponent",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["fora-do-molde"],
     "effects": [
       {
         "text": "Enquanto equipado, ao enfrentar um Constructo, +7 de Precisão até o fim do combate.",
@@ -8792,53 +5872,7 @@
     "peakRequirement": 48,
     "classRestriction": ["warrior", "cleric"],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Pisada Sísmica",
-        "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 25). Cada oponente perde 5 de Celeridade por 1 ciclo.",
-        "id": "pisada-sismica",
-        "form": "area",
-        "element": "earth",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 28
-          }
-        ],
-        "power": 25,
-        "effects": [
-          {
-            "text": "Cada oponente perde 5 de Celeridade por 1 ciclo.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "enemyModifierFlat",
-                "changes": [
-                  {
-                    "modifier": "celerity",
-                    "amount": -5
-                  }
-                ]
-              }
-            ],
-            "duration": {
-              "kind": "forCombatCycles",
-              "cycles": 1
-            },
-            "mark": "debuff"
-          }
-        ],
-        "cooldown": 3,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "allOpponents",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["pisada-sismica"],
     "effects": [
       {
         "text": "Enquanto equipado: −10% de Celeridade.",
@@ -8911,42 +5945,7 @@
     "peakRequirement": 34,
     "classRestriction": ["ranger", "monk", "bard"],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Impulso Aéreo",
-        "text": "Enquanto equipado, você se move 1 zona a mais por movimento.",
-        "id": "impulso-aereo",
-        "form": "passive",
-        "element": "air",
-        "cost": [],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você se move 1 zona a mais por movimento.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "moveDistanceBonus",
-                "zones": 1
-              }
-            ],
-            "duration": {
-              "kind": "infinite"
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 0,
-        "timing": "both",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["impulso-aereo"],
     "effects": [
       {
         "text": "Enquanto equipado, suas habilidades de Ar custam 10% menos Vigor.",
@@ -9007,52 +6006,7 @@
     "peakRequirement": 15,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Sustentar a linha",
-        "text": "O aliado alvo recebe +9 de Defesa até sofrer dano.",
-        "id": "sustentar-a-linha",
-        "form": "targeted",
-        "element": null,
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 12
-          }
-        ],
-        "power": null,
-        "effects": [
-          {
-            "text": "O aliado alvo recebe +9 de Defesa até sofrer dano.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "modifierFlat",
-                "changes": [
-                  {
-                    "modifier": "defense",
-                    "amount": 9
-                  }
-                ]
-              }
-            ],
-            "duration": {
-              "kind": "untilDamageTaken"
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 2,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "ally",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["sustentar-a-linha"],
     "effects": [
       {
         "text": "Enquanto equipado, com 2 ou mais cartas de Carisma na mão, +5 de Defesa.",
@@ -9131,53 +6085,7 @@
     "peakRequirement": 70,
     "classRestriction": ["rogue", "bard", "sorcerer"],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Etiqueta Glacial",
-        "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 40). Cada oponente perde 8 de Celeridade por 2 ciclos.",
-        "id": "etiqueta-glacial",
-        "form": "area",
-        "element": "frost",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 30
-          }
-        ],
-        "power": 40,
-        "effects": [
-          {
-            "text": "Cada oponente perde 8 de Celeridade por 2 ciclos.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "enemyModifierFlat",
-                "changes": [
-                  {
-                    "modifier": "celerity",
-                    "amount": -8
-                  }
-                ]
-              }
-            ],
-            "duration": {
-              "kind": "forCombatCycles",
-              "cycles": 2
-            },
-            "mark": "debuff"
-          }
-        ],
-        "cooldown": 3,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "allOpponents",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["etiqueta-glacial"],
     "effects": [
       {
         "text": "Enquanto equipado, você tem resistência a Gélido.",
@@ -9261,58 +6169,7 @@
     "peakRequirement": 50,
     "classRestriction": ["mage", "warlock", "sorcerer"],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Mortalha Ígnea",
-        "text": "Enquanto equipado, você tem resistência a Fogo e suas habilidades de Fogo custam 15% menos Vigor.",
-        "id": "mortalha-ignea",
-        "form": "passive",
-        "element": "fire",
-        "cost": [],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você tem resistência a Fogo.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "elementResistance",
-                "element": "fire"
-              }
-            ],
-            "duration": {
-              "kind": "infinite"
-            },
-            "mark": "buff"
-          },
-          {
-            "text": "Suas habilidades de Fogo custam 15% menos Vigor.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "elementVigorCostModifier",
-                "element": "fire",
-                "percent": -15
-              }
-            ],
-            "duration": {
-              "kind": "infinite"
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 0,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["mortalha-ignea"],
     "effects": [],
     "refinement": {
       "maxLevel": 10,
@@ -9360,47 +6217,7 @@
     "peakRequirement": null,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Rastro de espuma",
-        "text": "Você reduz em 2 o valor necessário para fugir até o fim deste combate.",
-        "id": "rastro-de-espuma",
-        "form": "targeted",
-        "element": "water",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 9
-          }
-        ],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você reduz em 2 o valor necessário para fugir até o fim deste combate.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "fleeTargetModifier",
-                "amount": -2
-              }
-            ],
-            "duration": {
-              "kind": "untilNextCombatEnd"
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 2,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["rastro-de-espuma"],
     "effects": [
       {
         "text": "Enquanto equipado, em zona Fluvial, +3 de Celeridade.",
@@ -9468,72 +6285,7 @@
     "peakRequirement": 34,
     "classRestriction": ["bard", "artificer"],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Rajada de Switches Azuis",
-        "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 36). Cada oponente perde 4 de Precisão por 1 ciclo.",
-        "id": "rajada-de-switches-azuis",
-        "form": "area",
-        "element": "sonic",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 20
-          }
-        ],
-        "power": 36,
-        "effects": [
-          {
-            "text": "O oponente alvo perde 4 de Precisão por 1 ciclo.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "enemyModifierFlat",
-                "changes": [
-                  {
-                    "modifier": "accuracy",
-                    "amount": -4
-                  }
-                ]
-              }
-            ],
-            "duration": {
-              "kind": "forCombatCycles",
-              "cycles": 1
-            },
-            "mark": "debuff"
-          }
-        ],
-        "cooldown": 2,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "allOpponents",
-        "duration": null,
-        "channel": null,
-        "amplify": {
-          "unitCost": [
-            {
-              "kind": "discardFromHand",
-              "requirements": [
-                {
-                  "attribute": "charisma",
-                  "count": 1
-                }
-              ],
-              "excludeAttributes": [],
-              "constraint": "none",
-              "random": false
-            }
-          ],
-          "maxUnits": 2,
-          "powerPerUnit": 6,
-          "effectsPerUnit": [],
-          "text": "Amplificar: Você pode descartar até 2 cartas de Carisma para ganhar +6 de Poder por carta neste uso."
-        }
-      }
-    ],
+    "abilityIds": ["rajada-de-switches-azuis"],
     "effects": [],
     "refinement": {
       "maxLevel": 10,
@@ -9581,43 +6333,7 @@
     "peakRequirement": 32,
     "classRestriction": ["mage", "warlock", "sorcerer"],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Foco Arcano",
-        "text": "Enquanto equipado, você gasta 15% menos Vigor em habilidades de Arcano.",
-        "id": "foco-arcano",
-        "form": "passive",
-        "element": "arcane",
-        "cost": [],
-        "power": null,
-        "effects": [
-          {
-            "text": "Suas habilidades de Arcano custam 15% menos Vigor.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "elementVigorCostModifier",
-                "element": "arcane",
-                "percent": -15
-              }
-            ],
-            "duration": {
-              "kind": "infinite"
-            },
-            "mark": "buff"
-          }
-        ],
-        "cooldown": 0,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["foco-arcano"],
     "effects": [],
     "refinement": {
       "maxLevel": 10,
@@ -9665,7 +6381,7 @@
     "peakRequirement": 10,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [
       {
         "text": "Ao usar um item: você recupera 3 de vida.",
@@ -9723,7 +6439,7 @@
     "peakRequirement": 10,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [],
     "refinement": {
       "maxLevel": 5,
@@ -9760,31 +6476,7 @@
     "peakRequirement": 50,
     "classRestriction": ["mage", "artificer", "warlock"],
     "blocksShield": true,
-    "abilities": [
-      {
-        "name": "Varredura Turbinada",
-        "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 40).",
-        "id": "varredura-turbinada",
-        "form": "area",
-        "element": "air",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 30
-          }
-        ],
-        "power": 40,
-        "effects": [],
-        "cooldown": 2,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "allOpponents",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["varredura-turbinada"],
     "effects": [
       {
         "text": "Enquanto equipado, suas habilidades de Ar custam 15% menos Vigor.",
@@ -9853,7 +6545,7 @@
     "peakRequirement": 18,
     "classRestriction": ["cleric", "druid", "monk"],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [
       {
         "text": "Enquanto equipado, numa zona Montanhosa: +5 de Esquiva.",
@@ -9920,47 +6612,7 @@
     "peakRequirement": 45,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Lua nova",
-        "text": "O oponente alvo perde seu elemento por 2 ciclos.",
-        "id": "lua-nova",
-        "form": "targeted",
-        "element": "dark",
-        "cost": [
-          {
-            "kind": "spendVigor",
-            "amount": 22
-          }
-        ],
-        "power": null,
-        "effects": [
-          {
-            "text": "O oponente alvo perde seu elemento por 2 ciclos.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "removeEnemyElement"
-              }
-            ],
-            "duration": {
-              "kind": "forCombatCycles",
-              "cycles": 2
-            },
-            "mark": "debuff"
-          }
-        ],
-        "cooldown": 4,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "opponent",
-        "duration": null,
-        "channel": null,
-        "amplify": null
-      }
-    ],
+    "abilityIds": ["lua-nova"],
     "effects": [
       {
         "text": "Enquanto equipado, com 4 atributos diferentes na mão, +10 de Reflexão.",
@@ -10037,7 +6689,7 @@
     "peakRequirement": 30,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [],
+    "abilityIds": [],
     "effects": [],
     "refinement": {
       "maxLevel": 8,

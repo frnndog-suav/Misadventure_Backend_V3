@@ -611,7 +611,7 @@ describe('Cofre e Vasculhar (e2e)', () => {
       delivery: 'none',
     })
     const rewritten = await rawState(party.id)
-    expect(rewritten.schemaVersion).toBe(11)
+    expect(rewritten.schemaVersion).toBe(12)
     expect(rewritten.rewardDecks).toEqual([])
   })
 })

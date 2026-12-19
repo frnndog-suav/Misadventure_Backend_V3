@@ -129,6 +129,7 @@ export function makeEquipmentCard(
     classRestriction: [],
     blocksShield: false,
     abilities: [],
+    abilityIds: [],
     effects: [],
     refinement: null,
     enchantment: null,
@@ -199,6 +200,7 @@ export function makeEnemy(override: Partial<TEnemy> = {}): TEnemy {
     },
     vigor: null,
     abilities: [],
+    abilityIds: [],
     behavior: 'aggressive',
     ...override,
   }
@@ -221,13 +223,43 @@ export function makeCombatEventCard(
   }
 }
 
+/** FEAT-43: a entrada guarda só `abilityIds`; as habilidades resolvidas saem do corpo. */
+export function withAbilityIds<T>(node: T): T {
+  if (Array.isArray(node)) return node.map(withAbilityIds) as T
+  if (typeof node !== 'object' || node === null) return node
+  const record = node as Record<string, unknown>
+  const { abilities, abilityIds } = record
+  if (!Array.isArray(abilities)) {
+    return Object.fromEntries(
+      Object.entries(record).map(([key, value]) => [key, withAbilityIds(value)])
+    ) as T
+  }
+  // As habilidades resolvidas saem; valem os ids delas, ou `abilityIds` quando só ele foi dado.
+  const ids =
+    abilities.length === 0 && Array.isArray(abilityIds)
+      ? abilityIds
+      : abilities.flatMap((ability: { id?: string }) =>
+          ability.id === undefined ? [] : [ability.id]
+        )
+  return Object.fromEntries(
+    Object.entries(record).flatMap(([key, value]) => {
+      if (key === 'abilityIds') return []
+      if (key === 'abilities') return [['abilityIds', ids]]
+      return [[key, withAbilityIds(value)]]
+    })
+  ) as T
+}
+
 /** O `Card` como corpo de `CardInput`: sem `id` e `collectionId`, com `slug`. */
 export function toCardInput(
   card: TCard,
   slug?: string
 ): Record<string, unknown> {
   const { id, collectionId, ...rest } = card
-  return { ...rest, slug: slug ?? id.slice(collectionId.length + 1) }
+  return {
+    ...(withAbilityIds(rest) as Record<string, unknown>),
+    slug: slug ?? id.slice(collectionId.length + 1),
+  }
 }
 
 export function makeDimensionCard(
@@ -262,6 +294,7 @@ export function makeMountCard(override: Partial<TMountCard> = {}): TMountCard {
     creature: 'Cavalo',
     effects: [],
     abilities: [],
+    abilityIds: [],
     ...override,
   }
 }

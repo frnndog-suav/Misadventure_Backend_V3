@@ -24,25 +24,7 @@
           "reflection": 0
         },
         "vigor": null,
-        "abilities": [
-          {
-            "name": "Pulso elemental",
-            "text": "Todos os oponentes recebem metade do dano do ataque de Água (Ataque + Poder 1).",
-            "id": "pulso",
-            "form": "area",
-            "element": "water",
-            "cost": [],
-            "power": 1,
-            "effects": [],
-            "cooldown": 0,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "allOpponents",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["pulso"],
         "behavior": "aggressive",
         "combatRules": {
           "abilityUsesPerTurn": 1,
@@ -85,25 +67,7 @@
           "reflection": 0
         },
         "vigor": null,
-        "abilities": [
-          {
-            "name": "Pulso elemental",
-            "text": "Todos os oponentes recebem metade do dano do ataque de Água (Ataque + Poder 4).",
-            "id": "pulso",
-            "form": "area",
-            "element": "water",
-            "cost": [],
-            "power": 4,
-            "effects": [],
-            "cooldown": 0,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "allOpponents",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["pulso-2"],
         "behavior": "aggressive",
         "combatRules": {
           "abilityUsesPerTurn": 1,
@@ -146,25 +110,7 @@
           "reflection": 0
         },
         "vigor": null,
-        "abilities": [
-          {
-            "name": "Pulso elemental",
-            "text": "Todos os oponentes recebem metade do dano do ataque de Fogo (Ataque + Poder 4).",
-            "id": "pulso",
-            "form": "area",
-            "element": "fire",
-            "cost": [],
-            "power": 4,
-            "effects": [],
-            "cooldown": 0,
-            "timing": "combat",
-            "classRestriction": [],
-            "usesPerTurn": 1,
-            "target": "allOpponents",
-            "duration": null,
-            "channel": null
-          }
-        ],
+        "abilityIds": ["pulso-3"],
         "behavior": "aggressive",
         "combatRules": {
           "abilityUsesPerTurn": 1,

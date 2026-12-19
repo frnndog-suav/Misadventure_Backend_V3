@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
 import type {
-  TAbility,
   TBlacksmithEnchantment,
   TCard,
   TEquipmentCard,
@@ -258,8 +257,7 @@ describe('REQ-145 — conteúdo do ferreiro (README 3.4, 5.1, 5.2, 25; D-129)', 
         id: 'vigor',
         name: 'Vigor',
         kind: 'effect',
-        effects: [],
-        abilities: [{ name: 'Golpe de Brasa', text: 'Causa dano.' }],
+        effects: [makeEffect({ cost: [] })],
         materials: [{ cardId: shard.id, quantity: 1 }],
         ...override,
       }) as TBlacksmithEnchantment
@@ -331,7 +329,7 @@ describe('REQ-145 — conteúdo do ferreiro (README 3.4, 5.1, 5.2, 25; D-129)', 
       ])
     })
 
-    it('REQ-145: encantamento de efeito tem ao menos um efeito ou habilidade', () => {
+    it('REQ-145/REQ-261: encantamento de efeito tem ao menos um efeito (a habilidade vai no encantamento ability)', () => {
       expect(
         check([shard, harbor({ enchantments: [effectEnchant()] })])
       ).toEqual([])
@@ -339,61 +337,23 @@ describe('REQ-145 — conteúdo do ferreiro (README 3.4, 5.1, 5.2, 25; D-129)', 
         reasons([
           shard,
           harbor({
-            enchantments: [effectEnchant({ abilities: [], effects: [] })],
+            enchantments: [effectEnchant({ effects: [] })],
           }),
         ])
       ).toEqual([[zone, 'blacksmith.enchantments.0.effects', 'empty']])
     })
 
-    it('REQ-145: habilidade ou efeito da pool exclusiva de inimigos é recusado (README 17.5)', () => {
+    it('REQ-145: efeito da pool exclusiva de inimigos é recusado (README 17.5)', () => {
       const breaker = makeEffect({
         cost: [],
         activation: [{ kind: 'breakEquipment', slots: [] }],
         duration: { kind: 'immediate' },
       })
-      const enemyAbility = {
-        id: 'shatter',
-        name: 'Estilhaçar',
-        text: 'Quebra um equipamento.',
-        form: 'targeted',
-        element: null,
-        cost: [],
-        power: null,
-        effects: [breaker],
-        cooldown: 0,
-        timing: 'combat',
-        classRestriction: [],
-        usesPerTurn: 1,
-        target: 'opponent',
-        duration: null,
-        channel: null,
-      } as unknown as TAbility
       expect(
         reasons([
           shard,
           harbor({
-            enchantments: [
-              effectEnchant({
-                abilities: [
-                  { name: 'Golpe', text: 'Causa dano.' },
-                  enemyAbility,
-                ],
-              }),
-            ],
-          }),
-        ])
-      ).toContainEqual([
-        zone,
-        'blacksmith.enchantments.0.abilities.1',
-        'enemyOnlyAbility',
-      ])
-      expect(
-        reasons([
-          shard,
-          harbor({
-            enchantments: [
-              effectEnchant({ abilities: [], effects: [breaker] }),
-            ],
+            enchantments: [effectEnchant({ effects: [breaker] })],
           }),
         ])
       ).toContainEqual([

@@ -674,7 +674,7 @@ describe('Deck de atributos — recover e adjustDeck (e2e)', () => {
       .from(parties)
       .where(eq(parties.id, party.id))
     expect(saved.state).toMatchObject({
-      schemaVersion: 11,
+      schemaVersion: 12,
       config: NEW_KEYS,
       members: [{ player: { tcgFolder: [] } }],
     })

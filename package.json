@@ -14,6 +14,7 @@
     "format:check": "prettier --check .",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
+    "migrate:abilities": "nest build && node dist/infra/content/migrate-abilities.cli.js",
     "validate:content": "nest build && node dist/infra/content/validate-content.cli.js",
     "assets:thumbnails": "nest build && node dist/infra/scripts/generate-thumbnails.cli.js"
   },

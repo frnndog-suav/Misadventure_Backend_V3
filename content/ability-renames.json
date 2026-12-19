@@ -1,0 +1,127 @@
+[
+  {
+    "cardId": "123-123-123.flor-do-oasis",
+    "oldId": "corte-de-siroco",
+    "newId": "corte-de-siroco-2"
+  },
+  {
+    "cardId": "123-123-123.o-ninho-assobia",
+    "oldId": "rasante",
+    "newId": "rasante-2"
+  },
+  {
+    "cardId": "123-123-123.o-prado-escuta",
+    "oldId": "passo-pesado",
+    "newId": "passo-pesado-2"
+  },
+  {
+    "cardId": "123-123-123.ovo-com-pavio",
+    "oldId": "estouro-de-penas",
+    "newId": "estouro-de-penas-2"
+  },
+  {
+    "cardId": "123-123-123.pomar-de-vidro",
+    "oldId": "clarao-de-po",
+    "newId": "clarao-de-po-2"
+  },
+  {
+    "cardId": "123-123-123.quarto-ocupado",
+    "oldId": "mola-solta",
+    "newId": "mola-solta-2"
+  },
+  {
+    "cardId": "123-123-123.recado-do-ossario",
+    "oldId": "ordem-postuma",
+    "newId": "ordem-postuma-2"
+  },
+  {
+    "cardId": "123-123-123.remendo-permanente",
+    "oldId": "degelo-inverso",
+    "newId": "degelo-inverso-2"
+  },
+  {
+    "cardId": "123-123-123.salva-de-honra",
+    "oldId": "luz-da-sentenca",
+    "newId": "luz-da-sentenca-2"
+  },
+  {
+    "cardId": "123-123-123.serenata-na-contramao",
+    "oldId": "lance-final",
+    "newId": "lance-final-2"
+  },
+  {
+    "cardId": "123-123-123.sopro-da-fenda",
+    "oldId": "manto-de-brasas",
+    "newId": "manto-de-brasas-2"
+  },
+  {
+    "cardId": "123-123-123.tranca-apertada",
+    "oldId": "ponto-cruzado",
+    "newId": "ponto-cruzado-2"
+  },
+  {
+    "cardId": "123-123-123.travessia-de-ida",
+    "oldId": "remada-final",
+    "newId": "remada-final-2"
+  },
+  {
+    "cardId": "123-123-123.tributo-de-sangue",
+    "oldId": "laco-caustico",
+    "newId": "laco-caustico-2"
+  },
+  {
+    "cardId": "123-123-123.velas-ao-chao",
+    "oldId": "rede-de-popa",
+    "newId": "rede-de-popa-2"
+  },
+  {
+    "cardId": "123-123-123.vesperas-de-ouro",
+    "oldId": "raio-vespertino",
+    "newId": "raio-vespertino-2"
+  },
+  {
+    "cardId": "t192-defense-mxamiv37.defesa",
+    "oldId": "defesa",
+    "newId": "defesa-2"
+  },
+  {
+    "cardId": "t192-defense-mxamiv37.dois",
+    "oldId": "defesa",
+    "newId": "defesa-2"
+  },
+  {
+    "cardId": "t192-healing.espada-cura-fogo-sem-custo",
+    "oldId": "cura-reativa",
+    "newId": "cura-reativa-2"
+  },
+  {
+    "cardId": "t192-healing.agua-4",
+    "oldId": "pulso",
+    "newId": "pulso-2"
+  },
+  {
+    "cardId": "t192-healing.fogo-4",
+    "oldId": "pulso",
+    "newId": "pulso-3"
+  },
+  {
+    "cardId": "t192-healing.ponei-ativacoes",
+    "oldId": "descanso",
+    "newId": "descanso-2"
+  },
+  {
+    "cardId": "t192-healing.ponei-cura-agua-copia",
+    "oldId": "cura-da-agua",
+    "newId": "cura-da-agua-2"
+  },
+  {
+    "cardId": "t192-healing.ponei-vantagem-agua",
+    "oldId": "onda",
+    "newId": "onda-2"
+  },
+  {
+    "cardId": "teste123.adaga-serrilhada-de-latao",
+    "oldId": "golpe-rapido",
+    "newId": "golpe-rapido-2"
+  }
+]

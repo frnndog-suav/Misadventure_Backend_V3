@@ -15,6 +15,10 @@ import { CollectionNotFoundError } from '@/domain/catalog/application/use-cases/
 import { ContentIdTakenError } from '@/domain/catalog/application/use-cases/_errors/content-id-taken-error'
 import { ContentInvalidError } from '@/domain/catalog/application/use-cases/_errors/content-invalid-error'
 import {
+  resolveCardAbilities,
+  toAbilityLibrary,
+} from '@/domain/catalog/enterprise/ability-references'
+import {
   buildCard,
   citesOtherCards,
   validateCandidate,
@@ -64,7 +68,11 @@ export class CreateCardUseCase {
     const parsed = this.cardInputParser.parse(body)
     if (parsed.isLeft()) return left(new ContentInvalidError(parsed.value))
 
-    const card = buildCard(parsed.value, collectionId)
+    const abilityLibrary = toAbilityLibrary(await contentStore.listAbilities())
+    const card = resolveCardAbilities(
+      buildCard(parsed.value, collectionId),
+      abilityLibrary
+    )
     const others = (await contentStore.listEditorCards(collectionId)).map(
       (entry) => entry.card
     )
@@ -81,7 +89,8 @@ export class CreateCardUseCase {
       card.type === 'item'
         ? (await contentStore.listCollections()).map(({ id }) => id)
         : [],
-      await loadAssetIds(this.assetCatalog)
+      await loadAssetIds(this.assetCatalog),
+      abilityLibrary
     )
     if (issues.length > 0) return left(new ContentInvalidError(issues))
 

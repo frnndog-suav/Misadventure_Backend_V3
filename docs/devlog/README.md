@@ -267,3 +267,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 236 | Coleção 123-123-123 | [Ajustes dos combates](236-colecao-123-123-123.md) | etapa 06 aplicada, execução parcial e chefes pendentes |
 | 237 | Coleção 123-123-123 | [Texto de Amplificar](237-colecao-123-123-123.md) | concluída |
 | 238 | T-204 | [Lista global de habilidades (FEAT-43)](238-T-204-lista-global-habilidades.md) | aguardando revisão |
+| 239 | T-205 | [Cartas por referência e migração (FEAT-43)](239-T-205-cartas-por-referencia.md) | aguardando revisão |

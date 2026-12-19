@@ -12,12 +12,15 @@ import {
   resetCampaign,
   withoutMarkets,
 } from '../../../../../test/parties-e2e'
+import { addLibraryVariants } from '../../../../../test/library-abilities'
 
 // CONTRATO FEAT-42, "só nos e2e do backend": Canalizada, Contínua, uso fora de combate e habilidade da montaria (T-201).
 // REQ-251, REQ-252, REQ-255 (D-202). O ajudante de IA (REQ-256) é coberto no unitário de `ai-turn`.
 
 const wolves = 'fixture.howling-wolves'
 const channelAxe = 'fixture.channel-axe'
+/** A Canalizada é uma variação de cleave na lista global (ids únicos, D-208). */
+const CHANNEL = 'channel-cleave'
 const guardAxe = 'fixture.guard-axe'
 const mendAxe = 'fixture.mend-axe'
 const steed = 'fixture.amplify-steed'
@@ -80,42 +83,52 @@ describe('FEAT-42 — formas, fora de combate e montaria (e2e, T-201)', () => {
       const rune = equipment.find(
         ({ id }: { id: string }) => id === 'fixture.rune-axe'
       )
-      const [cleave] = rune.abilities
-      const variant = (id: string, ability: object) => ({
-        ...rune,
-        id,
-        abilities: [{ ...cleave, ...ability }],
-      })
-      equipment.push(
-        variant(channelAxe, {
+      const cleave = await addLibraryVariants(root, 'cleave', [])
+      const amplify = cleave.amplify as object
+      await addLibraryVariants(root, 'cleave', [
+        {
+          id: CHANNEL,
           form: 'channeled',
           channel: { chargesRequired: 2, releaseForm: 'targeted' },
           usesPerTurn: 2,
-        }),
-        variant(guardAxe, {
+        },
+        {
           id: 'guard',
           form: 'continuous',
           target: 'self',
           power: null,
           duration: { kind: 'forCombatCycles', cycles: 2 },
           amplify: {
-            ...cleave.amplify,
+            ...amplify,
             powerPerUnit: 0,
             effectsPerUnit: [attackBuff],
           },
-        }),
-        variant(mendAxe, {
+        },
+        {
           id: 'mend',
           timing: 'outsideCombat',
           target: 'self',
           power: null,
           effects: [heal(1)],
-          amplify: {
-            ...cleave.amplify,
-            powerPerUnit: 0,
-            effectsPerUnit: [heal(2)],
-          },
-        })
+          amplify: { ...amplify, powerPerUnit: 0, effectsPerUnit: [heal(2)] },
+        },
+      ])
+      await addLibraryVariants(root, 'pony-rest', [
+        {
+          id: 'steed-rest',
+          effects: [heal(1)],
+          amplify: { ...amplify, powerPerUnit: 0, effectsPerUnit: [heal(2)] },
+        },
+      ])
+      const variant = (id: string, abilityId: string) => ({
+        ...rune,
+        id,
+        abilityIds: [abilityId],
+      })
+      equipment.push(
+        variant(channelAxe, CHANNEL),
+        variant(guardAxe, 'guard'),
+        variant(mendAxe, 'mend')
       )
       await writeFile(equipmentPath, JSON.stringify(equipment))
       const mountPath = join(root, 'fixture', 'mount.json')
@@ -123,23 +136,7 @@ describe('FEAT-42 — formas, fora de combate e montaria (e2e, T-201)', () => {
       const pony = mounts.find(
         ({ id }: { id: string }) => id === 'fixture.war-pony'
       )
-      const [rest] = pony.abilities
-      mounts.push({
-        ...pony,
-        id: steed,
-        abilities: [
-          {
-            ...rest,
-            id: 'steed-rest',
-            effects: [heal(1)],
-            amplify: {
-              ...cleave.amplify,
-              powerPerUnit: 0,
-              effectsPerUnit: [heal(2)],
-            },
-          },
-        ],
-      })
+      mounts.push({ ...pony, id: steed, abilityIds: ['steed-rest'] })
       await writeFile(mountPath, JSON.stringify(mounts))
     })
   })
@@ -226,7 +223,9 @@ describe('FEAT-42 — formas, fora de combate e montaria (e2e, T-201)', () => {
     turnId: party.combat.turn.id,
     abilityId,
     equipmentSlot: 'weapon',
-    ...(abilityId === 'cleave' ? { targetId: party.combat.enemies[0].id } : {}),
+    ...(abilityId === 'cleave' || abilityId === CHANNEL
+      ? { targetId: party.combat.enemies[0].id }
+      : {}),
     ...extra,
   })
   type TPlayerBody = {
@@ -248,19 +247,23 @@ describe('FEAT-42 — formas, fora de combate e montaria (e2e, T-201)', () => {
     it('REQ-255: 1º uso → amplify null; units 1 → 409 notAmplifiable e nada cobrado', async () => {
       const { id, party } = await combat(channelAxe)
       expect(party.combat.abilities[0]).toMatchObject({
-        abilityId: 'cleave',
+        abilityId: CHANNEL,
         amplify: null,
       })
       const before = (await get(id).expect(200)).body
 
       const response = await act(
         id,
-        use(party, {
-          amplify: {
-            units: 1,
-            payment: { handCards: strengthCopies(party).slice(0, 1) },
+        use(
+          party,
+          {
+            amplify: {
+              units: 1,
+              payment: { handCards: strengthCopies(party).slice(0, 1) },
+            },
           },
-        })
+          CHANNEL
+        )
       ).expect(409)
 
       expect(response.body).toEqual(reason('notAmplifiable'))
@@ -269,20 +272,26 @@ describe('FEAT-42 — formas, fora de combate e montaria (e2e, T-201)', () => {
 
     it('REQ-255: 2º uso (completa as cargas) → opção com payableUnits e units 2 aceito com amplifiedUnits 2', async () => {
       const first = await combat(channelAxe)
-      const charged = await act(first.id, use(first.party)).expect(200)
+      const charged = await act(first.id, use(first.party, {}, CHANNEL)).expect(
+        200
+      )
       expect(charged.body.combat.abilities[0]).toMatchObject({
-        abilityId: 'cleave',
+        abilityId: CHANNEL,
         amplify: { maxUnits: 3, payableUnits: 2 },
       })
 
       const response = await act(
         first.id,
-        use(charged.body, {
-          amplify: {
-            units: 2,
-            payment: { handCards: strengthCopies(charged.body) },
+        use(
+          charged.body,
+          {
+            amplify: {
+              units: 2,
+              payment: { handCards: strengthCopies(charged.body) },
+            },
           },
-        })
+          CHANNEL
+        )
       ).expect(200)
 
       expect(response.body.members[0].player.vigor).toBe(6)

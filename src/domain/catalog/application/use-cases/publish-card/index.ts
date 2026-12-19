@@ -1,3 +1,7 @@
+import {
+  abilityPublicationIssues,
+  toAbilityLibrary,
+} from '@/domain/catalog/enterprise/ability-references'
 import { type Either, left, right } from '@/core/error/either'
 import { AssetCatalog } from '@/domain/catalog/application/repositories/asset-catalog'
 import { ContentStore } from '@/domain/catalog/application/repositories/content-store'
@@ -54,6 +58,9 @@ export class PublishCardUseCase {
       .filter((other) => other.id !== card.id)
 
     const allCards = await loadAllCards(this.contentStore)
+    const abilityLibrary = toAbilityLibrary(
+      await this.contentStore.listAbilities()
+    )
     const issues = [
       ...validateCandidate(
         collection,
@@ -65,8 +72,10 @@ export class PublishCardUseCase {
         card.type === 'item'
           ? (await this.contentStore.listCollections()).map(({ id }) => id)
           : [],
-        await loadAssetIds(this.assetCatalog)
+        await loadAssetIds(this.assetCatalog),
+        abilityLibrary
       ),
+      ...abilityPublicationIssues(card, abilityLibrary),
       ...commercialCollectionPublicationIssues(card, allCards),
       ...rewardDeckPublicationIssues(card, statusById(allCards)),
       ...questPublicationIssues(card, allCards),

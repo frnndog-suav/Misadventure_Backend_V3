@@ -27,6 +27,7 @@ describe('GET /lab/content/collections/:collectionId/cards — mesa (e2e)', () =
     delete rest.collectionId
     delete rest.imageUrl // só na resposta (CONTRATO FEAT-35)
     delete rest.thumbnailUrl
+    delete (rest as Record<string, unknown>).abilities
     return rest
   }
 
@@ -49,7 +50,13 @@ describe('GET /lab/content/collections/:collectionId/cards — mesa (e2e)', () =
       .expect(201)
     const sword = await inputOf('fixture.blade-of-dusk')
     const wolves = await inputOf('fixture.howling-wolves')
-    const enemies = wolves.enemies as Record<string, unknown>[]
+    const enemies = (wolves.enemies as Record<string, unknown>[]).map(
+      (enemy) => {
+        const { abilities, ...input } = enemy
+        void abilities
+        return input
+      }
+    )
     const bodies = [
       { ...FORCA_INPUT, slug: 'forca' },
       {

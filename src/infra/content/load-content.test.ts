@@ -21,12 +21,44 @@ import {
 
 import { formatContentReport, loadContent } from './load-content'
 
-/** Carta no formato do arquivo: sem `type` e `collectionId` (D-21). */
+const idsOf = (abilities: readonly { id?: string }[]): string[] =>
+  abilities.flatMap(({ id }) => (id === undefined ? [] : [id]))
+
+/** A carta como o carregador a devolve: com `abilityIds` ao lado das habilidades resolvidas (FEAT-43). */
+function loaded<T extends TCard>(card: T): T {
+  if (card.type === 'equipment' || card.type === 'mount') {
+    return { ...card, abilityIds: idsOf(card.abilities) }
+  }
+  if (card.type === 'combatEvent') {
+    return {
+      ...card,
+      enemies: card.enemies.map((enemy) => ({
+        ...enemy,
+        abilityIds: idsOf(enemy.abilities),
+      })),
+    }
+  }
+  return card
+}
+
+/** Carta no formato do arquivo: sem `type`, `collectionId` (D-21) e habilidades (só `abilityIds`, FEAT-43). */
 function fileCard(card: TCard): Record<string, unknown> {
-  const rest: Record<string, unknown> = { ...card }
-  delete rest.type
-  delete rest.collectionId
-  return rest
+  const withIds: Record<string, unknown> = { ...loaded(card) }
+  delete withIds.type
+  delete withIds.collectionId
+  if (card.type === 'equipment' || card.type === 'mount') {
+    delete withIds.abilities
+  }
+  if (card.type === 'combatEvent') {
+    withIds.enemies = (withIds.enemies as Record<string, unknown>[]).map(
+      (enemy) => {
+        const { abilities, ...rest } = enemy
+        void abilities
+        return rest
+      }
+    )
+  }
+  return withIds
 }
 
 /** REQ-240: a zona como era gravada antes do campo. */
@@ -103,7 +135,9 @@ describe('loadContent', () => {
       if (status === 'draft') {
         expect(result).toMatchObject({
           ok: true,
-          content: { cards: expect.arrayContaining([{ card, status }]) },
+          content: {
+            cards: expect.arrayContaining([{ card: loaded(card), status }]),
+          },
         })
       } else {
         expect(result).toMatchObject({
@@ -131,10 +165,10 @@ describe('loadContent', () => {
         cards: [
           { ...makeZoneCard(), questDeck: [] },
           makeAttributeCard(),
-          makeEquipmentCard(),
+          loaded(makeEquipmentCard()),
           makeItemCard({ completionItem: false }),
           makeRandomEventCard(),
-          makeCombatEventCard(),
+          loaded(makeCombatEventCard()),
         ].map((card) => ({ status: 'published', card })),
         classes: [],
       },
@@ -257,6 +291,11 @@ describe('loadContent', () => {
     await cp('test/fixtures/content/fixture', join(root, 'fixture'), {
       recursive: true,
     })
+    // Os equipamentos da fixture citam a lista global (FEAT-43).
+    await cp(
+      'test/fixtures/content/abilities.json',
+      join(root, 'abilities.json')
+    )
     const result = await loadContent(root)
 
     expect(result.ok).toBe(true)
@@ -420,7 +459,7 @@ describe('loadContent', () => {
 
     it('caminho de campo aninhado e carta sem id (usa o índice)', async () => {
       const wolves = makeCombatEventCard()
-      const enemy = wolves.enemies[0]
+      const [enemy] = fileCard(wolves).enemies as Record<string, unknown>[]
       await write('fixture/collection.json', { name: 'Coleção de Teste' })
       await write('fixture/combatEvent.json', [
         {

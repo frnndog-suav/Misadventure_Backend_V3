@@ -8,46 +8,7 @@
     "mountTypes": ["beast"],
     "creature": "P?nei",
     "effects": [],
-    "abilities": [
-      {
-        "name": "Descanso do P?nei",
-        "text": "Você recupera 2 PV.",
-        "id": "descanso",
-        "form": "targeted",
-        "element": null,
-        "cost": [],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você recupera 2 PV.",
-            "trigger": null,
-            "cost": [
-              {
-                "kind": "spendVigor",
-                "amount": 3
-              }
-            ],
-            "activation": [
-              {
-                "kind": "heal",
-                "amount": 2
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": null
-          }
-        ],
-        "cooldown": 0,
-        "timing": "outsideCombat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": null,
-        "channel": null
-      }
-    ]
+    "abilityIds": ["descanso"]
   },
   {
     "id": "t192-healing.ponei-ativacoes",
@@ -58,93 +19,7 @@
     "mountTypes": ["beast"],
     "creature": "P?nei",
     "effects": [],
-    "abilities": [
-      {
-        "name": "Descanso do P?nei",
-        "text": "Você recupera 3 PV e ganha 2 moedas de ouro. Você conserta seus equipamentos em uso.",
-        "id": "descanso",
-        "form": "targeted",
-        "element": null,
-        "cost": [],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você recupera 3 PV e ganha 2 moedas de ouro.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "heal",
-                "amount": 3
-              },
-              {
-                "kind": "gainGold",
-                "amount": 2
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": null
-          },
-          {
-            "text": "Você conserta seus equipamentos em uso.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "repairEquipment",
-                "target": "self"
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": null
-          }
-        ],
-        "cooldown": 0,
-        "timing": "outsideCombat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": null,
-        "channel": null
-      },
-      {
-        "name": "Investida",
-        "text": "O oponente alvo sofre 2 de dano de efeito.",
-        "id": "investida",
-        "form": "targeted",
-        "element": "fire",
-        "cost": [],
-        "power": null,
-        "effects": [
-          {
-            "text": "O oponente alvo sofre 2 de dano de efeito.",
-            "trigger": null,
-            "cost": [],
-            "activation": [
-              {
-                "kind": "effectDamage",
-                "amount": 2
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": null
-          }
-        ],
-        "cooldown": 0,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "opponent",
-        "duration": null,
-        "channel": null
-      }
-    ]
+    "abilityIds": ["descanso-2", "investida"]
   },
   {
     "id": "t192-healing.ponei-cura-agua",
@@ -155,44 +30,7 @@
     "mountTypes": ["beast"],
     "creature": "Pônei",
     "effects": [],
-    "abilities": [
-      {
-        "name": "Cura da Água",
-        "text": "Ao sofrer dano de Água, você recupera 2 PV.",
-        "id": "cura-da-agua",
-        "form": "passive",
-        "element": null,
-        "cost": [],
-        "power": null,
-        "effects": [
-          {
-            "text": "Ao sofrer dano de Água, você recupera 2 PV.",
-            "trigger": {
-              "kind": "onElementDamageTaken",
-              "element": "water"
-            },
-            "cost": [],
-            "activation": [
-              {
-                "kind": "heal",
-                "amount": 2
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": null
-          }
-        ],
-        "cooldown": 0,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": null,
-        "channel": null
-      }
-    ]
+    "abilityIds": ["cura-da-agua"]
   },
   {
     "id": "t192-healing.ponei-cura-agua-botao-2pv",
@@ -203,44 +41,7 @@
     "mountTypes": ["beast"],
     "creature": "Pônei",
     "effects": [],
-    "abilities": [
-      {
-        "name": "Cura da Água",
-        "text": "Ao sofrer dano de Água, você recupera 2 PV.",
-        "id": "cura-da-agua",
-        "form": "passive",
-        "element": null,
-        "cost": [],
-        "power": null,
-        "effects": [
-          {
-            "text": "Ao sofrer dano de Água, você recupera 2 PV.",
-            "trigger": {
-              "kind": "onElementDamageTaken",
-              "element": "water"
-            },
-            "cost": [],
-            "activation": [
-              {
-                "kind": "heal",
-                "amount": 2
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": null
-          }
-        ],
-        "cooldown": 0,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": null,
-        "channel": null
-      }
-    ]
+    "abilityIds": ["cura-da-agua"]
   },
   {
     "id": "t192-healing.ponei-cura-agua-copia",
@@ -251,62 +52,7 @@
     "mountTypes": ["beast"],
     "creature": "Pônei",
     "effects": [],
-    "abilities": [
-      {
-        "name": "Cura da Água",
-        "text": "Ao sofrer dano de Água, você recupera 2 PV. Você também recupera mais 4 PV.",
-        "id": "cura-da-agua",
-        "form": "passive",
-        "element": null,
-        "cost": [],
-        "power": null,
-        "effects": [
-          {
-            "text": "Ao sofrer dano de Água, você recupera 2 PV.",
-            "trigger": {
-              "kind": "onElementDamageTaken",
-              "element": "water"
-            },
-            "cost": [],
-            "activation": [
-              {
-                "kind": "heal",
-                "amount": 2
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": null
-          },
-          {
-            "text": "Ao sofrer dano de Água, você recupera 4 PV.",
-            "trigger": {
-              "kind": "onElementDamageTaken",
-              "element": "water"
-            },
-            "cost": [],
-            "activation": [
-              {
-                "kind": "heal",
-                "amount": 4
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": null
-          }
-        ],
-        "cooldown": 0,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": null,
-        "channel": null
-      }
-    ],
+    "abilityIds": ["cura-da-agua-2"],
     "status": "draft"
   },
   {
@@ -318,63 +64,6 @@
     "mountTypes": ["beast"],
     "creature": "P?nei",
     "effects": [],
-    "abilities": [
-      {
-        "name": "Onda",
-        "text": "Todos os oponentes recebem metade do dano do ataque de Água (Ataque + Poder 16). Cada oponente atingido com vantagem elemental sofre 4 de dano de efeito.",
-        "id": "onda",
-        "form": "area",
-        "element": "water",
-        "cost": [],
-        "power": 16,
-        "effects": [
-          {
-            "text": "Ao entrar nesta zona, você ganha 1 moeda de ouro e cada oponente atingido sofre 2 de dano de efeito.",
-            "trigger": {
-              "kind": "onEnterThisZone"
-            },
-            "cost": [],
-            "activation": [
-              {
-                "kind": "effectDamage",
-                "amount": 2
-              },
-              {
-                "kind": "gainGold",
-                "amount": 1
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": null
-          },
-          {
-            "text": "Cada oponente atingido com vantagem elemental sofre 4 de dano de efeito.",
-            "trigger": {
-              "kind": "onElementalAdvantageHit"
-            },
-            "cost": [],
-            "activation": [
-              {
-                "kind": "effectDamage",
-                "amount": 4
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": null
-          }
-        ],
-        "cooldown": 0,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "allOpponents",
-        "duration": null,
-        "channel": null
-      }
-    ]
+    "abilityIds": ["onda-2"]
   }
 ]

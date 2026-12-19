@@ -33,7 +33,9 @@ describe('GET /lab/content/abilities (e2e)', () => {
     expect(response.body).toMatchObject({ page: 1, pageSize: 25 })
     expect(ids(response.body)).toEqual([
       'fixture.flame-cut',
+      'pony-rest',
       'fixture.shatter',
+      'cleave',
       'fixture.sword-only',
     ])
     expect(response.body.items[0]).toEqual({
@@ -78,8 +80,17 @@ describe('GET /lab/content/abilities (e2e)', () => {
     const sword = await list('?fitHolder=player&fitSlot=weapon&fitTag=Espada')
     const torso = await list('?fitHolder=player&fitSlot=torso')
 
-    expect(ids(sword.body)).toEqual(['fixture.flame-cut', 'fixture.sword-only'])
-    expect(ids(torso.body)).toEqual(['fixture.flame-cut'])
+    expect(ids(sword.body)).toEqual([
+      'fixture.flame-cut',
+      'pony-rest',
+      'cleave',
+      'fixture.sword-only',
+    ])
+    expect(ids(torso.body)).toEqual([
+      'fixture.flame-cut',
+      'pony-rest',
+      'cleave',
+    ])
   })
 
   it('REQ-260: fitTag repetido e filtro desconhecido', async () => {
@@ -88,6 +99,8 @@ describe('GET /lab/content/abilities (e2e)', () => {
 
     expect(ids(repeated.body)).toEqual([
       'fixture.flame-cut',
+      'pony-rest',
+      'cleave',
       'fixture.sword-only',
     ])
     expect(unknown.status).toBe(400)

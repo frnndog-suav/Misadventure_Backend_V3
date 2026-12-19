@@ -144,7 +144,7 @@ async function writeT60Content(root) {
       ...enemy,
       count: 1,
       health: 1,
-      abilities: [],
+      abilityIds: [],
       modifiers: {
         ...enemy.modifiers,
         attack: 20,

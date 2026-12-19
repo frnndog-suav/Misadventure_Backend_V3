@@ -19,6 +19,26 @@ afterEach(async () => {
   await rm(root, { recursive: true, force: true })
 })
 
+/** As cartas da fixture citam a lista (FEAT-43): para esvaziá-la, tira-se o uso antes. */
+async function clearAbilityUsers(): Promise<void> {
+  const clear = (node: unknown): unknown =>
+    Array.isArray(node)
+      ? node.map(clear)
+      : typeof node === 'object' && node !== null
+        ? Object.fromEntries(
+            Object.entries(node).map(([key, value]) => [
+              key,
+              key === 'abilityIds' ? [] : clear(value),
+            ])
+          )
+        : node
+  for (const file of ['equipment', 'mount', 'combatEvent']) {
+    const path = join(root, 'fixture', `${file}.json`)
+    const json: unknown = JSON.parse(await readFile(path, 'utf8'))
+    await writeFile(path, JSON.stringify(clear(json)))
+  }
+}
+
 async function open(fs = nodeContentFs): Promise<FileContentStore> {
   const result = await loadContent(root)
   if (!result.ok) throw new Error(formatContentReport(result.problems))
@@ -31,7 +51,13 @@ describe('abilities.json (D-207)', () => {
 
     expect(
       (await store.listAbilities()).map(({ ability }) => ability.id)
-    ).toEqual(['fixture.flame-cut', 'fixture.shatter', 'fixture.sword-only'])
+    ).toEqual([
+      'cleave',
+      'fixture.flame-cut',
+      'fixture.shatter',
+      'fixture.sword-only',
+      'pony-rest',
+    ])
     expect((await store.findAbility('fixture.shatter'))?.ability.holder).toBe(
       'enemy'
     )
@@ -40,6 +66,7 @@ describe('abilities.json (D-207)', () => {
 
   it('REQ-259: sem o arquivo, a lista é vazia', async () => {
     await rm(join(root, 'abilities.json'))
+    await clearAbilityUsers()
 
     expect(await (await open()).listAbilities()).toEqual([])
   })
@@ -56,16 +83,19 @@ describe('abilities.json (D-207)', () => {
       ({ ability }) => ability.id
     )
     expect(ids).toEqual([
+      'cleave',
       'fixture.a-new',
       'fixture.flame-cut',
       'fixture.shatter',
       'fixture.sword-only',
+      'pony-rest',
     ])
     expect(
       (await reopened.findAbility('fixture.flame-cut'))?.ability.power
     ).toBe(99)
 
     for (const id of ids) await reopened.deleteAbility(id)
+    await clearAbilityUsers()
     expect(
       await stat(join(root, 'abilities.json')).catch(() => null)
     ).toBeNull()
@@ -83,9 +113,11 @@ describe('abilities.json (D-207)', () => {
       ({ ability }) => ability.id
     )
     expect(ids).toEqual([
+      'cleave',
       'fixture.flame-cut',
       'fixture.renamed',
       'fixture.sword-only',
+      'pony-rest',
     ])
   })
 
@@ -121,7 +153,11 @@ describe('abilities.json (D-207)', () => {
     const unknown = await loadContent(root)
 
     delete entries[0].ability.extra
-    entries[1].ability.classRestriction = ['mage']
+    const shatter = entries.find(
+      ({ ability }) => ability.id === 'fixture.shatter'
+    )
+    if (!shatter) throw new Error('fixture sem fixture.shatter')
+    shatter.ability.classRestriction = ['mage']
     await writeFile(join(root, 'abilities.json'), JSON.stringify(entries))
     const rule = await loadContent(root)
 

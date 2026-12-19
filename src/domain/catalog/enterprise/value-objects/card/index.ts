@@ -328,7 +328,14 @@ export type TBlacksmithEnchantment = Readonly<{
     | Readonly<{
         kind: 'effect'
         effects: readonly TEffect[]
-        abilities: readonly TAbility[]
+        /** Só nas cópias aplicadas antes da FEAT-43 (D-209 a); o conteúdo novo não as escreve. */
+        abilities?: readonly TAbility[]
+      }>
+    /** REQ-261, FEAT-43: só o id da lista global; `ability` é a leitura resolvida. */
+    | Readonly<{
+        kind: 'ability'
+        abilityId: string
+        ability?: TExecutableAbility
       }>
   )
 
@@ -394,6 +401,8 @@ export type TEquipmentCard = Readonly<{
   classRestriction: readonly TPlayerClass[]
   blocksShield: boolean
   abilities: readonly TAbility[]
+  /** REQ-261: ordem impressa; ausente = ids de `abilities` (D-213). A leitura do conteúdo sempre o preenche. */
+  abilityIds?: readonly string[]
   effects: readonly TEffect[]
   /** REQ-145: 1 conjunto de `materials` por tentativa (README 25.2). */
   refinement: Readonly<{
@@ -501,6 +510,8 @@ export type TEnemy = Readonly<{
   modifiers: Readonly<Record<TModifier, number>>
   vigor: number | null
   abilities: readonly TAbility[]
+  /** REQ-261 (D-213). */
+  abilityIds?: readonly string[]
   behavior: TEnemyBehavior
   combatRules?: Readonly<{
     abilityUsesPerTurn?: number
@@ -612,6 +623,8 @@ export type TMountCard = Readonly<{
   creature: string
   effects: readonly TEffect[]
   abilities: readonly TAbility[]
+  /** REQ-261 (D-213). */
+  abilityIds?: readonly string[]
 }>
 
 /** REQ-208: id de um asset (D-168). Ausente em conteúdo legado = sem arte. */

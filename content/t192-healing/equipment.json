@@ -11,71 +11,7 @@
     "peakRequirement": null,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Cura reativa",
-        "text": "Ao sofrer dano de Terra, você recupera 2 PV e ganha 1 moeda de ouro. Ao sofrer dano de Fogo, você paga 1 moeda de ouro e recupera 1 PV.",
-        "id": "cura-reativa",
-        "form": "passive",
-        "element": null,
-        "cost": [],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você recupera 2 de vida e ganha 1 moeda de ouro.",
-            "trigger": {
-              "kind": "onElementDamageTaken",
-              "element": "earth"
-            },
-            "cost": [],
-            "activation": [
-              {
-                "kind": "heal",
-                "amount": 2
-              },
-              {
-                "kind": "gainGold",
-                "amount": 1
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": null
-          },
-          {
-            "text": "Você recupera 1 de vida.",
-            "trigger": {
-              "kind": "onElementDamageTaken",
-              "element": "fire"
-            },
-            "cost": [
-              {
-                "kind": "payGold",
-                "amount": 1
-              }
-            ],
-            "activation": [
-              {
-                "kind": "heal",
-                "amount": 1
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": null
-          }
-        ],
-        "cooldown": 0,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": null,
-        "channel": null
-      }
-    ],
+    "abilityIds": ["cura-reativa"],
     "effects": [],
     "refinement": null,
     "enchantment": null,
@@ -94,66 +30,7 @@
     "peakRequirement": null,
     "classRestriction": [],
     "blocksShield": false,
-    "abilities": [
-      {
-        "name": "Cura reativa",
-        "text": "Ao sofrer dano de Terra, você recupera 2 PV e ganha 1 moeda de ouro. Ao sofrer dano de Fogo, você recupera 1 PV.",
-        "id": "cura-reativa",
-        "form": "passive",
-        "element": null,
-        "cost": [],
-        "power": null,
-        "effects": [
-          {
-            "text": "Você recupera 2 de vida e ganha 1 moeda de ouro.",
-            "trigger": {
-              "kind": "onElementDamageTaken",
-              "element": "earth"
-            },
-            "cost": [],
-            "activation": [
-              {
-                "kind": "heal",
-                "amount": 2
-              },
-              {
-                "kind": "gainGold",
-                "amount": 1
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": null
-          },
-          {
-            "text": "Você recupera 1 de vida.",
-            "trigger": {
-              "kind": "onElementDamageTaken",
-              "element": "fire"
-            },
-            "cost": [],
-            "activation": [
-              {
-                "kind": "heal",
-                "amount": 1
-              }
-            ],
-            "duration": {
-              "kind": "immediate"
-            },
-            "mark": null
-          }
-        ],
-        "cooldown": 0,
-        "timing": "combat",
-        "classRestriction": [],
-        "usesPerTurn": 1,
-        "target": "self",
-        "duration": null,
-        "channel": null
-      }
-    ],
+    "abilityIds": ["cura-reativa-2"],
     "effects": [],
     "refinement": null,
     "enchantment": null,

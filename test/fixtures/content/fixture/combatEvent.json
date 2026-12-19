@@ -23,12 +23,16 @@
           "reflection": 0
         },
         "vigor": null,
-        "abilities": [],
+        "abilityIds": [],
         "behavior": "aggressive"
       }
     ],
-    "goodOutcome": { "text": "Os lobos fogem e deixam peles para trás." },
-    "badOutcome": { "text": "A matilha fere o grupo antes de recuar." },
+    "goodOutcome": {
+      "text": "Os lobos fogem e deixam peles para trás."
+    },
+    "badOutcome": {
+      "text": "A matilha fere o grupo antes de recuar."
+    },
     "noEscape": false
   }
 ]

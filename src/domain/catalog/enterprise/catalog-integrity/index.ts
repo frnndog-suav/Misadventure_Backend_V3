@@ -267,15 +267,6 @@ export function checkCatalogIntegrity({
         checkZone(card, report)
         checkMarket(card, cardsById, report)
         checkBlacksmith(card, cardsById, report)
-        card.blacksmith?.enchantments.forEach((enchantment, index) => {
-          if (enchantment.kind === 'effect') {
-            checkAbilities(
-              enchantment.abilities,
-              `blacksmith.enchantments.${index}.abilities`,
-              report
-            )
-          }
-        })
         checkQuestDeck(card, cardsById, report)
         checkEffects(card, report)
         break

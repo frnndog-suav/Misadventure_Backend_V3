@@ -60,52 +60,7 @@
               "reflection": 2
             },
             "vigor": 24,
-            "abilities": [
-              {
-                "effects": [],
-                "timing": "combat",
-                "classRestriction": [],
-                "usesPerTurn": 1,
-                "duration": null,
-                "channel": null,
-                "name": "Régua de Agrimensor",
-                "text": "O oponente alvo recebe um ataque (Ataque + Poder 6).",
-                "id": "regua-de-agrimensor",
-                "form": "targeted",
-                "element": "earth",
-                "cost": [
-                  {
-                    "kind": "spendVigor",
-                    "amount": 3
-                  }
-                ],
-                "power": 6,
-                "cooldown": 1,
-                "target": "opponent"
-              },
-              {
-                "effects": [],
-                "timing": "combat",
-                "classRestriction": [],
-                "usesPerTurn": 1,
-                "duration": null,
-                "channel": null,
-                "name": "Fornalha de Decretos",
-                "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 10).",
-                "id": "fornalha-de-decretos",
-                "form": "area",
-                "element": "fire",
-                "cost": [
-                  {
-                    "kind": "spendVigor",
-                    "amount": 5
-                  }
-                ],
-                "power": 10,
-                "cooldown": 2,
-                "target": "allOpponents"
-              }
-            ],
+            "abilityIds": ["regua-de-agrimensor", "fornalha-de-decretos"],
             "behavior": "aggressive"
           }
         ],

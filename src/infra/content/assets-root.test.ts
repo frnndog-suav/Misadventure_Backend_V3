@@ -18,6 +18,11 @@ describe('loadContent com assets na raiz (REQ-206, D-168)', () => {
     await cp('test/fixtures/content/fixture', join(root, 'fixture'), {
       recursive: true,
     })
+    // Os equipamentos da fixture citam a lista global (FEAT-43).
+    await cp(
+      'test/fixtures/content/abilities.json',
+      join(root, 'abilities.json')
+    )
     await mkdir(join(root, 'assets'))
     await writeFile(join(root, 'assets', 'abc.png'), 'x')
     await writeFile(join(root, 'assets.json'), '[]')

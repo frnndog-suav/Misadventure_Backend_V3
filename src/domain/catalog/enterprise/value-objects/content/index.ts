@@ -105,6 +105,11 @@ export type TContentIssueReason =
   | 'invalidAssetOrigin'
   | 'enemyAbilityRestricted'
   | 'unknownSpecialization'
+  // REQ-261
+  | 'abilityNotFound'
+  | 'abilityHolderMismatch'
+  | 'abilityRestricted'
+  | 'abilityNotPublished'
 
 /**
  * Problema de conteúdo. `path` com pontos e índices (`enemies.0.health`);

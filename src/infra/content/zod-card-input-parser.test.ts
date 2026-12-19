@@ -67,26 +67,51 @@ describe('ZodCardInputParser (D-46)', () => {
     })
   })
 
-  it('REQ-117: preserva habilidade e desfechos legados para edição', () => {
-    const input = toCardInput(
-      makeCombatEventCard({
-        enemies: [makeEnemy({ abilities: [legacyAbility] })],
-      })
+  it('REQ-261: o inimigo guarda só os ids; habilidade escrita dentro do bloco é campo desconhecido', () => {
+    const input = toCardInput(makeCombatEventCard())
+    const [enemy] = input.enemies as Record<string, unknown>[]
+    const result = parser.parse({
+      ...input,
+      enemies: [{ ...enemy, abilities: [ability] }],
+    })
+
+    expect(result.isLeft()).toBe(true)
+    expect(result.value).toEqual(
+      expect.arrayContaining([
+        { path: 'enemies.0.abilities', reason: 'unknownField' },
+      ])
     )
-    const result = parser.parse(input)
-    expect(result.isRight()).toBe(true)
-    expect(result.value).toEqual(input)
   })
 
-  it('REQ-117/D-109: lê combate executável preservando cópias e regras do bloco', () => {
+  it('REQ-261: sem abilityIds o inimigo é recusado', () => {
+    const input = toCardInput(makeCombatEventCard())
+    const [enemy] = input.enemies as Record<string, unknown>[]
+    const { abilityIds: _ids, ...withoutIds } = enemy
+    void _ids
+
+    const result = parser.parse({ ...input, enemies: [withoutIds] })
+
+    expect(result.isLeft()).toBe(true)
+    expect(result.value).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          path: 'enemies.0.abilityIds',
+          reason: 'invalidFormat',
+        }),
+      ])
+    )
+  })
+
+  it('REQ-117/D-109/REQ-261: lê combate executável preservando cópias, abilityIds e regras do bloco', () => {
     const card = makeCombatEventCard()
     const input = {
       ...toCardInput(card),
       escapeThreshold: 0,
       enemies: [
         {
-          ...makeEnemy({ count: 2 }),
-          abilities: [ability],
+          ...(toCardInput(card).enemies as Record<string, unknown>[])[0],
+          count: 2,
+          abilityIds: [ability.id],
           combatRules: {
             abilityUsesPerTurn: 1,
             abilityPriority: ['highestPower'],
@@ -99,41 +124,7 @@ describe('ZodCardInputParser (D-46)', () => {
     }
     const result = parser.parse(input)
     expect(result.isRight()).toBe(true)
-    // REQ-250, REQ-263: a leitura sempre devolve `amplify` (ausente = null) e
-    // `specializationRestriction` (ausente = []).
-    expect(result.value).toEqual({
-      ...input,
-      enemies: [
-        {
-          ...input.enemies[0],
-          abilities: [
-            { ...ability, amplify: null, specializationRestriction: [] },
-          ],
-        },
-      ],
-    })
-  })
-
-  it('REQ-117/D-109: aponta o campo obrigatório ausente na habilidade com id', () => {
-    const input = {
-      ...toCardInput(makeCombatEventCard()),
-      enemies: [
-        {
-          ...makeEnemy(),
-          abilities: [{ ...ability, cost: undefined }],
-        },
-      ],
-    }
-    const result = parser.parse(input)
-    expect(result.isLeft()).toBe(true)
-    expect(result.value).toEqual(
-      expect.arrayContaining([
-        expect.objectContaining({
-          path: 'enemies.0.abilities.0.cost',
-          reason: 'invalidFormat',
-        }),
-      ])
-    )
+    expect(result.value).toEqual(input)
   })
 
   it('REQ-43: corpo no formato → CardInput', () => {

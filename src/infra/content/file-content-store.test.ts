@@ -27,6 +27,8 @@ beforeEach(async () => {
   await cp('test/fixtures/content/fixture', join(root, 'fixture'), {
     recursive: true,
   })
+  // Os equipamentos da fixture citam a lista global (FEAT-43).
+  await cp('test/fixtures/content/abilities.json', join(root, 'abilities.json'))
 })
 
 afterEach(async () => {
@@ -401,7 +403,7 @@ describe('FileContentStore', () => {
     const reopened = await reopen()
     expect(await reopened.listEditorCards('fixture')).toEqual(cards)
     // Nenhuma pasta temporária da troca fica para trás.
-    expect(await readdir(root)).toEqual(['fixture'])
+    expect(await readdir(root)).toEqual(['abilities.json', 'fixture'])
   })
 
   it('REQ-49: import sem replace cria a coleção nova', async () => {
@@ -477,7 +479,7 @@ describe('FileContentStore', () => {
     expect((await store.findCollection('fixture'))?.name).toBe(
       'Coleção de Teste'
     )
-    expect(await readdir(root)).toEqual(['fixture'])
+    expect(await readdir(root)).toEqual(['abilities.json', 'fixture'])
     expect(await exists('fixture/zone.json')).toBe(true)
   })
 
