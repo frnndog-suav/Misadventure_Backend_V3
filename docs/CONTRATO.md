@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.108 · **Data:** 2026-12-19
+> **Versão do contrato:** 1.109 · **Data:** 2026-12-19
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -5226,7 +5226,7 @@ Conteúdo de teste novo na `fixture`: `A` = `fixture.rune-axe` (arma, +3 Ataque,
 
 Só nos e2e do backend: `donateLife` e `payGold` por unidade; Área com Poder amplificado (metade por alvo); Canalizada e Contínua; habilidade da montaria; uso fora de combate; ajudante de IA com `units: 0`.
 
-### FEAT-43 — Lista global de habilidades, slot de habilidade e especializações nas restrições — `proposto (BE)`
+### FEAT-43 — Lista global de habilidades, slot de habilidade e especializações nas restrições — `acordado`
 
 Regras: README 17 (lista global), 17.3 (restrição de equipamento e especializações), 17.5, 25.3 (slot de habilidade), 5.1; Apêndice B AD1 a AD4 (B.29, 2026-12-19). Estende a FEAT-04, a FEAT-13, a FEAT-15 (especializações), a FEAT-17 (ferreiro), a FEAT-31/36/37 (editor) e a FEAT-42 sem mudar o que o jogador recebe nas telas da partida, a não ser os campos novos abaixo.
 
@@ -5627,3 +5627,4 @@ Decisão do autor de 2026-12-16 (README B.26, AA1 e AA2).
 | 1.106 | 2026-12-17 | FE | FEAT-42 validada na T-275 contra a API 1.105, sem mudança de formato (devlog 397). |
 | 1.107 | 2026-12-19 | FE | FEAT-43 `proposto (FE)` (README B.29, SPEC-FRONTEND v2.83): lista global de habilidades (`/lab/content/abilities`, paginada, filtros e `fit*`), `holder`, `equipmentRestriction`, `specializationRestriction` em equipamento e habilidade, `EnchantmentKind` `ability`, entrada do editor por `abilityIds`, exportação com `abilities`, migração dos dados existentes com relatório; glossário §2.23; código `ABILITY_NOT_FOUND`. |
 | 1.108 | 2026-12-19 | BE | FEAT-43 `proposto (BE)`: migração em todas as coleções (a `base` não tem habilidades; cenário passa a `123-123-123`); `abilityIds` também em montarias, inimigos de etapa de missão e chefe final; ids renomeados trocados na leitura de saves antigos; legados não convertidos (nenhum encontrado); encantamento `ability` aplicado guarda só o id; `replace=true` recusa o que invalida cartas de fora do arquivo. |
+| 1.109 | 2026-12-19 | FE | FEAT-43 `acordado`: os seis ajustes da v1.108 aceitos sem mudança. |
