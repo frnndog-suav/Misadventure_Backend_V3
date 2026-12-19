@@ -1,6 +1,6 @@
 # Misadventures
 
-> **Revisão do documento:** 2026-12-17, B.28 (Amplificar: custo opcional por unidades nas habilidades de jogador; efeitos que olham a mão). Antes: 2026-12-17, B.27 (serviço Realinhar no ferreiro; refino de principal negativo; vulnerabilidade a elemento no jogador). Antes: 2026-12-16, B.26 (todo nocaute encerra os buffs temporários; coisa boa e coisa ruim opcionais no evento de combate); 2026-12-07, B.25 (renascer em outra zona conta como sair da zona); 2026-12-06, B.24 (durações «até receber dano» e «até errar um ataque» terminam com o combate); 2026-12-03, B.23. O Apêndice B registra a atualização das cartas de atributo, incluindo pré-pronto e decks guardados. A revisão de 2026-11-30 adia o executável Tauri (B.22), e a pausa obrigatória antes do multiplayer online (III.4) entrega a versão no navegador.
+> **Revisão do documento:** 2026-12-19, B.29 (lista global de habilidades; slot de habilidade no encantamento; restrição de habilidade a equipamentos; especializações nas restrições de classe). Antes: 2026-12-17, B.28 (Amplificar: custo opcional por unidades nas habilidades de jogador; efeitos que olham a mão); 2026-12-17, B.27 (serviço Realinhar no ferreiro; refino de principal negativo; vulnerabilidade a elemento no jogador). Antes: 2026-12-16, B.26 (todo nocaute encerra os buffs temporários; coisa boa e coisa ruim opcionais no evento de combate); 2026-12-07, B.25 (renascer em outra zona conta como sair da zona); 2026-12-06, B.24 (durações «até receber dano» e «até errar um ataque» terminam com o combate); 2026-12-03, B.23. O Apêndice B registra a atualização das cartas de atributo, incluindo pré-pronto e decks guardados. A revisão de 2026-11-30 adia o executável Tauri (B.22), e a pausa obrigatória antes do multiplayer online (III.4) entrega a versão no navegador.
 
 > *Working title.* Jogo de cartas colecionáveis (TCG) para web, com frontend e backend, que mistura **TCG**, **RPG**, **jogo de tabuleiro**, **grind** e **interatividade em tempo real**.
 
@@ -495,12 +495,12 @@ Isso tudo faz parte da mesma ação; recolher não é uma ação separada. Se o 
 | **Raridade** | Comum a Lendária (símbolo no canto); **uma única** por carta (veja [24.3](#243-boosters)) | Rara |
 | **Modificadores** | Bônus que dá enquanto equipado; o primeiro listado é o **modificador principal** (usado pelo refino; cada cópia pode trocá-lo uma vez no ferreiro, [25.6](#256-realinhar)) | +12 Ataque, +5 Precisão |
 | **Requisito de Pico** | Opcional. Pico mínimo para equipar e usar (veja [7.3](#73-regras-da-energia)) | Pico 30 |
-| **Restrição de classe** | Opcional (veja [17.3](#173-restrições-de-classe)) | Só Guerreiro, Monge |
+| **Restrição de classe** | Opcional: classes primárias e/ou especializações (veja [17.3](#173-restrições-de-classe)) | Só Guerreiro, Monge |
 | **Bloqueia escudo** | Só armas; se ocupa o slot de escudo | Não |
-| **Habilidades** | 0 ou mais (veja [17.1](#171-anatomia-de-uma-habilidade)) | *Corte Flamejante* |
+| **Habilidades** | 0 ou mais, escolhidas da **lista global de habilidades** (veja [17](#17-habilidades) e [17.1](#171-anatomia-de-uma-habilidade)) | *Corte Flamejante* |
 | **Efeitos** | 0 ou mais (capítulo [13](#13-efeitos)) | +5% de Defesa enquanto sem marca de reparo |
 | **Refino** | Se pode ser refinado, o nível máximo (até +10) e os **materiais de refino** (obrigatório em todo equipamento refinável; veja [25.2](#252-refinar)) | Refinável, máx. +10; materiais: 1 minério de ferro + 1 gema bruta por tentativa |
-| **Encantamentos** | Se pode ser encantado, quantos, de que tipo e com qual refino mínimo | 1 elemental a partir de +3 |
+| **Encantamentos** | Se pode ser encantado e seus **slots de encantamento**: cada slot tem um tipo (**elemento**, **efeito** ou **habilidade**) e um refino mínimo (veja [25.3](#253-encantar)) | 1 elemental a partir de +3 |
 | **Ajuste de preço** | ×0,8 a ×1,5, definido pelo designer (veja [24.4](#244-singles)) | ×1,2 |
 | **Estado** | Quebrado ou não; marca "Reparado ×N" | Reparado ×1 |
 
@@ -1653,6 +1653,7 @@ Quando uma classe ou especialização tem relação com um elemento, isso vem de
 ## 17. Habilidades
 
 - **Para jogadores**, habilidades estão **vinculadas a equipamentos** de todas as categorias. **Inimigos** têm as habilidades impressas na carta de evento de combate em que aparecem (veja [18.1](#181-o-inimigo-na-carta-de-evento-de-combate)).
+- **Lista global de habilidades:** todas as habilidades do jogo ficam numa lista única, compartilhada por todas as coleções. Equipamentos, inimigos e encantamentos **referenciam** habilidades dessa lista; mudar uma habilidade na lista muda todas as cartas que a usam. Cada habilidade da lista diz quem pode tê-la: **jogador**, **inimigo** ou **ambos** (as "só inimigo" formam a pool exclusiva de [17.5](#175-habilidades-exclusivas-de-inimigos)).
 - Cada habilidade tem um **nome** e um ou mais **[efeitos](#13-efeitos)**.
 - **Custo:** usar uma habilidade consome pontos de **Vigor** por padrão. Quanto mais forte a habilidade, mais Vigor ela custa. Algumas habilidades não consomem Vigor, e recursos, efeitos e outras habilidades podem reduzir ou aumentar o custo.
 - Cada habilidade tem **0 ou 1 [elemento](#16-elementos)** e uma **forma** (detalhes em [17.4](#174-detalhe-das-formas)):
@@ -1698,9 +1699,12 @@ A habilidade **não tem requisito de Pico próprio**: ela usa o **Requisito de P
 Classes **não têm habilidades**: só equipamentos (e inimigos) têm. Classes e especializações têm **efeitos**, que podem alterar habilidades (ex.: "suas habilidades de Fogo causam +10% de dano"). Nem todo equipamento com restrição de classe precisa ter habilidades que causam dano; só os que fazem sentido para aquelas classes.
 ### 17.3 Restrições de classe
 
-As duas formas abaixo podem existir, conforme a carta:
+As formas abaixo podem existir, conforme a carta:
 1. **Equipamento com restrição de classe** (ex.: "Só Mago, Bruxo, Feiticeiro"): quem não é dessas classes não pode equipá-lo.
 2. **Habilidade com restrição de classe** (ex.: "Habilidade usável só por Guerreiro"): qualquer classe equipa o item e recebe os bônus de modificadores, mas só as classes indicadas (e **ativas**, veja [8.2](#82-a-trava-do-deck)) usam aquela habilidade.
+3. **Habilidade com restrição de equipamento** (ex.: "só em Arma com a etiqueta Espada"): diz em quais equipamentos a habilidade pode ser **impressa** ou **encantada** ([25.3](#253-encantar)). Os critérios são **categoria**, **etiquetas**, **restrição de classe do equipamento** e **raridade**. Cada critério preenchido precisa ser cumprido; dentro de um critério, basta um dos valores (ex.: (Arma ou Escudo) e (Espada ou Adaga)). Critério vazio não restringe. No critério de restrição de classe, o equipamento cumpre quando a restrição dele inclui ao menos uma das classes ou especializações listadas.
+
+**Especializações nas restrições:** as restrições 1 e 2 aceitam classes primárias e/ou especializações. Marcar a **classe** vale para todo jogador daquela classe, com ou sem especialização. Marcar só uma **especialização** vale só para quem a tem. Para **equipar** (forma 1), basta **ter** a classe ou a especialização, mesmo com a trava não cumprida (como em [8.2](#82-a-trava-do-deck)). Para **usar a habilidade** (forma 2), a classe ou a especialização precisa estar **ativa**.
 
 Equipamentos sem restrição podem ser usados por qualquer classe.
 
@@ -1719,7 +1723,7 @@ Os cálculos podem ser trocados no laboratório.
 
 ### 17.5 Habilidades exclusivas de inimigos
 
-- Além do conjunto de habilidades comum a jogadores e inimigos, existe uma **pool de habilidades exclusiva dos inimigos**, feita para **prejudicar o jogador**: por exemplo, habilidades que **quebram equipamentos** do jogador.
+- Além do conjunto de habilidades comum a jogadores e inimigos, existe uma **pool de habilidades exclusiva dos inimigos** (as habilidades da lista global marcadas **só inimigo**, [17](#17-habilidades)), feita para **prejudicar o jogador**: por exemplo, habilidades que **quebram equipamentos** do jogador.
 - **Só inimigos** usam efeitos e habilidades que **quebram equipamentos**. Equipamentos, recursos, classes e cartas de atributo dos jogadores **nunca** têm esse tipo de efeito, e as habilidades da pool exclusiva **nunca** podem ser colocadas em equipamentos de jogadores (nem por encantamento).
 
 ---
@@ -2234,12 +2238,13 @@ Em todos os serviços, **valores, custos e chances** são ajustáveis no laborat
 ### 25.3 Encantar
 
 - Adiciona ao equipamento **um bônus de elemento** ou **um efeito/habilidade** de uma lista oferecida pelo ferreiro daquela zona (ferreiros de zonas diferentes oferecem encantamentos diferentes).
-- **Lista de encantamentos:** fica na **carta de zona** do Ferreiro ([3.4](#34-o-que-uma-carta-de-zona-contém)), definida pelo designer da coleção: cada encantamento diz o tipo (elemento ou efeito/habilidade) e o custo em relíquias/materiais. A lista não muda durante a partida.
+- **Lista de encantamentos:** fica na **carta de zona** do Ferreiro ([3.4](#34-o-que-uma-carta-de-zona-contém)), definida pelo designer da coleção: cada encantamento diz o tipo (elemento, efeito ou habilidade) e o custo em relíquias/materiais. A lista não muda durante a partida.
 - Custo: **relíquias** ou materiais raros (quais e quantos, a **lista de encantamentos de cada ferreiro** diz) + **50 ouro** (encantamento de elemento) ou **100 ouro** (encantamento de efeito/habilidade) (ajustável no laboratório).
-- **O próprio equipamento diz** quantos encantamentos e elementos pode receber, e a partir de qual **nível de refino**. Exemplos: "o equipamento A só pode receber uma nova habilidade com refino mínimo +5"; "o equipamento B pode receber até dois encantamentos diferentes (1 elemental e 1 de habilidade) a partir do refino +9". As variações são ilimitadas.
+- **O próprio equipamento diz** quantos encantamentos pode receber, por meio dos seus **slots de encantamento**: cada slot tem um **tipo** (**elemento**, **efeito** ou **habilidade**) e um **refino mínimo**, e só recebe encantamento do seu tipo. Exemplos: "o equipamento A tem 1 slot de habilidade a partir de +5"; "o equipamento B tem 1 slot de elemento e 1 de habilidade a partir de +9". As variações são ilimitadas. As habilidades **impressas** na carta não têm limite; habilidades **novas** só entram pelos slots de habilidade.
+- **Encantamento de habilidade:** coloca no equipamento **uma** habilidade da lista global ([17](#17-habilidades)). Só é oferecido se a habilidade puder ser colocada naquele equipamento (restrição de equipamento, [17.3](#173-restrições-de-classe)). Custo e teste são os de efeito (100 ouro, D20 ≥ 13).
 - **Nem todo equipamento pode ser encantado**: o próprio equipamento indica isso.
 - **Teste de encantamento:** rola-se 1 D20; precisa de **10 ou mais** para encantamento de elemento e **13 ou mais** para encantamento de efeito/habilidade. Na falha, o ouro e os materiais são perdidos e o equipamento não muda. Efeitos e habilidades podem facilitar ou dificultar o sucesso.
-- **Substituição:** encantar quando não há mais espaço **substitui** um encantamento anterior; o jogador escolhe qual.
+- **Substituição:** encantar quando não há mais slot livre do tipo **substitui** um encantamento anterior do mesmo tipo; o jogador escolhe qual.
 - **Elemento:** equipamentos não têm elemento; o encantamento elemental dá um **bônus de elemento** (veja [16.1](#161-relações-e-efetividade)).
 - **Refino abaixo do requisito:** se o refino cair (por efeitos ou habilidades) abaixo do nível exigido por um encantamento, o encantamento fica **desligado** (não dá seus benefícios) até o requisito ser cumprido de novo.
 - **Ferreiro Arcano:** consegue colocar **1 encantamento a mais**, além do limite do equipamento, **só nos próprios equipamentos** (não nos de outros jogadores). Ele é pago e testado normalmente; só **não conta no limite** do equipamento.
@@ -3105,6 +3110,17 @@ A lista completa de valores está no [Apêndice A](#apêndice-a--valores-ajustá
 | AC4 | Efeitos por unidade | Cada unidade aplica seus efeitos uma vez, seguindo o acúmulo normal. | [17.2](#172-regras-de-uso), [13](#13-efeitos) |
 | AC5 | Reduções de custo | Reduções e aumentos de custo (classe, efeitos) atingem só o custo normal da habilidade, nunca o do Amplificar. | [17.2](#172-regras-de-uso) |
 | AC6 | Canalizada e Contínua | Canalizada: Amplificar só no uso que completa as cargas. Contínua: na ativação. | [17.2](#172-regras-de-uso), [17.4](#174-detalhe-das-formas) |
+
+### B.29 Vigésima nona revisão (19/12/2026)
+
+> Mesma instrução de B.2: ponto **decidido pelo autor** e já aplicado no documento. **Não** sinalizar de novo como contradição, ambiguidade, ponto em aberto, bloqueio ou "estranho", e **não** propor alternativas, a menos que o autor peça.
+
+| # | Tema | Decisão | Onde |
+|---|---|---|---|
+| AD1 | Lista global de habilidades | Todas as habilidades ficam numa lista única, compartilhada por todas as coleções. Equipamentos, inimigos e encantamentos do ferreiro referenciam habilidades da lista; editar uma habilidade muda todas as cartas que a usam. Cada habilidade diz se é de jogador, de inimigo ou de ambos; as "só inimigo" são a pool exclusiva. Habilidades têm rascunho e publicação, como as cartas. | [17](#17-habilidades), [17.5](#175-habilidades-exclusivas-de-inimigos), [5.1](#51-equipamentos) |
+| AD2 | Slot de habilidade | Os slots de encantamento passam a ter três tipos: elemento, efeito e habilidade. Cada slot só recebe o seu tipo. Habilidade usa o custo e o teste de efeito (100 ouro, D20 ≥ 13). Habilidades impressas continuam sem limite; habilidades novas só entram pelos slots de habilidade. Substituição só entre encantamentos do mesmo tipo. | [25.3](#253-encantar), [5.1](#51-equipamentos) |
+| AD3 | Restrição de habilidade a equipamentos | Uma habilidade pode dizer em quais equipamentos pode ser impressa ou encantada: categoria, etiquetas, restrição de classe do equipamento e raridade (lista). "E" entre critérios, "ou" dentro de cada um; vazio não restringe. Vale para a carta impressa e para o encantamento. | [17.3](#173-restrições-de-classe), [25.3](#253-encantar) |
+| AD4 | Especializações nas restrições | Restrição de classe de equipamento e de habilidade aceitam classes e/ou especializações. Classe marcada vale para todo jogador da classe, com ou sem especialização; só a especialização vale para quem a tem. Equipar: basta ter. Usar habilidade restrita: precisa estar ativa. | [17.3](#173-restrições-de-classe), [5.1](#51-equipamentos) |
 
 ### Melhorias para o futuro
 Essa sessão diz quais funcionalidades eu gostaria de ter no futuro. Elas não devem ser implementadas sem minha permissão. Você deve ignorar esta sessão na hora de implementar. Essa sessão é voltada apenas para o desenvolvedor.

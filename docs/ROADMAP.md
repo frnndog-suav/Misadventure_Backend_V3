@@ -1,6 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
 
-> **Versão:** 1.73 · **Data:** 2026-12-17
+> **Versão:** 1.75 · **Data:** 2026-12-19
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -95,6 +95,7 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | FEAT-40 | Miniaturas de imagens geradas no upload (revisão do autor de 2026-12-07; [CONTRATO v1.82](CONTRATO.md#feat-40--miniaturas-de-imagens--validado)) | 27, II.6 | validado | validado |
 | FEAT-41 | Realinhar equipamento no ferreiro: escolher o modificador principal da cópia (revisão do autor de 2026-12-17, B.27; [CONTRATO v1.100](CONTRATO.md#feat-41--realinhar-equipamento--validado)) | 25.2, 25.6, 5.1 | validado | validado |
 | FEAT-42 | Amplificar habilidades com custo opcional por unidade e efeitos que dependem da mão. O autor aprovou os 12 equipamentos da T-203 em rascunho. Faces conferidas no frontend na T-276 (B.28, [CONTRATO v1.106](CONTRATO.md#feat-42--amplificar-habilidades--validado)) | 17.1, 17.2, 13 | validado | validado |
+| FEAT-43 | Lista global de habilidades (aba no editor, tabela paginada, página de edição, dropdown com "Ver" e "Editar"), slot de habilidade no encantamento, restrição de habilidade a equipamentos e especializações nas restrições de classe; migração das habilidades de todas as coleções no backend (B.29, [CONTRATO v1.108](CONTRATO.md#feat-43--lista-global-de-habilidades-slot-de-habilidade-e-especializações-nas-restrições--proposto-be)) | 17, 17.3, 17.5, 25.3, 5.1 | a fazer | aguardando outro lado |
 
 #### Pausa obrigatória para teste do autor
 
@@ -314,3 +315,5 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.71 | 2026-12-17 | FEAT-42 validada nos dois lados (T-275, CONTRATO v1.106). Revisão de conteúdo T-276 e T-203 pendente. |
 | 1.72 | 2026-12-17 | FEAT-42 — Autor aprovou a seleção e o balanceamento da T-203. Os 72 equipamentos do lote seguem em rascunho. Aguarda confirmação da T-276 no frontend. |
 | 1.73 | 2026-12-17 | FEAT-42 — T-276 concluída no Chromium com os 12 equipamentos aprovados na T-203. Os 72 permanecem em rascunho. |
+| 1.74 | 2026-12-19 | FEAT-43 nova (README B.29): lista global de habilidades, slot de habilidade, restrição de equipamento e especializações; contrato v1.107 `proposto (FE)`; spec v2.83 (REQ-273 a REQ-278, T-281 a T-287). |
+| 1.75 | 2026-12-19 | FEAT-43: backend pede ajustes (CONTRATO v1.108 `proposto (BE)`: migração em todas as coleções, montarias, missões e chefe final); BE `aguardando outro lado`. |

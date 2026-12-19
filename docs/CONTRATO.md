@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.106 · **Data:** 2026-12-17
+> **Versão do contrato:** 1.108 · **Data:** 2026-12-19
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -360,6 +360,17 @@ Base dos nomes no código dos dois lados e dos termos com destaque e tooltip (RE
 | Fundo do mapa | `mapBackground` | |
 | Miniatura (FEAT-40) | `thumbnailUrl` / `coverThumbnailUrl` | |
 | Realinhar / modificador principal da cópia / realinhado (FEAT-41) | `realign` / `primaryModifierIndex` / `realigned` | README 25.6 |
+
+### 2.23 Lista global de habilidades e restrições (README 17, 17.3, 25.3) — FEAT-43
+
+| Termo | Identificador | Observação |
+|---|---|---|
+| Lista global de habilidades | `LibraryAbility` (rotas `/lab/content/abilities`) | fora das coleções |
+| Quem pode ter (jogador, inimigo, ambos) | `holder` (`player`, `enemy`, `both`) | `enemy` = pool exclusiva (17.5) |
+| Restrição de equipamento | `equipmentRestriction` (`slots`, `tags`, `classes`, `specializations`, `rarities`) | onde pode ser impressa ou encantada |
+| Restrição de especialização | `specializationRestriction` | equipamento e habilidade |
+| Slot de habilidade | `EnchantmentKind` `ability` | README 25.3 |
+| Referência às habilidades | `abilityIds` / `abilityId` | entrada do editor |
 
 ## 3. Features
 
@@ -5215,6 +5226,137 @@ Conteúdo de teste novo na `fixture`: `A` = `fixture.rune-axe` (arma, +3 Ataque,
 
 Só nos e2e do backend: `donateLife` e `payGold` por unidade; Área com Poder amplificado (metade por alvo); Canalizada e Contínua; habilidade da montaria; uso fora de combate; ajudante de IA com `units: 0`.
 
+### FEAT-43 — Lista global de habilidades, slot de habilidade e especializações nas restrições — `proposto (BE)`
+
+Regras: README 17 (lista global), 17.3 (restrição de equipamento e especializações), 17.5, 25.3 (slot de habilidade), 5.1; Apêndice B AD1 a AD4 (B.29, 2026-12-19). Estende a FEAT-04, a FEAT-13, a FEAT-15 (especializações), a FEAT-17 (ferreiro), a FEAT-31/36/37 (editor) e a FEAT-42 sem mudar o que o jogador recebe nas telas da partida, a não ser os campos novos abaixo.
+
+**Decisões que o frontend precisa saber:**
+- **Lista global:** as habilidades deixam de ser escritas dentro das cartas. Elas vivem em `/lab/content/abilities`, fora das coleções, com id **único no jogo**, rascunho e publicação (como as cartas da FEAT-31). Equipamentos, blocos de inimigo e encantamentos do ferreiro guardam **só o id** (`abilityIds`, `abilityId`). Editar uma habilidade muda todas as cartas que a usam.
+- **Leitura da partida e do catálogo não muda de forma:** `EquipmentCard.abilities`, os inimigos e `BlacksmithEnchantment` continuam trazendo a habilidade **resolvida** (`ExecutableAbility`), montada pelo backend a partir da lista. Só a **entrada** do editor troca o objeto pelo id.
+- **Quem pode ter (`holder`):** `player`, `enemy` ou `both`. `enemy` é a pool exclusiva (README 17.5): nunca entra em equipamento nem em encantamento.
+- **Restrição de equipamento (`equipmentRestriction`):** critérios `slots`, `tags`, `classes`, `specializations` e `rarities`. "E" entre critérios preenchidos, "ou" dentro de cada um; lista vazia não restringe. O critério de classe casa quando `classRestriction` ou `specializationRestriction` do equipamento contém ao menos um item listado. Vale ao salvar a carta (habilidade impressa) e no ferreiro (encantamento). Sem efeito em inimigos.
+- **Especializações nas restrições:** `EquipmentCard` e `ExecutableAbility` ganham `specializationRestriction`. A restrição permite quem tem **alguma classe** de `classRestriction` **ou alguma especialização** de `specializationRestriction`; as duas vazias = sem restrição. Equipar: basta ter. Usar habilidade: precisa estar ativa (trava cumprida). O backend decide; o frontend só mostra.
+- **Slot de habilidade:** `EnchantmentKind` ganha `'ability'`. Slot `effect` só aceita encantamento `effect`; slot `ability` só `ability`. Ouro e limiar do `ability` = os do `effect` (chaves do laboratório existentes). `enchantOptions` já vem filtrado pelo tipo e pela restrição de equipamento.
+- **Compatibilidade no editor:** o dropdown pede a lista já filtrada pelo backend (`fit*`); o frontend não decide compatibilidade.
+
+#### Endpoints
+
+| Método | Caminho | Entrada | Sucesso | Erros |
+|---|---|---|---|---|
+| GET | `/lab/content/abilities` | query opcionais: `q` (nome ou id, sem diferenciar maiúsculas e acentos), `status` (`ContentStatus`), `form` (`AbilityForm`), `element` (`Element` ou `none`), `timing`, `holder` (`AbilityHolder`), `classId` (`PlayerClass`), `specialization` (`{classId}:{specializationId}`), `slot` (`EquipmentSlot`), `tag`, `rarity` (`Rarity`), `inUse` (`true`/`false`), `page` (≥ 1, padrão 1), `pageSize` (`25`, `50` ou `100`, padrão 25); compatibilidade: `fitHolder` (`player`/`enemy`), `fitSlot`, `fitTag` (repetível), `fitRarity`, `fitClass` (repetível), `fitSpecialization` (repetível) | `200` `AbilityPage` (ordem por `name`, depois `id`) | `400` `CONTENT_INVALID` |
+| POST | `/lab/content/abilities` | `AbilityInput` | `201` `EditorAbility` (`draft`) | `400` `CONTENT_INVALID`, `409` `CONTENT_ID_TAKEN` |
+| GET | `/lab/content/abilities/:abilityId` | — | `200` `EditorAbility` | `404` `ABILITY_NOT_FOUND` |
+| PUT | `/lab/content/abilities/:abilityId` | `AbilityInput` (substitui inteira) | `200` `EditorAbility` | `400` `CONTENT_INVALID`, `404` `ABILITY_NOT_FOUND`, `409` `CONTENT_ID_TAKEN`, `409` `CONTENT_LOCKED` |
+| POST | `/lab/content/abilities/:abilityId/publish` | — | `200` `EditorAbility` (`published`) | `400` `CONTENT_INVALID`, `404` `ABILITY_NOT_FOUND` |
+| POST | `/lab/content/abilities/:abilityId/duplicate` | — | `201` `EditorAbility` (`draft`, id novo) | `404` `ABILITY_NOT_FOUND` |
+| DELETE | `/lab/content/abilities/:abilityId` | — | `204` | `404` `ABILITY_NOT_FOUND`, `409` `CONTENT_IN_USE` (`details.usedBy`) |
+
+Com qualquer `fit*` na query, só voltam habilidades que podem ser colocadas no equipamento descrito (`fitHolder: player`: `holder` ≠ `enemy` e restrição de equipamento cumprida) ou no inimigo (`fitHolder: enemy`: `holder` ≠ `player`). Os `fit*` combinam com os demais filtros.
+
+`PUT` que tornaria inválida uma carta que já usa a habilidade (`holder`, `equipmentRestriction` ou Amplificar incompatível com inimigo) → `400 CONTENT_INVALID` com o campo e `details.usedBy` listando as cartas afetadas. Carta publicada só referencia habilidade publicada; rascunho pode referenciar rascunho (mesma regra de referências da FEAT-31). Publicar uma carta cujo `abilityIds` aponta para rascunho → `400 CONTENT_INVALID` em `abilityIds.N`.
+
+**Encantamento `ability` aplicado (v1.108, BE):** a cópia em `AppliedEnchantment.enchantment` guarda só o `abilityId`; a habilidade é lida da lista na hora, como nas cartas. Encantamentos `effect` aplicados antes da migração, com habilidades dentro, continuam funcionando como foram gravados.
+
+**Exportar e importar:** `CollectionExport` ganha `abilities: LibraryAbility[]` com as habilidades referenciadas pela coleção (e pelos ferreiros dela). Na importação, habilidade com id existente e conteúdo igual é reaproveitada; com conteúdo diferente → `409 CONTENT_ID_TAKEN`, a menos que `replace=true`. Com `replace=true`, se a habilidade nova deixar inválida uma carta **fora** do arquivo importado → `400 CONTENT_INVALID` com `details.usedBy`, como no `PUT` (v1.108, BE).
+
+#### Tipos
+
+```ts
+type AbilityHolder = 'player' | 'enemy' | 'both'
+
+interface SpecializationRef {
+  classId: PlayerClass
+  specializationId: string
+  /** Só na saída (pt-BR, da definição da classe). Ignorado na entrada. */
+  name?: string
+}
+
+interface AbilityEquipmentRestriction {
+  slots: EquipmentSlot[]
+  tags: string[]
+  classes: PlayerClass[]
+  specializations: SpecializationRef[]
+  rarities: Rarity[]
+}
+
+interface ExecutableAbility {
+  // Campos da FEAT-13 e da FEAT-42. `id` passa a ser único no jogo.
+  /** Vazio = sem restrição de especialização. Com `classRestriction`, permite quem tem alguma classe OU alguma especialização listada, ativa. */
+  specializationRestriction: SpecializationRef[]
+}
+
+/** Habilidade da lista global. */
+interface LibraryAbility extends ExecutableAbility {
+  holder: AbilityHolder
+  equipmentRestriction: AbilityEquipmentRestriction
+}
+
+type AbilityInput = LibraryAbility
+
+interface EditorAbility {
+  ability: LibraryAbility
+  status: ContentStatus
+  /** Cartas e encantamentos que usam a habilidade. */
+  usedBy: { kind: 'card' | 'blacksmithEnchantment'; // 'card' inclui montaria, missão e Carta de Dimensão (chefe final)
+   collectionId: string; cardId: string; name: string; enchantmentId?: string }[]
+  updatedAt: string
+}
+
+interface EditorAbilitySummary {
+  id: string; name: string; status: ContentStatus; holder: AbilityHolder
+  form: AbilityForm; element: Element | null; timing: ExecutableAbility['timing']
+  usedByCount: number
+}
+
+interface AbilityPage { items: EditorAbilitySummary[]; total: number; page: number; pageSize: 25 | 50 | 100 }
+
+// EquipmentCard (catálogo e editor) ganha:
+//   specializationRestriction: SpecializationRef[]   // vazio = só vale `classRestriction`
+// CardInput de equipamento: `abilities` sai, entra `abilityIds: string[]` (ordem = ordem impressa, sem repetição).
+// Bloco inimigo no CardInput: `abilities` sai, entra `abilityIds: string[]`; `preferredAbilityIds` continua.
+// v1.108 (BE): o mesmo vale para `MountCard.abilities`, para os inimigos das etapas de missão (`stages.N.combat.enemies.N`) e para o chefe final (`completion.finalBoss.enemies.N`): entrada por `abilityIds`, saída resolvida. Montaria: `holder` ≠ `enemy`, sem conferir `equipmentRestriction`; inimigos de missão e chefe: `holder` ≠ `player`.
+// A saída do editor (EditorCard) e do catálogo continua com `abilities: ExecutableAbility[]` resolvidas, na ordem de `abilityIds`, e passa a trazer `abilityIds`.
+
+type EnchantmentKind = 'element' | 'effect' | 'ability'
+type BlacksmithEnchantment =
+  | { id: string; name: string; kind: 'element'; element: Element; bonusPercent: number; materials: MaterialRequirement[] }
+  | { id: string; name: string; kind: 'effect'; effects: Effect[] /* ao menos 1 */; materials: MaterialRequirement[] }
+  | { id: string; name: string; kind: 'ability'; abilityId: string; /** Só na saída, resolvida. */ ability?: ExecutableAbility; materials: MaterialRequirement[] }
+```
+
+**Validação do conteúdo (`400 CONTENT_INVALID`):** `abilityIds.N` inexistente, repetido, com `holder: enemy` (equipamento) ou `player` (inimigo), ou fora da `equipmentRestriction`; `abilityIds.N` de rascunho numa carta publicada; `blacksmith.enchantments.i.abilityId` com as mesmas regras de equipamento (`holder` ≠ `enemy`); encantamento `effect` com `effects` vazio; `specializationRestriction.N` com especialização inexistente na classe; `equipmentRestriction.specializations.N` idem; `equipmentRestriction.slots.N`/`rarities.N` fora dos valores; habilidade `holder: enemy` com `classRestriction`/`specializationRestriction` não vazios ou `amplify` não nulo. Mensagens pt-BR por campo, como na FEAT-31.
+
+**Recusas na partida:** equipar sem a classe nem a especialização exigida usa o motivo de restrição de classe já existente; `enchant` em slot sem tipo compatível usa `enchantSlotUnavailable` (FEAT-17); habilidade fora da restrição de equipamento não aparece em `enchantOptions` e, se pedida, → `409 ACTION_NOT_ALLOWED` `enchantmentNotOffered`.
+
+#### Migração dos dados existentes (backend)
+
+Script único e idempotente no backend, rodado antes de publicar a FEAT, com relatório:
+1. Vale para **todas** as coleções do diretório de conteúdo (v1.108, BE: a `base` não tem habilidades; o grosso está em `123-123-123`). Cada habilidade executável escrita em equipamentos, montarias, inimigos de eventos de combate, inimigos de etapas de missão (`stages.N.combat.enemies`), chefe final (`completion.finalBoss.enemies`) e encantamentos vira item da lista. Iguais (mesmo id e mesmo conteúdo) viram uma só. Mesmo id com conteúdo diferente: a segunda e seguintes ganham sufixo (`corte-flamejante-2`) e entram no relatório. `holder`: `player` se só aparece em equipamento/montaria/ferreiro, `enemy` se só em inimigo, `both` se nos dois. `equipmentRestriction` vazia; `specializationRestriction: []`. Status: `published` se alguma carta publicada a usa; senão `draft`.
+2. (v1.108, BE) Habilidades legadas (só `name` e `text`) **não** são convertidas: o inventário de 2026-12-19 não achou nenhuma nos arquivos. Se aparecer alguma, fica onde está e entra no relatório para o autor reescrever.
+3. Cartas passam a guardar `abilityIds` na ordem original; `preferredAbilityIds` acompanha os sufixos. Saves gravados antes da migração (`abilityStates`, combate em andamento) têm o id antigo trocado pelo novo **da mesma carta** na leitura, pela tabela de renomeações da migração.
+4. Encantamentos `effect` do ferreiro: só habilidades → um encantamento `ability` por habilidade (o primeiro mantém o id; os demais com sufixo); efeitos e habilidades → o `effect` fica com os efeitos e cada habilidade vira um `ability` novo. Tudo no relatório.
+5. Slots `effect` dos equipamentos continuam `effect` (o autor decide quais viram `ability`). Saves existentes mantêm os encantamentos já aplicados como estão; o tipo do slot só vale para novas aplicações.
+6. `specializationRestriction: []` em todos os equipamentos e habilidades.
+
+O relatório (pares id antigo → novo com a carta de cada um, legados encontrados e encantamentos divididos) é o "Traga de volta" do Aviso de backend.
+
+#### Cenários de validação
+
+Conteúdo de teste na coleção `base` (Costa Velha) e na `fixture`. `H` = habilidade `fixture.flame-cut` (jogador, Direcionada), `E` = `fixture.shatter` (`holder: enemy`), `R` = `fixture.sword-only` (`equipmentRestriction.slots: ["weapon"]`, `tags: ["Espada"]`).
+
+| Cenário | Requisição e recorte esperado |
+|---|---|
+| Lista paginada | `GET /lab/content/abilities?pageSize=25` → 200 com `total` ≥ 3, `page: 1`, `pageSize: 25`, itens em ordem de nome. `?pageSize=30` → 400 `CONTENT_INVALID` em `pageSize`. |
+| Filtros | `?holder=enemy` → só `E`. `?inUse=false` → só habilidades com `usedByCount: 0`. `?q=flame` → `H`. |
+| Compatível | `?fitHolder=player&fitSlot=weapon&fitTag=Espada` → contém `H` e `R`, não `E`. `?fitHolder=player&fitSlot=armor` → contém `H`, não `R` nem `E`. |
+| Criar e publicar | POST `AbilityInput` novo → 201 `draft`. Carta publicada com esse id em `abilityIds` → 400 em `abilityIds.0`. Publicar a habilidade e repetir → 200; GET da carta no catálogo traz `abilities[0]` resolvida. |
+| Edição viva | PUT em `H` com `power` novo → 200; GET de toda carta que usa `H` traz o `power` novo. PUT em `R` com `slots: ["armor"]` usado por uma espada → 400 com `details.usedBy`. |
+| Remover | DELETE de `H` em uso → 409 `CONTENT_IN_USE` com `usedBy`; DELETE de uma sem uso → 204. |
+| Pool de inimigo | Equipamento com `abilityIds: ["fixture.shatter"]` → 400 em `abilityIds.0`. |
+| Especialização | Equipamento com `classRestriction: []` e `specializationRestriction: [{warrior, knight}]`: jogador Guerreiro sem especialização → recusa de restrição de classe ao equipar; com Cavaleiro (trava não cumprida) → equipa. Habilidade com `specializationRestriction: [{warrior, knight}]`: some de `usableAbilities` com a trava do Cavaleiro não cumprida e aparece com ela cumprida. |
+| Slot de habilidade | Equipamento com `enchantment.slots: [{ kind: "ability", minRefinement: 0 }]` num ferreiro com um `effect` e um `ability` (`H`): `enchantOptions` só traz o `ability`. Encantar → 200 e a habilidade aparece no equipamento. Encantamento `ability` com `R` num equipamento sem a etiqueta Espada não aparece em `enchantOptions`. |
+| Migração | Depois do script, `GET /lab/content/abilities?pageSize=100` lista as habilidades antes escritas em `123-123-123` (equipamentos, eventos de combate e chefe final); GET de um equipamento da `123-123-123` traz `abilityIds` e as mesmas `abilities` resolvidas de antes. Rodar o script de novo não muda nada. |
+
 ## 4. Códigos de erro
 
 | Código | Quando acontece | FEAT |
@@ -5227,6 +5369,7 @@ Só nos e2e do backend: `donateLife` e `payGold` por unidade; Área com Poder am
 | `CATALOG_QUERY_INVALID` | Filtro do catálogo inválido (400), ex.: `type` desconhecido. | FEAT-04 |
 | `COLLECTION_NOT_FOUND` | Coleção inexistente no catálogo (404). | FEAT-04 |
 | `CARD_NOT_FOUND` | Carta inexistente no catálogo (404). | FEAT-04 |
+| `ABILITY_NOT_FOUND` | Habilidade inexistente na lista global (404). | FEAT-43 |
 | `PARTY_INVALID` | Dados de criação do grupo inválidos (400); `details.fields` diz cada campo e o motivo. | FEAT-05 |
 | `PARTY_NOT_FOUND` | Grupo (save) inexistente ou abandonado (404). | FEAT-05 |
 | `PARTY_SESSION_NOT_ACTIVE` | Encerrar sessão ou fazer uma ação (FEAT-07) num grupo sem sessão em andamento (409). | FEAT-05 |
@@ -5482,3 +5625,5 @@ Decisão do autor de 2026-12-16 (README B.26, AA1 e AA2).
 | 1.104 | 2026-12-17 | FE | FEAT-42 `acordado`: os três ajustes da v1.103 aceitos sem mudança. |
 | 1.105 | 2026-12-17 | BE | FEAT-42 `implementado (BE)` (SPEC-BACKEND T-199 a T-202). Cenários Catálogo, Opção, Amplificado, Sem Amplificar, Recusas e Formato conferidos com `curl` contra o backend real nas campanhas do preparador `test/prepare-feat-42.cjs` (devlog 213); Editor coberto pelo e2e `import-collection/batch.e2e-spec.ts`; casos “só nos e2e do backend” em `index.amplify-forms.controller.e2e-spec.ts`. Sem mudança de formato. |
 | 1.106 | 2026-12-17 | FE | FEAT-42 validada na T-275 contra a API 1.105, sem mudança de formato (devlog 397). |
+| 1.107 | 2026-12-19 | FE | FEAT-43 `proposto (FE)` (README B.29, SPEC-FRONTEND v2.83): lista global de habilidades (`/lab/content/abilities`, paginada, filtros e `fit*`), `holder`, `equipmentRestriction`, `specializationRestriction` em equipamento e habilidade, `EnchantmentKind` `ability`, entrada do editor por `abilityIds`, exportação com `abilities`, migração dos dados existentes com relatório; glossário §2.23; código `ABILITY_NOT_FOUND`. |
+| 1.108 | 2026-12-19 | BE | FEAT-43 `proposto (BE)`: migração em todas as coleções (a `base` não tem habilidades; cenário passa a `123-123-123`); `abilityIds` também em montarias, inimigos de etapa de missão e chefe final; ids renomeados trocados na leitura de saves antigos; legados não convertidos (nenhum encontrado); encantamento `ability` aplicado guarda só o id; `replace=true` recusa o que invalida cartas de fora do arquivo. |

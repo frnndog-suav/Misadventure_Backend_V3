@@ -10,6 +10,16 @@
     "height": 1264
   },
   {
+    "id": "00839fcca6b25b0162a932780a3bc51c7d7dd70cd91a8f4efb316485a8ee1d2e.webp",
+    "nickname": null,
+    "originAlias": "Viseira da Via Interditada",
+    "originId": "123-123-123.viseira-da-via-interditada",
+    "contentType": "image/webp",
+    "bytes": 141752,
+    "width": 832,
+    "height": 1248
+  },
+  {
     "id": "04dde2e9aee2aef2a00dfbf0850ccbae45a08fb16d02145193202fb541cf3fc2.webp",
     "nickname": null,
     "originAlias": null,
@@ -160,6 +170,26 @@
     "height": 246
   },
   {
+    "id": "1092367b936766c73259fb9741e7934c79b37369155e44167a7a5dd33b6c61fc.webp",
+    "nickname": null,
+    "originAlias": "Escudo de Atendimento ao Polvo",
+    "originId": "123-123-123.escudo-de-atendimento-ao-polvo",
+    "contentType": "image/webp",
+    "bytes": 93788,
+    "width": 832,
+    "height": 1248
+  },
+  {
+    "id": "1175445406750fa6aeefd8f77d627f845079b681db9a3a5d7a0a49a645b983cc.webp",
+    "nickname": null,
+    "originAlias": "Pavês da Ponte Suspensa",
+    "originId": "123-123-123.paves-da-ponte-suspensa",
+    "contentType": "image/webp",
+    "bytes": 49648,
+    "width": 512,
+    "height": 768
+  },
+  {
     "id": "1220c7d3dccf0fb8fca573713cc8cc29605294e40a3253dfd562c8eaebb4dbea.webp",
     "nickname": null,
     "originAlias": null,
@@ -280,6 +310,16 @@
     "height": 1264
   },
   {
+    "id": "1ddfd0eddebc5b05a8093076cf6a8cf549b9c098e88bcb4343ce9ae5ebbae588.webp",
+    "nickname": null,
+    "originAlias": "Tamancos de Balsa Individual",
+    "originId": "123-123-123.tamancos-de-balsa-individual",
+    "contentType": "image/webp",
+    "bytes": 134080,
+    "width": 832,
+    "height": 1248
+  },
+  {
     "id": "1e0304c244aa3d0aba5c60cb28d7b033a9040c12db63df09f19f2beb7895b830.jpg",
     "nickname": null,
     "originAlias": "Beco dos Sussurros Trocados",
@@ -380,6 +420,16 @@
     "height": 1264
   },
   {
+    "id": "24fce9e0464aa3c2e5f89de0123bb32bfd7e2e8e96d0fb917169533c91c43d18.webp",
+    "nickname": null,
+    "originAlias": "Perneiras de Crosta Fria",
+    "originId": "123-123-123.perneiras-de-crosta-fria",
+    "contentType": "image/webp",
+    "bytes": 117008,
+    "width": 832,
+    "height": 1248
+  },
+  {
     "id": "25516a8e69230b7c28f79f6bdde5c0abcdbd8f836ed00587d9bf5c378d28e473.webp",
     "nickname": null,
     "originAlias": "Asas Tecidas da Fênix",
@@ -448,6 +498,26 @@
     "bytes": 115306,
     "width": 848,
     "height": 1264
+  },
+  {
+    "id": "2a2622b5b0a2cdc5b5205cbe4ca826ecc8b5a4f97fa086bdcfb199faa5c258b9.webp",
+    "nickname": null,
+    "originAlias": "Diapasão da Pedra Oca",
+    "originId": "123-123-123.diapasao-da-pedra-oca",
+    "contentType": "image/webp",
+    "bytes": 91386,
+    "width": 832,
+    "height": 1248
+  },
+  {
+    "id": "2a41e5ff7be2b22c5deb610effef7d23fd1e16bd6e301c061acb97ff63624127.webp",
+    "nickname": null,
+    "originAlias": "Marreta do Ponto Final",
+    "originId": "123-123-123.marreta-do-ponto-final",
+    "contentType": "image/webp",
+    "bytes": 103960,
+    "width": 832,
+    "height": 1248
   },
   {
     "id": "2bf94e82ee5d152251b6c41dc3d7486463cd5ca0bdda34b7c197d5f10cdcf239.webp",
@@ -760,6 +830,16 @@
     "height": 1248
   },
   {
+    "id": "46e258bf2d2dac8bd7f37a3f2c134a0899a209eed73826b8c121d3553e6494ac.webp",
+    "nickname": null,
+    "originAlias": "Foice do Trigo Dormente",
+    "originId": "123-123-123.foice-do-trigo-dormente",
+    "contentType": "image/webp",
+    "bytes": 132038,
+    "width": 832,
+    "height": 1248
+  },
+  {
     "id": "4738899b42b4c8b5c46308542a2d0dccf7c55dc65dc03b493a325ed032235535.webp",
     "nickname": null,
     "originAlias": null,
@@ -1040,6 +1120,16 @@
     "height": 1264
   },
   {
+    "id": "6453c68a2ac991f37af74bd750d19a986de76fb69ae6081841f29ceafbed8ded.webp",
+    "nickname": null,
+    "originAlias": "Grimório Acorrentado do Vazio",
+    "originId": "123-123-123.grimorio-acorrentado-do-vazio",
+    "contentType": "image/webp",
+    "bytes": 93602,
+    "width": 832,
+    "height": 1248
+  },
+  {
     "id": "64eb3c357069ae172b6f7b0adbcdc929dcd687872c72774d3efd11fbec154c3b.webp",
     "nickname": null,
     "originAlias": "Lâmina Solar do Juízo",
@@ -1048,6 +1138,16 @@
     "bytes": 77292,
     "width": 848,
     "height": 1264
+  },
+  {
+    "id": "668275a8ea2bef71d0e718310f97fb83abab505791d4527ed7064a2e1bd510f3.webp",
+    "nickname": null,
+    "originAlias": "Régua de Corte do Mestre",
+    "originId": "123-123-123.regua-de-corte-do-mestre",
+    "contentType": "image/webp",
+    "bytes": 119410,
+    "width": 832,
+    "height": 1248
   },
   {
     "id": "689b6f2d360d4a2acc4f42b584f7bdf835aa664e7bd5c89e270794efd3f50cdb.webp",
@@ -1340,6 +1440,16 @@
     "height": 246
   },
   {
+    "id": "8e2b1eca08e4cd718168e4866d101c8e178f1785570e4175b925a5372bed6a93.webp",
+    "nickname": null,
+    "originAlias": "Gravata da Locomula",
+    "originId": "123-123-123.gravata-da-locomula",
+    "contentType": "image/webp",
+    "bytes": 106656,
+    "width": 832,
+    "height": 1248
+  },
+  {
     "id": "8e4d73790e1c582a00691208f2eab9aed8f4ca75029de9bd1fd03ac35996766f.webp",
     "nickname": null,
     "originAlias": "Couraça de Escamas de Dragão",
@@ -1348,6 +1458,16 @@
     "bytes": 64014,
     "width": 848,
     "height": 1264
+  },
+  {
+    "id": "90ba20e384b867f75a5fb49139eb764efabf35545750c3191560780b5a0112fd.webp",
+    "nickname": null,
+    "originAlias": "Manto da Última Reverência",
+    "originId": "123-123-123.manto-da-ultima-reverencia",
+    "contentType": "image/webp",
+    "bytes": 107168,
+    "width": 832,
+    "height": 1248
   },
   {
     "id": "91e5c1affd47c559c0d2fc5121f2611322f5047fd27811bec00ecdaca89bd582.jpg",
@@ -1366,6 +1486,16 @@
     "originId": "123-123-123.espantalho-de-palha-arcana",
     "contentType": "image/jpeg",
     "bytes": 651208,
+    "width": 832,
+    "height": 1248
+  },
+  {
+    "id": "921771c2b198922406c18d42c2c4fcefe54c0272d8f1a51b39971be5eddaba3a.webp",
+    "nickname": null,
+    "originAlias": "Manto de Vidro Fiado",
+    "originId": "123-123-123.manto-de-vidro-fiado",
+    "contentType": "image/webp",
+    "bytes": 101364,
     "width": 832,
     "height": 1248
   },
@@ -1620,6 +1750,16 @@
     "height": 1264
   },
   {
+    "id": "ab59f04d8a4782c853f5dbe4b145f7fcbf803dd210c599a5e457a4569fea2758.webp",
+    "nickname": null,
+    "originAlias": "Colher de Provar Caldeira",
+    "originId": "123-123-123.colher-de-provar-caldeira",
+    "contentType": "image/webp",
+    "bytes": 106382,
+    "width": 832,
+    "height": 1248
+  },
+  {
     "id": "aba7e50e276cc9f1066149bc3e38cfeb53e0f54906936e44d0078ecb7c3aad99.webp",
     "nickname": null,
     "originAlias": "Couro Curtido",
@@ -1840,6 +1980,16 @@
     "height": 234
   },
   {
+    "id": "c3f648efab25a12b67138bb4ca51c15a6308d9a56572f49aa42a15e8b0c4985d.webp",
+    "nickname": null,
+    "originAlias": "Escudo de Molas da Estalagem",
+    "originId": "123-123-123.escudo-de-molas-da-estalagem",
+    "contentType": "image/webp",
+    "bytes": 92520,
+    "width": 832,
+    "height": 1248
+  },
+  {
     "id": "c43375cd69e54ee152fd1977137681ddae5d2df17d443258d671d57338886be5.webp",
     "nickname": null,
     "originAlias": "Seda Polar",
@@ -1858,6 +2008,16 @@
     "bytes": 5674,
     "width": 266,
     "height": 399
+  },
+  {
+    "id": "c5fd28f01e56b0c7f4280c623fcc15da881efdc3b784fb8e7d356059f04eb98e.webp",
+    "nickname": null,
+    "originAlias": "Cota de Sangria Verde",
+    "originId": "123-123-123.cota-de-sangria-verde",
+    "contentType": "image/webp",
+    "bytes": 91450,
+    "width": 832,
+    "height": 1248
   },
   {
     "id": "c6d1fb1c4bffd6ec71419ac7e7817afe27e812761f3057911a62d749d4ff31d0.webp",
@@ -1888,6 +2048,16 @@
     "bytes": 42988,
     "width": 512,
     "height": 768
+  },
+  {
+    "id": "c786c927212d4aada11607b63c391867b68d3e107031dd8763787ef82dcbe8b2.webp",
+    "nickname": null,
+    "originAlias": "Sinetes do Voto Partido",
+    "originId": "123-123-123.sinetes-do-voto-partido",
+    "contentType": "image/webp",
+    "bytes": 99542,
+    "width": 832,
+    "height": 1248
   },
   {
     "id": "c81869f47ff9481071ea27eabd7d72449bd16a0c83750254b611490a5c855286.webp",
@@ -2150,6 +2320,16 @@
     "height": 1264
   },
   {
+    "id": "d41cb5913ce3a9abcf521631e96ceb5434709d7c27918108e49f6cb5ae4ca244.webp",
+    "nickname": null,
+    "originAlias": "Véu da Lua Minguante",
+    "originId": "123-123-123.veu-da-lua-minguante",
+    "contentType": "image/webp",
+    "bytes": 92588,
+    "width": 832,
+    "height": 1248
+  },
+  {
     "id": "d55b3cc51123540dca1c7413f2545eebcd514042201537ec62e7cc5eb534195a.webp",
     "nickname": null,
     "originAlias": null,
@@ -2310,6 +2490,16 @@
     "height": 1264
   },
   {
+    "id": "e5b2aec67b35f15b3880a65f9ce476d265b917bc2f09017aece7da4f418edd47.webp",
+    "nickname": null,
+    "originAlias": "Elmo de Licitação Fechada",
+    "originId": "123-123-123.elmo-de-licitacao-fechada",
+    "contentType": "image/webp",
+    "bytes": 76962,
+    "width": 832,
+    "height": 1248
+  },
+  {
     "id": "e71939b5c6e02c9a6c3564822684fdbaf626778428cf4977022fec6d9ae95500.webp",
     "nickname": null,
     "originAlias": null,
@@ -2358,6 +2548,16 @@
     "bytes": 93652,
     "width": 848,
     "height": 1264
+  },
+  {
+    "id": "e9eb8a3225c58c4bb810a1e0e888ddf792c4ea4c24b487fa99c3c78ad9866cfb.webp",
+    "nickname": null,
+    "originAlias": "Colete de Queijo de Emergência",
+    "originId": "123-123-123.colete-de-queijo-de-emergencia",
+    "contentType": "image/webp",
+    "bytes": 122968,
+    "width": 832,
+    "height": 1248
   },
   {
     "id": "eadbcb78c5316fc3dfae9ac23b46ca2fe209412d47bdff0d2420f7e415e852a1.webp",

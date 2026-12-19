@@ -4100,7 +4100,7 @@
   },
   {
     "id": "123-123-123.chapeu-de-ovo-em-plantao",
-    "artAssetId": null,
+    "artAssetId": "b6f24d39f963f5bca56e3f9162238a42abe243d717a728111c8868c65194f409.webp",
     "name": "Chapéu de Ovo em Plantão",
     "flavorText": "O galo bateu o ponto e deixou o substituto chocando.",
     "rarity": "uncommon",
@@ -4357,7 +4357,7 @@
   },
   {
     "id": "123-123-123.colete-de-queijo-de-emergencia",
-    "artAssetId": null,
+    "artAssetId": "e9eb8a3225c58c4bb810a1e0e888ddf792c4ea4c24b487fa99c3c78ad9866cfb.webp",
     "name": "Colete de Queijo de Emergência",
     "flavorText": "Em caso de fome, quebre a casca.",
     "rarity": "uncommon",
@@ -4470,7 +4470,7 @@
   },
   {
     "id": "123-123-123.colher-de-provar-caldeira",
-    "artAssetId": null,
+    "artAssetId": "ab59f04d8a4782c853f5dbe4b145f7fcbf803dd210c599a5e457a4569fea2758.webp",
     "name": "Colher de Provar Caldeira",
     "flavorText": "O caldo está no ponto de fundir o talher.",
     "rarity": "rare",
@@ -4940,7 +4940,7 @@
   },
   {
     "id": "123-123-123.cota-de-sangria-verde",
-    "artAssetId": null,
+    "artAssetId": "c5fd28f01e56b0c7f4280c623fcc15da881efdc3b784fb8e7d356059f04eb98e.webp",
     "name": "Cota de Sangria Verde",
     "flavorText": "A primeira camada bebe o veneno. A segunda continua seca.",
     "rarity": "rare",
@@ -5489,7 +5489,7 @@
   },
   {
     "id": "123-123-123.diapasao-da-pedra-oca",
-    "artAssetId": null,
+    "artAssetId": "2a2622b5b0a2cdc5b5205cbe4ca826ecc8b5a4f97fa086bdcfb199faa5c258b9.webp",
     "name": "Diapasão da Pedra Oca",
     "flavorText": "A nota mais grave abre caminho antes da avalanche.",
     "rarity": "rare",
@@ -5502,7 +5502,7 @@
       }
     ],
     "peakRequirement": 30,
-    "classRestriction": [],
+    "classRestriction": ["bard"],
     "blocksShield": false,
     "abilities": [
       {
@@ -5825,7 +5825,7 @@
   },
   {
     "id": "123-123-123.elmo-de-licitacao-fechada",
-    "artAssetId": null,
+    "artAssetId": "e5b2aec67b35f15b3880a65f9ce476d265b917bc2f09017aece7da4f418edd47.webp",
     "name": "Elmo de Licitação Fechada",
     "flavorText": "Só se descobre o vencedor depois de tirar a cabeça.",
     "rarity": "rare",
@@ -5940,7 +5940,7 @@
   },
   {
     "id": "123-123-123.escudo-de-atendimento-ao-polvo",
-    "artAssetId": null,
+    "artAssetId": "1092367b936766c73259fb9741e7934c79b37369155e44167a7a5dd33b6c61fc.webp",
     "name": "Escudo de Atendimento ao Polvo",
     "flavorText": "Sete braços votaram contra. O oitavo já tinha atendido.",
     "rarity": "rare",
@@ -5953,7 +5953,7 @@
       }
     ],
     "peakRequirement": 30,
-    "classRestriction": [],
+    "classRestriction": ["alchemist", "warlock", "sorcerer"],
     "blocksShield": false,
     "abilities": [
       {
@@ -6049,6 +6049,7 @@
   },
   {
     "id": "123-123-123.escudo-de-molas-da-estalagem",
+    "artAssetId": "c3f648efab25a12b67138bb4ca51c15a6308d9a56572f49aa42a15e8b0c4985d.webp",
     "name": "Escudo de Molas da Estalagem",
     "flavorText": "O colchão cuspiu o hóspede. O escudo ficou com a parte que quicava.",
     "rarity": "rare",
@@ -6415,7 +6416,7 @@
   },
   {
     "id": "123-123-123.foice-do-trigo-dormente",
-    "artAssetId": null,
+    "artAssetId": "46e258bf2d2dac8bd7f37a3f2c134a0899a209eed73826b8c121d3553e6494ac.webp",
     "name": "Foice do Trigo Dormente",
     "flavorText": "A palha fica de pé até a lâmina passar pela sombra.",
     "rarity": "uncommon",
@@ -6712,7 +6713,7 @@
   },
   {
     "id": "123-123-123.gravata-da-locomula",
-    "artAssetId": null,
+    "artAssetId": "8e2b1eca08e4cd718168e4866d101c8e178f1785570e4175b925a5372bed6a93.webp",
     "name": "Gravata da Locomula",
     "flavorText": "Toda promoção vem com mais um vagão.",
     "rarity": "uncommon",
@@ -6900,7 +6901,7 @@
   },
   {
     "id": "123-123-123.grimorio-acorrentado-do-vazio",
-    "artAssetId": null,
+    "artAssetId": "6453c68a2ac991f37af74bd750d19a986de76fb69ae6081841f29ceafbed8ded.webp",
     "name": "Grimório Acorrentado do Vazio",
     "flavorText": "As correntes não servem para proteger o livro, mas para impedir que o que está dentro escape.",
     "rarity": "rare",
@@ -7126,6 +7127,7 @@
   },
   {
     "id": "123-123-123.manto-da-ultima-reverencia",
+    "artAssetId": "90ba20e384b867f75a5fb49139eb764efabf35545750c3191560780b5a0112fd.webp",
     "name": "Manto da Última Reverência",
     "flavorText": "Quando o rei se ergueu, o manto continuou ajoelhado.",
     "rarity": "epic",
@@ -7376,7 +7378,7 @@
   },
   {
     "id": "123-123-123.manto-de-vidro-fiado",
-    "artAssetId": null,
+    "artAssetId": "921771c2b198922406c18d42c2c4fcefe54c0272d8f1a51b39971be5eddaba3a.webp",
     "name": "Manto de Vidro Fiado",
     "flavorText": "No escuro, a costura escolhe que cor devolver.",
     "rarity": "rare",
@@ -7787,6 +7789,7 @@
   },
   {
     "id": "123-123-123.marreta-do-ponto-final",
+    "artAssetId": "2a41e5ff7be2b22c5deb610effef7d23fd1e16bd6e301c061acb97ff63624127.webp",
     "name": "Marreta do Ponto Final",
     "flavorText": "A última batida encerrou o expediente e afundou o relógio na parede.",
     "rarity": "epic",
@@ -8207,7 +8210,7 @@
   },
   {
     "id": "123-123-123.paves-da-ponte-suspensa",
-    "artAssetId": null,
+    "artAssetId": "1175445406750fa6aeefd8f77d627f845079b681db9a3a5d7a0a49a645b983cc.webp",
     "name": "Pavês da Ponte Suspensa",
     "flavorText": "Cada tábua ainda prende uma ponta da ponte.",
     "rarity": "uncommon",
@@ -8433,7 +8436,7 @@
   },
   {
     "id": "123-123-123.perneiras-de-crosta-fria",
-    "artAssetId": null,
+    "artAssetId": "24fce9e0464aa3c2e5f89de0123bb32bfd7e2e8e96d0fb917169533c91c43d18.webp",
     "name": "Perneiras de Crosta Fria",
     "flavorText": "Quando a ponte cede, a crosta sobe pelas canelas.",
     "rarity": "rare",
@@ -8662,7 +8665,7 @@
   },
   {
     "id": "123-123-123.regua-de-corte-do-mestre",
-    "artAssetId": null,
+    "artAssetId": "668275a8ea2bef71d0e718310f97fb83abab505791d4527ed7064a2e1bd510f3.webp",
     "name": "Régua de Corte do Mestre",
     "flavorText": "O mestre corta tudo que ultrapassa o molde. Até feitiço.",
     "rarity": "rare",
@@ -8989,7 +8992,7 @@
   },
   {
     "id": "123-123-123.sinetes-do-voto-partido",
-    "artAssetId": null,
+    "artAssetId": "c786c927212d4aada11607b63c391867b68d3e107031dd8763787ef82dcbe8b2.webp",
     "name": "Sinetes do Voto Partido",
     "flavorText": "Separadas, as metades ainda seguram a mesma muralha.",
     "rarity": "uncommon",
@@ -9342,7 +9345,7 @@
   },
   {
     "id": "123-123-123.tamancos-de-balsa-individual",
-    "artAssetId": null,
+    "artAssetId": "1ddfd0eddebc5b05a8093076cf6a8cf549b9c098e88bcb4343ce9ae5ebbae588.webp",
     "name": "Tamancos de Balsa Individual",
     "flavorText": "A passagem é por pé. O esquerdo aceita fiado.",
     "rarity": "common",
@@ -9902,7 +9905,7 @@
   },
   {
     "id": "123-123-123.veu-da-lua-minguante",
-    "artAssetId": null,
+    "artAssetId": "d41cb5913ce3a9abcf521631e96ceb5434709d7c27918108e49f6cb5ae4ca244.webp",
     "name": "Véu da Lua Minguante",
     "flavorText": "Cada segredo pesa uma noite a menos.",
     "rarity": "epic",
@@ -10015,6 +10018,7 @@
   },
   {
     "id": "123-123-123.viseira-da-via-interditada",
+    "artAssetId": "00839fcca6b25b0162a932780a3bc51c7d7dd70cd91a8f4efb316485a8ee1d2e.webp",
     "name": "Viseira da Via Interditada",
     "flavorText": "A fresta tem a largura exata de uma licença dobrada em quatro.",
     "rarity": "rare",
