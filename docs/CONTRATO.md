@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.111 · **Data:** 2026-12-19
+> **Versão do contrato:** 1.113 · **Data:** 2026-12-20
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -2097,7 +2097,7 @@ type Duration =
   | { kind: 'untilAttackMissed' }
   | { kind: 'untilAbilityUsed'; element: Element | null }
   | { kind: 'forAbilitiesUsed'; count: number }
-  | { kind: 'whileAbilityActive'; cardId: string }
+  | { kind: 'whileAbilityActive'; cardId: string | null } // null = a carta que usou a habilidade (aditivo FEAT-43, v1.112)
   | { kind: 'untilOtherResourceEffectActivated' }
   | { kind: 'untilAnyEffectNullified' }
   | { kind: 'whileEffectActive'; cardId: string; effectIndex: number }
@@ -5361,6 +5361,29 @@ Conteúdo de teste na `fixture` e, para migração, na `123-123-123` (consultar 
 | Slot de habilidade | Equipamento com `enchantment.slots: [{ kind: "ability", minRefinement: 0 }]` num ferreiro com um `effect` e um `ability` (`H`): `enchantOptions` só traz o `ability`. Encantar → 200 e a habilidade aparece no equipamento. Encantamento `ability` com `R` num equipamento sem a etiqueta Espada não aparece em `enchantOptions`. |
 | Migração | Depois do script, `GET /lab/content/abilities?pageSize=100` lista as habilidades antes escritas em `123-123-123` (equipamentos, eventos de combate e chefe final); GET de um equipamento da `123-123-123` traz `abilityIds` e as mesmas `abilities` resolvidas de antes. Rodar o script de novo não muda nada. |
 
+### Aditivo FEAT-43 — `whileAbilityActive` relativa à carta que usa a habilidade — `acordado`
+
+Decisão do autor de 2026-12-20 (SPEC-FRONTEND v2.86, REQ-279, D-153). Uma habilidade global não tem carta de origem, então o `cardId` obrigatório de `whileAbilityActive` não pode ser preenchido no editor. O tipo passa a ser:
+
+```ts
+| { kind: 'whileAbilityActive'; cardId: string | null }
+```
+
+- **`cardId: null`** quer dizer "a carta que usou a habilidade". No `useAbility` (e em toda execução de habilidade de jogador: equipamento, encantamento `ability` e montaria), o backend troca o `null` pelo id da carta que usou a habilidade. O status nasce com esse id resolvido, e o fim dele segue a regra de hoje (devlog 184 do backend): sai quando acaba a Contínua dessa carta; na primeira troca de turno, se não houver Contínua ativa; e no fim do combate.
+- **Habilidade de inimigo** (`holder: 'enemy'`) com `cardId: null` é aceita. O backend usa o id da carta de origem do inimigo que usou a habilidade e mantém o controle individual da habilidade ativa.
+- **`cardId` string** continua como hoje: só exige que a carta exista no catálogo (dados migrados e importados).
+- **Leitura:** `GET /lab/content/abilities/:abilityId`, a lista, a exportação e as cartas com `abilities` resolvidas devolvem o `null` como foi gravado. No status já criado em `statuses`/`effectiveModifiers`, o `cardId` vem resolvido, nunca `null`.
+- **Gravação:** POST/PUT de habilidade, publicação e importação (avulsa e em lote) aceitam `null`. Os outros valores inválidos continuam recusados como hoje.
+- A recusa de `whileSourceActive` em habilidades (aditivo FEAT-11 / FEAT-37) não muda.
+
+| Cenário | Resultado esperado |
+| --- | --- |
+| Habilidade global não Contínua, de jogador, com efeito `modifierFlat` +2 em `attack`, `buff` e `{ kind: 'whileAbilityActive', cardId: null }`, criada e publicada | POST 201, `/publish` 200, e o GET devolve `cardId: null` |
+| Arma com a habilidade acima e uma Contínua de 2 turnos. Usar a Contínua, depois a habilidade, e trocar de turno até o fim da Contínua | Ataque base+2 com status `whileAbilityActive`, `cardId` = id da arma e `remaining: null`. Mantém-se no ciclo 2 e some quando a Contínua acaba |
+| A mesma habilidade numa segunda arma, sem Contínua | O status nasce com o id da segunda arma e some na primeira troca de turno |
+| A mesma habilidade com `cardId: 'nao-existe'` | 400 `CONTENT_INVALID` no caminho da duração |
+| Importação de uma habilidade com `cardId: null` | Aceita; a exportação devolve `null` |
+
 ## 4. Códigos de erro
 
 | Código | Quando acontece | FEAT |
@@ -5634,3 +5657,5 @@ Decisão do autor de 2026-12-16 (README B.26, AA1 e AA2).
 | 1.109 | 2026-12-19 | FE | FEAT-43 `acordado`: os seis ajustes da v1.108 aceitos sem mudança. |
 | 1.110 | 2026-12-19 | BE | FEAT-43 (T-206, aprovado pelo autor): detalhes de `usedBy`, `400` ao renomear rascunho em uso e mensagem própria do `409 CONTENT_IN_USE` de habilidade. Seção continua `acordado`. |
 | 1.111 | 2026-12-19 | BE | FEAT-43 `implementado (BE)` (T-210). URL, versão e relatório de migração. Exemplos de compatibilidade e edição corrigidos para `torso` conforme EquipmentSlot. |
+| 1.112 | 2026-12-20 | FE | Aditivo FEAT-43 `proposto (FE)` (SPEC-FRONTEND v2.86, REQ-279, D-153): `whileAbilityActive.cardId` passa a `string \| null`; `null` = a carta que usou a habilidade, resolvida pelo backend no uso. FEAT-43 continua `implementado (BE)`. |
+| 1.113 | 2026-12-20 | FE | Aditivo FEAT-43 `acordado` após aceite integral da v1.112 pelo BE. Resolução de `null` confirmada também para inimigos. Implementação do aditivo pendente. FEAT-43 original continua `implementado (BE)`. |

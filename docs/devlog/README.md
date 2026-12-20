@@ -273,3 +273,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 242 | T-208 | [Slot de habilidade no ferreiro (FEAT-43)](242-T-208-slot-de-habilidade.md) | concluída |
 | 243 | T-209 | [Habilidades na exportação e importação (FEAT-43)](243-T-209-habilidades-importacao.md) | concluída |
 | 244 | T-210 | [Verificação e entrega da FEAT-43](244-T-210-verificacao-feat-43.md) | concluída |
+| 245 | FEAT-43 | [Sincronização do aditivo de duração](245-FEAT-43-aditivo-duracao.md) | concluída |
