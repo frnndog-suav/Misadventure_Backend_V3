@@ -35,4 +35,4 @@ Passaram 2.787 unitários, 288 E2E, TypeScript e ESLint dos arquivos alterados. 
 
 ## Retomada
 
-Entregar o contrato inteiro ao frontend. A lista usa EditorAbilitySummary sem efeitos, embora o aditivo mencione a lista. Confirmar a interpretação antes de alterar o resumo. Aguardar validação integrada do frontend no backend real. A porta 3333 não foi verificada nesta etapa.
+Em 2026-12-20, o frontend confirmou EditorAbilitySummary sem efeitos. Correção textual em docs/CONTRATO.md v1.115 e atualização desta entrada. Diff conferido, sem alteração funcional ou novos testes. Entregar o contrato inteiro para T-289 (REQ-279, D-153). Aguardar validação integrada da FEAT-43.

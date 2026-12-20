@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.114 · **Data:** 2026-12-20
+> **Versão do contrato:** 1.115 · **Data:** 2026-12-20
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -5372,7 +5372,7 @@ Decisão do autor de 2026-12-20 (SPEC-FRONTEND v2.86, REQ-279, D-153). Uma habil
 - **`cardId: null`** quer dizer "a carta que usou a habilidade". No `useAbility` (e em toda execução de habilidade de jogador: equipamento, encantamento `ability` e montaria), o backend troca o `null` pelo id da carta que usou a habilidade. O status nasce com esse id resolvido, e o fim dele segue a regra de hoje (devlog 184 do backend): sai quando acaba a Contínua dessa carta; na primeira troca de turno, se não houver Contínua ativa; e no fim do combate.
 - **Habilidade de inimigo** (`holder: 'enemy'`) com `cardId: null` é aceita. O backend usa o id da carta de origem do inimigo que usou a habilidade e mantém o controle individual da habilidade ativa.
 - **`cardId` string** continua como hoje: só exige que a carta exista no catálogo (dados migrados e importados).
-- **Leitura:** `GET /lab/content/abilities/:abilityId`, a lista, a exportação e as cartas com `abilities` resolvidas devolvem o `null` como foi gravado. No status já criado em `statuses`/`effectiveModifiers`, o `cardId` vem resolvido, nunca `null`.
+- **Leitura:** `GET /lab/content/abilities/:abilityId`, a exportação e as cartas com `abilities` resolvidas devolvem o `null` como foi gravado. No status já criado em `statuses`/`effectiveModifiers`, o `cardId` vem resolvido, nunca `null`.
 - **Gravação:** POST/PUT de habilidade, publicação e importação (avulsa e em lote) aceitam `null`. Os outros valores inválidos continuam recusados como hoje.
 - A recusa de `whileSourceActive` em habilidades (aditivo FEAT-11 / FEAT-37) não muda.
 
@@ -5660,3 +5660,4 @@ Decisão do autor de 2026-12-16 (README B.26, AA1 e AA2).
 | 1.112 | 2026-12-20 | FE | Aditivo FEAT-43 `proposto (FE)` (SPEC-FRONTEND v2.86, REQ-279, D-153): `whileAbilityActive.cardId` passa a `string \| null`; `null` = a carta que usou a habilidade, resolvida pelo backend no uso. FEAT-43 continua `implementado (BE)`. |
 | 1.113 | 2026-12-20 | FE | Aditivo FEAT-43 `acordado` após aceite integral da v1.112 pelo BE. Resolução de `null` confirmada também para inimigos. Implementação do aditivo pendente. FEAT-43 original continua `implementado (BE)`. |
 | 1.114 | 2026-12-20 | BE | Aditivo FEAT-43 implementado (BE), T-211. Efeitos preservam null no conteúdo e resolvem a carta no status. EditorAbilitySummary continua sem efeitos. Pendente confirmação do frontend sobre a menção à lista e validação integrada. |
+| 1.115 | 2026-12-20 | BE | Aditivo FEAT-43 (T-211 / REQ-267). O frontend confirmou que EditorAbilitySummary permanece sem efeitos. Removida a menção à lista em Leitura. Sem mudança funcional ou novos cenários. Validação integrada pendente. |
