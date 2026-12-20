@@ -40,3 +40,11 @@ Em 2026-12-20, o frontend confirmou EditorAbilitySummary sem efeitos. Correção
 Em 2026-12-20, o frontend confirmou T-289 com MSW (10 E2E, devlog 414) e contrato v1.115 sincronizado. Para a integração, foi ajustada apenas a cópia temporária gerada por `test/prepare-feat-43.cjs content`. Em `abilities.json`, foram publicadas `fixture.relative` (buff acima) e `fixture.continuous` (dois turnos próprios). Em `fixture/equipment.json`, os abilityIds de `fixture.blade-of-dusk` passaram a ser a Contínua e o buff, nessa ordem, e os de `fixture.short-sword` apenas o buff. O preparador original não inclui esses ajustes.
 
 PostgreSQL respondeu a SELECT 1. validate:content aprovou 3 coleções e 32 cartas. Em http://localhost:3333, GET /health retornou ok e 1.114 (v1.115 apenas textual). GET dos dois detalhes de habilidade e das duas cartas confirmou os vínculos publicados e cardId nulo nas habilidades resolvidas. Pendente retorno do frontend sobre a integração, inclusive duração em combate. Único arquivo do repositório alterado nesta verificação foi esta entrada.
+
+### Retorno parcial da T-289 (2026-12-20)
+
+O frontend aprovou a edição, a ajuda, a publicação, o resumo sem efeitos, o ciclo de importação e exportação e o erro de ID inexistente. Prévia lateral pendente no frontend. Dez encontros sem combate revelaram que os desfechos apenas textuais de fixture.howling-wolves impediam sua execução.
+
+Na cópia temporária, PUT /lab/content/cards/fixture.howling-wolves com ambos os desfechos { "text": "" }, um lobo de 500 PV e ataque, precisão, evasão e celeridade zero. PUT da fixture.test-dimension com apenas uma cópia desse evento no baralho urbano. Ambos retornaram 200. GET público das quatro cartas confirmou o baralho, o lobo e as habilidades das armas. isExecutableCombatEvent retornou true para a carta da API. Catálogo válido, health ok (1.114), dois testes do REQ-267 aprovados fora do sandbox após falha do SWC. Sem alteração na fixture versionada ou no contrato.
+
+Retomar em partidas novas em Porto Cinzento, uma por arma, conforme o passo 2. Aguardar os dois combates reais e a correção da prévia lateral. FEAT-43 segue implementado (BE).
