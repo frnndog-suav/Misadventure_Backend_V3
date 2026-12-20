@@ -1,6 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
 
-> **Versão:** 1.78 · **Data:** 2026-12-20
+> **Versão:** 1.79 · **Data:** 2026-12-20
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -95,7 +95,7 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | FEAT-40 | Miniaturas de imagens geradas no upload (revisão do autor de 2026-12-07; [CONTRATO v1.82](CONTRATO.md#feat-40--miniaturas-de-imagens--validado)) | 27, II.6 | validado | validado |
 | FEAT-41 | Realinhar equipamento no ferreiro: escolher o modificador principal da cópia (revisão do autor de 2026-12-17, B.27; [CONTRATO v1.100](CONTRATO.md#feat-41--realinhar-equipamento--validado)) | 25.2, 25.6, 5.1 | validado | validado |
 | FEAT-42 | Amplificar habilidades com custo opcional por unidade e efeitos que dependem da mão. O autor aprovou os 12 equipamentos da T-203 em rascunho. Faces conferidas no frontend na T-276 (B.28, [CONTRATO v1.106](CONTRATO.md#feat-42--amplificar-habilidades--validado)) | 17.1, 17.2, 13 | validado | validado |
-| FEAT-43 | Lista global de habilidades (aba no editor, tabela paginada, página de edição, dropdown com "Ver" e "Editar"), slot de habilidade no encantamento, restrição de habilidade a equipamentos e especializações nas restrições de classe; migração das habilidades de todas as coleções no backend (B.29, [CONTRATO v1.115](CONTRATO.md#feat-43--lista-global-de-habilidades-slot-de-habilidade-e-especializações-nas-restrições--implementado-be)) | 17, 17.3, 17.5, 25.3, 5.1 | pronto | pronto |
+| FEAT-43 | Lista global de habilidades (aba no editor, tabela paginada, página de edição, dropdown com "Ver" e "Editar"), slot de habilidade no encantamento, restrição de habilidade a equipamentos e especializações nas restrições de classe; migração das habilidades de todas as coleções no backend (B.29, [CONTRATO v1.116](CONTRATO.md#feat-43--lista-global-de-habilidades-slot-de-habilidade-e-especializações-nas-restrições--validado)) | 17, 17.3, 17.5, 25.3, 5.1 | validado | validado |
 
 #### Pausa obrigatória para teste do autor
 
@@ -320,3 +320,4 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.76 | 2026-12-19 | FEAT-43 `acordado` (CONTRATO v1.109): ajustes do BE aceitos pelo FE. FE e BE `a fazer`; T-281 liberada. |
 | 1.77 | 2026-12-19 | FEAT-43 pronta no backend (T-210, CONTRATO v1.111). Aguarda validação do frontend. |
 | 1.78 | 2026-12-20 | FEAT-43 pronta no frontend com MSW (T-288, CONTRATO v1.115). Aditivo validado na T-289. Validação integrada e conferência do relatório de migração pendentes na T-287. |
+| 1.79 | 2026-12-20 | FEAT-43 validada na T-287 (CONTRATO v1.116). Conferidas 206 referências em 186 cartas. |

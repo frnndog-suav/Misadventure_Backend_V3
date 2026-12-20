@@ -275,4 +275,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 244 | T-210 | [Verificação e entrega da FEAT-43](244-T-210-verificacao-feat-43.md) | concluída |
 | 245 | FEAT-43 | [Sincronização do aditivo de duração](245-FEAT-43-aditivo-duracao.md) | concluída |
 | 246 | T-211 | [Duração relativa de habilidade (FEAT-43)](246-T-211-duracao-relativa.md) | concluída |
-| 247 | FEAT-43 | [Relatório para T-287](247-feat-43.md) | em andamento |
+| 247 | FEAT-43 | [Relatório da T-287 e fechamento integrado](247-feat-43.md) | concluída |
