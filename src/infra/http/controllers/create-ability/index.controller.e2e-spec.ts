@@ -1,3 +1,4 @@
+import { makeEffect } from '../../../../../test/factories/make-card'
 import request from 'supertest'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import {
@@ -24,6 +25,52 @@ describe('/lab/content/abilities (e2e)', () => {
   })
 
   const server = () => ctx.app.getHttpServer()
+
+  it('REQ-267: grava, substitui e publica duração relativa e recusa carta desconhecida', async () => {
+    const url = '/lab/content/abilities'
+    const effect = makeEffect({
+      text: 'Ataque +2',
+      cost: [],
+      activation: [
+        { kind: 'modifierFlat', changes: [{ modifier: 'attack', amount: 2 }] },
+      ],
+      mark: 'buff',
+      duration: { kind: 'whileAbilityActive', cardId: null },
+    })
+    const ability = makeLibraryAbility({
+      id: 'fixture.relative',
+      target: 'self',
+      power: null,
+      effects: [effect],
+    })
+    const path = url + '/' + ability.id
+    await request(server()).post(url).send(ability).expect(201)
+    await request(server()).put(path).send(ability).expect(200)
+    await request(server())
+      .post(path + '/publish')
+      .expect(200)
+    expect(
+      (await request(server()).get(path).expect(200)).body.ability
+    ).toEqual(ability)
+    const enemy = { ...ability, id: 'fixture.relative-enemy', holder: 'enemy' }
+    await request(server()).post(url).send(enemy).expect(201)
+    const bad = await request(server())
+      .put(path)
+      .send({
+        ...ability,
+        effects: [
+          {
+            ...effect,
+            duration: { kind: 'whileAbilityActive', cardId: 'nao-existe' },
+          },
+        ],
+      })
+      .expect(400)
+    expect(bad.body.error).toMatchObject({
+      code: 'CONTENT_INVALID',
+      details: { fields: [{ path: 'effects.0.duration.cardId' }] },
+    })
+  })
 
   it('REQ-259 (cenário "Criar"): POST → 201 EditorAbility em rascunho; GET devolve o mesmo', async () => {
     const created = await request(server())

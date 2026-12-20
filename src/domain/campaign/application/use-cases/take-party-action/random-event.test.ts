@@ -12,7 +12,14 @@ import {
 } from '@/domain/catalog/enterprise/value-objects/card'
 import type { TDuration } from '@/domain/catalog/enterprise/value-objects/effect'
 import { effectiveModifiers } from '../../../enterprise/effective-modifiers'
-import { abilityEffectDuration } from '../../../enterprise/combat/abilities'
+import {
+  combatActiveStatuses,
+  registerCombatAbility,
+} from '../../../enterprise/combat'
+import {
+  abilityEffectStatus,
+  abilityEffectDuration,
+} from '../../../enterprise/combat/abilities'
 import { GAME_CONFIG_DEFAULTS } from '@/domain/lab/enterprise/value-objects/game-config/defaults'
 import { availableActions } from '../../../enterprise/available-actions'
 import type { TAutomaticTurnEvent } from '../../../enterprise/ai-turn/public-events'
@@ -312,6 +319,7 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
         maxCombatCycles?: number
         actionPoints?: number
         combatCopies?: number
+        weaponId?: string
         extraAbilities?: TExecutableAbility[]
         state?: Partial<TPlayerState>
         completion?: ReturnType<typeof makeDimensionCard>['completion']
@@ -333,6 +341,7 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
         ],
       })
       const weapon = makeEquipmentCard({
+        ...(tune.weaponId && { id: tune.weaponId }),
         abilities: [ability, ...(tune.extraAbilities ?? [])],
         modifiers: [],
       })
@@ -1727,6 +1736,70 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
           abilityId: continuous.id,
           equipmentSlot: 'weapon',
         })
+
+      it('REQ-267: dois inimigos da carta, só o primeiro mantém o buff', async () => {
+        const enemy = makeEnemy({ count: 2 })
+        const game = setup({
+          combatOnly: true,
+          player: { peak: 0 },
+          combatCard: makeCombatEventCard({
+            enemies: [enemy],
+            goodOutcome: emptyOutcome,
+            badOutcome: emptyOutcome,
+          }),
+        })
+        await game.reveal()
+        const battle = game.party().combat!
+        const [first, second] = battle.enemies
+        const { state } = registerCombatAbility(
+          battle,
+          first.id,
+          null,
+          continuous,
+          first.health
+        )
+        const effect = makeEffect({
+          mark: 'buff',
+          duration: { kind: 'whileAbilityActive', cardId: null },
+        })
+        const status = abilityEffectStatus(effect, state.card.id, 'buff', 0)!
+        expect(status.duration).toEqual({
+          kind: 'whileAbilityActive',
+          cardId: state.card.id,
+        })
+        expect(combatActiveStatuses(state, first.id, [status])).toEqual([
+          status,
+        ])
+        expect(combatActiveStatuses(state, second.id, [status])).toEqual([])
+      })
+
+      it('REQ-267: a mesma habilidade acompanha a Contínua de cada arma', async () => {
+        for (const active of [true, false]) {
+          const weaponId = active ? WEAPON : 'fixture.other-blade'
+          const game = arena(
+            500,
+            'attack',
+            { kind: 'whileAbilityActive', cardId: null },
+            { ...keep, weaponId, extraAbilities: active ? [continuous] : [] }
+          )
+          await game.game.reveal()
+          const base = game.value()!
+          if (active) await activate(game)
+          await game.use()
+          for (let cycle = 1; cycle <= (active ? 2 : 1); cycle++) {
+            expect(game.statuses()).toMatchObject([
+              {
+                duration: { kind: 'whileAbilityActive', cardId: weaponId },
+                remaining: null,
+              },
+            ])
+            expect(game.value()).toBe(base + 2)
+            await game.game.accept({ type: 'endCombatTurn', ...game.turn() })
+          }
+          expect(game.statuses()).toEqual([])
+          expect(game.value()).toBe(base)
+        }
+      })
 
       it('REQ-194: whileAbilityActive dentro da própria contínua — a duração da habilidade substitui a do efeito', async () => {
         const game = arena(500, 'attack', own, keep)

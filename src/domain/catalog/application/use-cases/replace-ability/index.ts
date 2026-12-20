@@ -8,11 +8,11 @@ import { ContentInvalidError } from '@/domain/catalog/application/use-cases/_err
 import { ContentLockedError } from '@/domain/catalog/application/use-cases/_errors/content-locked-error'
 import { loadAbilityUsages } from '@/domain/catalog/application/use-cases/_shared/ability-usage'
 import {
+  editorAbilityIssues,
   toEditorAbility,
   withoutSpecializationNames,
 } from '@/domain/catalog/application/use-cases/_shared/editor-ability'
 import { abilityEditFields } from '@/domain/catalog/enterprise/ability-references'
-import { libraryAbilityIssues } from '@/domain/catalog/enterprise/library-ability'
 import type { TEditorAbility } from '@/domain/catalog/enterprise/value-objects/library-ability'
 
 export type TReplaceAbilityUseCaseRequest = {
@@ -53,10 +53,7 @@ export class ReplaceAbilityUseCase {
     if (parsed.isLeft()) return left(new ContentInvalidError(parsed.value))
 
     const ability = withoutSpecializationNames(parsed.value)
-    const classes = (await this.contentStore.listEditorClasses()).map(
-      ({ classDefinition }) => classDefinition
-    )
-    const issues = libraryAbilityIssues(ability, classes)
+    const issues = await editorAbilityIssues(this.contentStore, ability)
     if (issues.length > 0) return left(new ContentInvalidError(issues))
 
     const renamed = ability.id !== abilityId

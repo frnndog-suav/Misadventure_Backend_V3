@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.113 · **Data:** 2026-12-20
+> **Versão do contrato:** 1.114 · **Data:** 2026-12-20
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -5228,7 +5228,7 @@ Só nos e2e do backend: `donateLife` e `payGold` por unidade; Área com Poder am
 
 ### FEAT-43 — Lista global de habilidades, slot de habilidade e especializações nas restrições — `implementado (BE)`
 
-Entrega T-210 em `http://localhost:3333`, `GET /health` com `contractVersion: "1.111"`. Usar o preparador `test/prepare-feat-43.cjs content` para a fixture e `migration` para a cópia de conteúdo real. Relatório `content/ability-migration-report.json` com 198 habilidades, 17 arquivos alterados, 25 renomeações, nenhum legado e nenhum encantamento dividido.
+Entrega T-210 e T-211 em `http://localhost:3333`, `GET /health` com `contractVersion: "1.114"`. Usar o preparador `test/prepare-feat-43.cjs content` para a fixture e `migration` para a cópia de conteúdo real. Relatório `content/ability-migration-report.json` com 198 habilidades, 17 arquivos alterados, 25 renomeações, nenhum legado e nenhum encantamento dividido.
 
 Regras: README 17 (lista global), 17.3 (restrição de equipamento e especializações), 17.5, 25.3 (slot de habilidade), 5.1; Apêndice B AD1 a AD4 (B.29, 2026-12-19). Estende a FEAT-04, a FEAT-13, a FEAT-15 (especializações), a FEAT-17 (ferreiro), a FEAT-31/36/37 (editor) e a FEAT-42 sem mudar o que o jogador recebe nas telas da partida, a não ser os campos novos abaixo.
 
@@ -5361,7 +5361,7 @@ Conteúdo de teste na `fixture` e, para migração, na `123-123-123` (consultar 
 | Slot de habilidade | Equipamento com `enchantment.slots: [{ kind: "ability", minRefinement: 0 }]` num ferreiro com um `effect` e um `ability` (`H`): `enchantOptions` só traz o `ability`. Encantar → 200 e a habilidade aparece no equipamento. Encantamento `ability` com `R` num equipamento sem a etiqueta Espada não aparece em `enchantOptions`. |
 | Migração | Depois do script, `GET /lab/content/abilities?pageSize=100` lista as habilidades antes escritas em `123-123-123` (equipamentos, eventos de combate e chefe final); GET de um equipamento da `123-123-123` traz `abilityIds` e as mesmas `abilities` resolvidas de antes. Rodar o script de novo não muda nada. |
 
-### Aditivo FEAT-43 — `whileAbilityActive` relativa à carta que usa a habilidade — `acordado`
+### Aditivo FEAT-43 — `whileAbilityActive` relativa à carta que usa a habilidade — `implementado (BE)`
 
 Decisão do autor de 2026-12-20 (SPEC-FRONTEND v2.86, REQ-279, D-153). Uma habilidade global não tem carta de origem, então o `cardId` obrigatório de `whileAbilityActive` não pode ser preenchido no editor. O tipo passa a ser:
 
@@ -5659,3 +5659,4 @@ Decisão do autor de 2026-12-16 (README B.26, AA1 e AA2).
 | 1.111 | 2026-12-19 | BE | FEAT-43 `implementado (BE)` (T-210). URL, versão e relatório de migração. Exemplos de compatibilidade e edição corrigidos para `torso` conforme EquipmentSlot. |
 | 1.112 | 2026-12-20 | FE | Aditivo FEAT-43 `proposto (FE)` (SPEC-FRONTEND v2.86, REQ-279, D-153): `whileAbilityActive.cardId` passa a `string \| null`; `null` = a carta que usou a habilidade, resolvida pelo backend no uso. FEAT-43 continua `implementado (BE)`. |
 | 1.113 | 2026-12-20 | FE | Aditivo FEAT-43 `acordado` após aceite integral da v1.112 pelo BE. Resolução de `null` confirmada também para inimigos. Implementação do aditivo pendente. FEAT-43 original continua `implementado (BE)`. |
+| 1.114 | 2026-12-20 | BE | Aditivo FEAT-43 implementado (BE), T-211. Efeitos preservam null no conteúdo e resolvem a carta no status. EditorAbilitySummary continua sem efeitos. Pendente confirmação do frontend sobre a menção à lista e validação integrada. |

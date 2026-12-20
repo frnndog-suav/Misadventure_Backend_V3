@@ -25,6 +25,7 @@ import {
 } from '../../../../../test/factories/make-asset-file'
 import type { TZoneCard } from '@/domain/catalog/enterprise/value-objects/card'
 import {
+  makeEffect,
   makeEquipmentCard,
   makeCombatEventCard,
   makeZoneCard,
@@ -146,8 +147,24 @@ describe('Importação de lotes pela API', () => {
     if (root) await rm(root, { recursive: true, force: true })
   })
 
-  it('REQ-265: prévia e lote reaproveitam iguais e recusam conflitos', async () => {
-    const ability = makeLibraryAbility({ id: 'batch-cut' })
+  it('REQ-265/REQ-267: prévia e lote reaproveitam iguais e recusam conflitos', async () => {
+    const ability = makeLibraryAbility({
+      id: 'batch-cut',
+      effects: [
+        makeEffect({
+          text: 'Ataque +2',
+          cost: [],
+          activation: [
+            {
+              kind: 'modifierFlat',
+              changes: [{ modifier: 'attack', amount: 2 }],
+            },
+          ],
+          mark: 'buff',
+          duration: { kind: 'whileAbilityActive', cardId: null },
+        }),
+      ],
+    })
     const bundle = (id: string, power = 6) => ({
       ...file(id),
       abilities: [{ ...ability, power }],
@@ -174,8 +191,24 @@ describe('Importação de lotes pela API', () => {
     }
   })
 
-  it('REQ-265: avulso exporta, protege uso externo e permite troca compatível', async () => {
-    const ability = makeLibraryAbility({ id: 'single-cut' })
+  it('REQ-265/REQ-267: avulso exporta, protege uso externo e permite troca compatível', async () => {
+    const ability = makeLibraryAbility({
+      id: 'single-cut',
+      effects: [
+        makeEffect({
+          text: 'Ataque +2',
+          cost: [],
+          activation: [
+            {
+              kind: 'modifierFlat',
+              changes: [{ modifier: 'attack', amount: 2 }],
+            },
+          ],
+          mark: 'buff',
+          duration: { kind: 'whileAbilityActive', cardId: null },
+        }),
+      ],
+    })
     const card = makeEquipmentCard({
       collectionId: 'single-one',
       id: 'single-one.sword',
@@ -192,6 +225,10 @@ describe('Importação de lotes pela API', () => {
       request(app.getHttpServer())
         .get('/lab/content/collections/single-one/export')
         .expect(200)
+    const resolved = await request(app.getHttpServer())
+      .get('/lab/content/cards/single-one.sword')
+      .expect(200)
+    expect(resolved.body.card.abilities[0].effects).toEqual(ability.effects)
     expect((await read()).body.abilities).toEqual([ability])
     const changed = {
       ...file('single-two'),

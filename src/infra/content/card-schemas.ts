@@ -49,12 +49,20 @@ const text = z.string().min(1)
 const flavorText = z.string().min(1).nullable()
 const ruleText = z.strictObject({ text })
 const legacyAbility = z.strictObject({ name: text, text })
+// REQ-267: só efeitos de habilidade podem referir a própria carta por null.
+const abilityEffectSchema = effectSchema.extend({
+  duration: z.union([
+    durationSchema,
+    z.strictObject({ kind: z.literal('whileAbilityActive'), cardId: z.null() }),
+  ]),
+})
+
 /** REQ-250: faixas e regras entre campos ficam na integridade. */
 const abilityAmplify = z.strictObject({
   unitCost: z.array(costSchema),
   maxUnits: z.number(),
   powerPerUnit: z.number(),
-  effectsPerUnit: z.array(effectSchema),
+  effectsPerUnit: z.array(abilityEffectSchema),
   text: z.string(),
 })
 /** REQ-263: o `name` só existe na saída; na entrada é aceito e descartado. */
@@ -71,7 +79,7 @@ const executableAbility = legacyAbility.extend({
   element: z.enum(ELEMENTS).nullable(),
   cost: z.array(costSchema),
   power: z.number().int().nonnegative().nullable(),
-  effects: z.array(effectSchema),
+  effects: z.array(abilityEffectSchema),
   cooldown: z.number().int().nonnegative(),
   timing: z.enum(['combat', 'outsideCombat', 'both']),
   classRestriction: z.array(z.enum(PLAYER_CLASSES)),

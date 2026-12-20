@@ -160,7 +160,10 @@ export function abilityEffectStatus(
     text,
     mark,
     activation,
-    duration,
+    duration:
+      duration.kind === 'whileAbilityActive' && duration.cardId === null
+        ? { ...duration, cardId: sourceCardId }
+        : duration,
     remaining:
       duration.kind === 'forOwnTurns' || duration.kind === 'forOwnCombatTurns'
         ? duration.turns

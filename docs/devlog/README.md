@@ -274,3 +274,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 243 | T-209 | [Habilidades na exportação e importação (FEAT-43)](243-T-209-habilidades-importacao.md) | concluída |
 | 244 | T-210 | [Verificação e entrega da FEAT-43](244-T-210-verificacao-feat-43.md) | concluída |
 | 245 | FEAT-43 | [Sincronização do aditivo de duração](245-FEAT-43-aditivo-duracao.md) | concluída |
+| 246 | T-211 | [Duração relativa de habilidade (FEAT-43)](246-T-211-duracao-relativa.md) | concluída |

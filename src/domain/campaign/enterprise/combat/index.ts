@@ -892,7 +892,8 @@ function applyEnemyEffect(
   effect: TEffect,
   statusId: string,
   index: number,
-  config: TGameConfigValues
+  config: TGameConfigValues,
+  sourceCardId = state.card.id
 ) {
   let changed = enemy
   for (const activation of effect.activation) {
@@ -948,7 +949,7 @@ function applyEnemyEffect(
       }
     }
   }
-  const status = abilityEffectStatus(effect, state.card.id, statusId, index)
+  const status = abilityEffectStatus(effect, sourceCardId, statusId, index)
   if (status) changed = { ...changed, statuses: [...changed.statuses, status] }
   return enemyWithModifiers(state, changed, config)
 }
@@ -961,6 +962,7 @@ export function resolvePlayerAbility(
     'id' | 'form' | 'channel' | 'power' | 'element' | 'effects' | 'duration'
   >,
   targets: readonly CombatEnemy[],
+  sourceCardId: string,
   config: TGameConfigValues,
   rng: SeededRng
 ) {
@@ -1110,7 +1112,8 @@ export function resolvePlayerAbility(
                 effect,
                 `${state.turn.id}:${enemy.id}:${ability.id}:${index}`,
                 index,
-                config
+                config,
+                sourceCardId
               )
             : entry
         ),
@@ -1611,7 +1614,7 @@ function resolveEnemyAbilities(
         }
         const status = abilityEffectStatus(
           effect,
-          ability.id,
+          state.card.id,
           `${state.turn.id}:${use}:${effectIndex}`,
           effectIndex
         )

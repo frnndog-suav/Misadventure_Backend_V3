@@ -417,7 +417,7 @@ export type TDuration =
   | Readonly<{ kind: 'untilAttackMissed' }>
   | Readonly<{ kind: 'untilAbilityUsed'; element: TElement | null }>
   | Readonly<{ kind: 'forAbilitiesUsed'; count: number }>
-  | Readonly<{ kind: 'whileAbilityActive'; cardId: string }>
+  | Readonly<{ kind: 'whileAbilityActive'; cardId: string | null }>
   | Readonly<{ kind: 'untilOtherResourceEffectActivated' }>
   | Readonly<{ kind: 'untilAnyEffectNullified' }>
   | Readonly<{ kind: 'whileEffectActive'; cardId: string; effectIndex: number }>

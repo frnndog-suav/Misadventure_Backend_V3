@@ -5,10 +5,10 @@ import { ContentStore } from '@/domain/catalog/application/repositories/content-
 import { ContentIdTakenError } from '@/domain/catalog/application/use-cases/_errors/content-id-taken-error'
 import { ContentInvalidError } from '@/domain/catalog/application/use-cases/_errors/content-invalid-error'
 import {
+  editorAbilityIssues,
   toEditorAbility,
   withoutSpecializationNames,
 } from '@/domain/catalog/application/use-cases/_shared/editor-ability'
-import { libraryAbilityIssues } from '@/domain/catalog/enterprise/library-ability'
 import type { TEditorAbility } from '@/domain/catalog/enterprise/value-objects/library-ability'
 
 export type TCreateAbilityUseCaseRequest = { body: unknown }
@@ -33,10 +33,7 @@ export class CreateAbilityUseCase {
     if (parsed.isLeft()) return left(new ContentInvalidError(parsed.value))
 
     const ability = withoutSpecializationNames(parsed.value)
-    const classes = (await this.contentStore.listEditorClasses()).map(
-      ({ classDefinition }) => classDefinition
-    )
-    const issues = libraryAbilityIssues(ability, classes)
+    const issues = await editorAbilityIssues(this.contentStore, ability)
     if (issues.length > 0) return left(new ContentInvalidError(issues))
 
     if (await this.contentStore.findAbility(ability.id)) {

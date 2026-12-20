@@ -1,3 +1,4 @@
+import { abilityDurationIssues } from '../_shared/editor-ability'
 import {
   readAbilities,
   planAbilities,
@@ -267,6 +268,17 @@ export class ImportCollectionUseCase {
         ...outside.map(({ card }) => card),
         ...parsedCards.map(({ card }) => card),
       ]
+      const knownIds = new Set(knownCards.map((card) => card.id))
+      for (const { index, entry } of changes.values()) {
+        const problems = await abilityDurationIssues(entry.ability, (id) =>
+          Promise.resolve(knownIds.has(id))
+        )
+        for (const issue of problems)
+          issues.push({
+            ...issue,
+            path: 'abilities.' + index + '.' + issue.path,
+          })
+      }
       for (const { index, card, status } of parsedCards) {
         if (status !== 'published') continue
         for (const issue of [

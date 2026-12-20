@@ -1,3 +1,5 @@
+import { libraryAbilityIssues } from '@/domain/catalog/enterprise/library-ability'
+import type { TContentIssue } from '@/domain/catalog/enterprise/value-objects/content'
 import type { TContentReader } from '@/domain/catalog/application/repositories/content-store'
 import type {
   TClassDefinition,
@@ -74,4 +76,44 @@ export async function toEditorAbility(
         .get(ability.id)
         ?.map(({ usage }) => usage) ?? [],
   }
+}
+
+export async function abilityDurationIssues(
+  ability: TLibraryAbility,
+  exists: (id: string) => Promise<boolean>
+): Promise<TContentIssue[]> {
+  const issues: TContentIssue[] = []
+  for (const [path, effects] of [
+    ['effects', ability.effects],
+    ['amplify.effectsPerUnit', ability.amplify?.effectsPerUnit ?? []],
+  ] as const) {
+    for (const [index, { duration }] of effects.entries()) {
+      if (
+        duration.kind === 'whileAbilityActive' &&
+        duration.cardId !== null &&
+        !(await exists(duration.cardId))
+      )
+        issues.push({
+          path: path + '.' + index + '.duration.cardId',
+          reason: 'unknownCard',
+        })
+    }
+  }
+  return issues
+}
+
+export async function editorAbilityIssues(
+  store: TContentReader,
+  ability: TLibraryAbility
+) {
+  const classes = (await store.listEditorClasses()).map(
+    ({ classDefinition }) => classDefinition
+  )
+  return [
+    ...libraryAbilityIssues(ability, classes),
+    ...(await abilityDurationIssues(
+      ability,
+      async (id) => !!(await store.findEditorCard(id))
+    )),
+  ]
 }

@@ -3513,6 +3513,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
           ),
           { ...ability, effects },
           targets,
+          card.id,
           this.config,
           rng
         )
@@ -3653,6 +3654,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
             duration: null,
           },
           [target],
+          origin.cardId,
           this.config,
           rng
         )
@@ -4148,6 +4150,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
           effects: [{ ...effect, trigger: null }],
         },
         battle.enemies.filter(({ id }) => targetIds.includes(id)),
+        origin.cardId,
         this.config,
         rng
       )

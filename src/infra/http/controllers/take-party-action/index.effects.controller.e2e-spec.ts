@@ -238,9 +238,10 @@ describe('FEAT-11 — efeitos e status (e2e)', () => {
     const response = await request(server())
       .get('/catalog/collections/fixture/cards')
       .expect(200)
-    expect(response.body).toHaveLength(30)
+    expect(response.body).toHaveLength(31)
     expect(response.body).toEqual(
       expect.arrayContaining([
+        expect.objectContaining({ id: 'fixture.rune-axe', type: 'equipment' }),
         expect.objectContaining({ id: TONIC, type: 'item' }),
         expect.objectContaining({ id: COIN, type: 'item' }),
         expect.objectContaining({ id: ARMOR, type: 'equipment' }),
