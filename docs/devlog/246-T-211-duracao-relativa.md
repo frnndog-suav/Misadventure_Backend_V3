@@ -36,3 +36,7 @@ Passaram 2.787 unitários, 288 E2E, TypeScript e ESLint dos arquivos alterados. 
 ## Retomada
 
 Em 2026-12-20, o frontend confirmou EditorAbilitySummary sem efeitos. Correção textual em docs/CONTRATO.md v1.115 e atualização desta entrada. Diff conferido, sem alteração funcional ou novos testes. Entregar o contrato inteiro para T-289 (REQ-279, D-153). Aguardar validação integrada da FEAT-43.
+
+Em 2026-12-20, o frontend confirmou T-289 com MSW (10 E2E, devlog 414) e contrato v1.115 sincronizado. Para a integração, foi ajustada apenas a cópia temporária gerada por `test/prepare-feat-43.cjs content`. Em `abilities.json`, foram publicadas `fixture.relative` (buff acima) e `fixture.continuous` (dois turnos próprios). Em `fixture/equipment.json`, os abilityIds de `fixture.blade-of-dusk` passaram a ser a Contínua e o buff, nessa ordem, e os de `fixture.short-sword` apenas o buff. O preparador original não inclui esses ajustes.
+
+PostgreSQL respondeu a SELECT 1. validate:content aprovou 3 coleções e 32 cartas. Em http://localhost:3333, GET /health retornou ok e 1.114 (v1.115 apenas textual). GET dos dois detalhes de habilidade e das duas cartas confirmou os vínculos publicados e cardId nulo nas habilidades resolvidas. Pendente retorno do frontend sobre a integração, inclusive duração em combate. Único arquivo do repositório alterado nesta verificação foi esta entrada.
