@@ -1,6 +1,6 @@
 # 253 — T-214 — Galeria padrão de avatares (FEAT-39)
 
-2026-12-21 · aguardando verificação HTTP · Spec 1.100 · Contrato 1.124 · Horas a preencher
+2026-12-21 · concluída · Spec 1.100 · Contrato 1.124 · Horas a preencher
 
 ## Objetivo e decisões
 
@@ -22,14 +22,11 @@ npm run test:e2e -- controllers/list-avatars
 
 11 miniaturas geradas, 8 coleções e 779 cartas válidas, 21 unitários e 3 E2E aprovados.
 
-## Pendências
+## Verificação HTTP e ponte com o frontend
 
-A porta 3333 recusou a conexão. Com o backend do autor em CONTENT_DIR=content, conferir GET /catalog/avatars, HTTP 200, 12 itens iniciais de Alquimista a Patrulheiro com URLs de imagem e miniatura, seguidos de eventuais uploads. Depois avisar o frontend para T-305. T-215 separada, sem exclusões.
-## Verifica??o HTTP e ponte com o frontend
+GET /catalog/avatars retornou 200. Os 12 primeiros itens conferem em ordem, ID, nome, origem e URLs. As 24 imagens e miniaturas servidas conferem byte a byte com o disco.
 
-Com o backend ativo, GET http://localhost:3333/catalog/avatars retornou 200. Os 12 primeiros itens conferem em ordem, id, nome, origem, assetId e URLs. As 12 imagens e 12 miniaturas servidas em localhost:8080 conferem byte a byte com o disco. Em seguida vieram tr?s itens de origem uploaded com o nome Imagem enviada. Nenhum foi removido. A classifica??o fica para T-215.
-
-Aviso ao frontend para validar Novo jogo na T-305, sem altera??o de contrato. Aguardando retorno visual.
+T-305, devlog 438 do frontend, Chromium sem MSW. Aprovados os 12 avatares, ordem, imagens, miniaturas, seleção, retrato, fechamento e reabertura do modal, sem Avatar A/B. Demais cenários da T-305 pendentes. O 404 do primeiro upload segue na T-215.
 
 ## Commit sugerido
 
