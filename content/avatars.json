@@ -1,1 +1,62 @@
-[]
+[
+  {
+    "id": "alquimista",
+    "name": "Alquimista",
+    "assetId": "d2edeb6072312fd8806c9b1f1836a3b3c78862222b7f967dea2cccf677ab576d.webp"
+  },
+  {
+    "id": "artifice",
+    "name": "Artífice",
+    "assetId": "866a36536420980768c6afb08180999022607c06fa6c47c358d02e6249f78688.webp"
+  },
+  {
+    "id": "bardo",
+    "name": "Bardo",
+    "assetId": "755d1fa64eb77c71fc1ebc8cc8a5c80be624af616af2e3cc108f0749e12c8cbd.webp"
+  },
+  {
+    "id": "bruxo",
+    "name": "Bruxo",
+    "assetId": "d20054c7802295e76dd7c23a6b01255518b6217d8fb9fbc21b5fd31b25c7db0e.webp"
+  },
+  {
+    "id": "clerigo",
+    "name": "Clérigo",
+    "assetId": "425acb20b3c71295a652a870722e7e6bba301e7f19abbdf204adda18c32cebb6.webp"
+  },
+  {
+    "id": "druida",
+    "name": "Druida",
+    "assetId": "1abb3034043b08b628c6ed9a6e676cff4b2c4eb0a344b52c5db648343cbfcce7.webp"
+  },
+  {
+    "id": "feiticeira",
+    "name": "Feiticeira",
+    "assetId": "06cd23cbb3242d7c40712a7bc009459cca59a2a99bc9765f6472119aa032ad50.webp"
+  },
+  {
+    "id": "guerreiro",
+    "name": "Guerreiro",
+    "assetId": "c89fc1d2dd478a36b23d996c30414dcf7f760f9da240f376a8a7984636e18e3a.webp"
+  },
+  {
+    "id": "ladino",
+    "name": "Ladino",
+    "assetId": "1388ead79ebf6a0c01d433c6f1a2a851d4991a0ad71173d7729b09a9ebe6a31e.webp"
+  },
+  {
+    "id": "mago",
+    "name": "Mago",
+    "assetId": "0bc8b6a2fb1fa04ff371def48f62f4085142a636516cf9e9a32c7b6a4ed5c7df.webp"
+  },
+  {
+    "id": "monge",
+    "name": "Monge",
+    "assetId": "6904fe2746adec0232423f7c7a9ec04f8e2c473235a42de54308d2132140c7d3.webp"
+  },
+  {
+    "id": "patrulheiro",
+    "name": "Patrulheiro",
+    "assetId": "01578967b74c9fa90c35b187ad29f87911525809513a0f2c1dec86a7719bbf6d.webp"
+  }
+]
