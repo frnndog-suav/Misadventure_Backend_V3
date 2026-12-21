@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.96 · **Data:** 2026-12-21
+> **Versão da spec:** 1.97 · **Data:** 2026-12-21
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -1239,10 +1239,10 @@ Pré-requisito cumprido: seção FEAT-43 `acordado` no CONTRATO v1.109. O contra
 - [x] **T-204 — Lista global (REQ-259, REQ-260, D-207).** Tipos `TLibraryAbility` e companhia, `specializationRestriction` em `TExecutableAbility` (ausente = `[]`), schemas Zod, `content/abilities.json` no `FileContentStore`, os sete casos de uso, `AbilityNotFoundError`, controllers e presenters, filtros e `fit*`. Fixture com `fixture.flame-cut` (`H`), `fixture.shatter` (`E`) e `fixture.sword-only` (`R`) (`content-author`). TDD: unitários de cada recusa e de cada filtro; e2e dos cenários "Lista paginada", "Filtros", "Compatível" e "Criar" (até o `draft`). Sem migração do Drizzle.
 - [x] **T-205 — Cartas por referência e migração (REQ-261, REQ-266, D-208 a D-210).** `abilityIds`/`abilityId` na entrada e nos arquivos de equipamento, montaria, inimigos (combate, missão, chefe final) e encantamento `ability`; resolução no catálogo; regras de referência em `checkCatalogIntegrity`; script `migrate:abilities` com relatório; tabela de renomeações e save v12 no mapper. O autor roda o script em `content/` e confere o relatório; `validate:content` verde em todas as coleções. TDD: unitários do script (iguais unidos, sufixo, `holder`, `status`, divisão do ferreiro, `preferredAbilityIds`, idempotência) e do mapper v11→v12; e2e do cenário "Pool de inimigo" e de "Migração". **Docker** para o e2e.
 - [x] **T-206 — Edição viva, publicação e remoção (REQ-262).** `usedBy` real, `PUT` que invalida carta → 400 com `details.usedBy`, `DELETE` em uso → 409, carta publicada com habilidade em rascunho → 400. TDD: unitários; e2e dos cenários "Criar e publicar", "Edição viva" e "Remover".
-- [ ] **T-207 — Especializações nas restrições (REQ-263).** `specializationRestriction` em `EquipmentCard` (conteúdo, editor, catálogo), na conferência de equipar e no filtro de `usableAbilities`/opções de combate. TDD: unitários com Guerreiro sem especialização e Cavaleiro com e sem a trava; e2e do cenário "Especialização".
-- [ ] **T-208 — Slot de habilidade no ferreiro (REQ-264, D-209 a).** `TEnchantmentKind` `ability`, conteúdo do ferreiro com `abilityId`, filtro de `enchantOptions` por tipo e restrição, custo e limiar de `effect`, `AppliedEnchantment` `ability` lendo a lista na hora. TDD: unitários com `fixedRng`; e2e do cenário "Slot de habilidade".
-- [ ] **T-209 — Exportar e importar (REQ-265).** `CollectionExport.abilities`, reaproveitamento, `409` sem `replace`, `400` com `usedBy` fora do arquivo. TDD: unitários e e2e (avulso e lote).
-- [ ] **T-210 — Verificação e entrega para o frontend (FEAT-43).** Preparador reproduzível, `curl` de todos os cenários do contrato contra a API real, `/contrato` marca a FEAT-43 `implementado (BE)` com URL, `contractVersion` e o relatório da migração. `validado` só com o retorno do frontend.
+- [x] **T-207 — Especializações nas restrições (REQ-263).** `specializationRestriction` em `EquipmentCard` (conteúdo, editor, catálogo), na conferência de equipar e no filtro de `usableAbilities`/opções de combate. TDD: unitários com Guerreiro sem especialização e Cavaleiro com e sem a trava; e2e do cenário "Especialização".
+- [x] **T-208 — Slot de habilidade no ferreiro (REQ-264, D-209 a).** `TEnchantmentKind` `ability`, conteúdo do ferreiro com `abilityId`, filtro de `enchantOptions` por tipo e restrição, custo e limiar de `effect`, `AppliedEnchantment` `ability` lendo a lista na hora. TDD: unitários com `fixedRng`; e2e do cenário "Slot de habilidade".
+- [x] **T-209 — Exportar e importar (REQ-265).** `CollectionExport.abilities`, reaproveitamento, `409` sem `replace`, `400` com `usedBy` fora do arquivo. TDD: unitários e e2e (avulso e lote).
+- [x] **T-210 — Verificação e entrega para o frontend (FEAT-43).** Preparador reproduzível, `curl` de todos os cenários do contrato contra a API real, `/contrato` marca a FEAT-43 `implementado (BE)` com URL, `contractVersion` e o relatório da migração. `validado` só com o retorno do frontend.
 - [x] **T-211 — Resolver a carta de origem de whileAbilityActive (REQ-267).** TDD de combate e E2E do editor e intercâmbio conforme aditivo FEAT-43 v1.113.
 
 ### Aditivo FEAT-05 — Saves paginados
@@ -1453,3 +1453,4 @@ Pré-requisito cumprido: seção FEAT-43 `acordado` no CONTRATO v1.109. O contra
 | 1.94 | 2026-12-20 | T-211 e REQ-267, duração relativa de habilidades conforme aditivo FEAT-43 v1.113. |
 | 1.95 | 2026-12-21 | Planejamento do aditivo FEAT-05 de saves paginados (CONTRATO v1.118 `acordado`): REQ-268 a REQ-270 (altera REQ-18), D-216, T-212. Sem migração do Drizzle. |
 | 1.96 | 2026-12-21 | T-212 concluída: `ListPartiesUseCase.execute(query)` filtra, ordena e pagina (REQ-268 a REQ-270, D-216), devolve `{ parties, total, page, pageSize }` ou `PartyQueryInvalidError`; controller com `@Query()` e presenter `PartyPagePresenter`; `PARTY_QUERY_INVALID` → 400. Datas aceitas: ISO 8601 com data, hora e fuso (`Z` ou ±hh:mm); data sem fuso é `invalidDate`. Sem migração. |
+| 1.97 | 2026-12-21 | Correção de status: T-207 a T-210 marcadas `[x]` (já concluídas, devlog 241 a 244; FEAT-43 `validado`). Sem mudança de comportamento. |
