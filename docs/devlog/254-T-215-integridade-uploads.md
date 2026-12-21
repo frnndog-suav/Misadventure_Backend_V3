@@ -1,6 +1,6 @@
 # 254 — T-215 — Integridade dos uploads da galeria
 
-2026-12-21 · aguardando revalidação · Spec 1.100 · Contrato 1.124 · Horas a preencher
+2026-12-21 · concluída · Spec 1.100 · Contrato 1.124 · Horas a preencher
 
 ## Diagnóstico e decisão
 
@@ -33,7 +33,11 @@ Validadas 8 coleções e 779 cartas. O primeiro PNG passou de 404 para 200 image
 
 Após o reinício confirmado pelo autor, GET /catalog/avatars retornou 200 com os 12 padrões na ordem esperada e os três uploads. As 30 respostas de imagem e miniatura da galeria e as quatro dos fundos enviados retornaram 200, com tipo correto, bytes idênticos ao disco e decodificação por sharp. Os hashes dos 15 originais da galeria conferem.
 
-Aviso ao frontend para revalidar a T-305 no Chromium sem MSW. Pendente confirmar a exibição do primeiro upload vermelho de 1×1 e a seleção sem erro de decodificação.
+Em 2026-12-21, o frontend confirmou no devlog 438 a revalidação em Chromium com API real e MSW desligado. Os três uploads e miniaturas retornaram 200. O PNG vermelho 1×1 foi selecionado sem erro e o grupo foi criado com o mesmo avatarId (201). Grupo Galeria T305 e três novos uploads preservados.
+
+T-305 / REQ-287 — Evidência complementar da T-214. Teste temporário com Vitest e Nest em processo, sem banco, com dependências externas simuladas. Extrair content de 3a347d4 por git archive em diretório temporário e iniciar ContentModule. Resultado esperado e observado, exatamente 12 IDs na ordem da REQ-273. Pelo ReplaceAvatarUseCase do Editor, alterar o nome de alquimista para Alquimista T305 e usar a imagem de artifice. Fechar o módulo e criar outra instância na mesma pasta. A lista completa manteve a edição e os outros 11 registros em ordem, sem duplicação mesmo com imagem compartilhada.
+
+Dois testes aprovados (verificação temporária e default-avatars.test.ts). Removido o teste temporário. Alterados apenas este registro e o índice do devlog. Cabe ao frontend registrar a evidência e concluir a T-305.
 
 ## Commit sugerido
 
