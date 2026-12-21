@@ -1,6 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
 
-> **Versão:** 1.86 · **Data:** 2026-12-21
+> **Versão:** 1.87 · **Data:** 2026-12-21
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -328,3 +328,4 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.84 | 2026-12-21 | Aditivo FEAT-39 (pontos fortes e fracos da classe) proposto pelo FE (CONTRATO v1.121, SPEC-FRONTEND v2.95, D-157, T-297 a T-302). BE `a fazer`; a FEAT-39 continua `validado`. |
 | 1.85 | 2026-12-21 | Aditivo FEAT-39 de pontos fortes e fracos `acordado` (CONTRATO v1.122, esclarecimentos do BE sem mudança de formato). FE: T-298 e T-300 liberadas com MSW. BE `a fazer` (planejar na SPEC-BACKEND). |
 | 1.86 | 2026-12-21 | Aditivo FEAT-39 de pontos fortes e fracos: BE `pronto` (`implementado (BE)`, CONTRATO v1.123, T-213); falta o frontend validar contra o backend real. A FEAT-39 segue `validado` no restante. |
+| 1.87 | 2026-12-21 | Aditivo FEAT-39 de pontos fortes e fracos da classe `validado` (CONTRATO v1.124). T-302 concluída sem divergências contra a API real. D-157 encerrada no frontend. |

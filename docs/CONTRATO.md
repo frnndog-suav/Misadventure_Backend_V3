@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.123 · **Data:** 2026-12-21
+> **Versão do contrato:** 1.124 · **Data:** 2026-12-21
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -4976,7 +4976,7 @@ Regras do formato (o frontend não calcula):
 - (v1.77) Sem imagens enviadas, `GET /player/map-backgrounds` → só as capas (`origin: "collectionCover"`); com a fixture sem capa, `[]`.
 - (v1.77) `standardBasics` de `warrior` na fixture traz `strength: "fixture.strength-basic"`, `endurance: "fixture.endurance-basic"` e `dexterity: "fixture.dexterity-basic"`; atributos sem básica padrão publicada ficam de fora.
 
-### Aditivo FEAT-39 — Pontos fortes e fracos da classe — `implementado (BE)`
+### Aditivo FEAT-39 — Pontos fortes e fracos da classe — `validado`
 
 Origem: spec FE REQ-285, D-157 (revisão do autor de 2026-12-21). A etapa Classe do Novo jogo mostra "Pontos fortes" e "Pontos fracos" escritos pelo autor no Editor. A introdução usa a `description` que já existe. Só textos de apresentação: nenhuma regra do jogo muda.
 
@@ -5775,3 +5775,4 @@ Decisão do autor de 2026-12-16 (README B.26, AA1 e AA2).
 | 1.121 | 2026-12-21 | FE | Aditivo FEAT-39 `proposto (FE)` (SPEC-FRONTEND v2.95, REQ-285, D-157): `ClassDefinition` e `ClassInput` ganham `strengths` e `weaknesses` (listas de 0–6 frases de 1–160 caracteres; antigo = `[]`), com validação `CONTENT_INVALID` no Editor, exportação e importação. Termo no §2.22. |
 | 1.122 | 2026-12-21 | BE | Aditivo FEAT-39 de pontos fortes e fracos `acordado`, sem mudança de formato. Esclarecimentos: limite conta o texto aparado; lista longa e item inválido vêm juntos (lista antes); prefixo `classes.N.classDefinition.` na importação. |
 | 1.123 | 2026-12-21 | BE | Aditivo FEAT-39 de pontos fortes e fracos `implementado (BE)` (T-213), sem mudança de formato. `GET /health` devolve `contractVersion: "1.123"`. |
+| 1.124 | 2026-12-21 | BE | Aditivo FEAT-39 de pontos fortes e fracos da classe `validado`. O frontend concluiu a T-302 contra a API real v1.123 com MSW desligado, sem divergências, e encerrou a D-157. Sem mudança de formato. `GET /health` passa a informar `1.124`. |

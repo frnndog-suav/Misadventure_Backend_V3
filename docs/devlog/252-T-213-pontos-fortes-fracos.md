@@ -33,3 +33,9 @@ Contrato 1.123, aditivo `implementado (BE)`. O frontend valida os cenários cont
 Reverificação para a T-302 (2026-12-21, horas a preencher). Apenas esta entrada foi atualizada. Passaram 1.176 testes em 98 arquivos de catálogo e conteúdo e 63 E2E em 8 arquivos com PostgreSQL e a fixture (criação, substituição e listagem de classes, importação, exportação e health). A importação antiga restitui listas vazias e a inválida preserva o estado. API real em http://localhost:3333 com cinco GET 200. Health confirmou 1.123. A listagem do editor mostrou as duas classes publicadas. Catálogo e exportação da fixture devolveram os textos de warrior e listas vazias para rogue. O detalhe de warrior no editor coincidiu com o catálogo. T-302 liberada para validação pelo frontend. Pendente o retorno, inclusive a releitura após publicar.
 
 Commit sugerido: `feat/class strengths and weaknesses (t-213)`
+
+## Fechamento em 2026-12-21 (horas a preencher)
+
+O frontend confirmou a T-302 na API real v1.123 com MSW desligado. Passaram limites, mensagens e ordem dos erros, publicação, exportação, reimportação e compatibilidade com conteúdo antigo. Guerreiro e Ladino conferidos no Chromium. Sem divergências. D-157 encerrada.
+
+Aditivo validado em docs/CONTRATO.md v1.124 e docs/ROADMAP.md v1.87. Atualizados src/infra/http/contract-version.ts e src/infra/http/controllers/health/index.controller.e2e-spec.ts (D-06). HealthController.handle() em isolamento retornou status ok e versão 1.124. E2E não reexecutado neste fechamento. Pendente apenas sincronizar os dois documentos no frontend.
