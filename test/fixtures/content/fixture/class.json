@@ -54,6 +54,8 @@
       "luck": "low"
     },
     "artAssetId": null,
+    "strengths": ["Aguenta a linha de frente.", "Dano alto corpo a corpo."],
+    "weaknesses": ["Pouca defesa contra magia."],
     "essentialAttributes": ["strength", "endurance"],
     "baseModifiers": {
       "attack": 6,

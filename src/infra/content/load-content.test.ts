@@ -684,12 +684,18 @@ describe('loadContent — classes (class.json)', () => {
     expect(result.ok && result.content.classes).toEqual([
       {
         status: 'published',
-        classDefinition: makeClassDefinition({ specializations: [] }),
+        classDefinition: makeClassDefinition({
+          specializations: [],
+          strengths: [],
+          weaknesses: [],
+        }),
       },
       {
         status: 'draft',
         classDefinition: makeClassDefinition({
           specializations: [],
+          strengths: [],
+          weaknesses: [],
           playerClass: 'rogue',
           name: 'Ladino',
           essentialAttributes: ['dexterity'],

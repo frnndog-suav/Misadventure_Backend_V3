@@ -222,6 +222,33 @@ Content-Type: application/json
   "starterDeck": [{ "cardId": "fixture.strength-basic", "copies": 60 }]
 }
 
+### FEAT-39 — pontos fortes e fracos da classe (200; texto aparado; strengths: ["Resistente."])
+PUT {{baseUrl}}/lab/content/classes/mage
+Content-Type: application/json
+
+{
+  "playerClass": "mage",
+  "name": "Mago",
+  "essentialAttributes": ["intelligence", "spirit"],
+  "baseModifiers": { "attack": 4, "defense": 2, "accuracy": 50, "evasion": 20, "celerity": 10, "piercing": 0, "reflection": 0 },
+  "starterDeck": [{ "cardId": "fixture.strength-basic", "copies": 60 }],
+  "strengths": ["  Resistente.  "],
+  "weaknesses": []
+}
+
+### FEAT-39 — item em branco (400 CONTENT_INVALID em weaknesses.1 "Preencha o texto.")
+PUT {{baseUrl}}/lab/content/classes/mage
+Content-Type: application/json
+
+{
+  "playerClass": "mage",
+  "name": "Mago",
+  "essentialAttributes": ["intelligence", "spirit"],
+  "baseModifiers": { "attack": 4, "defense": 2, "accuracy": 50, "evasion": 20, "celerity": 10, "piercing": 0, "reflection": 0 },
+  "starterDeck": [{ "cardId": "fixture.strength-basic", "copies": 60 }],
+  "weaknesses": ["a", "   "]
+}
+
 ### FEAT-06 — publicar classe (trava do Mago não cumprida → 400 CONTENT_INVALID)
 POST {{baseUrl}}/lab/content/classes/mage/publish
 

@@ -130,6 +130,8 @@ describe('POST /lab/content/import (e2e)', () => {
             luck: 'low',
           },
           artAssetId: null,
+          strengths: [],
+          weaknesses: [],
           imageUrl: null,
           thumbnailUrl: null,
         },

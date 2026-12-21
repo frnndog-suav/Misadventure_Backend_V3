@@ -1,0 +1,33 @@
+# 252 — T-213 — Pontos fortes e fracos da classe (aditivo FEAT-39)
+
+2026-12-21 · concluída no backend · Spec 1.99 · Contrato 1.123
+
+## Objetivo e decisões
+
+`ClassDefinition` ganha `strengths` e `weaknesses` (REQ-271, REQ-272, D-217). Zod só apara e preenche `[]`; forma e limites (6 itens, 1–160 caracteres sem as pontas) ficam em `checkTextList` na integridade da classe, com o problema da lista antes dos itens. Motivos `notTextList`, `tooManyItems`, `emptyText`, `textTooLong` em `TCatalogIssueReason` (D-217 b corrigida). Respostas sempre trazem os dois campos; só o `class.json` omite vazios (D-217 d, g). Sem migração.
+
+## Arquivos
+
+- Domínio: `value-objects/card/index.ts`, `catalog-integrity/index.ts`, `_shared/req-271.test.ts`.
+- Infra: `card-schemas.ts`, `content-messages.ts`, `file-content-store.ts`, `class-presenter`, `contract-version.ts` (1.123), e2e `replace-class/index.strengths.controller.e2e-spec.ts`.
+- Testes antigos ganharam `strengths: []`/`weaknesses: []` (parser, load-content, file-content-store, e2e create-class, import-collection, list-classes) e `contractVersion` no health.
+- Fixture `warrior`, `client.http`, spec, contrato, roadmap.
+
+## Como verificar
+
+~~~bash
+npx vitest run --pool=vmThreads src/domain/catalog src/infra/content
+CONTENT_DIR=test/fixtures/content npx vitest run --pool=vmThreads --config vitest.config.e2e.ts src/infra/http/controllers/replace-class src/infra/http/controllers/list-classes
+~~~
+
+## Problemas
+
+- No Git Bash o pool padrão do Vitest falha (`reading 'config'`) também em testes intocados; `--pool=vmThreads` contorna.
+- O `.env` aponta para o conteúdo `base`; e2e de fixture precisam de `CONTENT_DIR=test/fixtures/content`. Falhas e2e restantes (cartas, coleções, ações) já existiam antes (comparado com `git stash`).
+- O e2e não publica a classe e relê pelo catálogo: o catálogo é coberto pela fixture `warrior`.
+
+## Ponte com o frontend
+
+Contrato 1.123, aditivo `implementado (BE)`. O frontend valida os cenários contra o backend real.
+
+Commit sugerido: `feat/class strengths and weaknesses (t-213)`

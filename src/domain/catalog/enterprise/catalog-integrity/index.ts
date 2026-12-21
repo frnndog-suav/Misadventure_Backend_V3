@@ -23,6 +23,8 @@ import {
   AMPLIFY_MAX_UNITS,
   ARROW_SIDES,
   ATTRIBUTES,
+  CLASS_TEXT_LIST_ITEM_MAX_LENGTH,
+  CLASS_TEXT_LIST_MAX_ITEMS,
   deriveArrowLayout,
   MODIFIERS,
   type TAbility,
@@ -113,6 +115,11 @@ export type TCatalogIssueReason =
   | 'specializationReinforcementInvalid'
   | 'invalidAbility'
   | 'unknownAbility'
+  // REQ-272
+  | 'notTextList'
+  | 'tooManyItems'
+  | 'emptyText'
+  | 'textTooLong'
   // REQ-250
   | 'amplifyNotAllowed'
   | 'amplifyCostKindInvalid'
@@ -444,6 +451,34 @@ function checkClassPresentation(
   ) {
     report('artAssetId', 'assetNotFound')
   }
+
+  checkTextList('strengths', definition.strengths, report)
+  checkTextList('weaknesses', definition.weaknesses, report)
+}
+
+/**
+ * REQ-272: lista de 0–6 textos de 1–160 caracteres, contados sem os espaços
+ * das pontas. O valor chega como `unknown` porque o formato do Zod só apara
+ * (D-217 b). O problema da lista sai antes dos dos itens.
+ */
+function checkTextList(
+  field: 'strengths' | 'weaknesses',
+  value: unknown,
+  report: TReport
+): void {
+  if (value === undefined) return
+  if (!Array.isArray(value)) {
+    report(field, 'notTextList')
+    return
+  }
+  if (value.length > CLASS_TEXT_LIST_MAX_ITEMS) report(field, 'tooManyItems')
+  value.forEach((item: unknown, index) => {
+    const text = typeof item === 'string' ? item.trim() : ''
+    if (!text) report(`${field}.${index}`, 'emptyText')
+    else if (text.length > CLASS_TEXT_LIST_ITEM_MAX_LENGTH) {
+      report(`${field}.${index}`, 'textTooLong')
+    }
+  })
 }
 
 function checkSpecializations(

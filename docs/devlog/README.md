@@ -280,3 +280,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 249 | 123-123-123 | [Redação "pegue" na recuperação do descarte](249-colecao-123-123-123.md) | concluída |
 | 250 | T-212 | [Saves paginados, filtrados e ordenados (FEAT-05)](250-T-212-saves-paginados.md) | concluída |
 | 251 | FEAT-05 | [Aditivo de saves paginados validado](251-FEAT-05-saves-paginados-validado.md) | aguardando revisão |
+| 252 | T-213 | [Pontos fortes e fracos da classe (FEAT-39)](252-T-213-pontos-fortes-fracos.md) | concluída |

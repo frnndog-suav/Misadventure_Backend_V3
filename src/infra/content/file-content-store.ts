@@ -547,9 +547,17 @@ function classesOf(
     )
 }
 
-/** Classe no `class.json` (D-40, D-57): sem `collectionId`, `status` só no rascunho. */
+/**
+ * Classe no `class.json` (D-40, D-57): sem `collectionId`, `status` só no
+ * rascunho; `strengths` e `weaknesses` só quando não vazios (D-217 d).
+ */
 function fileClass({ status, classDefinition }: TEditorClass): object {
-  const { collectionId, ...fields } = classDefinition
+  const { collectionId, strengths, weaknesses, ...rest } = classDefinition
   void collectionId
+  const fields = {
+    ...rest,
+    ...(strengths?.length ? { strengths } : {}),
+    ...(weaknesses?.length ? { weaknesses } : {}),
+  }
   return status === 'draft' ? { ...fields, status } : fields
 }

@@ -360,6 +360,8 @@ describe('FileContentStore', () => {
           },
           starterDeck: [{ cardId: card.id, copies: 60 }],
           specializations: [],
+          strengths: [],
+          weaknesses: [],
         },
       },
     ]

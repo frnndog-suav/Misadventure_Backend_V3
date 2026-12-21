@@ -575,8 +575,26 @@ const attributeAffinity = z.strictObject(
   ) as Record<TAttribute, typeof affinityLevel>
 )
 
+/**
+ * REQ-272 (D-217 b): só apara os textos; ausente = `[]`. Forma e limites ficam
+ * na integridade da classe, para sair com as mensagens do contrato. O valor
+ * pode não ser lista de textos até lá, por isso o cast do retorno.
+ */
+const classTextList = z
+  .unknown()
+  .optional()
+  .transform((value): readonly string[] => {
+    if (value === undefined) return []
+    if (!Array.isArray(value)) return value as readonly string[]
+    return value.map((item: unknown) =>
+      typeof item === 'string' ? item.trim() : item
+    ) as readonly string[]
+  })
+
 const classPresentation = {
   ...presentationText,
+  strengths: classTextList,
+  weaknesses: classTextList,
   attributeAffinity: attributeAffinity.optional(),
   artAssetId: z.string().min(1).nullable().optional(),
 }

@@ -43,6 +43,8 @@ describe('GET /catalog/classes (e2e)', () => {
       imageUrl: null,
       thumbnailUrl: null,
       specializations: [],
+      strengths: ['Aguenta a linha de frente.', 'Dano alto corpo a corpo.'],
+      weaknesses: ['Pouca defesa contra magia.'],
       baseModifiers: {
         attack: 6,
         defense: 5,
@@ -58,6 +60,16 @@ describe('GET /catalog/classes (e2e)', () => {
       ],
     })
   })
+  it('REQ-271: classe sem os campos gravados (rogue) traz `[]` nos dois', async () => {
+    const response = await request(app.getHttpServer()).get('/catalog/classes')
+
+    expect(response.body[0]).toMatchObject({
+      playerClass: 'rogue',
+      strengths: [],
+      weaknesses: [],
+    })
+  })
+
   it('REQ-228: cada classe traz os 9 atributos, com essential só nos essenciais', async () => {
     const response = await request(app.getHttpServer()).get('/catalog/classes')
 

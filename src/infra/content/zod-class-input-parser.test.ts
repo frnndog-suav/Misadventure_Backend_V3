@@ -24,7 +24,12 @@ describe('ZodClassInputParser', () => {
   it('REQ-38: aceita um ClassInput no formato', () => {
     const result = parser.parse(MAGE)
     expect(result.isRight()).toBe(true)
-    expect(result.value).toEqual({ ...MAGE, specializations: [] })
+    expect(result.value).toEqual({
+      ...MAGE,
+      specializations: [],
+      strengths: [],
+      weaknesses: [],
+    })
   })
 
   it('REQ-38: corpo não objeto → path ""', () => {
@@ -76,6 +81,8 @@ describe('ZodClassInputParser', () => {
       ...MAGE,
       ...presentation,
       specializations: [],
+      strengths: [],
+      weaknesses: [],
     })
     expect(parser.parse(MAGE).value).not.toHaveProperty('attributeAffinity')
   })
@@ -112,15 +119,53 @@ describe('ZodClassInputParser', () => {
     )
   })
 
+  it('REQ-272: strengths e weaknesses ausentes ficam `[]`', () => {
+    expect(parser.parse(MAGE).value).toMatchObject({
+      strengths: [],
+      weaknesses: [],
+    })
+  })
+
+  it('REQ-272: aparo dos espaços das pontas de cada item, na ordem', () => {
+    expect(
+      parser.parse({
+        ...MAGE,
+        strengths: ['  Resistente.  ', 'Rápido.'],
+        weaknesses: ['\tFrágil.\n'],
+      }).value
+    ).toMatchObject({
+      strengths: ['Resistente.', 'Rápido.'],
+      weaknesses: ['Frágil.'],
+    })
+  })
+
+  it('REQ-272: forma e limites passam intactos para a integridade (D-217 b)', () => {
+    const result = parser.parse({
+      ...MAGE,
+      strengths: 'forte',
+      weaknesses: ['a', 7, '   '],
+    })
+    expect(result.isRight()).toBe(true)
+    expect(result.value).toMatchObject({
+      strengths: 'forte',
+      weaknesses: ['a', 7, ''],
+    })
+  })
+
   it('REQ-228: imageUrl (só da resposta) é ignorada', () => {
     expect(parser.parse({ ...MAGE, imageUrl: 'http://x/a.png' }).value).toEqual(
-      { ...MAGE, specializations: [] }
+      { ...MAGE, specializations: [], strengths: [], weaknesses: [] }
     )
   })
 
   it('REQ-237: thumbnailUrl (só da resposta) é ignorada', () => {
     const body = { ...MAGE, thumbnailUrl: 'http://x/thumbs/a.png.webp' }
 
-    expect(parser.parse(body).value).toEqual({ ...MAGE, specializations: [] })
+    expect(parser.parse(body).value).toEqual({
+      ...MAGE,
+      specializations: [],
+      strengths: [],
+      weaknesses: [],
+    })
   })
 })

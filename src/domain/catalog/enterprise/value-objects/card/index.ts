@@ -703,8 +703,16 @@ export type TClassDefinition = Readonly<{
   attributeAffinity?: Readonly<Record<TAttribute, TAttributeAffinity>>
   /** REQ-228: id de um asset (D-168); ausente = sem arte. */
   artAssetId?: string | null
+  /** REQ-271: frases curtas de apresentação (0–6, 1–160 caracteres); ausente = `[]`. */
+  strengths?: readonly string[]
+  /** REQ-271: mesmo formato de `strengths`. */
+  weaknesses?: readonly string[]
 }> &
   TPresentationText
+
+/** REQ-272: limites de `strengths` e `weaknesses` (formato do contrato, D-217 c). */
+export const CLASS_TEXT_LIST_MAX_ITEMS = 6
+export const CLASS_TEXT_LIST_ITEM_MAX_LENGTH = 160
 
 /** REQ-228: a afinidade da classe, com a leitura legada para quem não a tem. */
 export function resolveAttributeAffinity(

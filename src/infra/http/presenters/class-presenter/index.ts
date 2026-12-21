@@ -28,6 +28,8 @@ export interface TClassDefinitionHttp {
   flavorText: string | null
   attributeAffinity: Record<TAttribute, TAttributeAffinity>
   artAssetId: string | null
+  strengths: string[]
+  weaknesses: string[]
   imageUrl: string | null
   thumbnailUrl: string | null
 }
@@ -49,6 +51,8 @@ export class ClassPresenter {
       flavorText: classDefinition.flavorText ?? null,
       attributeAffinity: { ...resolveAttributeAffinity(classDefinition) },
       artAssetId,
+      strengths: [...(classDefinition.strengths ?? [])],
+      weaknesses: [...(classDefinition.weaknesses ?? [])],
       imageUrl: artAssetId === null ? null : urls.image(artAssetId),
       thumbnailUrl: artAssetId === null ? null : urls.thumbnail(artAssetId),
       specializations: (classDefinition.specializations ?? []).map(
