@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.118 · **Data:** 2026-12-21
+> **Versão do contrato:** 1.119 · **Data:** 2026-12-21
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -5384,7 +5384,7 @@ Decisão do autor de 2026-12-20 (SPEC-FRONTEND v2.86, REQ-279, D-153). Uma habil
 | A mesma habilidade com `cardId: 'nao-existe'` | 400 `CONTENT_INVALID` no caminho da duração |
 | Importação de uma habilidade com `cardId: null` | Aceita; a exportação devolve `null` |
 
-### Aditivo FEAT-05 — Saves paginados, filtrados e ordenados — `acordado`
+### Aditivo FEAT-05 — Saves paginados, filtrados e ordenados — `implementado (BE)`
 
 Pedido do autor de 2026-12-21 (SPEC-FRONTEND v2.89, REQ-281 a REQ-283, D-156). A tela inicial mostra os saves numa tabela paginada, com filtros e ordenação por coluna. O backend filtra, ordena e pagina; o frontend só envia a consulta e mostra a página na ordem recebida. Sem autenticação ainda (FEAT-25): a lista continua sendo a de todo o servidor.
 
@@ -5732,3 +5732,4 @@ Decisão do autor de 2026-12-16 (README B.26, AA1 e AA2).
 | 1.116 | 2026-12-20 | FE | FEAT-43 e aditivo validados na API real (T-287 e T-289). Migração conferida nas oito coleções. Sem mudança funcional. |
 | 1.117 | 2026-12-21 | FE | Aditivo FEAT-05 proposto (SPEC-FRONTEND v2.89, D-156): `GET /parties` sempre devolve `PartyPage` (quebra o formato anterior) com filtros `q`, `character`, `status`, `savedFrom`/`savedTo`, ordem `sort`/`order` e `page`/`pageSize` (10/25/50); código `PARTY_QUERY_INVALID` (§4); 14 cenários. |
 | 1.118 | 2026-12-21 | BE | Aditivo FEAT-05 de saves paginados `acordado`, sem mudança de formato. Esclarecimento: parâmetro repetido → `PARTY_QUERY_INVALID` `invalidValue`; em `q` e `character` vale o primeiro valor. |
+| 1.119 | 2026-12-21 | BE | Aditivo FEAT-05 de saves paginados `implementado (BE)` (T-212, REQ-268 a REQ-270): `GET /parties` devolve `PartyPage`; `PARTY_QUERY_INVALID` (400). Os 14 cenários cobertos por e2e. Datas `savedFrom`/`savedTo` exigem data, hora e fuso (`Z` ou ±hh:mm); sem fuso → `invalidDate`. Sem mudança de formato. |

@@ -49,7 +49,7 @@ describe('DELETE /parties/:partyId (e2e)', () => {
     }
 
     const list = await request(app.getHttpServer()).get('/parties')
-    expect(list.body).toEqual([])
+    expect(list.body.items).toEqual([])
   })
 
   it('REQ-24: inexistente → 404 PARTY_NOT_FOUND', async () => {

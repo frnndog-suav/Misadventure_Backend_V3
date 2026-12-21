@@ -141,7 +141,9 @@ describe('FEAT-24: POST /lab/ai-simulations (e2e)', () => {
     ])
     expect(report.targets.knockoutsPer100Rounds.target).toBe(10)
     expect(report.targets.roundsToComplete.target).toBe(60)
-    expect((await request(server).get('/parties').expect(200)).body).toEqual([])
+    expect(
+      (await request(server).get('/parties').expect(200)).body.items
+    ).toEqual([])
   })
 
   it('REQ-197: o mesmo pedido devolve o corpo idêntico', async () => {

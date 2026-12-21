@@ -25,3 +25,27 @@ export class PartySummaryPresenter {
     }
   }
 }
+
+/** CONTRATO FEAT-05, tipo `PartyPage` (aditivo de saves paginados). */
+export interface TPartyPageHttp {
+  items: TPartySummaryHttp[]
+  total: number
+  page: number
+  pageSize: 10 | 25 | 50
+}
+
+export class PartyPagePresenter {
+  static toHTTP(page: {
+    parties: Party[]
+    total: number
+    page: number
+    pageSize: 10 | 25 | 50
+  }): TPartyPageHttp {
+    return {
+      items: page.parties.map(PartySummaryPresenter.toHTTP),
+      total: page.total,
+      page: page.page,
+      pageSize: page.pageSize,
+    }
+  }
+}

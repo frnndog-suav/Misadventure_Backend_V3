@@ -3796,9 +3796,9 @@ it('REQ-171/REQ-172: reabre o save congelado, projeta idle após publicação e 
 
   const frozenDetail = await get.execute({ partyId })
   expect(frozenDetail.value).toHaveProperty('party.status', 'frozen')
-  expect(
-    (await list.execute()).value.parties.map(({ status }) => status)
-  ).toEqual(['frozen'])
+  expect((await list.execute()).value).toMatchObject({
+    parties: [expect.objectContaining({ status: 'frozen' })],
+  })
   const denied = await start.execute({ partyId })
   expect(denied.value).toMatchObject({
     code: 'PARTY_FROZEN',
@@ -3817,9 +3817,9 @@ it('REQ-171/REQ-172: reabre o save congelado, projeta idle após publicação e 
     'party.lastDimensionCompletion',
     frozen.lastDimensionCompletion
   )
-  expect(
-    (await list.execute()).value.parties.map(({ status }) => status)
-  ).toEqual(['idle'])
+  expect((await list.execute()).value).toMatchObject({
+    parties: [expect.objectContaining({ status: 'idle' })],
+  })
   expect(save).not.toHaveBeenCalled()
   expect(await repository.findById(partyId)).toHaveProperty('status', 'frozen')
 

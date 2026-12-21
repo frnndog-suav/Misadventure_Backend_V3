@@ -101,7 +101,7 @@ it('REQ-171/REQ-172: congela, projeta idle e serializa a conclusão e a retomada
   const detail = await request(server).get(root).expect(200)
   expect(detail.body.status).toBe('frozen')
   const list = await request(server).get('/parties').expect(200)
-  expect(list.body).toContainEqual(
+  expect(list.body.items).toContainEqual(
     expect.objectContaining({ id, status: 'frozen' })
   )
   const open = () => request(server).post(`${root}/session`)
@@ -125,7 +125,7 @@ it('REQ-171/REQ-172: congela, projeta idle e serializa a conclusão e a retomada
     lastDimensionCompletion: frozen.lastDimensionCompletion,
   })
   const published = await request(server).get('/parties').expect(200)
-  expect(published.body).toContainEqual(
+  expect(published.body.items).toContainEqual(
     expect.objectContaining({ id, status: 'idle' })
   )
   expect(await saved()).toEqual(frozenRow)

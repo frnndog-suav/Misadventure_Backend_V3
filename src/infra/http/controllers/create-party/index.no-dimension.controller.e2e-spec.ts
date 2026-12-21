@@ -45,6 +45,6 @@ describe('POST /parties sem Carta de Dimensão publicada (e2e)', () => {
       },
     })
     const list = await request(content.app.getHttpServer()).get('/parties')
-    expect(list.body).toEqual([])
+    expect(list.body.items).toEqual([])
   })
 })

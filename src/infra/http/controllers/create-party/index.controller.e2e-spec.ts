@@ -379,7 +379,7 @@ describe('POST /parties (e2e)', () => {
       ])
     )
     const list = await request(app.getHttpServer()).get('/parties')
-    expect(list.body).toEqual([])
+    expect(list.body.items).toEqual([])
   })
 
   it('REQ-17: campos ausentes e não texto → required e notString', async () => {
@@ -412,7 +412,7 @@ describe('POST /parties (e2e)', () => {
       )
     }
     const list = await request(app.getHttpServer()).get('/parties')
-    expect(list.body).toEqual([])
+    expect(list.body.items).toEqual([])
   })
 
   it('REQ-17: minPlayers = 2 no laboratório → 400 belowMinPlayers', async () => {
@@ -457,7 +457,7 @@ describe('POST /parties (e2e)', () => {
       )
     }
     const list = await request(app.getHttpServer()).get('/parties')
-    expect(list.body).toEqual([])
+    expect(list.body.items).toEqual([])
   })
 
   it('REQ-35: os problemas vêm na ordem name, characterName, playerClass, aiHelperCount', async () => {
@@ -562,7 +562,7 @@ describe('POST /parties (e2e)', () => {
       expect(response.status).toBe(400)
       expect(response.body).toEqual(invalid([{ field: 'avatarId', reason }]))
       const list = await request(app.getHttpServer()).get('/parties')
-      expect(list.body).toEqual([])
+      expect(list.body.items).toEqual([])
     }
   )
 
@@ -588,7 +588,7 @@ describe('POST /parties (e2e)', () => {
         { playerClass: 'warrior', deckLockMet: true },
       ])
       const list = await request(app.getHttpServer()).get('/parties')
-      expect(list.body).toHaveLength(1)
+      expect(list.body.items).toHaveLength(1)
     })
 
     it('REQ-232: build de 40 → 400 PARTY_INVALID deckTooSmall e nada é gravado', async () => {
@@ -607,7 +607,7 @@ describe('POST /parties (e2e)', () => {
         invalid([{ field: 'build', reason: 'deckTooSmall' }])
       )
       const list = await request(app.getHttpServer()).get('/parties')
-      expect(list.body).toEqual([])
+      expect(list.body.items).toEqual([])
     })
 
     it('REQ-232: forma inválida → 400 com field/reason de BuildInvalidDetails', async () => {

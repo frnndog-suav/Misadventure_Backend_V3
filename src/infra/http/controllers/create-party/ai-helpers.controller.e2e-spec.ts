@@ -63,7 +63,9 @@ describe('FEAT-20: criação com ajudantes (T-88)', () => {
       code: 'PARTY_INVALID',
       details: { fields: [{ field: 'aiHelperCount', reason }] },
     })
-    expect((await request(server).get('/parties').expect(200)).body).toEqual([])
+    expect(
+      (await request(server).get('/parties').expect(200)).body.items
+    ).toEqual([])
   })
 
   it('REQ-178: usa os limites vigentes na criação após a consulta', async () => {
@@ -150,7 +152,7 @@ describe('FEAT-20: criação com ajudantes (T-88)', () => {
       .get('/parties/' + party.id)
       .expect(200, party)
     const summary = await request(server).get('/parties').expect(200)
-    expect(summary.body).toEqual([
+    expect(summary.body.items).toEqual([
       expect.objectContaining({
         id: party.id,
         characterNames: party.members.map(

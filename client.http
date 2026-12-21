@@ -83,8 +83,14 @@ Content-Type: application/json
 
 { "name": "Os Teimosos", "characterName": "Lia", "playerClass": "warrior" }
 
-### FEAT-05 — saves (200 PartySummary[], savedAt mais recente primeiro)
+### FEAT-05 — saves (200 PartyPage, savedAt mais recente primeiro; padrão page=1, pageSize=10)
 GET {{baseUrl}}/parties
+
+### FEAT-05 — saves filtrados e ordenados (200 PartyPage)
+GET {{baseUrl}}/parties?q=teim&status=idle&sort=name&order=asc&page=1&pageSize=25
+
+### FEAT-05 — consulta inválida (400 PARTY_QUERY_INVALID, fields: pageSize invalidValue)
+GET {{baseUrl}}/parties?pageSize=7
 
 ### FEAT-05 — um save (200 Party)
 GET {{baseUrl}}/parties/{{createParty.response.body.id}}
