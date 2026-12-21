@@ -21,7 +21,7 @@
   },
   {
     "id": "123-123-123.agua-de-vau-ao-contrario",
-    "artAssetId": null,
+    "artAssetId": "4dca2a5fab691cf35a1309d9206f41e440297ce8b03633c3be59590a974ffd8f.webp",
     "name": "Água de Vau ao Contrário",
     "flavorText": "A rolha chega à margem antes da garrafa.",
     "rarity": "uncommon",
@@ -101,7 +101,7 @@
   },
   {
     "id": "123-123-123.ampola-de-ceu-raso",
-    "artAssetId": null,
+    "artAssetId": "c19365024e93ab599fdefb6e8a41700ab4bbba6e6e75adfcaedb4c312fa5624b.webp",
     "name": "Ampola de Céu Raso",
     "flavorText": "O ar do cume cabe num vidro do tamanho do polegar.",
     "rarity": "uncommon",
@@ -262,7 +262,7 @@
   },
   {
     "id": "123-123-123.bilhete-de-volta-da-duna",
-    "artAssetId": null,
+    "artAssetId": "35138b0d61b954605dcdbc3e133acfcadd278d7a2136e185b3d5faf90b5868ae.webp",
     "name": "Bilhete de Volta da Duna",
     "flavorText": "A última dobra guarda o cheiro de pão da capital.",
     "rarity": "rare",
@@ -302,7 +302,7 @@
   },
   {
     "id": "123-123-123.biscoito-de-farofa-compactada",
-    "artAssetId": null,
+    "artAssetId": "a07f3f8b7e7948db3e4711de3b1ddd9bbc6aaf855c8b4feb30fd9b9e89e99ca9.webp",
     "name": "Biscoito de Farofa Compactada",
     "flavorText": "Rende uma refeição ou meio tijolo.",
     "rarity": "common",
@@ -446,7 +446,7 @@
   },
   {
     "id": "123-123-123.caderno-de-afinacao-da-serra",
-    "artAssetId": null,
+    "artAssetId": "6cb2b40c0bfba4b130e89d107e5467eb8b0dfb0a973998a4cd9736b9140695ed.webp",
     "name": "Caderno de Afinação da Serra",
     "flavorText": "A lombada vibra na frequência certa.",
     "rarity": "rare",
@@ -480,7 +480,7 @@
   },
   {
     "id": "123-123-123.cafe-do-quarto-turno",
-    "artAssetId": null,
+    "artAssetId": "9673bbccc94ccb37357b1669614978c72cee9dc1c8631eda5f92ad8288d9d720.webp",
     "name": "Café do Quarto Turno",
     "flavorText": "A colher continua mexendo depois de retirada.",
     "rarity": "common",
@@ -665,7 +665,7 @@
   },
   {
     "id": "123-123-123.cha-do-reflexo-torto",
-    "artAssetId": null,
+    "artAssetId": "0f5ffae405100c04368f9740a38160ddc1506ac3e5b51dc568e59dae7fa9b607.webp",
     "name": "Chá do Reflexo Torto",
     "flavorText": "O reflexo sopra antes de você.",
     "rarity": "uncommon",
@@ -730,7 +730,7 @@
   },
   {
     "id": "123-123-123.concha-de-duas-mares",
-    "artAssetId": null,
+    "artAssetId": "5bea4ae1987d4b15e464eb96c311bd65f529f8a8981108afd00dd5eae5681b7a.webp",
     "name": "Concha de Duas Marés",
     "flavorText": "O mar entra por uma volta e sai pela outra.",
     "rarity": "uncommon",
@@ -813,7 +813,7 @@
   },
   {
     "id": "123-123-123.coroa-de-leite-vencido",
-    "artAssetId": null,
+    "artAssetId": "bcfb98565ca607d53ff05164325297741460217785527cf387d62489b9306b47.webp",
     "name": "Coroa de Leite Vencido",
     "flavorText": "O título dura um ano. O cheiro já vai no terceiro.",
     "rarity": "uncommon",
@@ -953,7 +953,7 @@
   },
   {
     "id": "123-123-123.dente-do-pente-da-bruxa",
-    "artAssetId": null,
+    "artAssetId": "9e808ac420a5b88be30d11456b873d5602dfcc9a8e85d9f5859f582ce2a086b6.webp",
     "name": "Dente do Pente da Bruxa",
     "flavorText": "O cabelo se solta sozinho quando ela canta.",
     "rarity": "rare",
@@ -1280,7 +1280,7 @@
   },
   {
     "id": "123-123-123.folego-engarrafado",
-    "artAssetId": null,
+    "artAssetId": "2ba371807463511ec9956eb0f62dbc283601ad05113354116e01099340449675.webp",
     "name": "Fôlego Engarrafado",
     "flavorText": "As bolhas sobem em pares.",
     "rarity": "uncommon",
@@ -1360,7 +1360,7 @@
   },
   {
     "id": "123-123-123.gancho-de-recuperacao",
-    "artAssetId": null,
+    "artAssetId": "a585d4004b9545c9dbb838c5f46786df6462fa4894db9ea366129796d8113cca.webp",
     "name": "Gancho de Recuperação",
     "flavorText": "O nó foi feito em terra. O resto se aprende no fundo.",
     "rarity": "uncommon",
@@ -1380,7 +1380,7 @@
   },
   {
     "id": "123-123-123.gel-de-rocha-branda",
-    "artAssetId": null,
+    "artAssetId": "10ada9a22a844e06185fd5381c77e356896c5ece61f38151e22e34cec29e2b5f.webp",
     "name": "Gel de Rocha Branda",
     "flavorText": "A cinza adere onde a pele não deve queimar.",
     "rarity": "uncommon",
@@ -1440,7 +1440,7 @@
   },
   {
     "id": "123-123-123.giz-de-saida",
-    "artAssetId": null,
+    "artAssetId": "7852dd5983d9fb774794464c8326bd97de209ece4a84f9ff10103a74cfe62fc0.webp",
     "name": "Giz de Saída",
     "flavorText": "O túnel acaba onde a lembrança começa.",
     "rarity": "rare",
@@ -1479,7 +1479,7 @@
   },
   {
     "id": "123-123-123.gota-de-meio-dia",
-    "artAssetId": null,
+    "artAssetId": "84063698f247bf2482ce28551631ad967ba3bfdfc3798c7a0277d21c69977345.webp",
     "name": "Gota de Meio-Dia",
     "flavorText": "Uma vez por dia, o vitral pinga.",
     "rarity": "rare",
@@ -1519,7 +1519,7 @@
   },
   {
     "id": "123-123-123.ima-de-ferro-fundo",
-    "artAssetId": null,
+    "artAssetId": "bfc98f9bddf310ca08dc99b076c2c4d378bd1a5db7a15967421bb1c78719a7a9.webp",
     "name": "Ímã de Ferro-Fundo",
     "flavorText": "Puxa o veio inteiro se o mineiro não soltar primeiro.",
     "rarity": "common",
@@ -1539,7 +1539,7 @@
   },
   {
     "id": "123-123-123.lacre-de-lance-unico",
-    "artAssetId": null,
+    "artAssetId": "2991dd6d0ace35778df9a657c6a79d1de70051adb0af1f25a867b56418b2f930.webp",
     "name": "Lacre de Lance Único",
     "flavorText": "Abre espaço para um lote que ninguém admitiu trazer.",
     "rarity": "uncommon",
@@ -1600,7 +1600,7 @@
   },
   {
     "id": "123-123-123.leite-de-raiz-amarga",
-    "artAssetId": null,
+    "artAssetId": "62f75b59fb70b0521bffac0605e29f65c8840c98b54e552b157819f4f2693d2d.webp",
     "name": "Leite de Raiz Amarga",
     "flavorText": "O primeiro gole cura. O segundo é uma ameaça.",
     "rarity": "uncommon",
@@ -1900,7 +1900,7 @@
   },
   {
     "id": "123-123-123.migalha-de-sorte",
-    "artAssetId": null,
+    "artAssetId": "01d03e078bd59b697fe0cd2248df470c1013d5bda4db2159253cd3d0afdbd834.webp",
     "name": "Migalha de Sorte",
     "flavorText": "Foi o que sobrou debaixo da mesa depois do banquete.",
     "rarity": "uncommon",
@@ -1909,7 +1909,7 @@
     "tags": ["Ração"],
     "effects": [
       {
-        "text": "Usar: leve 1 carta de Sorte da pilha de descarte de atributos para sua mão.",
+        "text": "Usar: pegue 1 carta de Sorte da pilha de descarte de atributos para sua mão.",
         "trigger": null,
         "cost": [
           {
@@ -1963,7 +1963,7 @@
   },
   {
     "id": "123-123-123.miolo-do-marco-errante",
-    "artAssetId": null,
+    "artAssetId": "048fd7e3110523e677ce6ab2693fa81f1be8e43279a37c576e80126e94980ea9.webp",
     "name": "Miolo do Marco Errante",
     "flavorText": "Ninguém mediu o mesmo campo duas vezes.",
     "rarity": "uncommon",
@@ -2025,7 +2025,7 @@
   },
   {
     "id": "123-123-123.molde-do-paves-suspenso",
-    "artAssetId": null,
+    "artAssetId": "21bac6f71199d1445ce185bc3d62fb000101a1ae3b3df9a69e0143956401dca8.webp",
     "name": "Molde do Pavês Suspenso",
     "flavorText": "A dobra central suporta o peso de um homem.",
     "rarity": "uncommon",
@@ -2139,7 +2139,7 @@
   },
   {
     "id": "123-123-123.oleo-de-trilho-vivo",
-    "artAssetId": null,
+    "artAssetId": "98bc761081ebf8f422889557976dec376a60ae50f9983ef09192bde740966340.webp",
     "name": "Óleo de Trilho Vivo",
     "flavorText": "Uma gota basta para o trilho lembrar do trem.",
     "rarity": "uncommon",
@@ -2179,7 +2179,7 @@
   },
   {
     "id": "123-123-123.olho-do-anciao-de-freixo",
-    "artAssetId": null,
+    "artAssetId": "398bf6a142b2a1029d75bd122d309b51bcafad002864218074bfebc2497acca1.webp",
     "name": "Olho do Ancião de Freixo",
     "flavorText": "Cada anel viu uma estação diferente.",
     "rarity": "rare",
@@ -2284,7 +2284,7 @@
   },
   {
     "id": "123-123-123.pastilha-do-coro-mudo",
-    "artAssetId": null,
+    "artAssetId": "a3651e9096b4109a9aa0dff78de03f7e31cceba306639e5ea1c1737899d853c6.webp",
     "name": "Pastilha do Coro Mudo",
     "flavorText": "Todos os sapos abrem a boca. Nenhum termina a nota.",
     "rarity": "uncommon",
@@ -2324,7 +2324,7 @@
   },
   {
     "id": "123-123-123.patente-do-ovo-de-guarda",
-    "artAssetId": null,
+    "artAssetId": "9e3544cb0552228e38f5bb3107d442b32bcaa89ece0a5d80b8eb3d33e69eedbc.webp",
     "name": "Patente do Ovo de Guarda",
     "flavorText": "Aprovada por unanimidade entre os que ainda não nasceram.",
     "rarity": "uncommon",
@@ -2358,7 +2358,7 @@
   },
   {
     "id": "123-123-123.pavio-de-orvalho",
-    "artAssetId": null,
+    "artAssetId": "8308ee8ad051a34a6f46cc3e5e21564ddca36eef441ce3727c56d7ea6081a8e7.webp",
     "name": "Pavio de Orvalho",
     "flavorText": "A invenção que finalmente deixou o galinheiro dormir.",
     "rarity": "uncommon",
@@ -2399,7 +2399,7 @@
   },
   {
     "id": "123-123-123.pedagio-do-farol-afundado",
-    "artAssetId": null,
+    "artAssetId": "c569ddc5f3e512eaf6dc4d02db7f97e22e26343ee66b6cbb08a537b054709570.webp",
     "name": "Pedágio do Farol Afundado",
     "flavorText": "Um navio pagou para passar. O farol é que saiu do caminho.",
     "rarity": "rare",
@@ -2479,7 +2479,7 @@
   },
   {
     "id": "123-123-123.pena-de-grifo",
-    "artAssetId": null,
+    "artAssetId": "6d2ff91e172a589b53365ff5e4793b73ce863c6c83f2ce5e8c1571c6b3110605.webp",
     "name": "Pena de Grifo",
     "flavorText": null,
     "rarity": "rare",
@@ -2499,7 +2499,7 @@
   },
   {
     "id": "123-123-123.pendulo-de-pressao",
-    "artAssetId": null,
+    "artAssetId": "ced95948eded74ec5849a4da2361a72b79fe24a049dfc3efc0ce1652c0e215dc.webp",
     "name": "Pêndulo de Pressão",
     "flavorText": "O ponteiro mais rápido é o que está quase parando.",
     "rarity": "rare",
@@ -2564,7 +2564,7 @@
   },
   {
     "id": "123-123-123.pente-de-colheita-tardia",
-    "artAssetId": null,
+    "artAssetId": "decc7705ae5a3aed62b559f76daa6dd4631d6e5a906ec478af4bc15a7545d23e.webp",
     "name": "Pente de Colheita Tardia",
     "flavorText": "Passa pelo capulho sem acordar o espantalho.",
     "rarity": "common",
@@ -2713,7 +2713,7 @@
   },
   {
     "id": "123-123-123.pinca-de-enxertia",
-    "artAssetId": null,
+    "artAssetId": "01fab6ceba2b1e92892996c993d0168bcc37a3e0f6f4fffd7148ade41cc93aba.webp",
     "name": "Pinça de Enxertia",
     "flavorText": "Devolve à árvore o que não couber no bolso.",
     "rarity": "uncommon",
@@ -2833,7 +2833,7 @@
   },
   {
     "id": "123-123-123.poeira-de-asa-alta",
-    "artAssetId": null,
+    "artAssetId": "ab152012915cf642d3fd1476f6e9ed4645a0f51b0c0f23d293493afcd5a6f188.webp",
     "name": "Poeira de Asa Alta",
     "flavorText": "O grifo deixa no ninho tudo que pesa.",
     "rarity": "uncommon",
@@ -2898,7 +2898,7 @@
   },
   {
     "id": "123-123-123.pomada-de-espinho-invertido",
-    "artAssetId": null,
+    "artAssetId": "fc338e09aca1921c1578971ccb26655a7b607762bf6b2e8fe0cff45a14ce3fa5.webp",
     "name": "Pomada de Espinho Invertido",
     "flavorText": "O espinho sai com a ponta virada para fora.",
     "rarity": "uncommon",
@@ -2983,7 +2983,7 @@
   },
   {
     "id": "123-123-123.primeiro-rebite-do-golem",
-    "artAssetId": null,
+    "artAssetId": "59a24958be68270082698e180b94518c9f4d9e0339f6c96fbdd8543d80ae6424.png",
     "name": "Primeiro Rebite do Golem",
     "flavorText": "Três turnos de martelo para uma única cabeça.",
     "rarity": "epic",
@@ -3043,7 +3043,7 @@
   },
   {
     "id": "123-123-123.raspadinha-de-nucleo",
-    "artAssetId": null,
+    "artAssetId": "b817c25af8edf0e76ee95b28dfca6c4badce7f4d47eb377d010e9292c285f8e2.png",
     "name": "Raspadinha de Núcleo",
     "flavorText": "A porta foi para a guarda. O gelo foi para a sobremesa.",
     "rarity": "uncommon",
@@ -3268,7 +3268,7 @@
   },
   {
     "id": "123-123-123.sal-de-vigilia",
-    "artAssetId": null,
+    "artAssetId": "321992eae6350006077a8e74f272af36546ce92b55e9f212f0ee1065e5f947b8.png",
     "name": "Sal de Vigília",
     "flavorText": "Arde mais no nevoeiro.",
     "rarity": "common",
@@ -3373,7 +3373,7 @@
   },
   {
     "id": "123-123-123.semente-de-segunda-folha",
-    "artAssetId": null,
+    "artAssetId": "be3b555373aa828c4813de3d0b873c480f32754efbb7888cef04e51b745c384d.png",
     "name": "Semente de Segunda Folha",
     "flavorText": "O broto já nasce com a dobra da página.",
     "rarity": "uncommon",
@@ -3382,7 +3382,7 @@
     "tags": ["Semente"],
     "effects": [
       {
-        "text": "Usar: leve 1 carta de Sabedoria da pilha de descarte de atributos para sua mão.",
+        "text": "Usar: pegue 1 carta de Sabedoria da pilha de descarte de atributos para sua mão.",
         "trigger": null,
         "cost": [
           {
@@ -3456,7 +3456,7 @@
   },
   {
     "id": "123-123-123.soldo-do-guarda-ausente",
-    "artAssetId": null,
+    "artAssetId": "a1711ba0f586e85b31ba564a6a4fed91d9cea81c97bdf821fa396bbb9e1f2832.png",
     "name": "Soldo do Guarda Ausente",
     "flavorText": "A muralha paga até quem não voltou.",
     "rarity": "uncommon",
@@ -3661,7 +3661,7 @@
   },
   {
     "id": "123-123-123.tranca-de-junco-seco",
-    "artAssetId": null,
+    "artAssetId": "5faaa829e637d091c2b116345239cec4de5eb700798c505dc6ea29a1594d5a93.png",
     "name": "Trança de Junco Seco",
     "flavorText": "As fibras incham antes da pancada.",
     "rarity": "common",
@@ -3726,7 +3726,7 @@
   },
   {
     "id": "123-123-123.vela-de-cera-negra",
-    "artAssetId": null,
+    "artAssetId": "be2007935fce039591456db2cf3484fd6c5287dcef219e65615722b79157151e.png",
     "name": "Vela de Cera Negra",
     "flavorText": "A chama escurece tudo, menos o caminho de volta.",
     "rarity": "rare",

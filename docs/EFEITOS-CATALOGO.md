@@ -204,7 +204,7 @@ Use em efeito de zona sem gatilho ou custo, com duração `whileInThisZone` ou `
 | `discardHandCards` | mesma forma do custo `discardFromHand` | "Descarte 2 cartas da mão." / "Descarte uma carta de Carisma." | 13.3 | a definir | entra |
 | `returnDiscardToDeckTop` | `count: int ≥1` | "Escolha 1 carta da pilha de descarte de atributos e coloque-a no topo do deck." | 13.3 | a definir | entra |
 | `millDeck` | `count: int ≥1`; `from: top | bottom` | "Coloque 3 cartas do topo do deck na pilha de descarte." | 13.3 | a definir | entra |
-| `searchAttribute` | `attribute: Attribute`; `count: int ≥1`; `source: deck | discardPile`; `shuffle: bool` | "Procure duas cartas do atributo X no deck, coloque-as na mão e embaralhe o deck." | 13.3 | a definir | entra |
+| `searchAttribute` | `attribute: Attribute`; `count: int ≥1`; `source: deck | discardPile`; `shuffle: bool` | "Procure duas cartas do atributo X no deck, coloque-as na mão e embaralhe o deck." / com `source: discardPile`: "Pegue 1 carta de Sorte da pilha de descarte de atributos para sua mão." (verbo "pegue", nunca "leve"; decisão do autor de 2026-12-20) | 13.3 | a definir | entra |
 | `handToDeckTop` | `count: int ≥1` | "Coloque 2 cartas da mão no topo do deck." | 13.3 | a definir | entra |
 
 ### Interação de efeito

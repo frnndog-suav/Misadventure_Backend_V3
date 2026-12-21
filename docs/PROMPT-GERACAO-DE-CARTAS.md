@@ -298,7 +298,7 @@ Efeitos de **zona, dimensão, evento e inimigo** são sempre obrigatórios; se p
 3. Efeitos movem só **o próprio jogador**; nunca puxam ou empurram outro jogador nem recrutam de outras zonas.
 4. Nenhum efeito muda **valores iniciais** (ouro, mão, Pico, Vigor iniciais) nem a capacidade da **pasta de TCG**.
 5. Não existe multi-elemento. Jogadores, zonas, recursos e equipamentos **não têm elemento**; equipamento pode dar **bônus** de elemento (ex.: "+10% de efetividade em habilidades de Fogo").
-6. Cartas de atributo em jogo nunca vão para o limbo: escreva "pilha de descarte de atributos".
+6. Cartas de atributo em jogo nunca vão para o limbo: escreva "pilha de descarte de atributos". Para recuperar cartas dessa pilha para a mão (`searchAttribute` com `source: discardPile`), use o verbo **pegue**, nunca "leve": "Usar: pegue 1 carta de Sorte da pilha de descarte de atributos para sua mão." (plural: "pegue 2 cartas de Força…"; atributo com inicial maiúscula). Decisão do autor de 2026-12-20.
 7. Itens de conclusão nunca são consumidos, vendidos, oferecidos nem perdidos.
 8. Nada **essencial para progredir** depende de tipo de zona além de **Urbana** (bônus e gatilhos podem depender).
 9. Efeito com duração é **buff** ou **debuff**; efeito de zona e dimensão é **positivo** ou **negativo**. Efeito misto vira duas partes.

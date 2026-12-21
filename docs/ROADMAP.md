@@ -1,6 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
 
-> **Versão:** 1.79 · **Data:** 2026-12-20
+> **Versão:** 1.81 · **Data:** 2026-12-21
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -321,3 +321,5 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.77 | 2026-12-19 | FEAT-43 pronta no backend (T-210, CONTRATO v1.111). Aguarda validação do frontend. |
 | 1.78 | 2026-12-20 | FEAT-43 pronta no frontend com MSW (T-288, CONTRATO v1.115). Aditivo validado na T-289. Validação integrada e conferência do relatório de migração pendentes na T-287. |
 | 1.79 | 2026-12-20 | FEAT-43 validada na T-287 (CONTRATO v1.116). Conferidas 206 referências em 186 cartas. |
+| 1.80 | 2026-12-21 | Aditivo FEAT-05 (saves paginados, filtrados e ordenados) proposto pelo FE (CONTRATO v1.117, SPEC-FRONTEND v2.89, T-292 a T-296). `GET /parties` passa a devolver `PartyPage`. BE `a fazer`; a FEAT-05 continua `validado`. |
+| 1.81 | 2026-12-21 | Aditivo FEAT-05 de saves paginados `acordado` (CONTRATO v1.118, esclarecimento do BE sobre parâmetro repetido). FE: T-292 a T-295 liberadas com MSW. BE `a fazer` (planejar na SPEC-BACKEND). |

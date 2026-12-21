@@ -1,138 +1,7 @@
 [
   {
-    "id": "123-123-123.carneiro-de-pedra-solta",
-    "name": "Carneiro de Pedra Solta",
-    "flavorText": "Os mineiros reconhecem o próprio carneiro pelo acorde da avalanche.",
-    "rarity": "rare",
-    "mountTypes": ["elemental"],
-    "creature": "Carneiro de granito",
-    "effects": [
-      {
-        "text": "+5 de Defesa enquanto montada.",
-        "trigger": null,
-        "cost": [],
-        "activation": [
-          {
-            "kind": "modifierFlat",
-            "changes": [
-              {
-                "modifier": "defense",
-                "amount": 5
-              }
-            ]
-          }
-        ],
-        "duration": {
-          "kind": "whileSourceActive"
-        },
-        "mark": "buff"
-      }
-    ],
-    "abilityIds": [],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.coaxador-de-aluguel",
-    "name": "Coaxador de Aluguel",
-    "flavorText": "Aceita pagamento em moscas. Para a viagem de volta, exige um dueto.",
-    "rarity": "rare",
-    "mountTypes": ["beast"],
-    "creature": "Sapo gigante",
-    "effects": [
-      {
-        "text": "+5 de Esquiva enquanto montada.",
-        "trigger": null,
-        "cost": [],
-        "activation": [
-          {
-            "kind": "modifierFlat",
-            "changes": [
-              {
-                "modifier": "evasion",
-                "amount": 5
-              }
-            ]
-          }
-        ],
-        "duration": {
-          "kind": "whileSourceActive"
-        },
-        "mark": "buff"
-      }
-    ],
-    "abilityIds": [],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.galo-de-pavio-curto",
-    "name": "Galo de Pavio Curto",
-    "flavorText": "O primeiro canto acorda a fazenda. O segundo evacua o milharal.",
-    "rarity": "uncommon",
-    "mountTypes": ["beast"],
-    "creature": "Galo gigante",
-    "effects": [
-      {
-        "text": "+3 de Celeridade enquanto montada.",
-        "trigger": null,
-        "cost": [],
-        "activation": [
-          {
-            "kind": "modifierFlat",
-            "changes": [
-              {
-                "modifier": "celerity",
-                "amount": 3
-              }
-            ]
-          }
-        ],
-        "duration": {
-          "kind": "whileSourceActive"
-        },
-        "mark": "buff"
-      }
-    ],
-    "abilityIds": [],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.locomula-do-terceiro-turno",
-    "name": "Locomula do Terceiro Turno",
-    "flavorText": "Quando o apito toca, ela leva todo mundo para casa. Até o encarregado.",
-    "rarity": "epic",
-    "mountTypes": ["construct"],
-    "creature": "Mula a vapor",
-    "effects": [
-      {
-        "text": "+6 de Celeridade e +3 de Defesa enquanto montada.",
-        "trigger": null,
-        "cost": [],
-        "activation": [
-          {
-            "kind": "modifierFlat",
-            "changes": [
-              {
-                "modifier": "celerity",
-                "amount": 6
-              },
-              {
-                "modifier": "defense",
-                "amount": 3
-              }
-            ]
-          }
-        ],
-        "duration": {
-          "kind": "whileSourceActive"
-        },
-        "mark": "buff"
-      }
-    ],
-    "abilityIds": [],
-    "status": "draft"
-  },
-  {
     "id": "123-123-123.burro-de-andaime",
+    "artAssetId": "f953dbee17ce5a5e21f5de49c2226bcaae8b71883bf5230ea1b2d22271c63c95.webp",
     "name": "Burro de Andaime",
     "flavorText": "Carrega três vigas e o mestre de obras, desde que ninguém diga \"mais rápido\".",
     "rarity": "uncommon",
@@ -140,7 +9,7 @@
     "creature": "Burro de carga",
     "effects": [
       {
-        "text": "+2 de Celeridade e +1 de Defesa enquanto montada.",
+        "text": "+2 de Celeridade e +1 de Defesa.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -169,6 +38,7 @@
   },
   {
     "id": "123-123-123.cabra-de-cone",
+    "artAssetId": "c63be35e8d8e29dff9731e738e8687adf05bb33751cc7fc89f121a8abfbf3225.webp",
     "name": "Cabra de Cone",
     "flavorText": "Comeu um cone de sinalização e agora só sobe por onde está interditado.",
     "rarity": "common",
@@ -176,7 +46,7 @@
     "creature": "Cabra montesa",
     "effects": [
       {
-        "text": "+2 de Esquiva e +1 de Precisão enquanto montada.",
+        "text": "+2 de Esquiva e +1 de Precisão.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -204,15 +74,82 @@
     "status": "draft"
   },
   {
-    "id": "123-123-123.lagarto-de-duna-lenta",
-    "name": "Lagarto de Duna Lenta",
-    "flavorText": "Não tem pressa, mas nunca afunda na areia.",
-    "rarity": "uncommon",
-    "mountTypes": ["beast"],
-    "creature": "Lagarto do deserto",
+    "id": "123-123-123.carneiro-de-pedra-solta",
+    "artAssetId": "2358688a63eecd636b26d2375b82dc5b5e481bec129c01d0b562c4616026d452.webp",
+    "name": "Carneiro de Pedra Solta",
+    "flavorText": "Os mineiros reconhecem o próprio carneiro pelo acorde da avalanche.",
+    "rarity": "rare",
+    "mountTypes": ["elemental"],
+    "creature": "Carneiro de granito",
     "effects": [
       {
-        "text": "+2 de Esquiva e +1 de Celeridade enquanto montada.",
+        "text": "+5 de Defesa.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "defense",
+                "amount": 5
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "abilityIds": [],
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.coaxador-de-aluguel",
+    "artAssetId": "468d6ec790daba8b8ef728e16271dbe3c83626bf08281f818b7e2138b947a329.webp",
+    "name": "Coaxador de Aluguel",
+    "flavorText": "Aceita pagamento em moscas. Para a viagem de volta, exige um dueto.",
+    "rarity": "rare",
+    "mountTypes": ["beast"],
+    "creature": "Sapo gigante",
+    "effects": [
+      {
+        "text": "+5 de Esquiva.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "evasion",
+                "amount": 5
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "abilityIds": [],
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.flamingo-de-boia",
+    "artAssetId": "cf2f2b0088c6bf20036495ec4b431109e4d5db8829b20a9d4f0b89d5aab7aec2.webp",
+    "name": "Flamingo de Boia",
+    "flavorText": "Flutua em terra firme desde que alguém continue acreditando.",
+    "rarity": "uncommon",
+    "mountTypes": ["construct"],
+    "creature": "Boia de flamingo encantada",
+    "effects": [
+      {
+        "text": "+2 de Esquiva e +1 de Reflexão.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -224,7 +161,7 @@
                 "amount": 2
               },
               {
-                "modifier": "celerity",
+                "modifier": "reflection",
                 "amount": 1
               }
             ]
@@ -240,7 +177,123 @@
     "status": "draft"
   },
   {
+    "id": "123-123-123.galo-de-pavio-curto",
+    "artAssetId": "5647b5767997d0b8d1e2ff882f7489fa18ba1fd72926d15cbae689ed7a499d9e.webp",
+    "name": "Galo de Pavio Curto",
+    "flavorText": "O primeiro canto acorda a fazenda. O segundo evacua o milharal.",
+    "rarity": "uncommon",
+    "mountTypes": ["beast"],
+    "creature": "Galo gigante",
+    "effects": [
+      {
+        "text": "+3 de Celeridade.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "celerity",
+                "amount": 3
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "abilityIds": [],
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.golem-de-sela-revogado",
+    "artAssetId": "ab8fcd54cadeee21ac4c3e25179433f35439ea82fcc065a231b597db1192a8f2.webp",
+    "name": "Golem de Sela Revogado",
+    "flavorText": "A ordem foi revogada. A régua de agrimensor agora só mede o caminho de casa.",
+    "rarity": "legendary",
+    "mountTypes": ["construct"],
+    "creature": "Golem de obra aposentado",
+    "effects": [
+      {
+        "text": "+5 de Defesa, +4 de Ataque e +3 de Celeridade.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "defense",
+                "amount": 5
+              },
+              {
+                "modifier": "attack",
+                "amount": 4
+              },
+              {
+                "modifier": "celerity",
+                "amount": 3
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "abilityIds": [],
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.grifo-de-vigia",
+    "artAssetId": "0af0ef700850f0a43946db4559831f3c665f9d73276a1c52def6bfd04e5718e2.webp",
+    "name": "Grifo de Vigia",
+    "flavorText": "Do alto do Pico, ele viu o golem nascer. Ainda não perdoou.",
+    "rarity": "epic",
+    "mountTypes": ["beast"],
+    "creature": "Grifo",
+    "effects": [
+      {
+        "text": "+4 de Ataque, +3 de Precisão e +2 de Celeridade.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "attack",
+                "amount": 4
+              },
+              {
+                "modifier": "accuracy",
+                "amount": 3
+              },
+              {
+                "modifier": "celerity",
+                "amount": 2
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "abilityIds": [],
+    "status": "draft"
+  },
+  {
     "id": "123-123-123.javali-de-escavacao",
+    "artAssetId": "dd3da7a4c9dca048ca34c6823ce889682380cdb7c034540075c1e9750b35f4f0.webp",
     "name": "Javali de Escavação",
     "flavorText": "Os escavadores o alugam para abrir valas. Os ladrões aprenderam a não ficar no caminho.",
     "rarity": "rare",
@@ -248,7 +301,7 @@
     "creature": "Javali blindado",
     "effects": [
       {
-        "text": "+4 de Ataque e +1 de Perfuração enquanto montada.",
+        "text": "+4 de Ataque e +1 de Perfuração.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -276,91 +329,16 @@
     "status": "draft"
   },
   {
-    "id": "123-123-123.tartaruga-de-muralha",
-    "name": "Tartaruga de Muralha",
-    "flavorText": "Os fiscais tentaram tombá-la como patrimônio. Ela recusou.",
-    "rarity": "rare",
-    "mountTypes": ["beast"],
-    "creature": "Tartaruga gigante",
-    "effects": [
-      {
-        "text": "+3 de Defesa e +2 de Reflexão enquanto montada.",
-        "trigger": null,
-        "cost": [],
-        "activation": [
-          {
-            "kind": "modifierFlat",
-            "changes": [
-              {
-                "modifier": "defense",
-                "amount": 3
-              },
-              {
-                "modifier": "reflection",
-                "amount": 2
-              }
-            ]
-          }
-        ],
-        "duration": {
-          "kind": "whileSourceActive"
-        },
-        "mark": "buff"
-      }
-    ],
-    "abilityIds": [],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.grifo-de-vigia",
-    "name": "Grifo de Vigia",
-    "flavorText": "Do alto do Pico, ele viu o golem nascer. Ainda não perdoou.",
-    "rarity": "epic",
-    "mountTypes": ["beast"],
-    "creature": "Grifo",
-    "effects": [
-      {
-        "text": "+4 de Ataque, +3 de Precisão e +2 de Celeridade enquanto montada.",
-        "trigger": null,
-        "cost": [],
-        "activation": [
-          {
-            "kind": "modifierFlat",
-            "changes": [
-              {
-                "modifier": "attack",
-                "amount": 4
-              },
-              {
-                "modifier": "accuracy",
-                "amount": 3
-              },
-              {
-                "modifier": "celerity",
-                "amount": 2
-              }
-            ]
-          }
-        ],
-        "duration": {
-          "kind": "whileSourceActive"
-        },
-        "mark": "buff"
-      }
-    ],
-    "abilityIds": [],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.flamingo-de-boia",
-    "name": "Flamingo de Boia",
-    "flavorText": "Flutua em terra firme desde que alguém continue acreditando.",
+    "id": "123-123-123.lagarto-de-duna-lenta",
+    "artAssetId": "b29ea011e5e7ac2512d02fc5f2cca51679600f2f13d74305b01b51da4d8340ba.webp",
+    "name": "Lagarto de Duna Lenta",
+    "flavorText": "Não tem pressa, mas nunca afunda na areia.",
     "rarity": "uncommon",
-    "mountTypes": ["construct"],
-    "creature": "Boia de flamingo encantada",
+    "mountTypes": ["beast"],
+    "creature": "Lagarto do deserto",
     "effects": [
       {
-        "text": "+2 de Esquiva e +1 de Reflexão enquanto montada.",
+        "text": "+2 de Esquiva e +1 de Celeridade.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -372,7 +350,7 @@
                 "amount": 2
               },
               {
-                "modifier": "reflection",
+                "modifier": "celerity",
                 "amount": 1
               }
             ]
@@ -388,15 +366,53 @@
     "status": "draft"
   },
   {
-    "id": "123-123-123.golem-de-sela-revogado",
-    "name": "Golem de Sela Revogado",
-    "flavorText": "A ordem foi revogada. A régua de agrimensor agora só mede o caminho de casa.",
-    "rarity": "legendary",
+    "id": "123-123-123.locomula-do-terceiro-turno",
+    "artAssetId": "1c7e0ef5f999331d69aeb13f5e0a6337e1958d425facef0823daac1f95a70209.webp",
+    "name": "Locomula do Terceiro Turno",
+    "flavorText": "Quando o apito toca, ela leva todo mundo para casa. Até o encarregado.",
+    "rarity": "epic",
     "mountTypes": ["construct"],
-    "creature": "Golem de obra aposentado",
+    "creature": "Mula a vapor",
     "effects": [
       {
-        "text": "+5 de Defesa, +4 de Ataque e +3 de Celeridade enquanto montada.",
+        "text": "+6 de Celeridade e +3 de Defesa.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "celerity",
+                "amount": 6
+              },
+              {
+                "modifier": "defense",
+                "amount": 3
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ],
+    "abilityIds": [],
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.tartaruga-de-muralha",
+    "artAssetId": "7a3e3df6d698bce7a9a5516bc23fdf5e4e0f96f39c03ac6d5425a35c55d5953b.webp",
+    "name": "Tartaruga de Muralha",
+    "flavorText": "Os fiscais tentaram tombá-la como patrimônio. Ela recusou.",
+    "rarity": "rare",
+    "mountTypes": ["beast"],
+    "creature": "Tartaruga gigante",
+    "effects": [
+      {
+        "text": "+3 de Defesa e +2 de Reflexão.",
         "trigger": null,
         "cost": [],
         "activation": [
@@ -405,15 +421,11 @@
             "changes": [
               {
                 "modifier": "defense",
-                "amount": 5
-              },
-              {
-                "modifier": "attack",
-                "amount": 4
-              },
-              {
-                "modifier": "celerity",
                 "amount": 3
+              },
+              {
+                "modifier": "reflection",
+                "amount": 2
               }
             ]
           }

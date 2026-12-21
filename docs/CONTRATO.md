@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.116 · **Data:** 2026-12-20
+> **Versão do contrato:** 1.118 · **Data:** 2026-12-21
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -801,7 +801,7 @@ Regras: README 28.1 (partida e save, salvamento automático, grupos e saves, hos
 | Método | Rota | Pedido | Resposta | Erros |
 |---|---|---|---|---|
 | POST | `/parties` | `CreatePartyRequest` | `201` `Party` | `400` `PARTY_INVALID` |
-| GET | `/parties` | — | `200` `PartySummary[]` | — |
+| GET | `/parties` | — (query no aditivo de saves paginados) | `200` `PartySummary[]` (`PartyPage` desde o aditivo de saves paginados, v1.117) | — (`400` `PARTY_QUERY_INVALID` no aditivo) |
 | GET | `/parties/:partyId` | — | `200` `Party` | `404` `PARTY_NOT_FOUND` |
 | POST | `/parties/:partyId/session` | — | `200` `Party` | `404` `PARTY_NOT_FOUND` |
 | POST | `/parties/:partyId/session/end` | — | `200` `Party` | `404` `PARTY_NOT_FOUND`, `409` `PARTY_SESSION_NOT_ACTIVE` |
@@ -5384,6 +5384,73 @@ Decisão do autor de 2026-12-20 (SPEC-FRONTEND v2.86, REQ-279, D-153). Uma habil
 | A mesma habilidade com `cardId: 'nao-existe'` | 400 `CONTENT_INVALID` no caminho da duração |
 | Importação de uma habilidade com `cardId: null` | Aceita; a exportação devolve `null` |
 
+### Aditivo FEAT-05 — Saves paginados, filtrados e ordenados — `acordado`
+
+Pedido do autor de 2026-12-21 (SPEC-FRONTEND v2.89, REQ-281 a REQ-283, D-156). A tela inicial mostra os saves numa tabela paginada, com filtros e ordenação por coluna. O backend filtra, ordena e pagina; o frontend só envia a consulta e mostra a página na ordem recebida. Sem autenticação ainda (FEAT-25): a lista continua sendo a de todo o servidor.
+
+**Mudança que quebra o formato:** `GET /parties` deixa de devolver `PartySummary[]` e passa a devolver **sempre** `PartyPage`, com ou sem query. Os dois lados trocam juntos. `PartySummary` não muda.
+
+#### Endpoint
+
+| Método | Rota | Pedido | Resposta | Erros |
+|---|---|---|---|---|
+| GET | `/parties` | query opcionais: `q`, `character`, `status`, `savedFrom`, `savedTo`, `sort`, `order`, `page`, `pageSize` | `200` `PartyPage` | `400` `PARTY_QUERY_INVALID` |
+
+- **`q`**: o `name` do grupo **contém** o texto, sem diferenciar maiúsculas e acentos (`joao` acha "João"). O backend remove os espaços das pontas; vazio depois disso = sem filtro.
+- **`character`**: algum dos `characterNames` contém o texto, com a mesma comparação de `q`.
+- **`status`**: um `PartyStatus` (`idle`, `inSession`, `frozen`).
+- **`savedFrom`** / **`savedTo`**: instantes ISO 8601 UTC (§1.3). Vale `savedFrom ≤ savedAt < savedTo` (`savedTo` **exclusivo**). O frontend já envia os limites do dia no fuso do jogador.
+- **`sort`**: `savedAt` (padrão), `createdAt`, `name` ou `status`. **`order`**: `asc` ou `desc`; padrão `desc` para `savedAt` e `createdAt`, `asc` para `name` e `status`.
+- Ordem de `status` em `asc`: `inSession`, `idle`, `frozen` (`desc` inverte). `name` compara sem diferenciar maiúsculas e acentos.
+- **Desempate**, em qualquer ordem: `savedAt` mais recente, depois `id` crescente. Sem `sort`, a ordem é a de hoje (`savedAt` mais recente; empate `id` crescente).
+- **`page`**: inteiro ≥ 1, padrão 1. **`pageSize`**: `10`, `25` ou `50`, padrão `10`.
+- Página além do fim → `200` com `items: []` e o `total` real (o frontend pede a última página com itens).
+- Parâmetro repetido (ex.: `?status=idle&status=frozen`): `400 PARTY_QUERY_INVALID` com `invalidValue` no campo; em `q` e `character`, que não têm motivo de erro, vale o primeiro valor (v1.118, BE).
+- Parâmetro desconhecido é ignorado. Valor inválido (ex.: `status=x`, `page=0`, `pageSize=7`, data que não é ISO, `savedFrom` > `savedTo`, `sort` ou `order` fora da lista) → `400 PARTY_QUERY_INVALID`, mensagem "Filtro de jogos inválido.", `details.fields` com cada `{ field, reason }`.
+
+#### Tipos
+
+```ts
+interface PartyPage {
+  items: PartySummary[]
+  /** Saves que passam nos filtros, em todas as páginas. */
+  total: number
+  page: number
+  pageSize: 10 | 25 | 50
+}
+
+/** `details` do erro PARTY_QUERY_INVALID. */
+interface PartyQueryInvalidDetails {
+  fields: {
+    field: 'status' | 'savedFrom' | 'savedTo' | 'sort' | 'order' | 'page' | 'pageSize'
+    reason: 'invalidValue' | 'invalidDate' | 'rangeInverted'
+  }[]
+}
+```
+
+`invalidValue`: fora da lista ou do intervalo. `invalidDate`: não é ISO 8601. `rangeInverted`: `savedFrom` > `savedTo` (vai em `savedTo`). Ordem de `fields`: a da tabela acima.
+
+#### Cenários de validação
+
+Partem de nenhum save. Criar, nesta ordem e com 1 s entre eles: A "Os Teimosos" (Lia), B "Ávidos" (João), C "os errantes" (Bia). Depois abrir a sessão de B.
+
+| Cenário | Resultado esperado |
+|---|---|
+| `GET /parties` | `200` com `total: 3`, `page: 1`, `pageSize: 10` e os três itens em `savedAt` decrescente (compare com os `savedAt` devolvidos) |
+| `?pageSize=10&page=2` | `200` com `items: []`, `total: 3`, `page: 2` |
+| `?q=TEIM` | só A |
+| `?q=avidos` | só B (sem acento) |
+| `?character=joao` | só B |
+| `?status=inSession` | só B, `total: 1` |
+| `?sort=name` | B "Ávidos", C "os errantes", A "Os Teimosos" (sem maiúsculas e acentos) |
+| `?sort=status` | B (`inSession`) primeiro; depois C e A (`idle`, desempate `savedAt` mais recente) |
+| `?sort=createdAt&order=asc` | A, B, C |
+| `?savedFrom=<createdAt de C>` | B e C |
+| `?savedTo=<createdAt de C>` | só A (exclusivo) |
+| `?pageSize=7` | `400` `PARTY_QUERY_INVALID` com `fields: [{ field: "pageSize", reason: "invalidValue" }]` |
+| `?savedFrom=2026-12-02T00:00:00Z&savedTo=2026-12-01T00:00:00Z` | `400` `PARTY_QUERY_INVALID` com `fields: [{ field: "savedTo", reason: "rangeInverted" }]` |
+| `?status=x&page=0` | `400` com `fields` `status` `invalidValue` e `page` `invalidValue`, nessa ordem |
+
 ## 4. Códigos de erro
 
 | Código | Quando acontece | FEAT |
@@ -5399,6 +5466,7 @@ Decisão do autor de 2026-12-20 (SPEC-FRONTEND v2.86, REQ-279, D-153). Uma habil
 | `ABILITY_NOT_FOUND` | Habilidade inexistente na lista global (404). | FEAT-43 |
 | `PARTY_INVALID` | Dados de criação do grupo inválidos (400); `details.fields` diz cada campo e o motivo. | FEAT-05 |
 | `PARTY_NOT_FOUND` | Grupo (save) inexistente ou abandonado (404). | FEAT-05 |
+| `PARTY_QUERY_INVALID` | Filtro, ordem ou paginação inválidos em `GET /parties` (400); `details.fields` diz cada parâmetro e o motivo. | FEAT-05 (aditivo de saves paginados) |
 | `PARTY_SESSION_NOT_ACTIVE` | Encerrar sessão ou fazer uma ação (FEAT-07) num grupo sem sessão em andamento (409). | FEAT-05 |
 | `CONTENT_INVALID` | Coleção, carta, filtro ou arquivo de importação inválido (400); `details.fields` traz o caminho e o texto pronto de cada problema. | FEAT-31 |
 | `CONTENT_ID_TAKEN` | Identificador de coleção ou carta já usado (409); `details.fields` como em `CONTENT_INVALID`. | FEAT-31 |
@@ -5662,3 +5730,5 @@ Decisão do autor de 2026-12-16 (README B.26, AA1 e AA2).
 | 1.114 | 2026-12-20 | BE | Aditivo FEAT-43 implementado (BE), T-211. Efeitos preservam null no conteúdo e resolvem a carta no status. EditorAbilitySummary continua sem efeitos. Pendente confirmação do frontend sobre a menção à lista e validação integrada. |
 | 1.115 | 2026-12-20 | BE | Aditivo FEAT-43 (T-211 / REQ-267). O frontend confirmou que EditorAbilitySummary permanece sem efeitos. Removida a menção à lista em Leitura. Sem mudança funcional ou novos cenários. Validação integrada pendente. |
 | 1.116 | 2026-12-20 | FE | FEAT-43 e aditivo validados na API real (T-287 e T-289). Migração conferida nas oito coleções. Sem mudança funcional. |
+| 1.117 | 2026-12-21 | FE | Aditivo FEAT-05 proposto (SPEC-FRONTEND v2.89, D-156): `GET /parties` sempre devolve `PartyPage` (quebra o formato anterior) com filtros `q`, `character`, `status`, `savedFrom`/`savedTo`, ordem `sort`/`order` e `page`/`pageSize` (10/25/50); código `PARTY_QUERY_INVALID` (§4); 14 cenários. |
+| 1.118 | 2026-12-21 | BE | Aditivo FEAT-05 de saves paginados `acordado`, sem mudança de formato. Esclarecimento: parâmetro repetido → `PARTY_QUERY_INVALID` `invalidValue`; em `q` e `character` vale o primeiro valor. |

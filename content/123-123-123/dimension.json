@@ -1,7 +1,7 @@
 [
   {
     "id": "123-123-123.o-reino-em-obras",
-    "artAssetId": null,
+    "artAssetId": "9a6cb51f1256c22a20e8577d4b46b87ae6f16404965db0691172b4a337f884cf.webp",
     "name": "O Reino em Obras",
     "flavorText": "Valoria encomendou um mestre de obras para consertar as estradas. A ordem dizia \"eliminar todos os obstáculos\". Reúna as três provas e revogue a ordem na Forja Arcana dos Golems.",
     "releaseOrder": 2,
@@ -64,8 +64,8 @@
             "behavior": "aggressive"
           }
         ],
-        "noEscape": true,
-        "escapeThreshold": null
+        "escapeThreshold": null,
+        "noEscape": true
       }
     },
     "effects": [],

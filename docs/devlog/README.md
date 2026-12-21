@@ -276,3 +276,5 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 245 | FEAT-43 | [Sincronização do aditivo de duração](245-FEAT-43-aditivo-duracao.md) | concluída |
 | 246 | T-211 | [Duração relativa de habilidade (FEAT-43)](246-T-211-duracao-relativa.md) | concluída |
 | 247 | FEAT-43 | [Relatório da T-287 e fechamento integrado](247-feat-43.md) | concluída |
+| 248 | 123-123-123 | [Recuperação da arte de Água de Vau ao Contrário](248-colecao-123-123-123.md) | recuperação concluída |
+| 249 | 123-123-123 | [Redação "pegue" na recuperação do descarte](249-colecao-123-123-123.md) | concluída |
