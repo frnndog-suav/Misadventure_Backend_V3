@@ -129,11 +129,13 @@ async function prepareCampaigns(keys) {
   await api(`/catalog/cards/${runeAxe}`)
   await api(`/catalog/cards/${plainAxe}`)
   // Um ponto de ação por vez, como nos e2e (o `startEvent` gasta o único ponto da vez).
+  // O grupo guarda a configuração da criação; o laboratório volta ao valor anterior no fim.
+  const { values: previousConfig } = await api('/lab/config')
   await api('/lab/config', { actionPointsPerTurn: 1 }, 'PATCH')
 
   const db = new Client({ connectionString: process.env.DATABASE_URL })
-  await db.connect()
   try {
+    await db.connect()
     for (const scenario of selected) {
       const { id } = await api('/parties', {
         name: `T-202 — ${scenario.key}`,
@@ -190,7 +192,8 @@ async function prepareCampaigns(keys) {
       }
     }
   } finally {
-    await db.end()
+    await db.end().catch(() => {})
+    await api('/lab/config', previousConfig, 'PATCH')
   }
 }
 
