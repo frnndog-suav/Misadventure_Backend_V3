@@ -16,6 +16,7 @@
   },
   {
     "id": "base.aurelian-abbey",
+    "artAssetId": "1e9c92dbb7fc2551eba83c8163d5251485ff330a21d884203a9116ab0531a933.webp",
     "title": "Abadia Aureliana",
     "zoneType": "religious",
     "location": "Coração de Montressor",
@@ -51,6 +52,7 @@
   },
   {
     "id": "base.crown-city",
+    "artAssetId": "4738899b42b4c8b5c46308542a2d0dccf7c55dc65dc03b493a325ed032235535.webp",
     "title": "Cidade da Coroa",
     "zoneType": "urban",
     "location": "Coração de Montressor",
@@ -97,6 +99,7 @@
   },
   {
     "id": "base.dune-sea",
+    "artAssetId": "d09dc36e85b1616904289ca8b1219023a187f8779a0b66c8f88b31bb2d2a1041.webp",
     "title": "Mar de Dunas",
     "zoneType": "desert",
     "location": "Pântanos do Sul",
@@ -111,6 +114,7 @@
   },
   {
     "id": "base.dwarven-deeps",
+    "artAssetId": "f52162b787d0b374763c36189e8e02925c8746b6ffa438a72a7afbccd8d54142.webp",
     "title": "Profundezas Anãs",
     "zoneType": "underground",
     "location": "Planaltos do Norte",
@@ -125,6 +129,7 @@
   },
   {
     "id": "base.elderoak-grove",
+    "artAssetId": "0074e73f05376a79713007d24622f38a10745b3bdf5fd0c06dc36365709cb43c.webp",
     "title": "Clareira do Carvalho Ancião",
     "zoneType": "forest",
     "location": "Marcas do Oeste",
@@ -160,6 +165,7 @@
   },
   {
     "id": "base.foundry-ward",
+    "artAssetId": "d3a47f6581ae8d212dd61038c006ba2d64e9e8eb4d0f14915eaf12e3eb75508e.webp",
     "title": "Distrito das Fundições",
     "zoneType": "industrial",
     "location": "Costa do Leste",
@@ -174,6 +180,7 @@
   },
   {
     "id": "base.frostpeak",
+    "artAssetId": "56c70c76be9bb2b3efad0870e8433dd8059dcb8512ba4e32ab39e6a4cbf97b3f.webp",
     "title": "Pico Gélido",
     "zoneType": "mountainous",
     "location": "Planaltos do Norte",
@@ -209,6 +216,7 @@
   },
   {
     "id": "base.glassmere-lake",
+    "artAssetId": "a1081558fa15ea701010d96503da87ec6024d3acfabdad3444bd1b7f5f98a364.webp",
     "title": "Lago Vítreo",
     "zoneType": "lacustrine",
     "location": "Coração de Montressor",
@@ -223,6 +231,7 @@
   },
   {
     "id": "base.golden-steppe",
+    "artAssetId": "161a7213aa0c5150dd52cc947991f97015c7d15cdce24710c49a22bb84d4946f.webp",
     "title": "Estepe Dourada",
     "zoneType": "grassland",
     "location": "Marcas do Oeste",
@@ -237,6 +246,7 @@
   },
   {
     "id": "base.greyfield-farms",
+    "artAssetId": "2258a1e85f60437ff1dc5455fc7805aac33bc9a3cc36a40210bff8106b5f087e.webp",
     "title": "Fazendas de Campocinza",
     "zoneType": "rural",
     "location": "Marcas do Oeste",
@@ -255,6 +265,7 @@
   },
   {
     "id": "base.harbor-town",
+    "artAssetId": "cb28b73c5d75066a521257f2d47820460717c25467a60338bdc5274b20744b07.webp",
     "title": "Vila do Porto",
     "zoneType": "urban",
     "location": "Costa Velha",
@@ -269,6 +280,7 @@
   },
   {
     "id": "base.hollowmere-village",
+    "artAssetId": "d05266816556606b3b90a19410a2d8ac69960486914c50d562414eedf143ee58.webp",
     "title": "Vila de Vale-Oco",
     "zoneType": "inhabited",
     "location": "Marcas do Oeste",
@@ -283,6 +295,7 @@
   },
   {
     "id": "base.ironhold",
+    "artAssetId": "d55b3cc51123540dca1c7413f2545eebcd514042201537ec62e7cc5eb534195a.webp",
     "title": "Forte de Ferro",
     "zoneType": "fortified",
     "location": "Planaltos do Norte",
@@ -299,6 +312,7 @@
   },
   {
     "id": "base.mirewater-bog",
+    "artAssetId": "cdefa334f645dee707ba7d34b5ba957e5b5759cdbb57266cfcaf8012400fb879.webp",
     "title": "Lodaçal de Águaturva",
     "zoneType": "swamp",
     "location": "Pântanos do Sul",
@@ -334,6 +348,7 @@
   },
   {
     "id": "base.misty-forest",
+    "artAssetId": "98bb49c78696c898acdea637eb8a6b3779e69c68d2033fabc3c6993d066a7812.webp",
     "title": "Floresta Nebulosa",
     "zoneType": "forest",
     "location": "Costa Velha",
@@ -369,6 +384,7 @@
   },
   {
     "id": "base.saltmere-port",
+    "artAssetId": "572a3750b6e421dc1e73d3868760701ffe09cfabb88b5d66a7549c4aea1dfaa3.webp",
     "title": "Porto de Salmar",
     "zoneType": "urban",
     "location": "Costa do Leste",
@@ -392,6 +408,7 @@
   },
   {
     "id": "base.silver-river",
+    "artAssetId": "7cea1760ad7572c8a4863300e33dc060dc4e302922bc3de473a6c0a35b48ebaa.webp",
     "title": "Rio de Prata",
     "zoneType": "fluvial",
     "location": "Coração de Montressor",
@@ -406,6 +423,7 @@
   },
   {
     "id": "base.stormbreak-cliffs",
+    "artAssetId": "1d5ec3e6feaa7d400b02a68660367ae350b4341ae191249d64b6890f47872995.webp",
     "title": "Penhascos Quebra-Tormenta",
     "zoneType": "coastal",
     "location": "Costa do Leste",
@@ -420,6 +438,7 @@
   },
   {
     "id": "base.sunken-crypt",
+    "artAssetId": "ca52030073a9e57167ce7484a2ccfaaf33d3d29ae3b2cf8d2b52ab959b2ddfd6.webp",
     "title": "Cripta Submersa",
     "zoneType": "underground",
     "location": "Pântanos do Sul",
@@ -434,6 +453,7 @@
   },
   {
     "id": "base.watchtower-ruins",
+    "artAssetId": "ffcfb00b7b7dd61736bc4a9db620b27b7c8b5636fb348e0d1a69179b69d83751.webp",
     "title": "Ruínas da Torre de Vigia",
     "zoneType": "fortified",
     "location": "Pântanos do Sul",
@@ -448,6 +468,7 @@
   },
   {
     "id": "base.whispering-woods",
+    "artAssetId": "04dde2e9aee2aef2a00dfbf0850ccbae45a08fb16d02145193202fb541cf3fc2.webp",
     "title": "Bosque dos Sussurros",
     "zoneType": "forest",
     "location": "Coração de Montressor",
