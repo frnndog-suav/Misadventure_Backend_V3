@@ -211,7 +211,7 @@ describe('SimulateAiCampaignsUseCase', () => {
   })
 
   it('REQ-198: conta os nocautes pelos eventos e calcula a taxa por 100 rodadas-membro', async () => {
-    // Inimigos fortes em toda zona, sem fuga: a IA que inicia um evento cai.
+    // REQ-282: ameaça inicial baixa, mas o dano acumulado sem fuga derruba a IA.
     const ambush = makeCombatEventCard({
       id: 'fixture.ambush',
       noEscape: true,
@@ -219,10 +219,10 @@ describe('SimulateAiCampaignsUseCase', () => {
       badOutcome: { text: 'Nada.', steps: [] },
       enemies: [
         makeEnemy({
-          count: 3,
+          count: 1,
           health: 200,
           modifiers: {
-            attack: 200,
+            attack: 5,
             defense: 50,
             accuracy: 200,
             evasion: 0,

@@ -2828,6 +2828,43 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       : undefined
   }
 
+  previewEvent(
+    zone: TZoneCard,
+    dimension: TDimensionCard | null,
+    cards: ReadonlyMap<string, TCard>
+  ) {
+    const deck = this.eventDecks.find((d) => d.zoneType === zone.zoneType)
+    const playable = (id: string) => isPlayableEvent(cards.get(id))
+    const next = deck?.cards.find(playable)
+    if (next) return cards.get(next)
+    const pool = deck
+      ? deck.discard
+      : (dimension?.eventDecks
+          ?.find((d) => d.zoneType === zone.zoneType)
+          ?.cards.flatMap(({ cardId, copies }) =>
+            Array<string>(copies).fill(cardId)
+          ) ?? [])
+    const [id] = shuffle(
+      pool.filter(playable),
+      SeededRng.fromState(this.rngState)
+    )
+    return cards.get(id)
+  }
+
+  previewFight(card: TCombatEventCard, cards: ReadonlyMap<string, TCard>) {
+    const { player, id } = this.props.members[this.actorIndex()]
+    const memberId = id.toString()
+    const state = createCombat(
+      'preview',
+      card,
+      memberId,
+      this.combatPlayer(player, cards),
+      this.config
+    )
+    const fighter = this.combatPlayer(player, cards, undefined, false, state)
+    return { state, fighter: { ...fighter, memberId } }
+  }
+
   private combatPlayer(
     player: TPlayerState,
     cards: ReadonlyMap<string, TCard>,
