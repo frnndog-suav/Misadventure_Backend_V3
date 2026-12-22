@@ -284,3 +284,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 253 | T-214 | [Galeria padrão de avatares](253-T-214-galeria-padrao.md) | concluída |
 | 254 | T-215 | [Integridade dos uploads](254-T-215-integridade-uploads.md) | concluída |
 | 255 | T-216 | [Conteúdo padrão das classes (FEAT-39)](255-T-216-conteudo-padrao-classes.md) | aguardando revisão |
+| 256 | T-217 | [Efeitos ativáveis das cartas da mão (FEAT-11)](256-T-217-efeitos-da-mao.md) | concluída |

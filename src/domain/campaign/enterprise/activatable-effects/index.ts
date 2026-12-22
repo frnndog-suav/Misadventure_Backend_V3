@@ -2,6 +2,7 @@
 import type { RngState } from '@/core/rng/seeded-rng'
 import {
   EQUIPMENT_SLOTS,
+  type TAttributeCard,
   type TCard,
   type TEquipmentCard,
   type TItemCard,
@@ -116,6 +117,8 @@ type TSource =
   | { source: 'inventory' | 'equipment'; card: TItemCard | TEquipmentCard }
   /** A carta da montaria em uso, sem requisito de Pico (REQ-157). */
   | { source: 'mount'; card: TMountCard }
+  /** Carta de atributo Aprimorada na mão (REQ-276). */
+  | { source: 'hand'; card: TAttributeCard }
 export type TActivateRefusal =
   | TPaymentRefusal
   | {
@@ -185,6 +188,9 @@ function resolveEffect(
   if (card.type === 'equipment' && source === 'inventory') {
     return left({ reason: 'equipmentNotInUse' })
   }
+  if (card.type === 'attribute' && card.attributeKind !== 'enhanced') {
+    return left({ reason: 'notActivatable' })
+  }
   const effect = card.effects[effectIndex]
   if (!effect) return left({ reason: 'effectNotFound' })
   if (effect.trigger !== null || effect.cost.length === 0) {
@@ -227,7 +233,32 @@ function resolveEffect(
   return right({ ...effect, cost, activation, duration })
 }
 
-/** Lista em ordem de inventário e depois de equipamento (REQ-101). */
+/** A carta só vale na origem do tipo dela: montaria, item/equipamento ou atributo na mão. */
+function sourceOf(card: TCard, kind: TSource['source']): TSource | null {
+  switch (card.type) {
+    case 'mount':
+      return kind === 'mount' ? { source: kind, card } : null
+    case 'attribute':
+      return kind === 'hand' ? { source: kind, card } : null
+    case 'item':
+    case 'equipment':
+      return kind === 'inventory' || kind === 'equipment'
+        ? { source: kind, card }
+        : null
+    default:
+      return null
+  }
+}
+
+/** Tira uma cópia da carta da mão (REQ-276, D-220 b): ela não paga o próprio custo. */
+function withoutHandCopy(player: TPlayerState, cardId: string): TPlayerState {
+  const index = player.hand.indexOf(cardId)
+  return index < 0
+    ? player
+    : { ...player, hand: player.hand.filter((_, i) => i !== index) }
+}
+
+/** Lista em ordem de inventário, equipamento, montaria e mão (REQ-101, REQ-276). */
 export function activatableEffects(
   player: TPlayerState,
   cards: readonly TCard[],
@@ -235,37 +266,35 @@ export function activatableEffects(
 ): TActivatableEffect[] {
   const catalog = new Map(cards.map((card) => [card.id, card]))
   const { attributes } = paymentRestrictionsOf(player, catalog)
-  const hand = player.hand.filter(
-    (id) => blockedCardAttributes(id, catalog, attributes).length === 0
-  )
+  const payableHand = (owner: TPlayerState) =>
+    owner.hand.filter(
+      (id) => blockedCardAttributes(id, catalog, attributes).length === 0
+    )
   const seen = new Set<string>()
   const available: TActivatableEffect[] = []
   const add = (cardId: string, kind: TSource['source']) => {
     const card = catalog.get(cardId)
-    const found: TSource | null =
-      card?.type === 'mount'
-        ? kind === 'mount'
-          ? { source: kind, card }
-          : null
-        : (card?.type === 'item' || card?.type === 'equipment') &&
-            kind !== 'mount'
-          ? { source: kind, card }
-          : null
+    const found = card ? sourceOf(card, kind) : null
     if (!found || seen.has(cardId)) return
     seen.add(cardId)
     const { source } = found
+    const owner = source === 'hand' ? withoutHandCopy(player, cardId) : player
     for (const [effectIndex] of found.card.effects.entries()) {
       const effect = resolveEffect(player, found, effectIndex, phase)
       if (
         effect.isLeft() ||
-        payEffectCosts(player, cardId, effect.value.cost, catalog).isLeft()
+        payEffectCosts(owner, cardId, effect.value.cost, catalog).isLeft()
       )
         continue
       available.push({
         cardId,
         effectIndex,
         source,
-        handPayment: describeEffectPayment(effect.value, hand, catalog),
+        handPayment: describeEffectPayment(
+          effect.value,
+          payableHand(owner),
+          catalog
+        ),
       })
     }
   }
@@ -278,6 +307,7 @@ export function activatableEffects(
     if (cardId !== null) add(cardId, 'equipment')
   }
   if (player.mount) add(player.mount.cardId, 'mount')
+  for (const cardId of player.hand) add(cardId, 'hand')
   return available
 }
 
@@ -292,22 +322,36 @@ export function prepareEffect(
   const inUse = Object.values(player.equipment).includes(cardId)
   const catalog = new Map(cards.map((card) => [card.id, card]))
   const card = catalog.get(cardId)
-  const source: TSource | null =
-    card?.type === 'mount'
-      ? player.mount?.cardId === cardId
-        ? { source: 'mount', card }
-        : null
-      : (card?.type === 'item' || card?.type === 'equipment') &&
-          (inUse || player.inventory.some((slot) => slot.cardId === cardId))
-        ? { source: inUse ? 'equipment' : 'inventory', card }
-        : null
+  const kind: TSource['source'] | null =
+    player.mount?.cardId === cardId
+      ? 'mount'
+      : inUse
+        ? 'equipment'
+        : player.inventory.some((slot) => slot.cardId === cardId)
+          ? 'inventory'
+          : player.hand.includes(cardId)
+            ? 'hand'
+            : null
+  const source = card && kind ? sourceOf(card, kind) : null
   if (!source) return left({ reason: 'notOwned', cardId })
   const effect = resolveEffect(player, source, effectIndex, phase)
   if (effect.isLeft()) return left(effect.value)
-  const payment = payEffectCosts(player, cardId, effect.value.cost, catalog, {
+  const payer =
+    source.source === 'hand' ? withoutHandCopy(player, cardId) : player
+  const payment = payEffectCosts(payer, cardId, effect.value.cost, catalog, {
     handCards: operation.payment?.handCards,
     rngState,
   })
   if (payment.isLeft()) return left(payment.value)
-  return right({ ...payment.value, effect: effect.value })
+  const paid =
+    source.source === 'hand'
+      ? {
+          ...payment.value,
+          player: {
+            ...payment.value.player,
+            discard: [...payment.value.player.discard, cardId],
+          },
+        }
+      : payment.value
+  return right({ ...paid, effect: effect.value })
 }

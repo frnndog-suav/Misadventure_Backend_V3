@@ -616,3 +616,218 @@ describe('Remover status', () => {
     expect(playerOf(party).statuses.map(({ mark }) => mark)).toEqual([kept])
   })
 })
+
+describe('Preparar: ativar da mão (REQ-276)', () => {
+  const any: THandRequirement = {
+    requirements: [{ attribute: 'any', count: 1 }],
+    excludeAttributes: [],
+    constraint: 'none',
+    random: false,
+  }
+  const SPARK = makeAttributeCard({
+    id: 'fixture.spark',
+    attributeKind: 'enhanced',
+    effects: [effect({})],
+  })
+  const CHAIN = makeAttributeCard({
+    id: 'fixture.chain',
+    attributeKind: 'enhanced',
+    effects: [
+      effect({
+        cost: [{ kind: 'discardFromHand', ...any }],
+        activation: [{ kind: 'gainGold', amount: 10 }],
+      }),
+    ],
+  })
+  const SYNERGY = makeAttributeCard({
+    id: 'fixture.synergy',
+    attributeKind: 'synergy',
+    effects: [effect({})],
+  })
+  const WATCHER = makeAttributeCard({
+    id: 'fixture.watcher',
+    attributeKind: 'enhanced',
+    effects: [effect({ trigger: { kind: 'onEnterThisZone' } })],
+  })
+  const DEFERRED = makeAttributeCard({
+    id: 'fixture.deferred',
+    attributeKind: 'enhanced',
+    effects: [effect({ activation: [{ kind: 'gainBaseHealth', amount: 1 }] })],
+  })
+  const HAND_CARDS = [...CARDS, SPARK, CHAIN, SYNERGY, WATCHER, DEFERRED]
+  const run = (
+    party: TestParty,
+    cardId: string,
+    payment?: { handCards: string[] },
+    effectIndex = 0
+  ) => activate(party, cardId, effectIndex, payment, HAND_CARDS)
+
+  it('REQ-276: uma cópia sai da mão e vai ao fim do descarte, sem pontos nem RNG, e repete', () => {
+    const party = setup({
+      hand: [SPARK.id, STRENGTH.id, SPARK.id],
+      discard: [ENDURANCE.id],
+      vigor: 10,
+      gold: 0,
+    })
+    const rngState = party.rngState
+
+    expect(run(party, SPARK.id).isRight()).toBe(true)
+
+    expect(playerOf(party)).toMatchObject({
+      hand: [STRENGTH.id, SPARK.id],
+      discard: [ENDURANCE.id, SPARK.id],
+      vigor: 5,
+      gold: 10,
+    })
+    expect(party.turn.actionPoints).toBe(0)
+    expect(party.savedAt).toEqual(LATER)
+    expect(party.rngState).toEqual(rngState)
+    expect(party.pullDomainEvents()[0]).toMatchObject({
+      type: 'EffectActivated',
+      cardId: SPARK.id,
+      effectIndex: 0,
+    })
+    expect(run(party, SPARK.id).isRight()).toBe(true)
+    expect(playerOf(party).hand).toEqual([STRENGTH.id])
+    expect(run(party, SPARK.id).value).toMatchObject({ reason: 'notOwned' })
+  })
+
+  it('REQ-276: com duas cópias, uma paga a outra e as duas vão ao descarte', () => {
+    const party = setup({ hand: [CHAIN.id, CHAIN.id] })
+
+    expect(run(party, CHAIN.id, { handCards: [CHAIN.id] }).isRight()).toBe(true)
+
+    expect(playerOf(party)).toMatchObject({
+      hand: [],
+      discard: [CHAIN.id, CHAIN.id],
+    })
+  })
+
+  it('REQ-276: uma única cópia não paga o próprio custo e nada muda', () => {
+    const party = setup({ hand: [CHAIN.id] })
+    const player = playerOf(party)
+    const rngState = party.rngState
+
+    const result = run(party, CHAIN.id, { handCards: [CHAIN.id] })
+
+    expect(result.value).toEqual({
+      reason: 'paymentInvalid',
+      cardId: CHAIN.id,
+    })
+    expect(playerOf(party)).toEqual(player)
+    expect(party.savedAt).toEqual(NOW)
+    expect(party.rngState).toEqual(rngState)
+    expect(party.pullDomainEvents()).toEqual([])
+  })
+
+  it.each([
+    ['fora da mão', () => setup({ hand: [] }), SPARK.id, 0, 'notOwned'],
+    [
+      'Sinérgica',
+      () => setup({ hand: [SYNERGY.id] }),
+      SYNERGY.id,
+      0,
+      'notActivatable',
+    ],
+    [
+      'com gatilho',
+      () => setup({ hand: [WATCHER.id] }),
+      WATCHER.id,
+      0,
+      'notActivatable',
+    ],
+    [
+      'Básica',
+      () => setup({ hand: [STRENGTH.id] }),
+      STRENGTH.id,
+      0,
+      'notActivatable',
+    ],
+    [
+      'índice inexistente',
+      () => setup({ hand: [SPARK.id] }),
+      SPARK.id,
+      9,
+      'effectNotFound',
+    ],
+    [
+      'Vigor insuficiente',
+      () => setup({ hand: [SPARK.id], vigor: 4 }),
+      SPARK.id,
+      0,
+      'notEnoughVigor',
+    ],
+    [
+      'ativação não executada',
+      () => setup({ hand: [DEFERRED.id] }),
+      DEFERRED.id,
+      0,
+      'notActivatableYet',
+    ],
+  ] as const)(
+    'REQ-276: recusa %s sem mudar o grupo',
+    (_label, make, cardId, index, reason) => {
+      const party = make()
+      const player = playerOf(party)
+      const rngState = party.rngState
+
+      const result = run(party, cardId, undefined, index)
+
+      expect(result.value).toMatchObject({ reason })
+      expect(playerOf(party)).toEqual(player)
+      expect(party.savedAt).toEqual(NOW)
+      expect(party.rngState).toEqual(rngState)
+      expect(party.pullDomainEvents()).toEqual([])
+    }
+  )
+
+  it('REQ-276: a restrição de pagamento vale para as cartas pagas, não para a cópia ativada', () => {
+    const blocked = {
+      statusId: 'status-0',
+      sourceCardId: 'fixture.zone',
+      effectIndex: 0,
+      text: 'Força não paga custos.',
+      mark: 'debuff' as const,
+      activation: [
+        {
+          kind: 'restrictPayment' as const,
+          costKinds: [],
+          attributes: ['strength' as const],
+        },
+      ],
+      duration: { kind: 'infinite' as const },
+      remaining: null,
+    }
+    const strongChain = makeAttributeCard({
+      ...CHAIN,
+      attributes: ['strength'],
+    })
+    const cards = [...HAND_CARDS.filter((c) => c.id !== CHAIN.id), strongChain]
+    const paid = setup({
+      hand: [CHAIN.id, ENDURANCE.id],
+      statuses: [blocked],
+    })
+
+    expect(
+      activate(
+        paid,
+        CHAIN.id,
+        0,
+        { handCards: [ENDURANCE.id] },
+        cards
+      ).isRight()
+    ).toBe(true)
+    expect(playerOf(paid)).toMatchObject({
+      hand: [],
+      discard: [ENDURANCE.id, CHAIN.id],
+    })
+
+    const refused = setup({
+      hand: [CHAIN.id, CHAIN.id],
+      statuses: [blocked],
+    })
+    expect(
+      activate(refused, CHAIN.id, 0, { handCards: [CHAIN.id] }, cards).value
+    ).toMatchObject({ reason: 'paymentRestricted' })
+  })
+})

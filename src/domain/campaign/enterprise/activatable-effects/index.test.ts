@@ -269,3 +269,92 @@ describe('Efeitos disponíveis', () => {
     ).toEqual([strength.id])
   })
 })
+
+describe('Efeitos ativáveis da mão (REQ-276)', () => {
+  const strength = makeAttributeCard()
+  const vigor = effect([{ kind: 'spendVigor', amount: 5 }])
+  const hand = makeAttributeCard({
+    id: 'hand-vigor',
+    attributeKind: 'enhanced',
+    effects: [vigor],
+  })
+  const costly = makeAttributeCard({
+    id: 'hand-costly',
+    attributeKind: 'enhanced',
+    effects: [effect([cost([{ attribute: 'any', count: 1 }])])],
+  })
+  const triggered = makeAttributeCard({
+    id: 'hand-triggered',
+    attributeKind: 'enhanced',
+    effects: [{ ...vigor, trigger: { kind: 'onEnterThisZone' } }],
+  })
+  const passive = makeAttributeCard({
+    id: 'hand-passive',
+    attributeKind: 'enhanced',
+    effects: [effect([])],
+  })
+  const synergy = makeAttributeCard({
+    id: 'hand-synergy',
+    attributeKind: 'synergy',
+    effects: [vigor],
+  })
+  const potion = makeItemCard({
+    id: 'potion',
+    effects: [effect([{ kind: 'consumeSelf' }])],
+  })
+  const cards = [strength, hand, costly, triggered, passive, synergy, potion]
+  const withHand = (ids: string[], extra = {}) =>
+    makePlayerState({ hand: ids, ...extra })
+
+  it("REQ-276: lista a carta Aprimorada da mão com source 'hand' e uma entrada por par", () => {
+    expect(
+      activatableEffects(withHand([hand.id, strength.id, hand.id]), cards)
+    ).toEqual([
+      { cardId: hand.id, effectIndex: 0, source: 'hand', handPayment: null },
+    ])
+  })
+
+  it('REQ-276: a mão vem depois do inventário e na ordem de `hand`', () => {
+    const other = makeAttributeCard({
+      id: 'hand-other',
+      attributeKind: 'enhanced',
+      effects: [vigor],
+    })
+    const player = withHand([other.id, hand.id], {
+      inventory: [{ cardId: potion.id, quantity: 1 }],
+    })
+
+    expect(
+      activatableEffects(player, [...cards, other]).map(
+        ({ cardId, source }) => `${source}:${cardId}`
+      )
+    ).toEqual([`inventory:${potion.id}`, 'hand:hand-other', 'hand:hand-vigor'])
+  })
+
+  it('REQ-276: nunca lista Básica, Sinérgica, efeito com gatilho ou passivo', () => {
+    expect(
+      activatableEffects(
+        withHand([strength.id, synergy.id, triggered.id, passive.id]),
+        cards
+      )
+    ).toEqual([])
+  })
+
+  it('REQ-276: custo de mão não conta a própria cópia ativada (1 cópia some, 2 aparecem)', () => {
+    expect(activatableEffects(withHand([costly.id]), cards)).toEqual([])
+
+    const [entry] = activatableEffects(withHand([costly.id, costly.id]), cards)
+    expect(entry).toMatchObject({
+      cardId: costly.id,
+      source: 'hand',
+      handPayment: { count: 1 },
+    })
+    expect(entry.handPayment?.choices[0].eligibleCardIds).toEqual([costly.id])
+  })
+
+  it('REQ-276: sem Vigor suficiente a carta da mão não aparece', () => {
+    expect(
+      activatableEffects(withHand([hand.id], { vigor: 4 }), cards)
+    ).toEqual([])
+  })
+})
