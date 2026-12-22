@@ -286,3 +286,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 255 | T-216 | [Conteúdo padrão das classes (FEAT-39)](255-T-216-conteudo-padrao-classes.md) | aguardando revisão |
 | 256 | T-217 | [Efeitos ativáveis das cartas da mão (FEAT-11)](256-T-217-efeitos-da-mao.md) | concluída |
 | 257 | FEAT-11 | [Aditivo da mão validado (T-315 do FE)](257-FEAT-11-mao-validado.md) | concluída |
+| 258 | FIX | [Preparador da FEAT-42 restaura o laboratório](258-FIX-preparador-feat-42-restaura-laboratorio.md) | aguardando revisão |
