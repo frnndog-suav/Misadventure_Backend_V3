@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.131 · **Data:** 2026-12-22
+> **Versão do contrato:** 1.132 · **Data:** 2026-12-22
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -5565,7 +5565,7 @@ Decisão do autor de 2026-12-16 (README B.26, AA1 e AA2).
 | Carta de combate com `badOutcome: { "text": "", "steps": [<passo válido>] }` | `400 CONTENT_INVALID` com `path` `badOutcome.text` |
 | Evento aleatório com `badOutcome.text` vazio | `400 CONTENT_INVALID`, como hoje |
 
-### Aditivo FEAT-11 — Efeitos ativáveis das cartas da mão — `implementado (BE)`
+### Aditivo FEAT-11 — Efeitos ativáveis das cartas da mão — `validado`
 
 Pedido do frontend para o REQ-297 e a T-315 (SPEC-FRONTEND D-163): destacar as cartas da mão que o jogador pode usar agora. Decisão do autor de 2026-12-22: nenhum campo nem intenção nova; a lista pronta `activatableEffects` passa a incluir os efeitos ativáveis das cartas de atributo **Aprimoradas** que estão em `hand` (README 4.3: cada carta diz o próprio gatilho). Pelo README 19.3, fora disso as cartas da mão só pagam custos e não aparecem na lista.
 
@@ -5834,3 +5834,4 @@ interface ActivatableEffect {
 | 1.129 | 2026-12-22 | FE | Aditivo FEAT-11 "Efeitos ativáveis das cartas da mão" `proposto (FE)` (SPEC-FRONTEND REQ-297, D-163, T-315): `ActivatableEffect.source` ganha `'hand'` (efeitos ativáveis de cartas de atributo Aprimoradas em `hand`), listados depois de inventário e equipamento; usa a intenção `prepare`/`activate` existente; sem motivo de recusa novo; 7 cenários. |
 | 1.130 | 2026-12-22 | BE | Aditivo FEAT-11 "Efeitos ativáveis das cartas da mão" `acordado`. Esclarecimentos (decisão do autor): só efeitos sem gatilho e com custo; a cópia ativada vai à pilha de descarte de atributos e não serve de pagamento de mão; cenários de destino e de pagamento com a própria carta. |
 | 1.131 | 2026-12-22 | BE | Aditivo FEAT-11 "Efeitos ativáveis das cartas da mão" `implementado (BE)` (T-217, REQ-276): `source: "hand"` em `activatableEffects` e ativação da mão com a cópia indo à pilha de descarte; sem mudança de formato além do acordado. `GET /health` informa 1.131. |
+| 1.132 | 2026-12-22 | FE | Aditivo FEAT-11 "Efeitos ativáveis das cartas da mão" `validado` (T-315, REQ-297): os 7 cenários do backend (T-217) rodaram contra `http://localhost:3333` e passaram (só mão; mão e inventário na ordem; duas cópias; custo de mão com uma e com duas cópias; carta Básica; gatilho → `notActivatable`). O validador do frontend aceitou os 7 estados reais, incluindo `handPayment.choices`. Sem mudança de formato. |
