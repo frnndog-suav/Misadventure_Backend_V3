@@ -141,7 +141,9 @@ describe('REQ-256 — ajudante de IA e Amplificar', () => {
     ).toBe(true)
     expect(party.combat?.turn.actorId).toBe('ai')
 
+    const before = [...party.rngState]
     const intents = aiTurnIntents(party, cards, null, [], false)
+    expect(party.rngState).toEqual(before) // REQ-278
     const used = intents.find((intent) => intent.type === 'useAbility')
 
     expect(used).toMatchObject({

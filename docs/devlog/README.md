@@ -290,3 +290,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 259 | FEAT-19 | [Acordo sobre objetivos da coleção](259-FEAT-19-objetivos.md) | concluída |
 | 260 | FEAT-44 | [Planejamento da melhoria da IA (FEAT-44 a 47)](260-FEAT-44-planejamento-ia.md) | concluída |
 | 261 | T-218 | [Linha de base da simulação de IA](261-T-218-linha-de-base-ia.md) | concluída |
+| 262 | T-219 | [Estimativas de dano, ameaça e risco](262-T-219-estimativas-de-combate.md) | concluída |

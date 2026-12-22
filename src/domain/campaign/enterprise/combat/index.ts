@@ -120,8 +120,7 @@ type DamageInput = {
   targets: readonly DamageTarget[]
   element: TElement | null
   config: TGameConfigValues
-  /** Uniforme em [0, 1), fornecido pelo RNG do agregado. */
-  roll: () => number
+
   elemental?: {
     inverted: boolean
     ignoreDisadvantage: boolean
@@ -141,65 +140,84 @@ type DamageInput = {
     }
 )
 
-export function resolveCombatDamage(input: DamageInput) {
-  const { targets, element, config, roll } = input
+function hitChance(input: DamageInput, target: DamageTarget) {
+  if (input.kind === 'effect' || input.form === 'area') return 1
+  if (input.accuracy <= 0) return 0
   const accuracy =
-    input.kind === 'attack'
-      ? input.accuracy *
-        (input.form === 'projectile' && !input.projectileAccuracyIncluded
-          ? 1 + config.projectileAccuracyBonusPercent / 100
-          : 1)
-      : 0
-  return targets
-    .filter(({ health }) => health > 0)
+    input.accuracy *
+    (input.form === 'projectile' && !input.projectileAccuracyIncluded
+      ? 1 + input.config.projectileAccuracyBonusPercent / 100
+      : 1)
+  return accuracy / (accuracy + target.evasion)
+}
+function onHit(input: DamageInput, target: DamageTarget) {
+  const { config, element } = input
+  let damage: number
+  if (input.kind === 'effect') {
+    damage = input.amount
+  } else {
+    damage = Math.max(
+      0,
+      input.attack - Math.max(0, target.defense - input.piercing)
+    )
+    if (input.form === 'area') damage *= config.areaDamagePercent / 100
+    if (input.form === 'projectile' && target.shield)
+      damage *= config.shieldProjectileDamagePercent / 100
+  }
+  if (element !== null) {
+    if (target.immune) damage = 0
+    if (target.resistant) damage /= 2
+    const relation = elementalRelation(
+      element,
+      target.element,
+      input.elemental?.inverted
+    )
+    // Vantagem ou desvantagem e o bônus de equipamento somam num fator só (16.1).
+    let percent = input.elemental?.bonusPercent ?? 0
+    if (relation === 1 || target.vulnerable)
+      percent +=
+        input.elemental?.advantagePercent ?? config.elementAdvantageBonusPercent
+    else if (relation === -1 && !input.elemental?.ignoreDisadvantage)
+      percent -= config.elementDisadvantagePenaltyPercent
+    if (percent !== 0) damage *= (100 + percent) / 100
+  }
+  const rounded = Math.floor(damage)
+  const reflectedDamage =
+    input.kind === 'attack' ? Math.min(rounded, target.reflection) : 0
+
+  return { damage: rounded - reflectedDamage, reflectedDamage }
+}
+export function estimateCombatDamage(input: DamageInput) {
+  return input.targets
+    .filter((t) => t.health > 0)
+    .map((target) => {
+      const probability = hitChance(input, target)
+      const hit = onHit(input, target)
+      return {
+        targetId: target.id,
+        probability,
+        damage: hit.damage * probability,
+        reflectedDamage: hit.reflectedDamage * probability,
+      }
+    })
+}
+export function resolveCombatDamage(
+  input: DamageInput & { roll: () => number }
+) {
+  return input.targets
+    .filter((t) => t.health > 0)
     .map((target) => {
       const hit =
         input.kind === 'effect'
           ? null
           : input.form === 'area' ||
-            (input.accuracy > 0 &&
-              roll() < accuracy / (accuracy + target.evasion))
-      if (hit === false)
-        return { targetId: target.id, hit, damage: 0, reflectedDamage: 0 }
-
-      let damage: number
-      if (input.kind === 'effect') {
-        damage = input.amount
-      } else {
-        damage = Math.max(
-          0,
-          input.attack - Math.max(0, target.defense - input.piercing)
-        )
-        if (input.form === 'area') damage *= config.areaDamagePercent / 100
-        if (input.form === 'projectile' && target.shield)
-          damage *= config.shieldProjectileDamagePercent / 100
-      }
-      if (element !== null) {
-        if (target.immune) damage = 0
-        if (target.resistant) damage /= 2
-        const relation = elementalRelation(
-          element,
-          target.element,
-          input.elemental?.inverted
-        )
-        // Vantagem ou desvantagem e o bônus de equipamento somam num fator só (16.1).
-        let percent = input.elemental?.bonusPercent ?? 0
-        if (relation === 1 || target.vulnerable)
-          percent +=
-            input.elemental?.advantagePercent ??
-            config.elementAdvantageBonusPercent
-        else if (relation === -1 && !input.elemental?.ignoreDisadvantage)
-          percent -= config.elementDisadvantagePenaltyPercent
-        if (percent !== 0) damage *= (100 + percent) / 100
-      }
-      const rounded = Math.floor(damage)
-      const reflectedDamage =
-        input.kind === 'attack' ? Math.min(rounded, target.reflection) : 0
+            (input.accuracy > 0 && input.roll() < hitChance(input, target))
       return {
         targetId: target.id,
         hit,
-        damage: rounded - reflectedDamage,
-        reflectedDamage,
+        ...(hit === false
+          ? { damage: 0, reflectedDamage: 0 }
+          : onHit(input, target)),
       }
     })
 }
@@ -218,7 +236,7 @@ function elementalRelation(
   return inverted ? -relation : relation
 }
 
-function elementalRules(
+export function elementalRules(
   statuses: readonly TPlayerStatus[],
   bonusPercent?: number
 ) {
@@ -377,7 +395,7 @@ export type TCombatUpdate = { combatId: string } & (
   | { type: 'combatEnded'; result: import('../entities/party').TCombatResult }
 )
 
-type CombatPlayer = {
+export type CombatPlayer = {
   health: number
   modifiers: Readonly<Record<TModifier, number>>
   shield?: boolean
@@ -817,7 +835,7 @@ function refreshEnemyCountModifiers(
   }
 }
 
-function damageEnemy(
+export function damageEnemy(
   state: TCombatState,
   id: string,
   damage: number,
@@ -865,7 +883,7 @@ function damageEnemy(
   )
 }
 
-function elementalDefense(
+export function elementalDefense(
   statuses: readonly TPlayerStatus[],
   element: TElement | null,
   passive: TEffect['activation'] = []
@@ -1133,7 +1151,7 @@ export function resolvePlayerAbility(
   }
 }
 
-function reactToEnemyAbilityUse(
+export function reactToEnemyAbilityUse(
   state: TCombatState,
   actorId: string,
   used: TExecutableAbility,
@@ -1210,7 +1228,7 @@ function resolveEnemyAbilityTriggers(
   }
 }
 
-function chooseEnemyAbility(
+export function chooseEnemyAbility(
   state: TCombatState,
   enemy: CombatEnemy,
   config: TGameConfigValues
@@ -1358,6 +1376,125 @@ type GroupAreaTargets = {
   commit: (memberId: string, fighter: CombatPlayer) => void
 }
 
+export function prepareEnemyAbility(
+  state: TCombatState,
+  actor: CombatEnemy,
+  option: NonNullable<ReturnType<typeof chooseEnemyAbility>>,
+  use: number,
+  config: TGameConfigValues
+) {
+  let current = state
+  const { ability, paid, wounded } = option
+  const registered = registerCombatAbility(
+    current,
+    actor.id,
+    null,
+    ability,
+    actor.health
+  )
+  current = {
+    ...registered.state,
+    enemies: registered.state.enemies.map((entry) =>
+      entry.id === actor.id
+        ? enemyWithModifiers(
+            registered.state,
+            {
+              ...paid,
+              statuses: statusesAfterAbility(entry.statuses, ability.element),
+            },
+            config
+          )
+        : entry
+    ),
+  }
+  if (paid.health === 0) return { current, strike: null }
+  if (registered.charging) {
+    current = reactToEnemyAbilityUse(current, actor.id, ability, config)
+    return { current, strike: null }
+  }
+  let payer = current.enemies.find(({ id }) => id === actor.id)!
+  const effects = ability.effects.flatMap((effect) => {
+    const trigger = effect.trigger
+    const matches =
+      trigger === null ||
+      (trigger.kind === 'onElementAbilityUsed' &&
+        trigger.element === ability.element)
+    if (!matches) return []
+    const cost = payEnemyCosts(payer, effect.cost, ability.element)
+    if (!cost || cost.health === 0) return []
+    payer = cost
+    return [effect]
+  })
+  current = {
+    ...current,
+    enemies: current.enemies.map((entry) =>
+      entry.id === payer.id ? enemyWithModifiers(current, payer, config) : entry
+    ),
+  }
+  const beneficiary =
+    ability.target === 'ally'
+      ? wounded
+      : ability.target === 'self'
+        ? actor
+        : null
+  if (beneficiary) {
+    current = {
+      ...current,
+      enemies: current.enemies.map((entry) =>
+        entry.id === beneficiary.id
+          ? effects.reduce(
+              (changed, effect, index) =>
+                applyEnemyEffect(
+                  current,
+                  changed,
+                  abilityEffectDuration(ability, effect),
+                  `${state.turn.id}:${actor.id}:${use}:${index}`,
+                  index,
+                  config
+                ),
+              entry
+            )
+          : entry
+      ),
+    }
+    if (beneficiary.id === actor.id) {
+      const extraAttacks = effects
+        .flatMap(({ activation }) => activation)
+        .reduce(
+          (count, entry) =>
+            entry.kind === 'extraAttack' ? count + entry.count : count,
+          0
+        )
+      if (extraAttacks)
+        current = {
+          ...current,
+          turn: {
+            ...current.turn,
+            attacksRemaining: current.turn.attacksRemaining + extraAttacks,
+          },
+        }
+    }
+    current = reactToEnemyAbilityUse(current, actor.id, ability, config)
+    return { current, strike: null }
+  }
+  const form = ability.channel?.releaseForm ?? ability.form
+
+  const modifiers = effectiveModifiers({
+    ...actor,
+    modifiers: state.card.enemies[actor.blockIndex].modifiers,
+    peak: 0,
+    equipment: [],
+    combat: {
+      power: ability.power ?? 0,
+      projectileAccuracyBonusPercent:
+        form === 'projectile' ? config.projectileAccuracyBonusPercent : 0,
+      exhaustionPenaltyPercent:
+        payer.vigor === 0 ? config.exhaustionPenaltyPercent : 0,
+    },
+  })
+
+  return { current, strike: { effects, form, modifiers } }
+}
 function resolveEnemyAbilities(
   state: TCombatState,
   enemy: CombatEnemy,
@@ -1382,7 +1519,7 @@ function resolveEnemyAbilities(
     if (actor.health === 0) break
     const option = chooseEnemyAbility(current, actor, config)
     if (!option) break
-    const { ability, paid, wounded } = option
+    const { ability } = option
     player.update?.({
       type: 'combatAbilityUsed',
       combatId: state.id,
@@ -1392,101 +1529,11 @@ function resolveEnemyAbilities(
       mountAbility: false,
       amplifiedUnits: 0,
     })
-    const registered = registerCombatAbility(
-      current,
-      actor.id,
-      null,
-      ability,
-      actor.health
-    )
-    current = {
-      ...registered.state,
-      enemies: registered.state.enemies.map((entry) =>
-        entry.id === actor.id
-          ? enemyWithModifiers(
-              registered.state,
-              {
-                ...paid,
-                statuses: statusesAfterAbility(entry.statuses, ability.element),
-              },
-              config
-            )
-          : entry
-      ),
-    }
-    if (paid.health === 0) continue
-    if (registered.charging) {
-      current = reactToEnemyAbilityUse(current, actor.id, ability, config)
-      continue
-    }
-    let payer = current.enemies.find(({ id }) => id === actor.id)!
-    const effects = ability.effects.flatMap((effect) => {
-      const trigger = effect.trigger
-      const matches =
-        trigger === null ||
-        (trigger.kind === 'onElementAbilityUsed' &&
-          trigger.element === ability.element)
-      if (!matches) return []
-      const cost = payEnemyCosts(payer, effect.cost, ability.element)
-      if (!cost || cost.health === 0) return []
-      payer = cost
-      return [effect]
-    })
-    current = {
-      ...current,
-      enemies: current.enemies.map((entry) =>
-        entry.id === payer.id
-          ? enemyWithModifiers(current, payer, config)
-          : entry
-      ),
-    }
-    const beneficiary =
-      ability.target === 'ally'
-        ? wounded
-        : ability.target === 'self'
-          ? actor
-          : null
-    if (beneficiary) {
-      current = {
-        ...current,
-        enemies: current.enemies.map((entry) =>
-          entry.id === beneficiary.id
-            ? effects.reduce(
-                (changed, effect, index) =>
-                  applyEnemyEffect(
-                    current,
-                    changed,
-                    abilityEffectDuration(ability, effect),
-                    `${state.turn.id}:${actor.id}:${use}:${index}`,
-                    index,
-                    config
-                  ),
-                entry
-              )
-            : entry
-        ),
-      }
-      if (beneficiary.id === actor.id) {
-        const extraAttacks = effects
-          .flatMap(({ activation }) => activation)
-          .reduce(
-            (count, entry) =>
-              entry.kind === 'extraAttack' ? count + entry.count : count,
-            0
-          )
-        if (extraAttacks)
-          current = {
-            ...current,
-            turn: {
-              ...current.turn,
-              attacksRemaining: current.turn.attacksRemaining + extraAttacks,
-            },
-          }
-      }
-      current = reactToEnemyAbilityUse(current, actor.id, ability, config)
-      continue
-    }
-    const form = ability.channel?.releaseForm ?? ability.form
+
+    const prepared = prepareEnemyAbility(current, actor, option, use, config)
+    current = prepared.current
+    if (!prepared.strike) continue
+    const { effects, form, modifiers } = prepared.strike
     const resolveTarget = (memberId: string, fighter: CombatPlayer) => {
       let player = fighter
       let health = fighter.health
@@ -1511,19 +1558,6 @@ function resolveEnemyAbilities(
         ability.power !== null &&
         (form === 'targeted' || form === 'projectile' || form === 'area')
       ) {
-        const modifiers = effectiveModifiers({
-          ...actor,
-          modifiers: state.card.enemies[actor.blockIndex].modifiers,
-          peak: 0,
-          equipment: [],
-          combat: {
-            power: ability.power,
-            projectileAccuracyBonusPercent:
-              form === 'projectile' ? config.projectileAccuracyBonusPercent : 0,
-            exhaustionPenaltyPercent:
-              payer.vigor === 0 ? config.exhaustionPenaltyPercent : 0,
-          },
-        })
         const [result] = resolveCombatDamage({
           kind: 'attack',
           form,
@@ -2068,4 +2102,21 @@ export function resolveCombatTurn(
       advance()
   }
   return finish()
+}
+
+export function enemyTarget<
+  T extends { memberId: string; health: number; defense: number },
+>(behavior: TEnemyBehavior, candidates: readonly T[], last?: string) {
+  const preferred =
+    behavior === 'defensive'
+      ? candidates.find((t) => t.memberId === last)
+      : undefined
+  const key = behavior === 'hunter' ? 'health' : 'defense'
+  return (
+    preferred ??
+    candidates.reduce<T | undefined>(
+      (best, t) => (!best || t[key] < best[key] ? t : best),
+      undefined
+    )
+  )
 }

@@ -77,6 +77,7 @@ import {
   releasesCharges,
   resolvePlayerAbility,
   resolveCombatTurn,
+  enemyTarget,
   type TCombatRefusal,
   type TCombatState,
   type CombatNotice,
@@ -5574,6 +5575,50 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     )
   }
 
+  private combatFighters(
+    state: TCombatState,
+    cards: ReadonlyMap<string, TCard>
+  ) {
+    const members = state.group
+      ? this.standingCombatMembers(state)
+      : [{ memberId: state.memberId, index: this.combatActorIndex(state) }]
+    return members.map(({ index, memberId }) => {
+      const player = this.props.members[index].player
+      const {
+        health,
+        modifiers,
+        statuses,
+        shield,
+        passiveDefenses,
+        elementBonuses,
+      } = this.combatPlayer(
+        player,
+        cards,
+        undefined,
+        false,
+        this.focusCombat(state, index)
+      )
+      return {
+        memberId,
+        index,
+        health,
+        defense: modifiers.defense,
+        modifiers,
+        statuses,
+        shield,
+        passiveDefenses,
+        elementBonuses,
+      }
+    })
+  }
+
+  combatForecast(cards: ReadonlyMap<string, TCard>) {
+    const battle = this.props.combat
+    if (!battle) return null
+    const state = this.focusCombat(battle, this.combatActorIndex(battle))
+    return { state, fighters: this.combatFighters(state, cards) }
+  }
+
   private advanceGroupEnemies(cards: ReadonlyMap<string, TCard>) {
     while (!this.triggeredEffectChoice) {
       const state = this.props.combat
@@ -5585,34 +5630,17 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       const enemy = state.enemies.find(({ id }) => id === state.turn.actorId)
       if (!enemy) return
       const behavior = state.card.enemies[enemy.blockIndex].behavior
-      const candidates = this.standingCombatMembers(state).map((entry) => ({
-        ...entry,
-        defense: this.combatPlayer(
-          entry.player,
-          cards,
-          undefined,
-          false,
-          this.focusCombat(state, entry.index)
-        ).modifiers.defense,
-      }))
-      const preferred =
-        behavior === 'defensive'
-          ? candidates.find(
-              ({ memberId }) => memberId === state.group!.lastAttacker[enemy.id]
-            )
-          : undefined
-      const target =
-        preferred ??
-        candidates.sort((a, b) =>
-          behavior === 'hunter'
-            ? a.player.health - b.player.health
-            : a.defense - b.defense
-        )[0]
+      const candidates = this.combatFighters(state, cards)
+      const target = enemyTarget(
+        behavior,
+        candidates,
+        state.group.lastAttacker[enemy.id]
+      )
       if (!target) return
       this.finishCombatTurn(
         this.focusCombat(state, target.index),
         target.index,
-        target.player,
+        this.props.members[target.index].player,
         cards,
         undefined,
         false,

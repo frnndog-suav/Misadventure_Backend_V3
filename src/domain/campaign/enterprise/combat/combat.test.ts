@@ -1,9 +1,19 @@
 import { describe, expect, it, vi } from 'vitest'
 
 import { GAME_CONFIG_DEFAULTS } from '@/domain/lab/enterprise/value-objects/game-config/defaults'
+import {
+  makeEnemy,
+  makeCombatEventCard,
+} from '../../../../../test/factories/make-card'
 import { makePlayerState } from '../../../../../test/factories/make-party'
+import { knockoutRisk } from '../ai-turn/risk'
 import { effectiveModifiers } from '../effective-modifiers'
-import { advanceCombatTurn, resolveCombatDamage } from '.'
+import {
+  advanceCombatTurn,
+  resolveCombatDamage,
+  estimateCombatDamage,
+  createCombat,
+} from '.'
 
 describe('T-46 — turnos de combate', () => {
   it('REQ-118: mantém a ordem no ciclo e recalcula a Celeridade dos vivos no seguinte', () => {
@@ -166,4 +176,97 @@ describe('REQ-148 — bônus de elemento dos encantamentos (README 16.1)', () =>
     expect(effect(undefined, null)).toBe(20)
     expect(effect(10, null)).toBe(22)
   })
+})
+
+it('REQ-278: averages rounded damage and reflection without drawing', () => {
+  const input = { ...attack, accuracy: 5 }
+  const [mean] = estimateCombatDamage(input)
+  const outcomes = [0, 0.5].map(
+    (roll) => resolveCombatDamage({ ...input, roll: () => roll })[0]
+  )
+  for (const key of ['damage', 'reflectedDamage'] as const)
+    expect(mean[key]).toBe((outcomes[0][key] + outcomes[1][key]) / 2)
+  expect(estimateCombatDamage(attack)[0].damage).toBe(0)
+})
+it('REQ-279: lethal attack beats healing, escape beats a nonlethal attack', () => {
+  const modifiers = {
+    ...makeEnemy().modifiers,
+    attack: 8,
+    evasion: 0,
+    defense: 0,
+  }
+  const fighter = { memberId: 'ai', health: 6, modifiers }
+  const card = makeCombatEventCard({
+    enemies: [makeEnemy({ count: 1, modifiers })],
+  })
+  const state = createCombat('fight', card, 'ai', fighter, GAME_CONFIG_DEFAULTS)
+  const targetId = state.enemies[0].id
+  const risk = knockoutRisk(state, [fighter], GAME_CONFIG_DEFAULTS)
+  expect(risk({ targetId })).toBe(0)
+  expect(risk({ healing: 3 })).toBeCloseTo(8 / 9)
+  expect(risk({ targetId, amounts: [3] })).toBe(1)
+  expect(risk({ escape: true })).toBe(0)
+  expect(state.enemies[0].health).toBe(8)
+})
+
+it('REQ-279: a hunter uses the strongest available power then attacks the weakest member', () => {
+  const modifiers = {
+    ...makeEnemy().modifiers,
+    attack: 4,
+    evasion: 0,
+    defense: 0,
+  }
+  const actor = { memberId: 'ai', health: 20, modifiers }
+  const ally = { ...actor, memberId: 'ally', health: 21 }
+  const abilities = [1, 3].map(
+    (power) =>
+      ({
+        id: String(power),
+        name: 'Strike',
+        text: '',
+        form: 'targeted',
+        element: null,
+        cost: [],
+        power,
+        effects: [],
+        cooldown: 0,
+        timing: 'combat',
+        classRestriction: [],
+        usesPerTurn: 1,
+        target: 'opponent',
+        duration: null,
+        channel: null,
+      }) as const
+  )
+  const card = makeCombatEventCard({
+    enemies: [
+      makeEnemy({ count: 1, behavior: 'hunter', modifiers, abilities }),
+    ],
+  })
+  const state = createCombat('fight', card, 'ai', actor, GAME_CONFIG_DEFAULTS)
+  const risk = knockoutRisk(state, [actor, ally], GAME_CONFIG_DEFAULTS)
+  expect(risk({})).toBeCloseTo(11 / 20)
+  expect(risk({ healing: 3 })).toBe(0)
+})
+it('REQ-279: reflection still counts when the last enemy falls', () => {
+  const modifiers = {
+    ...makeEnemy().modifiers,
+    attack: 10,
+    evasion: 0,
+    defense: 0,
+  }
+  const actor = { memberId: 'ai', health: 10, modifiers }
+  const card = makeCombatEventCard({
+    enemies: [
+      makeEnemy({ count: 1, modifiers: { ...modifiers, reflection: 2 } }),
+    ],
+  })
+  const state = createCombat('fight', card, 'ai', actor, GAME_CONFIG_DEFAULTS)
+  expect(
+    knockoutRisk(
+      state,
+      [actor],
+      GAME_CONFIG_DEFAULTS
+    )({ targetId: state.enemies[0].id })
+  ).toBeCloseTo(0.2)
 })

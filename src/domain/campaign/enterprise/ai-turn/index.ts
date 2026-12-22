@@ -1,5 +1,7 @@
+import type { TEffect } from '@/domain/catalog/enterprise/value-objects/effect'
 import type {
   TCard,
+  TElement,
   TClassDefinition,
   TDimensionCard,
 } from '@/domain/catalog/enterprise/value-objects/card'
@@ -10,6 +12,7 @@ import { maxHealthOf } from '../entities/party-member'
 import { sellOffersOf } from '../market-trade'
 import { capacitiesOf } from '../markets'
 import type { TPartyAction, TTradeAction } from '../party-action'
+import { knockoutRisk } from './risk'
 import { aiBuildOptions } from './build'
 import { eventPaymentIntents } from './event-payments'
 import { movesTowardLocations, movesTowardQuests } from './quest-movement'
@@ -77,6 +80,8 @@ function turnCandidates(
 
   const combat = party.describeCombat(cards)
   if (combat) {
+    const { state, fighters } = party.combatForecast(cards)!
+    const risk = knockoutRisk(state, fighters, party.config)
     const options = party.combatActions(combat)
     const ids = { combatId: combat.id, turnId: combat.turn.id }
     const targetIds = combat.attackTargetIds.slice(0, MAX_TARGETS)
@@ -85,8 +90,7 @@ function turnCandidates(
       return {
         action: { type: 'combatAttack', ...ids, targetId },
         scores: {
-          avoidKnockout:
-            target.effectiveModifiers.reflection >= player.health ? -1 : 0,
+          avoidKnockout: 1 - risk({ targetId }),
           dimensionCompletion: combat.finalBoss ? 1 : 0,
           quests: party.questAttempt ? 1 : 0,
           peak: 1 / Math.max(1, target.health),
@@ -139,13 +143,7 @@ function turnCandidates(
           ability.target === 'opponent' &&
           activations.every(({ kind }) => kind === 'effectDamage')
         ) {
-          const damage = activations.reduce(
-            (sum, activation) =>
-              sum +
-              (activation.kind === 'effectDamage' ? activation.amount : 0),
-            0
-          )
-          addDamage(action, option.targetIds, damage)
+          addDamage(action, option.targetIds, activations, ability.element)
         }
         if (
           ability.target !== 'self' ||
@@ -164,7 +162,7 @@ function turnCandidates(
           action,
           scores: {
             avoidKnockout:
-              Math.min(healing, missingHealth) / maxHealthOf(player),
+              1 - risk({ healing: Math.min(healing, missingHealth) }),
           },
         })
       }
@@ -195,7 +193,7 @@ function turnCandidates(
             action: { type: 'activateCombatEffect', ...ids, effectId },
             scores: {
               avoidKnockout:
-                Math.min(healing, missingHealth) / maxHealthOf(player),
+                1 - risk({ healing: Math.min(healing, missingHealth) }),
             },
           })
         }
@@ -203,26 +201,23 @@ function turnCandidates(
           targetIds.length &&
           effect.activation.every(({ kind }) => kind === 'effectDamage')
         ) {
-          const damage = effect.activation.reduce(
-            (sum, activation) =>
-              sum +
-              (activation.kind === 'effectDamage' ? activation.amount : 0),
-            0
-          )
           addDamage(
             { type: 'activateCombatEffect', ...ids, effectId },
             targetIds,
-            damage
+            effect.activation
           )
         }
       }
     }
     if (options.includes('escapeCombat'))
-      candidates.push({ action: { type: 'escapeCombat', ...ids } })
+      candidates.push({
+        action: { type: 'escapeCombat', ...ids },
+        scores: { avoidKnockout: 1 - risk({ escape: true }) },
+      })
     if (options.includes('endCombatTurn'))
       candidates.push({
         action: { type: 'endCombatTurn', ...ids },
-        scores: { avoidKnockout: -1 },
+        scores: { avoidKnockout: 1 - risk({}) },
       })
     return candidates
 
@@ -232,8 +227,13 @@ function turnCandidates(
         { type: 'activateCombatEffect' | 'useAbility' }
       >,
       targets: readonly string[],
-      damage: number
+      activations: TEffect['activation'],
+      element: TElement | null = null
     ) {
+      const amounts = activations.flatMap((a) =>
+        a.kind === 'effectDamage' ? [a.amount] : []
+      )
+      const damage = amounts.reduce((sum, n) => sum + n, 0)
       if (!combat || damage <= 0) return
       for (const targetId of targets.slice(0, MAX_TARGETS)) {
         const target = combat.enemies.find(({ id }) => id === targetId)
@@ -241,10 +241,7 @@ function turnCandidates(
         candidates.push({
           action: { ...action, targetId },
           scores: {
-            avoidKnockout:
-              damage >= target.health
-                ? target.effectiveModifiers.reflection / maxHealthOf(player)
-                : 0,
+            avoidKnockout: 1 - risk({ targetId, amounts, element }),
             dimensionCompletion: combat.finalBoss ? 1 : 0,
             quests: party.questAttempt ? 1 : 0,
             peak: Math.min(1, damage / target.health),
