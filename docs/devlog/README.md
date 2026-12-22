@@ -283,3 +283,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 252 | T-213 | [Pontos fortes e fracos da classe (FEAT-39)](252-T-213-pontos-fortes-fracos.md) | concluída |
 | 253 | T-214 | [Galeria padrão de avatares](253-T-214-galeria-padrao.md) | concluída |
 | 254 | T-215 | [Integridade dos uploads](254-T-215-integridade-uploads.md) | concluída |
+| 255 | T-216 | [Conteúdo padrão das classes (FEAT-39)](255-T-216-conteudo-padrao-classes.md) | aguardando revisão |

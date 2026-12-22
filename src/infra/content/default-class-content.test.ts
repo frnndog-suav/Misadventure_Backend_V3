@@ -1,0 +1,69 @@
+import { readFile } from 'node:fs/promises'
+import { expect, it } from 'vitest'
+import { loadContent } from './load-content'
+
+type TSpec = {
+  id: string
+  name: string
+  additionalAttributes: string[]
+  reinforcedAttributes: string[]
+  effects: unknown[]
+  description: string | null
+  flavorText: string | null
+}
+
+async function realClasses() {
+  const raw = JSON.parse(await readFile('content/base/class.json', 'utf8'))
+  return raw as {
+    playerClass: string
+    description: string | null
+    flavorText?: string | null
+    specializations: TSpec[]
+  }[]
+}
+
+it('REQ-275: as 12 classes da base têm texto e 4 especializações cada', async () => {
+  const classes = await realClasses()
+  expect(classes).toHaveLength(12)
+  for (const definition of classes) {
+    expect(definition.description, definition.playerClass).toEqual(
+      expect.any(String)
+    )
+    expect(definition.description?.length).toBeLessThanOrEqual(600)
+    expect(definition.specializations, definition.playerClass).toHaveLength(4)
+    expect(new Set(definition.specializations.map(({ id }) => id)).size).toBe(4)
+    for (const option of definition.specializations) {
+      expect(option.effects).toEqual([])
+      expect(option.flavorText ?? null).toBeNull()
+      expect(option.description?.length).toBeGreaterThan(0)
+      expect(option.description?.length).toBeLessThanOrEqual(600)
+    }
+  }
+})
+
+it('REQ-275: exemplos do contrato (warrior/barbarian, rogue/assassin)', async () => {
+  const classes = await realClasses()
+  const warrior = classes.find(({ playerClass }) => playerClass === 'warrior')
+  expect(warrior?.specializations.map(({ id }) => id)).toEqual([
+    'knight',
+    'barbarian',
+    'swordsman',
+    'gladiator',
+  ])
+  const barbarian = warrior?.specializations.find(
+    ({ id }) => id === 'barbarian'
+  )
+  expect(barbarian).toMatchObject({
+    additionalAttributes: ['spirit'],
+    reinforcedAttributes: ['strength', 'endurance'],
+  })
+  const assassin = classes
+    .find(({ playerClass }) => playerClass === 'rogue')
+    ?.specializations.find(({ id }) => id === 'assassin')
+  expect(assassin?.additionalAttributes).toEqual(['intelligence', 'luck'])
+})
+
+it('REQ-275: o conteúdo real continua válido', async () => {
+  const result = await loadContent('content')
+  expect(result.ok).toBe(true)
+})

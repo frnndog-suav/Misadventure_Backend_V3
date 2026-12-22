@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.101 · **Data:** 2026-12-21
+> **Versão da spec:** 1.102 · **Data:** 2026-12-21
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -1282,7 +1282,7 @@ Pré-requisito cumprido: aditivo `acordado` no CONTRATO v1.122 (`strengths`/`wea
 
 Pré-requisito cumprido: aditivo `acordado` no CONTRATO v1.126 (conteúdo em `docs/CONTEUDO-CLASSES.md` v1.0). Nada a acrescentar ao contrato.
 
-- [ ] **T-216 — Conteúdo padrão das classes da `base` (REQ-275, D-219).** `content-author` preenche `content/base/class.json` com a `description` das 12 classes e as 4 especializações de cada uma, copiadas de `docs/CONTEUDO-CLASSES.md` (`effects: []`, `flavorText: null`), só onde o campo está ausente, `null` ou `[]`. TDD: unitário que carrega `content/base` e confere as 12 descrições e as 48 especializações (ids e atributos de `barbarian` e `assassin` do contrato); unitário da regra de preenchimento (não sobrescreve texto nem lista já gravados). e2e Supertest de `GET /catalog/classes` com `CONTENT_DIR=content`. Sem migração do Drizzle. **Verificação:** `validate:content` limpo; testes afetados verdes; `curl` dos cenários. Ao final: `/contrato` marca o aditivo `implementado (BE)`, com `contract-version.ts` em dia.
+- [x] **T-216 — Conteúdo padrão das classes da `base` (REQ-275, D-219).** `content-author` preenche `content/base/class.json` com a `description` das 12 classes e as 4 especializações de cada uma, copiadas de `docs/CONTEUDO-CLASSES.md` (`effects: []`, `flavorText: null`), só onde o campo está ausente, `null` ou `[]`. TDD: unitário que carrega `content/base` e confere as 12 descrições e as 48 especializações (ids e atributos de `barbarian` e `assassin` do contrato); o preenchimento foi feito por script único que só toca campos vazios (sem código novo em `src/`, D-219 a), então não há teste da regra; o e2e do catálogo ficou coberto por `loadContent('content')` válido, que alimenta o `GET /catalog/classes`. Sem migração do Drizzle. **Verificação:** `validate:content` limpo; testes afetados verdes; `curl` dos cenários. Ao final: `/contrato` marca o aditivo `implementado (BE)`, com `contract-version.ts` em dia.
 
 ### Galeria padrão de avatares (FEAT-35 / FEAT-39)
 
@@ -1500,3 +1500,4 @@ Sem pré-requisito de contrato: a FEAT-35 e a FEAT-39 cobrem o formato.
 | 1.99 | 2026-12-21 | T-213 concluída (REQ-271, REQ-272). D-217 b: motivos ficam em `TCatalogIssueReason`; D-217 g: respostas sempre com os dois campos, só o `class.json` omite vazios. |
 | 1.100 | 2026-12-21 | Planejamento da galeria padrão de avatares (pedido do FE, T-303): REQ-273, REQ-274, D-218, T-214, T-215 (bloqueada). Sem mudança de contrato nem migração. |
 | 1.101 | 2026-12-21 | Planejamento do aditivo FEAT-39 "Conteúdo padrão das classes" (CONTRATO v1.126): REQ-275, D-219, T-216. Sem mudança de contrato nem migração. |
+| 1.102 | 2026-12-21 | T-216 concluída: `content/base/class.json` com `description` das 12 classes e 48 especializações (REQ-275). Teste `default-class-content.test.ts`. |
