@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.124 · **Data:** 2026-12-21
+> **Versão do contrato:** 1.126 · **Data:** 2026-12-21
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -5013,6 +5013,23 @@ Esclarecimentos (v1.122, BE):
 - `PUT` com `strengths: "forte"` → `400 CONTENT_INVALID` com `path: "strengths"`, "Informe uma lista de textos."; com `weaknesses: ["a", "   "]` → `path: "weaknesses.1"`, "Preencha o texto."; com 7 itens → `path: "strengths"`, "Use no máximo 6 itens."; com um item de 161 caracteres → `path: "strengths.0"`, "Use no máximo 160 caracteres.".
 - Exportar uma coleção com uma classe que tem os campos e importá-la de novo → os dois campos chegam iguais; um arquivo exportado antes desta versão importa com `[]`.
 
+### Aditivo FEAT-39 — Conteúdo padrão das classes — `acordado`
+
+Origem: spec FE REQ-289, D-160 (pedido do autor de 2026-12-21). No backend real, as 12 classes da coleção `base` têm `description: null` e `specializations: []`, e a etapa Classe do Novo jogo fica sem texto e sem especializações. **Sem mudança de formato:** só muda o conteúdo de fábrica da coleção `base`.
+
+**Conteúdo:** [`CONTEUDO-CLASSES.md`](CONTEUDO-CLASSES.md) v1.0 (arquivo compartilhado novo) traz, para cada classe, a `description` e as 4 especializações do README 8.6 com `id`, `name`, `additionalAttributes`, `reinforcedAttributes` e `description`. `effects: []` e `flavorText: null` (os efeitos ficam para o design das cartas, README 8.8). `strengths`, `weaknesses` e o `flavorText` da classe não mudam.
+
+Regras (do backend):
+- Instalação nova: a coleção `base` já nasce com esse conteúdo publicado.
+- Banco existente: preencher só o que está vazio (`description` `null`, `specializations` `[]`). Não sobrescrever textos ou especializações que o autor gravou no Editor. Saves e trilhas de missão que citam ids de especialização continuam válidos.
+- A validação de sempre se aplica (FEAT-15/FEAT-31): ids distintos na classe, reforçados como subconjunto dos essenciais, até 2 adicionais, `description` dentro do limite do campo. Se algum texto passar do limite, o backend avisa (não corta).
+
+#### Cenários de validação
+
+- `GET /catalog/classes` numa instalação nova → as 12 classes de `base` com `description` string e 4 `specializations` cada; `warrior` traz `knight`, `barbarian`, `swordsman` e `gladiator`, e `barbarian` tem `additionalAttributes: ["spirit"]` e `reinforcedAttributes: ["strength", "endurance"]`.
+- `rogue.specializations` com id `assassin` traz `additionalAttributes: ["intelligence", "luck"]`.
+- Num banco em que o autor gravou `description` no Editor para `mage`, depois de subir a versão nova, a `description` de `mage` continua a do autor.
+
 ### FEAT-40 — Miniaturas de imagens — `validado`
 
 Origem: spec FE REQ-217 (revisão do autor de 2026-12-07). Muitas artes por tela pesam no navegador; a ampliação precisa da original, as listas não.
@@ -5776,3 +5793,5 @@ Decisão do autor de 2026-12-16 (README B.26, AA1 e AA2).
 | 1.122 | 2026-12-21 | BE | Aditivo FEAT-39 de pontos fortes e fracos `acordado`, sem mudança de formato. Esclarecimentos: limite conta o texto aparado; lista longa e item inválido vêm juntos (lista antes); prefixo `classes.N.classDefinition.` na importação. |
 | 1.123 | 2026-12-21 | BE | Aditivo FEAT-39 de pontos fortes e fracos `implementado (BE)` (T-213), sem mudança de formato. `GET /health` devolve `contractVersion: "1.123"`. |
 | 1.124 | 2026-12-21 | BE | Aditivo FEAT-39 de pontos fortes e fracos da classe `validado`. O frontend concluiu a T-302 contra a API real v1.123 com MSW desligado, sem divergências, e encerrou a D-157. Sem mudança de formato. `GET /health` passa a informar `1.124`. |
+| 1.125 | 2026-12-21 | FE | Aditivo FEAT-39 "Conteúdo padrão das classes" `proposto (FE)` (SPEC-FRONTEND v2.105, REQ-289, D-160): a coleção `base` passa a trazer `description` nas 12 classes e as 48 especializações do README 8.6 com `description`, conforme o novo arquivo compartilhado `CONTEUDO-CLASSES.md` v1.0. Banco existente: só preenche o que está vazio. Sem mudança de formato. |
+| 1.126 | 2026-12-21 | BE | Aditivo FEAT-39 "Conteúdo padrão das classes" `acordado`, sem mudança de formato. Conferido: todos os textos abaixo do limite de 600 caracteres de `description`; reforçados dentro dos essenciais; até 2 adicionais; ids distintos por classe. "Banco existente" = `content/base/class.json`, preenchendo só `description` nula e `specializations` vazias. |
