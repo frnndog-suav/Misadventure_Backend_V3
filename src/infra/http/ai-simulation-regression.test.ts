@@ -45,11 +45,18 @@ const CASES = [
   },
 ]
 
-async function simulate(aiCount: number, runs: number, maxRounds: number) {
+async function simulate(
+  aiCount: number,
+  runs: number,
+  maxRounds?: number,
+  seed = 42
+) {
   const loaded = await loadContent(ROOT)
   if (!loaded.ok) throw new Error('Conteúdo de teste inválido.')
+  const config = new GetGameConfigUseCase(new InMemoryGameConfigRepository())
+  const { values } = (await config.execute()).value.config
   const sut = new SimulateAiCampaignsUseCase(
-    new GetGameConfigUseCase(new InMemoryGameConfigRepository()),
+    config,
     new FileContentStore(ROOT, loaded.content),
     fixedClock()
   )
@@ -57,9 +64,9 @@ async function simulate(aiCount: number, runs: number, maxRounds: number) {
     dimensionCardId: 'fixture.test-dimension',
     aiCount,
     runs,
-    seed: 42,
+    seed,
     settings: {
-      maxRounds,
+      maxRounds: maxRounds ?? values.aiSimulationMaxRounds,
       targetMaxKnockoutsPer100Rounds: 10,
       targetMaxRoundsToComplete: 60,
     },
@@ -80,3 +87,33 @@ describe('SimulateAiCampaignsUseCase — regressão de desempenho (D-165)', () =
     expect(JSON.parse(JSON.stringify(actual))).toEqual(golden)
   }, 120_000)
 })
+
+const BASELINE = join(process.cwd(), 'test/fixtures/simulation/feat-44.json')
+
+it('REQ-277: compara a IA com a linha de base da T-218 e verifica o determinismo', async () => {
+  const baseline = JSON.parse(readFileSync(BASELINE, 'utf8')) as Awaited<
+    ReturnType<typeof simulate>
+  >[]
+  for (const [index, { aiCount, seed }] of [
+    { aiCount: 2, seed: 42 },
+    { aiCount: 6, seed: 7 },
+  ].entries()) {
+    const run = () => simulate(aiCount, 20, undefined, seed)
+    const current = await run()
+    const original = baseline[index]
+    expect(current.request).toEqual(original.request)
+    expect(current.maxRounds).toBe(original.maxRounds)
+    expect(original.runs).toHaveLength(20)
+    console.log(`REQ-277 · ${aiCount} IAs · semente ${seed}`, {
+      'T-218': original.summary,
+      atual: current.summary,
+    })
+    expect(await run()).toEqual(current)
+    expect(current.summary.completionRate).toBeGreaterThanOrEqual(
+      original.summary.completionRate
+    )
+    expect(current.summary.knockoutsPer100Rounds).toBeLessThanOrEqual(
+      original.summary.knockoutsPer100Rounds
+    )
+  }
+}, 180_000)

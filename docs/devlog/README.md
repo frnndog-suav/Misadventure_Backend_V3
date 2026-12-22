@@ -288,3 +288,5 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 257 | FEAT-11 | [Aditivo da mão validado (T-315 do FE)](257-FEAT-11-mao-validado.md) | concluída |
 | 258 | FIX | [Preparador da FEAT-42 restaura o laboratório](258-FIX-preparador-feat-42-restaura-laboratorio.md) | aguardando revisão |
 | 259 | FEAT-19 | [Acordo sobre objetivos da coleção](259-FEAT-19-objetivos.md) | concluída |
+| 260 | FEAT-44 | [Planejamento da melhoria da IA (FEAT-44 a 47)](260-FEAT-44-planejamento-ia.md) | concluída |
+| 261 | T-218 | [Linha de base da simulação de IA](261-T-218-linha-de-base-ia.md) | concluída |

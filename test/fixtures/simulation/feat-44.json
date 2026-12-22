@@ -1,0 +1,378 @@
+[
+  {
+    "request": {
+      "dimensionCardId": "fixture.test-dimension",
+      "aiCount": 2,
+      "runs": 20,
+      "seed": 42
+    },
+    "maxRounds": 200,
+    "runs": [
+      {
+        "index": 0,
+        "seed": 42,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 1,
+        "seed": 43,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 2,
+        "seed": 44,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 3,
+        "seed": 45,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 4,
+        "seed": 46,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 5,
+        "seed": 47,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 6,
+        "seed": 48,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 7,
+        "seed": 49,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 8,
+        "seed": 50,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 9,
+        "seed": 51,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 10,
+        "seed": 52,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 11,
+        "seed": 53,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 12,
+        "seed": 54,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 13,
+        "seed": 55,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 14,
+        "seed": 56,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 15,
+        "seed": 57,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 16,
+        "seed": 58,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 17,
+        "seed": 59,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 18,
+        "seed": 60,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 19,
+        "seed": 61,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      }
+    ],
+    "summary": {
+      "completionRate": 0,
+      "meanRoundsToComplete": null,
+      "knockoutsPer100Rounds": 0
+    },
+    "targets": {
+      "knockoutsPer100Rounds": {
+        "target": 10,
+        "value": 0,
+        "met": true
+      },
+      "roundsToComplete": {
+        "target": 60,
+        "value": null,
+        "met": false
+      }
+    }
+  },
+  {
+    "request": {
+      "dimensionCardId": "fixture.test-dimension",
+      "aiCount": 6,
+      "runs": 20,
+      "seed": 7
+    },
+    "maxRounds": 200,
+    "runs": [
+      {
+        "index": 0,
+        "seed": 7,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 1,
+        "seed": 8,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 2,
+        "seed": 9,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 3,
+        "seed": 10,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 4,
+        "seed": 11,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 5,
+        "seed": 12,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 6,
+        "seed": 13,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 7,
+        "seed": 14,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 8,
+        "seed": 15,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 9,
+        "seed": 16,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 10,
+        "seed": 17,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 11,
+        "seed": 18,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 12,
+        "seed": 19,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 13,
+        "seed": 20,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 14,
+        "seed": 21,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 15,
+        "seed": 22,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 16,
+        "seed": 23,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 17,
+        "seed": 24,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 18,
+        "seed": 25,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      },
+      {
+        "index": 19,
+        "seed": 26,
+        "completed": false,
+        "rounds": 200,
+        "knockouts": 0,
+        "knockoutsPer100Rounds": 0
+      }
+    ],
+    "summary": {
+      "completionRate": 0,
+      "meanRoundsToComplete": null,
+      "knockoutsPer100Rounds": 0
+    },
+    "targets": {
+      "knockoutsPer100Rounds": {
+        "target": 10,
+        "value": 0,
+        "met": true
+      },
+      "roundsToComplete": {
+        "target": 60,
+        "value": null,
+        "met": false
+      }
+    }
+  }
+]

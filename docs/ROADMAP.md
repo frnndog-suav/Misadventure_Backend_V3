@@ -1,6 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
 
-> **Versão:** 1.97 · **Data:** 2026-12-22
+> **Versão:** 1.98 · **Data:** 2026-12-22
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -96,6 +96,10 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | FEAT-41 | Realinhar equipamento no ferreiro: escolher o modificador principal da cópia (revisão do autor de 2026-12-17, B.27; [CONTRATO v1.100](CONTRATO.md#feat-41--realinhar-equipamento--validado)) | 25.2, 25.6, 5.1 | validado | validado |
 | FEAT-42 | Amplificar habilidades com custo opcional por unidade e efeitos que dependem da mão. O autor aprovou os 12 equipamentos da T-203 em rascunho. Faces conferidas no frontend na T-276 (B.28, [CONTRATO v1.106](CONTRATO.md#feat-42--amplificar-habilidades--validado)) | 17.1, 17.2, 13 | validado | validado |
 | FEAT-43 | Lista global de habilidades (aba no editor, tabela paginada, página de edição, dropdown com "Ver" e "Editar"), slot de habilidade no encantamento, restrição de habilidade a equipamentos e especializações nas restrições de classe; migração das habilidades de todas as coleções no backend (B.29, [CONTRATO v1.116](CONTRATO.md#feat-43--lista-global-de-habilidades-slot-de-habilidade-e-especializações-nas-restrições--validado)) | 17, 17.3, 17.5, 25.3, 5.1 | validado | validado |
+| FEAT-44 | IA de jogador mais forte: dano esperado, ameaça e risco de nocaute, repertório completo, uso da informação onisciente, meta por turno, rota sem limite, sequências curtas e cooperação. Só backend, sem contrato (SPEC-BACKEND v1.106) | II.7, 19.6 | — | a fazer |
+| FEAT-45 | Faixa de tolerância nas prioridades da IA, ajustável no laboratório (B.30 a, a aprovar) | II.7, II.6 | a fazer | a fazer |
+| FEAT-46 | Critérios extras de alvo e de habilidade dos inimigos; a tabela 19.6 continua padrão (B.30 b, a aprovar) | 19.6, 18.1, II.6 | a fazer | a fazer |
+| FEAT-47 | Chefes e inimigos com fases por vida e ataque anunciado (B.30 c, a aprovar) | 19.6, 18.1, 3.2 | a fazer | a fazer |
 
 #### Pausa obrigatória para teste do autor
 
@@ -339,3 +343,4 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.95 | 2026-12-22 | Aditivo FEAT-11 "Efeitos ativáveis das cartas da mão" `validado` nos dois lados (CONTRATO v1.132, T-315 / T-217): os 7 cenários passaram contra o backend real. |
 | 1.96 | 2026-12-22 | Aditivo FEAT-19 "Objetivos da coleção" `proposto (FE)` (CONTRATO v1.133, T-321, REQ-301, D-166). FE `aguardando outro lado`: a implementação espera o aceite do BE. A FEAT-19 continua `validado` no restante. |
 | 1.97 | 2026-12-22 | Aditivo FEAT-19 "Objetivos da coleção" `acordado` (CONTRATO v1.134). T-321 liberada para MSW. Implementação BE pendente. Restante da FEAT-19 permanece `validado`. |
+| 1.98 | 2026-12-22 | Novas FEAT-44 a FEAT-47 (melhoria da IA de jogador e dos inimigos), planejadas no BE (SPEC-BACKEND v1.106). FEAT-44 só no backend. FEAT-45 a 47 dependem de README B.30 e de contrato (propostas pelo BE nas T-225, T-228 e T-232). |
