@@ -53,11 +53,24 @@ async function prepareContent() {
   const equipmentPath = join(root, 'fixture', 'equipment.json')
   const equipment = JSON.parse(await readFile(equipmentPath, 'utf8'))
   const rune = equipment.find(({ id }) => id === runeAxe)
+  // Habilidades ficam na lista global (FEAT-43, D-208): a variação sem Amplificar
+  // entra em `abilities.json`, como em `test/library-abilities.ts` (`addLibraryVariants`).
+  const abilitiesPath = join(root, 'abilities.json')
+  const abilities = JSON.parse(await readFile(abilitiesPath, 'utf8'))
+  const base = abilities.find(
+    ({ ability }) => ability.id === rune.abilityIds[0]
+  )
+  assert(base, `Habilidade ${rune.abilityIds[0]} fora da fixture.`)
+  abilities.push({
+    ...base,
+    ability: { ...base.ability, id: 'plain-cleave', amplify: null },
+  })
+  await writeFile(abilitiesPath, JSON.stringify(abilities))
   equipment.push({
     ...rune,
     id: plainAxe,
     name: 'Machado Comum',
-    abilities: [{ ...rune.abilities[0], amplify: null }],
+    abilityIds: ['plain-cleave'],
   })
   await writeFile(equipmentPath, JSON.stringify(equipment))
   console.log(root)

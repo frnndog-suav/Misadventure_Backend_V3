@@ -39,3 +39,13 @@ A causa da T-316 foi passada ao frontend nesta sessão (`/retorno-backend`): nã
 
 ## Commit
 Feito pelo autor: `b2ad32e fix/restore lab config after feat-42 preparer`. Para esta entrada: `docs/log lab config restore in feat-42 preparer`.
+
+## Revisão 2026-12-22 — passo `content` quebrado desde a T-205, e verificação real
+- **Problema:** `node test/prepare-feat-42.cjs content` falhava com `Cannot read properties of undefined (reading '0')` e não imprimia nada. Com isso, `CONTENT_DIR` ficava vazio e o backend recusava subir (`Too small … at CONTENT_DIR`, de `src/infra/env/env.ts`). Causa: desde a T-205 as cartas citam habilidades por `abilityIds` e a lista fica em `abilities.json` (FEAT-43, D-208); o script ainda lia `rune.abilities[0]`.
+- **Correção:** o passo `content` acrescenta em `abilities.json` a variação `plain-cleave` (o `cleave` com `amplify: null`), e a `fixture.plain-axe` passa a usar `abilityIds: ['plain-cleave']`. É o mesmo que o e2e `index.amplify.controller.e2e-spec.ts` faz com `addLibraryVariants` (`test/library-abilities.ts`).
+- **Verificação real**, com o backend subido pelo autor (`export CONTENT_DIR="$(node test/prepare-feat-42.cjs content)"` e `LAB_ENABLED=true npm run start:dev`):
+  - `POST /lab/config/reset` levou `actionPointsPerTurn` de 1 para 3. Isso foi feito antes, com o backend normal.
+  - `npm run validate:content -- "$CONTENT_DIR/fixture/equipment.json"`: conteúdo válido, 32 cartas.
+  - `node test/prepare-feat-42.cjs campaigns`: saída 0, com as 4 campanhas criadas (`opcao-e-recusas`, `amplificado`, `sem-amplificar`, `sem-amplify`), nomes `T-202 — …`, salvas no banco do autor.
+  - `actionPointsPerTurn` antes = 3, depois = 3: a restauração funciona.
+- Commit sugerido: `fix/feat-42 preparer uses global ability list`.
