@@ -13,7 +13,7 @@ import {
   reactToEnemyAbilityUse,
 } from '../combat'
 
-type Fighter = Pick<
+export type Fighter = Pick<
   CombatPlayer,
   | 'health'
   | 'modifiers'
@@ -24,6 +24,12 @@ type Fighter = Pick<
 > & { memberId: string }
 type Action = {
   targetId?: string
+  targetIds?: readonly string[]
+  outgoingOnly?: boolean
+  strike?: {
+    form: 'targeted' | 'area' | 'projectile'
+    modifiers: Fighter['modifiers']
+  }
   amounts?: number[]
   element?: TElement | null
   healing?: number
@@ -35,62 +41,85 @@ export function knockoutRisk(
   fighters: readonly Fighter[],
   config: TGameConfigValues
 ) {
+  const forecast = combatEstimate(state, fighters, config)
+  return (action: Action) => forecast(action).risk
+}
+export function combatEstimate(
+  state: TCombatState,
+  fighters: readonly Fighter[],
+  config: TGameConfigValues
+) {
   const actor = fighters.find((f) => f.memberId === state.memberId)!
   return (action: Action) => {
-    if (action.escape) return 0
+    let dealt = 0
+    if (action.escape) return { risk: 0, dealt, received: 0 }
     let current = state
     let total = 0
     const health = actor.health + (action.healing ?? 0)
-    const target = state.enemies.find((e) => e.id === action.targetId)
-    if (target?.health) {
-      const element = action.element ?? null
-      const amounts = action.amounts ?? [undefined]
-      for (const amount of amounts) {
-        const victim = current.enemies.find((e) => e.id === target.id)!
-        if (!victim.health) break
-        const targets = [
-          {
-            ...victim.effectiveModifiers,
-            id: victim.id,
-            health: victim.health,
-            element: victim.element,
-            shield: false,
-            ...elementalDefense(victim.statuses, element),
-          },
-        ]
-        const [result] = estimateCombatDamage(
-          amount === undefined
-            ? {
-                kind: 'attack',
-                form: 'basic',
-                ...actor.modifiers,
-                targets,
-                element: null,
-                config,
-              }
-            : {
-                kind: 'effect',
-                amount,
-                targets,
-                element,
-                config,
-                elemental: elementalRules(
-                  actor.statuses ?? [],
-                  element ? actor.elementBonuses?.[element] : undefined
-                ),
-              }
-        )
-        total += result.reflectedDamage
-        current = damageEnemy(
-          current,
-          target.id,
-          result.damage,
-          config,
-          element
-        )
+    const ids = action.targetIds ?? (action.targetId ? [action.targetId] : [])
+    for (const id of ids) {
+      const target = state.enemies.find((e) => e.id === id)
+      if (target?.health) {
+        const element = action.element ?? null
+        let probability = 1
+        const amounts = action.strike
+          ? [undefined, ...(action.amounts ?? [])]
+          : (action.amounts ?? [undefined])
+        for (const amount of amounts) {
+          const victim = current.enemies.find((e) => e.id === target.id)!
+          if (!victim.health) break
+          const targets = [
+            {
+              ...victim.effectiveModifiers,
+              id: victim.id,
+              health: victim.health,
+              element: victim.element,
+              shield: false,
+              ...elementalDefense(victim.statuses, element),
+            },
+          ]
+          const [result] = estimateCombatDamage(
+            amount === undefined
+              ? {
+                  kind: 'attack',
+                  form: action.strike?.form ?? 'basic',
+                  projectileAccuracyIncluded:
+                    action.strike?.form === 'projectile',
+                  ...(action.strike?.modifiers ?? actor.modifiers),
+                  targets,
+                  element,
+                  elemental: elementalRules(
+                    actor.statuses ?? [],
+                    element ? actor.elementBonuses?.[element] : undefined
+                  ),
+                  config,
+                }
+              : {
+                  kind: 'effect',
+                  amount,
+                  targets,
+                  element,
+                  config,
+                  elemental: elementalRules(
+                    actor.statuses ?? [],
+                    element ? actor.elementBonuses?.[element] : undefined
+                  ),
+                }
+          )
+          const expected = probability * result.damage
+          dealt += Math.min(victim.health, expected)
+          total += probability * result.reflectedDamage
+          if (amount === undefined) probability = result.probability
+          current = damageEnemy(current, target.id, expected, config, element)
+        }
       }
     }
-    if (total >= health) return 1
+    const result = () => ({
+      risk: health > 0 ? Math.min(1, total / health) : 1,
+      dealt,
+      received: total,
+    })
+    if (action.outgoingOnly || total >= health) return result()
     const members = fighters.map((f) => ({
       ...f,
       health: f === actor ? health - total : f.health,
@@ -108,9 +137,7 @@ export function knockoutRisk(
       const selected = enemyTarget(
         block.behavior,
         members.filter((m) => m.health > 0),
-        id === action.targetId
-          ? actor.memberId
-          : current.group?.lastAttacker[id]
+        ids.includes(id) ? actor.memberId : current.group?.lastAttacker[id]
       )!
       current = {
         ...current,
@@ -198,7 +225,7 @@ export function knockoutRisk(
           member.health -= damage
           if (member.memberId === actor.memberId) total += damage
         }
-        if (total >= health) return 1
+        if (total >= health) return result()
         current = reactToEnemyAbilityUse(current, id, ability, config)
       }
       const attacker = current.enemies.find((e) => e.id === id)!
@@ -228,7 +255,7 @@ export function knockoutRisk(
         ) {
           selected.health -= basic.damage
           if (selected.memberId === actor.memberId) total += basic.damage
-          if (total >= health) return 1
+          if (total >= health) return result()
           if (basic.reflectedDamage) {
             current = damageEnemy(current, id, basic.reflectedDamage, config)
             if (!current.enemies.find((e) => e.id === id)?.health) break
@@ -236,6 +263,6 @@ export function knockoutRisk(
         }
       }
     }
-    return health > 0 ? Math.min(1, total / health) : 1
+    return result()
   }
 }

@@ -904,7 +904,7 @@ export function elementalDefense(
   }
 }
 
-function applyEnemyEffect(
+export function applyEnemyEffect(
   state: TCombatState,
   enemy: CombatEnemy,
   effect: TEffect,

@@ -181,10 +181,12 @@ export function payAbility(
   payment?: TEventPayment,
   {
     simulate = false,
+    plan,
     enemyCount = 0,
     respectRestrictions = true,
   }: {
     simulate?: boolean
+    plan?: { order: (a: string, b: string) => number; selection: TEventPayment }
     enemyCount?: number
     respectRestrictions?: boolean
   } = {}
@@ -262,6 +264,7 @@ export function payAbility(
               simulate ||
               (cost.random ? !handLeft.includes(id) : handLeft.includes(id))
           )
+        if (plan) available.sort(plan.order)
         const ordered =
           cost.random && !simulate ? shuffle(available, rng) : available
         for (const choice of handOptions(current, cost, cards, ordered)) {
@@ -275,6 +278,10 @@ export function payAbility(
               .filter(({ copyId }) => choice.includes(copyId))
               .map(({ cardId }) => cardId)
           )
+          if (plan && result.isRight()) {
+            if (!cost.random)
+              (plan.selection.handCards ??= []).unshift(...choice)
+          }
           if (result.isRight() || result.value.reason !== 'paymentInvalid')
             return result
         }
@@ -317,6 +324,10 @@ export function payAbility(
             simulate ||
             (cost.random ? !slotsLeft.includes(slot) : slotsLeft.includes(slot))
         )
+        if (plan)
+          slots.sort((a, b) =>
+            plan.order(current.equipment[a]!, current.equipment[b]!)
+          )
         const ordered = cost.random && !simulate ? shuffle(slots, rng) : slots
         for (const chosen of selections(ordered, cost.count)) {
           const equipment = { ...current.equipment }
@@ -332,6 +343,10 @@ export function payAbility(
             handLeft,
             slotsLeft.filter((slot) => !chosen.includes(slot))
           )
+          if (plan && result.isRight()) {
+            if (!cost.random)
+              (plan.selection.equipmentSlots ??= []).unshift(...chosen)
+          }
           if (result.isRight() || result.value.reason !== 'paymentInvalid')
             return result
         }
@@ -347,7 +362,13 @@ export function payAbility(
                 Math.min(copies, available.get(cardId) ?? 0),
               ])
             )
-        for (const choice of resourceChoices(cost, cards, counts)) {
+        for (const choice of resourceChoices(
+          cost,
+          cards,
+          plan
+            ? new Map([...counts].sort(([a], [b]) => plan.order(a, b)))
+            : counts
+        )) {
           const remaining = subtractResources(
             resourcesLeft.map(({ cardId, copies }) => ({
               cardId,
@@ -365,6 +386,14 @@ export function payAbility(
               copies: quantity,
             }))
           )
+          if (plan && result.isRight()) {
+            for (const item of choice) {
+              const entries = (plan.selection.resources ??= [])
+              const existing = entries.find((e) => e.cardId === item.cardId)
+              if (existing) existing.copies += item.copies
+              else entries.push({ ...item })
+            }
+          }
           if (result.isRight() || result.value.reason !== 'paymentInvalid')
             return result
         }
@@ -404,7 +433,9 @@ export function payAbility(
           return next(
             {
               discard: source.slice(count),
-              deck: shuffle([...current.deck, ...source.slice(0, count)], rng),
+              deck: plan
+                ? [...current.deck, ...source.slice(0, count)]
+                : shuffle([...current.deck, ...source.slice(0, count)], rng),
             },
             rng.state(),
             handLeft,
@@ -426,10 +457,12 @@ export function payAbility(
                 moved.map(({ copyId }) => copyId)
               ),
               discard: current.discard,
-              deck: shuffle(
-                [...current.deck, ...moved.map(({ cardId }) => cardId)],
-                rng
-              ),
+              deck: plan
+                ? [...current.deck, ...moved.map((c) => c.cardId)]
+                : shuffle(
+                    [...current.deck, ...moved.map(({ cardId }) => cardId)],
+                    rng
+                  ),
             },
             rng.state(),
             handLeft,
@@ -444,6 +477,7 @@ export function payAbility(
             (simulate || handLeft.includes(copy.copyId)) &&
             (!restrict || allowedCopy(copy))
         )
+        if (plan) available.sort((a, b) => plan.order(a.copyId, b.copyId))
         for (const chosen of selections(available, count)) {
           const chosenIds = chosen.map(({ copyId }) => copyId)
           const ordered = simulate
@@ -468,6 +502,9 @@ export function payAbility(
             cards,
             count > 0
           )
+          if (plan && result.isRight()) {
+            ;(plan.selection.handCards ??= []).unshift(...chosenIds)
+          }
           if (result.isRight() || result.value.reason !== 'paymentInvalid')
             return result
         }

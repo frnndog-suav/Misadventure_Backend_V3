@@ -45,7 +45,7 @@ type TAbilityOwnerCard = Readonly<{
   abilities: readonly TAbility[]
 }>
 
-function abilityOwnerCard(
+export function abilityOwnerCard(
   player: TPlayerState,
   cards: ReadonlyMap<string, TCard>,
   slot: TAbilitySlot

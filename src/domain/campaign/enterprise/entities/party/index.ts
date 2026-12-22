@@ -5616,7 +5616,24 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     const battle = this.props.combat
     if (!battle) return null
     const state = this.focusCombat(battle, this.combatActorIndex(battle))
-    return { state, fighters: this.combatFighters(state, cards) }
+    return {
+      state,
+      fighters: this.combatFighters(state, cards),
+      forecastPlayer: (
+        player: TPlayerState,
+        power?: number,
+        projectile = false
+      ) => {
+        const { modifiers, statuses, health } = this.combatPlayer(
+          player,
+          cards,
+          power,
+          projectile,
+          state
+        )
+        return { modifiers, statuses, health }
+      },
+    }
   }
 
   private advanceGroupEnemies(cards: ReadonlyMap<string, TCard>) {

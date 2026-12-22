@@ -3499,7 +3499,14 @@ describe('TakePartyActionUseCase — chefe final (T-83)', () => {
           },
         },
         actionPoints: 2,
-        rewardConfig: { ...GAME_CONFIG_DEFAULTS, inventoryCapacity: 1 },
+        rewardConfig: {
+          ...GAME_CONFIG_DEFAULTS,
+          inventoryCapacity: 1,
+          // REQ-190 precisa do golpe fatal mesmo sob reflexão (REQ-279).
+          aiPlayerPriorities: reflection
+            ? ['dimensionCompletion', 'avoidKnockout', 'quests', 'peak', 'gold']
+            : GAME_CONFIG_DEFAULTS.aiPlayerPriorities,
+        },
         player: {
           completionItems: items,
           automaticEventEscape: true,

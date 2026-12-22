@@ -1,0 +1,286 @@
+import type {
+  TCard,
+  TExecutableAbility,
+} from '@/domain/catalog/enterprise/value-objects/card'
+import type { TEffect } from '@/domain/catalog/enterprise/value-objects/effect'
+import {
+  applyEnemyEffect,
+  combatAbilityUsage,
+  releasesCharges,
+} from '../combat'
+import {
+  equippedAbility,
+  abilityWithModifiers,
+  abilityEffectDuration,
+  applyAbilityEffect,
+} from '../combat/abilities'
+import { payAbility } from '../combat/payment'
+import type { Party } from '../entities/party'
+import { maxHealthOf, type TPlayerState } from '../entities/party-member'
+import type { TEventPayment, TPartyAction } from '../party-action'
+import { capacitiesOf } from '../markets'
+import type { Candidate } from '.'
+import { paymentOrder } from './information'
+import { combatEstimate } from './risk'
+
+const MAX_TARGETS = 12
+const HORIZON = 2
+type Choice = Extract<
+  TPartyAction,
+  { type: 'useAbility' | 'activateCombatEffect' }
+>
+type Combat = NonNullable<ReturnType<Party['describeCombat']>>
+
+export function combatCandidates(
+  party: Party,
+  cards: ReadonlyMap<string, TCard>,
+  combat: Combat,
+  player: TPlayerState,
+  value: (id: string) => number
+): Candidate[] {
+  const { state, fighters, forecastPlayer } = party.combatForecast(cards)!
+  const config = party.config
+  const estimate = combatEstimate(state, fighters, config)
+  const options = party.combatActions(combat)
+  const ids = { combatId: combat.id, turnId: combat.turn.id }
+  const living = state.enemies.filter((e) => e.health > 0)
+  const order = paymentOrder(player, value)
+  const progress = {
+    dimensionCompletion: combat.finalBoss ? 1 : 0,
+    quests: party.questAttempt ? 1 : 0,
+  }
+  const candidates: Candidate[] = combat.attackTargetIds
+    .slice(0, MAX_TARGETS)
+    .map((targetId) => {
+      const hit = estimate({ targetId })
+      return {
+        action: { type: 'combatAttack', ...ids, targetId },
+        scores: { avoidKnockout: 1 - hit.risk, ...progress, peak: hit.dealt },
+      }
+    })
+  if (options.includes('useAbility')) {
+    for (const option of combat.abilities) {
+      const slot = 'mountAbility' in option ? 'mount' : option.equipmentSlot
+      if (!slot) continue
+      const source = equippedAbility(
+        player,
+        cards,
+        slot,
+        option.abilityId,
+        true
+      )
+      if (!source) continue
+      const ability = abilityWithModifiers(
+        source.ability,
+        player,
+        cards,
+        living.length
+      )
+      const usage = combatAbilityUsage(state, state.memberId, slot, ability.id)
+      const released = releasesCharges(ability, usage?.charges)
+      const action = {
+        type: 'useAbility' as const,
+        ...ids,
+        abilityId: ability.id,
+        amplify: { units: 0 },
+        ...(slot === 'mount'
+          ? { mountAbility: true as const }
+          : { equipmentSlot: slot }),
+      }
+      add(
+        action,
+        source.card.id,
+        ability.cost,
+        option.targetIds,
+        ability.effects.map((e) => abilityEffectDuration(ability, e)),
+        ability,
+        released
+      )
+    }
+  }
+  if (options.includes('activateCombatEffect')) {
+    for (const {
+      effect,
+      effectId,
+      targetIds,
+      origin,
+    } of party.combatEffectChoices(cards)) {
+      add(
+        { type: 'activateCombatEffect', ...ids, effectId },
+        origin.cardId,
+        effect.cost,
+        targetIds,
+        [effect]
+      )
+    }
+  }
+  if (options.includes('escapeCombat'))
+    candidates.push({
+      action: { type: 'escapeCombat', ...ids },
+      scores: { avoidKnockout: 1 },
+    })
+  if (options.includes('endCombatTurn'))
+    candidates.push({
+      action: { type: 'endCombatTurn', ...ids },
+      scores: { avoidKnockout: 1 - estimate({}).risk },
+    })
+  const best = Math.max(0, ...candidates.map((c) => c.scores?.peak ?? 0)) || 1
+  for (const c of candidates)
+    if (c.scores?.peak !== undefined)
+      c.scores.peak = Math.max(0, c.scores.peak / best)
+  return candidates
+
+  function add(
+    action: Choice,
+    source: string,
+    cost: TEffect['cost'],
+    targets: readonly string[],
+    effects: readonly TEffect[],
+    ability?: TExecutableAbility,
+    released = true
+  ) {
+    const selection: TEventPayment = {}
+    const paid = payAbility(
+      player,
+      source,
+      cost,
+      cards,
+      party.rngState,
+      undefined,
+      { simulate: true, enemyCount: living.length, plan: { order, selection } }
+    )
+    if (paid.isLeft()) return
+    const after = paid.value.player
+    const area = ability?.target === 'allOpponents'
+    const form = ability?.channel?.releaseForm ?? ability?.form
+    const strike =
+      ability?.power != null &&
+      (form === 'projectile' || form === 'area' || form === 'targeted')
+        ? {
+            form,
+            modifiers: forecastPlayer(
+              after,
+              ability.power,
+              form === 'projectile'
+            ).modifiers,
+          }
+        : undefined
+    const amounts = effects.flatMap((e) =>
+      e.activation.flatMap((a) => (a.kind === 'effectDamage' ? [a.amount] : []))
+    )
+    for (const targetId of area || !targets.length
+      ? [undefined]
+      : targets.slice(0, MAX_TARGETS)) {
+      const enemies = area
+        ? targets
+        : living.filter((e) => e.id === targetId).map((e) => e.id)
+      const self = !area && !targetId
+      function project(active: readonly TEffect[]) {
+        let changed = after
+        let battle = state
+        for (const [index, e] of active.entries()) {
+          if (self)
+            changed = applyAbilityEffect(
+              changed,
+              e,
+              source,
+              'forecast-' + index,
+              capacitiesOf(config, changed.expansions).purse,
+              index
+            )
+          else
+            battle = {
+              ...battle,
+              enemies: battle.enemies.map((enemy) =>
+                enemies.includes(enemy.id)
+                  ? applyEnemyEffect(
+                      battle,
+                      enemy,
+                      e,
+                      'forecast-' + index,
+                      index,
+                      config,
+                      source
+                    )
+                  : enemy
+              ),
+            }
+        }
+        const projected = fighters.map((f) =>
+          f.memberId === state.memberId
+            ? { ...f, ...forecastPlayer(changed) }
+            : f
+        )
+        return {
+          battle,
+          changed,
+          forecast: combatEstimate(battle, projected, config),
+        }
+      }
+      const base = project([])
+      const next = project(effects)
+      const hit = next.forecast({
+        targetIds: enemies,
+        amounts,
+        element: ability?.element,
+        strike,
+      })
+      let benefit =
+        hit.dealt +
+        Math.min(
+          maxHealthOf(player) - player.health,
+          next.changed.health - after.health
+        )
+      for (const enemy of living)
+        benefit +=
+          enemy.health -
+          next.battle.enemies.find((e) => e.id === enemy.id)!.health
+      // Mede separadamente ataque e resposta para que um golpe hipotético
+      // letal não esconda o dano evitado pelo status.
+      for (let cycle = 0; cycle < HORIZON; cycle++) {
+        const active = effects.filter((e) => {
+          const d = e.duration
+          if (
+            e.activation.some(
+              (a) => a.kind === 'skipEnemyTurn' && a.count > cycle
+            )
+          )
+            return true
+          if (d.kind === 'forCombatCycles') return d.cycles > cycle
+          if (d.kind === 'forOwnCombatTurns') return d.turns > cycle
+          return (
+            d.kind !== 'immediate' &&
+            (cycle === 0 || !d.kind.startsWith('until'))
+          )
+        })
+        if (!active.length) break
+        const projected = project(active)
+        const targetId = enemies[0] ?? living[0]?.id
+        const response = { targetIds: enemies, amounts: [] }
+        benefit +=
+          projected.forecast({ targetId, outgoingOnly: true }).dealt -
+          base.forecast({ targetId, outgoingOnly: true }).dealt +
+          base.forecast(response).received -
+          projected.forecast(response).received
+      }
+      if (!released) benefit /= ability?.channel?.chargesRequired ?? 1
+      for (const id of next.changed.hand.slice(after.hand.length))
+        benefit += value(id)
+      const consumed = cost.some((c) => c.kind === 'consumeSelf')
+      if (consumed) benefit -= value(source)
+      candidates.push({
+        action: {
+          ...action,
+          ...(targetId !== undefined && { targetId }),
+          ...(Object.keys(selection).length && { payment: selection }),
+        },
+        vigorCost: player.vigor - (released ? next.changed : after).vigor,
+        scores: {
+          avoidKnockout: 1 - (released ? hit : base.forecast({})).risk,
+          ...(enemies.length && benefit > 0 ? progress : {}),
+          peak: benefit,
+        },
+      })
+    }
+  }
+}

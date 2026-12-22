@@ -291,3 +291,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 260 | FEAT-44 | [Planejamento da melhoria da IA (FEAT-44 a 47)](260-FEAT-44-planejamento-ia.md) | concluída |
 | 261 | T-218 | [Linha de base da simulação de IA](261-T-218-linha-de-base-ia.md) | concluída |
 | 262 | T-219 | [Estimativas de dano, ameaça e risco](262-T-219-estimativas-de-combate.md) | concluída |
+| 263 | T-220 | [Repertório de combate e informação onisciente](263-T-220-repertorio-de-combate.md) | concluída |

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { SeededRng } from '@/core/rng/seeded-rng'
 import {
+  makeAttributeCard,
   makeItemCard,
   makeRandomEventCard,
 } from '../../../../../test/factories/make-card'
@@ -69,4 +70,66 @@ describe('REQ-182/D-156: oferta de recursos pelo ajudante', () => {
     })
     expect(eventPaymentIntents(event, player, cards, 10)).toEqual([])
   })
+})
+
+it('REQ-281 oferece primeiro o recurso com reposicao no cofre', () => {
+  const player = makePlayerState({
+    inventory: [tagged, ordinary].map(({ id }) => ({
+      cardId: id,
+      quantity: 1,
+    })),
+    vault: {
+      ...makePlayerState().vault,
+      slots: [{ cardId: ordinary.id, quantity: 1 }],
+    },
+  })
+  const [action] = eventPaymentIntents(
+    {
+      ...event,
+      card: {
+        ...event.card!,
+        requirements: [
+          {
+            id: 'offer',
+            text: '',
+            kind: 'offerResources',
+            requirements: [{ resource: 'any', count: 1 }],
+            constraint: 'none',
+            exclude: [],
+          },
+        ],
+      },
+    },
+    player,
+    cards,
+    10
+  )
+  expect(action.payment?.resources).toEqual([
+    { cardId: ordinary.id, copies: 1 },
+  ])
+})
+
+it('REQ-281 paga o evento com a copia mais facil de repor', () => {
+  const first = makeAttributeCard()
+  const spare = makeAttributeCard({ id: 'spare', attributes: ['luck'] })
+  const player = makePlayerState({
+    hand: [first.id, spare.id],
+    deck: [spare.id],
+  })
+  const catalog = new Map([first, spare].map((c) => [c.id, c]))
+  const [action] = eventPaymentIntents(
+    {
+      ...event,
+      card: {
+        ...event.card!,
+        requirements: [
+          { id: 'cost', text: '', kind: 'attributes', specific: {}, any: 1 },
+        ],
+      },
+    },
+    player,
+    catalog,
+    10
+  )
+  expect(action.payment?.handCards).toEqual(['hand-2'])
 })

@@ -2147,3 +2147,23 @@ describe('DrizzlePartyMapper — estado da cópia da FEAT-41 (REQ-243, D-198)', 
     expect(() => roundTrip(party)).toThrow()
   })
 })
+
+it('REQ-281 preserva a mao privada do ajudante (REQ-180)', () => {
+  const helper = PartyMember.create(
+    {
+      kind: 'aiHelper',
+      characterName: 'Guia',
+      player: makePlayerState({ hand: ['fixture.strength-basic'] }),
+    },
+    new UniqueEntityID('helper')
+  )
+  const party = makeParty({
+    members: [helper],
+    turnOrder: [helper.id],
+    hostMemberId: helper.id,
+    turn: { memberId: helper.id, round: 1, actionPoints: 1 },
+  })
+  expect(
+    PartyPresenter.toHTTP(party, new Map()).members[0].player.hand
+  ).toEqual([])
+})

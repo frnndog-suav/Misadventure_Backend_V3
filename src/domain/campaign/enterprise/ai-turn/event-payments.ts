@@ -1,3 +1,4 @@
+import { cardValues, paymentOrder } from './information'
 import type {
   TCard,
   TRandomEventRequirement,
@@ -15,7 +16,8 @@ export function eventPaymentIntents(
   event: TEventEncounter,
   player: TPlayerState,
   cards: ReadonlyMap<string, TCard>,
-  refineBonusPercent: number
+  refineBonusPercent: number,
+  value = cardValues(player, cards, [])
 ): Extract<TRandomEventAction, { type: 'payEventRequirement' }>[] {
   const { card, id: encounterId } = event
   if (
@@ -26,6 +28,7 @@ export function eventPaymentIntents(
   )
     return []
 
+  const order = paymentOrder(player, value)
   const requirements = requirementProgress(event, player, cards).filter(
     ({ status }) => status === 'unpaid' || status === 'partial'
   )
@@ -48,7 +51,7 @@ export function eventPaymentIntents(
     if (requirement.kind === 'offerResources') {
       const resources = resourceOffer(
         requirement,
-        progress.eligibleResourceCardIds,
+        [...progress.eligibleResourceCardIds].sort(order),
         player,
         cards
       )
@@ -59,15 +62,18 @@ export function eventPaymentIntents(
         requirement.kind === 'manipulateAttributeCards'
           ? Math.min(player.hand.length, requirement.count)
           : 1
-      const handCards = progress.eligibleHandCopyIds.slice(0, count)
+      const handCards = [...progress.eligibleHandCopyIds]
+        .sort(order)
+        .slice(0, count)
       if (handCards.length !== count) return []
       payment = { handCards }
     } else if (requirement.kind === 'abandonEquipment' && !requirement.random) {
       payment = {
-        equipmentSlots: progress.eligibleEquipmentSlots.slice(
-          0,
-          requirement.count
-        ),
+        equipmentSlots: [...progress.eligibleEquipmentSlots]
+          .sort(
+            (a, b) => value(player.equipment[a]!) - value(player.equipment[b]!)
+          )
+          .slice(0, requirement.count),
       }
     }
     intents.push({

@@ -1,3 +1,4 @@
+import { cardValues } from './information'
 import type {
   TAttribute,
   TCard,
@@ -12,7 +13,8 @@ export function aiBuildOptions(
   player: TPlayerState,
   cards: ReadonlyMap<string, TCard>,
   classes: readonly TClassDefinition[],
-  config: TGameConfigValues
+  config: TGameConfigValues,
+  value = cardValues(player, cards, [])
 ): Extract<TPartyAction, { type: 'adjustDeck' }>[] {
   const available = new Map<string, number>()
   for (const { cardId, copies } of [
@@ -79,7 +81,9 @@ export function aiBuildOptions(
           missing -= copies
       }
       if (missing <= 0) continue
-      for (const [id, copies] of available) {
+      for (const [id, copies] of [...available].sort(
+        ([a], [b]) => value(b) - value(a)
+      )) {
         const card = cards.get(id)
         if (card?.type !== 'attribute' || !card.attributes.includes(attribute))
           continue

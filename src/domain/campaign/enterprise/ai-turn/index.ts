@@ -1,30 +1,28 @@
-import type { TEffect } from '@/domain/catalog/enterprise/value-objects/effect'
+import { consumables } from './consumables'
 import type {
   TCard,
-  TElement,
   TClassDefinition,
   TDimensionCard,
 } from '@/domain/catalog/enterprise/value-objects/card'
 import type { TAiPlayerPriority } from '@/domain/lab/enterprise/value-objects/game-config/defaults'
-import { equippedAbility } from '../combat/abilities'
+import { combatCandidates } from './combat'
+import { cardValues } from './information'
 import type { Party } from '../entities/party'
 import { maxHealthOf } from '../entities/party-member'
 import { sellOffersOf } from '../market-trade'
 import { capacitiesOf } from '../markets'
 import type { TPartyAction, TTradeAction } from '../party-action'
-import { knockoutRisk } from './risk'
 import { aiBuildOptions } from './build'
 import { eventPaymentIntents } from './event-payments'
 import { movesTowardLocations, movesTowardQuests } from './quest-movement'
 
 type AiTurnAction = Exclude<TPartyAction, TTradeAction>
 
-type Candidate = {
+export type Candidate = {
+  vigorCost?: number
   action: AiTurnAction
   scores?: Partial<Record<TAiPlayerPriority, number>>
 }
-
-const MAX_TARGETS = 12
 
 export function aiTurnIntents(
   party: Party,
@@ -48,7 +46,7 @@ export function aiTurnIntents(
           (second.scores?.[priority] ?? 0) - (first.scores?.[priority] ?? 0)
         if (difference !== 0) return difference
       }
-      return 0
+      return (first.vigorCost ?? 0) - (second.vigorCost ?? 0)
     })
     .map(({ action }) => action)
 }
@@ -79,177 +77,9 @@ function turnCandidates(
   }
 
   const combat = party.describeCombat(cards)
-  if (combat) {
-    const { state, fighters } = party.combatForecast(cards)!
-    const risk = knockoutRisk(state, fighters, party.config)
-    const options = party.combatActions(combat)
-    const ids = { combatId: combat.id, turnId: combat.turn.id }
-    const targetIds = combat.attackTargetIds.slice(0, MAX_TARGETS)
-    const candidates: Candidate[] = targetIds.map((targetId) => {
-      const target = combat.enemies.find(({ id }) => id === targetId)!
-      return {
-        action: { type: 'combatAttack', ...ids, targetId },
-        scores: {
-          avoidKnockout: 1 - risk({ targetId }),
-          dimensionCompletion: combat.finalBoss ? 1 : 0,
-          quests: party.questAttempt ? 1 : 0,
-          peak: 1 / Math.max(1, target.health),
-        },
-      }
-    })
-    const missingHealth = maxHealthOf(player) - player.health
-    if (options.includes('useAbility')) {
-      for (const option of combat.abilities.slice(0, MAX_TARGETS)) {
-        const slot = 'mountAbility' in option ? 'mount' : option.equipmentSlot
-        if (
-          !slot ||
-          option.paymentCosts.some(({ type }) => type !== 'automatic')
-        )
-          continue
-        const source = equippedAbility(
-          player,
-          cards,
-          slot,
-          option.abilityId,
-          true
-        )
-        const ability = source?.ability
-        if (
-          !ability ||
-          ability.form !== 'targeted' ||
-          ability.power !== null ||
-          ability.cost.some(({ kind }) => kind !== 'spendVigor') ||
-          ability.effects.some(
-            (effect) =>
-              effect.trigger !== null || effect.duration.kind !== 'immediate'
-          )
-        )
-          continue
-
-        const action = {
-          type: 'useAbility' as const,
-          ...ids,
-          abilityId: option.abilityId,
-          // REQ-256: ajudantes de IA não amplificam (CONTRATO FEAT-42, P-03).
-          amplify: { units: 0 },
-          ...(slot === 'mount'
-            ? { mountAbility: true as const }
-            : { equipmentSlot: slot }),
-        }
-        const activations = ability.effects.flatMap(
-          ({ activation }) => activation
-        )
-        if (
-          ability.target === 'opponent' &&
-          activations.every(({ kind }) => kind === 'effectDamage')
-        ) {
-          addDamage(action, option.targetIds, activations, ability.element)
-        }
-        if (
-          ability.target !== 'self' ||
-          missingHealth <= 0 ||
-          activations.some(({ kind }) => kind !== 'heal')
-        )
-          continue
-
-        const healing = activations.reduce(
-          (sum, activation) =>
-            sum + (activation.kind === 'heal' ? activation.amount : 0),
-          0
-        )
-        if (healing <= 0) continue
-        candidates.push({
-          action,
-          scores: {
-            avoidKnockout:
-              1 - risk({ healing: Math.min(healing, missingHealth) }),
-          },
-        })
-      }
-    }
-    if (options.includes('activateCombatEffect')) {
-      for (const { effect, effectId, paymentCosts, targetIds } of party
-        .combatEffectChoices(cards)
-        .slice(0, MAX_TARGETS)) {
-        if (
-          paymentCosts.some(({ type }) => type !== 'automatic') ||
-          effect.cost.some(
-            ({ kind }) => kind !== 'consumeSelf' && kind !== 'spendVigor'
-          )
-        )
-          continue
-        if (
-          missingHealth > 0 &&
-          !targetIds.length &&
-          effect.activation.every(({ kind }) => kind === 'heal')
-        ) {
-          const healing = effect.activation.reduce(
-            (sum, activation) =>
-              sum + (activation.kind === 'heal' ? activation.amount : 0),
-            0
-          )
-          if (healing <= 0) continue
-          candidates.push({
-            action: { type: 'activateCombatEffect', ...ids, effectId },
-            scores: {
-              avoidKnockout:
-                1 - risk({ healing: Math.min(healing, missingHealth) }),
-            },
-          })
-        }
-        if (
-          targetIds.length &&
-          effect.activation.every(({ kind }) => kind === 'effectDamage')
-        ) {
-          addDamage(
-            { type: 'activateCombatEffect', ...ids, effectId },
-            targetIds,
-            effect.activation
-          )
-        }
-      }
-    }
-    if (options.includes('escapeCombat'))
-      candidates.push({
-        action: { type: 'escapeCombat', ...ids },
-        scores: { avoidKnockout: 1 - risk({ escape: true }) },
-      })
-    if (options.includes('endCombatTurn'))
-      candidates.push({
-        action: { type: 'endCombatTurn', ...ids },
-        scores: { avoidKnockout: 1 - risk({}) },
-      })
-    return candidates
-
-    function addDamage(
-      action: Extract<
-        TPartyAction,
-        { type: 'activateCombatEffect' | 'useAbility' }
-      >,
-      targets: readonly string[],
-      activations: TEffect['activation'],
-      element: TElement | null = null
-    ) {
-      const amounts = activations.flatMap((a) =>
-        a.kind === 'effectDamage' ? [a.amount] : []
-      )
-      const damage = amounts.reduce((sum, n) => sum + n, 0)
-      if (!combat || damage <= 0) return
-      for (const targetId of targets.slice(0, MAX_TARGETS)) {
-        const target = combat.enemies.find(({ id }) => id === targetId)
-        if (!target?.health) continue
-        candidates.push({
-          action: { ...action, targetId },
-          scores: {
-            avoidKnockout: 1 - risk({ targetId, amounts, element }),
-            dimensionCompletion: combat.finalBoss ? 1 : 0,
-            quests: party.questAttempt ? 1 : 0,
-            peak: Math.min(1, damage / target.health),
-          },
-        })
-      }
-    }
-  }
+  const others = party.members.map((m) => m.player).filter((p) => p !== player)
+  const value = cardValues(player, cards, others)
+  if (combat) return combatCandidates(party, cards, combat, player, value)
 
   const reward = party.pendingRewards[0]
   if (reward) {
@@ -278,13 +108,14 @@ function turnCandidates(
         event,
         player,
         cards,
-        party.config.refineBonusPercent
+        party.config.refineBonusPercent,
+        value
       ).map((action) => ({ action })),
       { action: { type: 'giveUpEvent', encounterId } },
     ]
   }
 
-  const candidates: Candidate[] = []
+  const candidates: Candidate[] = consumables(party, player, cards, value)
   const currentZone = cards.get(player.zoneId)
   if (
     party.canCompleteDimension(
@@ -340,7 +171,13 @@ function turnCandidates(
     }
     for (const action of movesTowardQuests(party.dimension.map, player, cards))
       candidates.push({ action, scores: { quests: 0.5 } })
-    for (const action of aiBuildOptions(player, cards, classes, party.config))
+    for (const action of aiBuildOptions(
+      player,
+      cards,
+      classes,
+      party.config,
+      value
+    ))
       candidates.push({ action, scores: { peak: 1 } })
     const config = party.config
     if (player.brokenEquipment?.length) {
@@ -400,13 +237,23 @@ function turnCandidates(
         },
       })
   }
+  const draw = player.deck.slice(
+    0,
+    Math.max(0, party.config.recoverHandSize - player.hand.length)
+  )
+  const gain = draw.reduce((sum, id) => sum + value(id), 0)
   if (
     party.turn.actionPoints > 0 &&
-    (player.health < maxHealthOf(player) || player.vigor < player.peak)
+    (gain > 0 ||
+      player.health < maxHealthOf(player) ||
+      player.vigor < player.peak)
   )
     candidates.push({
       action: { type: 'recover', option: 'drawToHand' },
-      scores: { avoidKnockout: 1 - player.health / maxHealthOf(player) },
+      scores: {
+        avoidKnockout: Math.max(0, 1 - player.health / maxHealthOf(player)),
+        peak: gain / (1 + gain),
+      },
     })
   candidates.push({ action: { type: 'endTurn' } })
   return candidates
