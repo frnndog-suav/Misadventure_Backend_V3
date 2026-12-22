@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.132 · **Data:** 2026-12-22
+> **Versão do contrato:** 1.134 · **Data:** 2026-12-22
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -323,6 +323,8 @@ Base dos nomes no código dos dois lados e dos termos com destaque e tooltip (RE
 | Área de itens de conclusão | `PlayerState.completionItems` | sem slot |
 | Resumo da conclusão | `lastDimensionCompletion` | |
 | Save congelado | `status: 'frozen'` | |
+| Objetivos da coleção (dimensões concluídas e passos da atual) | `objectives` (`completedDimensions`, `current.steps`) | aditivo v1.133 |
+| Passo: reunir os itens / concluir a dimensão | `gatherItems` / `completeDimension` | |
 
 ### 2.19 HUD: composição e avatar (README 7.1, 7.4, 28.1) — FEAT-34
 
@@ -5506,6 +5508,76 @@ Partem de nenhum save. Criar, nesta ordem e com 1 s entre eles: A "Os Teimosos" 
 | `?savedFrom=2026-12-02T00:00:00Z&savedTo=2026-12-01T00:00:00Z` | `400` `PARTY_QUERY_INVALID` com `fields: [{ field: "savedTo", reason: "rangeInverted" }]` |
 | `?status=x&page=0` | `400` com `fields` `status` `invalidValue` e `page` `invalidValue`, nessa ordem |
 
+### Aditivo FEAT-19 — Objetivos da coleção — `acordado`
+
+Origem: spec FE REQ-301, D-166 (T-321; decisões do autor em 2026-12-22). O popover "Objetivos" mostra as dimensões que o grupo já concluiu e os passos da dimensão atual, cada um "Concluído" ou "Atual", sem revelar o que vem depois. O backend decide a situação, o que falta e o que fica oculto (README 3.2); o frontend só mostra. Nenhuma regra do jogo muda.
+
+**Altera:** `Party` ganha `objectives` (FEAT-19). Sem rota, ação nem código de erro novos.
+
+```ts
+interface Party {
+  // … campos atuais
+  /** Presente em toda resposta atual que devolve `Party`. Recibos históricos podem omiti-lo. */
+  objectives: PartyObjectives
+}
+
+interface PartyObjectives {
+  /** Dimensões que o grupo concluiu, da mais antiga para a mais recente. Começa `[]`. */
+  completedDimensions: { dimensionCardId: string; name: string; completedAt: string }[]
+  /** Dimensão em andamento; `null` no save congelado (e enquanto a sucessora não é preparada). */
+  current: {
+    dimensionCardId: string
+    name: string
+    /** Só os passos concluídos e o atual, em ordem. `[]` = dimensão sem conclusão cadastrada (`completion: null`). */
+    steps: ObjectiveStep[]
+  } | null
+}
+
+type ObjectiveStep =
+  | {
+      type: 'gatherItems'
+      /** `completed` quando algum membro tem sozinho todo o requisito (README 3.2). */
+      status: 'completed' | 'current'
+      /** O requisito, na ordem da Carta de Dimensão. */
+      items: { cardId: string; required: number }[]
+      /** Todos os membros, na ordem de `members`; `items` na mesma ordem do requisito. */
+      members: {
+        memberId: string
+        items: { cardId: string; quantity: number; missing: number }[]
+      }[]
+    }
+  | {
+      type: 'completeDimension'
+      /** Só existe com `gatherItems` concluído; a conclusão leva a dimensão a `completedDimensions`. */
+      status: 'current'
+      zoneTitle: string
+      finalBoss: { title: string; noEscape: boolean } | null
+    }
+```
+
+Regras do formato:
+- `quantity` é o que o membro tem agora em `completionItems`; `missing` = o que falta para aquele membro, nunca negativo. O frontend não faz a conta.
+- A situação reflete o estado gravado. Os itens só mudam de dono por negociação (README 23); se ela desfizer o requisito, `gatherItems` volta a `current` e `completeDimension` some.
+- `completeDimension` não depende de o membro estar na zona nem de ter PA: a ação continua vindo de `availableActions`.
+- O histórico é gravado na conclusão (inclusive pelo chefe final), na mesma transação. Saves anteriores a este aditivo começam com o que o backend tiver gravado; no mínimo, a conclusão de `lastDimensionCompletion`. Nada é deduzido de `releaseOrder`. Conclusões anteriores à última só são recuperáveis quando constam de `lastDimensionCompletion` em respostas de recibos preservados do mesmo grupo. Combinar esses registros com o resumo do save, sem repetir a mesma conclusão (dimensão e data). O histórico legado pode ter lacunas.
+- `name` é a cópia do nome no momento (da conclusão, nas concluídas).
+
+#### Cenários de validação
+
+Contra a `fixture` da FEAT-19 (`F` = `fixture.shard`, requisito 3; zona "Mina Velha"; sem chefe; `fixture-next` com a "Segunda Dimensão"). `G` = grupo solo em sessão; `M` = o membro.
+
+| Cenário | Dado / Quando | Então |
+|---|---|---|
+| Início | `G` recém-criado; `GET /parties/G` | `objectives = { "completedDimensions": [], "current": { "dimensionCardId": "fixture.test-dimension", "name": "Dimensão de Teste", "steps": [{ "type": "gatherItems", "status": "current", "items": [{ "cardId": F, "required": 3 }], "members": [{ "memberId": M, "items": [{ "cardId": F, "quantity": 0, "missing": 3 }] }] }] } }` |
+| Parcial | Doação de 1 `F` a `M` | 1 passo, `current`, `quantity: 1`, `missing: 2` |
+| Requisito cumprido | Doação de mais 2 `F` | `steps[0].status: "completed"`, `missing: 0`; `steps[1] = { "type": "completeDimension", "status": "current", "zoneTitle": "Mina Velha", "finalBoss": null }` |
+| Itens divididos | Dois membros, um com 2 `F` e o outro com 1 | Só `gatherItems`, `current`, com `missing` 1 e 2 |
+| Com chefe | Dimensão editada com `finalBoss`; requisito cumprido | `steps[1].finalBoss = { "title": <título>, "noEscape": <valor> }`; antes do requisito cumprido, o chefe não aparece em `objectives` |
+| Concluir com próxima | `fixture-next` publicada; `completeDimension` | `completedDimensions = [{ "dimensionCardId": "fixture.test-dimension", "name": "Dimensão de Teste", "completedAt": <igual ao de lastDimensionCompletion> }]`; `current` = a "Segunda Dimensão" |
+| Concluir e congelar | `fixture-next` não publicada; `completeDimension` | `completedDimensions` com a concluída; `current: null`. Após publicar e abrir a sessão, `current` = a sucessora e o histórico igual |
+| Sem conclusão | Dimensão com `completion: null` | `current.steps: []` |
+| Grupo inexistente | `GET /parties/nope` | `404 PARTY_NOT_FOUND`, como hoje |
+
 ## 4. Códigos de erro
 
 | Código | Quando acontece | FEAT |
@@ -5835,3 +5907,5 @@ interface ActivatableEffect {
 | 1.130 | 2026-12-22 | BE | Aditivo FEAT-11 "Efeitos ativáveis das cartas da mão" `acordado`. Esclarecimentos (decisão do autor): só efeitos sem gatilho e com custo; a cópia ativada vai à pilha de descarte de atributos e não serve de pagamento de mão; cenários de destino e de pagamento com a própria carta. |
 | 1.131 | 2026-12-22 | BE | Aditivo FEAT-11 "Efeitos ativáveis das cartas da mão" `implementado (BE)` (T-217, REQ-276): `source: "hand"` em `activatableEffects` e ativação da mão com a cópia indo à pilha de descarte; sem mudança de formato além do acordado. `GET /health` informa 1.131. |
 | 1.132 | 2026-12-22 | FE | Aditivo FEAT-11 "Efeitos ativáveis das cartas da mão" `validado` (T-315, REQ-297): os 7 cenários do backend (T-217) rodaram contra `http://localhost:3333` e passaram (só mão; mão e inventário na ordem; duas cópias; custo de mão com uma e com duas cópias; carta Básica; gatilho → `notActivatable`). O validador do frontend aceitou os 7 estados reais, incluindo `handPayment.choices`. Sem mudança de formato. |
+| 1.133 | 2026-12-22 | FE | Aditivo FEAT-19 "Objetivos da coleção" `proposto (FE)` (SPEC-FRONTEND REQ-301, D-166, T-321): `Party.objectives` com as dimensões concluídas e os passos da atual (`gatherItems`, `completeDimension`), situação e contagem por membro prontas; passos futuros omitidos; 9 cenários. |
+| 1.134 | 2026-12-22 | BE | Aditivo FEAT-19 "Objetivos da coleção" `acordado`. Recuperação parcial de conclusões antigas por recibos e resumo do save. |
