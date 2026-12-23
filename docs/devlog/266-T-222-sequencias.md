@@ -45,3 +45,25 @@ Mantidos os limites de D-224. Em src/domain/campaign/enterprise/ai-turn, index.t
 Os novos testes em ai-turn/goal.test.ts e simulate-ai-campaigns/index.test.ts falharam antes dos ajustes por previsão de evento sem PA e consulta redundante ao catálogo. Repetidos os comandos de verificação acima. TypeScript e ESLint dos seis arquivos passaram. 908 testes verdes em 49 arquivos, medição opcional executada separadamente. REQ-277 manteve o determinismo e as métricas da T-218. Em processo, 45,304 s após o primeiro ajuste e 39,708 s com ambos. Aguardando repetição do roteiro HTTP pelo autor antes da T-223.
 
 Commit sugerido `perf/reduce repeated work in ai simulations (t-222)`.
+
+## 2026-12-22 — Conferência do catálogo da medição
+
+Horas a preencher. Segunda execução do autor na porta 3000, HTTP 200 em 71,566714 s, 100 execuções, teto 300 e configuração restaurada. O GET de /catalog/cards/fixture.test-dimension nessa porta mostrou a exigência de três fixture.shard na Mina Velha da FEAT-19. A dimensão de test/fixtures/content usada na T-125 (entrada 135) não tem objetivo de conclusão. As medições na porta 3000 não confirmam o desempenho no cenário de referência. A versão do contrato 1.135 não identifica o commit em execução.
+
+Ajustado test/measure-ai-283.sh para aceitar AI_283_PORT e rejeitar dimensão com objetivo antes de acessar o laboratório. Com curl simulado, o roteiro anterior acessava o laboratório nesse caso. Após a correção, interrompeu antes do acesso. Na porta simulada 3001, 68,2 s passou, 68,3 s falhou e ambas restauraram a configuração.
+
+Com PostgreSQL ativo, preservar a porta 3000 para a FEAT-19. O autor inicia a API da T-125 em outro Git Bash.
+
+```bash
+cd /d/Github/Misadventure_Backend_V3
+PORT=3001 CONTENT_DIR=test/fixtures/content LAB_ENABLED=true npm run start:dev
+```
+
+Após conferir a dimensão da porta 3001, repetir o roteiro em terminal separado. As duas APIs podem compartilhar a configuração do laboratório, então evitar uso simultâneo durante a medição.
+
+```bash
+cd /d/Github/Misadventure_Backend_V3
+AI_283_PORT=3001 bash test/measure-ai-283.sh
+```
+
+Commit sugerido `test/check simulation fixture before timing (t-222)`.
