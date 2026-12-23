@@ -36,6 +36,48 @@ describe('FEAT-20 — prioridades e vez do ajudante (T-89)', () => {
     await app?.close()
   })
 
+  it('REQ-286: valida a tolerância e preserva a fotografia após reset', async () => {
+    const api = request(app.getHttpServer())
+    const key = 'aiPriorityTolerancePercent'
+    const initial = (await api.get('/lab/config').expect(200)).body
+    expect(initial.values[key]).toBe(5)
+    expect(initial.defaults[key]).toBe(5)
+    expect(initial.limits[key]).toEqual({ min: 0, max: 50 })
+    const expected = structuredClone(initial)
+    for (const value of [0, 50]) {
+      expected.values[key] = value
+      await api
+        .patch('/lab/config')
+        .send({ [key]: value })
+        .expect(200, expected)
+      await api.get('/lab/config').expect(200, expected)
+    }
+    for (const value of [2.5, -1, 51]) {
+      const rejected = await api
+        .patch('/lab/config')
+        .send({ [key]: value })
+        .expect(400)
+      expect(rejected.body.error).toMatchObject({
+        code: 'LAB_CONFIG_INVALID',
+        details: {
+          fields: [
+            { field: key, reason: value === 2.5 ? 'notInteger' : 'outOfRange' },
+          ],
+        },
+      })
+      await api.get('/lab/config').expect(200, expected)
+    }
+    const { id } = await postParty(app, WARRIOR_BODY)
+    await api.post('/lab/config/reset').expect(200, initial)
+    await api.get('/lab/config').expect(200, initial)
+    const party = await app.get(PartiesRepository).findById(id)
+    if (!party) throw new Error('Save ausente')
+    expect(party.config[key]).toBe(50)
+    const row = DrizzlePartyMapper.toDrizzle(party)
+    Reflect.deleteProperty(row.state.config, key)
+    expect(DrizzlePartyMapper.toDomain(row).config[key]).toBe(0)
+  })
+
   async function executeAiTurn(party: Party) {
     const actions = app.get(TakePartyActionUseCase)
     const result = await actions.executeAiTurn(party)

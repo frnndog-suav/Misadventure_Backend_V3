@@ -60,6 +60,7 @@ import {
   COMBAT_NUMERIC_LIMITS,
   AI_PLAYER_PRIORITIES,
   GAME_CONFIG_DEFAULTS,
+  GAME_CONFIG_LIMITS,
   isAiPlayerPriorities,
   KNOCKOUT_NUMERIC_LIMITS,
   MARKET_LIMITS,
@@ -112,6 +113,7 @@ const isV6ConfigKey = (key: TGameConfigKey): key is TV6ConfigKey =>
   (V6_CONFIG_KEYS as readonly string[]).includes(key)
 
 const optionalNumericConfigLimits = {
+  aiPriorityTolerancePercent: GAME_CONFIG_LIMITS.aiPriorityTolerancePercent,
   ...COMBAT_NUMERIC_LIMITS,
   ...KNOCKOUT_NUMERIC_LIMITS,
   ...QUEST_LIMITS,
@@ -1446,6 +1448,7 @@ export class DrizzlePartyMapper {
 
     const config: TGameConfigValues = {
       ...GAME_CONFIG_DEFAULTS,
+      aiPriorityTolerancePercent: 0,
       ...savedConfig,
     }
 

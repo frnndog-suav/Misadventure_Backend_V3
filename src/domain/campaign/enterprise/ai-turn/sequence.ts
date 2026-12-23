@@ -7,11 +7,16 @@ const LIMIT = 200
 
 type Path = { first: Candidate; last: Candidate; score: Candidate }
 
-export function compareCandidates(order: readonly TAiPlayerPriority[]) {
+export function compareCandidates(
+  order: readonly TAiPlayerPriority[],
+  percent: number
+) {
+  // 1 - 0.95 excede 0.05 por arredondamento. Zero mantém a comparação exata.
+  const tolerance = percent === 0 ? 0 : percent / 100 + Number.EPSILON
   return function compare(a: Candidate, b: Candidate) {
     for (const key of order) {
       const diff = (b.scores?.[key] ?? 0) - (a.scores?.[key] ?? 0)
-      if (diff) return diff
+      if (Math.abs(diff) > tolerance) return diff
     }
     return (
       Number(!!b.alliedFocus) - Number(!!a.alliedFocus) ||
@@ -23,9 +28,10 @@ export function compareCandidates(order: readonly TAiPlayerPriority[]) {
 export function rankSequences(
   choices: Candidate[],
   order: readonly TAiPlayerPriority[],
-  expand: (last: Candidate, remaining: number) => Candidate[]
+  expand: (last: Candidate, remaining: number) => Candidate[],
+  percent = 0
 ) {
-  const compare = compareCandidates(order)
+  const compare = compareCandidates(order, percent)
   const best = new Map<Candidate, Candidate>()
   let evaluations = 0
   let beam: Path[] = []

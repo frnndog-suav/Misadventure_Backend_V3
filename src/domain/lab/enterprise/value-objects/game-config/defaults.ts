@@ -268,6 +268,7 @@ export interface TGameConfigValues extends Record<
 > {
   enemyAbilityPriorities: TEnemyAbilityPriorities
   aiPlayerPriorities: readonly TAiPlayerPriority[]
+  aiPriorityTolerancePercent: number
   escapeVigorPercent: number
   reserveDeck: readonly Readonly<TReserveDeckEntry>[]
   minPlayers: number // README 1.3
@@ -353,6 +354,7 @@ export const GAME_CONFIG_DEFAULTS: Readonly<TGameConfigValues> = Object.freeze({
     support: ['supportWoundedAlly', 'highestPower'],
     hunter: ['highestPower'],
   } as const,
+  aiPriorityTolerancePercent: 5,
   escapeVigorPercent: 20,
   reserveDeck: Object.freeze([
     Object.freeze({ type: 'gold' as const, amount: 1, weight: 1 }),
@@ -410,6 +412,7 @@ export const GAME_CONFIG_LIMITS: Readonly<
 > = Object.freeze({
   ...COMBAT_NUMERIC_LIMITS,
   enemyAbilityPriorities: { minEntries: 1 },
+  aiPriorityTolerancePercent: { min: 0, max: 50 },
   escapeVigorPercent: { min: 0, max: 100 },
   reserveDeck: { minEntries: 1, minWeight: 1 },
   minPlayers: { min: 1, max: 6 },

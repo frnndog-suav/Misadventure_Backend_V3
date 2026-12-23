@@ -981,6 +981,7 @@ describe('DrizzlePartyMapper', () => {
     expect(restored.turn).toEqual(party.turn)
     expect(restored.config).toEqual({
       ...GAME_CONFIG_DEFAULTS,
+      aiPriorityTolerancePercent: 0,
       initialGold: 40,
       maxCopiesPerCard: 4,
       tcgFolderCapacity: 30,
@@ -1014,6 +1015,7 @@ describe('DrizzlePartyMapper', () => {
     expect(player.tcgFolder).toEqual(party.members[0].player.tcgFolder)
     expect(restored.config).toEqual({
       ...GAME_CONFIG_DEFAULTS,
+      aiPriorityTolerancePercent: 0,
       initialGold: 40,
       inventoryCapacity: 10,
       purseCapacity: 300,
@@ -1037,6 +1039,7 @@ describe('DrizzlePartyMapper', () => {
     expect(player.inventory).toEqual(party.members[0].player.inventory)
     expect(restored.config).toEqual({
       ...GAME_CONFIG_DEFAULTS,
+      aiPriorityTolerancePercent: 0,
       initialGold: 40,
       inventoryCapacity: 12,
       vaultCapacity: 30,

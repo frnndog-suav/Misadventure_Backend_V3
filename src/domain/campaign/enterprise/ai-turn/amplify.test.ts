@@ -1,4 +1,5 @@
 import { combatCandidates } from './combat'
+import { GAME_CONFIG_DEFAULTS } from '@/domain/lab/enterprise/value-objects/game-config/defaults'
 import { describe, expect, it, vi } from 'vitest'
 import { aiTradeProposal } from './trade'
 import { nextCombatTurn } from '../combat'
@@ -631,12 +632,13 @@ it('REQ-281 descansar considera apenas o topo comprável', () => {
     ...axe,
     abilities: [{ ...ability, cost: ability.amplify!.unitCost }],
   })
-  function first(deck: string[]) {
+  function first(deck: string[], aiPriorityTolerancePercent: number) {
     const ai = member('ai', 'aiHelper', 9, {
       deck,
       hand: Array(6).fill(luck.id),
     })
     const party = makeParty({
+      config: { ...GAME_CONFIG_DEFAULTS, aiPriorityTolerancePercent },
       members: [ai],
       turnOrder: [ai.id],
       hostMemberId: ai.id,
@@ -644,6 +646,7 @@ it('REQ-281 descansar considera apenas o topo comprável', () => {
     })
     return aiTurnIntents(party, catalog, null, [], true)[0].type
   }
-  expect(first([strength.id, luck.id])).toBe('recover')
-  expect(first([luck.id, strength.id])).toBe('startEvent')
+  expect(first([strength.id, luck.id], 0)).toBe('recover')
+  expect(first([luck.id, strength.id], 0)).toBe('startEvent')
+  expect(first([strength.id, luck.id], 5)).toBe('startEvent')
 })

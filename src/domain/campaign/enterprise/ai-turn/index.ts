@@ -52,7 +52,12 @@ export function aiTurnIntents(
   )
   if (!candidates.some((c) => c.projected && c.pointsLeft)) {
     return candidates
-      .sort(compareCandidates(party.config.aiPlayerPriorities))
+      .sort(
+        compareCandidates(
+          party.config.aiPlayerPriorities,
+          party.config.aiPriorityTolerancePercent
+        )
+      )
       .map((c) => c.action)
   }
   return rankSequences(
@@ -69,7 +74,8 @@ export function aiTurnIntents(
         projected,
         pointsLeft
       )
-    }
+    },
+    party.config.aiPriorityTolerancePercent
   ).ranked.map(({ action }) => action)
 }
 
