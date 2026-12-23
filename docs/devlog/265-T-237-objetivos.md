@@ -52,3 +52,9 @@ Na porta 3001, GET /health confirmou o contrato 1.135 e o catálogo confirmou o 
 - T-237 Chefe 3 de 3 — 5de5b4d7-db4e-4690-9e78-1d986bc102e6. Coleta cumprida, Mina Velha e Guardião da Mina Velha com noEscape true.
 
 Apenas esta entrada foi alterada. Manter PostgreSQL e API 3001 até o frontend conferir ocultação e “Sem fuga” após recarregar. Aditivo implementado (BE) até o retorno.
+
+## Fechamento da T-237 — validada
+
+2026-12-22 · horas a preencher. O frontend confirmou 9/9 cenários da T-321 contra a API real, incluindo o chefe oculto e revelado. Aditivo FEAT-19 validado sem mudança de formato. Copiei docs/CONTRATO.md v1.136 e docs/ROADMAP.md v1.101 e confirmei igualdade por SHA-256 com os originais do frontend.
+
+Atualizei src/infra/http/contract-version.ts e src/infra/http/controllers/health/index.controller.e2e-spec.ts (D-06). O E2E REQ-01 falhou com a versão anterior e passou após o ajuste (1/1). GET /health na porta 3001 confirmou status ok e versão 1.136. Sem pendências da T-237.
