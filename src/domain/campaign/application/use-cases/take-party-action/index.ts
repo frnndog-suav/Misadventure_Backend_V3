@@ -83,7 +83,9 @@ export class TakePartyActionUseCase {
     /** `false` na simulação (D-160): a conclusão não prepara a sucessora e congela em memória. */
     private readonly successorEnabled = true,
     /** `true` na simulação (D-165): o chamador já entregou as candidatas ao agregado, uma vez por execução. */
-    private readonly marketCandidatesProvided = false
+    private readonly marketCandidatesProvided = false,
+    /** Coleção imutável durante um pedido de simulação (D-165). */
+    private readonly simulationCards?: ReadonlyMap<string, TCard>
   ) {}
 
   execute({
@@ -1109,10 +1111,17 @@ export class TakePartyActionUseCase {
     const player = party.members.find(({ id }) =>
       id.equals(party.turn.memberId)
     )?.player
-    const [foundZone, foundDimension] = await Promise.all([
-      player ? this.cardCatalog.findCard(player.zoneId) : null,
-      this.cardCatalog.findCard(party.dimension.dimensionCardId),
-    ])
+    const known = this.simulationCards
+    const dimensionId = party.dimension.dimensionCardId
+    const cachedZone = player && known?.get(player.zoneId)
+    const cachedDimension = known?.get(dimensionId)
+    const [foundZone, foundDimension] =
+      cachedZone && cachedDimension
+        ? [cachedZone, cachedDimension]
+        : await Promise.all([
+            player ? this.cardCatalog.findCard(player.zoneId) : null,
+            this.cardCatalog.findCard(dimensionId),
+          ])
     const zone = foundZone?.type === 'zone' ? foundZone : null
     const dimension =
       foundDimension?.type === 'dimension' ? foundDimension : null
@@ -1199,10 +1208,18 @@ export class TakePartyActionUseCase {
     for (const receipt of party.eventEncounter?.payments ?? [])
       for (const { cardId } of receipt.handCards ?? []) ids.add(cardId)
     const cards = new Map<string, TCard>()
-    for (const card of await Promise.all(
-      [...ids].map((id) => this.cardCatalog.findCard(id))
-    )) {
-      if (card) cards.set(card.id, card)
+    if (known) {
+      // Mantém a ordem do conjunto mesmo com referências de outras coleções.
+      for (const id of ids) {
+        const card = known.get(id) ?? (await this.cardCatalog.findCard(id))
+        if (card) cards.set(card.id, card)
+      }
+    } else {
+      for (const card of await Promise.all(
+        [...ids].map((id) => this.cardCatalog.findCard(id))
+      )) {
+        if (card) cards.set(card.id, card)
+      }
     }
     if (revealingCombat) {
       const grants = new Set<string>()

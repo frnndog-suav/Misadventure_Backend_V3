@@ -35,3 +35,13 @@ bash test/measure-ai-283.sh
 Esperado HTTP 200, 6 IAs, semente 42, 100 execuções, teto 300, até 68,2 s. Registrar o retorno antes de fechar T-222. Próxima tarefa T-223, REQ-284.
 
 Commit sugerido `feat/plan short ai action sequences (t-222)`.
+
+## 2026-12-22 — Ajuste após medição HTTP
+
+Horas a preencher. O autor mediu HTTP 200 em 71,719084 s, 100 execuções, teto 300. A configuração inicial 6/20/200 foi restaurada. O tempo excedeu o limite de REQ-283 em 3,519084 s.
+
+Mantidos os limites de D-224. Em src/domain/campaign/enterprise/ai-turn, index.ts adia o cálculo de valores até a primeira consulta e encerra a escolha sem PA após verificar pendências e consumíveis. build.ts evita montar opções sem cartas nas pastas. Em src/domain/campaign/application/use-cases, simulate-ai-campaigns/index.ts indexa a coleção por pedido e take-party-action/index.ts reutiliza as cartas na simulação, consultando o catálogo para referências externas na ordem original.
+
+Os novos testes em ai-turn/goal.test.ts e simulate-ai-campaigns/index.test.ts falharam antes dos ajustes por previsão de evento sem PA e consulta redundante ao catálogo. Repetidos os comandos de verificação acima. TypeScript e ESLint dos seis arquivos passaram. 908 testes verdes em 49 arquivos, medição opcional executada separadamente. REQ-277 manteve o determinismo e as métricas da T-218. Em processo, 45,304 s após o primeiro ajuste e 39,708 s com ambos. Aguardando repetição do roteiro HTTP pelo autor antes da T-223.
+
+Commit sugerido `perf/reduce repeated work in ai simulations (t-222)`.

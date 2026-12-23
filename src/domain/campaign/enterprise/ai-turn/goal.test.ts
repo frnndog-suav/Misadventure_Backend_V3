@@ -1,7 +1,7 @@
 import { PartyMember } from '../entities/party-member'
 import type { TCard } from '@/domain/catalog/enterprise/value-objects/card'
 import { UniqueEntityID } from '@/core/entities/unique-entity-id'
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
 import {
   makeParty,
   makePlayerState,
@@ -97,6 +97,19 @@ const cards = new Map<string, TCard>([
   [target.id, target],
   [fight.id, fight],
 ])
+it('REQ-283 skips event and quest forecasts with no points or free choices', () => {
+  const party = makeParty({
+    status: 'inSession',
+    turn: { ...makeParty().turn, actionPoints: 0 },
+  })
+  const preview = vi.spyOn(party, 'previewEvent')
+  const quests = vi.spyOn(party, 'questState')
+  expect(aiTurnIntents(party, cards, null, [], true)).toEqual([
+    { type: 'endTurn' },
+  ])
+  expect(preview).not.toHaveBeenCalled()
+  expect(quests).not.toHaveBeenCalled()
+})
 function decide(health: number, boss: boolean, required = 0, vigor = 5) {
   const actor = PartyMember.create(
     {

@@ -81,7 +81,9 @@ function turnCandidates(
   projected?: TPlayerState,
   points = party.turn.actionPoints
 ): Candidate[] {
-  let actor = party.members.find(({ id }) => id.equals(party.turn.memberId))
+  const members = party.members
+  const { memberId } = party.turn
+  let actor = members.find(({ id }) => id.equals(memberId))
   if (!actor) return []
   const original = (party.combatActor || actor).player
   if (projected)
@@ -93,7 +95,7 @@ function turnCandidates(
       },
       actor.id
     )
-  const player = projected ?? (party.combatActor || actor).player
+  const player = projected ?? original
   const trigger = party.triggeredEffectChoice
   const effect = trigger?.effects[0]
   if (trigger && effect) {
@@ -110,10 +112,16 @@ function turnCandidates(
   }
 
   const combat = party.describeCombat(cards)
-  const others = party.members
-    .map((m) => m.player)
-    .filter((p) => p !== original)
-  const value = cardValues(player, cards, others)
+  // Muitas decisões não comparam cartas. Calcule a demanda só na primeira consulta.
+  let values: ReturnType<typeof cardValues> | undefined
+  function value(id: string) {
+    values ??= cardValues(
+      player,
+      cards,
+      members.map((m) => m.player).filter((p) => p !== original)
+    )
+    return values(id)
+  }
   if (combat) return combatCandidates(party, cards, combat, player, value)
 
   const reward = party.pendingRewards[0]
@@ -151,6 +159,8 @@ function turnCandidates(
   }
 
   const candidates: Candidate[] = consumables(party, player, cards, value)
+  if (points === 0 && !candidates.length)
+    return [{ action: { type: 'endTurn' } }]
   const currentZone = cards.get(player.zoneId)
   const zone = currentZone?.type === 'zone' ? currentZone : null
   const completion = dimension?.completion

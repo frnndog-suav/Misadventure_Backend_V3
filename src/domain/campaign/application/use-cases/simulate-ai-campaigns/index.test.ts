@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { CardNotFoundError } from '@/domain/catalog/application/use-cases/_errors/card-not-found-error'
 import type { TDimensionCard } from '@/domain/catalog/enterprise/value-objects/card'
@@ -99,6 +99,16 @@ describe('SimulateAiCampaignsUseCase', () => {
       catalog,
       fixedClock()
     )
+  })
+
+  it('REQ-283: reutiliza as cartas da coleção carregada na simulação', async () => {
+    withQuickCompletion()
+    const find = vi.spyOn(catalog, 'findCard')
+    const result = await sut.execute(
+      request({ settings: { ...SETTINGS, maxRounds: 3 } })
+    )
+    expect(result.isRight()).toBe(true)
+    expect(find).not.toHaveBeenCalledWith(SHARD_EVENT.id)
   })
 
   it('REQ-197: roda as execuções em ordem, com seed + i, até o teto quando a dimensão não conclui', async () => {

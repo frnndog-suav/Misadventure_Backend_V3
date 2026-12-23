@@ -14,8 +14,10 @@ export function aiBuildOptions(
   cards: ReadonlyMap<string, TCard>,
   classes: readonly TClassDefinition[],
   config: TGameConfigValues,
-  value = cardValues(player, cards, [])
+  value?: (id: string) => number
 ): Extract<TPartyAction, { type: 'adjustDeck' }>[] {
+  if (!player.tcgFolder.length && !player.mount?.tcgFolder.length) return []
+  const score = value ?? cardValues(player, cards, [])
   const available = new Map<string, number>()
   for (const { cardId, copies } of [
     ...player.tcgFolder,
@@ -82,7 +84,7 @@ export function aiBuildOptions(
       }
       if (missing <= 0) continue
       for (const [id, copies] of [...available].sort(
-        ([a], [b]) => value(b) - value(a)
+        ([a], [b]) => score(b) - score(a)
       )) {
         const card = cards.get(id)
         if (card?.type !== 'attribute' || !card.attributes.includes(attribute))

@@ -179,6 +179,7 @@ export class SimulateAiCampaignsUseCase {
 
     const { config } = (await this.getGameConfig.execute()).value
     const cards = await cardCatalog.listCards(dimension.collectionId)
+    const simulationCards = new Map(cards.map((card) => [card.id, card]))
     const zones = cards.filter(
       (card): card is TZoneCard => card.type === 'zone'
     )
@@ -222,7 +223,8 @@ export class SimulateAiCampaignsUseCase {
         true,
         true,
         false,
-        true
+        true,
+        simulationCards
       )
       let completed = false
       let rounds = settings.maxRounds
