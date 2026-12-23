@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.113 · **Data:** 2026-12-23
+> **Versão da spec:** 1.114 · **Data:** 2026-12-23
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -704,7 +704,7 @@ README B.30 (a) aprovado e CONTRATO v1.138 (`LabConfig`) acordado na T-225. Deci
 
 ### FEAT-46 — Critérios extras dos inimigos
 
-README B.30 (b) aprovado pelo autor em 2026-12-23 (T-228). A tabela de README 19.6 continua sendo o **padrão**. CONTRATO v1.143, seção FEAT-46 `implementado (BE)` (acordada na v1.142). Decisões: D-226.
+README B.30 (b) aprovado pelo autor em 2026-12-23 (T-228). A tabela de README 19.6 continua sendo o **padrão**. CONTRATO v1.144, seção FEAT-46 `validado` (acordada na v1.142). Decisões: D-226.
 
 - **REQ-287 — Alvo por lista de critérios.** Dado um inimigo escolhendo o alvo do ataque e das habilidades de dano entre os jogadores de pé, quando decidir, então aplicar a lista de critérios do perfil em ordem, cada um filtrando os melhores, e no fim a ordem dos jogadores (README 11.2). Critérios: `lowestDefense`, `lowestHealth`, `lastAttacker` (sem efeito se ninguém o atacou), `highestThreat` (o maior dano médio de um ataque básico contra o inimigo que escolhe, REQ-278), `knockoutChance` (vida atual ≤ dano médio de um ataque básico deste inimigo), `healer` (habilidade equipada de cura ou buff em aliado, sem recarga e sem efeito que a impeça; o custo não é conferido). Critério que ninguém atende é ignorado. O alvo é escolhido uma vez por turno, antes da habilidade; só há nova escolha se ele deixar de estar de pé. Padrões, iguais à tabela 19.6: Agressivo `[lowestDefense]`, Defensivo `[lastAttacker, lowestDefense]`, Suporte `[lowestDefense]`, Caçador `[lowestHealth]`. Com os padrões, todo combate dá o mesmo resultado de antes (teste de regressão), salvo a exceção de D-226 (f).
 - **REQ-288 — Configuração e carta.** Dado o laboratório ligado, quando `GET /lab/config`, então `enemyTargetPriorities` (lista por perfil, como `enemyAbilityPriorities`) aparece em `values` e `defaults`. Lista vazia, critério desconhecido ou repetido → `400 LAB_CONFIG_INVALID`. Dada uma carta com `combatRules.targetPriority`, então essa lista vale sobre a do perfil (Apêndice B, regra 1). O conteúdo e o Editor validam a lista com as mesmas recusas. Cada campanha fotografa a configuração; saves anteriores usam os padrões.
@@ -1366,7 +1366,7 @@ Sem pré-requisito de contrato. Todas as tarefas: unitários com conteúdo de te
 - [x] **T-228 — README B.30 (b) e contrato (REQ-287 a REQ-289, D-226).** Aprovar o texto, atualizar README 19.6 e o Apêndice B, propor pelo `/contrato FEAT-46` as chaves do laboratório, `combatRules.targetPriority`, critérios novos e mensagens. Sem código.
 - [x] **T-229 — Alvo e habilidade por critérios (REQ-287, REQ-289).** TDD: regressão com os padrões (resultado igual ao de hoje), cada critério novo, desempate pela ordem dos jogadores.
 - [x] **T-230 — Configuração, conteúdo e Editor (REQ-288).** Chave no laboratório, schema da carta (D-226 g), Editor e import. A carta com `targetPriority` é criada nos próprios testes, porque o frontend mantém cópia da fixture. TDD: unitários das recusas; e2e do laboratório e do Editor.
-- [ ] **T-231 — Entrega da FEAT-46.** `/contrato` marca `implementado (BE)` com preparador e `curl` dos cenários; `validado` com o retorno do frontend.
+- [x] **T-231 — Entrega da FEAT-46.** `/contrato` marca `implementado (BE)` com preparador e `curl` dos cenários; `validado` com o retorno do frontend.
 
 ### FEAT-47 — Chefes com fases e ataque anunciado
 
@@ -1601,3 +1601,4 @@ Sem pré-requisito de contrato. Todas as tarefas: unitários com conteúdo de te
 | 1.111 | 2026-12-23 | Lista de tarefas alinhada ao devlog: T-214, T-215, T-218 a T-224 e T-226 marcadas `[x]` (devlogs 253, 254, 261 a 264, 266 a 268 e 270). Sem mudança de comportamento. |
 | 1.112 | 2026-12-23 | README B.30 (b) aprovado e FEAT-46 `proposto (BE)` no CONTRATO v1.141 (T-228, aguarda o frontend). REQ-287 e REQ-289 precisados; D-226 com as decisões do autor sobre `knockoutChance`, `highestThreat` e `healer`. |
 | 1.113 | 2026-12-23 | FEAT-46 acordada (CONTRATO v1.142) e implementada: T-228 a T-230 concluídas. REQ-287 precisado (alvo fixo no turno) e D-226 (f) a (h) com as decisões da implementação. T-231 aguarda a validação do frontend. |
+| 1.114 | 2026-12-23 | FEAT-46 `validado` pelo frontend (CONTRATO v1.144) e T-231 concluída. Sem mudança de comportamento. |

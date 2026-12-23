@@ -1,6 +1,6 @@
 # T-229 a T-231 — Critérios dos inimigos implementados (FEAT-46)
 
-2026-12-23 · Aguardando revisão · SPEC-BACKEND v1.113 · CONTRATO v1.143 · Horas 0.25 (auto, 11:16–11:37)
+2026-12-23 · Concluída · SPEC-BACKEND v1.114 · CONTRATO v1.144 · Horas 0.75 (auto, 11:16–12:13)
 
 ## Objetivo e decisões
 
@@ -39,3 +39,13 @@ CONTENT_DIR=test/fixtures/content npm run test:e2e -- enemy-criteria health
 Levar CONTRATO v1.143 e ROADMAP v1.108 ao frontend. Não gravar `targetPriority`, `area` ou `finisher` em conteúdo real até o frontend estar alinhado. A T-231 fecha com o `validado`.
 
 Commit sugerido `feat/add enemy targeting and ability criteria (t-229 to t-231)`
+
+## Retorno do frontend em 2026-12-23
+
+Na T-327, os oito cenários passaram contra a API real, sem MSW. O cenário 4 foi por HTTP, porque a tela não envia outros perfis. Essa validação substitui o preparador e os `curl` previstos na T-231, que não foram feitos aqui. A escolha do alvo e da habilidade em combate continua coberta só pelos testes do backend.
+
+FEAT-46 validada e T-231 concluída na SPEC-BACKEND v1.114 e no índice do devlog. CONTRATO v1.144 e ROADMAP v1.110 copiados integralmente do frontend, com SHA-256 idêntico em cada par. Sem mudança de formato ou código e sem nova execução de testes. `CONTRACT_VERSION` continua 1.143, porque só a situação da seção mudou.
+
+O frontend já preserva `targetPriority`, `area` e `finisher`. A restrição de não gravá-los em conteúdo real acabou.
+
+Commit sugerido `docs/close feat-46 after integrated validation (t-231)`

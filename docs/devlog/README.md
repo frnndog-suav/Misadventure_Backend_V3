@@ -303,4 +303,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 272 | FIX | [Ajudante de IA descansa com vida baixa](272-FIX-descanso-vida-baixa.md) | concluída |
 | 273 | docs | [Spec, roadmap e índice alinhados ao que já foi entregue](273-docs-situacao-alinhada.md) | concluída |
 | 274 | T-228 | [Critérios extras dos inimigos e proposta da FEAT-46](274-T-228-criterios-inimigos.md) | concluída |
-| 275 | T-229 a T-231 | [Critérios dos inimigos implementados (FEAT-46)](275-T-229-T-231-criterios-inimigos.md) | aguardando revisão |
+| 275 | T-229 a T-231 | [Critérios dos inimigos implementados (FEAT-46)](275-T-229-T-231-criterios-inimigos.md) | concluída |
