@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.110 · **Data:** 2026-12-23
+> **Versão da spec:** 1.111 · **Data:** 2026-12-23
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -1340,25 +1340,25 @@ Pré-requisito cumprido: aditivo `acordado` no CONTRATO v1.126 (conteúdo em `do
 
 Sem pré-requisito de contrato: a FEAT-35 e a FEAT-39 cobrem o formato.
 
-- [ ] **T-214 — Galeria padrão de avatares (REQ-273, REQ-274, D-218).** TDD: teste de integridade do conteúdo real (os 12 `id`/`name` na ordem; cada `assetId` existe em `assets.json` e no disco, com o hash do arquivo; miniatura presente; nenhum `test-*`) e e2e Supertest de `GET /catalog/avatars` com `CONTENT_DIR=content` (os 12 primeiros, com `imageUrl` e `thumbnailUrl`). Copiar os originais de `D:\Github\Misadventure_Frontend_V3\assets-src\avatars\`, gerar as miniaturas, preencher `assets.json` e `avatars.json`. Sem migração do Drizzle. **Verificação:** `validate:content` limpo; testes afetados verdes; `curl http://localhost:3333/catalog/avatars` com o backend do autor. Ao final: aviso ao frontend para a T-305.
-- [ ] **T-215 — Limpar uploads de teste da galeria (REQ-274, D-218 d).** **Bloqueada** até o autor trazer a consulta de `player_uploads`. Classificar cada registro (teste comprovado, legítimo ou incerto); remover só os de teste sem referência em save; os incertos ficam. Se nada for comprovadamente de teste, vira só registro no devlog.
+- [x] **T-214 — Galeria padrão de avatares (REQ-273, REQ-274, D-218).** TDD: teste de integridade do conteúdo real (os 12 `id`/`name` na ordem; cada `assetId` existe em `assets.json` e no disco, com o hash do arquivo; miniatura presente; nenhum `test-*`) e e2e Supertest de `GET /catalog/avatars` com `CONTENT_DIR=content` (os 12 primeiros, com `imageUrl` e `thumbnailUrl`). Copiar os originais de `D:\Github\Misadventure_Frontend_V3\assets-src\avatars\`, gerar as miniaturas, preencher `assets.json` e `avatars.json`. Sem migração do Drizzle. **Verificação:** `validate:content` limpo; testes afetados verdes; `curl http://localhost:3333/catalog/avatars` com o backend do autor. Ao final: aviso ao frontend para a T-305.
+- [x] **T-215 — Limpar uploads de teste da galeria (REQ-274, D-218 d).** **Concluída em 2026-12-21** (devlog 254): cinco registros conferidos, nenhum removido, e um arquivo ausente restaurado. Critério: classificar cada registro (teste comprovado, legítimo ou incerto); remover só os de teste sem referência em save; os incertos ficam. Se nada for comprovadamente de teste, vira só registro no devlog.
 
 ### FEAT-44 — IA de jogador mais forte
 
 Sem pré-requisito de contrato. Todas as tarefas: unitários com conteúdo de teste, `fixedRng` e sementes fixas; ao final de cada uma, a comparação de REQ-277.
 
-- [ ] **T-218 — Linha de base da simulação (REQ-277).** Teste que congela os relatórios das duas configurações de REQ-277 com a IA atual. Sem código de produção. **Verificação:** teste verde e números registrados no devlog.
-- [ ] **T-219 — Estimativas de dano, ameaça e risco (REQ-278, REQ-279, D-221, D-222, D-223).** Extrair as fórmulas puras, criar a estimativa, o retrato reduzido e o risco de nocaute; `avoidKnockout` normalizado. TDD: estimativa igual à média dos desfechos sorteados num caso enumerável; RNG intacto; exemplos de REQ-279.
-- [ ] **T-220 — Repertório de combate e informação onisciente (REQ-280, REQ-281, D-224).** Todas as formas e efeitos, pagamentos montados pela mão, horizonte de buffs, reserva de Vigor; descansar, pagar, build e consumíveis com a ordem real do deck. TDD: um caso por forma, por efeito e por uso da informação; `hand: []` na projeção.
-- [ ] **T-221 — Meta do turno, rota e momento certo (REQ-282).** Meta recalculada, rota no mapa inteiro, regras de momento. TDD: cada meta, a mesma meta para o mesmo estado, rota maior que 4 zonas, cada regra de momento.
-- [ ] **T-222 — Sequências curtas e desempenho (REQ-283, D-224).** Busca com largura e teto, replanejamento a cada ação. TDD: sequência de 2 ações que vence a melhor ação isolada; teto respeitado. **Verificação:** o autor mede a simulação de REQ-283 com `curl` (Docker e backend com o autor).
-- [ ] **T-223 — Cooperação (REQ-284).** Cura e buff em aliado, foco no mesmo inimigo, negociação dirigida. TDD: um caso por comportamento; regressão dos testes da FEAT-23.
-- [ ] **T-224 — Aceite da FEAT-44 (REQ-277).** Comparar com a linha de base, registrar no devlog e, se o aceite falhar, ajustar as notas antes de fechar. Sem aviso ao frontend (contrato intacto); o autor confere jogando.
+- [x] **T-218 — Linha de base da simulação (REQ-277).** Teste que congela os relatórios das duas configurações de REQ-277 com a IA atual. Sem código de produção. **Verificação:** teste verde e números registrados no devlog.
+- [x] **T-219 — Estimativas de dano, ameaça e risco (REQ-278, REQ-279, D-221, D-222, D-223).** Extrair as fórmulas puras, criar a estimativa, o retrato reduzido e o risco de nocaute; `avoidKnockout` normalizado. TDD: estimativa igual à média dos desfechos sorteados num caso enumerável; RNG intacto; exemplos de REQ-279.
+- [x] **T-220 — Repertório de combate e informação onisciente (REQ-280, REQ-281, D-224).** Todas as formas e efeitos, pagamentos montados pela mão, horizonte de buffs, reserva de Vigor; descansar, pagar, build e consumíveis com a ordem real do deck. TDD: um caso por forma, por efeito e por uso da informação; `hand: []` na projeção.
+- [x] **T-221 — Meta do turno, rota e momento certo (REQ-282).** Meta recalculada, rota no mapa inteiro, regras de momento. TDD: cada meta, a mesma meta para o mesmo estado, rota maior que 4 zonas, cada regra de momento.
+- [x] **T-222 — Sequências curtas e desempenho (REQ-283, D-224).** Busca com largura e teto, replanejamento a cada ação. TDD: sequência de 2 ações que vence a melhor ação isolada; teto respeitado. **Verificação:** o autor mede a simulação de REQ-283 com `curl` (Docker e backend com o autor).
+- [x] **T-223 — Cooperação (REQ-284).** Cura e buff em aliado, foco no mesmo inimigo, negociação dirigida. TDD: um caso por comportamento; regressão dos testes da FEAT-23.
+- [x] **T-224 — Aceite da FEAT-44 (REQ-277).** Comparar com a linha de base, registrar no devlog e, se o aceite falhar, ajustar as notas antes de fechar. Sem aviso ao frontend (contrato intacto); o autor confere jogando.
 
 ### FEAT-45 — Faixa de tolerância das prioridades da IA
 
 - [x] **T-225 — README B.30 (a) e contrato (REQ-285, REQ-286, D-225).** O autor aprova o texto de B.30 (a); atualizar o README (versão, histórico) e propor a chave pelo `/contrato FEAT-45`. Sem código. **Verificação:** seção `acordado` após o retorno do frontend.
-- [ ] **T-226 — Tolerância na decisão e no laboratório (REQ-285, REQ-286).** Comparação com tolerância, chave na configuração, fotografia na campanha, leitura legada `0`. TDD: exemplo de REQ-285, `t = 0` igual à FEAT-44, e2e de GET/PATCH/reset e recusas. Sem migração (a configuração guarda só valores; o snapshot segue REQ-181).
+- [x] **T-226 — Tolerância na decisão e no laboratório (REQ-285, REQ-286).** Comparação com tolerância, chave na configuração, fotografia na campanha, leitura legada `0`. TDD: exemplo de REQ-285, `t = 0` igual à FEAT-44, e2e de GET/PATCH/reset e recusas. Sem migração (a configuração guarda só valores; o snapshot segue REQ-181).
 - [x] **T-227 — Entrega da FEAT-45.** `/contrato` marca `implementado (BE)`; comparação da simulação com `t` 0 e padrão; `validado` com o retorno do frontend.
 
 ### FEAT-46 — Critérios extras dos inimigos
@@ -1598,3 +1598,4 @@ Sem pré-requisito de contrato. Todas as tarefas: unitários com conteúdo de te
 | 1.108 | 2026-12-22 | T-224, aditivo aprovado ao REQ-277. Preserva a comparação original e exige melhora em cenário com conclusão possível. |
 | 1.109 | 2026-12-23 | T-225 concluída. README B.30 (a) aprovado e FEAT-45 acordada no CONTRATO v1.138, sem ajustes aos critérios. |
 | 1.110 | 2026-12-23 | REQ-282 ajustado (aprovado pelo autor): a meta `recover` também vale com vida abaixo da metade. Corrige a regressão da T-221 em REQ-182 (devlog 272). Sem mudança de contrato, save ou regra do jogo. |
+| 1.111 | 2026-12-23 | Lista de tarefas alinhada ao devlog: T-214, T-215, T-218 a T-224 e T-226 marcadas `[x]` (devlogs 253, 254, 261 a 264, 266 a 268 e 270). Sem mudança de comportamento. |

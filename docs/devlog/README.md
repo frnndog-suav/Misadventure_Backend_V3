@@ -96,24 +96,24 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 076 | T-61 | [Conteúdo, editor e laboratório do mercado](076-T-61-conteudo-editor-e-laboratorio-do-mercado.md) | concluída |
 | 077 | T-62 | [Estado dos mercados e save v9](077-T-62-estado-dos-mercados-e-save-v9.md) | concluída |
 | 078 | T-63 | [Ir ao Mercado: compras, venda e projeção](078-T-63-ir-ao-mercado.md) | concluída |
-| 079 | T-64 | [Serviços de expansão e capacidades efetivas](079-T-64-servicos-de-expansao.md) | aguardando revisão |
+| 079 | T-64 | [Serviços de expansão e capacidades efetivas](079-T-64-servicos-de-expansao.md) | concluída |
 | 080 | T-65 | [Abrir booster](080-T-65-abrir-booster.md) | concluída |
 | 081 | T-66 | [Campanhas da FEAT-16](081-T-66-campanhas-da-feat-16.md) | concluída |
 | 082 | FEAT-16 | [FEAT-16 validada](082-FEAT-16-validada.md) | concluída |
-| 083 | T-67 | [Conteúdo, editor e laboratório do ferreiro](083-T-67-conteudo-editor-e-laboratorio-do-ferreiro.md) | aguardando revisão |
+| 083 | T-67 | [Conteúdo, editor e laboratório do ferreiro](083-T-67-conteudo-editor-e-laboratorio-do-ferreiro.md) | concluída |
 | 084 | T-68 | [Estado do equipamento e save v10](084-T-68-estado-do-equipamento-e-save-v10.md) | concluída |
-| 085 | T-69 | [Ir ao Ferreiro: consertar, refinar e criar](085-T-69-ir-ao-ferreiro.md) | aguardando revisão |
-| 086 | T-70 | [Encantar](086-T-70-encantar.md) | aguardando revisão |
+| 085 | T-69 | [Ir ao Ferreiro: consertar, refinar e criar](085-T-69-ir-ao-ferreiro.md) | concluída |
+| 086 | T-70 | [Encantar](086-T-70-encantar.md) | concluída |
 | 087 | T-71 | [Oficina do Artífice](087-T-71-oficina-do-artifice.md) | concluída |
 | 088 | T-72 | [Venda de equipamento modificado](088-T-72-venda-de-equipamento-modificado.md) | concluída |
 | 089 | T-73 | [Campanhas da FEAT-17](089-T-73-campanhas-da-feat-17.md) | concluída |
 | 090 | FEAT-17 | [FEAT-17 validada](090-FEAT-17-validada.md) | concluída |
-| 091 | T-74 | [Conteúdo da montaria](091-T-74-conteudo-da-montaria.md) | aguardando revisão |
+| 091 | T-74 | [Conteúdo da montaria](091-T-74-conteudo-da-montaria.md) | concluída |
 | 092 | T-75 | [Estado da montaria e save v11](092-T-75-estado-da-montaria.md) | concluída |
 | 093 | T-76 | [Estábulo](093-T-76-estabulo.md) | concluída |
 | 094 | T-77 | [Espaço da montaria e transferência](094-T-77-espaco-da-montaria.md) | concluída |
 | 095 | T-78 | [Movimentar com montaria](095-T-78-movimentar-com-montaria.md) | concluída |
-| 096 | T-79 | [Montaria como recompensa](096-T-79-montaria-como-recompensa.md) | aguardando revisão |
+| 096 | T-79 | [Montaria como recompensa](096-T-79-montaria-como-recompensa.md) | concluída |
 | 097 | T-80 | [Campanhas da FEAT-18](097-T-80-campanhas-da-feat-18.md) | concluída |
 | 098 | T-81 | [Conteúdo da conclusão e Pico no laboratório](098-T-81-conteudo-da-conclusao.md) | concluída |
 | 099 | T-82 | [Área de itens de conclusão](099-T-82-itens-de-conclusao.md) | concluída |
@@ -155,12 +155,12 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 135 | T-125 | [Medição da simulação de IA](135-T-125-medicao-da-simulacao.md) | concluída |
 | 136 | T-126 | [Desempenho da simulação de IA](136-T-126-desempenho-da-simulacao.md) | concluída |
 | 137 | T-127 | [Teto 300 de rodadas da simulação](137-T-127-teto-300-rodadas.md) | concluída |
-| 138 | FEAT-24 | [Fechamento da FEAT-24 (`validado`)](138-FEAT-24-validado.md) | aguardando revisão |
+| 138 | FEAT-24 | [Fechamento da FEAT-24 (`validado`)](138-FEAT-24-validado.md) | concluída |
 | 139 | — | [Pausa obrigatória do Momento 2](139-pausa-momento-2.md) | em pausa |
-| 140 | T-128 | [Composição dos modificadores no domínio](140-T-128-composicao-modificadores.md) | aguardando revisão |
-| 141 | T-129 | [Galeria de avatares](141-T-129-galeria-de-avatares.md) | aguardando revisão |
-| 142 | T-130 | [Avatar no grupo](142-T-130-avatar-no-grupo.md) | aguardando revisão |
-| 143 | T-131 | [`modifierBreakdown` no HTTP](143-T-131-modifier-breakdown-http.md) | aguardando revisão |
+| 140 | T-128 | [Composição dos modificadores no domínio](140-T-128-composicao-modificadores.md) | concluída |
+| 141 | T-129 | [Galeria de avatares](141-T-129-galeria-de-avatares.md) | concluída |
+| 142 | T-130 | [Avatar no grupo](142-T-130-avatar-no-grupo.md) | concluída |
+| 143 | T-131 | [`modifierBreakdown` no HTTP](143-T-131-modifier-breakdown-http.md) | concluída |
 | 144 | T-132 | [Validação integrada da FEAT-34](144-T-132-validacao-integrada.md) | aguardando frontend |
 | 145 | T-144 | [Contrato da FEAT-35](145-T-144-contrato-feat-35.md) | concluída |
 
@@ -205,7 +205,7 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 174 | T-192 (FE) | [forCombatCycles e untilOwnCombatTurnEnd em efeito de habilidade](174-T-192-duracoes-ciclos-e-fim-da-vez.md) | evidência de domínio |
 | 175 | T-192 (FE) | [untilAttackMade, untilAttackMissed e untilDamageTaken em efeito de habilidade](175-T-192-duracoes-por-ataque.md) | evidência de domínio; vitória não remove duas durações |
 | 176 | T-161 | [Fim do combate remove as durações por ataque e dano](176-T-161-fim-do-combate-remove-duracoes-por-ataque.md) | concluída |
-| 177 | etapa | [Correção das 17 falhas de teste preexistentes](177-falhas-preexistentes-mapper-e-vez.md) | aguardando revisão |
+| 177 | etapa | [Correção das 17 falhas de teste preexistentes](177-falhas-preexistentes-mapper-e-vez.md) | concluída |
 | 178 | T-192 (FE) | [untilCombatWon em efeito de habilidade](178-T-192-ate-vencer-um-combate.md) | evidência de domínio |
 | 179 | T-192 (FE) | [untilNextCombatEnd e forCombats em efeito de habilidade](179-T-192-duracoes-entre-combates.md) | evidência de domínio |
 | 180 | T-192 (FE) | [untilAbilityUsed e forAbilitiesUsed em efeito de habilidade](180-T-192-duracoes-por-habilidade.md) | evidência de domínio |
@@ -266,8 +266,8 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 235 | Coleção 123-123-123 | [Diagnóstico dos 96 combates](235-colecao-123-123-123.md) | etapa 06 aguardando aprovação |
 | 236 | Coleção 123-123-123 | [Ajustes dos combates](236-colecao-123-123-123.md) | etapa 06 aplicada, execução parcial e chefes pendentes |
 | 237 | Coleção 123-123-123 | [Texto de Amplificar](237-colecao-123-123-123.md) | concluída |
-| 238 | T-204 | [Lista global de habilidades (FEAT-43)](238-T-204-lista-global-habilidades.md) | aguardando revisão |
-| 239 | T-205 | [Cartas por referência e migração (FEAT-43)](239-T-205-cartas-por-referencia.md) | aguardando revisão |
+| 238 | T-204 | [Lista global de habilidades (FEAT-43)](238-T-204-lista-global-habilidades.md) | concluída |
+| 239 | T-205 | [Cartas por referência e migração (FEAT-43)](239-T-205-cartas-por-referencia.md) | concluída |
 | 240 | T-206 | [Uso, edição viva e remoção de habilidades (FEAT-43)](240-T-206-uso-e-edicao-viva.md) | REQ-262 |
 | 241 | T-207 | [Especializações nas restrições (FEAT-43)](241-T-207-especializacoes.md) | concluída |
 | 242 | T-208 | [Slot de habilidade no ferreiro (FEAT-43)](242-T-208-slot-de-habilidade.md) | concluída |
@@ -279,14 +279,14 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 248 | 123-123-123 | [Recuperação da arte de Água de Vau ao Contrário](248-colecao-123-123-123.md) | recuperação concluída |
 | 249 | 123-123-123 | [Redação "pegue" na recuperação do descarte](249-colecao-123-123-123.md) | concluída |
 | 250 | T-212 | [Saves paginados, filtrados e ordenados (FEAT-05)](250-T-212-saves-paginados.md) | concluída |
-| 251 | FEAT-05 | [Aditivo de saves paginados validado](251-FEAT-05-saves-paginados-validado.md) | aguardando revisão |
+| 251 | FEAT-05 | [Aditivo de saves paginados validado](251-FEAT-05-saves-paginados-validado.md) | concluída |
 | 252 | T-213 | [Pontos fortes e fracos da classe (FEAT-39)](252-T-213-pontos-fortes-fracos.md) | concluída |
 | 253 | T-214 | [Galeria padrão de avatares](253-T-214-galeria-padrao.md) | concluída |
 | 254 | T-215 | [Integridade dos uploads](254-T-215-integridade-uploads.md) | concluída |
-| 255 | T-216 | [Conteúdo padrão das classes (FEAT-39)](255-T-216-conteudo-padrao-classes.md) | aguardando revisão |
+| 255 | T-216 | [Conteúdo padrão das classes (FEAT-39)](255-T-216-conteudo-padrao-classes.md) | concluída |
 | 256 | T-217 | [Efeitos ativáveis das cartas da mão (FEAT-11)](256-T-217-efeitos-da-mao.md) | concluída |
 | 257 | FEAT-11 | [Aditivo da mão validado (T-315 do FE)](257-FEAT-11-mao-validado.md) | concluída |
-| 258 | FIX | [Preparador da FEAT-42 restaura o laboratório](258-FIX-preparador-feat-42-restaura-laboratorio.md) | aguardando revisão |
+| 258 | FIX | [Preparador da FEAT-42 restaura o laboratório](258-FIX-preparador-feat-42-restaura-laboratorio.md) | concluída |
 | 259 | FEAT-19 | [Acordo sobre objetivos da coleção](259-FEAT-19-objetivos.md) | concluída |
 | 260 | FEAT-44 | [Planejamento da melhoria da IA (FEAT-44 a 47)](260-FEAT-44-planejamento-ia.md) | concluída |
 | 261 | T-218 | [Linha de base da simulação de IA](261-T-218-linha-de-base-ia.md) | concluída |
@@ -300,4 +300,5 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 269 | T-225 | [Tolerância da IA e proposta da FEAT-45](269-T-225-tolerancia-ia.md) | concluída |
 | 270 | T-226 | [Tolerância na decisão e no laboratório](270-T-226-tolerancia-ia.md) | concluída |
 | 271 | T-227 | [Comparação de tolerâncias e entrega da FEAT-45](271-T-227-entrega-ia.md) | concluída |
-| 272 | FIX | [Ajudante de IA descansa com vida baixa](272-FIX-descanso-vida-baixa.md) | aguardando revisão |
+| 272 | FIX | [Ajudante de IA descansa com vida baixa](272-FIX-descanso-vida-baixa.md) | concluída |
+| 273 | docs | [Spec, roadmap e índice alinhados ao que já foi entregue](273-docs-situacao-alinhada.md) | aguardando revisão |
