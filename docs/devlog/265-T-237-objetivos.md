@@ -41,3 +41,14 @@ Disponibilizar a fixture na API para T-321 e validar os nove cenários do aditiv
 | Historico | f92d6ee5-a5df-41c2-9180-58a87922d8b7 | conclusão executada, frozen, current nulo e uma conclusão preservada no GET |
 
 Retorno FE pendente. Concluir Congelar antes de publicar fixture-next.next-dimension, depois retomar e testar Passagem. O perfil base não tem chefe. Manter PostgreSQL e backend disponíveis. Único arquivo alterado nesta verificação, esta entrada.
+
+## T-321 — cenário com chefe
+
+2026-12-22 · horas a preencher. O frontend confirmou 8/9 cenários sem divergências no perfil base. No save congelado, conferiu o histórico pela API e após a retomada. O painel residual da zona anterior é uma pendência visual do frontend fora da T-321.
+
+Na porta 3001, GET /health confirmou o contrato 1.135 e o catálogo confirmou o perfil chefe. Criei dois grupos pela API, abri as sessões e concedi fixture.shard pelo laboratório. Após novo POST de sessão, GET de cada grupo confirmou inSession e objectives idêntico ao anterior.
+
+- T-237 Chefe 2 de 3 — 9463c671-e4b9-4764-8c5a-45494e41788d. Falta 1, só gatherItems, sem chefe.
+- T-237 Chefe 3 de 3 — 5de5b4d7-db4e-4690-9e78-1d986bc102e6. Coleta cumprida, Mina Velha e Guardião da Mina Velha com noEscape true.
+
+Apenas esta entrada foi alterada. Manter PostgreSQL e API 3001 até o frontend conferir ocultação e “Sem fuga” após recarregar. Aditivo implementado (BE) até o retorno.
