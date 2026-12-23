@@ -1,6 +1,6 @@
 # 266 — T-222 — Sequências curtas e desempenho
 
-2026-12-22 · aguardando medição HTTP · SPEC-BACKEND v1.107 · CONTRATO v1.135 · horas a preencher
+2026-12-22 · concluída · SPEC-BACKEND v1.107 · CONTRATO v1.135 · horas a preencher
 
 ## Objetivo e decisões
 
@@ -67,3 +67,11 @@ AI_283_PORT=3001 bash test/measure-ai-283.sh
 ```
 
 Commit sugerido `test/check simulation fixture before timing (t-222)`.
+
+## 2026-12-22 — Fechamento da T-222
+
+Horas a preencher. Na porta 3001, GET /health confirmou o contrato 1.135. A dimensão fixture.test-dimension tinha completion nulo, efeitos e baralhos iguais aos da referência da T-125. O autor executou o roteiro acima com 6 IAs, semente 42, 100 execuções e teto de 300 rodadas. HTTP 200 em 33,550170 s, abaixo do limite de 68,2 s de REQ-283. GET /lab/config confirmou a restauração de maxPlayers, aiSimulationMaxRuns e aiSimulationMaxRounds para 6, 20 e 200.
+
+Fechamento registrado nesta entrada e em docs/devlog/README.md. Próxima tarefa T-223, cooperação (REQ-284). A melhora das métricas da FEAT-44 continua pendente de avaliação na T-224.
+
+Commit sugerido `docs/record ai simulation performance and close t-222`.

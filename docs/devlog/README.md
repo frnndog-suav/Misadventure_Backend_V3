@@ -294,4 +294,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 263 | T-220 | [Repertório de combate e informação onisciente](263-T-220-repertorio-de-combate.md) | concluída |
 | 264 | T-221 | [Meta do turno, rota e momento certo](264-T-221-meta-do-turno.md) | concluída |
 | 265 | T-237 | [Objetivos da coleção](265-T-237-objetivos.md) | concluída |
-| 266 | T-222 | [Sequências curtas e desempenho](266-T-222-sequencias.md) | aguardando medição HTTP |
+| 266 | T-222 | [Sequências curtas e desempenho](266-T-222-sequencias.md) | concluída |
