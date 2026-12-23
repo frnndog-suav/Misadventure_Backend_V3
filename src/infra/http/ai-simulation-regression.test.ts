@@ -1,3 +1,5 @@
+import { isDeepStrictEqual } from 'node:util'
+import { GameConfig } from '@/domain/lab/enterprise/value-objects/game-config'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -49,11 +51,19 @@ async function simulate(
   aiCount: number,
   runs: number,
   maxRounds?: number,
-  seed = 42
+  seed = 42,
+  tolerance?: number
 ) {
   const loaded = await loadContent(ROOT)
   if (!loaded.ok) throw new Error('Conteúdo de teste inválido.')
-  const config = new GetGameConfigUseCase(new InMemoryGameConfigRepository())
+  const repository = new InMemoryGameConfigRepository()
+  if (tolerance !== undefined) {
+    repository.item = GameConfig.create({
+      ...GameConfig.withDefaults().values,
+      aiPriorityTolerancePercent: tolerance,
+    })
+  }
+  const config = new GetGameConfigUseCase(repository)
   const { values } = (await config.execute()).value.config
   const sut = new SimulateAiCampaignsUseCase(
     config,
@@ -127,3 +137,31 @@ it('REQ-277: compara a IA com a linha de base da T-218 e verifica o determinismo
     )
   }
 }, 180_000)
+
+it.each([
+  { aiCount: 2, seed: 42 },
+  { aiCount: 6, seed: 7 },
+])(
+  'REQ-285: compara 0% e o padrão com $aiCount IAs, semente $seed',
+  async ({ aiCount, seed }) => {
+    expect(GameConfig.withDefaults().values.aiPriorityTolerancePercent).toBe(5)
+    const run = (tolerance?: number) =>
+      simulate(aiCount, 20, undefined, seed, tolerance)
+    const exact = await run(0)
+    const standard = await run()
+    expect(standard.request).toEqual(exact.request)
+    expect(standard.maxRounds).toBe(exact.maxRounds)
+    expect(await run(0)).toEqual(exact)
+    expect(await run(5)).toEqual(standard)
+    console.log({
+      aiCount,
+      seed,
+      exact: exact.summary,
+      standard: standard.summary,
+      changed: standard.runs.filter(
+        (result, i) => !isDeepStrictEqual(result, exact.runs[i])
+      ).length,
+    })
+  },
+  180_000
+)

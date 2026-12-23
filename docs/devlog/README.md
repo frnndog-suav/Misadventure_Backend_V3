@@ -299,3 +299,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 268 | T-224 | [Aceite da FEAT-44](268-T-224-aceite-ia.md) | concluída |
 | 269 | T-225 | [Tolerância da IA e proposta da FEAT-45](269-T-225-tolerancia-ia.md) | concluída |
 | 270 | T-226 | [Tolerância na decisão e no laboratório](270-T-226-tolerancia-ia.md) | concluída |
+| 271 | T-227 | [Comparação de tolerâncias e entrega da FEAT-45](271-T-227-entrega-ia.md) | aguardando validação integrada |

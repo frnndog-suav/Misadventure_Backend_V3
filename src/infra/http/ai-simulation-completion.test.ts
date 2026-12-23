@@ -1,3 +1,5 @@
+import { isDeepStrictEqual } from 'node:util'
+import { GameConfig } from '@/domain/lab/enterprise/value-objects/game-config'
 import { readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
 import { GetGameConfigUseCase } from '@/domain/lab/application/use-cases/get-game-config'
@@ -11,7 +13,7 @@ import { InMemoryCardCatalog } from '../../../test/fakes/in-memory-card-catalog'
 import { InMemoryGameConfigRepository } from '../../../test/repositories/in-memory-game-config-repository'
 import { SimulateAiCampaignsUseCase } from '@/domain/campaign/application/use-cases/simulate-ai-campaigns'
 
-async function simulate(aiCount: number, seed: number) {
+async function simulate(aiCount: number, seed: number, tolerance?: number) {
   const catalog = new InMemoryCardCatalog()
   const fixture = makeFixtureContent()
   const shard = makeItemCard({ id: 'fixture.shard', completionItem: true })
@@ -54,7 +56,14 @@ async function simulate(aiCount: number, seed: number) {
         }
   )
   catalog.cards = [...catalog.cards, shard, event]
-  const config = new GetGameConfigUseCase(new InMemoryGameConfigRepository())
+  const repository = new InMemoryGameConfigRepository()
+  if (tolerance !== undefined) {
+    repository.item = GameConfig.create({
+      ...GameConfig.withDefaults().values,
+      aiPriorityTolerancePercent: tolerance,
+    })
+  }
+  const config = new GetGameConfigUseCase(repository)
   const { values } = (await config.execute()).value.config
   const sut = new SimulateAiCampaignsUseCase(config, catalog, fixedClock())
   const result = await sut.execute({
@@ -103,6 +112,30 @@ it.each(cases)(
           before.meanRoundsToComplete !== null &&
           after.meanRoundsToComplete < before.meanRoundsToComplete)
     ).toBe(true)
+  },
+  180_000
+)
+
+it.each(cases)(
+  'REQ-285: compara 0% e o padrão com $aiCount IAs, semente $seed',
+  async ({ aiCount, seed }) => {
+    expect(GameConfig.withDefaults().values.aiPriorityTolerancePercent).toBe(5)
+    const run = (tolerance?: number) => simulate(aiCount, seed, tolerance)
+    const exact = await run(0)
+    const standard = await run()
+    expect(standard.request).toEqual(exact.request)
+    expect(standard.maxRounds).toBe(exact.maxRounds)
+    expect(await run(0)).toEqual(exact)
+    expect(await run(5)).toEqual(standard)
+    console.log({
+      aiCount,
+      seed,
+      exact: exact.summary,
+      standard: standard.summary,
+      changed: standard.runs.filter(
+        (result, i) => !isDeepStrictEqual(result, exact.runs[i])
+      ).length,
+    })
   },
   180_000
 )
