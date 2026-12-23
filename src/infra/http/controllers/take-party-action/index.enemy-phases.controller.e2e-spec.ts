@@ -40,7 +40,12 @@ describe('Fases e ataque anunciado (HTTP e save)', () => {
     })
     const db = ctx.app.get<Database>(DRIZZLE)
     const [row] = await db.select().from(parties).where(eq(parties.id, id))
-    const state = row.state as object
+    const state = row.state as {
+      members: { kind: string; player: { modifiers: { celerity: number } } }[]
+    }
+    // REQ-291: simula o sorteio de um ajudante mais lento que o humano.
+    const helper = state.members.find((member) => member.kind === 'aiHelper')
+    if (helper) helper.player.modifiers.celerity = 1
     seed(state, scenario)
     await db.update(parties).set({ state }).where(eq(parties.id, id))
     const post = async (path: string, body: object) =>

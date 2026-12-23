@@ -42,3 +42,23 @@ CONTENT_DIR=test/fixtures/content npm run test:e2e -- enemy-phases health drizzl
 Levar CONTRATO v1.147 e ROADMAP v1.112 ao frontend. Não gravar `phases` nem `telegraphed: true` em conteúdo real até o frontend estar alinhado. O autor roda o preparador e traz a saída com os ids; só então sai a mensagem de validação. A T-236 fecha com o `validado`.
 
 Commit sugerido `feat/add enemy phases and announced attacks (t-233 to t-236)`
+
+## Retomada da T-236 em 2026-12-23 · Horas a preencher
+
+Validação integrada do BE concluída, aguardando FE. Esta atualização substitui a pendência do preparador acima. D-227 e contrato v1.147 mantidos.
+
+- REQ-291, cenário 8. Duas execuções deram 21/22. Um ajudante lento podia agir depois da fuga do humano e também fugir antes de o chefe executar. Reprodução com celeridade 1 em `src/infra/http/controllers/take-party-action/index.enemy-phases.controller.e2e-spec.ts`. Em `test/prepare-feat-47.cjs`, a preparação fixa a ordem chefe (99), ajudante (50), humano (8). Sem alteração de regra ou conteúdo real.
+- Unitários 3002 passaram e 1 ignorado. Após o ajuste, 22/22 E2E em duas execuções. Typecheck, ESLint e Prettier dos arquivos de código e git diff --check passaram. A suíte E2E completa não foi repetida.
+- API local na porta 3347 com PostgreSQL e conteúdo temporário. GET /health retornou ok e 1.147. REQ-292, cenários 1–3, leitura e exportação com e sem fases, 12 recusas sem mudar a carta, anúncio verdadeiro, ausente com leitura falsa e recusa de both. REQ-290 e REQ-291, cenários 4–8 via HTTP, 70/69, fases 1 e 2 seguidas de cura, anúncio persistido no GET e vigor 10→7, silenced, turnSkipped e noTarget seguido de ataque no ajudante. Cenário 8 repetido após ajuste.
+
+Com a API temporária ativa, para repetir os E2E e criar novas campanhas de teste no banco local:
+
+```bash
+cd /d/Github/Misadventure_Backend_V3
+CONTENT_DIR=test/fixtures/content npm run test:e2e -- enemy-phases health drizzle-parties-repository
+FEAT47_API_URL=http://localhost:3347 node test/prepare-feat-47.cjs campaigns
+```
+
+Ponte FEAT-47, CONTRATO v1.147 e ROADMAP v1.112. Seis campanhas separadas para o FE, conferidas por GET. Usar os IDs do aviso, pois os nomes se repetem. Manter API e banco até o retorno dos oito cenários. Só então avaliar o fechamento da T-236.
+
+Commit sugerido `test/stabilize announced attack cancellation after escape (t-236)`

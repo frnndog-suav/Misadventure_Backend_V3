@@ -179,6 +179,9 @@ function seed(saved, scenario) {
   saved.turn.memberId = human.id
   for (const { kind, player } of saved.members) {
     delete player.expansions
+    // Cenário 8: chefe (99), ajudante, humano (8). Se o ajudante agir
+    // depois da fuga do humano, pode fugir antes da execução do anúncio.
+    if (scenario.helper && kind === 'aiHelper') player.modifiers.celerity = 50
     Object.assign(player, {
       zoneId: human.player.zoneId,
       // No grupo, o humano é o de menor vida: o Caçador o anuncia como alvo.
