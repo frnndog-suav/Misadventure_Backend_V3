@@ -1,6 +1,6 @@
 # Misadventures
 
-> **Revisão do documento:** 2026-12-19, B.29 (lista global de habilidades; slot de habilidade no encantamento; restrição de habilidade a equipamentos; especializações nas restrições de classe). Antes: 2026-12-17, B.28 (Amplificar: custo opcional por unidades nas habilidades de jogador; efeitos que olham a mão); 2026-12-17, B.27 (serviço Realinhar no ferreiro; refino de principal negativo; vulnerabilidade a elemento no jogador). Antes: 2026-12-16, B.26 (todo nocaute encerra os buffs temporários; coisa boa e coisa ruim opcionais no evento de combate); 2026-12-07, B.25 (renascer em outra zona conta como sair da zona); 2026-12-06, B.24 (durações «até receber dano» e «até errar um ataque» terminam com o combate); 2026-12-03, B.23. O Apêndice B registra a atualização das cartas de atributo, incluindo pré-pronto e decks guardados. A revisão de 2026-11-30 adia o executável Tauri (B.22), e a pausa obrigatória antes do multiplayer online (III.4) entrega a versão no navegador.
+> **Revisão do documento:** 2026-12-23, B.30 (a) (tolerância nas prioridades da IA de jogador). Antes: 2026-12-19, B.29 (lista global de habilidades; slot de habilidade no encantamento; restrição de habilidade a equipamentos; especializações nas restrições de classe). Antes: 2026-12-17, B.28 (Amplificar: custo opcional por unidades nas habilidades de jogador; efeitos que olham a mão); 2026-12-17, B.27 (serviço Realinhar no ferreiro; refino de principal negativo; vulnerabilidade a elemento no jogador). Antes: 2026-12-16, B.26 (todo nocaute encerra os buffs temporários; coisa boa e coisa ruim opcionais no evento de combate); 2026-12-07, B.25 (renascer em outra zona conta como sair da zona); 2026-12-06, B.24 (durações «até receber dano» e «até errar um ataque» terminam com o combate); 2026-12-03, B.23. O Apêndice B registra a atualização das cartas de atributo, incluindo pré-pronto e decks guardados. A revisão de 2026-11-30 adia o executável Tauri (B.22), e a pausa obrigatória antes do multiplayer online (III.4) entrega a versão no navegador.
 
 > *Working title.* Jogo de cartas colecionáveis (TCG) para web, com frontend e backend, que mistura **TCG**, **RPG**, **jogo de tabuleiro**, **grind** e **interatividade em tempo real**.
 
@@ -2491,6 +2491,7 @@ Todos os valores abaixo são **pontos de partida** e podem ser alterados no [Lab
 | Missões | Objetivos da provação / do mentor (eventos aleatórios resolvidos + combates vencidos) | 3 + 3 / 5 + 5 | [8.3](#missões-genéricas-provação-e-mentor) |
 | Inimigos | Critérios de alvo e de habilidade de cada Comportamento | tabela | [19.6](#196-ia-dos-inimigos) |
 | IA de jogador | Ordem de prioridades | nocaute → conclusão → missões → Pico → ouro | [II.7](#ii7-jogadores-controlados-por-ia) |
+| IA de jogador | Tolerância entre notas | 5% (inteiro de 0% a 50%) | [II.7](#ii7-jogadores-controlados-por-ia) |
 
 ### Pico por fonte
 
@@ -2590,6 +2591,7 @@ A lista completa de valores está no [Apêndice A](#apêndice-a--valores-ajustá
   3. **missões**;
   4. **Pico**;
   5. **ouro**.
+- **Tolerância (B.30 a)** — A IA compara as notas de cada prioridade na escala de 0 a 1. Uma diferença absoluta de até 0,05 com a tolerância padrão de 5% conta como empate. A IA passa à prioridade seguinte. Se todas empatarem, prevalece a ordem estável das opções.
 - **Exceção:** a escolha de **classes primárias e especializações** é sempre **sorteada** (uniforme entre as opções válidas), nunca otimizada ([28.1](#281-campanha), ajudantes de IA). Dada a classe sorteada, a IA monta a build seguindo as mesmas prioridades.
 - **Critério de aceite:** a IA é avaliada por **métricas no laboratório** ([II.6](#ii6-laboratório-de-testes)), como **taxa de nocaute** e **rodadas até concluir a dimensão**. As metas dessas métricas são definidas pelo autor no laboratório.
 - É diferente da IA dos inimigos ([19.6](#196-ia-dos-inimigos)), que segue o Comportamento impresso na carta.
@@ -3121,6 +3123,20 @@ A lista completa de valores está no [Apêndice A](#apêndice-a--valores-ajustá
 | AD2 | Slot de habilidade | Os slots de encantamento passam a ter três tipos: elemento, efeito e habilidade. Cada slot só recebe o seu tipo. Habilidade usa o custo e o teste de efeito (100 ouro, D20 ≥ 13). Habilidades impressas continuam sem limite; habilidades novas só entram pelos slots de habilidade. Substituição só entre encantamentos do mesmo tipo. | [25.3](#253-encantar), [5.1](#51-equipamentos) |
 | AD3 | Restrição de habilidade a equipamentos | Uma habilidade pode dizer em quais equipamentos pode ser impressa ou encantada: categoria, etiquetas, restrição de classe do equipamento e raridade (lista). "E" entre critérios, "ou" dentro de cada um; vazio não restringe. Vale para a carta impressa e para o encantamento. | [17.3](#173-restrições-de-classe), [25.3](#253-encantar) |
 | AD4 | Especializações nas restrições | Restrição de classe de equipamento e de habilidade aceitam classes e/ou especializações. Classe marcada vale para todo jogador da classe, com ou sem especialização; só a especialização vale para quem a tem. Equipar: basta ter. Usar habilidade restrita: precisa estar ativa. | [17.3](#173-restrições-de-classe), [5.1](#51-equipamentos) |
+
+### B.30 Trigésima revisão (23/12/2026)
+
+**(a) Faixa de tolerância nas prioridades da IA de jogador.**
+
+Ao comparar duas opções, a IA avalia cada prioridade na ordem definida para a campanha (§II.7). Cada prioridade recebe uma nota normalizada entre 0 e 1.
+
+Se a diferença absoluta entre as notas for menor ou igual à tolerância configurada, a IA considera as opções empatadas naquela prioridade e passa à seguinte. A primeira prioridade cuja diferença ultrapassar a tolerância determina a escolha, favorecendo a maior nota. Se todas empatarem, mantém-se o desempate pela ordem estável das opções.
+
+Por exemplo, com tolerância de 5%, duas opções com notas de 0,98 e 1,00 para evitar o nocaute são consideradas empatadas. Nesse caso, se a próxima prioridade for avançar o requisito de conclusão da dimensão, ela será avaliada para decidir entre as opções.
+
+A tolerância é ajustável no laboratório (§II.6), em percentuais inteiros de 0% a 50%, com padrão de **5%**. O valor é registrado na criação da campanha e permanece fixo durante sua execução. Campanhas anteriores à introdução dessa configuração utilizam 0%, preservando o comportamento anterior.
+
+A tolerância não interfere no sorteio uniforme de classes primárias e especializações.
 
 ### Melhorias para o futuro
 Essa sessão diz quais funcionalidades eu gostaria de ter no futuro. Elas não devem ser implementadas sem minha permissão. Você deve ignorar esta sessão na hora de implementar. Essa sessão é voltada apenas para o desenvolvedor.

@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.136 · **Data:** 2026-12-22
+> **Versão do contrato:** 1.137 · **Data:** 2026-12-23
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -5578,6 +5578,29 @@ Contra a `fixture` da FEAT-19 (`F` = `fixture.shard`, requisito 3; zona "Mina Ve
 | Sem conclusão | Dimensão com `completion: null` | `current.steps: []` |
 | Grupo inexistente | `GET /parties/nope` | `404 PARTY_NOT_FOUND`, como hoje |
 
+### FEAT-45 — Tolerância nas prioridades da IA de jogador — `proposto (BE)`
+
+README II.6, II.7, Apêndice A e B.30 (a). Extensão da FEAT-03. A chave obrigatória `aiPriorityTolerancePercent: number` em `GameConfigValues` representa um percentual inteiro. Em `LabConfigPatch` a chave é opcional. As rotas e os erros seguem a FEAT-03.
+
+Com o laboratório ligado, as três rotas retornam `200 LabConfig` em caso de sucesso. Recorte da resposta nos padrões, com as demais chaves omitidas.
+
+```json
+{
+  "values": { "aiPriorityTolerancePercent": 5 },
+  "defaults": { "aiPriorityTolerancePercent": 5 },
+  "limits": { "aiPriorityTolerancePercent": { "min": 0, "max": 50 } }
+}
+```
+
+Cada campanha nova guarda o valor vigente na criação. A diferença absoluta entre notas de 0 a 1 até o percentual dividido por 100, inclusive, conta como empate. Campanhas sem a chave na configuração salva usam 0. Alterar ou restaurar a configuração do laboratório preserva as campanhas existentes.
+
+#### Cenários de aceite
+
+1. Em uma instalação limpa, `GET /lab/config` retorna o recorte acima.
+2. Enviar `PATCH /lab/config` com `{"aiPriorityTolerancePercent":0}` e depois com `{"aiPriorityTolerancePercent":50}`. Cada resposta e o GET seguinte trazem o valor enviado em `values`. Padrões, limites e demais valores permanecem iguais.
+3. Enviar separadamente 2,5 (JSON `2.5`), -1 e 51 para a mesma chave via PATCH. Cada resposta é `400 LAB_CONFIG_INVALID`. Em `error.details.fields`, o campo `field` é `aiPriorityTolerancePercent` e a razão `reason` é `notInteger` para 2,5 ou `outOfRange` para -1 e 51. O GET continua mostrando 50.
+4. Após `POST /lab/config/reset`, a resposta e o GET seguinte voltam aos padrões, incluindo 5 para a tolerância.
+
 ## 4. Códigos de erro
 
 | Código | Quando acontece | FEAT |
@@ -5911,3 +5934,4 @@ interface ActivatableEffect {
 | 1.134 | 2026-12-22 | BE | Aditivo FEAT-19 "Objetivos da coleção" `acordado`. Recuperação parcial de conclusões antigas por recibos e resumo do save. |
 | 1.135 | 2026-12-22 | BE | Aditivo FEAT-19 "Objetivos da coleção" `implementado (BE)` (T-237, REQ-293 e REQ-294). Mantidos os nove cenários e o formato acordado. Validação FE pendente. |
 | 1.136 | 2026-12-22 | FE | Aditivo FEAT-19 "Objetivos da coleção" `validado`: os nove cenários passaram contra o backend real, sem MSW e com persistência após recarregar (T-321, SPEC-FRONTEND v2.128). Formato sem mudança. |
+| 1.137 | 2026-12-23 | BE | FEAT-45 `proposto (BE)` (T-225, README B.30 a). Tolerância da IA em `LabConfig` e `LabConfigPatch`, limites, padrão e quatro cenários de aceite. |
