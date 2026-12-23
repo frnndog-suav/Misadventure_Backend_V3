@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.108 · **Data:** 2026-12-22
+> **Versão da spec:** 1.109 · **Data:** 2026-12-23
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -697,10 +697,10 @@ Aprovada pelo autor em 2026-12-22. A IA continua onisciente (README II.7) e cont
 
 ### FEAT-45 — Faixa de tolerância das prioridades da IA
 
-Proposta de 2026-12-22. **Regra nova:** README B.30 (a), a aprovar na T-225. Exige seção no CONTRATO (`LabConfig`) antes do código. Decisões: D-223, D-225.
+README B.30 (a) aprovado e CONTRATO v1.138 (`LabConfig`) acordado na T-225. Decisões: D-223, D-225.
 
 - **REQ-285 — Comparação com tolerância.** Dadas as notas normalizadas em [0, 1] de cada prioridade (D-223) e `aiPriorityTolerancePercent = t` na fotografia da campanha, quando a IA comparar dois candidatos, então, para cada prioridade na ordem do save, uma diferença ≤ `t ÷ 100` conta como empate e a decisão passa para a próxima prioridade. Com `t = 0` o resultado é igual ao da FEAT-44. Ex.: com `t = 5`, `avoidKnockout` 0,98 contra 1,00 empata, e `dimensionCompletion` decide.
-- **REQ-286 — Configuração.** Dado o laboratório ligado, quando `GET /lab/config`, então `values`, `defaults` e `limits` trazem `aiPriorityTolerancePercent` (padrão e limites definidos no contrato; proposta: padrão 5, de 0 a 50). PATCH e reset seguem REQ-05 a REQ-07; valor não inteiro ou fora de `limits` → `400 LAB_CONFIG_INVALID`. Cada campanha nova fotografa o valor; saves anteriores usam `0`.
+- **REQ-286 — Configuração.** Dado o laboratório ligado, quando `GET /lab/config`, então `values`, `defaults` e `limits` trazem `aiPriorityTolerancePercent` (padrão 5, de 0 a 50 inclusive, conforme CONTRATO v1.138). PATCH e reset seguem REQ-05 a REQ-07; valor não inteiro ou fora de `limits` → `400 LAB_CONFIG_INVALID`. Cada campanha nova fotografa o valor; saves anteriores usam `0`.
 
 ### FEAT-46 — Critérios extras dos inimigos
 
@@ -1357,7 +1357,7 @@ Sem pré-requisito de contrato. Todas as tarefas: unitários com conteúdo de te
 
 ### FEAT-45 — Faixa de tolerância das prioridades da IA
 
-- [ ] **T-225 — README B.30 (a) e contrato (REQ-285, REQ-286, D-225).** O autor aprova o texto de B.30 (a); atualizar o README (versão, histórico) e propor a chave pelo `/contrato FEAT-45`. Sem código. **Verificação:** seção `acordado` após o retorno do frontend.
+- [x] **T-225 — README B.30 (a) e contrato (REQ-285, REQ-286, D-225).** O autor aprova o texto de B.30 (a); atualizar o README (versão, histórico) e propor a chave pelo `/contrato FEAT-45`. Sem código. **Verificação:** seção `acordado` após o retorno do frontend.
 - [ ] **T-226 — Tolerância na decisão e no laboratório (REQ-285, REQ-286).** Comparação com tolerância, chave na configuração, fotografia na campanha, leitura legada `0`. TDD: exemplo de REQ-285, `t = 0` igual à FEAT-44, e2e de GET/PATCH/reset e recusas. Sem migração (a configuração guarda só valores; o snapshot segue REQ-181).
 - [ ] **T-227 — Entrega da FEAT-45.** `/contrato` marca `implementado (BE)`; comparação da simulação com `t` 0 e padrão; `validado` com o retorno do frontend.
 
@@ -1596,3 +1596,4 @@ Sem pré-requisito de contrato. Todas as tarefas: unitários com conteúdo de te
 | 1.106 | 2026-12-22 | Planejamento da melhoria da IA (aprovado pelo autor): FEAT-44 a FEAT-47, REQ-277 a REQ-292, D-221 a D-227, T-218 a T-236. Decisões do autor: IA continua onisciente (II.7), ordem de prioridades com faixa de tolerância, tabela 19.6 como padrão com critérios extras. FEAT-44 sem contrato nem migração; FEAT-45 a 47 dependem de README B.30 e contrato. |
 | 1.107 | 2026-12-22 | Aditivo FEAT-19 aprovado, T-237, REQ-293 e REQ-294. |
 | 1.108 | 2026-12-22 | T-224, aditivo aprovado ao REQ-277. Preserva a comparação original e exige melhora em cenário com conclusão possível. |
+| 1.109 | 2026-12-23 | T-225 concluída. README B.30 (a) aprovado e FEAT-45 acordada no CONTRATO v1.138, sem ajustes aos critérios. |

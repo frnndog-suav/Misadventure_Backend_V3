@@ -1,6 +1,6 @@
 # T-225 — Tolerância da IA e proposta da FEAT-45
 
-2026-12-23 · Aguarda acordo FE · SPEC-BACKEND v1.108 · CONTRATO v1.137 · Horas _____
+2026-12-23 · Concluída · SPEC-BACKEND v1.109 · CONTRATO v1.138 · Horas _____
 
 ## Objetivo e decisões
 
@@ -21,6 +21,6 @@ Sem erros de espaços. Conferidos o JSON de LabConfig e os quatro cenários docu
 
 ## Ponte e retomada
 
-Aviso preparado para levar README B.30 (a) e CONTRATO v1.137 completos ao frontend. A seção permanece em `proposto (BE)`. Conferir o retorno e encerrar T-225 somente com a seção em `acordado`.
+O frontend aceitou a proposta v1.137 sem alterar o formato ou os quatro cenários. Copiados docs/CONTRATO.md v1.138 e docs/ROADMAP.md v1.102 do frontend. Os dois hashes SHA-256 coincidiram com as origens. Seção FEAT-45 em `acordado`. Registrada a conclusão em docs/SPEC-BACKEND.md. Próxima tarefa T-226, após autorização do autor.
 
-Commit sugerido `docs/propose feat-45 ai priority tolerance (t-225)`
+Commit sugerido `docs/feat-45 contract agreed (t-225, contract v1.138)`
