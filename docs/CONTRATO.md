@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.140 · **Data:** 2026-12-23
+> **Versão do contrato:** 1.141 · **Data:** 2026-12-23
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -179,6 +179,8 @@ Base dos nomes no código dos dois lados e dos termos com destaque e tooltip (RE
 **Categorias de inimigo** (`enemyCategory`, README 18.3): Comum `common`, Elite `elite`, Chefe `boss`.
 
 **Comportamento** (`behavior`, README 18.1): Agressivo `aggressive`, Defensivo `defensive`, Suporte `support`, Caçador `hunter`.
+
+**Critérios de alvo do inimigo** (`EnemyTargetPriority`, README B.30 b, FEAT-46): menor Defesa `lowestDefense`, menor vida `lowestHealth`, último atacante `lastAttacker`, maior ameaça `highestThreat`, pode ser nocauteado `knockoutChance`, curandeiro `healer`. **Critérios extras de habilidade** (`EnemyAbilityPriority`): Área `area`, finalizar `finisher`.
 
 ### 2.8 Campanha (README 28.1) — FEAT-05
 
@@ -5601,6 +5603,69 @@ Cada campanha nova guarda o valor vigente na criação. A diferença absoluta en
 3. Enviar separadamente 2,5 (JSON `2.5`), -1 e 51 para a mesma chave via PATCH. Cada resposta é `400 LAB_CONFIG_INVALID`. Em `error.details.fields`, o campo `field` é `aiPriorityTolerancePercent` e a razão `reason` é `notInteger` para 2,5 ou `outOfRange` para -1 e 51. O GET continua mostrando 50.
 4. Após `POST /lab/config/reset`, a resposta e o GET seguinte voltam aos padrões, incluindo 5 para a tolerância.
 
+### FEAT-46 — Critérios extras de alvo e de habilidade dos inimigos — `proposto (BE)`
+
+README 18.1, 19.6, II.6 e B.30 (b). Extensão da FEAT-03 (laboratório), da FEAT-13 (`EnemyCombatRules`) e do Editor (FEAT-31). Sem rota nem código de erro novo. O backend escolhe o alvo e a habilidade; o frontend só edita e exibe as listas.
+
+```ts
+type EnemyTargetPriority =
+  | 'lowestDefense' | 'lowestHealth' | 'lastAttacker'
+  | 'highestThreat' | 'knockoutChance' | 'healer'
+
+// EnemyAbilityPriority ganha 'area' | 'finisher'.
+// EnemyCombatRules ganha:
+targetPriority?: EnemyTargetPriority[]
+// GameConfigValues ganha (obrigatória na leitura, opcional em LabConfigPatch):
+enemyTargetPriorities: Record<EnemyBehavior, EnemyTargetPriority[]>
+// LabConfig.limits ganha:
+enemyTargetPriorities: { minEntries: number }
+```
+
+Recorte de `GET /lab/config` nos padrões. `values` traz o mesmo que `defaults` numa instalação limpa.
+
+```json
+{
+  "defaults": {
+    "enemyTargetPriorities": {
+      "aggressive": ["lowestDefense"],
+      "defensive": ["lastAttacker", "lowestDefense"],
+      "support": ["lowestDefense"],
+      "hunter": ["lowestHealth"]
+    }
+  },
+  "limits": { "enemyTargetPriorities": { "minEntries": 1 } }
+}
+```
+
+**Laboratório.** O PATCH de `enemyTargetPriorities` envia os quatro perfis juntos, como em `enemyAbilityPriorities`. Os padrões de `enemyAbilityPriorities` não mudam. Cada campanha nova guarda as listas vigentes na criação. Campanhas sem a chave na configuração salva usam os padrões. Recusas `400 LAB_CONFIG_INVALID` em `details.fields`:
+
+| Caso | `field` | `reason` |
+|---|---|---|
+| Valor que não é objeto | `enemyTargetPriorities` | `outOfRange` |
+| Lista vazia, ausente, com critério repetido ou desconhecido | `enemyTargetPriorities.<perfil>` | `outOfRange` |
+| Perfil desconhecido | `enemyTargetPriorities.<perfil>` | `unknownKey` |
+
+**Carta.** `combatRules.targetPriority` é opcional. Presente, vale sobre a lista do perfil; ausente, continua ausente na leitura e na exportação. Vale em todo bloco inimigo que aceita `combatRules`. Recusas `400 CONTENT_INVALID` ao salvar, publicar e importar:
+
+| Caso | `path` (exemplo) | `message` |
+|---|---|---|
+| Lista vazia | `enemies.0.combatRules.targetPriority` | "Não pode ficar vazio." |
+| Critério repetido (aponta a repetição) | `enemies.0.combatRules.targetPriority.1` | "Valor repetido." |
+| Critério desconhecido | `enemies.0.combatRules.targetPriority.0` | "Formato inválido." |
+
+#### Cenários de aceite
+
+1. Em uma instalação limpa, `GET /lab/config` retorna o recorte acima, com `values.enemyTargetPriorities` igual ao padrão.
+2. `PATCH /lab/config` com `{"enemyTargetPriorities":{"aggressive":["knockoutChance","healer","lowestDefense"],"defensive":["lastAttacker","lowestDefense"],"support":["highestThreat"],"hunter":["lowestHealth"]}}` retorna `200`. A resposta e o GET seguinte trazem essas listas, na mesma ordem. As demais chaves não mudam.
+3. Partindo do cenário 2, repetir o corpo trocando só `aggressive` por `[]`, depois por `["healer","healer"]` e depois por `["nope"]`. Cada resposta é `400 LAB_CONFIG_INVALID` com `{ "field": "enemyTargetPriorities.aggressive", "reason": "outOfRange" }`. O GET continua com as listas do cenário 2.
+4. Repetir o corpo do cenário 2 com o perfil extra `"boss": ["healer"]`. A resposta é `400 LAB_CONFIG_INVALID` com `{ "field": "enemyTargetPriorities.boss", "reason": "unknownKey" }`.
+5. `PATCH /lab/config` com `{"enemyAbilityPriorities":{"aggressive":["finisher","area","highestPower"],"defensive":["selfBuffOrContinuous","highestPower"],"support":["supportWoundedAlly","highestPower"],"hunter":["highestPower"]}}` retorna `200` com essas listas.
+6. Após `POST /lab/config/reset`, a resposta e o GET seguinte voltam aos padrões das duas chaves.
+7. No Editor, salvar uma carta `combatEvent` válida com `enemies.0.combatRules` igual a `{"targetPriority":["healer","lowestHealth"],"abilityPriority":["finisher","highestPower"]}`. A leitura e a exportação trazem os mesmos valores, na mesma ordem.
+8. Salvar a mesma carta com `targetPriority` igual a `[]`, depois a `["healer","healer"]` e depois a `["nope"]`. Cada resposta é `400 CONTENT_INVALID` com o `path` e a mensagem da tabela. A carta salva não muda.
+
+A escolha do alvo em combate (cada critério, listas combinadas e desempate) é coberta pelos testes do backend.
+
 ## 4. Códigos de erro
 
 | Código | Quando acontece | FEAT |
@@ -5938,3 +6003,4 @@ interface ActivatableEffect {
 | 1.138 | 2026-12-23 | FE | FEAT-45 `acordado`, sem mudança de formato nem de cenários. Conferida com a SPEC-FRONTEND v2.132 (REQ-06, REQ-106, D-23, D-25). O BE pode publicar a chave antes do FE: o cliente atual ignora chaves desconhecidas. |
 | 1.139 | 2026-12-23 | BE | FEAT-45 `implementado (BE)` (T-227). Tolerância disponível no laboratório e por campanha. Mantidos os quatro cenários de aceite para validação integrada. |
 | 1.140 | 2026-12-23 | FE | FEAT-45 `validado`: os quatro cenários passaram contra o backend real, pela tela e sem MSW (T-325, SPEC-FRONTEND v2.135). Formato sem mudança. |
+| 1.141 | 2026-12-23 | BE | FEAT-46 `proposto (BE)` (T-228, README B.30 b). `enemyTargetPriorities` no laboratório, `combatRules.targetPriority` na carta, critérios `area` e `finisher`, recusas, glossário e oito cenários de aceite. |

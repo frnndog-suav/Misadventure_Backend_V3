@@ -301,4 +301,5 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 270 | T-226 | [Tolerância na decisão e no laboratório](270-T-226-tolerancia-ia.md) | concluída |
 | 271 | T-227 | [Comparação de tolerâncias e entrega da FEAT-45](271-T-227-entrega-ia.md) | concluída |
 | 272 | FIX | [Ajudante de IA descansa com vida baixa](272-FIX-descanso-vida-baixa.md) | concluída |
-| 273 | docs | [Spec, roadmap e índice alinhados ao que já foi entregue](273-docs-situacao-alinhada.md) | aguardando revisão |
+| 273 | docs | [Spec, roadmap e índice alinhados ao que já foi entregue](273-docs-situacao-alinhada.md) | concluída |
+| 274 | T-228 | [Critérios extras dos inimigos e proposta da FEAT-46](274-T-228-criterios-inimigos.md) | aguarda acordo FE |

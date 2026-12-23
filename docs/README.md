@@ -1,6 +1,6 @@
 # Misadventures
 
-> **Revisão do documento:** 2026-12-23, B.30 (a) (tolerância nas prioridades da IA de jogador). Antes: 2026-12-19, B.29 (lista global de habilidades; slot de habilidade no encantamento; restrição de habilidade a equipamentos; especializações nas restrições de classe). Antes: 2026-12-17, B.28 (Amplificar: custo opcional por unidades nas habilidades de jogador; efeitos que olham a mão); 2026-12-17, B.27 (serviço Realinhar no ferreiro; refino de principal negativo; vulnerabilidade a elemento no jogador). Antes: 2026-12-16, B.26 (todo nocaute encerra os buffs temporários; coisa boa e coisa ruim opcionais no evento de combate); 2026-12-07, B.25 (renascer em outra zona conta como sair da zona); 2026-12-06, B.24 (durações «até receber dano» e «até errar um ataque» terminam com o combate); 2026-12-03, B.23. O Apêndice B registra a atualização das cartas de atributo, incluindo pré-pronto e decks guardados. A revisão de 2026-11-30 adia o executável Tauri (B.22), e a pausa obrigatória antes do multiplayer online (III.4) entrega a versão no navegador.
+> **Revisão do documento:** 2026-12-23, B.30 (b) (critérios extras de alvo e de habilidade dos inimigos). Antes: 2026-12-23, B.30 (a) (tolerância nas prioridades da IA de jogador). Antes: 2026-12-19, B.29 (lista global de habilidades; slot de habilidade no encantamento; restrição de habilidade a equipamentos; especializações nas restrições de classe). Antes: 2026-12-17, B.28 (Amplificar: custo opcional por unidades nas habilidades de jogador; efeitos que olham a mão); 2026-12-17, B.27 (serviço Realinhar no ferreiro; refino de principal negativo; vulnerabilidade a elemento no jogador). Antes: 2026-12-16, B.26 (todo nocaute encerra os buffs temporários; coisa boa e coisa ruim opcionais no evento de combate); 2026-12-07, B.25 (renascer em outra zona conta como sair da zona); 2026-12-06, B.24 (durações «até receber dano» e «até errar um ataque» terminam com o combate); 2026-12-03, B.23. O Apêndice B registra a atualização das cartas de atributo, incluindo pré-pronto e decks guardados. A revisão de 2026-11-30 adia o executável Tauri (B.22), e a pausa obrigatória antes do multiplayer online (III.4) entrega a versão no navegador.
 
 > *Working title.* Jogo de cartas colecionáveis (TCG) para web, com frontend e backend, que mistura **TCG**, **RPG**, **jogo de tabuleiro**, **grind** e **interatividade em tempo real**.
 
@@ -1934,6 +1934,7 @@ O sistema controla os inimigos em combate. O campo **Comportamento** de cada ini
 - Habilidades de **Área** atingem todos os jogadores; o alvo não importa.
 - Só são alvos os jogadores **de pé** no combate (nocauteados e quem fugiu não contam).
 - **Desempates** (fixos, para o resultado ser sempre o mesmo): entre jogadores, vale a **ordem dos jogadores** ([11.2](#112-ordem-dos-jogadores)); entre habilidades, vale a **ordem em que estão impressas** no bloco do inimigo; entre inimigos aliados (Suporte), vale o de **menor vida atual** e, se empatar, a ordem impressa na carta.
+- **Critérios em lista (B.30 b)** — A tabela acima é o **padrão**. O alvo e a habilidade são escolhidos por listas ordenadas de critérios, que também aceitam critérios extras: maior ameaça, pode ser nocauteado e curandeiro (alvo); Área e finalizar (habilidade). As definições estão em [B.30 (b)](#b30-trigésima-revisão-23122026).
 - Os perfis e seus critérios são ajustáveis no laboratório. A carta pode trazer uma regra própria de alvo ou de habilidade, que vale sobre o perfil (regra 1 do [Apêndice B](#apêndice-b--decisões-registradas)).
 
 ---
@@ -3137,6 +3138,27 @@ Por exemplo, com tolerância de 5%, duas opções com notas de 0,98 e 1,00 para 
 A tolerância é ajustável no laboratório (§II.6), em percentuais inteiros de 0% a 50%, com padrão de **5%**. O valor é registrado na criação da campanha e permanece fixo durante sua execução. Campanhas anteriores à introdução dessa configuração utilizam 0%, preservando o comportamento anterior.
 
 A tolerância não interfere no sorteio uniforme de classes primárias e especializações.
+
+**(b) Critérios extras dos inimigos.**
+
+Cada perfil ([19.6](#196-ia-dos-inimigos)) tem uma **lista ordenada de critérios de alvo**. O inimigo aplica o primeiro critério aos jogadores de pé e fica com os melhores. Se restar mais de um, passa ao critério seguinte. Se ninguém atender a um critério, ele é ignorado. O empate final segue a ordem dos jogadores ([11.2](#112-ordem-dos-jogadores)). O alvo é escolhido uma vez por turno, antes da habilidade, e vale para a habilidade de dano e para o ataque básico.
+
+| Critério de alvo | Quem fica |
+|---|---|
+| **Menor Defesa** | Menor Defesa atual |
+| **Menor vida** | Menor vida atual |
+| **Último atacante** | Quem atacou este inimigo por último |
+| **Maior ameaça** | Maior dano médio de um ataque básico contra este inimigo |
+| **Pode ser nocauteado** | Aqueles cuja vida atual é menor ou igual ao dano médio de um ataque básico deste inimigo |
+| **Curandeiro** | Quem tem habilidade equipada de cura ou buff em aliado, sem recarga pendente e sem efeito que a impeça. O custo não é conferido, para não revelar a mão. |
+
+**Padrões:** Agressivo e Suporte, menor Defesa; Defensivo, último atacante e depois menor Defesa; Caçador, menor vida.
+
+A lista de **uso de habilidade** aceita mais dois critérios, fora dos padrões:
+- **Área:** habilidade de Área, com 2 ou mais jogadores de pé.
+- **Finalizar:** habilidade cujo dano médio é maior ou igual à vida atual do alvo já escolhido.
+
+O dano médio considera acerto e erro e não faz sorteio. As listas são ajustáveis no laboratório ([II.6](#ii6-laboratório-de-testes)), e a carta pode trazer a própria lista, que vale sobre a do perfil. Cada campanha guarda as listas vigentes na criação; as anteriores usam os padrões.
 
 ### Melhorias para o futuro
 Essa sessão diz quais funcionalidades eu gostaria de ter no futuro. Elas não devem ser implementadas sem minha permissão. Você deve ignorar esta sessão na hora de implementar. Essa sessão é voltada apenas para o desenvolvedor.
