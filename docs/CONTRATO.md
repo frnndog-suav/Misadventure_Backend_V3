@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.134 · **Data:** 2026-12-22
+> **Versão do contrato:** 1.135 · **Data:** 2026-12-22
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -5508,7 +5508,7 @@ Partem de nenhum save. Criar, nesta ordem e com 1 s entre eles: A "Os Teimosos" 
 | `?savedFrom=2026-12-02T00:00:00Z&savedTo=2026-12-01T00:00:00Z` | `400` `PARTY_QUERY_INVALID` com `fields: [{ field: "savedTo", reason: "rangeInverted" }]` |
 | `?status=x&page=0` | `400` com `fields` `status` `invalidValue` e `page` `invalidValue`, nessa ordem |
 
-### Aditivo FEAT-19 — Objetivos da coleção — `acordado`
+### Aditivo FEAT-19 — Objetivos da coleção — `implementado (BE)`
 
 Origem: spec FE REQ-301, D-166 (T-321; decisões do autor em 2026-12-22). O popover "Objetivos" mostra as dimensões que o grupo já concluiu e os passos da dimensão atual, cada um "Concluído" ou "Atual", sem revelar o que vem depois. O backend decide a situação, o que falta e o que fica oculto (README 3.2); o frontend só mostra. Nenhuma regra do jogo muda.
 
@@ -5909,3 +5909,4 @@ interface ActivatableEffect {
 | 1.132 | 2026-12-22 | FE | Aditivo FEAT-11 "Efeitos ativáveis das cartas da mão" `validado` (T-315, REQ-297): os 7 cenários do backend (T-217) rodaram contra `http://localhost:3333` e passaram (só mão; mão e inventário na ordem; duas cópias; custo de mão com uma e com duas cópias; carta Básica; gatilho → `notActivatable`). O validador do frontend aceitou os 7 estados reais, incluindo `handPayment.choices`. Sem mudança de formato. |
 | 1.133 | 2026-12-22 | FE | Aditivo FEAT-19 "Objetivos da coleção" `proposto (FE)` (SPEC-FRONTEND REQ-301, D-166, T-321): `Party.objectives` com as dimensões concluídas e os passos da atual (`gatherItems`, `completeDimension`), situação e contagem por membro prontas; passos futuros omitidos; 9 cenários. |
 | 1.134 | 2026-12-22 | BE | Aditivo FEAT-19 "Objetivos da coleção" `acordado`. Recuperação parcial de conclusões antigas por recibos e resumo do save. |
+| 1.135 | 2026-12-22 | BE | Aditivo FEAT-19 "Objetivos da coleção" `implementado (BE)` (T-237, REQ-293 e REQ-294). Mantidos os nove cenários e o formato acordado. Validação FE pendente. |

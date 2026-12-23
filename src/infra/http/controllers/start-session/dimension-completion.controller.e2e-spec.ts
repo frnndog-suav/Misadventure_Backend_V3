@@ -1,3 +1,7 @@
+import { randomUUID } from 'node:crypto'
+import { eq, sql } from 'drizzle-orm'
+import { type Database, DRIZZLE } from '@/infra/database/database.tokens'
+import { parties, partyActionReceipts } from '@/infra/database/drizzle/schema'
 import request from 'supertest'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { PartiesRepository } from '@/domain/campaign/application/repositories/parties-repository'
@@ -79,10 +83,33 @@ it('REQ-171/REQ-172: congela, projeta idle e serializa a conclusão e a retomada
     return DrizzlePartyMapper.toDrizzle(party)
   }
 
-  await request(server)
+  const initial = await request(server).get(root).expect(200)
+  expect(initial.body.objectives.current.steps).toEqual([
+    {
+      type: 'gatherItems',
+      status: 'current',
+      items: [{ cardId: shard.id, required: 1 }],
+      members: [
+        {
+          memberId: member.id,
+          items: [{ cardId: shard.id, quantity: 0, missing: 1 }],
+        },
+      ],
+    },
+  ])
+  const grant = await request(server)
     .post(`/lab/parties/${id}/members/${member.id}/grants`)
     .send({ type: 'card', cardId: shard.id, quantity: 1 })
     .expect(200)
+  expect(grant.body.objectives.current.steps).toMatchObject([
+    { status: 'completed' },
+    {
+      type: 'completeDimension',
+      status: 'current',
+      zoneTitle: zone.title,
+      finalBoss: null,
+    },
+  ])
   const complete = () =>
     request(server).post(`${root}/actions`).send({ type: 'completeDimension' })
   const completions = await Promise.all([complete(), complete()])
@@ -100,6 +127,15 @@ it('REQ-171/REQ-172: congela, projeta idle e serializa a conclusão e a retomada
   const frozenRow = await saved()
   const detail = await request(server).get(root).expect(200)
   expect(detail.body.status).toBe('frozen')
+  const completedDimensions = [
+    {
+      dimensionCardId: current.id,
+      name: current.name,
+      completedAt: frozen.lastDimensionCompletion.completedAt,
+    },
+  ]
+  expect(frozen.objectives).toEqual({ completedDimensions, current: null })
+  expect(detail.body.objectives).toEqual(frozen.objectives)
   const list = await request(server).get('/parties').expect(200)
   expect(list.body.items).toContainEqual(
     expect.objectContaining({ id, status: 'frozen' })
@@ -121,6 +157,7 @@ it('REQ-171/REQ-172: congela, projeta idle e serializa a conclusão e a retomada
   const idle = await request(server).get(root).expect(200)
   expect(idle.body).toMatchObject({
     status: 'idle',
+    objectives: frozen.objectives,
     savedAt: frozen.savedAt,
     lastDimensionCompletion: frozen.lastDimensionCompletion,
   })
@@ -135,6 +172,10 @@ it('REQ-171/REQ-172: congela, projeta idle e serializa a conclusão e a retomada
     open().expect(200),
   ])
   expect(first.body).toMatchObject({
+    objectives: {
+      completedDimensions,
+      current: { dimensionCardId: next.id, name: next.name, steps: [] },
+    },
     status: 'inSession',
     dimension: { dimensionCardId: next.id },
     lastDimensionCompletion: {
@@ -157,4 +198,39 @@ it('REQ-171/REQ-172: congela, projeta idle e serializa a conclusão e a retomada
   expect(resumedRow.state.rngState).not.toEqual(frozenRow.state.rngState)
   await open().expect(200)
   expect(await saved()).toEqual(resumedRow)
+
+  // REQ-294: simula save anterior ao aditivo e dois recibos da mesma conclusão.
+  const db = app.get<Database>(DRIZZLE)
+  await db
+    .update(parties)
+    .set({ state: sql`${parties.state} - 'completedDimensions'` })
+    .where(eq(parties.id, id))
+  const earlier = {
+    dimensionCardId: 'fixture.earlier',
+    name: 'Anterior',
+    completedAt: '2000-01-01T00:00:00.000Z',
+  }
+  for (let i = 0; i < 2; i++) {
+    await db
+      .insert(partyActionReceipts)
+      .values({
+        partyId: id,
+        key: randomUUID(),
+        combatUpdates: [],
+        response: {
+          ...frozen,
+          lastDimensionCompletion: {
+            ...frozen.lastDimensionCompletion,
+            completedDimensionCardId: earlier.dimensionCardId,
+            completedDimensionName: earlier.name,
+            completedAt: earlier.completedAt,
+          },
+        },
+      })
+  }
+  const legacy = await request(server).get(root).expect(200)
+  expect(legacy.body.objectives.completedDimensions).toEqual([
+    earlier,
+    ...completedDimensions,
+  ])
 })

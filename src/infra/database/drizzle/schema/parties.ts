@@ -16,11 +16,11 @@ import type { TPartyAction } from '@/domain/campaign/enterprise/party-action'
 import type { TTradeResolution } from '@/domain/campaign/enterprise/trade'
 import type { TPartyHttp } from '@/infra/http/presenters/party-presenter'
 
-// A projeção atual inclui os campos de negociação. Recibos antigos podem omiti-los.
-type TTradeProjectionKeys = 'tradeOptions' | 'pendingTrade'
+// A projeção atual inclui negociação e objetivos. Recibos antigos podem omiti-los.
+type TLegacyOptionalKeys = 'tradeOptions' | 'pendingTrade' | 'objectives'
 
-export type TPartySessionHttp = Omit<TPartyHttp, TTradeProjectionKeys> &
-  Partial<Pick<TPartyHttp, TTradeProjectionKeys>> & {
+export type TPartySessionHttp = Omit<TPartyHttp, TLegacyOptionalKeys> &
+  Partial<Pick<TPartyHttp, TLegacyOptionalKeys>> & {
     domainEvents: readonly TPublicDomainEvent[]
   }
 

@@ -284,6 +284,7 @@ export interface TPartyHttp {
   pendingCombatDecision: Party['pendingCombatDecision']
   combat: Party['combat']
   lastCombatResult: Party['lastCombatResult']
+  objectives: ReturnType<typeof partyObjectives>
   lastDimensionCompletion: Party['lastDimensionCompletion']
   createdAt: string
   revision: number
@@ -791,6 +792,56 @@ function tradeOptions(party: Party, cards: TPartyCards) {
   return { initiator: options(host), targets: targets.map(options) }
 }
 
+function partyObjectives(party: Party, cards: TPartyCards) {
+  const completedDimensions = party.completedDimensions
+  const dimension = cards.get(party.dimension.dimensionCardId)
+  if (
+    party.status === 'frozen' ||
+    party.lastDimensionCompletion?.next.type === 'frozen' ||
+    dimension?.type !== 'dimension'
+  )
+    return { completedDimensions, current: null }
+  const { completion } = dimension
+  const current = { dimensionCardId: dimension.id, name: dimension.name }
+  if (!completion)
+    return { completedDimensions, current: { ...current, steps: [] } }
+  const items = completion.requirement.map(({ cardId, count }) => ({
+    cardId,
+    required: count,
+  }))
+  const members = party.members.map(({ id, player }) => ({
+    memberId: id.toString(),
+    items: items.map(({ cardId, required }) => {
+      const quantity =
+        player.completionItems.find((item) => item.cardId === cardId)
+          ?.quantity ?? 0
+      return { cardId, quantity, missing: Math.max(0, required - quantity) }
+    }),
+  }))
+  const ready = members.some((member) =>
+    member.items.every((item) => item.missing === 0)
+  )
+  const gather = {
+    type: 'gatherItems' as const,
+    status: ready ? ('completed' as const) : ('current' as const),
+    items,
+    members,
+  }
+  const { zoneTitle, finalBoss } = completion
+  const finish = {
+    type: 'completeDimension' as const,
+    status: 'current' as const,
+    zoneTitle,
+    finalBoss: finalBoss
+      ? { title: finalBoss.title, noEscape: finalBoss.noEscape }
+      : null,
+  }
+  return {
+    completedDimensions,
+    current: { ...current, steps: ready ? [gather, finish] : [gather] },
+  }
+}
+
 export class PartyPresenter {
   static toHTTP(
     party: Party,
@@ -860,6 +911,7 @@ export class PartyPresenter {
       pendingCombatDecision: party.pendingCombatDecision,
       combat: party.describeCombat(cards),
       lastCombatResult: party.lastCombatResult,
+      objectives: partyObjectives(party, cards),
       lastDimensionCompletion: party.lastDimensionCompletion,
       createdAt: party.createdAt.toISOString(),
       revision: party.revision,

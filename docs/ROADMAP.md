@@ -1,6 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
 
-> **Versão:** 1.98 · **Data:** 2026-12-22
+> **Versão:** 1.100 · **Data:** 2026-12-22
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -344,3 +344,5 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.96 | 2026-12-22 | Aditivo FEAT-19 "Objetivos da coleção" `proposto (FE)` (CONTRATO v1.133, T-321, REQ-301, D-166). FE `aguardando outro lado`: a implementação espera o aceite do BE. A FEAT-19 continua `validado` no restante. |
 | 1.97 | 2026-12-22 | Aditivo FEAT-19 "Objetivos da coleção" `acordado` (CONTRATO v1.134). T-321 liberada para MSW. Implementação BE pendente. Restante da FEAT-19 permanece `validado`. |
 | 1.98 | 2026-12-22 | Novas FEAT-44 a FEAT-47 (melhoria da IA de jogador e dos inimigos), planejadas no BE (SPEC-BACKEND v1.106). FEAT-44 só no backend. FEAT-45 a 47 dependem de README B.30 e de contrato (propostas pelo BE nas T-225, T-228 e T-232). |
+| 1.99 | 2026-12-22 | Mescla das duas v1.98. Mantidas FEAT-44 a FEAT-47. Objetivos da coleção da FEAT-19 prontos no MSW (T-321, SPEC-FRONTEND v2.126), aguardando Party.objectives no BE. |
+| 1.100 | 2026-12-22 | Objetivos da coleção da FEAT-19 prontos no BE (T-237, CONTRATO v1.135). Aguardando validação da T-321 contra a API. Restante da FEAT-19 validado. |

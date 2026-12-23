@@ -583,7 +583,7 @@ describe('DrizzlePartyMapper', () => {
     }
   )
 
-  it('REQ-169: preserva o recibo de montaria e todas as pendências do prêmio', () => {
+  it('REQ-169/REQ-294: preserva o recibo de montaria e todas as pendências do prêmio', () => {
     const party = makeParty({
       status: 'frozen',
       lastDimensionCompletion: {
@@ -625,6 +625,32 @@ describe('DrizzlePartyMapper', () => {
     })
 
     expect(restored.status).toBe('frozen')
+    const latest = {
+      dimensionCardId: 'fixture.test-dimension',
+      name: 'Reino Enevoado',
+      completedAt: '2026-11-26T12:00:00.000Z',
+    }
+    expect(restored.completedDimensions).toEqual([latest])
+    const legacy = JSON.parse(JSON.stringify(row))
+    delete legacy.state.completedDimensions
+    const older = {
+      ...latest,
+      dimensionCardId: 'first',
+      completedAt: '2026-11-25T12:00:00.000Z',
+    }
+    const recovered = DrizzlePartyMapper.toDomain(
+      { ...row, state: legacy.state },
+      [],
+      [latest, older, older]
+    )
+    expect(
+      DrizzlePartyMapper.toDomain(DrizzlePartyMapper.toDrizzle(recovered))
+        .completedDimensions
+    ).toEqual([older, latest])
+    expect(
+      DrizzlePartyMapper.toDomain({ ...row, state: legacy.state })
+        .completedDimensions
+    ).toEqual([latest])
     expect(restored.lastDimensionCompletion).toEqual(
       party.lastDimensionCompletion
     )

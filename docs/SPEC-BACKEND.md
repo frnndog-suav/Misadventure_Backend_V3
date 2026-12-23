@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.106 · **Data:** 2026-12-22
+> **Versão da spec:** 1.107 · **Data:** 2026-12-22
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -718,6 +718,9 @@ Proposta de 2026-12-22. **Regra nova:** README B.30 (c), a aprovar na T-232 com 
 - **REQ-291 — Ataque anunciado.** Dada uma habilidade de inimigo com `telegraphed: true`, quando o inimigo a escolher, então no turno dele só anuncia (habilidade e alvos ficam em `CombatState`, no inimigo) e faz o ataque básico normal. No próximo turno dele, usa a habilidade nos alvos anunciados que ainda estão de pé, sem escolher de novo; o custo é pago na execução. Nocaute, silêncio ou `skipEnemyTurn` cancelam o anúncio. Ajudantes de IA contam o anúncio na ameaça (REQ-279).
 - **REQ-292 — Conteúdo e Editor.** Dado um arquivo de cartas ou o Editor, quando `phases` ou `telegraphed` estiverem presentes, então validar faixas entre 1 e 99, ordem estritamente decrescente, referências de habilidade existentes e critérios conhecidos, com as mensagens do contrato. Ausentes = sem fases e sem anúncio (cartas atuais intactas).
 
+- **REQ-293 — Objetivos da coleção (FEAT-19, CONTRATO v1.134).** Dado um grupo, quando uma resposta atual devolver Party, então mostrar em objectives a dimensão e o requisito em ordem, quantidades e faltas não negativas por membro, sem somar entre membros. Sem conclusão, steps vazio. Quando um membro reunir tudo, então marcar a coleta concluída e revelar zona e chefe (título e Sem fuga), independente de PA e posição. Se perder o requisito, ocultar de novo. Grupo inexistente mantém 404 PARTY_NOT_FOUND.
+- **REQ-294 — Histórico da coleção.** Dada uma conclusão direta ou por chefe, quando gravar o save, então registrar id, nome e data na mesma transação, em ordem cronológica. Mostrar a sucessora quando preparada e current nulo até lá, inclusive congelado. Ao reabrir save antigo, combinar resumos dos recibos do grupo e do save por dimensão e data, sem inferir lacunas. Recibos históricos podem omitir objectives.
+
 ## Decisões
 
 - **D-111 — Persistência da FEAT-15.** Salvar quadro, deck de origem, missões e etapas, vínculo de tentativa, concessões e entrega pendente pelas portas existentes. Usar IDs e RNG pelas portas, com transições atômicas e ordem estável. Recusas preservam save, decks e RNG. GET e reabertura não reaplicam progresso e preservam a retomada do nocaute da FEAT-14.
@@ -1373,6 +1376,10 @@ Sem pré-requisito de contrato. Todas as tarefas: unitários com conteúdo de te
 - [ ] **T-235 — Conteúdo e Editor (REQ-292).** Schema, integridade, Editor, import; `content-author` cria um chefe de teste com 2 fases e uma habilidade anunciada. TDD: recusas e e2e.
 - [ ] **T-236 — Entrega da FEAT-47.** Preparador com o chefe de teste, `curl` dos cenários, `/contrato` marca `implementado (BE)`; `validado` com o retorno do frontend.
 
+### Aditivo FEAT-19 — Objetivos da coleção
+
+- [x] **T-237 — Party.objectives (REQ-293 e REQ-294).** Cobrir os nove cenários do aditivo, persistência, negociação e recuperação legada.
+
 ## 8. Histórico
 
 | Versão | Data | Mudança |
@@ -1587,3 +1594,4 @@ Sem pré-requisito de contrato. Todas as tarefas: unitários com conteúdo de te
 | 1.104 | 2026-12-22 | T-217 implementada no domínio (REQ-276); D-220 f/g registram a fixture no e2e e a escolha única da fonte. Falta rodar o e2e (Docker) para concluir. |
 | 1.105 | 2026-12-22 | T-217 concluída: e2e verde (9 cenários do contrato); aditivo `implementado (BE)` no CONTRATO v1.131. |
 | 1.106 | 2026-12-22 | Planejamento da melhoria da IA (aprovado pelo autor): FEAT-44 a FEAT-47, REQ-277 a REQ-292, D-221 a D-227, T-218 a T-236. Decisões do autor: IA continua onisciente (II.7), ordem de prioridades com faixa de tolerância, tabela 19.6 como padrão com critérios extras. FEAT-44 sem contrato nem migração; FEAT-45 a 47 dependem de README B.30 e contrato. |
+| 1.107 | 2026-12-22 | Aditivo FEAT-19 aprovado, T-237, REQ-293 e REQ-294. |

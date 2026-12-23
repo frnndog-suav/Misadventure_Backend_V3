@@ -3277,6 +3277,13 @@ it('REQ-169/REQ-170: avança pela ordem de lançamento com o prêmio pendente do
   expect([...game.playerState().hand].sort()).toEqual(
     [strength.id, strength.id, endurance.id].sort()
   )
+  expect(advanced.completedDimensions).toEqual([
+    {
+      dimensionCardId: 'fixture.test-dimension',
+      name: advanced.lastDimensionCompletion?.completedDimensionName,
+      completedAt: advanced.lastDimensionCompletion?.completedAt,
+    },
+  ])
   expect(advanced.lastDimensionCompletion).toMatchObject({
     members: [{ memberId: 'member-1', gold: 2, peakDelta: 25, cards: [] }],
     next: { type: 'nextDimension', dimensionCardId: next.id },
@@ -3459,6 +3466,13 @@ describe('TakePartyActionUseCase — chefe final (T-83)', () => {
       peakDelta: 23,
     })
     expect(game.playerState().peak).toBe(58)
+    expect(victory.completedDimensions).toEqual([
+      {
+        dimensionCardId: 'fixture.test-dimension',
+        name: victory.lastDimensionCompletion?.completedDimensionName,
+        completedAt: victory.lastDimensionCompletion?.completedAt,
+      },
+    ])
     expect(victory.lastDimensionCompletion).toMatchObject({
       finalBossDefeated: true,
       members: [{ memberId: 'member-1', peakDelta: 48 }],

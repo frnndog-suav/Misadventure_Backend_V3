@@ -1,12 +1,15 @@
 import { isDeepStrictEqual } from 'node:util'
 import { Inject, Injectable, Optional } from '@nestjs/common'
-import { and, eq, isNull } from 'drizzle-orm'
+import { and, eq, isNull, sql } from 'drizzle-orm'
 import { PartiesRepository } from '@/domain/campaign/application/repositories/parties-repository'
 import type { Party } from '@/domain/campaign/enterprise/entities/party'
 import { GameConfigRepository } from '@/domain/lab/application/repositories/game-config-repository'
 import { ABILITY_RENAMES, type Database, DRIZZLE } from '../../database.tokens'
 import type { TAbilityRename } from '../mappers/ability-renames'
-import { DrizzlePartyMapper } from '../mappers/drizzle-party-mapper'
+import {
+  DrizzlePartyMapper,
+  type TPartyRow,
+} from '../mappers/drizzle-party-mapper'
 import { parties, partyActionReceipts } from '../schema'
 
 export const UUID =
@@ -41,11 +44,38 @@ export class DrizzlePartiesRepository implements PartiesRepository {
     })
   }
 
+  private async restore(db: Pick<Database, 'selectDistinct'>, row: TPartyRow) {
+    const state = row.state
+    if (
+      !state ||
+      typeof state !== 'object' ||
+      'completedDimensions' in state ||
+      !('lastDimensionCompletion' in state)
+    ) {
+      return DrizzlePartyMapper.toDomain(row, this.abilityRenames)
+    }
+    const summary = sql`${partyActionReceipts.response}->'lastDimensionCompletion'`
+    const history = await db
+      .selectDistinct({
+        dimensionCardId: sql<string>`${summary}->>'completedDimensionCardId'`,
+        name: sql<string>`${summary}->>'completedDimensionName'`,
+        completedAt: sql<string>`${summary}->>'completedAt'`,
+      })
+      .from(partyActionReceipts)
+      .where(
+        and(
+          eq(partyActionReceipts.partyId, row.id),
+          sql`${summary}->>'completedAt' is not null`
+        )
+      )
+    return DrizzlePartyMapper.toDomain(row, this.abilityRenames, history)
+  }
+
   async findById(id: string): Promise<Party | null> {
     // A coluna é `uuid`: outro texto faria o Postgres lançar; não existe, logo `null`.
     if (!UUID.test(id)) return null
     const [row] = await this.db.select().from(parties).where(eq(parties.id, id))
-    return row ? DrizzlePartyMapper.toDomain(row, this.abilityRenames) : null
+    return row ? this.restore(this.db, row) : null
   }
 
   async withLockedParty<T>(
@@ -64,9 +94,7 @@ export class DrizzlePartiesRepository implements PartiesRepository {
             .where(eq(parties.id, id))
             .for('update')
         : []
-      const current = row
-        ? DrizzlePartyMapper.toDomain(row, this.abilityRenames)
-        : null
+      const current = row ? await this.restore(tx, row) : null
       const revision = current?.revision ?? 1
       const before = current
         ? JSON.stringify(DrizzlePartyMapper.toDrizzle(current))

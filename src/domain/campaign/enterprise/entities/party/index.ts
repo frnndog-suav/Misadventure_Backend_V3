@@ -594,7 +594,14 @@ export type TDimensionCompletionResult = {
   completedAt: string
 }
 
+export type TCompletedDimension = Readonly<{
+  dimensionCardId: string
+  name: string
+  completedAt: string
+}>
+
 export interface TPartyProps {
+  completedDimensions?: readonly TCompletedDimension[]
   revision?: number
   name: string
   members: PartyMember[]
@@ -944,6 +951,28 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       this.props.config,
       context.cards
     )
+  }
+
+  get completedDimensions(): readonly TCompletedDimension[] {
+    const history = this.props.completedDimensions ?? []
+    const last = this.lastDimensionCompletion
+    if (
+      !last ||
+      history.some(
+        (entry) =>
+          entry.dimensionCardId === last.completedDimensionCardId &&
+          entry.completedAt === last.completedAt
+      )
+    )
+      return history
+    return [
+      ...history,
+      {
+        dimensionCardId: last.completedDimensionCardId,
+        name: last.completedDimensionName,
+        completedAt: last.completedAt,
+      },
+    ]
   }
 
   get lastDimensionCompletion(): TDimensionCompletionResult | null {
@@ -1846,6 +1875,14 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       }
     })
     this.props.savedAt = at
+    this.props.completedDimensions = [
+      ...this.completedDimensions,
+      {
+        dimensionCardId: dimension.id,
+        name: dimension.name,
+        completedAt: at.toISOString(),
+      },
+    ]
     this.props.lastDimensionCompletion = {
       completedDimensionCardId: dimension.id,
       completedDimensionName: dimension.name,

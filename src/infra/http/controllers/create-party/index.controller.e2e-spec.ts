@@ -69,6 +69,7 @@ describe('POST /parties (e2e)', () => {
             playerClasses: [{ playerClass: 'warrior', deckLockMet: true }],
             questBoard: [],
             openQuests: [],
+            paymentRestrictions: { attributes: [], costKinds: [] },
             questChoices: [],
             specializations: [],
             expansions: {
@@ -224,6 +225,14 @@ describe('POST /parties (e2e)', () => {
       pendingTrade: null,
       combat: null,
       lastCombatResult: null,
+      objectives: {
+        completedDimensions: [],
+        current: {
+          dimensionCardId: 'fixture.test-dimension',
+          name: expect.any(String),
+          steps: [],
+        },
+      },
       lastDimensionCompletion: null,
       createdAt: expect.stringMatching(ISO_UTC),
       savedAt: expect.stringMatching(ISO_UTC),

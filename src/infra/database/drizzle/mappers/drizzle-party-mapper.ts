@@ -16,6 +16,7 @@ import { UniqueEntityID } from '@/core/entities/unique-entity-id'
 import type { RngState } from '@/core/rng/seeded-rng'
 import {
   Party,
+  type TCompletedDimension,
   type TPartyProps,
 } from '@/domain/campaign/enterprise/entities/party'
 import { PartyMember } from '@/domain/campaign/enterprise/entities/party-member'
@@ -473,6 +474,27 @@ const boosterQueue = z.strictObject({
   boosterCardId: id,
   remaining: z.array(id).min(1),
 })
+const completedDimension = z.strictObject({
+  dimensionCardId: z.string(),
+  name: z.string(),
+  completedAt: z.iso.datetime(),
+})
+
+function legacyHistory(entries: readonly TCompletedDimension[]) {
+  const unique = new Map<string, TCompletedDimension>()
+  for (const entry of entries) {
+    const parsed = completedDimension.safeParse(entry)
+    if (parsed.success)
+      unique.set(
+        JSON.stringify([entry.dimensionCardId, entry.completedAt]),
+        parsed.data
+      )
+  }
+  return [...unique.values()].sort(
+    (a, b) => Date.parse(a.completedAt) - Date.parse(b.completedAt)
+  )
+}
+
 const dimensionCompletion = z.strictObject({
   completedDimensionCardId: id,
   completedDimensionName: z.string(),
@@ -1331,6 +1353,7 @@ const v11State = v8State.extend({
   pendingTrade: pendingTrade.optional(),
   automaticTradeAttempted: z.literal(true).optional(),
   grandPrizeRewards: z.array(pendingReward).optional(),
+  completedDimensions: z.array(completedDimension).optional(),
   lastDimensionCompletion: dimensionCompletion.nullable().optional(),
   ...v9Fields,
   ...stateFields(
@@ -1393,7 +1416,8 @@ export class DrizzlePartyMapper {
   /** Save corrompido lança: é falha de infraestrutura, não regra do jogo. */
   static toDomain(
     row: TPartyRow,
-    abilityRenames: readonly TAbilityRename[] = []
+    abilityRenames: readonly TAbilityRename[] = [],
+    receiptHistory: readonly TCompletedDimension[] = []
   ): Party {
     const status = partyStatusSchema.parse(row.status)
     // Save de antes da FEAT-43 (versão < 12): ids antigos → ids da migração (D-209 b).
@@ -1450,6 +1474,8 @@ export class DrizzlePartyMapper {
             const upgraded = upgradePendingReward(reward)
             return upgraded ? [upgraded] : []
           }),
+          completedDimensions:
+            state.completedDimensions ?? legacyHistory(receiptHistory),
           lastDimensionCompletion: state.lastDimensionCompletion,
           pendingTrade: state.pendingTrade,
           automaticTradeAttempted: state.automaticTradeAttempted,
@@ -1688,6 +1714,9 @@ export class DrizzlePartyMapper {
           party.pendingRewards[0].source.type !== 'grandPrize' && {
             pendingReward: pendingReward.parse(party.pendingRewards[0]),
           }),
+        ...(party.completedDimensions.length && {
+          completedDimensions: [...party.completedDimensions],
+        }),
         ...(party.lastDimensionCompletion && {
           lastDimensionCompletion: party.lastDimensionCompletion,
         }),
