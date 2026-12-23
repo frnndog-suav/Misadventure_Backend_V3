@@ -2,8 +2,10 @@ import type { RngState, SeededRng } from '@/core/rng/seeded-rng'
 import type {
   TCombatEventCard,
   TElement,
-  TEquipmentSlot,
+  TEnemy,
   TEnemyBehavior,
+  TEnemyTargetPriority,
+  TEquipmentSlot,
   TExecutableAbility,
   TModifier,
 } from '@/domain/catalog/enterprise/value-objects/card'
@@ -291,6 +293,8 @@ export type TCombatState = {
     phase: 'prepare' | 'attack'
     attacksRemaining: number
     enemyAbilitiesResolved?: number
+    /** O alvo é escolhido uma vez por turno (README B.30 b). */
+    targetMemberId?: string
   }
   enemies: readonly CombatEnemy[]
   abilityUsage?: readonly CombatAbilityUsage[]
@@ -1233,11 +1237,25 @@ function resolveEnemyAbilityTriggers(
   }
 }
 
+type EnemyAbilityOption = {
+  ability: TExecutableAbility
+  paid: CombatEnemy
+  wounded: CombatEnemy | undefined
+}
+
+/** O jogador que recebe o golpe, no que importa para estimar o dano. */
+type StrikeTarget = Pick<
+  CombatPlayer,
+  'health' | 'modifiers' | 'shield' | 'statuses' | 'passiveDefenses'
+>
+
 export function chooseEnemyAbility(
   state: TCombatState,
   enemy: CombatEnemy,
-  config: TGameConfigValues
-) {
+  config: TGameConfigValues,
+  target: StrikeTarget,
+  standingPlayers: number
+): EnemyAbilityOption | null {
   const block = state.card.enemies[enemy.blockIndex]
   const wounded = state.enemies
     .filter(
@@ -1283,11 +1301,12 @@ export function chooseEnemyAbility(
     const paid = payEnemyCosts(enemy, ability.cost, element)
     if (!paid) return []
     if (ability.target === 'ally' && !wounded) return []
-    return [{ ability: { ...ability, element }, paid }]
+    return [{ ability: { ...ability, element }, paid, wounded }]
   })
   for (const criterion of priority) {
     const ranked = options
-      .filter(({ ability }) => {
+      .filter((option) => {
+        const { ability } = option
         const selfBuff =
           ability.target === 'self' &&
           ability.effects.some((effect) => effect.mark === 'buff')
@@ -1311,6 +1330,29 @@ export function chooseEnemyAbility(
             return selfBuff || continuous
           case 'highestPower':
             return ability.power !== null
+          case 'area':
+            return (
+              standingPlayers >= 2 &&
+              (ability.channel?.releaseForm ?? ability.form) === 'area'
+            )
+          case 'finisher': {
+            const { strike } = prepareEnemyAbility(
+              state,
+              enemy,
+              option,
+              0,
+              config
+            )
+            return (
+              strike !== null &&
+              estimateEnemyStrike(strike, ability, enemy, target, config)
+                .damage >= target.health
+            )
+          }
+          default: {
+            const _exhaustive: never = criterion
+            return _exhaustive
+          }
         }
       })
       .sort((a, b) => {
@@ -1324,7 +1366,7 @@ export function chooseEnemyAbility(
             : 0) || preference(a.ability.id) - preference(b.ability.id)
         )
       })
-    if (ranked.length) return { ...ranked[0], wounded }
+    if (ranked.length) return ranked[0]
   }
   return null
 }
@@ -1384,7 +1426,7 @@ type GroupAreaTargets = {
 export function prepareEnemyAbility(
   state: TCombatState,
   actor: CombatEnemy,
-  option: NonNullable<ReturnType<typeof chooseEnemyAbility>>,
+  option: EnemyAbilityOption,
   use: number,
   config: TGameConfigValues
 ) {
@@ -1500,6 +1542,64 @@ export function prepareEnemyAbility(
 
   return { current, strike: { effects, form, modifiers } }
 }
+
+/** REQ-278: dano médio da habilidade (golpe e efeitos) num alvo, sem sorteio. */
+export function estimateEnemyStrike(
+  {
+    effects,
+    form,
+    modifiers,
+  }: NonNullable<ReturnType<typeof prepareEnemyAbility>['strike']>,
+  ability: TExecutableAbility,
+  source: Pick<CombatEnemy, 'statuses'>,
+  target: StrikeTarget,
+  config: TGameConfigValues
+) {
+  const { element } = ability
+  const base = {
+    targets: [
+      {
+        ...target.modifiers,
+        id: 'target',
+        health: target.health,
+        element: null,
+        shield: target.shield ?? false,
+        ...elementalDefense(
+          target.statuses ?? [],
+          element,
+          target.passiveDefenses
+        ),
+      },
+    ],
+    config,
+    element,
+    elemental: elementalRules(source.statuses),
+  }
+  const hit =
+    ability.power !== null &&
+    (form === 'targeted' || form === 'area' || form === 'projectile')
+      ? estimateCombatDamage({
+          ...base,
+          kind: 'attack',
+          form,
+          ...modifiers,
+          projectileAccuracyIncluded: true,
+        })[0]
+      : null
+  const probability = hit?.probability ?? 1
+  let damage = hit?.damage ?? 0
+  for (const effect of effects.flatMap((entry) => entry.activation)) {
+    if (effect.kind === 'effectDamage')
+      damage +=
+        probability *
+        estimateCombatDamage({
+          ...base,
+          kind: 'effect',
+          amount: effect.amount,
+        })[0].damage
+  }
+  return { damage, reflectedDamage: hit?.reflectedDamage ?? 0 }
+}
 function resolveEnemyAbilities(
   state: TCombatState,
   enemy: CombatEnemy,
@@ -1514,6 +1614,7 @@ function resolveEnemyAbilities(
   let brokenEquipment = player.brokenEquipment ?? []
   const limit =
     state.card.enemies[enemy.blockIndex].combatRules?.abilityUsesPerTurn ?? 1
+  const standingPlayers = groupArea?.fighters().length ?? 1
   for (
     let use = state.turn.enemyAbilitiesResolved ?? 0;
     use < limit && health > 0;
@@ -1522,7 +1623,13 @@ function resolveEnemyAbilities(
     const before = current
     const actor = current.enemies.find(({ id }) => id === enemy.id)!
     if (actor.health === 0) break
-    const option = chooseEnemyAbility(current, actor, config)
+    const option = chooseEnemyAbility(
+      current,
+      actor,
+      config,
+      player,
+      standingPlayers
+    )
     if (!option) break
     const { ability } = option
     player.update?.({
@@ -2109,19 +2216,98 @@ export function resolveCombatTurn(
   return finish()
 }
 
-export function enemyTarget<
-  T extends { memberId: string; health: number; defense: number },
->(behavior: TEnemyBehavior, candidates: readonly T[], last?: string) {
-  const preferred =
-    behavior === 'defensive'
-      ? candidates.find((t) => t.memberId === last)
-      : undefined
-  const key = behavior === 'hunter' ? 'health' : 'defense'
-  return (
-    preferred ??
-    candidates.reduce<T | undefined>(
-      (best, t) => (!best || t[key] < best[key] ? t : best),
-      undefined
-    )
-  )
+export type EnemyTargetCandidate = Pick<
+  CombatPlayer,
+  'health' | 'modifiers'
+> & {
+  memberId: string
+  /** Tem cura ou buff em aliado pronto para usar (REQ-287). */
+  healer?: () => boolean
+}
+
+/** REQ-287: cada critério filtra os melhores; o empate segue a ordem recebida. */
+export function enemyTarget<T extends EnemyTargetCandidate>(
+  block: TEnemy,
+  enemy: CombatEnemy,
+  candidates: readonly T[],
+  config: TGameConfigValues,
+  lastAttacker?: string
+): T | undefined {
+  let best = candidates
+  for (const criterion of block.combatRules?.targetPriority ??
+    config.enemyTargetPriorities[block.behavior]) {
+    if (best.length < 2) break
+    const kept = bestTargets(criterion, enemy, best, config, lastAttacker)
+    if (kept.length) best = kept
+  }
+  return best[0]
+}
+
+function bestTargets<T extends EnemyTargetCandidate>(
+  criterion: TEnemyTargetPriority,
+  enemy: CombatEnemy,
+  candidates: readonly T[],
+  config: TGameConfigValues,
+  lastAttacker: string | undefined
+): readonly T[] {
+  const lowest = (value: (candidate: T) => number) => {
+    const values = candidates.map(value)
+    const minimum = Math.min(...values)
+    return candidates.filter((_, index) => values[index] === minimum)
+  }
+  switch (criterion) {
+    case 'lowestDefense':
+      return lowest(({ modifiers }) => modifiers.defense)
+    case 'lowestHealth':
+      return lowest(({ health }) => health)
+    case 'lastAttacker':
+      return candidates.filter(({ memberId }) => memberId === lastAttacker)
+    case 'highestThreat':
+      return lowest(
+        ({ modifiers }) =>
+          -meanBasicDamage(
+            modifiers,
+            { health: enemy.health, modifiers: enemy.effectiveModifiers },
+            config
+          )
+      )
+    case 'knockoutChance':
+      return candidates.filter(
+        (candidate) =>
+          candidate.health <=
+          meanBasicDamage(enemy.effectiveModifiers, candidate, config)
+      )
+    case 'healer':
+      return candidates.filter(({ healer }) => healer?.())
+    default: {
+      const _exhaustive: never = criterion
+      return _exhaustive
+    }
+  }
+}
+
+function meanBasicDamage(
+  attacker: CombatPlayer['modifiers'],
+  target: Pick<CombatPlayer, 'health' | 'modifiers'>,
+  config: TGameConfigValues
+) {
+  const [result] = estimateCombatDamage({
+    kind: 'attack',
+    form: 'basic',
+    ...attacker,
+    element: null,
+    config,
+    targets: [
+      {
+        ...target.modifiers,
+        id: 'target',
+        health: target.health,
+        element: null,
+        resistant: false,
+        immune: false,
+        shield: false,
+      },
+    ],
+  })
+  return result.damage
 }

@@ -74,6 +74,78 @@ describe('UpdateGameConfigUseCase', () => {
     expect(config.values).toMatchObject(patch)
   })
 
+  const targetPriorities = {
+    aggressive: ['knockoutChance', 'healer', 'lowestDefense'],
+    defensive: ['lastAttacker', 'lowestDefense'],
+    support: ['highestThreat'],
+    hunter: ['lowestHealth'],
+  }
+
+  it('REQ-288: grava as listas de alvo por perfil, na ordem enviada', async () => {
+    const patch = { enemyTargetPriorities: targetPriorities }
+
+    expect((await sut.execute({ patch })).isRight()).toBe(true)
+    expect(repository.item?.values).toEqual({
+      ...GAME_CONFIG_DEFAULTS,
+      ...patch,
+    })
+  })
+
+  it.each([
+    ['não é objeto', [], 'enemyTargetPriorities', 'outOfRange'],
+    [
+      'lista vazia',
+      { ...targetPriorities, aggressive: [] },
+      'enemyTargetPriorities.aggressive',
+      'outOfRange',
+    ],
+    [
+      'critério repetido',
+      { ...targetPriorities, aggressive: ['healer', 'healer'] },
+      'enemyTargetPriorities.aggressive',
+      'outOfRange',
+    ],
+    [
+      'critério desconhecido',
+      { ...targetPriorities, aggressive: ['nope'] },
+      'enemyTargetPriorities.aggressive',
+      'outOfRange',
+    ],
+    [
+      'perfil ausente',
+      { ...targetPriorities, hunter: undefined },
+      'enemyTargetPriorities.hunter',
+      'outOfRange',
+    ],
+    [
+      'perfil desconhecido',
+      { ...targetPriorities, boss: ['healer'] },
+      'enemyTargetPriorities.boss',
+      'unknownKey',
+    ],
+  ])('REQ-288: recusa %s', async (_case, value, field, reason) => {
+    const result = await sut.execute({
+      patch: { enemyTargetPriorities: value },
+    })
+
+    expect(result.isLeft()).toBe(true)
+    if (result.isLeft())
+      expect(result.value.details).toEqual({ fields: [{ field, reason }] })
+    expect(repository.item).toBeNull()
+  })
+
+  it('REQ-289: aceita area e finisher em enemyAbilityPriorities', async () => {
+    const patch = {
+      enemyAbilityPriorities: {
+        ...GAME_CONFIG_DEFAULTS.enemyAbilityPriorities,
+        aggressive: ['finisher', 'area', 'highestPower'],
+      },
+    }
+
+    expect((await sut.execute({ patch })).isRight()).toBe(true)
+    expect(repository.item?.values).toMatchObject(patch)
+  })
+
   it('REQ-108: salva o percentual de fuga e a reserva e os devolve na consulta', async () => {
     const patch = {
       escapeVigorPercent: 35,

@@ -9,6 +9,7 @@ import {
   elementalRules,
   enemyTarget,
   chooseEnemyAbility,
+  estimateEnemyStrike,
   prepareEnemyAbility,
   reactToEnemyAbilityUse,
 } from '../combat'
@@ -21,7 +22,7 @@ export type Fighter = Pick<
   | 'statuses'
   | 'passiveDefenses'
   | 'elementBonuses'
-> & { memberId: string }
+> & { memberId: string; healer?: () => boolean }
 type Action = {
   targetId?: string
   targetIds?: readonly string[]
@@ -123,7 +124,6 @@ export function combatEstimate(
     const members = fighters.map((f) => ({
       ...f,
       health: f === actor ? health - total : f.health,
-      defense: f.modifiers.defense,
     }))
     // Each living enemy acts once, including those already seen this cycle.
     const pivot = current.order.indexOf(state.turn.actorId) + 1
@@ -135,8 +135,10 @@ export function combatEstimate(
       if (!enemy?.health || enemy.skippedTurns) continue
       const block = current.card.enemies[enemy.blockIndex]
       const selected = enemyTarget(
-        block.behavior,
+        block,
+        enemy,
         members.filter((m) => m.health > 0),
+        config,
         ids.includes(id) ? actor.memberId : current.group?.lastAttacker[id]
       )!
       current = {
@@ -158,7 +160,13 @@ export function combatEstimate(
       for (let use = 0; use < limit && selected.health > 0; use++) {
         const source = current.enemies.find((e) => e.id === id)!
         if (!source.health) break
-        const option = chooseEnemyAbility(current, source, config)
+        const option = chooseEnemyAbility(
+          current,
+          source,
+          config,
+          selected,
+          members.filter((m) => m.health > 0).length
+        )
         if (!option) break
         const prepared = prepareEnemyAbility(
           current,
@@ -169,59 +177,19 @@ export function combatEstimate(
         )
         current = prepared.current
         if (!prepared.strike) continue
-        const { effects, form, modifiers } = prepared.strike
         const { ability } = option
-        const { element } = ability
-        for (const member of form === 'area'
+        for (const member of prepared.strike.form === 'area'
           ? members.filter((m) => m.health > 0)
           : [selected]) {
-          const targets = [
-            {
-              ...member.modifiers,
-              id: member.memberId,
-              health: member.health,
-              element: null,
-              shield: member.shield ?? false,
-              ...elementalDefense(
-                member.statuses ?? [],
-                element,
-                member.passiveDefenses
-              ),
-            },
-          ]
-          const base = {
-            targets,
-            config,
-            element,
-            elemental: elementalRules(source.statuses),
-          }
-          let damage = 0
-          let probability = 1
-          if (
-            ability.power !== null &&
-            (form === 'targeted' || form === 'area' || form === 'projectile')
-          ) {
-            const [hit] = estimateCombatDamage({
-              ...base,
-              kind: 'attack',
-              form,
-              ...modifiers,
-              projectileAccuracyIncluded: true,
-            })
-            probability = hit.probability
-            damage += hit.damage
-            current = damageEnemy(current, id, hit.reflectedDamage, config)
-          }
-          for (const effect of effects.flatMap((e) => e.activation)) {
-            if (effect.kind === 'effectDamage')
-              damage +=
-                probability *
-                estimateCombatDamage({
-                  ...base,
-                  kind: 'effect',
-                  amount: effect.amount,
-                })[0].damage
-          }
+          const { damage, reflectedDamage } = estimateEnemyStrike(
+            prepared.strike,
+            ability,
+            source,
+            member,
+            config
+          )
+          if (reflectedDamage)
+            current = damageEnemy(current, id, reflectedDamage, config)
           member.health -= damage
           if (member.memberId === actor.memberId) total += damage
         }

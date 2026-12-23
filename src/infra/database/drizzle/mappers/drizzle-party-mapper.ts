@@ -43,6 +43,7 @@ import {
 } from '@/domain/campaign/enterprise/entities/party-member'
 import {
   ENEMY_ABILITY_PRIORITIES,
+  ENEMY_TARGET_PRIORITIES,
   ENEMY_BEHAVIORS,
   ELEMENTS,
   EQUIPMENT_SLOTS,
@@ -134,6 +135,7 @@ const configKeys = Object.keys(GAME_CONFIG_DEFAULTS).filter(
     key !== 'reserveDeck' &&
     key !== 'escapeVigorPercent' &&
     key !== 'enemyAbilityPriorities' &&
+    key !== 'enemyTargetPriorities' &&
     key !== 'aiPlayerPriorities' &&
     !Object.hasOwn(optionalNumericConfigLimits, key)
 ) as TLegacyConfigKey[]
@@ -161,6 +163,16 @@ const currentConfigSchema = configSchema.extend({
       z.enum(ENEMY_BEHAVIORS),
       z
         .array(z.enum(ENEMY_ABILITY_PRIORITIES))
+        .min(1)
+        .refine((values) => new Set(values).size === values.length)
+        .readonly()
+    )
+    .optional(),
+  enemyTargetPriorities: z
+    .record(
+      z.enum(ENEMY_BEHAVIORS),
+      z
+        .array(z.enum(ENEMY_TARGET_PRIORITIES))
         .min(1)
         .refine((values) => new Set(values).size === values.length)
         .readonly()
@@ -745,6 +757,7 @@ const combat = z.strictObject({
     phase: z.enum(['prepare', 'attack']),
     attacksRemaining: count,
     enemyAbilitiesResolved: count.optional(),
+    targetMemberId: id.optional(),
   }),
   enemies: z.array(
     z.strictObject({

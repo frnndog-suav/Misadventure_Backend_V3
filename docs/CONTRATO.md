@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.141 · **Data:** 2026-12-23
+> **Versão do contrato:** 1.143 · **Data:** 2026-12-23
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -5603,7 +5603,7 @@ Cada campanha nova guarda o valor vigente na criação. A diferença absoluta en
 3. Enviar separadamente 2,5 (JSON `2.5`), -1 e 51 para a mesma chave via PATCH. Cada resposta é `400 LAB_CONFIG_INVALID`. Em `error.details.fields`, o campo `field` é `aiPriorityTolerancePercent` e a razão `reason` é `notInteger` para 2,5 ou `outOfRange` para -1 e 51. O GET continua mostrando 50.
 4. Após `POST /lab/config/reset`, a resposta e o GET seguinte voltam aos padrões, incluindo 5 para a tolerância.
 
-### FEAT-46 — Critérios extras de alvo e de habilidade dos inimigos — `proposto (BE)`
+### FEAT-46 — Critérios extras de alvo e de habilidade dos inimigos — `implementado (BE)`
 
 README 18.1, 19.6, II.6 e B.30 (b). Extensão da FEAT-03 (laboratório), da FEAT-13 (`EnemyCombatRules`) e do Editor (FEAT-31). Sem rota nem código de erro novo. O backend escolhe o alvo e a habilidade; o frontend só edita e exibe as listas.
 
@@ -6004,3 +6004,5 @@ interface ActivatableEffect {
 | 1.139 | 2026-12-23 | BE | FEAT-45 `implementado (BE)` (T-227). Tolerância disponível no laboratório e por campanha. Mantidos os quatro cenários de aceite para validação integrada. |
 | 1.140 | 2026-12-23 | FE | FEAT-45 `validado`: os quatro cenários passaram contra o backend real, pela tela e sem MSW (T-325, SPEC-FRONTEND v2.135). Formato sem mudança. |
 | 1.141 | 2026-12-23 | BE | FEAT-46 `proposto (BE)` (T-228, README B.30 b). `enemyTargetPriorities` no laboratório, `combatRules.targetPriority` na carta, critérios `area` e `finisher`, recusas, glossário e oito cenários de aceite. |
+| 1.142 | 2026-12-23 | FE | FEAT-46 `acordado`, sem mudança de formato nem de cenários. Ordem de entrega: o FE precisa estar alinhado antes de alguém gravar os critérios novos em conteúdo ou no laboratório. O cliente atual descarta `combatRules.targetPriority` ao ler a carta (salvar no Editor a apagaria) e recusa respostas com `area` ou `finisher`. A chave `enemyTargetPriorities` sozinha não o afeta. |
+| 1.143 | 2026-12-23 | BE | FEAT-46 `implementado (BE)` (T-229 e T-230). Formato e oito cenários sem mudança. Critérios novos continuam fora do conteúdo real até o FE estar alinhado. |

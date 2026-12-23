@@ -11,6 +11,7 @@ import {
   ELEMENTS,
   ENCHANTMENT_KINDS,
   ENEMY_ABILITY_PRIORITIES,
+  ENEMY_TARGET_PRIORITIES,
   ENEMY_BEHAVIORS,
   ENEMY_CATEGORIES,
   ENEMY_TYPES,
@@ -250,6 +251,21 @@ const enemyModifiers = z.strictObject(
   }
 )
 
+/** REQ-288: a mesma recusa em todo bloco inimigo, com os textos do CONTRATO (FEAT-46). */
+const targetPriority = z
+  .array(z.enum(ENEMY_TARGET_PRIORITIES, { error: 'Formato inválido.' }))
+  .min(1, 'Não pode ficar vazio.')
+  .superRefine((criteria, ctx) => {
+    criteria.forEach((criterion, index) => {
+      if (criteria.indexOf(criterion) !== index)
+        ctx.addIssue({
+          code: 'custom',
+          path: [index],
+          message: 'Valor repetido.',
+        })
+    })
+  })
+
 /** REQ-261: no arquivo e na entrada o inimigo guarda só `abilityIds`; o save (D-209) guarda também as habilidades resolvidas. */
 const enemyOf = <T extends z.core.$ZodShape>(abilityFields: T) =>
   z.strictObject({
@@ -269,6 +285,7 @@ const enemyOf = <T extends z.core.$ZodShape>(abilityFields: T) =>
       .strictObject({
         abilityUsesPerTurn: z.number().int().positive().optional(),
         abilityPriority: z.array(z.enum(ENEMY_ABILITY_PRIORITIES)).optional(),
+        targetPriority: targetPriority.optional(),
         preferredAbilityIds: z.array(text).optional(),
       })
       .optional(),

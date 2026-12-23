@@ -5687,14 +5687,37 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         memberId,
         index,
         health,
-        defense: modifiers.defense,
         modifiers,
         statuses,
         shield,
         passiveDefenses,
         elementBonuses,
+        healer: () => this.supportsAllies(state, memberId, player, cards),
       }
     })
+  }
+
+  /** REQ-287 (`healer`): cura ou buff em aliado pronto; o custo não é conferido. */
+  private supportsAllies(
+    state: TCombatState,
+    memberId: string,
+    player: TPlayerState,
+    cards: ReadonlyMap<string, TCard>
+  ) {
+    return ABILITY_SLOTS.some((slot) =>
+      this.abilityCard(player, slot, cards)?.abilities.some(
+        (ability) =>
+          ability.id !== undefined &&
+          ability.form !== 'passive' &&
+          ability.target === 'ally' &&
+          ability.effects.some(
+            ({ mark, activation }) =>
+              mark === 'buff' || activation.some(({ kind }) => kind === 'heal')
+          ) &&
+          equippedAbility(player, cards, slot, ability.id, true) !== null &&
+          !combatAbilityUsage(state, memberId, slot, ability.id)?.cooldown
+      )
+    )
   }
 
   combatForecast(cards: ReadonlyMap<string, TCard>) {
@@ -5732,16 +5755,27 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       }
       const enemy = state.enemies.find(({ id }) => id === state.turn.actorId)
       if (!enemy) return
-      const behavior = state.card.enemies[enemy.blockIndex].behavior
       const candidates = this.combatFighters(state, cards)
-      const target = enemyTarget(
-        behavior,
-        candidates,
-        state.group.lastAttacker[enemy.id]
-      )
+      const target =
+        candidates.find(
+          ({ memberId }) => memberId === state.turn.targetMemberId
+        ) ??
+        enemyTarget(
+          state.card.enemies[enemy.blockIndex],
+          enemy,
+          candidates,
+          this.config,
+          state.group.lastAttacker[enemy.id]
+        )
       if (!target) return
       this.finishCombatTurn(
-        this.focusCombat(state, target.index),
+        this.focusCombat(
+          {
+            ...state,
+            turn: { ...state.turn, targetMemberId: target.memberId },
+          },
+          target.index
+        ),
         target.index,
         this.props.members[target.index].player,
         cards,

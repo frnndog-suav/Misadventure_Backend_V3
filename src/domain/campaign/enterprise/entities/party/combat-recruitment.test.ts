@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { UniqueEntityID } from '@/core/entities/unique-entity-id'
 import type {
   TCard,
+  TExecutableAbility,
   TZoneQuestCard,
 } from '@/domain/catalog/enterprise/value-objects/card'
 import {
@@ -9,6 +10,7 @@ import {
   makeDimensionCard,
   makeEffect,
   makeEnemy,
+  makeEquipmentCard,
   makeItemCard,
   makeZoneCard,
 } from '../../../../../../test/factories/make-card'
@@ -1411,5 +1413,200 @@ describe('REQ-189 e REQ-190 — recompensas e desfecho em grupo', () => {
         },
       ],
     })
+  })
+})
+
+describe('REQ-287 — alvo dos inimigos no combate em grupo', () => {
+  const ability = (
+    override: Partial<TExecutableAbility>
+  ): TExecutableAbility => ({
+    id: 'sweep',
+    name: 'Varredura',
+    text: '',
+    form: 'area',
+    target: 'allOpponents',
+    element: null,
+    cost: [],
+    power: 9,
+    effects: [],
+    cooldown: 0,
+    timing: 'combat',
+    classRestriction: [],
+    usesPerTurn: 1,
+    duration: null,
+    channel: null,
+    ...override,
+  })
+  const ambush = (override: Parameters<typeof makeEnemy>[0]) =>
+    makeCombatEventCard({
+      enemies: [
+        makeEnemy({
+          count: 1,
+          health: 50,
+          ...override,
+          modifiers: {
+            ...makeEnemy().modifiers,
+            attack: 6,
+            celerity: 10,
+            accuracy: 500,
+            ...override?.modifiers,
+          },
+        }),
+      ],
+      goodOutcome: { text: '', steps: [] },
+      badOutcome: { text: '', steps: [] },
+    })
+  const attacks = ({ party }: ReturnType<typeof encounter>) =>
+    party.combatUpdates.flatMap((update) =>
+      update.type === 'combatDamageResolved' && update.source === 'attack'
+        ? [update.targetId]
+        : []
+    )
+
+  it('REQ-287: a área não troca o alvo já escolhido no turno', () => {
+    // Menor vida antes da área: human (20 < 21). Depois dela, o ajudante sem
+    // Defesa fica com menos vida, mas o ataque básico segue no human.
+    const base = makePlayerState().modifiers
+    const human = combatMember('human', 'human', 9, { health: 20 })
+    const helper = combatMember('ai', 'aiHelper', 8, {
+      health: 21,
+      modifiers: { ...base, celerity: 8, defense: 0 },
+    })
+    const trial = ambush({ behavior: 'hunter', abilities: [ability({})] })
+    const setup = encounter([human, helper], human, [human, helper], trial)
+    recruit(setup, 'ai')
+
+    const afterArea = setup.party.combatUpdates.flatMap((update) =>
+      update.type === 'combatDamageResolved' && update.source === 'ability'
+        ? [update.targetHealth]
+        : []
+    )
+    expect(afterArea[1]).toBeLessThan(afterArea[0])
+    expect(attacks(setup)).toEqual(['human'])
+  })
+
+  const staff = (override: Partial<TExecutableAbility> = {}) =>
+    makeEquipmentCard({
+      id: 'fixture.staff',
+      modifiers: [],
+      abilities: [
+        ability({
+          id: 'mend',
+          form: 'targeted',
+          target: 'ally',
+          power: null,
+          cost: [{ kind: 'spendVigor', amount: 999 }],
+          effects: [
+            makeEffect({
+              cost: [],
+              activation: [{ kind: 'heal', amount: 5 }],
+            }),
+          ],
+          ...override,
+        }),
+      ],
+    })
+
+  it.each([
+    ['com cura em aliado, mesmo sem poder pagar', staff(), false, 'ai'],
+    [
+      'com buff em aliado',
+      staff({
+        effects: [
+          makeEffect({
+            cost: [],
+            activation: [
+              {
+                kind: 'modifierPercent',
+                changes: [{ modifier: 'attack', percent: 10 }],
+              },
+            ],
+            duration: { kind: 'forCombatCycles', cycles: 1 },
+            mark: 'buff',
+          }),
+        ],
+      }),
+      false,
+      'ai',
+    ],
+    ['com cura só em si', staff({ target: 'self' }), false, 'human'],
+    ['fora de combate', staff({ timing: 'outsideCombat' }), false, 'human'],
+    ['com habilidades anuladas', staff(), true, 'human'],
+  ])('REQ-287: healer %s', (_case, equipment, silenced, expected) => {
+    const human = combatMember('human', 'human', 9)
+    const helper = combatMember('ai', 'aiHelper', 8, {
+      equipment: { ...makePlayerState().equipment, weapon: equipment.id },
+      ...(silenced && {
+        statuses: [
+          {
+            statusId: 'silence',
+            sourceCardId: 'fixture.silence',
+            effectIndex: 0,
+            text: '',
+            mark: 'debuff',
+            duration: { kind: 'infinite' },
+            remaining: null,
+            activation: [{ kind: 'nullifyAbilities', slots: [], tags: [] }],
+          },
+        ],
+      }),
+    })
+    const trial = ambush({ combatRules: { targetPriority: ['healer'] } })
+    const setup = encounter(
+      [human, helper],
+      human,
+      [human, helper],
+      trial,
+      undefined,
+      new Map(cards).set(trial.id, trial).set(equipment.id, equipment)
+    )
+    recruit(setup, 'ai')
+    expect(attacks(setup)).toEqual([expected])
+  })
+
+  it.each([
+    [false, 'human'],
+    [true, 'ai'],
+  ])('REQ-287: healer em recarga (%s) → alvo %s', (used, expected) => {
+    const equipment = staff({ cost: [], cooldown: 3 })
+    const human = combatMember('human', 'human', 20, {
+      equipment: { ...makePlayerState().equipment, weapon: equipment.id },
+    })
+    const helper = combatMember('ai', 'aiHelper', 8, {
+      health: 15,
+      modifiers: { ...makePlayerState().modifiers, celerity: 8, defense: 0 },
+    })
+    const trial = ambush({
+      combatRules: { targetPriority: ['healer', 'lowestDefense'] },
+    })
+    const setup = encounter(
+      [human, helper],
+      human,
+      [human, helper],
+      trial,
+      undefined,
+      new Map(cards).set(trial.id, trial).set(equipment.id, equipment)
+    )
+    recruit(setup, 'ai')
+    const { party, combatId, catalog } = setup
+    if (used)
+      expect(
+        party
+          .takeCombatAction(
+            {
+              type: 'useAbility',
+              combatId,
+              turnId: party.combat!.turn.id,
+              equipmentSlot: 'weapon',
+              abilityId: 'mend',
+              targetId: 'ai',
+            },
+            catalog,
+            now
+          )
+          .isRight()
+      ).toBe(true)
+    expect(combatAction(setup, { type: 'endCombatTurn' }).isRight()).toBe(true)
+    expect(attacks(setup)).toEqual([expected])
   })
 })

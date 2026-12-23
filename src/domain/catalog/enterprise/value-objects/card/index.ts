@@ -224,8 +224,21 @@ export const ENEMY_ABILITY_PRIORITIES = [
   'selfBuffOrContinuous',
   'supportWoundedAlly',
   'highestPower',
+  'area',
+  'finisher',
 ] as const
 export type TEnemyAbilityPriority = (typeof ENEMY_ABILITY_PRIORITIES)[number]
+
+/** README B.30 (b), REQ-287. */
+export const ENEMY_TARGET_PRIORITIES = [
+  'lowestDefense',
+  'lowestHealth',
+  'lastAttacker',
+  'highestThreat',
+  'knockoutChance',
+  'healer',
+] as const
+export type TEnemyTargetPriority = (typeof ENEMY_TARGET_PRIORITIES)[number]
 
 /** README 17.2 regra 8, REQ-250: custos aceitos em `unitCost`. */
 export const AMPLIFY_COST_KINDS = [
@@ -518,6 +531,7 @@ export type TEnemy = Readonly<{
   combatRules?: Readonly<{
     abilityUsesPerTurn?: number
     abilityPriority?: readonly TEnemyAbilityPriority[]
+    targetPriority?: readonly TEnemyTargetPriority[]
     preferredAbilityIds?: readonly string[]
   }>
 }>

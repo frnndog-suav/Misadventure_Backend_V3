@@ -6,6 +6,7 @@ import {
   GAME_CONFIG_DEFAULTS,
   MOUNT_DEFAULTS,
 } from '@/domain/lab/enterprise/value-objects/game-config/defaults'
+import { createCombat } from '@/domain/campaign/enterprise/combat'
 import type { Party } from '@/domain/campaign/enterprise/entities/party'
 import { PartyMember } from '@/domain/campaign/enterprise/entities/party-member'
 import { noExpansions } from '@/domain/campaign/enterprise/markets'
@@ -306,6 +307,34 @@ describe('DrizzlePartyMapper', () => {
         fighting.savedAt
       ).value
     ).toBe('combatDecisionExpired')
+  })
+
+  it('REQ-287: preserva o alvo do turno inimigo num combate salvo', () => {
+    const party = usedRngParty()
+    const [member] = party.members
+    const state = createCombat(
+      'fight',
+      makeCombatEventCard(),
+      member.id.toString(),
+      member.player,
+      GAME_CONFIG_DEFAULTS
+    )
+    const turn = { ...state.turn, targetMemberId: member.id.toString() }
+    const row = DrizzlePartyMapper.toDrizzle(
+      makeParty({
+        status: 'inSession',
+        members: [member],
+        combat: { ...state, turn },
+      })
+    )
+    const restored = DrizzlePartyMapper.toDomain({
+      ...row,
+      state: JSON.parse(JSON.stringify(row.state)),
+    })
+    expect(restored.combatSnapshot().combat?.turn).toEqual(turn)
+    expect(restored.describeCombat(new Map())?.turn).not.toHaveProperty(
+      'targetMemberId'
+    )
   })
 
   it('REQ-172: preserva quantidades de conclusão no save e na projeção HTTP', () => {
@@ -1298,6 +1327,30 @@ describe('DrizzlePartyMapper', () => {
       { cardId: 'fixture.endurance-basic', copies: 30 },
       { cardId: 'fixture.strength-basic', copies: 30 },
     ])
+  })
+
+  it('REQ-288: a campanha guarda as listas de alvo; save sem a chave usa os padrões', () => {
+    const enemyTargetPriorities = {
+      ...GAME_CONFIG_DEFAULTS.enemyTargetPriorities,
+      aggressive: ['knockoutChance' as const, 'healer' as const],
+    }
+    const party = makeParty({
+      config: { ...GAME_CONFIG_DEFAULTS, enemyTargetPriorities },
+    })
+    const row = JSON.parse(
+      JSON.stringify(DrizzlePartyMapper.toDrizzle(party))
+    ) as TPartyRow
+    const read = () =>
+      DrizzlePartyMapper.toDomain({
+        ...row,
+        createdAt: party.createdAt,
+        savedAt: party.savedAt,
+      }).config.enemyTargetPriorities
+
+    expect(read()).toEqual(enemyTargetPriorities)
+    const { config } = row.state as { config: Record<string, unknown> }
+    delete config.enemyTargetPriorities
+    expect(read()).toEqual(GAME_CONFIG_DEFAULTS.enemyTargetPriorities)
   })
 
   it('REQ-68: ida e volta preserva build, pasta e as chaves novas da config', () => {

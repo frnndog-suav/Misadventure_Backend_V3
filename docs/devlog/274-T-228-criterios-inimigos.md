@@ -1,6 +1,6 @@
 # T-228 — Critérios extras dos inimigos e proposta da FEAT-46
 
-2026-12-23 · Aguarda acordo FE · SPEC-BACKEND v1.112 · CONTRATO v1.141 · Horas 0 (auto, 11:11–11:16)
+2026-12-23 · Concluída · SPEC-BACKEND v1.112 · CONTRATO v1.141 · Horas 0 (auto, 11:11–11:16)
 
 ## Objetivo e decisões
 
@@ -29,3 +29,7 @@ Sem erros de espaços. Mensagens e motivos conferidos contra `content-messages.t
 Levar README e CONTRATO v1.141 ao frontend. T-228 continua `[ ]` até a seção voltar `acordado`. Depois, T-229 com autorização. O ROADMAP (linha da FEAT-46, ainda "a aprovar") é atualizado no acordo, como na T-225.
 
 Commit sugerido `docs/propose feat-46 enemy targeting criteria (t-228)`
+
+## Revisão 2026-12-23
+
+O frontend devolveu a FEAT-46 `acordado` (CONTRATO v1.142, ROADMAP v1.107), sem mudança de formato nem de cenários. T-228 concluída.

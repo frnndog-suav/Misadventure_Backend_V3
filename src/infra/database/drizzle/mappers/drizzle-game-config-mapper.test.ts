@@ -22,6 +22,22 @@ describe('DrizzleGameConfigMapper', () => {
     })
   })
 
+  it('REQ-288: guarda só as listas de alvo ajustadas e as lê de volta', () => {
+    const enemyTargetPriorities = {
+      ...GAME_CONFIG_DEFAULTS.enemyTargetPriorities,
+      hunter: ['healer' as const, 'lowestHealth' as const],
+    }
+    const values = DrizzleGameConfigMapper.toDrizzle(
+      GameConfig.create({ ...GAME_CONFIG_DEFAULTS, enemyTargetPriorities })
+    )
+
+    expect(values).toEqual({ enemyTargetPriorities })
+    expect(DrizzleGameConfigMapper.toDomain({ values }).values).toEqual({
+      ...GAME_CONFIG_DEFAULTS,
+      enemyTargetPriorities,
+    })
+  })
+
   it('REQ-09: chave salva que não existe mais é ignorada', () => {
     const config = DrizzleGameConfigMapper.toDomain({
       values: { removedKey: 99, baseHealth: 30 },

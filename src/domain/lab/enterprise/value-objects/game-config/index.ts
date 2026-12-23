@@ -3,6 +3,8 @@ import { ValueObject } from '@/core/value-object'
 import {
   ENEMY_ABILITY_PRIORITIES,
   ENEMY_BEHAVIORS,
+  ENEMY_TARGET_PRIORITIES,
+  type TEnemyBehavior,
 } from '@/domain/catalog/enterprise/value-objects/card'
 
 import {
@@ -10,7 +12,6 @@ import {
   GAME_CONFIG_LIMITS,
   isAiPlayerPriorities,
   type TGameConfigKey,
-  type TEnemyAbilityPriorities,
   type TGameConfigValues,
   type TReserveDeckEntry,
 } from './defaults'
@@ -82,7 +83,18 @@ export class GameConfig extends ValueObject<TGameConfigValues> {
         continue
       }
       if (field === 'enemyAbilityPriorities') {
-        next.enemyAbilityPriorities = validateEnemyAbilityPriorities(
+        next.enemyAbilityPriorities = validateEnemyPriorities(
+          field,
+          ENEMY_ABILITY_PRIORITIES,
+          value,
+          issues
+        )
+        continue
+      }
+      if (field === 'enemyTargetPriorities') {
+        next.enemyTargetPriorities = validateEnemyPriorities(
+          field,
+          ENEMY_TARGET_PRIORITIES,
           value,
           issues
         )
@@ -127,12 +139,19 @@ export class GameConfig extends ValueObject<TGameConfigValues> {
   }
 }
 
-function validateEnemyAbilityPriorities(
+/** Uma lista de critérios por perfil; com problema, o valor devolvido não é usado. */
+function validateEnemyPriorities<T extends string>(
+  field: 'enemyAbilityPriorities' | 'enemyTargetPriorities',
+  criteria: readonly T[],
   input: unknown,
   issues: TGameConfigIssue[]
-): TEnemyAbilityPriorities {
-  const field = 'enemyAbilityPriorities'
-  const priorities = { ...GAME_CONFIG_DEFAULTS.enemyAbilityPriorities }
+): Record<TEnemyBehavior, readonly T[]> {
+  const priorities: Record<TEnemyBehavior, readonly T[]> = {
+    aggressive: [],
+    defensive: [],
+    support: [],
+    hunter: [],
+  }
   if (!isPlainObject(input)) {
     issues.push({ field, reason: 'outOfRange' })
     return priorities
@@ -146,9 +165,9 @@ function validateEnemyAbilityPriorities(
     const values = input[behavior]
     if (
       !Array.isArray(values) ||
-      values.length < GAME_CONFIG_LIMITS.enemyAbilityPriorities.minEntries ||
+      values.length < GAME_CONFIG_LIMITS[field].minEntries ||
       new Set(values).size !== values.length ||
-      !values.every((value) => ENEMY_ABILITY_PRIORITIES.includes(value))
+      !values.every((value) => criteria.includes(value))
     ) {
       issues.push({ field: `${field}.${behavior}`, reason: 'outOfRange' })
       continue

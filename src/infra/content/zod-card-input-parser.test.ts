@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import {
   makeAttributeCard,
   makeCombatEventCard,
+  makeDimensionCard,
   makeEnemy,
   makeRandomEventCard,
   makeZoneCard,
@@ -125,6 +126,62 @@ describe('ZodCardInputParser (D-46)', () => {
     const result = parser.parse(input)
     expect(result.isRight()).toBe(true)
     expect(result.value).toEqual(input)
+  })
+
+  describe('REQ-288: combatRules.targetPriority', () => {
+    const enemyWith = (combatRules: unknown) => ({
+      ...(toCardInput(makeCombatEventCard()).enemies as object[])[0],
+      combatRules,
+    })
+    const combatEvent = (combatRules: unknown) => ({
+      ...toCardInput(makeCombatEventCard()),
+      enemies: [enemyWith(combatRules)],
+    })
+    const dimension = (combatRules: unknown) => ({
+      ...toCardInput(makeDimensionCard()),
+      completion: {
+        zoneTitle: 'Porto',
+        requirement: [],
+        grandPrize: { cards: [], gold: 0 },
+        finalBoss: {
+          title: 'Chefe',
+          flavorText: null,
+          enemies: [enemyWith(combatRules)],
+          noEscape: false,
+        },
+      },
+    })
+
+    it('aceita a lista e os critérios novos, na mesma ordem', () => {
+      const input = combatEvent({
+        targetPriority: ['healer', 'lowestHealth'],
+        abilityPriority: ['finisher', 'area', 'highestPower'],
+      })
+      expect(parser.parse(input).value).toEqual(input)
+    })
+
+    it.each([
+      ['vazia', [], '', 'Não pode ficar vazio.'],
+      ['repetida', ['healer', 'healer'], '.1', 'Valor repetido.'],
+      ['desconhecida', ['nope'], '.0', 'Formato inválido.'],
+    ])(
+      'recusa lista %s no evento e no chefe',
+      (_case, list, suffix, message) => {
+        const path = `enemies.0.combatRules.targetPriority${suffix}`
+        expect(
+          parser.parse(combatEvent({ targetPriority: list })).value
+        ).toEqual([{ path, reason: 'invalidFormat', message }])
+        expect(parser.parse(dimension({ targetPriority: list })).value).toEqual(
+          [
+            {
+              path: `completion.finalBoss.${path}`,
+              reason: 'invalidFormat',
+              message,
+            },
+          ]
+        )
+      }
+    )
   })
 
   it('REQ-43: corpo no formato → CardInput', () => {

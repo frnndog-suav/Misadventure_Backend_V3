@@ -13,6 +13,7 @@ interface TGameConfigRow {
 const STRUCTURED_KEYS = [
   'reserveDeck',
   'enemyAbilityPriorities',
+  'enemyTargetPriorities',
   'aiPlayerPriorities',
 ] as const
 

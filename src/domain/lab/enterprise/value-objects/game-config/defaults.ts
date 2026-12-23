@@ -8,6 +8,7 @@ export type TReserveDeckEntry =
 import type {
   TEnemyAbilityPriority,
   TEnemyBehavior,
+  TEnemyTargetPriority,
 } from '@/domain/catalog/enterprise/value-objects/card'
 
 const COMBAT_NUMERIC_DEFAULTS = {
@@ -38,6 +39,10 @@ export const COMBAT_NUMERIC_LIMITS = {
 
 export type TEnemyAbilityPriorities = Readonly<
   Record<TEnemyBehavior, readonly TEnemyAbilityPriority[]>
+>
+
+export type TEnemyTargetPriorities = Readonly<
+  Record<TEnemyBehavior, readonly TEnemyTargetPriority[]>
 >
 
 const QUEST_DEFAULTS = {
@@ -267,6 +272,7 @@ export interface TGameConfigValues extends Record<
   number
 > {
   enemyAbilityPriorities: TEnemyAbilityPriorities
+  enemyTargetPriorities: TEnemyTargetPriorities
   aiPlayerPriorities: readonly TAiPlayerPriority[]
   aiPriorityTolerancePercent: number
   escapeVigorPercent: number
@@ -311,7 +317,10 @@ export type TGameConfigKey = keyof TGameConfigValues
 
 export type TNumericGameConfigKey = Exclude<
   TGameConfigKey,
-  'reserveDeck' | 'enemyAbilityPriorities' | 'aiPlayerPriorities'
+  | 'reserveDeck'
+  | 'enemyAbilityPriorities'
+  | 'enemyTargetPriorities'
+  | 'aiPlayerPriorities'
 >
 
 export interface TGameConfigLimit {
@@ -353,6 +362,12 @@ export const GAME_CONFIG_DEFAULTS: Readonly<TGameConfigValues> = Object.freeze({
     defensive: ['selfBuffOrContinuous', 'highestPower'],
     support: ['supportWoundedAlly', 'highestPower'],
     hunter: ['highestPower'],
+  } as const,
+  enemyTargetPriorities: {
+    aggressive: ['lowestDefense'],
+    defensive: ['lastAttacker', 'lowestDefense'],
+    support: ['lowestDefense'],
+    hunter: ['lowestHealth'],
   } as const,
   aiPriorityTolerancePercent: 5,
   escapeVigorPercent: 20,
@@ -408,10 +423,12 @@ export const GAME_CONFIG_LIMITS: Readonly<
   Record<TNumericGameConfigKey, Readonly<TGameConfigLimit>> & {
     reserveDeck: Readonly<{ minEntries: number; minWeight: number }>
     enemyAbilityPriorities: Readonly<{ minEntries: number }>
+    enemyTargetPriorities: Readonly<{ minEntries: number }>
   }
 > = Object.freeze({
   ...COMBAT_NUMERIC_LIMITS,
   enemyAbilityPriorities: { minEntries: 1 },
+  enemyTargetPriorities: { minEntries: 1 },
   aiPriorityTolerancePercent: { min: 0, max: 50 },
   escapeVigorPercent: { min: 0, max: 100 },
   reserveDeck: { minEntries: 1, minWeight: 1 },
