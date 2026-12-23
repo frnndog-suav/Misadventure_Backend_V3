@@ -67,6 +67,7 @@ export function consumables(
       (id) => copies.find((c) => c.copyId === id)!.cardId
     )
     candidates.push({
+      projected: changed,
       action: {
         type: 'prepare',
         operation: 'activate',

@@ -8,11 +8,15 @@ import {
 } from '../../../../../test/factories/make-party'
 import {
   makeZoneCard,
+  makeEquipmentCard,
   makeDimensionCard,
   makeCombatEventCard,
   makeEnemy,
 } from '../../../../../test/factories/make-card'
-import { AI_PLAYER_PRIORITIES } from '@/domain/lab/enterprise/value-objects/game-config/defaults'
+import {
+  GAME_CONFIG_DEFAULTS,
+  AI_PLAYER_PRIORITIES,
+} from '@/domain/lab/enterprise/value-objects/game-config/defaults'
 import { movesTowardLocations } from './quest-movement'
 import { aiTurnIntents } from '.'
 import { turnGoal, reserveForBoss } from './goal'
@@ -144,4 +148,50 @@ it('REQ-282 keeps a safe event exactly once', () => {
   expect(decide(21, false).filter((a) => a.type === 'startEvent')).toHaveLength(
     1
   )
+})
+
+it('REQ-283 recovery opens the route to the boss without changing the party', () => {
+  const weapon = makeEquipmentCard({ modifiers: [] })
+  const catalog = new Map(cards).set(weapon.id, weapon)
+  const actor = PartyMember.create(
+    {
+      characterName: 'Lia',
+      kind: 'human',
+      player: makePlayerState({
+        health: 1,
+        vigor: 10,
+        inventory: [{ cardId: weapon.id, quantity: 1 }],
+      }),
+    },
+    new UniqueEntityID('ai')
+  )
+  const party = makeParty({
+    status: 'inSession',
+    members: [actor],
+    turnOrder: [actor.id],
+    config: {
+      ...GAME_CONFIG_DEFAULTS,
+      recoverHealthPercent: 100,
+      aiPlayerPriorities: [
+        'dimensionCompletion',
+        'peak',
+        'avoidKnockout',
+        'quests',
+        'gold',
+      ],
+    },
+  })
+  const dimension = makeDimensionCard({
+    completion: {
+      zoneTitle: target.title,
+      requirement: [],
+      grandPrize: { cards: [], gold: 0 },
+      finalBoss: fight,
+    },
+  })
+  const actions = aiTurnIntents(party, catalog, dimension, [], false)
+  expect(actions[0].type).toBe('recover')
+  expect(actions.some((a) => a.type === 'prepare')).toBe(true)
+  expect(actor.player.health).toBe(1)
+  expect(party.turn.actionPoints).toBe(3)
 })

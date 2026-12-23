@@ -2888,8 +2888,12 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     return cards.get(id)
   }
 
-  previewFight(card: TCombatEventCard, cards: ReadonlyMap<string, TCard>) {
-    const { player, id } = this.props.members[this.actorIndex()]
+  previewFight(
+    card: TCombatEventCard,
+    cards: ReadonlyMap<string, TCard>,
+    player = this.props.members[this.actorIndex()].player
+  ) {
+    const { id } = this.props.members[this.actorIndex()]
     const memberId = id.toString()
     const state = createCombat(
       'preview',

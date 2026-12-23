@@ -1,3 +1,9 @@
+import { compareCandidates, rankSequences } from './sequence'
+import {
+  PartyMember,
+  maxHealthOf,
+  type TPlayerState,
+} from '../entities/party-member'
 import { fightRisk, prioritize } from './goal'
 import { missingCompletionItems } from '../trade'
 import { scavengeTargets } from '../scavenge'
@@ -11,7 +17,7 @@ import type { TAiPlayerPriority } from '@/domain/lab/enterprise/value-objects/ga
 import { combatCandidates } from './combat'
 import { cardValues } from './information'
 import type { Party } from '../entities/party'
-import { maxHealthOf } from '../entities/party-member'
+import { withWornState } from '../equipment-state'
 import { sellOffersOf } from '../market-trade'
 import { capacitiesOf } from '../markets'
 import type { TPartyAction, TTradeAction } from '../party-action'
@@ -22,6 +28,8 @@ import { movesTowardLocations, movesTowardQuests } from './quest-movement'
 type AiTurnAction = Exclude<TPartyAction, TTradeAction>
 
 export type Candidate = {
+  projected?: TPlayerState
+  pointsLeft?: number
   vigorCost?: number
   action: AiTurnAction
   scores?: Partial<Record<TAiPlayerPriority, number>>
@@ -41,17 +49,27 @@ export function aiTurnIntents(
     classes,
     canStartEvent
   )
-  const { aiPlayerPriorities } = party.config
-  return candidates
-    .sort((first, second) => {
-      for (const priority of aiPlayerPriorities) {
-        const difference =
-          (second.scores?.[priority] ?? 0) - (first.scores?.[priority] ?? 0)
-        if (difference !== 0) return difference
-      }
-      return (first.vigorCost ?? 0) - (second.vigorCost ?? 0)
-    })
-    .map(({ action }) => action)
+  if (!candidates.some((c) => c.projected && c.pointsLeft)) {
+    return candidates
+      .sort(compareCandidates(party.config.aiPlayerPriorities))
+      .map((c) => c.action)
+  }
+  return rankSequences(
+    candidates,
+    party.config.aiPlayerPriorities,
+    ({ projected, pointsLeft }) => {
+      if (!projected || !pointsLeft) return []
+      return turnCandidates(
+        party,
+        cards,
+        dimension,
+        classes,
+        canStartEvent,
+        projected,
+        pointsLeft
+      )
+    }
+  ).ranked.map(({ action }) => action)
 }
 
 function turnCandidates(
@@ -59,11 +77,23 @@ function turnCandidates(
   cards: ReadonlyMap<string, TCard>,
   dimension: TDimensionCard | null,
   classes: readonly TClassDefinition[],
-  canStartEvent: boolean
+  canStartEvent: boolean,
+  projected?: TPlayerState,
+  points = party.turn.actionPoints
 ): Candidate[] {
-  const actor = party.members.find(({ id }) => id.equals(party.turn.memberId))
+  let actor = party.members.find(({ id }) => id.equals(party.turn.memberId))
   if (!actor) return []
-  const { player } = party.combatActor || actor
+  const original = (party.combatActor || actor).player
+  if (projected)
+    actor = PartyMember.create(
+      {
+        kind: actor.kind,
+        characterName: actor.characterName,
+        player: projected,
+      },
+      actor.id
+    )
+  const player = projected ?? (party.combatActor || actor).player
   const trigger = party.triggeredEffectChoice
   const effect = trigger?.effects[0]
   if (trigger && effect) {
@@ -80,7 +110,9 @@ function turnCandidates(
   }
 
   const combat = party.describeCombat(cards)
-  const others = party.members.map((m) => m.player).filter((p) => p !== player)
+  const others = party.members
+    .map((m) => m.player)
+    .filter((p) => p !== original)
   const value = cardValues(player, cards, others)
   if (combat) return combatCandidates(party, cards, combat, player, value)
 
@@ -125,24 +157,29 @@ function turnCandidates(
   const boss = completion?.finalBoss
   const bossRisk =
     boss && dimension
-      ? fightRisk(party, cards, {
-          ...boss,
-          type: 'combatEvent',
-          id: dimension.id,
-          collectionId: dimension.collectionId,
-          goodOutcome: { text: '' },
-          badOutcome: { text: '' },
-        })
+      ? fightRisk(
+          party,
+          cards,
+          {
+            ...boss,
+            type: 'combatEvent',
+            id: dimension.id,
+            collectionId: dimension.collectionId,
+            goodOutcome: { text: '' },
+            badOutcome: { text: '' },
+          },
+          player
+        )
       : 0
   const next =
     canStartEvent && zone
       ? party.previewEvent(zone, dimension, cards)
       : undefined
   const eventRisk =
-    next?.type === 'combatEvent' ? fightRisk(party, cards, next) : 0
+    next?.type === 'combatEvent' ? fightRisk(party, cards, next, player) : 0
   let rest = false
   let approaching = false
-  if (completion && zone && party.turn.actionPoints > 0) {
+  if (completion && zone && points > 0) {
     const missing = missingCompletionItems(player, completion.requirement)
     const ready = !missing.length
     const map = party.dimension.map
@@ -152,7 +189,7 @@ function turnCandidates(
     const here = zone.title === completion.zoneTitle
     approaching = ready && (here || routes.length > 0)
     if (approaching && bossRisk <= 0.5) {
-      if (party.canCompleteDimension(zone, dimension))
+      if (projected ? here : party.canCompleteDimension(zone, dimension))
         candidates.push({
           action: { type: 'completeDimension' },
           scores: { dimensionCompletion: 1 },
@@ -219,11 +256,7 @@ function turnCandidates(
   const seenGeneric = new Set<'takeTrialQuest' | 'trainWithMentor'>()
   const { questChoices } = party.questState(actor, cards, classes)
   for (const { actionPoints, gold, ...action } of questChoices) {
-    if (
-      actionPoints > party.turn.actionPoints ||
-      action.type === 'abandonQuest'
-    )
-      continue
+    if (actionPoints > points || action.type === 'abandonQuest') continue
     if (action.type === 'takeTrialQuest' || action.type === 'trainWithMentor') {
       if (seenGeneric.has(action.type)) continue
       seenGeneric.add(action.type)
@@ -236,7 +269,7 @@ function turnCandidates(
           : 1
     candidates.push({ action, scores: { quests: progress / 3, gold: -gold } })
   }
-  if (party.turn.actionPoints > 0) {
+  if (points > 0) {
     for (const { action, cost } of movesTowardQuests(
       party.dimension.map,
       player,
@@ -277,6 +310,11 @@ function turnCandidates(
               operations: [{ operation: 'buySingle', slotIndex }],
             },
             scores: { peak: 0.75, gold: -price },
+            projected: {
+              ...player,
+              gold: player.gold - price,
+              inventory: [...player.inventory, { cardId, quantity: 1 }],
+            },
           })
       }
     }
@@ -378,7 +416,7 @@ function turnCandidates(
   )
   const gain = draw.reduce((sum, id) => sum + value(id), 0)
   if (
-    party.turn.actionPoints > 0 &&
+    points > 0 &&
     (gain > 0 ||
       player.health < maxHealthOf(player) ||
       player.vigor < player.peak)
@@ -391,6 +429,65 @@ function turnCandidates(
       },
     })
   candidates.push({ action: { type: 'endTurn' } })
+  for (const c of candidates) {
+    const action = c.action
+    c.pointsLeft = points - (action.type === 'prepare' ? 0 : 1)
+    if (!c.pointsLeft) continue
+    if (action.type === 'move')
+      c.projected = { ...player, zoneId: action.zoneId }
+    if (action.type === 'recover') {
+      const restore = (now: number, max: number, percent: number) =>
+        Math.min(max, now + Math.max(1, Math.floor((max * percent) / 100)))
+      c.projected = {
+        ...player,
+        health: restore(
+          player.health,
+          maxHealthOf(player),
+          party.config.recoverHealthPercent
+        ),
+        vigor: restore(
+          player.vigor,
+          player.peak,
+          party.config.recoverVigorPercent
+        ),
+        hand: [...player.hand, ...draw],
+        deck: player.deck.slice(draw.length),
+      }
+    }
+    if (action.type === 'prepare' && action.operation === 'equip') {
+      const item = cards.get(action.cardId)
+      if (item?.type !== 'equipment') continue
+      const slot = player.inventory.findIndex((i) => i.cardId === item.id)
+      if (slot < 0) continue
+      const incoming = player.inventory[slot]
+      const weapon = cards.get(player.equipment.weapon ?? '')
+      if (
+        item.slot === 'shield' &&
+        weapon?.type === 'equipment' &&
+        weapon.blocksShield
+      )
+        continue
+      const removeShield = item.slot === 'weapon' && item.blocksShield
+      const base = removeShield
+        ? withWornState(player, 'shield', undefined)
+        : player
+      c.projected = {
+        ...withWornState(base, item.slot, incoming.equipmentState),
+        equipment: {
+          ...player.equipment,
+          ...(removeShield && { shield: null }),
+          [item.slot]: item.id,
+        },
+        inventory: player.inventory.flatMap((i, index) =>
+          index !== slot
+            ? [i]
+            : i.quantity > 1
+              ? [{ ...i, quantity: i.quantity - 1 }]
+              : []
+        ),
+      }
+    }
+  }
   return prioritize(
     candidates,
     party.config.aiPlayerPriorities,

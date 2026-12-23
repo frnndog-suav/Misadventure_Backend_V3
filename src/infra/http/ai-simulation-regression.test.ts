@@ -90,6 +90,16 @@ describe('SimulateAiCampaignsUseCase — regressão de desempenho (D-165)', () =
 
 const BASELINE = join(process.cwd(), 'test/fixtures/simulation/feat-44.json')
 
+it.runIf(process.env.MEASURE_AI === '1')(
+  'REQ-283: mede a carga máxima em processo',
+  async () => {
+    const report = await simulate(6, 100, 300)
+    expect(report.runs).toHaveLength(100)
+    expect(report.maxRounds).toBe(300)
+  },
+  180_000
+)
+
 it('REQ-277: compara a IA com a linha de base da T-218 e verifica o determinismo', async () => {
   const baseline = JSON.parse(readFileSync(BASELINE, 'utf8')) as Awaited<
     ReturnType<typeof simulate>

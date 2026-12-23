@@ -1,0 +1,37 @@
+# 266 — T-222 — Sequências curtas e desempenho
+
+2026-12-22 · aguardando medição HTTP · SPEC-BACKEND v1.107 · CONTRATO v1.135 · horas a preencher
+
+## Objetivo e decisões
+
+FEAT-44, REQ-283, D-222 e D-224. A busca ordena sequências de até três ações com largura quatro e teto de 200 avaliações de sequência. A geração das opções precede a contagem. Conta o maior avanço por prioridade, soma o saldo de ouro e desempata por Vigor e pela primeira ação. Mantém alternativas para recusa pelos validadores. O laço existente pede novas intenções após cada aplicação.
+
+Projeções locais de movimento, recuperação, compra de equipamento, equipar e consumíveis. As demais ações encerram o ramo, inclusive combate e eventos. O retrato não simula reposição do mercado nem sorteios. A prévia de risco aceita o jogador projetado. Sem mudança de save ou ponte.
+
+## Arquivos
+
+Em src/domain/campaign/enterprise, ai-turn/{index,sequence,sequence.test,goal,goal.test,consumables}.ts e entities/party/index.ts. Também src/infra/http/ai-simulation-regression.test.ts, test/measure-ai-283.sh e docs/devlog/{README,266-T-222-sequencias}.md.
+
+## Verificação
+
+```bash
+cd /d/Github/Misadventure_Backend_V3
+npm run typecheck
+npm test -- enterprise/ai-turn entities/party/ simulate-ai-campaigns run-ai-simulation ai-simulation/index.test.ts ai-simulation-regression.test.ts --silent=false --maxWorkers=3 take-party-action enterprise/combat drizzle-party-mapper.test.ts enterprise/activatable-effects enterprise/effect-payment
+MEASURE_AI=1 npm test -- ai-simulation-regression.test.ts -t REQ-283 --reporter=verbose
+```
+
+Primeira falha por ausência de sequence.ts. O cenário do chefe falhou até a previsão considerar a vida recuperada. SWC precisou carregar o módulo nativo fora do sandbox. Tipos e ESLint dos arquivos de IA e regressão passaram. 49 arquivos, 906 testes verdes e uma medição opcional executada separadamente. Carga máxima em processo, 57,824 s e 52,191 s após ajuste. REQ-277 com 20 execuções por configuração (2 IAs, semente 42 e 6 IAs, semente 7), determinismo confirmado. Como na T-218, conclusão e nocautes por 100 rodadas em zero, média de rodadas até conclusão nula. Melhora estrita pendente.
+
+## Retomada
+
+Com PostgreSQL e depois API local na porta 3000, laboratório habilitado e fixture da T-125, o autor mede em outro Git Bash. Evitar uso concorrente do laboratório. O script ajusta maxPlayers e os tetos de simulação e restaura os três valores ao sair. Com curl simulado, 68,2 s passou e 68,3 s falhou, ambos com restauração.
+
+```bash
+cd /d/Github/Misadventure_Backend_V3
+bash test/measure-ai-283.sh
+```
+
+Esperado HTTP 200, 6 IAs, semente 42, 100 execuções, teto 300, até 68,2 s. Registrar o retorno antes de fechar T-222. Próxima tarefa T-223, REQ-284.
+
+Commit sugerido `feat/plan short ai action sequences (t-222)`.

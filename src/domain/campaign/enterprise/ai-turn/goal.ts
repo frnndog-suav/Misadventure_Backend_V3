@@ -1,3 +1,4 @@
+import type { TPlayerState } from '../entities/party-member'
 import type { TAiPlayerPriority } from '@/domain/lab/enterprise/value-objects/game-config/defaults'
 import type { Candidate } from '.'
 import type { Party } from '../entities/party'
@@ -45,9 +46,10 @@ export function reserveForBoss({ action, vigorCost }: Candidate) {
 export function fightRisk(
   party: Party,
   cards: ReadonlyMap<string, TCard>,
-  fight: TCombatEventCard
+  fight: TCombatEventCard,
+  player?: TPlayerState
 ) {
-  const { state, fighter } = party.previewFight(fight, cards)
+  const { state, fighter } = party.previewFight(fight, cards, player)
   const risk = knockoutRisk(state, [fighter], party.config)
   return Math.min(...state.enemies.map((enemy) => risk({ targetId: enemy.id })))
 }
