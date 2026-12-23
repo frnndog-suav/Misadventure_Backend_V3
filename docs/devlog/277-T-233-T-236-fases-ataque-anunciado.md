@@ -62,3 +62,16 @@ FEAT47_API_URL=http://localhost:3347 node test/prepare-feat-47.cjs campaigns
 Ponte FEAT-47, CONTRATO v1.147 e ROADMAP v1.112. Seis campanhas separadas para o FE, conferidas por GET. Usar os IDs do aviso, pois os nomes se repetem. Manter API e banco até o retorno dos oito cenários. Só então avaliar o fechamento da T-236.
 
 Commit sugerido `test/stabilize announced attack cancellation after escape (t-236)`
+
+## 2026-12-23 — Preparação da T-329 · Horas a preencher
+
+Atualizados `docs/ROADMAP.md` v1.113 conforme aviso da T-328 e esta entrada. CONTRATO v1.147 mantido. Com PostgreSQL e API temporária ativos, repetido o comando de campanhas acima. GET /health retornou ok e 1.147. GET /parties/{id} confirmou os seis combates em fase 0, com anúncio pendente apenas em alvo-fugiu.
+
+- `limite-exato` — `24ba89ea-0a87-4bd0-b1b4-a0b25b46e9d2`
+- `duas-fases` — `4089c016-2bd4-4ae1-88fe-6e10b670ba46`
+- `anuncio` — `faf6e02e-b68e-4dd7-ac32-6c6e4af6f130`
+- `silencio` — `6d11f7e3-e33d-45da-95de-eb8540f612f4`
+- `perde-turno` — `da366fab-18c0-4ad7-b8fb-5c5aafde8206`
+- `alvo-fugiu` — `4333f2ec-3599-4deb-9c6d-94055d5c867e`
+
+Manter os serviços até o retorno dos oito cenários sem MSW. A T-236 aguarda a validação da T-329.
