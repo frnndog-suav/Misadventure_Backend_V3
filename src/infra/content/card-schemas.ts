@@ -95,6 +95,7 @@ const executableAbility = legacyAbility.extend({
     .nullable(),
   amplify: abilityAmplify.nullable().default(null),
   specializationRestriction: z.array(specializationRef).default([]),
+  telegraphed: z.boolean().default(false),
 })
 /** REQ-259: a habilidade da lista global (`AbilityInput` e item de `abilities.json`). */
 export const libraryAbilitySchema = executableAbility.extend({
@@ -251,20 +252,54 @@ const enemyModifiers = z.strictObject(
   }
 )
 
-/** REQ-288: a mesma recusa em todo bloco inimigo, com os textos do CONTRATO (FEAT-46). */
-const targetPriority = z
-  .array(z.enum(ENEMY_TARGET_PRIORITIES, { error: 'Formato inválido.' }))
-  .min(1, 'Não pode ficar vazio.')
-  .superRefine((criteria, ctx) => {
-    criteria.forEach((criterion, index) => {
-      if (criteria.indexOf(criterion) !== index)
-        ctx.addIssue({
-          code: 'custom',
-          path: [index],
-          message: 'Valor repetido.',
-        })
+/** REQ-288 e REQ-292: a mesma recusa em todo bloco inimigo, com os textos do CONTRATO (FEAT-46). */
+const criteriaList = <const T extends readonly [string, ...string[]]>(
+  criteria: T
+) =>
+  z
+    .array(z.enum(criteria, { error: 'Formato inválido.' }))
+    .min(1, 'Não pode ficar vazio.')
+    .superRefine((list, ctx) => {
+      list.forEach((criterion, index) => {
+        if (list.indexOf(criterion) !== index)
+          ctx.addIssue({
+            code: 'custom',
+            path: [index],
+            message: 'Valor repetido.',
+          })
+      })
     })
-  })
+const targetPriority = criteriaList(ENEMY_TARGET_PRIORITIES)
+
+const OUT_OF_RANGE = 'Valor fora da faixa permitida.'
+/** REQ-292: textos do CONTRATO (FEAT-47). */
+const enemyPhases = z
+  .array(
+    z.strictObject({
+      healthBelowPercent: z
+        .number()
+        .int(OUT_OF_RANGE)
+        .min(1, OUT_OF_RANGE)
+        .max(99, OUT_OF_RANGE),
+      behavior: z
+        .enum(ENEMY_BEHAVIORS, { error: 'Formato inválido.' })
+        .optional(),
+      abilityPriority: criteriaList(ENEMY_ABILITY_PRIORITIES).optional(),
+      targetPriority: targetPriority.optional(),
+      abilityIds: z.array(text).optional(),
+      modifiers: z
+        .strictObject(
+          Object.fromEntries(
+            MODIFIERS.map((modifier) => [
+              modifier,
+              z.number().int(OUT_OF_RANGE).optional(),
+            ])
+          ) as { [K in TModifier]: z.ZodOptional<z.ZodNumber> }
+        )
+        .optional(),
+    })
+  )
+  .min(1, 'Não pode ficar vazio.')
 
 /** REQ-261: no arquivo e na entrada o inimigo guarda só `abilityIds`; o save (D-209) guarda também as habilidades resolvidas. */
 const enemyOf = <T extends z.core.$ZodShape>(abilityFields: T) =>
@@ -289,8 +324,32 @@ const enemyOf = <T extends z.core.$ZodShape>(abilityFields: T) =>
         preferredAbilityIds: z.array(text).optional(),
       })
       .optional(),
+    phases: enemyPhases.optional(),
   })
-const enemy = enemyOf({ abilityIds: z.array(text) })
+const enemy = enemyOf({ abilityIds: z.array(text) }).superRefine(
+  ({ abilityIds, phases = [] }, ctx) => {
+    const issue = (path: (string | number)[], message: string) =>
+      ctx.addIssue({ code: 'custom', path: ['phases', ...path], message })
+    const cited = new Set<string>()
+    phases.forEach((phase, index) => {
+      if (
+        index > 0 &&
+        phase.healthBelowPercent >= phases[index - 1].healthBelowPercent
+      )
+        issue(
+          [index, 'healthBelowPercent'],
+          'O limite precisa ser menor que o da fase anterior.'
+        )
+      phase.abilityIds?.forEach((id, position) => {
+        const path = [index, 'abilityIds', position]
+        if (!abilityIds.includes(id))
+          issue(path, 'A habilidade informada não existe neste bloco.')
+        else if (cited.has(id)) issue(path, 'Valor repetido.')
+        cited.add(id)
+      })
+    })
+  }
+)
 /** O inimigo como o save o guarda: habilidades resolvidas e, desde a FEAT-43, os ids. */
 export const savedEnemy = enemyOf({
   abilities: z.array(ability),

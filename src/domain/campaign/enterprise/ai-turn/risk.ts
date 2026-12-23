@@ -8,10 +8,12 @@ import {
   elementalDefense,
   elementalRules,
   enemyTarget,
-  chooseEnemyAbility,
+  currentEnemyBlock,
   estimateEnemyStrike,
+  planEnemyAbility,
   prepareEnemyAbility,
   reactToEnemyAbilityUse,
+  withAnnouncement,
 } from '../combat'
 
 export type Fighter = Pick<
@@ -133,7 +135,7 @@ export function combatEstimate(
     ]) {
       const enemy = current.enemies.find((e) => e.id === id)
       if (!enemy?.health || enemy.skippedTurns) continue
-      const block = current.card.enemies[enemy.blockIndex]
+      const block = currentEnemyBlock(current, enemy)
       const selected = enemyTarget(
         block,
         enemy,
@@ -160,14 +162,22 @@ export function combatEstimate(
       for (let use = 0; use < limit && selected.health > 0; use++) {
         const source = current.enemies.find((e) => e.id === id)!
         if (!source.health) break
-        const option = chooseEnemyAbility(
+        const plan = planEnemyAbility(
           current,
           source,
           config,
           selected,
-          members.filter((m) => m.health > 0).length
+          members.filter((m) => m.health > 0).map((m) => m.memberId),
+          use
         )
-        if (!option) break
+        if (!plan) break
+        if (plan.type === 'announce') {
+          current = withAnnouncement(current, id, plan.announcement)
+          continue
+        }
+        if (use === 0) current = withAnnouncement(current, id, null)
+        if (plan.type === 'cancel') continue
+        const { option, targetIds } = plan
         const prepared = prepareEnemyAbility(
           current,
           source,
@@ -178,8 +188,10 @@ export function combatEstimate(
         current = prepared.current
         if (!prepared.strike) continue
         const { ability } = option
-        for (const member of prepared.strike.form === 'area'
-          ? members.filter((m) => m.health > 0)
+        for (const member of targetIds || prepared.strike.form === 'area'
+          ? members.filter(
+              (m) => m.health > 0 && (targetIds?.includes(m.memberId) ?? true)
+            )
           : [selected]) {
           const { damage, reflectedDamage } = estimateEnemyStrike(
             prepared.strike,

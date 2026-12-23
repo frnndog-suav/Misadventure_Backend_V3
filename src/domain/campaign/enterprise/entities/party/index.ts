@@ -68,6 +68,7 @@ import {
   combatIsTerminal,
   combatTurnStarted,
   createCombat,
+  currentEnemyBlock,
   cycleOrder,
   nextCombatTurn,
   enemyWithModifiers,
@@ -1292,6 +1293,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         element: enemy.element,
         effectiveModifiers: enemy.effectiveModifiers,
         statuses: enemy.statuses,
+        phase: enemy.phase,
+        announcement: enemy.announcement,
       })),
       escape: this.combatEscape(state, player, cards),
       attackTargetIds: combatAttackTargets(state, player.health),
@@ -1342,7 +1345,11 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
                     enemy.id,
                     null,
                     ability,
-                    ability.form === 'passive'
+                    ability.form === 'passive' &&
+                      // REQ-290: a passiva bloqueada por uma fase não vale ainda.
+                      currentEnemyBlock(state, enemy).abilities.includes(
+                        ability
+                      )
                   ),
                 ]
           )
@@ -5761,7 +5768,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
           ({ memberId }) => memberId === state.turn.targetMemberId
         ) ??
         enemyTarget(
-          state.card.enemies[enemy.blockIndex],
+          currentEnemyBlock(state, enemy),
           enemy,
           candidates,
           this.config,

@@ -219,6 +219,8 @@ export function contentIssueMessage(issue: TContentIssue): string {
       return 'Informe um apelido de 1 a 80 caracteres ou null para limpá-lo.'
     case 'enemyAbilityRestricted':
       return 'Habilidade exclusiva de inimigo não tem restrição de classe nem de especialização.'
+    case 'telegraphNotAllowed':
+      return 'Só habilidades exclusivas de inimigos, que não sejam Passivas nem Canalizadas, podem ser anunciadas.'
     case 'abilityNotFound':
       return 'A habilidade não existe na lista.'
     case 'abilityHolderMismatch':

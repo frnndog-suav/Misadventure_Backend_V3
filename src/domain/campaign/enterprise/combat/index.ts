@@ -1,4 +1,5 @@
 import type { RngState, SeededRng } from '@/core/rng/seeded-rng'
+import { MODIFIERS } from '@/domain/catalog/enterprise/value-objects/card'
 import type {
   TCombatEventCard,
   TElement,
@@ -266,6 +267,15 @@ type CombatEnemy = {
   effectiveModifiers: Readonly<Record<TModifier, number>>
   statuses: readonly TPlayerStatus[]
   skippedTurns?: number
+  /** REQ-290: quantas fases já começaram. */
+  phase: number
+  announcement: TEnemyAnnouncement | null
+}
+
+/** REQ-291: a habilidade que o inimigo usa no próximo turno dele. */
+export type TEnemyAnnouncement = {
+  abilityId: string
+  targetIds: readonly string[]
 }
 
 export type TCombatState = {
@@ -376,6 +386,19 @@ export type TCombatUpdate = { combatId: string } & (
       amplifiedUnits: number
     }
   | { type: 'combatEffectActivated'; actorId: string; effectId: string }
+  | { type: 'combatPhaseEntered'; actorId: string; phase: number }
+  | {
+      type: 'combatAbilityAnnounced'
+      actorId: string
+      abilityId: string
+      targetIds: string[]
+    }
+  | {
+      type: 'combatAnnouncementCanceled'
+      actorId: string
+      abilityId: string
+      reason: 'silenced' | 'turnSkipped' | 'noTarget' | 'unavailable'
+    }
   | {
       type: 'combatDamageResolved'
       actorId: string | null
@@ -460,6 +483,27 @@ function reportDamage(
     ...result,
     targetHealth: health(result.targetId),
     actorHealth: health(actorId),
+  })
+}
+
+/** REQ-290 e REQ-291: fases iniciadas e anúncios cancelados entre dois estados. */
+function reportEnemyChanges(
+  player: CombatPlayer,
+  before: TCombatState,
+  after: TCombatState
+) {
+  after.enemies.forEach((enemy, index) => {
+    const previous = before.enemies[index]
+    const actor = { combatId: after.id, actorId: enemy.id }
+    for (let phase = previous.phase + 1; phase <= enemy.phase; phase++)
+      player.update?.({ type: 'combatPhaseEntered', ...actor, phase })
+    if (previous.announcement && !enemy.announcement && enemy.health > 0)
+      player.update?.({
+        type: 'combatAnnouncementCanceled',
+        ...actor,
+        abilityId: previous.announcement.abilityId,
+        reason: abilitiesNullified(enemy) ? 'silenced' : 'turnSkipped',
+      })
   })
 }
 
@@ -644,6 +688,8 @@ export function createCombat(
       element: enemy.element,
       effectiveModifiers: enemy.modifiers,
       statuses: [],
+      phase: 0,
+      announcement: null,
     }))
   )
   const enemies = printedEnemies.map((enemy) =>
@@ -745,12 +791,81 @@ export function nextCombatTurn(
   }
 }
 
+/** REQ-290: o bloco impresso com as fases já iniciadas e sem as habilidades bloqueadas. */
+export function currentEnemyBlock(
+  state: Pick<TCombatState, 'card'>,
+  { blockIndex, phase }: Pick<CombatEnemy, 'blockIndex' | 'phase'>
+): TEnemy {
+  const block = state.card.enemies[blockIndex]
+  if (!block.phases) return block
+  const locked = new Set(
+    block.phases.slice(phase).flatMap(({ abilityIds }) => abilityIds ?? [])
+  )
+  return block.phases.slice(0, phase).reduce<TEnemy>(
+    (current, entered) => {
+      const { abilityPriority, targetPriority } = entered
+      const modifiers = { ...current.modifiers }
+      for (const modifier of MODIFIERS)
+        modifiers[modifier] += entered.modifiers?.[modifier] ?? 0
+      return {
+        ...current,
+        modifiers,
+        behavior: entered.behavior ?? current.behavior,
+        combatRules: {
+          ...current.combatRules,
+          ...(abilityPriority && { abilityPriority }),
+          ...(targetPriority && { targetPriority }),
+        },
+      }
+    },
+    {
+      ...block,
+      abilities: block.abilities.filter(
+        ({ id }) => id === undefined || !locked.has(id)
+      ),
+    }
+  )
+}
+
+function abilitiesNullified({ statuses }: Pick<CombatEnemy, 'statuses'>) {
+  return statuses.some(({ activation }) =>
+    activation.some(({ kind }) => kind === 'nullifyAbilities')
+  )
+}
+
+/**
+ * REQ-290 e REQ-291: inicia as fases que a vida atual alcançou (os limites são
+ * decrescentes) e cancela o anúncio de quem caiu, foi silenciado ou perde o turno.
+ */
+function settleEnemy(
+  state: Pick<TCombatState, 'card'>,
+  enemy: CombatEnemy
+): CombatEnemy {
+  const { health, maxHealth } = enemy
+  const reached =
+    health === 0
+      ? 0
+      : (state.card.enemies[enemy.blockIndex].phases ?? []).filter(
+          ({ healthBelowPercent }) =>
+            health * 100 < healthBelowPercent * maxHealth
+        ).length
+  return {
+    ...enemy,
+    phase: Math.max(enemy.phase, reached),
+    announcement:
+      health === 0 || enemy.skippedTurns || abilitiesNullified(enemy)
+        ? null
+        : enemy.announcement,
+  }
+}
+
 export function enemyWithModifiers(
   state: Pick<TCombatState, 'card' | 'enemies' | 'abilityUsage'>,
-  enemy: CombatEnemy,
+  current: CombatEnemy,
   config: TGameConfigValues
-) {
-  const block = state.card.enemies[enemy.blockIndex]
+): CombatEnemy {
+  const enemy = settleEnemy(state, current)
+  const block = currentEnemyBlock(state, enemy)
   const statuses = enemy.statuses.map((status) => ({
     ...status,
     activation: status.activation.map((effect) =>
@@ -922,7 +1037,7 @@ export function applyEnemyEffect(
   config: TGameConfigValues,
   sourceCardId = state.card.id
 ) {
-  let changed = enemy
+  let changed = settleEnemy(state, enemy)
   for (const activation of effect.activation) {
     switch (activation.kind) {
       case 'heal':
@@ -935,13 +1050,13 @@ export function applyEnemyEffect(
         }
         break
       case 'loseLife':
-        changed = {
+        changed = settleEnemy(state, {
           ...changed,
           health:
             activation.amount === 'halfHealth'
               ? Math.ceil(changed.health / 2)
               : Math.max(0, changed.health - activation.amount),
-        }
+        })
         break
       case 'restoreVigor':
         if (changed.vigor !== null)
@@ -1038,6 +1153,7 @@ export function resolvePlayerAbility(
       attacked = true
       missed ||= result.hit === false
       reflected += result.reflectedDamage
+      const beforeHit = current
       current = damageEnemy(
         current,
         enemy.id,
@@ -1047,6 +1163,7 @@ export function resolvePlayerAbility(
       )
       health = Math.max(0, health - result.reflectedDamage)
       reportDamage(player, current, state.memberId, 'ability', result, health)
+      reportEnemyChanges(player, beforeHit, current)
       current = interruptChannel(
         current,
         state.memberId,
@@ -1100,6 +1217,7 @@ export function resolvePlayerAbility(
                 : undefined
             ),
           })
+          const beforeHit = current
           current = damageEnemy(
             current,
             enemy.id,
@@ -1115,6 +1233,7 @@ export function resolvePlayerAbility(
             result,
             health
           )
+          reportEnemyChanges(player, beforeHit, current)
         }
         if (activation.kind === 'swapCombatOrder') {
           const order = [...current.order]
@@ -1146,6 +1265,7 @@ export function resolvePlayerAbility(
         ),
       }
       current = refreshEnemyCountModifiers(beforeEffect, current, config)
+      reportEnemyChanges(player, beforeEffect, current)
     }
   }
   return {
@@ -1189,7 +1309,7 @@ function resolveEnemyAbilityTriggers(
   if (!actor?.health) return state
 
   let changed = actor
-  const block = state.card.enemies[actor.blockIndex]
+  const block = currentEnemyBlock(state, actor)
   for (const ability of block.abilities) {
     if (
       ability.id === undefined ||
@@ -1249,29 +1369,14 @@ type StrikeTarget = Pick<
   'health' | 'modifiers' | 'shield' | 'statuses' | 'passiveDefenses'
 >
 
-export function chooseEnemyAbility(
+/** As habilidades que o inimigo pode usar e pagar agora. */
+function enemyAbilityOptions(
   state: TCombatState,
   enemy: CombatEnemy,
-  config: TGameConfigValues,
-  target: StrikeTarget,
-  standingPlayers: number
-): EnemyAbilityOption | null {
-  const block = state.card.enemies[enemy.blockIndex]
-  const wounded = state.enemies
-    .filter(
-      (ally) =>
-        ally.id !== enemy.id && ally.health > 0 && ally.health < ally.maxHealth
-    )
-    .sort((a, b) => a.health - b.health)[0]
-  const preferences = block.combatRules?.preferredAbilityIds ?? []
-  const priority =
-    block.combatRules?.abilityPriority ??
-    config.enemyAbilityPriorities[block.behavior]
-  const silenced = enemy.statuses.some(({ activation }) =>
-    activation.some(({ kind }) => kind === 'nullifyAbilities')
-  )
-  const options = block.abilities.flatMap((ability) => {
-    if (silenced) return []
+  wounded: CombatEnemy | undefined
+): EnemyAbilityOption[] {
+  if (abilitiesNullified(enemy)) return []
+  return currentEnemyBlock(state, enemy).abilities.flatMap((ability) => {
     if (
       ability.id === undefined ||
       ability.form === 'passive' ||
@@ -1303,6 +1408,30 @@ export function chooseEnemyAbility(
     if (ability.target === 'ally' && !wounded) return []
     return [{ ability: { ...ability, element }, paid, wounded }]
   })
+}
+
+export function chooseEnemyAbility(
+  state: TCombatState,
+  enemy: CombatEnemy,
+  config: TGameConfigValues,
+  target: StrikeTarget,
+  standingPlayers: number
+): EnemyAbilityOption | null {
+  const block = currentEnemyBlock(state, enemy)
+  const wounded = state.enemies
+    .filter(
+      (ally) =>
+        ally.id !== enemy.id && ally.health > 0 && ally.health < ally.maxHealth
+    )
+    .sort((a, b) => a.health - b.health)[0]
+  const preferences = block.combatRules?.preferredAbilityIds ?? []
+  const priority =
+    block.combatRules?.abilityPriority ??
+    config.enemyAbilityPriorities[block.behavior]
+  // REQ-291: no máximo um anúncio pendente por inimigo.
+  const options = enemyAbilityOptions(state, enemy, wounded).filter(
+    ({ ability }) => !(ability.telegraphed && enemy.announcement)
+  )
   for (const criterion of priority) {
     const ranked = options
       .filter((option) => {
@@ -1369,6 +1498,82 @@ export function chooseEnemyAbility(
     if (ranked.length) return ranked[0]
   }
   return null
+}
+
+/**
+ * O que o inimigo faz com um uso de habilidade (REQ-291): o anúncio de um turno
+ * anterior ocupa o primeiro uso, mesmo cancelado; uma habilidade anunciada só
+ * marca os alvos. `null` = nada a usar.
+ */
+export function planEnemyAbility(
+  state: TCombatState,
+  enemy: CombatEnemy,
+  config: TGameConfigValues,
+  target: StrikeTarget,
+  standingIds: readonly string[],
+  use: number
+):
+  | {
+      type: 'use'
+      option: EnemyAbilityOption
+      /** Só na execução de um anúncio: os alvos anunciados ainda de pé. */
+      targetIds?: readonly string[]
+    }
+  | { type: 'announce'; announcement: TEnemyAnnouncement }
+  | { type: 'cancel'; abilityId: string; reason: 'noTarget' | 'unavailable' }
+  | null {
+  if (use === 0 && enemy.announcement) {
+    const { abilityId, targetIds } = enemy.announcement
+    const living = state.enemies.filter(({ health }) => health > 0)
+    const remaining = targetIds.filter(
+      (id) => standingIds.includes(id) || living.some((ally) => ally.id === id)
+    )
+    if (!remaining.length)
+      return { type: 'cancel', abilityId, reason: 'noTarget' }
+    const option = enemyAbilityOptions(
+      state,
+      { ...enemy, announcement: null },
+      living.find(({ id }) => id === remaining[0])
+    ).find(({ ability }) => ability.id === abilityId)
+    return option
+      ? { type: 'use', option, targetIds: remaining }
+      : { type: 'cancel', abilityId, reason: 'unavailable' }
+  }
+  const option = chooseEnemyAbility(
+    state,
+    enemy,
+    config,
+    target,
+    standingIds.length
+  )
+  if (!option) return null
+  const { ability, wounded } = option
+  if (!ability.telegraphed) return { type: 'use', option }
+  const targetIds =
+    ability.target === 'self'
+      ? [enemy.id]
+      : ability.target === 'ally'
+        ? [wounded!.id]
+        : ability.form === 'area'
+          ? standingIds
+          : [state.memberId]
+  return {
+    type: 'announce',
+    announcement: { abilityId: ability.id, targetIds },
+  }
+}
+
+export function withAnnouncement(
+  state: TCombatState,
+  enemyId: string,
+  announcement: TEnemyAnnouncement | null
+): TCombatState {
+  return {
+    ...state,
+    enemies: state.enemies.map((enemy) =>
+      enemy.id === enemyId ? { ...enemy, announcement } : enemy
+    ),
+  }
 }
 
 function enemyQuantity(quantity: TQuantity, actor: CombatEnemy): number | null {
@@ -1528,7 +1733,7 @@ export function prepareEnemyAbility(
 
   const modifiers = effectiveModifiers({
     ...actor,
-    modifiers: state.card.enemies[actor.blockIndex].modifiers,
+    modifiers: currentEnemyBlock(state, payer).modifiers,
     peak: 0,
     equipment: [],
     combat: {
@@ -1614,7 +1819,9 @@ function resolveEnemyAbilities(
   let brokenEquipment = player.brokenEquipment ?? []
   const limit =
     state.card.enemies[enemy.blockIndex].combatRules?.abilityUsesPerTurn ?? 1
-  const standingPlayers = groupArea?.fighters().length ?? 1
+  const standingIds = groupArea?.fighters().map(({ memberId }) => memberId) ?? [
+    state.memberId,
+  ]
   for (
     let use = state.turn.enemyAbilitiesResolved ?? 0;
     use < limit && health > 0;
@@ -1623,14 +1830,39 @@ function resolveEnemyAbilities(
     const before = current
     const actor = current.enemies.find(({ id }) => id === enemy.id)!
     if (actor.health === 0) break
-    const option = chooseEnemyAbility(
+    const plan = planEnemyAbility(
       current,
       actor,
       config,
       player,
-      standingPlayers
+      standingIds,
+      use
     )
-    if (!option) break
+    if (!plan) break
+    if (plan.type === 'announce') {
+      const { abilityId, targetIds } = plan.announcement
+      current = withAnnouncement(current, actor.id, plan.announcement)
+      player.update?.({
+        type: 'combatAbilityAnnounced',
+        combatId: state.id,
+        actorId: actor.id,
+        abilityId,
+        targetIds: [...targetIds],
+      })
+      continue
+    }
+    if (use === 0) current = withAnnouncement(current, actor.id, null)
+    if (plan.type === 'cancel') {
+      player.update?.({
+        type: 'combatAnnouncementCanceled',
+        combatId: state.id,
+        actorId: actor.id,
+        abilityId: plan.abilityId,
+        reason: plan.reason,
+      })
+      continue
+    }
+    const { option, targetIds } = plan
     const { ability } = option
     player.update?.({
       type: 'combatAbilityUsed',
@@ -1642,8 +1874,10 @@ function resolveEnemyAbilities(
       amplifiedUnits: 0,
     })
 
+    const beforeUse = current
     const prepared = prepareEnemyAbility(current, actor, option, use, config)
     current = prepared.current
+    reportEnemyChanges(player, beforeUse, current)
     if (!prepared.strike) continue
     const { effects, form, modifiers } = prepared.strike
     const resolveTarget = (memberId: string, fighter: CombatPlayer) => {
@@ -1683,8 +1917,10 @@ function resolveEnemyAbilities(
         })
         health = Math.max(0, health - result.damage)
         current = interruptChannel(current, memberId, result.damage, config)
+        const beforeReflection = current
         current = damageEnemy(current, actor.id, result.reflectedDamage, config)
         reportDamage(player, current, actor.id, 'ability', result, health)
+        reportEnemyChanges(player, beforeReflection, current)
         if (result.damage > 0)
           statuses = statuses.filter(
             ({ duration }) => duration.kind !== 'untilDamageTaken'
@@ -1692,7 +1928,7 @@ function resolveEnemyAbilities(
         hit = result.hit !== false
         notices.push({
           type: 'enemyAttack',
-          behavior: state.card.enemies[enemy.blockIndex].behavior,
+          behavior: currentEnemyBlock(state, actor).behavior,
         })
         if (result.damage > 0 && ability.element !== null)
           notices.push({ type: 'elementDamage', element: ability.element })
@@ -1801,9 +2037,11 @@ function resolveEnemyAbilities(
       }
     }
 
-    if (form === 'area' && groupArea && current.group) {
+    // REQ-291: a execução de um anúncio atinge os alvos dele, como uma Área.
+    if ((form === 'area' || targetIds) && groupArea && current.group) {
       const areaReactions = []
       for (const { memberId, fighter } of groupArea.fighters()) {
+        if (targetIds && !targetIds.includes(memberId)) continue
         const resolved = resolveTarget(
           memberId,
           memberId === state.memberId ? player : fighter
@@ -1815,12 +2053,10 @@ function resolveEnemyAbilities(
       health = player.health
       statuses = player.statuses ?? []
       brokenEquipment = player.brokenEquipment ?? []
-      current = reactToEnemyAbilityUse(
-        { ...current, memberId: state.memberId },
-        actor.id,
-        ability,
-        config
-      )
+      current = { ...current, memberId: state.memberId }
+      const beforeTriggers = current
+      current = reactToEnemyAbilityUse(current, actor.id, ability, config)
+      reportEnemyChanges(player, beforeTriggers, current)
       current = {
         ...current,
         group: { ...current.group!, areaReactions },
@@ -1834,7 +2070,9 @@ function resolveEnemyAbilities(
     health = player.health
     statuses = player.statuses ?? []
     brokenEquipment = player.brokenEquipment ?? []
+    const beforeTriggers = current
     current = reactToEnemyAbilityUse(current, actor.id, ability, config)
+    reportEnemyChanges(player, beforeTriggers, current)
     const reaction = notifyCombat(
       player,
       health,
@@ -2062,10 +2300,11 @@ export function resolveCombatTurn(
     )
     current = damageEnemy(current, enemy.id, result.reflectedDamage, config)
     reportDamage(player, current, enemy.id, 'attack', result, health)
+    reportEnemyChanges(player, before, current)
     notify([
       {
         type: 'enemyAttack',
-        behavior: current.card.enemies[enemy.blockIndex].behavior,
+        behavior: currentEnemyBlock(current, enemy).behavior,
       },
       ...enemyDefeatNotices(before, current),
     ])
@@ -2126,6 +2365,7 @@ export function resolveCombatTurn(
       }
       health = Math.max(0, health - result.reflectedDamage)
       reportDamage(player, current, state.memberId, 'attack', result, health)
+      reportEnemyChanges(player, before, current)
       statuses = statuses.filter(
         ({ duration }) =>
           duration.kind !== 'untilAttackMade' &&

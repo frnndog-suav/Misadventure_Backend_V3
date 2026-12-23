@@ -63,6 +63,15 @@ export function libraryAbilityIssues(
     }
   }
 
+  if (
+    ability.telegraphed &&
+    (ability.holder !== 'enemy' ||
+      ability.form === 'passive' ||
+      ability.form === 'channeled')
+  ) {
+    issues.push({ path: 'telegraphed', reason: 'telegraphNotAllowed' })
+  }
+
   restriction.forEach((ref, index) => {
     if (!specializationExists(ref, classes)) {
       issues.push({

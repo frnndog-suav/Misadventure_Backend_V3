@@ -73,7 +73,9 @@ import {
 
 // REQ-107: saves v2 a v6 ganham a lista de status na leitura.
 // REQ-266 (FEAT-43, D-209): v12 = habilidades por id da lista global; a leitura troca os ids renomeados pela migração.
-const SCHEMA_VERSION = 12
+const ABILITY_IDS_VERSION = 12
+// REQ-290 e REQ-291 (D-227): v13 = fase e anúncio dos inimigos no combate; antes, sem fase e sem anúncio.
+const SCHEMA_VERSION = 13
 
 const uint32 = z
   .number()
@@ -771,6 +773,11 @@ const combat = z.strictObject({
       effectiveModifiers: modifiersSchema,
       statuses: z.array(statusSchema),
       skippedTurns: count.optional(),
+      phase: count.default(0),
+      announcement: z
+        .strictObject({ abilityId: id, targetIds: z.array(id) })
+        .nullable()
+        .default(null),
     })
   ),
   abilityUsage: z
@@ -1382,16 +1389,26 @@ const v11State = v8State.extend({
 })
 
 // REQ-266: a mesma forma da v11; a v12 marca os saves cujos ids de habilidade já passaram pela tabela de renomeações.
-const v12State = v11State.extend({ schemaVersion: z.literal(SCHEMA_VERSION) })
+const v12State = v11State.extend({
+  schemaVersion: z.literal(ABILITY_IDS_VERSION),
+})
+const v13State = v11State.extend({ schemaVersion: z.literal(SCHEMA_VERSION) })
 
 type TLegacyState = z.infer<(typeof legacyStates)[number]>
 type TV8State = z.infer<typeof v8State>
 type TV9State = z.infer<typeof v9State>
 type TV10State = z.infer<typeof v10State>
 type TV11State = z.infer<typeof v11State>
-type TPartyState = z.infer<typeof v12State>
+type TV12State = z.infer<typeof v12State>
+type TPartyState = z.infer<typeof v13State>
 type TStoredState =
-  TLegacyState | TV8State | TV9State | TV10State | TV11State | TPartyState
+  | TLegacyState
+  | TV8State
+  | TV9State
+  | TV10State
+  | TV11State
+  | TV12State
+  | TPartyState
 
 // Anotado: o tipo inferido da união passa do limite do compilador (TS7056).
 const stateSchema: z.ZodType<TStoredState> = z
@@ -1402,6 +1419,7 @@ const stateSchema: z.ZodType<TStoredState> = z
     v10State,
     v11State,
     v12State,
+    v13State,
   ])
   .refine((state) => state.members.some((m) => m.id === state.hostMemberId), {
     message: 'hostMemberId fora dos membros',
@@ -1425,8 +1443,12 @@ export interface TPartyRow {
   savedAt: Date
 }
 
-const isV11OrLater = (state: TStoredState): state is TV11State | TPartyState =>
-  state.schemaVersion === 11 || state.schemaVersion === SCHEMA_VERSION
+const isV11OrLater = (
+  state: TStoredState
+): state is TV11State | TV12State | TPartyState =>
+  state.schemaVersion === 11 ||
+  state.schemaVersion === ABILITY_IDS_VERSION ||
+  state.schemaVersion === SCHEMA_VERSION
 
 export class DrizzlePartyMapper {
   /** Save corrompido lança: é falha de infraestrutura, não regra do jogo. */
@@ -1442,7 +1464,7 @@ export class DrizzlePartyMapper {
       row.state !== null &&
       'schemaVersion' in row.state &&
       typeof row.state.schemaVersion === 'number' &&
-      row.state.schemaVersion < SCHEMA_VERSION
+      row.state.schemaVersion < ABILITY_IDS_VERSION
         ? applyAbilityRenames(row.state, abilityRenames)
         : row.state
     const state = stateSchema.parse(raw)

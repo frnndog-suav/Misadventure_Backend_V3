@@ -47,6 +47,32 @@ describe('libraryAbilityIssues (REQ-259)', () => {
     ])
   })
 
+  it.each([
+    [{ holder: 'enemy' }, true],
+    [{ holder: 'both' }, false],
+    [{ holder: 'player' }, false],
+    [{ holder: 'enemy', form: 'passive', target: 'self', power: null }, false],
+    [
+      {
+        holder: 'enemy',
+        form: 'channeled',
+        channel: { chargesRequired: 2, releaseForm: 'targeted' },
+      },
+      false,
+    ],
+  ] as const)(
+    'REQ-292: telegraphed em %j → aceita: %s',
+    (override, accepted) => {
+      const ability = makeLibraryAbility(override)
+      expect(libraryAbilityIssues(ability, classes)).toEqual([])
+      expect(
+        libraryAbilityIssues({ ...ability, telegraphed: true }, classes)
+      ).toEqual(
+        accepted ? [] : [{ path: 'telegraphed', reason: 'telegraphNotAllowed' }]
+      )
+    }
+  )
+
   it('REQ-259: holder enemy com amplify → amplifyNotAllowed em amplify; holder both não', () => {
     const amplify = {
       unitCost: [{ kind: 'payGold' as const, amount: 1 }],

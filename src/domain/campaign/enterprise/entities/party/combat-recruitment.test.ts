@@ -1610,3 +1610,133 @@ describe('REQ-287 — alvo dos inimigos no combate em grupo', () => {
     expect(attacks(setup)).toEqual([expected])
   })
 })
+
+describe('REQ-291 — ataque anunciado no combate em grupo', () => {
+  const slam: TExecutableAbility = {
+    id: 'slam',
+    name: 'Golpe anunciado',
+    text: '',
+    form: 'targeted',
+    target: 'opponent',
+    element: null,
+    cost: [],
+    power: 9,
+    effects: [],
+    cooldown: 0,
+    timing: 'combat',
+    classRestriction: [],
+    usesPerTurn: 1,
+    duration: null,
+    channel: null,
+    telegraphed: true,
+  }
+  const low = makePlayerState().modifiers
+  const start = (
+    ability: TExecutableAbility = slam,
+    human: Partial<TPlayerState> = {},
+    ai: Partial<TPlayerState> = {}
+  ) => {
+    const members = [
+      combatMember('human', 'human', 9, human),
+      combatMember('ai', 'aiHelper', 8, ai),
+    ]
+    const trial = makeCombatEventCard({
+      enemies: [
+        makeEnemy({
+          count: 1,
+          health: 500,
+          behavior: 'hunter',
+          abilities: [ability],
+          modifiers: {
+            ...makeEnemy().modifiers,
+            attack: 6,
+            accuracy: 500,
+            celerity: 10,
+          },
+        }),
+      ],
+      goodOutcome: { text: '', steps: [] },
+      badOutcome: { text: '', steps: [] },
+    })
+    const setup = encounter(members, members[0], members, trial)
+    recruit(setup, 'ai')
+    return setup
+  }
+  const boss = ({ party }: ReturnType<typeof encounter>) =>
+    party.combat!.enemies[0]
+  /** Tira o membro do combate, como numa fuga, sem gastar o turno dele. */
+  const leave = ({ party }: ReturnType<typeof encounter>, memberId: string) => {
+    const entry = party
+      .combatSnapshot()
+      .combat!.group!.participants.find((one) => one.memberId === memberId)!
+    entry.condition = 'escaped'
+  }
+  /** Transições do turno do chefe que vem depois dos turnos dos jogadores. */
+  const nextBossTurn = (
+    setup: ReturnType<typeof encounter>,
+    first: Parameters<typeof combatAction>[1] = { type: 'endCombatTurn' }
+  ) => {
+    setup.party.clearCombatUpdates()
+    expect(combatAction(setup, first).isRight()).toBe(true)
+    while (setup.party.combat && setup.party.combat.cycle === 1)
+      expect(combatAction(setup, { type: 'endCombatTurn' }).isRight()).toBe(
+        true
+      )
+    return setup.party.combatUpdates.flatMap((update) => {
+      if (update.type === 'combatDamageResolved')
+        return [`${update.source}:${update.targetId}`]
+      if (update.type === 'combatAnnouncementCanceled') return [update.reason]
+      return update.type === 'combatAbilityUsed' ? [update.abilityId] : []
+    })
+  }
+
+  it('REQ-291: executa no alvo anunciado e o ataque básico segue o perfil', () => {
+    // Anuncia no human (20 < 21); depois do ataque básico ele tem menos vida.
+    const setup = start(
+      slam,
+      { health: 25, modifiers: { ...low, celerity: 9, defense: 0 } },
+      { health: 26, modifiers: { ...low, celerity: 8, defense: 0 } }
+    )
+    expect(boss(setup).announcement).toEqual({
+      abilityId: 'slam',
+      targetIds: ['human'],
+    })
+    // O ajudante passa a ser o de menor vida: o perfil agora escolheria ele.
+    const ai = setup.party.members[1]
+    ;(ai.player as { health: number }).health = 7
+    expect(nextBossTurn(setup)).toEqual(['slam', 'ability:human', 'attack:ai'])
+    expect(boss(setup).announcement).toBeNull()
+  })
+
+  it('REQ-291: Área anuncia todos os de pé e atinge só os que continuam de pé', () => {
+    const setup = start({ ...slam, form: 'area', target: 'allOpponents' })
+    expect(boss(setup).announcement?.targetIds).toEqual(['human', 'ai'])
+    leave(setup, 'ai')
+    expect(nextBossTurn(setup)).toEqual([
+      'slam',
+      'ability:human',
+      'attack:human',
+    ])
+  })
+
+  it('REQ-291 (cenário 8): o alvo anunciado saiu → noTarget, sem trocar de alvo', () => {
+    const setup = start(slam, { health: 15 })
+    expect(boss(setup).announcement?.targetIds).toEqual(['human'])
+    expect(combatAction(setup, { type: 'endCombatTurn' }).isRight()).toBe(true)
+    leave(setup, 'human')
+    // Numa vez automática, as mesmas transições vão para `domainEvents` (FEAT-21).
+    const events: Parameters<typeof setup.party.recordAutomaticTurn>[0] = []
+    setup.party.recordAutomaticTurn(events)
+    expect(nextBossTurn(setup)).toEqual(['noTarget', 'attack:ai'])
+    expect(events).toContainEqual({
+      type: 'combatUpdated',
+      payload: {
+        update: expect.objectContaining({
+          type: 'combatAnnouncementCanceled',
+          reason: 'noTarget',
+        }),
+        combatUpdateIndex: expect.any(Number),
+      },
+    })
+  })
+})

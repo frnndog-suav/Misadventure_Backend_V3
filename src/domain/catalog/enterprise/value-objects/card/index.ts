@@ -287,6 +287,8 @@ export type TExecutableAbility = Readonly<{
   amplify?: TAbilityAmplify | null
   /** REQ-263: ausente = `[]` (D-207); a leitura do conteúdo sempre o preenche. */
   specializationRestriction?: readonly TSpecializationRef[]
+  /** REQ-291: ausente = `false`; a leitura do conteúdo sempre o preenche. */
+  telegraphed?: boolean
 }>
 export type TAbility =
   Readonly<{ name: string; text: string; id?: never }> | TExecutableAbility
@@ -513,6 +515,16 @@ export type TRandomEventCard = Readonly<{
   escapeThreshold?: number | null
 }>
 
+/** README B.30 (c), REQ-290. */
+export type TEnemyPhase = Readonly<{
+  healthBelowPercent: number
+  behavior?: TEnemyBehavior
+  abilityPriority?: readonly TEnemyAbilityPriority[]
+  targetPriority?: readonly TEnemyTargetPriority[]
+  abilityIds?: readonly string[]
+  modifiers?: Readonly<Partial<Record<TModifier, number>>>
+}>
+
 export type TEnemy = Readonly<{
   name: string
   flavorText: string | null
@@ -534,6 +546,7 @@ export type TEnemy = Readonly<{
     targetPriority?: readonly TEnemyTargetPriority[]
     preferredAbilityIds?: readonly string[]
   }>
+  phases?: readonly TEnemyPhase[]
 }>
 
 export type TCombatEventCard = Readonly<{

@@ -1,6 +1,6 @@
 # T-232 — Fases por vida, ataque anunciado e proposta da FEAT-47
 
-2026-12-23 · Aguardando o frontend · SPEC-BACKEND v1.115 · CONTRATO v1.145 · Horas 0.25 (auto, 12:15–12:23)
+2026-12-23 · Concluída · SPEC-BACKEND v1.116 · CONTRATO v1.146 · Horas 0.25 (auto, 12:15–12:23)
 
 ## Objetivo e decisões
 
@@ -30,3 +30,9 @@ Sem erros de espaços. As mensagens de recusa já existentes foram conferidas em
 Levar README (B.30 c) e CONTRATO v1.145 ao frontend. T-232 fica `[ ]` até a seção voltar `acordado`; o ROADMAP muda no acordo, como na T-228. Depois, T-233 com autorização.
 
 Commit sugerido `docs/propose feat-47 boss phases and announced attacks (t-232)`
+
+## Revisão 2026-12-23
+
+O frontend devolveu a FEAT-47 `acordado` (CONTRATO v1.146, ROADMAP v1.111), sem mudança de formato nem de cenários. Confirmou D-227 (f) a (h) e corrigiu a referência de `domainEvents` para a FEAT-21. Os dois arquivos foram copiados inteiros. T-232 concluída.
+
+Restrição até o alinhamento do frontend: não gravar `phases` nem `telegraphed: true` em conteúdo real. O cliente atual recusa a resposta com um `CombatUpdate` novo, e o Editor de lá apaga os dois campos.

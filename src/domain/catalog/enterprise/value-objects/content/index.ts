@@ -105,6 +105,8 @@ export type TContentIssueReason =
   | 'invalidNickname'
   | 'invalidAssetOrigin'
   | 'enemyAbilityRestricted'
+  // REQ-292
+  | 'telegraphNotAllowed'
   | 'unknownSpecialization'
   // REQ-261
   | 'abilityNotFound'

@@ -23,6 +23,7 @@ export function makeLibraryAbility(
     channel: null,
     amplify: null,
     specializationRestriction: [],
+    telegraphed: false,
     holder: 'player',
     equipmentRestriction: {
       slots: [],

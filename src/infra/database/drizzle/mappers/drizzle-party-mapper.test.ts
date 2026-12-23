@@ -14,6 +14,7 @@ import { PartyPresenter } from '@/infra/http/presenters/party-presenter'
 import { removePostV6Config } from '../../../../../test/factories/remove-post-v6-config'
 import {
   makeCombatEventCard,
+  makeEnemy,
   makeEquipmentCard,
   makeZoneCard,
   makeItemCard,
@@ -309,6 +310,59 @@ describe('DrizzlePartyMapper', () => {
     ).toBe('combatDecisionExpired')
   })
 
+  it('REQ-290/REQ-291: preserva fase e anúncio; save v12 lê sem fase e sem anúncio', () => {
+    const party = usedRngParty()
+    const [member] = party.members
+    const card = makeCombatEventCard({
+      enemies: [
+        makeEnemy({
+          abilityIds: ['slam'],
+          phases: [{ healthBelowPercent: 50, modifiers: { attack: -1 } }],
+        }),
+      ],
+    })
+    const state = createCombat(
+      'fight',
+      card,
+      member.id.toString(),
+      member.player,
+      GAME_CONFIG_DEFAULTS
+    )
+    const announcement = {
+      abilityId: 'slam',
+      targetIds: [member.id.toString()],
+    }
+    const enemies = state.enemies.map((enemy) => ({
+      ...enemy,
+      phase: 1,
+      announcement,
+    }))
+    const row = DrizzlePartyMapper.toDrizzle(
+      makeParty({
+        status: 'inSession',
+        members: [member],
+        combat: { ...state, enemies },
+      })
+    )
+    const saved = JSON.parse(JSON.stringify(row.state))
+    const combatOf = () =>
+      DrizzlePartyMapper.toDomain({ ...row, state: saved }).describeCombat(
+        new Map()
+      )!
+    expect(combatOf().card.enemies[0].phases).toEqual(card.enemies[0].phases)
+    expect(combatOf().enemies[0]).toMatchObject({ phase: 1, announcement })
+
+    saved.schemaVersion = 12
+    for (const enemy of saved.combat.enemies) {
+      delete enemy.phase
+      delete enemy.announcement
+    }
+    expect(combatOf().enemies[0]).toMatchObject({
+      phase: 0,
+      announcement: null,
+    })
+  })
+
   it('REQ-287: preserva o alvo do turno inimigo num combate salvo', () => {
     const party = usedRngParty()
     const [member] = party.members
@@ -554,6 +608,8 @@ describe('DrizzlePartyMapper', () => {
             vigor: null,
             element: null,
             effectiveModifiers: card.enemies[0].modifiers,
+            phase: 0,
+            announcement: null,
             statuses: [
               {
                 statusId: 'enemy-status',
@@ -604,7 +660,7 @@ describe('DrizzlePartyMapper', () => {
       expect(restored.combat).toEqual(party.combat)
       expect(restored.combat?.finalBoss).toBe(finalBoss)
       expect(DrizzlePartyMapper.toDrizzle(restored).state).toMatchObject({
-        schemaVersion: 12,
+        schemaVersion: 13,
         combat,
         combatZone: 'urban',
         rngState: [...party.rngState],
@@ -800,7 +856,7 @@ describe('DrizzlePartyMapper', () => {
       createdAt: party.createdAt,
       savedAt: party.savedAt,
       state: {
-        schemaVersion: 12,
+        schemaVersion: 13,
         members: [
           {
             id: 'member-1',
@@ -990,7 +1046,7 @@ describe('DrizzlePartyMapper', () => {
     expect(restored.turn.actionPoints).toBe(5)
     expect(restored.pullDomainEvents()).toEqual([])
     const rewritten = DrizzlePartyMapper.toDrizzle(restored).state
-    expect(rewritten.schemaVersion).toBe(12)
+    expect(rewritten.schemaVersion).toBe(13)
     expect(rewritten.turn).toEqual({
       round: 1,
       memberId: 'member-1',
@@ -1020,7 +1076,7 @@ describe('DrizzlePartyMapper', () => {
     })
     expect(restored.pullDomainEvents()).toEqual([])
     const rewritten = DrizzlePartyMapper.toDrizzle(restored).state
-    expect(rewritten.schemaVersion).toBe(12)
+    expect(rewritten.schemaVersion).toBe(13)
     expect(rewritten.members[0].player.tcgFolder).toEqual([])
   })
 
@@ -1051,7 +1107,7 @@ describe('DrizzlePartyMapper', () => {
     })
     expect(restored.turn).toEqual(party.turn)
     const rewritten = DrizzlePartyMapper.toDrizzle(restored).state
-    expect(rewritten.schemaVersion).toBe(12)
+    expect(rewritten.schemaVersion).toBe(13)
     expect(rewritten.members[0].player.inventory).toEqual([])
   })
 
@@ -1078,7 +1134,7 @@ describe('DrizzlePartyMapper', () => {
     expect(restored.turn).toEqual(party.turn)
     expect(restored.pullDomainEvents()).toEqual([])
     const rewritten = DrizzlePartyMapper.toDrizzle(restored).state
-    expect(rewritten.schemaVersion).toBe(12)
+    expect(rewritten.schemaVersion).toBe(13)
     expect(rewritten.members[0].player.vault).toEqual({
       slots: [],
       decks: [],
@@ -1520,7 +1576,7 @@ describe('DrizzlePartyMapper', () => {
       purse: 1,
       vaultGold: 0,
     })
-    expect(DrizzlePartyMapper.toDrizzle(restored).state.schemaVersion).toBe(12)
+    expect(DrizzlePartyMapper.toDrizzle(restored).state.schemaVersion).toBe(13)
   })
 
   it('REQ-140: ida e volta preserva lastMarketVisit; save sem ele lê undefined', () => {
@@ -1789,7 +1845,7 @@ describe('DrizzlePartyMapper', () => {
       boosterCardId: 'fixture.booster',
       remaining: ['fixture.short-sword', 'fixture.short-sword'],
     })
-    expect(DrizzlePartyMapper.toDrizzle(restored).state.schemaVersion).toBe(12)
+    expect(DrizzlePartyMapper.toDrizzle(restored).state.schemaVersion).toBe(13)
 
     const plain = DrizzlePartyMapper.toDomain(toRow(without))
     expect(plain.members[0].player.lastBoosterOpening).toBeUndefined()
@@ -1887,7 +1943,7 @@ describe('DrizzlePartyMapper', () => {
       })
       expect(restored.rngState).toEqual(party.rngState)
       expect(DrizzlePartyMapper.toDrizzle(restored).state.schemaVersion).toBe(
-        12
+        13
       )
     }
   )
@@ -1998,7 +2054,7 @@ describe('DrizzlePartyMapper — save v10 (REQ-147, D-131)', () => {
       schemaVersion: number
       members: { player: Record<string, unknown> }[]
     }
-    expect(stored.schemaVersion).toBe(12)
+    expect(stored.schemaVersion).toBe(13)
     expect(stored.members[0].player.brokenEquipment).toBeUndefined()
     expect(stored.members[0].player.equipmentStates).toEqual({
       weapon: state,
@@ -2061,7 +2117,7 @@ describe('DrizzlePartyMapper — save v10 (REQ-147, D-131)', () => {
     ])
     expect(restored.rngState).toEqual(party.rngState)
     const rewritten = DrizzlePartyMapper.toDrizzle(restored).state
-    expect(rewritten.schemaVersion).toBe(12)
+    expect(rewritten.schemaVersion).toBe(13)
     expect(rewritten.members[0].player.equipmentStates).toEqual({
       weapon: {
         refinement: 0,

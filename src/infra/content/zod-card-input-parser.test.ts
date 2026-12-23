@@ -184,6 +184,142 @@ describe('ZodCardInputParser (D-46)', () => {
     )
   })
 
+  describe('REQ-292: phases', () => {
+    const blockWith = (phases: unknown) => ({
+      ...(toCardInput(makeCombatEventCard()).enemies as object[])[0],
+      abilityIds: ['fixture.shatter'],
+      phases,
+    })
+    const combatEvent = (phases: unknown) => ({
+      ...toCardInput(makeCombatEventCard()),
+      enemies: [blockWith(phases)],
+    })
+    const dimension = (phases: unknown) => ({
+      ...toCardInput(makeDimensionCard()),
+      completion: {
+        zoneTitle: 'Porto',
+        requirement: [],
+        grandPrize: { cards: [], gold: 0 },
+        finalBoss: {
+          title: 'Chefe',
+          flavorText: null,
+          enemies: [blockWith(phases)],
+          noEscape: false,
+        },
+      },
+    })
+
+    it('aceita as fases na mesma ordem; ausente continua ausente', () => {
+      const input = combatEvent([
+        {
+          healthBelowPercent: 99,
+          behavior: 'hunter',
+          modifiers: { attack: 2, defense: -1 },
+        },
+        { healthBelowPercent: 70 },
+        {
+          healthBelowPercent: 1,
+          targetPriority: ['knockoutChance', 'lowestHealth'],
+          abilityPriority: ['finisher', 'highestPower'],
+          abilityIds: ['fixture.shatter'],
+        },
+      ])
+      expect(parser.parse(input).value).toEqual(input)
+      const plain = parser.parse(toCardInput(makeCombatEventCard()))
+      expect(
+        (plain.value as unknown as { enemies: object[] }).enemies[0]
+      ).not.toHaveProperty('phases')
+    })
+
+    const at = (healthBelowPercent: number, rest: object = {}) => ({
+      healthBelowPercent,
+      ...rest,
+    })
+    const range = 'Valor fora da faixa permitida.'
+    const order = 'O limite precisa ser menor que o da fase anterior.'
+    const shatter = { abilityIds: ['fixture.shatter'] }
+    it.each<[string, unknown[], string, string]>([
+      ['vazia', [], '', 'Não pode ficar vazio.'],
+      ['limite 0', [at(0)], '.0.healthBelowPercent', range],
+      ['limite 100', [at(100)], '.0.healthBelowPercent', range],
+      ['limite 50,5', [at(50.5)], '.0.healthBelowPercent', range],
+      ['limite igual', [at(50), at(50)], '.1.healthBelowPercent', order],
+      ['limite maior', [at(50), at(60)], '.1.healthBelowPercent', order],
+      [
+        'habilidade de fora do bloco',
+        [at(50, { abilityIds: ['fixture.other'] })],
+        '.0.abilityIds.0',
+        'A habilidade informada não existe neste bloco.',
+      ],
+      [
+        'habilidade repetida na fase',
+        [at(50, { abilityIds: ['fixture.shatter', 'fixture.shatter'] })],
+        '.0.abilityIds.1',
+        'Valor repetido.',
+      ],
+      [
+        'habilidade repetida em outra fase',
+        [at(50, shatter), at(20, shatter)],
+        '.1.abilityIds.0',
+        'Valor repetido.',
+      ],
+      [
+        'lista de alvo vazia',
+        [at(50, { targetPriority: [] })],
+        '.0.targetPriority',
+        'Não pode ficar vazio.',
+      ],
+      [
+        'lista de habilidade vazia',
+        [at(50, { abilityPriority: [] })],
+        '.0.abilityPriority',
+        'Não pode ficar vazio.',
+      ],
+      [
+        'critério de alvo repetido',
+        [at(50, { targetPriority: ['healer', 'healer'] })],
+        '.0.targetPriority.1',
+        'Valor repetido.',
+      ],
+      [
+        'critério de habilidade repetido',
+        [at(50, { abilityPriority: ['area', 'area'] })],
+        '.0.abilityPriority.1',
+        'Valor repetido.',
+      ],
+      [
+        'critério desconhecido',
+        [at(50, { abilityPriority: ['nope'] })],
+        '.0.abilityPriority.0',
+        'Formato inválido.',
+      ],
+      [
+        'comportamento desconhecido',
+        [at(50, { behavior: 'nope' })],
+        '.0.behavior',
+        'Formato inválido.',
+      ],
+      [
+        'modificador não inteiro',
+        [at(50, { modifiers: { attack: 1.5 } })],
+        '.0.modifiers.attack',
+        range,
+      ],
+    ])('recusa %s no evento e no chefe', (_case, phases, suffix, message) => {
+      const path = `enemies.0.phases${suffix}`
+      expect(parser.parse(combatEvent(phases)).value).toEqual([
+        { path, reason: 'invalidFormat', message },
+      ])
+      expect(parser.parse(dimension(phases)).value).toEqual([
+        {
+          path: `completion.finalBoss.${path}`,
+          reason: 'invalidFormat',
+          message,
+        },
+      ])
+    })
+  })
+
   it('REQ-43: corpo no formato → CardInput', () => {
     const input = toCardInput(makeAttributeCard())
 

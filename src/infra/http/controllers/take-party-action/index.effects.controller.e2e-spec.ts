@@ -793,7 +793,7 @@ describe('FEAT-11 — efeitos e status (e2e)', () => {
       config: { escapeVigorPercent?: number; reserveDeck?: unknown }
       members: { player: { statuses?: unknown } }[]
     }
-    expect(state.schemaVersion).toBe(12)
+    expect(state.schemaVersion).toBe(13)
     expect(state.members[0].player.statuses).toEqual(activeStatuses)
 
     state.schemaVersion = 6
@@ -813,7 +813,7 @@ describe('FEAT-11 — efeitos e status (e2e)', () => {
       .from(parties)
       .where(eq(parties.id, party.id))
     expect(rewritten.state).toMatchObject({
-      schemaVersion: 12,
+      schemaVersion: 13,
       members: [{ player: { statuses: [] } }],
     })
   })
