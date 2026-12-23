@@ -1,6 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
 
-> **Versão:** 1.113 · **Data:** 2026-12-23
+> **Versão:** 1.114 · **Data:** 2026-12-23
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -99,7 +99,7 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | FEAT-44 | IA de jogador mais forte: dano esperado, ameaça e risco de nocaute, repertório completo, uso da informação onisciente, meta por turno, rota sem limite, sequências curtas e cooperação. Só backend, sem contrato (SPEC-BACKEND v1.106) | II.7, 19.6 | — | pronto |
 | FEAT-45 | Faixa de tolerância nas prioridades da IA, ajustável no laboratório (B.30 a, aprovada; [CONTRATO v1.140](CONTRATO.md#feat-45--tolerância-nas-prioridades-da-ia-de-jogador--validado)) | II.7, II.6 | validado | validado |
 | FEAT-46 | Critérios extras de alvo e de habilidade dos inimigos; a tabela 19.6 continua padrão (B.30 b, aprovada; [CONTRATO v1.144](CONTRATO.md#feat-46--critérios-extras-de-alvo-e-de-habilidade-dos-inimigos--validado)) | 19.6, 18.1, II.6 | validado | validado |
-| FEAT-47 | Chefes e inimigos com fases por vida e ataque anunciado (B.30 c, aprovada; [CONTRATO v1.147](CONTRATO.md#feat-47--chefes-com-fases-e-ataque-anunciado--implementado-be)) | 19.6, 18.1, 3.2 | pronto | pronto |
+| FEAT-47 | Chefes e inimigos com fases por vida e ataque anunciado (B.30 c, aprovada; [CONTRATO v1.148](CONTRATO.md#feat-47--chefes-com-fases-e-ataque-anunciado--validado)) | 19.6, 18.1, 3.2 | validado | validado |
 
 #### Pausa obrigatória para teste do autor
 
@@ -358,4 +358,5 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.110 | 2026-12-23 | FEAT-46 `validado` nos dois lados (T-327, T-229 e T-230, CONTRATO v1.144): oito cenários contra a API real. |
 | 1.111 | 2026-12-23 | README B.30 (c) aprovado pelo autor e contrato da FEAT-47 `acordado` (CONTRATO v1.146). Implementação pendente nos dois lados (T-233 a T-236 no BE; FE a planejar). `phases` e `telegraphed` só entram em conteúdo depois do alinhamento do FE. |
 | 1.112 | 2026-12-23 | FEAT-47 entregue no backend (T-233 a T-236, CONTRATO v1.147). Falta o frontend implementar e validar contra a API real. |
-| 1.113 | 2026-12-23 | FEAT-47 implementada no frontend com MSW (T-328). Falta validar contra a API real (T-329). |
+| 1.113 | 2026-12-23 | FEAT-47 implementada no frontend com MSW (T-328). Falta validar os oito cenários contra a API real (T-329). |
+| 1.114 | 2026-12-23 | FEAT-47 validada nos dois lados (T-329, CONTRATO v1.148). Oito cenários aprovados na API real. |

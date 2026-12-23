@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.117 · **Data:** 2026-12-23
+> **Versão da spec:** 1.118 · **Data:** 2026-12-23
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -712,7 +712,7 @@ README B.30 (b) aprovado pelo autor em 2026-12-23 (T-228). A tabela de README 19
 
 ### FEAT-47 — Chefes com fases e ataque anunciado
 
-README B.30 (c) aprovado pelo autor em 2026-12-23 (T-232). CONTRATO v1.147, seção FEAT-47 `implementado (BE)`. As regras valem para **qualquer inimigo** (Constituição 6); o conteúdo as usa nos chefes. Decisões: D-227.
+README B.30 (c) aprovado pelo autor em 2026-12-23 (T-232). CONTRATO v1.148, seção FEAT-47 `validado`. As regras valem para **qualquer inimigo** (Constituição 6); o conteúdo as usa nos chefes. Decisões: D-227.
 
 - **REQ-290 — Fases por vida.** Dado um inimigo com `phases` (lista ordenada por `healthBelowPercent` decrescente; cada fase pode trocar `behavior`, `abilityPriority` e `targetPriority`, liberar habilidades do bloco por `abilityIds` e somar modificadores), quando a vida dele ficar abaixo de `healthBelowPercent` % da vida máxima, por qualquer dano, então ele entra na fase uma única vez, na ordem, mesmo que um golpe cruze várias faixas (entra em todas, em ordem). Derrotado, não entra. Habilidade citada numa fase fica bloqueada até ela. Modificadores e habilidades acumulam; no comportamento e nas listas vale a fase mais recente que os definir. Vale a partir da próxima escolha; o alvo do turno não muda. O combate registra `phase` e emite `combatPhaseEntered`. Curar não volta fase.
 - **REQ-291 — Ataque anunciado.** Dada uma habilidade de inimigo com `telegraphed: true`, quando o inimigo a escolher, então no turno dele só anuncia (habilidade e alvos ficam em `CombatState`, no inimigo) e faz o ataque básico normal. No próximo turno dele, usa a habilidade nos alvos anunciados que ainda estão de pé, sem escolher de novo, e faz o ataque básico. Anúncio e execução contam, cada um, como um uso de habilidade do turno; há no máximo um anúncio pendente por inimigo. Custo, usos e recarga são aplicados na execução. A derrota do inimigo, silêncio ou `skipEnemyTurn` cancelam na hora; na execução, cancelam a falta de alvo de pé e a habilidade indisponível ou sem custo pagável, sem cobrança. Entrar numa fase não cancela. Ajudantes de IA contam o anúncio na ameaça (REQ-279).
@@ -1374,7 +1374,7 @@ Sem pré-requisito de contrato. Todas as tarefas: unitários com conteúdo de te
 - [x] **T-233 — Fases por vida (REQ-290).** TDD: entrar numa fase, cruzar várias faixas, cura não volta, troca de perfil e habilidades. Versão do save com leitura legada (D-227); migração do Drizzle se o formato salvo exigir.
 - [x] **T-234 — Ataque anunciado (REQ-291).** TDD: anunciar e executar, alvo nocauteado, cada cancelamento, custo pago na execução, ameaça contada pelos ajudantes.
 - [x] **T-235 — Conteúdo e Editor (REQ-292).** Schema, integridade, Editor, import; `content-author` cria um chefe de teste com 2 fases e uma habilidade anunciada. TDD: recusas e e2e.
-- [ ] **T-236 — Entrega da FEAT-47.** Preparador com o chefe de teste, `curl` dos cenários, `/contrato` marca `implementado (BE)`; `validado` com o retorno do frontend.
+- [x] **T-236 — Entrega da FEAT-47.** Preparador com o chefe de teste, `curl` dos cenários, `/contrato` marca `implementado (BE)`; `validado` com o retorno do frontend.
 
 ### Aditivo FEAT-19 — Objetivos da coleção
 
@@ -1605,3 +1605,4 @@ Sem pré-requisito de contrato. Todas as tarefas: unitários com conteúdo de te
 | 1.115 | 2026-12-23 | README B.30 (c) aprovado e FEAT-47 `proposto (BE)` no CONTRATO v1.145 (T-232, aguarda o frontend). REQ-290 a REQ-292 precisados; D-227 com as decisões do autor. |
 | 1.116 | 2026-12-23 | FEAT-47 acordada (CONTRATO v1.146) e T-232 concluída. D-227 (f) a (h) confirmadas, sem mudança de formato. |
 | 1.117 | 2026-12-23 | FEAT-47 implementada (CONTRATO v1.147): T-233 a T-235 concluídas. D-227 (i) a (n) com as decisões da implementação; save v13. T-236 aguarda a validação do frontend. |
+| 1.118 | 2026-12-23 | T-236 concluída. FEAT-47 validada nos dois lados após 8/8 cenários da T-329 (CONTRATO v1.148, ROADMAP v1.114). |

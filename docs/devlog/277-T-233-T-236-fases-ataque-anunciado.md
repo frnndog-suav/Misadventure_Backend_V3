@@ -1,6 +1,6 @@
 # T-233 a T-236 — Fases por vida e ataque anunciado implementados (FEAT-47)
 
-2026-12-23 · Aguardando o frontend · SPEC-BACKEND v1.117 · CONTRATO v1.147 · Horas 0.25 (auto, 12:24–12:45)
+2026-12-23 · Concluída · SPEC-BACKEND v1.118 · CONTRATO v1.148 · Horas 0.25 (auto, 12:24–12:45)
 
 ## Objetivo e decisões
 
@@ -74,4 +74,12 @@ Atualizados `docs/ROADMAP.md` v1.113 conforme aviso da T-328 e esta entrada. CON
 - `perde-turno` — `da366fab-18c0-4ad7-b8fb-5c5aafde8206`
 - `alvo-fugiu` — `4333f2ec-3599-4deb-9c6d-94055d5c867e`
 
-Manter os serviços até o retorno dos oito cenários sem MSW. A T-236 aguarda a validação da T-329.
+## Fechamento da T-236 em 2026-12-23
+
+O frontend confirmou 8/8 cenários da T-329 sem divergências na API localhost:3347, CONTRATO v1.147, com MSW desligado.
+
+- REQ-292 (1–3) — Leitura e exportação preservaram as fases e a ausência da chave. As 17 variações inválidas retornaram 400 CONTENT_INVALID com caminhos e mensagens corretos e preservaram a carta. telegraphed aceitou true, assumiu false por omissão e foi recusado para both.
+- REQ-290 (4–5) — Fase 0 com 70 de vida e fase 1 com 69 após o dano, com modificadores corretos. Um golpe ativou as fases 1 e 2 em ordem. A cura até 75 manteve a fase 2.
+- REQ-291 (6–8) — GET preservou o anúncio. A execução atingiu o alvo original, reduziu o Vigor de 10 para 7 e limpou o anúncio. silenced e turnSkipped preservaram o Vigor. Após fuga, noTarget impediu o redirecionamento da habilidade e o ataque básico atingiu o ajudante.
+
+O frontend removeu as coleções e habilidades temporárias. Sincronizados docs/CONTRATO.md v1.148 e docs/ROADMAP.md v1.114 com o frontend. docs/README.md já estava igual. Atualizados docs/SPEC-BACKEND.md, docs/devlog/README.md e esta entrada. Sem pendências da FEAT-47. Horas do fechamento a preencher.
