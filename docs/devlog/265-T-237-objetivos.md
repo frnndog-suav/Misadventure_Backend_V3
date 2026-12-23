@@ -26,3 +26,18 @@ GET /health nas portas 3000 e 3333 retornou ok e contrato 1.135. GET /parties/no
 ## Retomada
 
 Disponibilizar a fixture na API para T-321 e validar os nove cenários do aditivo. Com 2 e 1 fragmentos separados, o chefe fica oculto. Com 3 juntos, revelar a zona. Reabrir e conferir o histórico sem duplicação. Aguardar o retorno do frontend antes de marcar validado.
+
+## Validação da API com a fixture após 6fabe02
+
+2026-12-22 · horas a preencher. GET /health em http://localhost:3000 confirmou 1.135. Catálogo com fixture.shard × 3 na Mina Velha, sem chefe. Criados seis grupos T-237 com POST /parties e abertura de sessão. Apenas nos três novos grupos de conclusão, ajustada a zona para fixture.old-mine no PostgreSQL. Doações pela rota de laboratório. GET confirmou as quantidades, faltas e passos após cada preparação.
+
+| Grupo | ID | Resultado |
+| --- | --- | --- |
+| Inicio | 04ef19ab-3295-474c-bf74-32ba73a8b7a7 | 0 de 3 |
+| Parcial | 9428b9b2-9486-4a0c-b032-25d238f26c84 | 1 de 3 |
+| Divididos | d68c00df-9000-4655-a5fa-6fb412f13e6d | 2 e 1, só coleta |
+| Congelar | e8632c59-c7c6-40b6-be46-3f4323a09a34 | ação liberada |
+| Passagem | 63d0030f-d19d-44be-9c3d-14c561087db0 | ação liberada |
+| Historico | f92d6ee5-a5df-41c2-9180-58a87922d8b7 | conclusão executada, frozen, current nulo e uma conclusão preservada no GET |
+
+Retorno FE pendente. Concluir Congelar antes de publicar fixture-next.next-dimension, depois retomar e testar Passagem. O perfil base não tem chefe. Manter PostgreSQL e backend disponíveis. Único arquivo alterado nesta verificação, esta entrada.
