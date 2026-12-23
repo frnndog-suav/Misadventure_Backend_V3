@@ -505,10 +505,12 @@ function turnCandidates(
       }
     }
   }
+  // Vida abaixo da metade também pede descanso, mesmo sem luta perigosa.
+  const missingHealth = 1 - player.health / maxHealthOf(player)
   return prioritize(
     candidates,
     party.config.aiPlayerPriorities,
-    approaching ? bossRisk : eventRisk,
+    Math.max(approaching ? bossRisk : eventRisk, missingHealth),
     rest
   )
 }

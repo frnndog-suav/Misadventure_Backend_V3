@@ -300,3 +300,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 269 | T-225 | [Tolerância da IA e proposta da FEAT-45](269-T-225-tolerancia-ia.md) | concluída |
 | 270 | T-226 | [Tolerância na decisão e no laboratório](270-T-226-tolerancia-ia.md) | concluída |
 | 271 | T-227 | [Comparação de tolerâncias e entrega da FEAT-45](271-T-227-entrega-ia.md) | concluída |
+| 272 | FIX | [Ajudante de IA descansa com vida baixa](272-FIX-descanso-vida-baixa.md) | aguardando revisão |

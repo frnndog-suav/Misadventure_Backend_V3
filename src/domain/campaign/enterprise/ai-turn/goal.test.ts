@@ -208,3 +208,47 @@ it('REQ-283 recovery opens the route to the boss without changing the party', ()
   expect(actor.player.health).toBe(1)
   expect(party.turn.actionPoints).toBe(3)
 })
+
+it.each([
+  { health: 10, order: AI_PLAYER_PRIORITIES, first: 'recover' },
+  { health: 11, order: AI_PLAYER_PRIORITIES, first: 'startEvent' },
+  {
+    health: 10,
+    order: [...AI_PLAYER_PRIORITIES].reverse(),
+    first: 'startEvent',
+  },
+])(
+  'REQ-282 with $health of 22 health and a harmless event chooses $first',
+  ({ health, order, first }) => {
+    const harmless = makeCombatEventCard({
+      enemies: [
+        makeEnemy({
+          count: 1,
+          modifiers: { ...makeEnemy().modifiers, attack: 0 },
+        }),
+      ],
+    })
+    const actor = PartyMember.create(
+      {
+        characterName: 'Lia',
+        kind: 'human',
+        player: makePlayerState({ health, vigor: 10 }),
+      },
+      new UniqueEntityID('ai')
+    )
+    const party = makeParty({
+      status: 'inSession',
+      members: [actor],
+      turnOrder: [actor.id],
+      eventDecks: [
+        { zoneType: zone.zoneType, cards: [harmless.id], discard: [] },
+      ],
+      config: { ...GAME_CONFIG_DEFAULTS, aiPlayerPriorities: order },
+    })
+    const catalog = new Map<string, TCard>([
+      [zone.id, zone],
+      [harmless.id, harmless],
+    ])
+    expect(aiTurnIntents(party, catalog, null, [], true)[0].type).toBe(first)
+  }
+)
