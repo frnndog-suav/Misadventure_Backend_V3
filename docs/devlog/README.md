@@ -304,3 +304,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 273 | docs | [Spec, roadmap e índice alinhados ao que já foi entregue](273-docs-situacao-alinhada.md) | concluída |
 | 274 | T-228 | [Critérios extras dos inimigos e proposta da FEAT-46](274-T-228-criterios-inimigos.md) | concluída |
 | 275 | T-229 a T-231 | [Critérios dos inimigos implementados (FEAT-46)](275-T-229-T-231-criterios-inimigos.md) | concluída |
+| 276 | T-232 | [Fases por vida, ataque anunciado e proposta da FEAT-47](276-T-232-fases-ataque-anunciado.md) | aguardando frontend |

@@ -1,6 +1,6 @@
 # Misadventures
 
-> **Revisão do documento:** 2026-12-23, B.30 (b) (critérios extras de alvo e de habilidade dos inimigos). Antes: 2026-12-23, B.30 (a) (tolerância nas prioridades da IA de jogador). Antes: 2026-12-19, B.29 (lista global de habilidades; slot de habilidade no encantamento; restrição de habilidade a equipamentos; especializações nas restrições de classe). Antes: 2026-12-17, B.28 (Amplificar: custo opcional por unidades nas habilidades de jogador; efeitos que olham a mão); 2026-12-17, B.27 (serviço Realinhar no ferreiro; refino de principal negativo; vulnerabilidade a elemento no jogador). Antes: 2026-12-16, B.26 (todo nocaute encerra os buffs temporários; coisa boa e coisa ruim opcionais no evento de combate); 2026-12-07, B.25 (renascer em outra zona conta como sair da zona); 2026-12-06, B.24 (durações «até receber dano» e «até errar um ataque» terminam com o combate); 2026-12-03, B.23. O Apêndice B registra a atualização das cartas de atributo, incluindo pré-pronto e decks guardados. A revisão de 2026-11-30 adia o executável Tauri (B.22), e a pausa obrigatória antes do multiplayer online (III.4) entrega a versão no navegador.
+> **Revisão do documento:** 2026-12-23, B.30 (c) (fases por vida e ataque anunciado dos inimigos). Antes: 2026-12-23, B.30 (b) (critérios extras de alvo e de habilidade dos inimigos). Antes: 2026-12-23, B.30 (a) (tolerância nas prioridades da IA de jogador). Antes: 2026-12-19, B.29 (lista global de habilidades; slot de habilidade no encantamento; restrição de habilidade a equipamentos; especializações nas restrições de classe). Antes: 2026-12-17, B.28 (Amplificar: custo opcional por unidades nas habilidades de jogador; efeitos que olham a mão); 2026-12-17, B.27 (serviço Realinhar no ferreiro; refino de principal negativo; vulnerabilidade a elemento no jogador). Antes: 2026-12-16, B.26 (todo nocaute encerra os buffs temporários; coisa boa e coisa ruim opcionais no evento de combate); 2026-12-07, B.25 (renascer em outra zona conta como sair da zona); 2026-12-06, B.24 (durações «até receber dano» e «até errar um ataque» terminam com o combate); 2026-12-03, B.23. O Apêndice B registra a atualização das cartas de atributo, incluindo pré-pronto e decks guardados. A revisão de 2026-11-30 adia o executável Tauri (B.22), e a pausa obrigatória antes do multiplayer online (III.4) entrega a versão no navegador.
 
 > *Working title.* Jogo de cartas colecionáveis (TCG) para web, com frontend e backend, que mistura **TCG**, **RPG**, **jogo de tabuleiro**, **grind** e **interatividade em tempo real**.
 
@@ -1751,6 +1751,7 @@ Dados de cada inimigo impresso na carta:
 | **Habilidades** | As habilidades do inimigo ficam **impressas no bloco dele na carta** (inimigos não usam equipamentos). |
 | **Energia** | Opcional: Vigor do inimigo para pagar habilidades. Habilidades também podem ter só recarga ou nenhum custo. |
 | **Comportamento** | Perfil da IA: **Agressivo**, **Defensivo**, **Suporte** ou **Caçador**. Cada perfil define o alvo e o uso de habilidades (tabela em [19.6](#196-ia-dos-inimigos)). Inimigos **nunca fogem** do combate. |
+| **Fases** | Opcional: mudanças que o inimigo ganha quando a vida cai abaixo de um limite (veja [B.30 (c)](#b30-trigésima-revisão-23122026)). |
 
 Inimigos **não têm** classe, especialização, inventário nem **equipamentos**. Efeitos que quebram equipamentos **não funcionam** contra inimigos.
 
@@ -1935,6 +1936,7 @@ O sistema controla os inimigos em combate. O campo **Comportamento** de cada ini
 - Só são alvos os jogadores **de pé** no combate (nocauteados e quem fugiu não contam).
 - **Desempates** (fixos, para o resultado ser sempre o mesmo): entre jogadores, vale a **ordem dos jogadores** ([11.2](#112-ordem-dos-jogadores)); entre habilidades, vale a **ordem em que estão impressas** no bloco do inimigo; entre inimigos aliados (Suporte), vale o de **menor vida atual** e, se empatar, a ordem impressa na carta.
 - **Critérios em lista (B.30 b)** — A tabela acima é o **padrão**. O alvo e a habilidade são escolhidos por listas ordenadas de critérios, que também aceitam critérios extras: maior ameaça, pode ser nocauteado e curandeiro (alvo); Área e finalizar (habilidade). As definições estão em [B.30 (b)](#b30-trigésima-revisão-23122026).
+- **Fases e ataque anunciado (B.30 c)** — Uma fase pode trocar o comportamento e as listas de critérios, liberar habilidades e somar modificadores. Uma habilidade anunciada só é usada no turno seguinte ao anúncio. As regras estão em [B.30 (c)](#b30-trigésima-revisão-23122026).
 - Os perfis e seus critérios são ajustáveis no laboratório. A carta pode trazer uma regra própria de alvo ou de habilidade, que vale sobre o perfil (regra 1 do [Apêndice B](#apêndice-b--decisões-registradas)).
 
 ---
@@ -3159,6 +3161,28 @@ A lista de **uso de habilidade** aceita mais dois critérios, fora dos padrões:
 - **Finalizar:** habilidade cujo dano médio é maior ou igual à vida atual do alvo já escolhido.
 
 O dano médio considera acerto e erro e não faz sorteio. As listas são ajustáveis no laboratório ([II.6](#ii6-laboratório-de-testes)), e a carta pode trazer a própria lista, que vale sobre a do perfil. Cada campanha guarda as listas vigentes na criação; as anteriores usam os padrões.
+
+**(c) Fases por vida e ataque anunciado.**
+
+Valem para qualquer inimigo; a carta decide quem as usa. Carta sem esses dados funciona como hoje.
+
+**Fases.** Um inimigo pode ter fases, cada uma com um limite de 1% a 99% da vida máxima, em ordem estritamente decrescente. Ele entra na fase quando a vida fica **abaixo** do limite, seja qual for a origem do dano. Cada fase acontece uma única vez. Se um só dano cruzar vários limites, ele entra em todas as fases, em ordem. Curar não desfaz fase. Um inimigo derrotado não entra em fase.
+
+Uma fase pode:
+- **Somar modificadores** aos valores impressos. Os percentuais são aplicados sobre essa soma, e o piso continua 0.
+- **Liberar habilidades** do bloco do inimigo. Uma habilidade citada numa fase não pode ser usada antes dela, e só pode ser citada numa fase.
+- **Trocar** o comportamento, a lista de alvo ou a lista de habilidade.
+
+Modificadores e habilidades **acumulam**. No comportamento e nas listas, vale a fase mais recente que os definir. A lista própria, da carta ou da fase, continua valendo sobre a do perfil. A mudança vale a partir da próxima escolha do inimigo; o alvo já escolhido no turno não muda.
+
+**Ataque anunciado.** Uma habilidade pode ser anunciada. Quando o inimigo a escolhe, ele anuncia a habilidade e os alvos, visíveis aos jogadores, e faz o ataque básico normal. No próximo turno dele, usa a habilidade nos alvos anunciados que ainda estão de pé, sem escolher outros, e faz o ataque básico.
+
+- O anúncio e a execução contam, cada um, como um uso de habilidade do seu turno.
+- Cada inimigo tem no máximo um anúncio pendente.
+- O custo, o limite de usos e a recarga são aplicados na execução.
+- O anúncio é cancelado **na hora** se o inimigo for derrotado, silenciado ou receber um efeito de perder o turno.
+- Na execução, ele também é cancelado se nenhum alvo anunciado estiver de pé ou se a habilidade não puder mais ser usada ou paga. Cancelar não cobra custo.
+- Entrar numa fase não cancela o anúncio.
 
 ### Melhorias para o futuro
 Essa sessão diz quais funcionalidades eu gostaria de ter no futuro. Elas não devem ser implementadas sem minha permissão. Você deve ignorar esta sessão na hora de implementar. Essa sessão é voltada apenas para o desenvolvedor.

@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.144 · **Data:** 2026-12-23
+> **Versão do contrato:** 1.145 · **Data:** 2026-12-23
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -181,6 +181,8 @@ Base dos nomes no código dos dois lados e dos termos com destaque e tooltip (RE
 **Comportamento** (`behavior`, README 18.1): Agressivo `aggressive`, Defensivo `defensive`, Suporte `support`, Caçador `hunter`.
 
 **Critérios de alvo do inimigo** (`EnemyTargetPriority`, README B.30 b, FEAT-46): menor Defesa `lowestDefense`, menor vida `lowestHealth`, último atacante `lastAttacker`, maior ameaça `highestThreat`, pode ser nocauteado `knockoutChance`, curandeiro `healer`. **Critérios extras de habilidade** (`EnemyAbilityPriority`): Área `area`, finalizar `finisher`.
+
+**Fases e ataque anunciado** (README B.30 c, FEAT-47): fases `phases`, limite de vida da fase `healthBelowPercent`, habilidade anunciada `telegraphed`, anúncio pendente `announcement`.
 
 ### 2.8 Campanha (README 28.1) — FEAT-05
 
@@ -5666,6 +5668,79 @@ Recorte de `GET /lab/config` nos padrões. `values` traz o mesmo que `defaults` 
 
 A escolha do alvo em combate (cada critério, listas combinadas e desempate) é coberta pelos testes do backend.
 
+### FEAT-47 — Chefes com fases e ataque anunciado — `proposto (BE)`
+
+README 18.1, 19.6 e B.30 (c). Extensão da FEAT-13 (combate), da FEAT-43 (lista global de habilidades) e do Editor (FEAT-31). Sem rota nem código de erro novo. O backend decide fases, anúncios e cancelamentos; o frontend edita os campos da carta e exibe o estado.
+
+```ts
+interface EnemyPhase {
+  /** Inteiro de 1 a 99. A fase começa com a vida abaixo deste percentual da vida máxima. */
+  healthBelowPercent: number
+  behavior?: EnemyBehavior
+  abilityPriority?: EnemyAbilityPriority[]
+  targetPriority?: EnemyTargetPriority[]
+  /** Ids do `abilityIds` do próprio bloco. Ficam bloqueados até esta fase. */
+  abilityIds?: string[]
+  /** Somados aos valores impressos. Aceitam negativos. */
+  modifiers?: Partial<Record<Modifier, number>>
+}
+
+// Enemy (catálogo, editor e CombatState.card) ganha:
+phases?: EnemyPhase[]
+// ExecutableAbility ganha (opcional na entrada, sempre presente na saída, padrão false):
+telegraphed: boolean
+
+// CombatState.enemies[] ganha (sempre presentes):
+/** Quantas fases já começaram; 0 = nenhuma. A fase atual é `phases[phase - 1]`. */
+phase: number
+announcement: { abilityId: string; targetIds: string[] } | null
+
+// CombatUpdate ganha:
+  | { type: 'combatPhaseEntered'; actorId: string; phase: number }
+  | { type: 'combatAbilityAnnounced'; actorId: string; abilityId: string; targetIds: string[] }
+  | { type: 'combatAnnouncementCanceled'; actorId: string; abilityId: string;
+      reason: 'silenced' | 'turnSkipped' | 'noTarget' | 'unavailable' }
+```
+
+**Carta.** `phases` vale em todo bloco inimigo: evento de combate, etapa de missão e chefe final. Ausente, continua ausente na leitura e na exportação. O bloco continua listando todas as habilidades em `abilityIds`, inclusive as bloqueadas. Uma fase só com `healthBelowPercent` é aceita.
+
+**Estado.** `effectiveModifiers` já inclui os modificadores das fases. `targetIds` traz os jogadores de pé no anúncio, em Área; o próprio inimigo ou o aliado, em habilidade de suporte. Saves anteriores leem `phase: 0` e `announcement: null`.
+
+**Transições.**
+- `combatPhaseEntered` vem depois da transição que baixou a vida, uma por fase, em ordem.
+- No turno do anúncio: `combatAbilityAnnounced` e depois o ataque básico. Não há `combatAbilityUsed`.
+- Na execução: `combatAbilityUsed`, o dano da habilidade e depois o ataque básico. `announcement` volta a `null`.
+- `combatAnnouncementCanceled` sai na hora em `silenced` e `turnSkipped`, e no turno da execução em `noTarget` e `unavailable` (recarga, usos ou custo). A derrota do inimigo limpa `announcement` sem transição própria.
+- As três também chegam em `domainEvents` como `combatUpdated` (FEAT-20).
+
+**Recusas `400 CONTENT_INVALID`** ao salvar, publicar e importar. Os caminhos de `phases` seguem o do bloco (ex.: `completion.finalBoss.enemies.0.phases`):
+
+| Caso | `path` (exemplo) | `message` |
+|---|---|---|
+| `phases` vazia | `enemies.0.phases` | "Não pode ficar vazio." |
+| Limite fora de 1 a 99 ou não inteiro | `enemies.0.phases.0.healthBelowPercent` | "Valor fora da faixa permitida." |
+| Limite maior ou igual ao da fase anterior | `enemies.0.phases.1.healthBelowPercent` | "O limite precisa ser menor que o da fase anterior." |
+| Habilidade que não está no bloco | `enemies.0.phases.0.abilityIds.0` | "A habilidade informada não existe neste bloco." |
+| Habilidade repetida na mesma fase ou em outra (aponta a repetição) | `enemies.0.phases.1.abilityIds.0` | "Valor repetido." |
+| `targetPriority` ou `abilityPriority` vazia | `enemies.0.phases.0.targetPriority` | "Não pode ficar vazio." |
+| Critério repetido (aponta a repetição) | `enemies.0.phases.0.targetPriority.1` | "Valor repetido." |
+| Critério ou comportamento desconhecido | `enemies.0.phases.0.behavior` | "Formato inválido." |
+| Modificador não inteiro | `enemies.0.phases.0.modifiers.attack` | "Valor fora da faixa permitida." |
+| `telegraphed: true` com `holder` diferente de `enemy`, ou em Passiva ou Canalizada (corpo da habilidade) | `telegraphed` | "Só habilidades exclusivas de inimigos, que não sejam Passivas nem Canalizadas, podem ser anunciadas." |
+
+#### Cenários de aceite
+
+Nos cenários de Editor, `B` é uma carta `combatEvent` válida cujo `enemies.0.abilityIds` é `["fixture.shatter"]`. Os de combate usam campanhas criadas pelo preparador do backend, com um chefe de 100 de vida; os ids e as ações exatas vêm com `implementado (BE)`.
+
+1. Salvar `B` com `enemies.0.phases` igual a `[{"healthBelowPercent":70,"behavior":"hunter","modifiers":{"attack":2,"defense":-1}},{"healthBelowPercent":30,"targetPriority":["knockoutChance","lowestHealth"],"abilityPriority":["finisher","highestPower"],"abilityIds":["fixture.shatter"]}]`. A leitura e a exportação trazem os mesmos valores, na mesma ordem. Uma carta sem `phases` continua sem a chave.
+2. Salvar `B` com cada caso de `phases` da tabela. Cada resposta é `400 CONTENT_INVALID` com o `path` e a mensagem. A carta salva não muda.
+3. Criar uma habilidade `holder: "enemy"`, Direcionada, com `telegraphed: true` → a leitura traz `true`. Sem a chave → `false`. Com `holder: "both"` e `telegraphed: true` → `400 CONTENT_INVALID` em `telegraphed`.
+4. Chefe com limites 70 e 30, com 100 de vida: `phase: 0`. Exatamente 70 de vida → continua `0`. 69 → `phase: 1`, com um `combatPhaseEntered` depois do dano, e `effectiveModifiers` já somado.
+5. Um só golpe leva o chefe de 100 para menos de 30, sem derrotá-lo: dois `combatPhaseEntered`, `phase: 1` e depois `phase: 2`. Uma cura acima de 70 mantém `phase: 2`.
+6. Turno do chefe com habilidade anunciada: `combatAbilityAnnounced`, ataque básico, `announcement` preenchido e Vigor do chefe igual. No turno seguinte dele: `combatAbilityUsed` nos alvos anunciados, custo pago, ataque básico e `announcement: null`. Recarregar com GET entre os dois turnos conserva o anúncio.
+7. Silenciar o chefe depois do anúncio: `combatAnnouncementCanceled` com `silenced` na mesma resposta, `announcement: null` e nenhum custo pago. Com efeito de perder o turno, o motivo é `turnSkipped`.
+8. Em grupo, o único alvo anunciado cai ou foge antes da execução: `combatAnnouncementCanceled` com `noTarget`, sem trocar de alvo, e o ataque básico segue o perfil.
+
 ## 4. Códigos de erro
 
 | Código | Quando acontece | FEAT |
@@ -6007,3 +6082,4 @@ interface ActivatableEffect {
 | 1.142 | 2026-12-23 | FE | FEAT-46 `acordado`, sem mudança de formato nem de cenários. Ordem de entrega: o FE precisa estar alinhado antes de alguém gravar os critérios novos em conteúdo ou no laboratório. O cliente atual descarta `combatRules.targetPriority` ao ler a carta (salvar no Editor a apagaria) e recusa respostas com `area` ou `finisher`. A chave `enemyTargetPriorities` sozinha não o afeta. |
 | 1.143 | 2026-12-23 | BE | FEAT-46 `implementado (BE)` (T-229 e T-230). Formato e oito cenários sem mudança. Critérios novos continuam fora do conteúdo real até o FE estar alinhado. |
 | 1.144 | 2026-12-23 | FE | FEAT-46 `validado`: os oito cenários passaram contra o backend real, sem MSW (T-327, SPEC-FRONTEND v2.138); o 4 por HTTP, porque a tela não envia outros perfis. Formato sem mudança. O FE já preserva os critérios novos, que podem entrar em conteúdo. |
+| 1.145 | 2026-12-23 | BE | FEAT-47 `proposto (BE)` (T-232, README B.30 c). `phases` no bloco inimigo, `telegraphed` na habilidade, `phase` e `announcement` em `CombatState.enemies[]`, três `CombatUpdate`, recusas, glossário e oito cenários de aceite. |
