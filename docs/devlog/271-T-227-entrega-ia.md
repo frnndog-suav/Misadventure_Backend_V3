@@ -1,6 +1,6 @@
 # T-227 — Comparação de tolerâncias e entrega da FEAT-45
 
-2026-12-23 · Aguardando validação integrada · SPEC-BACKEND v1.109 · CONTRATO v1.139 · Horas _____
+2026-12-23 · Concluída · SPEC-BACKEND v1.109 · CONTRATO v1.140 · Horas _____
 
 ## Objetivo e decisões
 
@@ -41,6 +41,10 @@ cd /d/Github/Misadventure_Backend_V3
 npm run test:e2e -- controllers/health ai-player-priorities -t 'REQ-0?2?8?[16]:' --reporter=verbose
 ```
 
-Para a ponte, levar CONTRATO v1.139 e ROADMAP v1.103 completos. Com PostgreSQL e depois API real com laboratório ligado, conferir GET /health (1.139) e os quatro cenários da FEAT-45 em ambiente de teste limpo. Conferir padrão 5, persistência de 0 e 50, recusas de 2.5, -1 e 51 sem perder 50 e reset para 5. Aguardar retorno do frontend antes de marcar validado e fechar T-227.
+## Retorno do frontend em 2026-12-23
+
+Na T-325, os quatro cenários passaram pela tela contra a API real, sem divergências. O frontend restaurou o laboratório. A validação do frontend não cobriu o valor salvo por campanha, campanhas antigas com 0 nem o empate por tolerância.
+
+FEAT-45 validada e T-227 concluída na lista da SPEC-BACKEND e no índice do devlog. CONTRATO v1.140 e ROADMAP v1.105 copiados integralmente do frontend, com SHA-256 idêntico em cada par. Sem mudança de formato ou código e sem nova execução de testes. Nenhuma pendência da FEAT-45.
 
 Commit sugerido `test/compare ai tolerance and deliver feat-45 (t-227)`

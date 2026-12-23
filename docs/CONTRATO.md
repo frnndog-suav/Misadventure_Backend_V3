@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.139 · **Data:** 2026-12-23
+> **Versão do contrato:** 1.140 · **Data:** 2026-12-23
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -5578,7 +5578,7 @@ Contra a `fixture` da FEAT-19 (`F` = `fixture.shard`, requisito 3; zona "Mina Ve
 | Sem conclusão | Dimensão com `completion: null` | `current.steps: []` |
 | Grupo inexistente | `GET /parties/nope` | `404 PARTY_NOT_FOUND`, como hoje |
 
-### FEAT-45 — Tolerância nas prioridades da IA de jogador — `implementado (BE)`
+### FEAT-45 — Tolerância nas prioridades da IA de jogador — `validado`
 
 README II.6, II.7, Apêndice A e B.30 (a). Extensão da FEAT-03. A chave obrigatória `aiPriorityTolerancePercent: number` em `GameConfigValues` representa um percentual inteiro. Em `LabConfigPatch` a chave é opcional. As rotas e os erros seguem a FEAT-03.
 
@@ -5937,3 +5937,4 @@ interface ActivatableEffect {
 | 1.137 | 2026-12-23 | BE | FEAT-45 `proposto (BE)` (T-225, README B.30 a). Tolerância da IA em `LabConfig` e `LabConfigPatch`, limites, padrão e quatro cenários de aceite. |
 | 1.138 | 2026-12-23 | FE | FEAT-45 `acordado`, sem mudança de formato nem de cenários. Conferida com a SPEC-FRONTEND v2.132 (REQ-06, REQ-106, D-23, D-25). O BE pode publicar a chave antes do FE: o cliente atual ignora chaves desconhecidas. |
 | 1.139 | 2026-12-23 | BE | FEAT-45 `implementado (BE)` (T-227). Tolerância disponível no laboratório e por campanha. Mantidos os quatro cenários de aceite para validação integrada. |
+| 1.140 | 2026-12-23 | FE | FEAT-45 `validado`: os quatro cenários passaram contra o backend real, pela tela e sem MSW (T-325, SPEC-FRONTEND v2.135). Formato sem mudança. |

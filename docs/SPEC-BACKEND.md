@@ -1359,7 +1359,7 @@ Sem pré-requisito de contrato. Todas as tarefas: unitários com conteúdo de te
 
 - [x] **T-225 — README B.30 (a) e contrato (REQ-285, REQ-286, D-225).** O autor aprova o texto de B.30 (a); atualizar o README (versão, histórico) e propor a chave pelo `/contrato FEAT-45`. Sem código. **Verificação:** seção `acordado` após o retorno do frontend.
 - [ ] **T-226 — Tolerância na decisão e no laboratório (REQ-285, REQ-286).** Comparação com tolerância, chave na configuração, fotografia na campanha, leitura legada `0`. TDD: exemplo de REQ-285, `t = 0` igual à FEAT-44, e2e de GET/PATCH/reset e recusas. Sem migração (a configuração guarda só valores; o snapshot segue REQ-181).
-- [ ] **T-227 — Entrega da FEAT-45.** `/contrato` marca `implementado (BE)`; comparação da simulação com `t` 0 e padrão; `validado` com o retorno do frontend.
+- [x] **T-227 — Entrega da FEAT-45.** `/contrato` marca `implementado (BE)`; comparação da simulação com `t` 0 e padrão; `validado` com o retorno do frontend.
 
 ### FEAT-46 — Critérios extras dos inimigos
 
