@@ -296,3 +296,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 265 | T-237 | [Objetivos da coleção](265-T-237-objetivos.md) | concluída |
 | 266 | T-222 | [Sequências curtas e desempenho](266-T-222-sequencias.md) | concluída |
 | 267 | T-223 | [Cooperação da IA](267-T-223-cooperacao.md) | concluída |
+| 268 | T-224 | [Aceite da FEAT-44](268-T-224-aceite-ia.md) | concluída |
