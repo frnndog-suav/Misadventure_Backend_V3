@@ -11,7 +11,8 @@ import { handCopiesOf } from '../random-event'
 export function cardValues(
   player: TPlayerState,
   cards: ReadonlyMap<string, TCard>,
-  others: readonly TPlayerState[]
+  others: readonly TPlayerState[],
+  mode: 'value' | 'missingPayment' = 'value'
 ) {
   const demand = new Map<string, number>()
   for (const slot of [...EQUIPMENT_SLOTS, 'mount' as const]) {
@@ -26,6 +27,14 @@ export function cardValues(
         for (const { attribute, count } of cost.requirements)
           demand.set(attribute, (demand.get(attribute) ?? 0) + count)
       }
+    }
+  }
+  if (mode === 'missingPayment') {
+    for (const id of player.hand) {
+      const card = cards.get(id)
+      if (card?.type !== 'attribute') continue
+      const key = card.attributes.find((a) => (demand.get(a) ?? 0) > 0) ?? 'any'
+      demand.set(key, Math.max(0, (demand.get(key) ?? 0) - 1))
     }
   }
   // O topo pesa mais. Cofre exige retirada, descarte e terceiros dependem de outras ações.
@@ -51,6 +60,7 @@ export function cardValues(
             demand.get('any') ?? 0
           )
         : 0
+    if (mode === 'missingPayment' && !need) return 0
     return need + 1 / (1 + (supply.get(id) ?? 0))
   }
 }

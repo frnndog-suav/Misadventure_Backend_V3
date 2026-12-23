@@ -5314,10 +5314,17 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
 
   private recordGroupAttacker(state: TCombatState, targets: readonly string[]) {
     if (!state.group || !targets.length) return state
+    const attacksThisCycle = { ...state.group.attacksThisCycle }
+    for (const target of targets) {
+      const attackers = attacksThisCycle[target] ?? []
+      if (!attackers.includes(state.memberId))
+        attacksThisCycle[target] = [...attackers, state.memberId]
+    }
     return {
       ...state,
       group: {
         ...state.group,
+        attacksThisCycle,
         lastAttacker: {
           ...state.group.lastAttacker,
           ...Object.fromEntries(targets.map((id) => [id, state.memberId])),
@@ -5700,14 +5707,15 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       forecastPlayer: (
         player: TPlayerState,
         power?: number,
-        projectile = false
+        projectile = false,
+        index?: number
       ) => {
         const { modifiers, statuses, health } = this.combatPlayer(
           player,
           cards,
           power,
           projectile,
-          state
+          index === undefined ? state : this.focusCombat(state, index)
         )
         return { modifiers, statuses, health }
       },

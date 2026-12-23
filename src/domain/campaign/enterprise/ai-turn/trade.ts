@@ -20,7 +20,8 @@ import {
   type TTradeItem,
   type TTradeOffer,
 } from '../trade'
-import { aiBuildOptions } from './build'
+import { aiBuildOptions, buildRequirements } from './build'
+import { cardValues } from './information'
 
 type Requirement = NonNullable<TDimensionCard['completion']>['requirement']
 const empty = { gold: 0, items: [] }
@@ -214,7 +215,8 @@ export function aiTradeProposal(
   const requirement = dimension?.completion?.requirement ?? []
   const stock = [...tradeAssets(actor.player, cards).items].sort(byCardId)
   let best:
-    { invitee: PartyMember; offer: TTradeOffer; score: Score } | undefined
+    | { invitee: PartyMember; offer: TTradeOffer; score: Score; need: number }
+    | undefined
   for (const invitee of targets) {
     const needed = completionOffer(actor.player, invitee.player, requirement)
     const theirs = completionOffer(invitee.player, actor.player, requirement)
@@ -262,6 +264,22 @@ export function aiTradeProposal(
           requested: { gold: 0, items: [{ ...item, copies: 1 }] },
         })
     }
+    const requirements = buildRequirements(
+      invitee.player,
+      classes,
+      party.config
+    )
+    const owned = [
+      ...invitee.player.build,
+      ...invitee.player.tcgFolder,
+      ...(invitee.player.mount?.tcgFolder ?? []),
+    ]
+    const value = cardValues(
+      invitee.player,
+      cards,
+      party.members.filter((m) => m !== invitee).map((m) => m.player),
+      'missingPayment'
+    )
     for (const offer of options) {
       const result = tradeAssessment(
         party,
@@ -274,8 +292,24 @@ export function aiTradeProposal(
       )
       if (!result?.initiator) continue
       if (result.completion) return { invitee, offer }
-      if (compare(party, result.initiator, best?.score ?? noGain) > 0)
-        best = { invitee, offer, score: result.initiator }
+      const gain = compare(party, result.initiator, best?.score ?? noGain)
+      if (gain < 0 || (!best && !gain)) continue
+      const item = offer.offered.items[0]
+      const card = item && cards.get(item.cardId)
+      const missing =
+        card?.type === 'attribute' &&
+        card.attributes.some((key) => {
+          const count = owned.reduce((sum, row) => {
+            const other = cards.get(row.cardId)
+            return other?.type === 'attribute' && other.attributes.includes(key)
+              ? sum + row.copies
+              : sum
+          }, 0)
+          return requirements.some((r) => (r.get(key) ?? 0) > count)
+        })
+      const need = Number(!!missing) + (item ? value(item.cardId) : 0)
+      if (gain > 0 || need > (best?.need ?? 0))
+        best = { invitee, offer, score: result.initiator, need }
     }
   }
   return best

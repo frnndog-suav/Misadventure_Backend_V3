@@ -708,6 +708,7 @@ const combat = z.strictObject({
       priority: z.array(id),
       participants: z.array(combatParticipant),
       lastAttacker: z.record(id, id),
+      attacksThisCycle: z.record(id, z.array(id)).optional(),
       reactionMemberId: id.optional(),
       areaReactions: z
         .array(

@@ -1,5 +1,7 @@
 import { combatCandidates } from './combat'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
+import { aiTradeProposal } from './trade'
+import { nextCombatTurn } from '../combat'
 
 import { UniqueEntityID } from '@/core/entities/unique-entity-id'
 import type {
@@ -117,8 +119,11 @@ describe('REQ-256 — ajudante de IA e Amplificar', () => {
   })
 })
 
-function setup(extra: Partial<TPlayerState> = {}) {
-  const human = member('human', 'human', 5)
+function setup(
+  extra: Partial<TPlayerState> = {},
+  ally: Partial<TPlayerState> = {}
+) {
+  const human = member('human', 'human', 5, ally)
   const helper = member('ai', 'aiHelper', 9, extra)
   const party = makeParty({
     members: [human, helper],
@@ -169,6 +174,140 @@ function setup(extra: Partial<TPlayerState> = {}) {
 
   return party
 }
+
+describe('REQ-284 cooperação', () => {
+  it.each(['heal', 'buff'])('avalia o risco do aliado após %s', (kind) => {
+    const modifiers = makePlayerState().modifiers
+    const party = setup(
+      { modifiers: { ...modifiers, defense: 9, celerity: 9 } },
+      { health: 3, modifiers: { ...modifiers, defense: 0, celerity: 5 } }
+    )
+    const effect =
+      kind === 'heal'
+        ? makeEffect({
+            cost: [],
+            activation: [{ kind: 'heal', amount: 10 }],
+            duration: { kind: 'immediate' },
+          })
+        : makeEffect({
+            cost: [],
+            mark: 'buff',
+            activation: [
+              {
+                kind: 'modifierFlat',
+                changes: [{ modifier: 'defense', amount: 2 }],
+              },
+            ],
+            duration: { kind: 'forCombatCycles', cycles: 2 },
+          })
+    const catalog = new Map(cards).set(axe.id, {
+      ...axe,
+      abilities: [
+        {
+          ...ability,
+          target: 'ally' as const,
+          effects: [effect],
+          duration: effect.duration,
+        },
+      ],
+    })
+    const support = combatCandidates(
+      party,
+      catalog,
+      party.describeCombat(catalog)!,
+      party.combatActor!.player,
+      () => 0
+    ).find(
+      (c) => c.action.type === 'useAbility' && c.action.targetId === 'human'
+    )
+    expect(support?.scores?.avoidKnockout).toBeLessThan(1)
+    expect(support?.scores?.peak).toBeGreaterThan(0)
+    expect(party.members[0].player.health).toBe(3)
+  })
+
+  it('desempata golpes pelo foco aliado do ciclo', () => {
+    const party = setup()
+    const forecast = party.combatForecast(cards)!
+    const target = forecast.state.enemies[1].id
+    const group = {
+      ...forecast.state.group!,
+      attacksThisCycle: { [target]: ['human'] },
+    }
+    vi.spyOn(party, 'combatForecast').mockReturnValue({
+      ...forecast,
+      state: { ...forecast.state, group },
+    })
+    const first = aiTurnIntents(party, cards, null, [], false).find(
+      (a) => a.type === 'useAbility'
+    )
+    expect(first).toMatchObject({ targetId: target })
+    const next = nextCombatTurn(
+      { ...forecast.state, group, actedThisCycle: forecast.state.order },
+      forecast.fighters.map((f) => ({
+        id: f.memberId,
+        side: 'player',
+        health: f.health,
+        celerity: f.modifiers.celerity,
+      }))
+    )
+    expect(next.group?.attacksThisCycle).toEqual({})
+  })
+
+  it('oferece o atributo que falta para pagar a habilidade', () => {
+    const luck = makeAttributeCard({ id: 'fixture.aaa', attributes: ['luck'] })
+    const catalog = new Map(cards).set(luck.id, luck).set(axe.id, {
+      ...axe,
+      abilities: [{ ...ability, cost: ability.amplify!.unitCost }],
+    })
+    const ai = member('ai', 'aiHelper', 9, {
+      gold: 0,
+      tcgFolder: [luck.id, strength.id].map((cardId) => ({
+        cardId,
+        copies: 1,
+      })),
+    })
+    const human = member('human', 'human', 5, {
+      gold: 10,
+      hand: [],
+      deck: [],
+      build: [],
+      tcgFolder: [],
+    })
+    const party = makeParty({
+      members: [ai, human],
+      status: 'inSession',
+      turnOrder: [ai.id, human.id],
+      turn: { memberId: ai.id, round: 1, actionPoints: 0 },
+    })
+    expect(
+      aiTradeProposal(party, ai, catalog, null, [])?.offer.offered.items[0]
+        .cardId
+    ).toBe(strength.id)
+    const stocked = member('stocked', 'human', 5, {
+      playerClasses: [{ playerClass: 'warrior', deckLockMet: false }],
+      gold: 10,
+      hand: [strength.id],
+      deck: [],
+      build: [],
+      tcgFolder: [],
+    })
+    const full = makeParty({
+      config: { ...party.config, lockOneEssential: 2 },
+      members: [ai, stocked],
+      status: 'inSession',
+      turnOrder: [ai.id, stocked.id],
+      turn: { memberId: ai.id, round: 1, actionPoints: 0 },
+    })
+    expect(
+      aiTradeProposal(full, ai, catalog, null, [])?.offer.offered.items[0]
+        .cardId
+    ).toBe(luck.id)
+    expect(
+      aiTradeProposal(full, ai, catalog, null, [makeClassDefinition()])?.offer
+        .offered.items[0].cardId
+    ).toBe(strength.id)
+  })
+})
 
 describe('REQ-280 repertório', () => {
   const buff = makeEffect({

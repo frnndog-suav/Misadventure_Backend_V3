@@ -272,6 +272,7 @@ export type TCombatState = {
     priority: readonly string[]
     participants: readonly CombatGroupParticipant[]
     lastAttacker: Readonly<Record<string, string>>
+    attacksThisCycle?: Readonly<Record<string, readonly string[]>>
     reactionMemberId?: string
     areaReactions?: readonly {
       memberId: string
@@ -718,6 +719,10 @@ export function nextCombatTurn(
     cycle: next.cycle,
     order: next.order,
     actedThisCycle: nextActor ? acted : [],
+    ...(!nextActor &&
+      state.group?.attacksThisCycle && {
+        group: { ...state.group, attacksThisCycle: {} },
+      }),
     ...(state.abilityUsage
       ? {
           abilityUsage: state.abilityUsage.map((entry) =>

@@ -126,7 +126,7 @@ export function combatEstimate(
       defense: f.modifiers.defense,
     }))
     // Each living enemy acts once, including those already seen this cycle.
-    const pivot = current.order.indexOf(actor.memberId) + 1
+    const pivot = current.order.indexOf(state.turn.actorId) + 1
     for (const id of [
       ...current.order.slice(pivot),
       ...current.order.slice(0, pivot),

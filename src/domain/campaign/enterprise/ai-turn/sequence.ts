@@ -13,7 +13,10 @@ export function compareCandidates(order: readonly TAiPlayerPriority[]) {
       const diff = (b.scores?.[key] ?? 0) - (a.scores?.[key] ?? 0)
       if (diff) return diff
     }
-    return (a.vigorCost ?? 0) - (b.vigorCost ?? 0)
+    return (
+      Number(!!b.alliedFocus) - Number(!!a.alliedFocus) ||
+      (a.vigorCost ?? 0) - (b.vigorCost ?? 0)
+    )
   }
 }
 

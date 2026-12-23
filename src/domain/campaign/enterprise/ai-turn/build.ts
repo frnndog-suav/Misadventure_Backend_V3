@@ -30,46 +30,8 @@ export function aiBuildOptions(
   )
   const options: Extract<TPartyAction, { type: 'adjustDeck' }>[] = []
 
-  for (const owned of player.playerClasses) {
-    const definition = classes.find(
-      ({ playerClass }) => playerClass === owned.playerClass
-    )
-    if (!definition?.essentialAttributes.length) continue
-    const minimum =
-      definition.essentialAttributes.length === 1
-        ? config.lockOneEssential
-        : config.lockTwoEssentials
-    const base = new Map<TAttribute, number>(
-      definition.essentialAttributes.map((attribute) => [attribute, minimum])
-    )
-    if (!owned.deckLockMet) addOption(base)
-    for (const specialization of player.specializations ?? []) {
-      if (
-        specialization.playerClass !== owned.playerClass ||
-        specialization.deckLockMet
-      )
-        continue
-      const definitionOption = definition.specializations?.find(
-        ({ id }) => id === specialization.specializationId
-      )
-      if (!definitionOption) continue
-      const needs = new Map(base)
-      for (const attribute of definitionOption.reinforcedAttributes) {
-        if (needs.has(attribute))
-          needs.set(attribute, minimum + config.lockSpecializationReinforcement)
-      }
-      for (const attribute of definitionOption.additionalAttributes) {
-        needs.set(
-          attribute,
-          Math.max(
-            needs.get(attribute) ?? 0,
-            config.lockSpecializationAdditional
-          )
-        )
-      }
-      addOption(needs)
-    }
-  }
+  for (const needs of buildRequirements(player, classes, config))
+    addOption(needs)
   return options
 
   function addOption(needs: ReadonlyMap<TAttribute, number>) {
@@ -113,4 +75,53 @@ export function aiBuildOptions(
         build: [...build].map(([cardId, copies]) => ({ cardId, copies })),
       })
   }
+}
+
+export function buildRequirements(
+  player: TPlayerState,
+  classes: readonly TClassDefinition[],
+  config: TGameConfigValues
+) {
+  const requirements: Map<TAttribute, number>[] = []
+  for (const owned of player.playerClasses) {
+    const definition = classes.find(
+      ({ playerClass }) => playerClass === owned.playerClass
+    )
+    if (!definition?.essentialAttributes.length) continue
+    const minimum =
+      definition.essentialAttributes.length === 1
+        ? config.lockOneEssential
+        : config.lockTwoEssentials
+    const base = new Map<TAttribute, number>(
+      definition.essentialAttributes.map((attribute) => [attribute, minimum])
+    )
+    if (!owned.deckLockMet) requirements.push(base)
+    for (const specialization of player.specializations ?? []) {
+      if (
+        specialization.playerClass !== owned.playerClass ||
+        specialization.deckLockMet
+      )
+        continue
+      const definitionOption = definition.specializations?.find(
+        ({ id }) => id === specialization.specializationId
+      )
+      if (!definitionOption) continue
+      const needs = new Map(base)
+      for (const attribute of definitionOption.reinforcedAttributes) {
+        if (needs.has(attribute))
+          needs.set(attribute, minimum + config.lockSpecializationReinforcement)
+      }
+      for (const attribute of definitionOption.additionalAttributes) {
+        needs.set(
+          attribute,
+          Math.max(
+            needs.get(attribute) ?? 0,
+            config.lockSpecializationAdditional
+          )
+        )
+      }
+      requirements.push(needs)
+    }
+  }
+  return requirements
 }

@@ -28,6 +28,7 @@ import { movesTowardLocations, movesTowardQuests } from './quest-movement'
 type AiTurnAction = Exclude<TPartyAction, TTradeAction>
 
 export type Candidate = {
+  alliedFocus?: boolean
   projected?: TPlayerState
   pointsLeft?: number
   vigorCost?: number

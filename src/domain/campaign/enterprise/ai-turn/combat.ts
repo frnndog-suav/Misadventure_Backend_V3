@@ -45,6 +45,10 @@ export function combatCandidates(
   const ids = { combatId: combat.id, turnId: combat.turn.id }
   const living = state.enemies.filter((e) => e.health > 0)
   const order = paymentOrder(player, value)
+  const focused = (id: string) =>
+    state.group?.attacksThisCycle?.[id]?.some(
+      (attacker) => attacker !== state.memberId
+    )
   const progress = {
     dimensionCompletion: combat.finalBoss ? 1 : 0,
     quests: party.questAttempt ? 1 : 0,
@@ -55,6 +59,7 @@ export function combatCandidates(
       const hit = estimate({ targetId })
       return {
         action: { type: 'combatAttack', ...ids, targetId },
+        alliedFocus: focused(targetId),
         scores: { avoidKnockout: 1 - hit.risk, ...progress, peak: hit.dealt },
       }
     })
@@ -175,11 +180,17 @@ export function combatCandidates(
         ? targets
         : living.filter((e) => e.id === targetId).map((e) => e.id)
       const self = !area && !targetId
+      const ally =
+        ability?.target === 'ally'
+          ? fighters.find((f) => f.memberId === targetId)
+          : undefined
+      const recipient = ally ? party.members[ally.index].player : after
+      const perspective = ally ? { ...state, memberId: ally.memberId } : state
       function project(active: readonly TEffect[]) {
-        let changed = after
-        let battle = state
+        let changed = recipient
+        let battle = perspective
         for (const [index, e] of active.entries()) {
-          if (self)
+          if (self || ally)
             changed = applyAbilityEffect(
               changed,
               e,
@@ -206,11 +217,16 @@ export function combatCandidates(
               ),
             }
         }
-        const projected = fighters.map((f) =>
-          f.memberId === state.memberId
-            ? { ...f, ...forecastPlayer(changed) }
+        const projected = fighters.map((f) => {
+          if (f === ally)
+            return {
+              ...f,
+              ...forecastPlayer(changed, undefined, false, f.index),
+            }
+          return f.memberId === state.memberId
+            ? { ...f, ...forecastPlayer(ally ? after : changed) }
             : f
-        )
+        })
         return {
           battle,
           changed,
@@ -228,8 +244,8 @@ export function combatCandidates(
       let benefit =
         hit.dealt +
         Math.min(
-          maxHealthOf(player) - player.health,
-          next.changed.health - after.health
+          maxHealthOf(recipient) - recipient.health,
+          next.changed.health - recipient.health
         )
       for (const enemy of living)
         benefit +=
@@ -264,7 +280,7 @@ export function combatCandidates(
           projected.forecast(response).received
       }
       if (!released) benefit /= ability?.channel?.chargesRequired ?? 1
-      for (const id of next.changed.hand.slice(after.hand.length))
+      for (const id of next.changed.hand.slice(recipient.hand.length))
         benefit += value(id)
       const consumed = cost.some((c) => c.kind === 'consumeSelf')
       if (consumed) benefit -= value(source)
@@ -274,7 +290,9 @@ export function combatCandidates(
           ...(targetId !== undefined && { targetId }),
           ...(Object.keys(selection).length && { payment: selection }),
         },
-        vigorCost: player.vigor - (released ? next.changed : after).vigor,
+        alliedFocus: enemies.length === 1 && focused(enemies[0]),
+        vigorCost:
+          player.vigor - (released && !ally ? next.changed : after).vigor,
         scores: {
           avoidKnockout: 1 - (released ? hit : base.forecast({})).risk,
           ...(enemies.length && benefit > 0 ? progress : {}),
