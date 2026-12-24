@@ -306,7 +306,6 @@ const enemyOf = <T extends z.core.$ZodShape>(abilityFields: T) =>
   z.strictObject({
     name: text,
     flavorText,
-    count: z.number(),
     enemyTypes: z.array(z.enum(ENEMY_TYPES)),
     creature: text,
     enemyCategory: z.enum(ENEMY_CATEGORIES),
@@ -326,30 +325,38 @@ const enemyOf = <T extends z.core.$ZodShape>(abilityFields: T) =>
       .optional(),
     phases: enemyPhases.optional(),
   })
-const enemy = enemyOf({ abilityIds: z.array(text) }).superRefine(
-  ({ abilityIds, phases = [] }, ctx) => {
-    const issue = (path: (string | number)[], message: string) =>
-      ctx.addIssue({ code: 'custom', path: ['phases', ...path], message })
-    const cited = new Set<string>()
-    phases.forEach((phase, index) => {
-      if (
-        index > 0 &&
-        phase.healthBelowPercent >= phases[index - 1].healthBelowPercent
+/** REQ-296: a entrada antiga traz `count`; `expandEnemyBlocks` a troca por blocos iguais. */
+const enemyCount = z
+  .number()
+  .int(OUT_OF_RANGE)
+  .min(1, OUT_OF_RANGE)
+  .max(99, OUT_OF_RANGE)
+  .optional()
+const enemy = enemyOf({
+  abilityIds: z.array(text),
+  count: enemyCount,
+}).superRefine(({ abilityIds, phases = [] }, ctx) => {
+  const issue = (path: (string | number)[], message: string) =>
+    ctx.addIssue({ code: 'custom', path: ['phases', ...path], message })
+  const cited = new Set<string>()
+  phases.forEach((phase, index) => {
+    if (
+      index > 0 &&
+      phase.healthBelowPercent >= phases[index - 1].healthBelowPercent
+    )
+      issue(
+        [index, 'healthBelowPercent'],
+        'O limite precisa ser menor que o da fase anterior.'
       )
-        issue(
-          [index, 'healthBelowPercent'],
-          'O limite precisa ser menor que o da fase anterior.'
-        )
-      phase.abilityIds?.forEach((id, position) => {
-        const path = [index, 'abilityIds', position]
-        if (!abilityIds.includes(id))
-          issue(path, 'A habilidade informada não existe neste bloco.')
-        else if (cited.has(id)) issue(path, 'Valor repetido.')
-        cited.add(id)
-      })
+    phase.abilityIds?.forEach((id, position) => {
+      const path = [index, 'abilityIds', position]
+      if (!abilityIds.includes(id))
+        issue(path, 'A habilidade informada não existe neste bloco.')
+      else if (cited.has(id)) issue(path, 'Valor repetido.')
+      cited.add(id)
     })
-  }
-)
+  })
+})
 /** O inimigo como o save o guarda: habilidades resolvidas e, desde a FEAT-43, os ids. */
 export const savedEnemy = enemyOf({
   abilities: z.array(ability),

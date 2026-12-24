@@ -526,7 +526,7 @@ function triggeredEffectEnemyCount(
 ) {
   if (battle) return battle.enemies.filter(({ health }) => health > 0).length
   return continuation?.type === 'combatEntry'
-    ? continuation.card.enemies.reduce((count, enemy) => count + enemy.count, 0)
+    ? continuation.card.enemies.length
     : 0
 }
 
@@ -1288,7 +1288,6 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       enemies: state.enemies.map((enemy) => ({
         id: enemy.id,
         blockIndex: enemy.blockIndex,
-        copyIndex: enemy.copyIndex,
         health: enemy.health,
         maxHealth: enemy.maxHealth,
         vigor: enemy.vigor,
@@ -3339,14 +3338,13 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       ? state.card.enemies.reduce(
           (total, enemy) =>
             total +
-            enemy.count *
-              (enemy.enemyCategory === 'boss'
-                ? this.config.bossPeakGain
-                : hasOutcomePeak
-                  ? 0
-                  : enemy.enemyCategory === 'elite'
-                    ? 3
-                    : 1),
+            (enemy.enemyCategory === 'boss'
+              ? this.config.bossPeakGain
+              : hasOutcomePeak
+                ? 0
+                : enemy.enemyCategory === 'elite'
+                  ? 3
+                  : 1),
           0
         )
       : 0
@@ -4570,7 +4568,12 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         ? defeated.filter(({ id }) => !defeats.includes(id))
         : defeated
       return distinct
-        ? new Set(enemies.map(({ blockIndex }) => blockIndex)).size
+        ? // REQ-298: blocos com os mesmos dados impressos são o mesmo inimigo.
+          new Set(
+            enemies.map(({ blockIndex }) =>
+              JSON.stringify(state.card.enemies[blockIndex])
+            )
+          ).size
         : enemies.length
     }
     return this.resolveAbilityTriggers(
@@ -5604,12 +5607,11 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
             id,
             name: this.props.members[this.combatMemberIndex(id)].characterName,
           })),
-          ...active.enemies.map(({ id, blockIndex, copyIndex }) => ({
+          ...active.enemies.map(({ id, blockIndex }) => ({
             type: 'enemy' as const,
             id,
             name: active.card.enemies[blockIndex].name,
             blockIndex,
-            copyIndex,
           })),
         ],
       },
@@ -5975,14 +5977,13 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       state.card.enemies.reduce(
         (total, enemy) =>
           total +
-          enemy.count *
-            (enemy.enemyCategory === 'boss'
-              ? this.config.bossPeakGain
-              : explicitPeak.length
-                ? 0
-                : enemy.enemyCategory === 'elite'
-                  ? 3
-                  : 1),
+          (enemy.enemyCategory === 'boss'
+            ? this.config.bossPeakGain
+            : explicitPeak.length
+              ? 0
+              : enemy.enemyCategory === 'elite'
+                ? 3
+                : 1),
         0
       )
     const victoryVigor = activations.reduce(
@@ -6293,12 +6294,11 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
             id: state.memberId,
             name: this.props.members[index].characterName,
           },
-          ...state.enemies.map(({ id, blockIndex, copyIndex }) => ({
+          ...state.enemies.map(({ id, blockIndex }) => ({
             type: 'enemy' as const,
             id,
             name: card.enemies[blockIndex].name,
             blockIndex,
-            copyIndex,
           })),
         ],
       },

@@ -548,7 +548,7 @@ describe('T-57 — tentativas e progresso de missão de zona', () => {
   ])(
     'REQ-132 e D-111: aplica o desfecho de $action com playerDown=$playerDown à tentativa vinculada',
     async ({ action, health, playerDown, victories }) => {
-      const enemy = makeEnemy({ count: 1, health: 1 })
+      const enemy = makeEnemy({ health: 1 })
       const quest: TZoneQuestCard = {
         ...a,
         stages: [
@@ -1649,7 +1649,7 @@ describe('T-58 â€” provaÃ§Ã£o e mentor: bordas', () => {
   })
 
   it('REQ-132 e REQ-133: conta a vitÃ³ria de pÃ© na provaÃ§Ã£o', async () => {
-    const enemy = makeEnemy({ count: 1, health: 1 })
+    const enemy = makeEnemy({ health: 1 })
     const quest: TZoneQuestCard = {
       ...a,
       stages: [

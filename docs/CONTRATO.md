@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.154 · **Data:** 2026-12-24
+> **Versão do contrato:** 1.156 · **Data:** 2026-12-24
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -744,12 +744,10 @@ interface CombatEventCard {
   noEscape: boolean
 }
 
-/** README 18.1 — impresso dentro da carta, não é carta à parte. */
+/** README 18.1 — impresso dentro da carta, não é carta à parte. Um bloco é um inimigo; a entrada ainda aceita `count` (aditivo "Um inimigo por bloco"). */
 interface Enemy {
   name: string
   flavorText: string | null
-  /** Quantos iguais a este no combate (ex.: "2× Lobo Cinzento"); ≥ 1. Sai com o aditivo "Um inimigo por bloco". */
-  count: number
   /** 1 ou mais, sem repetição. */
   enemyTypes: EnemyType[]
   /** Texto livre, ex.: "Goblin". */
@@ -2577,7 +2575,7 @@ interface CombatState {
   turn: { id: string; actorId: string; phase: 'prepare' | 'attack'; attacksRemaining: number }
   order: string[]
   enemies: {
-    id: string; blockIndex: number; copyIndex: number; health: number; maxHealth: number
+    id: string; blockIndex: number; health: number; maxHealth: number
     vigor: number | null; element: Element | null; effectiveModifiers: Record<Modifier, number>
     statuses: PlayerState['statuses']
   }[]
@@ -2601,7 +2599,7 @@ interface CombatResult {
 }
 ```
 
-`Party` ganha `combat: CombatState | null` e `lastCombatResult: CombatResult | null`. `PlayerState` ganha `down: boolean`. IDs de combate, participantes e turnos são estáveis durante recarga. O ID do jogador na ordem é `memberId`. Inimigos derrotados continuam projetados com 0 PV e saem da seleção de alvos. A ordem só é recalculada por ciclo ou alterada por efeito explícito. `blockIndex` e `copyIndex` começam em zero (`copyIndex` sai com o aditivo "Um inimigo por bloco"). A lista de opções contém somente ações elegíveis. Envie `targetId` para alvo individual escolhido e omita-o para alvo próprio ou conjunto fixo.
+`Party` ganha `combat: CombatState | null` e `lastCombatResult: CombatResult | null`. `PlayerState` ganha `down: boolean`. IDs de combate, participantes e turnos são estáveis durante recarga. O ID do jogador na ordem é `memberId`. Inimigos derrotados continuam projetados com 0 PV e saem da seleção de alvos. A ordem só é recalculada por ciclo ou alterada por efeito explícito. `blockIndex` começa em zero e identifica um único combatente. A lista de opções contém somente ações elegíveis. Envie `targetId` para alvo individual escolhido e omita-o para alvo próprio ou conjunto fixo.
 
 Cada entrada de `paymentCosts` corresponde ao índice a partir de zero do custo da carta. `text` é a instrução ou descrição em pt-BR pronta para exibir. Entradas `automatic` incluem saldos, descarte integral e sorteios feitos pelo backend. Nas demais, `count` é a quantidade exata de escolhas, ou de cópias para recursos. Para recursos, selecione de 1 a `maxCopies` por ID usado, com soma igual a `count` naquela entrada. Monte o `EventPayment` juntando as escolhas manuais, somando cópias do mesmo recurso por `cardId` e usando cada cópia de mão e slot uma vez. Omita `payment` quando todas as entradas forem automáticas ou a lista estiver vazia. O backend encontra uma alocação válida do lote aos custos na ordem da carta, com os critérios de cada custo e o saldo compartilhado. Candidatos e limites projetados por custo podem se sobrepor. Uma combinação incompatível recebe `paymentInvalid` sem cobrança parcial.
 
@@ -2614,7 +2612,7 @@ A ordem de `availableActions` para o membro é `activateCombatEffect`, `useAbili
 ```ts
 type CombatParticipant =
   | { type: 'player'; id: string; name: string }
-  | { type: 'enemy'; id: string; name: string; blockIndex: number; copyIndex: number }
+  | { type: 'enemy'; id: string; name: string; blockIndex: number }
 type CombatUpdate = { combatId: string } & (
   | { type: 'combatStarted'; cardId: string; cardTitle: string; participants: CombatParticipant[] }
   | { type: 'combatTurnStarted'; actorId: string; turnId: string; cycle: number }
@@ -5783,7 +5781,7 @@ Campanhas do preparador (`node test/prepare-feat-47.cjs campaigns`), já com o c
 7. Silenciar o chefe depois do anúncio: `combatAnnouncementCanceled` com `silenced` na mesma resposta, `announcement: null` e nenhum custo pago. Com efeito de perder o turno, o motivo é `turnSkipped`.
 8. Em grupo, o único alvo anunciado cai ou foge antes da execução: `combatAnnouncementCanceled` com `noTarget`, sem trocar de alvo, e o ataque básico segue o perfil.
 
-### Aditivo FEAT-04 / FEAT-13 / FEAT-31 — Um inimigo por bloco — `proposto (BE)`
+### Aditivo FEAT-04 / FEAT-13 / FEAT-31 — Um inimigo por bloco — `implementado (BE)`
 
 README 13.1, 14 e 18.1 (B.31 AE1 e AE2); SPEC-FRONTEND REQ-312. Um bloco de `enemies` é um inimigo.
 
@@ -6170,3 +6168,5 @@ interface ActivatableEffect {
 | 1.152 | 2026-12-24 | FE | Aditivo T-336 da FEAT-22 `validado`: os cinco cenários passaram contra o backend real (health 1.151), sem MSW. Com a ordem padrão, o combate do desempate terminou na própria resposta; a igualdade com `combat.card` foi conferida pela outra ordem. Formato e cenários inalterados. |
 | 1.153 | 2026-12-24 | FE | Aditivo FEAT-04 / FEAT-13 / FEAT-31 "Um inimigo por bloco" `proposto (FE)` (T-337, REQ-312, README B.31): saem `Enemy.count` e `copyIndex`; entradas, conteúdo e saves com `count` maior que 1 são convertidos em blocos iguais. Seis cenários. |
 | 1.154 | 2026-12-24 | BE | Revisão do aditivo "Um inimigo por bloco", agora `proposto (BE)`: `count` de entrada vai de 1 a 99; a conversão vale para todo o conteúdo gravado; `{n}` dos erros é sempre o do corpo enviado; respostas idempotentes antigas ficam como gravadas; blocos iguais contam como 1 em `onEnemyDefeated` com `distinct` (README B.31 AE2). Cenários 7 e 8 novos. |
+| 1.155 | 2026-12-24 | FE | Aditivo "Um inimigo por bloco" `acordado`, sem mudança de formato nem de cenários. Ordem de entrega: o cliente atual exige `count` e `copyIndex`, então o backend local só deve ser atualizado junto com a T-338 do FE e depois de criado o save do cenário 6. |
+| 1.156 | 2026-12-24 | BE | Aditivo "Um inimigo por bloco" `implementado (BE)` (T-239). Os tipos `Enemy`, `CombatState` e `CombatParticipant` já aparecem sem `count` e `copyIndex`. Formato e cenários inalterados. Falta o frontend validar na API real, depois de criado o save do cenário 6. |

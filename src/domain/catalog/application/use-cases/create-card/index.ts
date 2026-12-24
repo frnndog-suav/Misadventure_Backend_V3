@@ -24,6 +24,7 @@ import {
   citesOtherCards,
   validateCandidate,
 } from '@/domain/catalog/enterprise/card-validation'
+import { inputEnemyPaths } from '@/domain/catalog/enterprise/enemy-blocks'
 import type { TEditorCard } from '@/domain/catalog/enterprise/value-objects/content'
 
 export type TCreateCardUseCaseRequest = {
@@ -94,7 +95,12 @@ export class CreateCardUseCase {
       abilityLibrary,
       await loadRestrictionClasses(contentStore, card)
     )
-    if (issues.length > 0) return left(new ContentInvalidError(issues))
+    if (issues.length > 0)
+      return left(
+        new ContentInvalidError(
+          inputEnemyPaths(() => parsed.value, issues, 'path')
+        )
+      )
 
     if (await contentStore.findEditorCard(card.id)) {
       return left(

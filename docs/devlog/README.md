@@ -307,4 +307,5 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 276 | T-232 | [Fases por vida, ataque anunciado e proposta da FEAT-47](276-T-232-fases-ataque-anunciado.md) | concluída |
 | 277 | T-233 a T-236 | [Fases por vida e ataque anunciado implementados (FEAT-47)](277-T-233-T-236-fases-ataque-anunciado.md) | concluída |
 | 278 | T-238 | [Carta nas decisões anteriores ao primeiro ciclo (FEAT-22, aditivo T-336)](278-T-238-carta-nas-decisoes.md) | concluída |
-| 279 | FIX | [Ajudante de IA dá o golpe final em vez de fugir ou passar](279-FIX-vitoria-ao-alcance.md) | aguardando revisão |
+| 279 | FIX | [Ajudante de IA dá o golpe final em vez de fugir ou passar](279-FIX-vitoria-ao-alcance.md) | concluída |
+| 280 | T-239 | [Um inimigo por bloco (aditivo FEAT-04/13/31)](280-T-239-um-inimigo-por-bloco.md) | aguardando revisão |

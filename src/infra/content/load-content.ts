@@ -11,6 +11,10 @@ import {
 import { checkCatalogIntegrity } from '@/domain/catalog/enterprise/catalog-integrity'
 import { questPublicationIssues } from '@/domain/catalog/enterprise/card-validation'
 import { specializationCitationIssues } from '@/domain/catalog/enterprise/class-validation'
+import {
+  expandEnemyBlocks,
+  inputEnemyPaths,
+} from '@/domain/catalog/enterprise/enemy-blocks'
 import { libraryAbilityIssues } from '@/domain/catalog/enterprise/library-ability'
 import {
   CARD_TYPES,
@@ -89,7 +93,12 @@ export async function loadContent(
   const cards: TEditorCard[] = []
   const classes: TEditorClass[] = []
   /** Arquivo de cada carta lida, para localizar os problemas de integridade. */
-  const cardFiles: { card: TCard; file: string }[] = []
+  const cardFiles: { card: TCard; file: string; source: object }[] = []
+  /** REQ-296: a carta como está no arquivo, para apontar o bloco certo. */
+  const sourceOf = (collectionId: string, cardId: string | null) =>
+    cardFiles.find(
+      ({ card }) => card.id === cardId && card.collectionId === collectionId
+    )?.source ?? {}
 
   const info = await stat(path).catch(() => null)
   if (!info) {
@@ -171,7 +180,7 @@ export async function loadContent(
           card: resolveCardAbilities(entry.card, abilityLibrary),
         }
         cards.push(resolved)
-        cardFiles.push({ card: resolved.card, file })
+        cardFiles.push({ card: resolved.card, file, source: entry.source })
       }
     }
 
@@ -184,7 +193,7 @@ export async function loadContent(
   const draftCardIds = new Set(
     cards.filter(({ status }) => status === 'draft').map(({ card }) => card.id)
   )
-  for (const issue of checkCatalogIntegrity({
+  const integrity = checkCatalogIntegrity({
     collections,
     cards: cards.map(({ card }) => card),
     assetIds,
@@ -192,7 +201,12 @@ export async function loadContent(
       ...classDefinition,
       status,
     })),
-  })) {
+  })
+  for (const issue of inputEnemyPaths(
+    ({ collectionId, cardId }) => sourceOf(collectionId, cardId),
+    integrity,
+    'field'
+  )) {
     // A T-192 preserva a leitura do rascunho legado para correção no Editor.
     if (
       issue.reason === 'combatOutcomeEventDuration' &&
@@ -241,7 +255,11 @@ export async function loadContent(
         ? abilityPublicationIssues(card, abilityLibrary)
         : []),
     ]
-    for (const issue of abilityIssues) {
+    for (const issue of inputEnemyPaths(
+      () => sourceOf(card.collectionId, card.id),
+      abilityIssues,
+      'path'
+    )) {
       problems.push({
         file: normalize(
           join(dirOf(collectionDirs, card.collectionId), `${card.type}.json`)
@@ -368,7 +386,7 @@ async function readCards(
   type: TCardType,
   collectionId: string,
   problems: TContentProblem[]
-): Promise<TEditorCard[]> {
+): Promise<(TEditorCard & { source: object })[]> {
   const json = await readJson(file, problems)
   if (json === undefined) return []
   if (!Array.isArray(json)) {
@@ -376,7 +394,7 @@ async function readCards(
     return []
   }
 
-  const cards: TEditorCard[] = []
+  const cards: (TEditorCard & { source: object })[] = []
   json.forEach((raw: unknown, index) => {
     const parsed = cardFileSchemas[type].safeParse(
       type === 'zone' ? withLegacyArrowSides(withLegacyBlacksmith(raw)) : raw,
@@ -389,7 +407,8 @@ async function readCards(
       const { status = 'published', ...fields } = parsed.data
       cards.push({
         status,
-        card: { ...fields, type, collectionId } as TCard,
+        card: expandEnemyBlocks({ ...fields, type, collectionId }) as TCard,
+        source: fields,
       })
       return
     }

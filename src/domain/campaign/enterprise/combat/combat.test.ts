@@ -197,7 +197,7 @@ it('REQ-279: lethal attack beats healing, escape beats a nonlethal attack', () =
   }
   const fighter = { memberId: 'ai', health: 6, modifiers }
   const card = makeCombatEventCard({
-    enemies: [makeEnemy({ count: 1, modifiers })],
+    enemies: [makeEnemy({ modifiers })],
   })
   const state = createCombat('fight', card, 'ai', fighter, GAME_CONFIG_DEFAULTS)
   const targetId = state.enemies[0].id
@@ -239,9 +239,7 @@ it('REQ-279: a hunter uses the strongest available power then attacks the weakes
       }) as const
   )
   const card = makeCombatEventCard({
-    enemies: [
-      makeEnemy({ count: 1, behavior: 'hunter', modifiers, abilities }),
-    ],
+    enemies: [makeEnemy({ behavior: 'hunter', modifiers, abilities })],
   })
   const state = createCombat('fight', card, 'ai', actor, GAME_CONFIG_DEFAULTS)
   const risk = knockoutRisk(state, [actor, ally], GAME_CONFIG_DEFAULTS)
@@ -257,9 +255,7 @@ it('REQ-279: reflection still counts when the last enemy falls', () => {
   }
   const actor = { memberId: 'ai', health: 10, modifiers }
   const card = makeCombatEventCard({
-    enemies: [
-      makeEnemy({ count: 1, modifiers: { ...modifiers, reflection: 2 } }),
-    ],
+    enemies: [makeEnemy({ modifiers: { ...modifiers, reflection: 2 } })],
   })
   const state = createCombat('fight', card, 'ai', actor, GAME_CONFIG_DEFAULTS)
   expect(

@@ -68,7 +68,7 @@ const charge: TExecutableAbility = {
 }
 const STEED = makeMountCard({ id: 'fixture.test-steed', abilities: [charge] })
 
-const enemy = makeEnemy({ count: 1, health: 30 })
+const enemy = makeEnemy({ health: 30 })
 const combatCard = makeCombatEventCard({
   goodOutcome: emptyOutcome,
   badOutcome: emptyOutcome,

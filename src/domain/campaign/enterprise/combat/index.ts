@@ -259,7 +259,6 @@ export function elementalRules(
 type CombatEnemy = {
   id: string
   blockIndex: number
-  copyIndex: number
   health: number
   maxHealth: number
   vigor: number | null
@@ -366,7 +365,6 @@ export type TCombatUpdate = { combatId: string } & (
             id: string
             name: string
             blockIndex: number
-            copyIndex: number
           }
       )[]
     }
@@ -677,21 +675,18 @@ export function createCombat(
   player: CombatPlayer,
   config: TGameConfigValues
 ): TCombatState {
-  const printedEnemies = card.enemies.flatMap((enemy, blockIndex) =>
-    Array.from({ length: enemy.count }, (_, copyIndex): CombatEnemy => ({
-      id: `${id}:enemy:${blockIndex}:${copyIndex}`,
-      blockIndex,
-      copyIndex,
-      health: enemy.health,
-      maxHealth: enemy.health,
-      vigor: enemy.vigor,
-      element: enemy.element,
-      effectiveModifiers: enemy.modifiers,
-      statuses: [],
-      phase: 0,
-      announcement: null,
-    }))
-  )
+  const printedEnemies = card.enemies.map((enemy, blockIndex): CombatEnemy => ({
+    id: `${id}:enemy:${blockIndex}`,
+    blockIndex,
+    health: enemy.health,
+    maxHealth: enemy.health,
+    vigor: enemy.vigor,
+    element: enemy.element,
+    effectiveModifiers: enemy.modifiers,
+    statuses: [],
+    phase: 0,
+    announcement: null,
+  }))
   const enemies = printedEnemies.map((enemy) =>
     enemyWithModifiers({ card, enemies: printedEnemies }, enemy, config)
   )

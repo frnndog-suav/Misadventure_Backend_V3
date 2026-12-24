@@ -229,7 +229,6 @@ describe('SimulateAiCampaignsUseCase', () => {
       badOutcome: { text: 'Nada.', steps: [] },
       enemies: [
         makeEnemy({
-          count: 1,
           health: 200,
           modifiers: {
             attack: 5,

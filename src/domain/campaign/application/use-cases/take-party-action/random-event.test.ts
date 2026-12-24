@@ -152,7 +152,7 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
         power: 16,
       })
       const weapon = makeEquipmentCard({ abilities: [ability], modifiers: [] })
-      const enemy = makeEnemy({ count: 1, health: 30 })
+      const enemy = makeEnemy({ health: 30 })
       const combatCard = makeCombatEventCard({
         goodOutcome: emptyOutcome,
         badOutcome: emptyOutcome,
@@ -233,7 +233,6 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
       })
       const weapon = makeEquipmentCard({ abilities: [ability], modifiers: [] })
       const enemy = makeEnemy({
-        count: 1,
         health: 30,
         element,
         abilities: enemyEffect
@@ -345,7 +344,7 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
         abilities: [ability, ...(tune.extraAbilities ?? [])],
         modifiers: [],
       })
-      const enemy = makeEnemy({ count: 1, health: enemyHealth })
+      const enemy = makeEnemy({ health: enemyHealth })
       const player = makePlayerState()
       const game = setup({
         combatOnly: true,
@@ -1738,12 +1737,12 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
         })
 
       it('REQ-267: dois inimigos da carta, só o primeiro mantém o buff', async () => {
-        const enemy = makeEnemy({ count: 2 })
+        const enemy = makeEnemy()
         const game = setup({
           combatOnly: true,
           player: { peak: 0 },
           combatCard: makeCombatEventCard({
-            enemies: [enemy],
+            enemies: [enemy, enemy],
             goodOutcome: emptyOutcome,
             badOutcome: emptyOutcome,
           }),
@@ -2193,7 +2192,7 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
             ? [executableAbility({ form: 'passive', effects: [effect] })]
             : [],
       })
-      const enemy = makeEnemy({ count: 1, health: 30 })
+      const enemy = makeEnemy({ health: 30 })
       const combatCard = makeCombatEventCard({
         goodOutcome: emptyOutcome,
         badOutcome: emptyOutcome,
@@ -2283,7 +2282,7 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
       ],
     })
     const weapon = makeEquipmentCard({ abilities: [passive], modifiers: [] })
-    const enemy = makeEnemy({ count: 1, health: 30 })
+    const enemy = makeEnemy({ health: 30 })
     const combatCard = makeCombatEventCard({
       goodOutcome: emptyOutcome,
       badOutcome: emptyOutcome,
@@ -2373,7 +2372,7 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
           }),
         ],
       })
-      const enemy = makeEnemy({ count: 1, health: 12 })
+      const enemy = makeEnemy({ health: 12 })
       const combatCard = makeCombatEventCard({
         goodOutcome: emptyOutcome,
         badOutcome: emptyOutcome,
@@ -2404,7 +2403,7 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
         makeEffect({ cost: [], activation: [{ kind: 'heal', amount: 1 }] }),
       ],
     })
-    const enemy = makeEnemy({ count: 1 })
+    const enemy = makeEnemy({})
     const ally = {
       ...enemy,
       modifiers: { ...enemy.modifiers, attack: 2, celerity: 12 },
@@ -2454,7 +2453,6 @@ describe('TakePartyActionUseCase — habilidades e IA (T-47)', () => {
 
 describe('TakePartyActionUseCase — desfechos de combate (T-48)', () => {
   const enemy = makeEnemy({
-    count: 1,
     health: 1,
     modifiers: {
       ...combat.enemies[0].modifiers,
@@ -3310,7 +3308,6 @@ describe('TakePartyActionUseCase — chefe final (T-83)', () => {
   const shard = makeItemCard({ id: 'fixture.shard', completionItem: true })
   const items = [{ cardId: shard.id, quantity: 2 }]
   const enemy = makeEnemy({
-    count: 1,
     enemyCategory: 'boss',
     health: 1,
     modifiers: {
@@ -3739,7 +3736,7 @@ describe('TakePartyActionUseCase — chefe final (T-83)', () => {
       const game = setup({
         combatOnly: true,
         combatCard: makeCombatEventCard({
-          enemies: [{ ...enemy, count: 2 }],
+          enemies: [enemy, enemy],
           goodOutcome: emptyOutcome,
           badOutcome: emptyOutcome,
         }),
@@ -4346,17 +4343,15 @@ describe('TakePartyActionUseCase — encontro aleatório (T-41)', () => {
       const combatCard = makeCombatEventCard({
         goodOutcome: emptyOutcome,
         badOutcome: emptyOutcome,
-        enemies: [
-          {
-            ...enemy,
-            modifiers: {
-              ...enemy.modifiers,
-              accuracy: 0,
-              evasion: 0,
-              celerity: 8,
-            },
+        enemies: [enemy, enemy].map((block) => ({
+          ...block,
+          modifiers: {
+            ...block.modifiers,
+            accuracy: 0,
+            evasion: 0,
+            celerity: 8,
           },
-        ],
+        })),
       })
       const game = setup({
         combatCard,
@@ -4385,13 +4380,11 @@ describe('TakePartyActionUseCase — encontro aleatório (T-41)', () => {
             {
               id: expect.any(String),
               blockIndex: 0,
-              copyIndex: 0,
               health: enemy.health,
             },
             {
               id: expect.any(String),
-              blockIndex: 0,
-              copyIndex: 1,
+              blockIndex: 1,
               health: enemy.health,
             },
           ],
@@ -4733,3 +4726,67 @@ describe('TakePartyActionUseCase — encontro aleatório (T-41)', () => {
     )
   })
 })
+
+it.each([
+  { names: ['Lobo Cinzento', 'Lobo Cinzento'], distinct: true, gain: 0 },
+  { names: ['Lobo Cinzento', 'Lobo Alfa'], distinct: true, gain: 5 },
+  { names: ['Lobo Cinzento', 'Lobo Cinzento'], distinct: false, gain: 5 },
+])(
+  'REQ-298: onEnemyDefeated ×2 (distinct: $distinct) ao derrotar $names',
+  async ({ names, distinct, gain }) => {
+    const weapon = makeEquipmentCard({
+      modifiers: [],
+      abilities: [
+        executableAbility({
+          form: 'passive',
+          effects: [
+            makeEffect({
+              trigger: { kind: 'onEnemyDefeated', count: 2, distinct },
+              cost: [],
+              activation: [{ kind: 'gainGold', amount: 5 }],
+              duration: { kind: 'immediate' },
+            }),
+          ],
+        }),
+      ],
+    })
+    const enemy = makeEnemy()
+    const block = (name: string, health: number) => ({
+      ...enemy,
+      name,
+      health,
+      modifiers: { ...enemy.modifiers, attack: 0, evasion: 0, celerity: 0 },
+    })
+    const player = makePlayerState()
+    const game = setup({
+      combatOnly: true,
+      combatCard: makeCombatEventCard({
+        goodOutcome: emptyOutcome,
+        badOutcome: emptyOutcome,
+        // O terceiro mantém o combate aberto.
+        enemies: [...names.map((name) => block(name, 1)), block('Urso', 500)],
+      }),
+      additionalCards: [weapon],
+      player: {
+        equipment: { ...player.equipment, weapon: weapon.id },
+        modifiers: { ...player.modifiers, attack: 50, accuracy: 500 },
+      },
+    })
+    await game.reveal()
+    const gold = game.playerState().gold
+    for (const index of [0, 1]) {
+      expect(game.playerState().gold).toBe(gold)
+      const battle = game.party().combat!
+      await game.accept({
+        type: 'combatAttack',
+        combatId: battle.id,
+        turnId: battle.turn.id,
+        targetId: battle.enemies[index].id,
+      })
+    }
+    expect(
+      game.party().combat!.enemies.map(({ health }) => health > 0)
+    ).toEqual([false, false, true])
+    expect(game.playerState().gold).toBe(gold + gain)
+  }
+)

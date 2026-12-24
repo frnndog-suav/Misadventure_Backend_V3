@@ -43,6 +43,7 @@ import {
   isExecutableCombatEvent,
   isRewardCard,
 } from '@/domain/catalog/enterprise/catalog-integrity'
+import { inputEnemyPaths } from '@/domain/catalog/enterprise/enemy-blocks'
 import type { TEditorCard } from '@/domain/catalog/enterprise/value-objects/content'
 
 export type TReplaceCardUseCaseRequest = { cardId: string; body: unknown }
@@ -189,7 +190,12 @@ export class ReplaceCardUseCase {
           ]
         : []),
     ]
-    if (issues.length > 0) return left(new ContentInvalidError(issues))
+    if (issues.length > 0)
+      return left(
+        new ContentInvalidError(
+          inputEnemyPaths(() => parsed.value, issues, 'path')
+        )
+      )
     if (
       breaksCommercialCollectionReferences(
         collectionId,

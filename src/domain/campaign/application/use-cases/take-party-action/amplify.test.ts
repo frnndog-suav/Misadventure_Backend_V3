@@ -103,22 +103,20 @@ function setup(
     id: 'fixture.rune-axe',
     abilities: [ability],
   })
-  const enemy = makeEnemy({ count: options.enemies ?? 1, health: 200 })
+  const enemy = makeEnemy({ health: 200 })
   const combatCard = makeCombatEventCard({
     goodOutcome: emptyOutcome,
     badOutcome: emptyOutcome,
-    enemies: [
-      {
-        ...enemy,
-        modifiers: {
-          ...enemy.modifiers,
-          attack: 0,
-          defense: 0,
-          evasion: 0,
-          celerity: 0,
-        },
+    enemies: Array.from({ length: options.enemies ?? 1 }, () => ({
+      ...enemy,
+      modifiers: {
+        ...enemy.modifiers,
+        attack: 0,
+        defense: 0,
+        evasion: 0,
+        celerity: 0,
       },
-    ],
+    })),
   })
   const dimension = makeDimensionCard({
     id: 'fixture.test-dimension',

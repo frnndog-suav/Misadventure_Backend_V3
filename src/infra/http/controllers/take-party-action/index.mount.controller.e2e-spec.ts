@@ -335,7 +335,7 @@ describe('FEAT-18 — estado da montaria (e2e, T-75)', () => {
       .from(parties)
       .where(eq(parties.id, party.id))
     expect(rewritten.state).toMatchObject({
-      schemaVersion: 13,
+      schemaVersion: 14,
       members: [
         {
           player: {

@@ -678,7 +678,7 @@ describe('FEAT-20: avanço e recuperação (T-90)', () => {
       const [enemy] = card.enemies
       return {
         ...card,
-        enemies: [{ ...enemy, count: 1, health: 1 }],
+        enemies: [{ ...enemy, health: 1 }],
         goodOutcome: { ...card.goodOutcome, steps: [] },
         badOutcome: { ...card.badOutcome, steps: [] },
       }
@@ -925,7 +925,7 @@ describe('FEAT-22: decisões persistidas', () => {
         if (card?.id !== wolves || card.type !== 'combatEvent') return card
         return {
           ...card,
-          enemies: [{ ...card.enemies[0], count: 1, health: 1 }],
+          enemies: [{ ...card.enemies[0], health: 1 }],
           goodOutcome: { ...card.goodOutcome, steps: [] },
           badOutcome: { ...card.badOutcome, steps: [] },
         }
@@ -1243,7 +1243,6 @@ describe('FEAT-22: decisões persistidas', () => {
                   enemies: [
                     {
                       ...enemy,
-                      count: 1,
                       health: 1,
                       enemyCategory: 'boss',
                       modifiers: {

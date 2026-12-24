@@ -8,6 +8,7 @@ import {
   abilityReferenceIssues,
   type TAbilityLibrary,
 } from '@/domain/catalog/enterprise/ability-references'
+import { expandEnemyBlocks } from '@/domain/catalog/enterprise/enemy-blocks'
 import { effectCitations } from '@/domain/catalog/enterprise/effect-rules'
 import {
   classifyAttributeArt,
@@ -32,10 +33,14 @@ export function slugOf(card: TCard): string {
   return card.id.slice(card.collectionId.length + 1)
 }
 
-/** Monta a carta a partir do corpo já no formato (REQ-44). */
+/** Monta a carta a partir do corpo já no formato (REQ-44), com um inimigo por bloco (REQ-296). */
 export function buildCard(input: TCardInput, collectionId: string): TCard {
   const { slug, ...rest } = input
-  return { ...rest, id: buildCardId(collectionId, slug), collectionId } as TCard
+  return expandEnemyBlocks({
+    ...rest,
+    id: buildCardId(collectionId, slug),
+    collectionId,
+  }) as TCard
 }
 
 export function attributeArtPublicationIssues(card: TCard): TContentIssue[] {

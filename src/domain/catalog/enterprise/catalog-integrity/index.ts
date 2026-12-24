@@ -1271,9 +1271,6 @@ function checkCombatEvent(
       }
     })
 
-    if (!isIntegerBetween(enemy.count, 1, Infinity)) {
-      report(`${path}.count`, 'outOfRange')
-    }
     if (enemy.enemyTypes.length === 0) {
       report(`${path}.enemyTypes`, 'empty')
     }

@@ -619,7 +619,6 @@ function combatAction(
 describe('REQ-188 — alvos, nocaute, ressurreição e limite', () => {
   const enemy = makeEnemy()
   const swift = makeEnemy({
-    count: 1,
     health: 1,
     modifiers: {
       ...enemy.modifiers,
@@ -883,7 +882,6 @@ describe('REQ-188 — ordem recalculada e ataques inimigos', () => {
     const trial = makeCombatEventCard({
       enemies: [
         makeEnemy({
-          count: 1,
           modifiers: { ...enemy.modifiers, attack: 20, celerity: 7 },
         }),
       ],
@@ -943,7 +941,6 @@ describe('REQ-188 — ordem recalculada e ataques inimigos', () => {
     const trial = makeCombatEventCard({
       enemies: [
         makeEnemy({
-          count: 1,
           modifiers: {
             ...enemy.modifiers,
             attack: 6,
@@ -1000,9 +997,7 @@ describe('REQ-188 — encerramento sem dano e turno de inimigo pulado', () => {
     const enemy = makeEnemy()
     const trial = makeCombatEventCard({
       noEscape: true,
-      enemies: [
-        makeEnemy({ count: 1, modifiers: { ...enemy.modifiers, accuracy: 0 } }),
-      ],
+      enemies: [makeEnemy({ modifiers: { ...enemy.modifiers, accuracy: 0 } })],
       goodOutcome: { text: '', steps: [] },
       badOutcome: { text: '', steps: [] },
     })
@@ -1049,7 +1044,7 @@ describe('REQ-188 — encerramento sem dano e turno de inimigo pulado', () => {
     const helper = combatMember('ai', 'aiHelper', 4)
     const trial = makeCombatEventCard({
       ...card,
-      enemies: [makeEnemy({ count: 1 })],
+      enemies: [makeEnemy({})],
     })
     const catalog = new Map(cards).set(trial.id, trial).set(item.id, item)
     const setup = encounter(
@@ -1091,7 +1086,6 @@ describe('REQ-188 — encerramento sem dano e turno de inimigo pulado', () => {
 describe('REQ-189 e REQ-190 — recompensas e desfecho em grupo', () => {
   const target = makeEnemy({
     enemyCategory: 'boss',
-    count: 1,
     health: 1,
     modifiers: {
       ...makeEnemy().modifiers,
@@ -1523,7 +1517,6 @@ describe('REQ-287 — alvo dos inimigos no combate em grupo', () => {
     makeCombatEventCard({
       enemies: [
         makeEnemy({
-          count: 1,
           health: 50,
           ...override,
           modifiers: {
@@ -1725,7 +1718,6 @@ describe('REQ-291 — ataque anunciado no combate em grupo', () => {
     const trial = makeCombatEventCard({
       enemies: [
         makeEnemy({
-          count: 1,
           health: 500,
           behavior: 'hunter',
           abilities: [ability],

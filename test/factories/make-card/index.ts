@@ -183,7 +183,6 @@ export function makeEnemy(override: Partial<TEnemy> = {}): TEnemy {
   return {
     name: 'Lobo Cinzento',
     flavorText: null,
-    count: 2,
     enemyTypes: ['beast'],
     creature: 'Lobo',
     enemyCategory: 'common',
@@ -215,7 +214,7 @@ export function makeCombatEventCard(
     collectionId: 'fixture',
     title: 'Lobos Uivantes',
     flavorText: null,
-    enemies: [makeEnemy()],
+    enemies: [makeEnemy(), makeEnemy()],
     goodOutcome: { text: 'Compre 1 recompensa da zona.' },
     badOutcome: { text: 'Perca 5 de ouro.' },
     noEscape: false,

@@ -39,7 +39,7 @@ function candidate(
 type Candidate = ReturnType<typeof candidate>
 
 function fight(override: Partial<TEnemy> = {}) {
-  const block = makeEnemy({ count: 1, modifiers, ...override })
+  const block = makeEnemy({ modifiers, ...override })
   const state = createCombat(
     'fight',
     makeCombatEventCard({ enemies: [block] }),

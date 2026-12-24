@@ -520,12 +520,6 @@ describe('checkCatalogIntegrity', () => {
       ])
     })
 
-    it('REQ-15: inimigo com quantidade menor que 1', () => {
-      expect(
-        check([makeCombatEventCard({ enemies: [makeEnemy({ count: 0 })] })])
-      ).toEqual([combatIssue('enemies[0].count', 'outOfRange')])
-    })
-
     it('REQ-15: inimigo sem tipo', () => {
       expect(
         check([

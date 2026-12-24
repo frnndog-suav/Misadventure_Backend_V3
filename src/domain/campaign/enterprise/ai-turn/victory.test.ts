@@ -55,9 +55,8 @@ function fight({ health = 15, enemies = 1, weapon = false } = {}) {
   const trial = makeCombatEventCard({
     goodOutcome: { text: '', steps: [] },
     badOutcome: { text: '', steps: [] },
-    enemies: [
+    enemies: Array.from({ length: enemies }, () =>
       makeEnemy({
-        count: enemies,
         health: 1,
         modifiers: {
           ...makeEnemy().modifiers,
@@ -67,8 +66,8 @@ function fight({ health = 15, enemies = 1, weapon = false } = {}) {
           celerity: 0,
           reflection: 1,
         },
-      }),
-    ],
+      })
+    ),
   })
   const cards = new Map<string, TCard>([
     [trial.id, trial],

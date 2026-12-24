@@ -205,7 +205,7 @@ function knockoutState(): Partial<TPlayerState> {
 
 describe('TakePartyActionUseCase — aditivo B.26 de ponta a ponta (T-196)', () => {
   it('REQ-257 e REQ-258: sem montaria mantém o debuff de fuga e descarta o chefe na derrota', async () => {
-    const enemy = makeEnemy({ count: 1, health: 500, enemyCategory: 'boss' })
+    const enemy = makeEnemy({ health: 500, enemyCategory: 'boss' })
     const card = makeCombatEventCard({
       goodOutcome: empty,
       badOutcome: {
@@ -251,7 +251,7 @@ describe('TakePartyActionUseCase — aditivo B.26 de ponta a ponta (T-196)', () 
   })
 
   it('REQ-242: combate solo vencido com goodOutcome vazio só encerra o combate', async () => {
-    const enemy = makeEnemy({ count: 1, health: 1 })
+    const enemy = makeEnemy({ health: 1 })
     const game = setup({
       combatCard: makeCombatEventCard({
         goodOutcome: empty,
@@ -291,7 +291,7 @@ describe('TakePartyActionUseCase — aditivo B.26 de ponta a ponta (T-196)', () 
   })
 
   it('REQ-241: nocaute em combate tira o Tônico, mantém o debuff e o +20% da Armadura', async () => {
-    const enemy = makeEnemy({ count: 1, health: 500 })
+    const enemy = makeEnemy({ health: 500 })
     const game = setup({
       combatCard: makeCombatEventCard({
         goodOutcome: empty,

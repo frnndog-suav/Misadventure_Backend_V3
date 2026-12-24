@@ -12,6 +12,7 @@ import {
   EVENT_PHASES,
 } from '@/domain/catalog/enterprise/value-objects/effect'
 import { applyAbilityRenames, type TAbilityRename } from './ability-renames'
+import { toOneEnemyPerBlock } from './one-enemy-per-block'
 import { UniqueEntityID } from '@/core/entities/unique-entity-id'
 import type { RngState } from '@/core/rng/seeded-rng'
 import {
@@ -75,7 +76,9 @@ import {
 // REQ-266 (FEAT-43, D-209): v12 = habilidades por id da lista global; a leitura troca os ids renomeados pela migração.
 const ABILITY_IDS_VERSION = 12
 // REQ-290 e REQ-291 (D-227): v13 = fase e anúncio dos inimigos no combate; antes, sem fase e sem anúncio.
-const SCHEMA_VERSION = 13
+const ENEMY_PHASES_VERSION = 13
+// REQ-297 (D-228): v14 = um inimigo por bloco, sem `count` nem `copyIndex`.
+const SCHEMA_VERSION = 14
 
 const uint32 = z
   .number()
@@ -765,7 +768,6 @@ const combat = z.strictObject({
     z.strictObject({
       id,
       blockIndex: count,
-      copyIndex: count,
       health: count,
       maxHealth: count,
       vigor: count.nullable(),
@@ -1392,7 +1394,10 @@ const v11State = v8State.extend({
 const v12State = v11State.extend({
   schemaVersion: z.literal(ABILITY_IDS_VERSION),
 })
-const v13State = v11State.extend({ schemaVersion: z.literal(SCHEMA_VERSION) })
+const v13State = v11State.extend({
+  schemaVersion: z.literal(ENEMY_PHASES_VERSION),
+})
+const v14State = v11State.extend({ schemaVersion: z.literal(SCHEMA_VERSION) })
 
 type TLegacyState = z.infer<(typeof legacyStates)[number]>
 type TV8State = z.infer<typeof v8State>
@@ -1400,7 +1405,8 @@ type TV9State = z.infer<typeof v9State>
 type TV10State = z.infer<typeof v10State>
 type TV11State = z.infer<typeof v11State>
 type TV12State = z.infer<typeof v12State>
-type TPartyState = z.infer<typeof v13State>
+type TV13State = z.infer<typeof v13State>
+type TPartyState = z.infer<typeof v14State>
 type TStoredState =
   | TLegacyState
   | TV8State
@@ -1408,6 +1414,7 @@ type TStoredState =
   | TV10State
   | TV11State
   | TV12State
+  | TV13State
   | TPartyState
 
 // Anotado: o tipo inferido da união passa do limite do compilador (TS7056).
@@ -1420,6 +1427,7 @@ const stateSchema: z.ZodType<TStoredState> = z
     v11State,
     v12State,
     v13State,
+    v14State,
   ])
   .refine((state) => state.members.some((m) => m.id === state.hostMemberId), {
     message: 'hostMemberId fora dos membros',
@@ -1445,9 +1453,10 @@ export interface TPartyRow {
 
 const isV11OrLater = (
   state: TStoredState
-): state is TV11State | TV12State | TPartyState =>
+): state is TV11State | TV12State | TV13State | TPartyState =>
   state.schemaVersion === 11 ||
   state.schemaVersion === ABILITY_IDS_VERSION ||
+  state.schemaVersion === ENEMY_PHASES_VERSION ||
   state.schemaVersion === SCHEMA_VERSION
 
 export class DrizzlePartyMapper {
@@ -1459,14 +1468,19 @@ export class DrizzlePartyMapper {
   ): Party {
     const status = partyStatusSchema.parse(row.status)
     // Save de antes da FEAT-43 (versão < 12): ids antigos → ids da migração (D-209 b).
-    const raw =
+    const savedBefore = (version: number) =>
       typeof row.state === 'object' &&
       row.state !== null &&
       'schemaVersion' in row.state &&
       typeof row.state.schemaVersion === 'number' &&
-      row.state.schemaVersion < ABILITY_IDS_VERSION
-        ? applyAbilityRenames(row.state, abilityRenames)
-        : row.state
+      row.state.schemaVersion < version
+    const renamed = savedBefore(ABILITY_IDS_VERSION)
+      ? applyAbilityRenames(row.state, abilityRenames)
+      : row.state
+    // REQ-297: save de antes da v14 → um inimigo por bloco.
+    const raw = savedBefore(SCHEMA_VERSION)
+      ? toOneEnemyPerBlock(renamed)
+      : renamed
     const state = stateSchema.parse(raw)
     const turnOrder = state.turnOrder.map((m) => new UniqueEntityID(m))
     const savedConfig =

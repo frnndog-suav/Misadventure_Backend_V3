@@ -528,7 +528,6 @@ export type TEnemyPhase = Readonly<{
 export type TEnemy = Readonly<{
   name: string
   flavorText: string | null
-  count: number
   enemyTypes: readonly TEnemyType[]
   creature: string
   enemyCategory: TEnemyCategory

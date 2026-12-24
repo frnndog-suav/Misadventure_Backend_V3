@@ -65,6 +65,7 @@ import {
   validateClassCandidate,
 } from '@/domain/catalog/enterprise/class-validation'
 import { parseCollectionInput } from '@/domain/catalog/enterprise/collection-input'
+import { inputEnemyPaths } from '@/domain/catalog/enterprise/enemy-blocks'
 import type {
   TCard,
   TClassDefinition,
@@ -96,7 +97,13 @@ export type TImportCollectionUseCaseResponse = Either<
   { collectionId: string; cardCount: number; classCount: number }
 >
 
-type TParsedCard = { index: number; card: TCard; status: TContentStatus | null }
+type TParsedCard = {
+  index: number
+  card: TCard
+  status: TContentStatus | null
+  /** O corpo enviado, para localizar os problemas (REQ-296). */
+  input: object
+}
 
 type TParsedClass = {
   index: number
@@ -868,21 +875,23 @@ export class ImportCollectionUseCase {
         buildCard(parsed.value, collection.id),
         abilityLibrary
       )
-      for (const issue of [
-        ...abilityReferenceIssues(card, abilityLibrary),
-        ...(status === 'published'
-          ? abilityPublicationIssues(card, abilityLibrary)
-          : []),
-      ]) {
+      for (const issue of inputEnemyPaths(
+        () => parsed.value,
+        [
+          ...abilityReferenceIssues(card, abilityLibrary),
+          ...(status === 'published'
+            ? abilityPublicationIssues(card, abilityLibrary)
+            : []),
+        ],
+        'path'
+      )) {
         issues.push({ ...issue, path: `${base}.card.${issue.path}` })
       }
-      parsedCards.push({ index, card, status })
+      parsedCards.push({ index, card, status, input: parsed.value })
     })
 
     if (collection) {
-      const indexById = new Map(
-        parsedCards.map(({ index, card }) => [card.id, index])
-      )
+      const byId = new Map(parsedCards.map((entry) => [entry.card.id, entry]))
       const integrity = checkCatalogIntegrity({
         classes,
         collections: [collection],
@@ -891,12 +900,16 @@ export class ImportCollectionUseCase {
         referenceCollectionIds,
         assetIds,
       })
-      for (const issue of integrity) {
+      for (const issue of inputEnemyPaths(
+        ({ cardId }) => byId.get(cardId ?? '')?.input ?? {},
+        integrity,
+        'field'
+      )) {
         if (issue.cardId === null) continue
         // `id` e `collectionId` já foram conferidos acima.
         if (issue.field === 'id' || issue.field === 'collectionId') continue
         issues.push({
-          path: `cards.${indexById.get(issue.cardId)}.card.${toContentPath(issue.field)}`,
+          path: `cards.${byId.get(issue.cardId)?.index}.card.${toContentPath(issue.field)}`,
           reason: issue.reason,
         })
       }

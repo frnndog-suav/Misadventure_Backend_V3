@@ -64,7 +64,7 @@ const silence = effect([{ kind: 'nullifyAbilities', slots: [], tags: [] }], {
 })
 
 /** Chefe de 100 de vida contra um jogador que age primeiro e nunca erra. */
-function fight(boss: Partial<TEnemy> = {}, attack = 0) {
+function fight(boss: Partial<TEnemy> = {}, attack = 0, copies = 1) {
   const updates: TCombatUpdate[] = []
   const player = {
     health: 1000,
@@ -72,7 +72,6 @@ function fight(boss: Partial<TEnemy> = {}, attack = 0) {
     update: (update: TCombatUpdate) => void updates.push(update),
   }
   const block = makeEnemy({
-    count: 1,
     health: 100,
     modifiers: base,
     ...boss,
@@ -83,7 +82,9 @@ function fight(boss: Partial<TEnemy> = {}, attack = 0) {
     player,
     state: createCombat(
       'fight',
-      makeCombatEventCard({ enemies: [block] }),
+      makeCombatEventCard({
+        enemies: Array.from({ length: copies }, () => block),
+      }),
       'ana',
       player,
       config
@@ -239,7 +240,7 @@ describe('REQ-290 — fases por vida', () => {
   })
 
   it('REQ-290: cada cópia do bloco tem a própria fase', () => {
-    const battle = fight({ phases, count: 2 }, 31)
+    const battle = fight({ phases }, 31, 2)
     battle.turn()
     expect(battle.state.enemies.map(({ phase }) => phase)).toEqual([1, 0])
   })
@@ -459,7 +460,6 @@ describe('REQ-291 — ataque anunciado', () => {
       effects: [effect([{ kind: 'heal', amount: 5 }])],
     })
     const card = {
-      count: 2,
       abilities: [mend],
       combatRules: { abilityPriority: ['supportWoundedAlly' as const] },
     }
@@ -469,7 +469,7 @@ describe('REQ-291 — ataque anunciado', () => {
         index === 0 ? { ...enemy, health } : enemy
       ),
     })
-    const healed = fight(card)
+    const healed = fight(card, 0, 2)
     healed.state = wound(50)(healed.state)
     healed.turn(false)
     const [ally, healer] = healed.state.enemies
@@ -482,7 +482,7 @@ describe('REQ-291 — ataque anunciado', () => {
     expect(types(healed.turn(false))).toContain('combatAbilityUsed')
     expect(healed.state.enemies[0].health).toBe(100)
 
-    const fallen = fight(card)
+    const fallen = fight(card, 0, 2)
     fallen.state = wound(50)(fallen.state)
     fallen.turn(false)
     fallen.state = wound(0)(fallen.state)

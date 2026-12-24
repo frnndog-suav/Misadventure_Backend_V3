@@ -80,7 +80,7 @@ describe('DrizzlePartyMapper — save v11 (REQ-157, D-146)', () => {
     const row = rowOf(party)
     const restored = read(party, row)
 
-    expect(row.state.schemaVersion).toBe(13)
+    expect(row.state.schemaVersion).toBe(14)
     expect(row.state.members[0].player.mount).toEqual(MOUNT)
     expect(mountOf(restored)).toEqual(MOUNT)
     expect(restored.rngState).toEqual(party.rngState)
@@ -91,7 +91,7 @@ describe('DrizzlePartyMapper — save v11 (REQ-157, D-146)', () => {
 
     const row = rowOf(party)
 
-    expect(row.state.schemaVersion).toBe(13)
+    expect(row.state.schemaVersion).toBe(14)
     expect(row.state.members[0].player.mount).toBeNull()
     expect(mountOf(read(party, row))).toBeNull()
   })
@@ -124,7 +124,7 @@ describe('DrizzlePartyMapper — save v11 (REQ-157, D-146)', () => {
       expect(mountOf(restored)).toBeNull()
       expect(restored.rngState).toEqual(party.rngState)
       expect(DrizzlePartyMapper.toDrizzle(restored).state.schemaVersion).toBe(
-        13
+        14
       )
     }
   )
@@ -154,7 +154,7 @@ describe('DrizzlePartyMapper — save v12 (REQ-266, D-209 b)', () => {
     expect(abilityUsageOf(restored)).toEqual({
       [newKey]: { uses: 1, cooldown: 2 },
     })
-    expect(DrizzlePartyMapper.toDrizzle(restored).state.schemaVersion).toBe(13)
+    expect(DrizzlePartyMapper.toDrizzle(restored).state.schemaVersion).toBe(14)
   })
 
   it('REQ-266: o save já v12 não passa pela tabela (cada save é convertido uma vez)', () => {

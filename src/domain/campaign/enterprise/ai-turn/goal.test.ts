@@ -85,7 +85,6 @@ const target = makeZoneCard({
 const fight = makeCombatEventCard({
   enemies: [
     makeEnemy({
-      count: 1,
       modifiers: { ...makeEnemy().modifiers, attack: 10, accuracy: 100 },
     }),
   ],
@@ -223,7 +222,6 @@ it.each([
     const harmless = makeCombatEventCard({
       enemies: [
         makeEnemy({
-          count: 1,
           modifiers: { ...makeEnemy().modifiers, attack: 0 },
         }),
       ],

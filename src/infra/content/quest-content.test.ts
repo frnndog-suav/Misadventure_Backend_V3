@@ -146,7 +146,7 @@ describe('REQ-135 — conteúdo de missões e especializações', () => {
       text: 'Defenda o Porto',
       location: stage.location,
       combat: {
-        enemies: [withAbilityIds(makeEnemy({ count: 0 }))],
+        enemies: [{ ...withAbilityIds(makeEnemy()), count: 0 }],
         goodOutcome: { text: 'Vitória', steps: [] },
         badOutcome: { text: 'Derrota', steps: [] },
         noEscape: false,
@@ -160,10 +160,9 @@ describe('REQ-135 — conteúdo de missões e especializações', () => {
       code: 'CONTENT_INVALID',
       details: {
         fields: expect.arrayContaining([
-          {
+          expect.objectContaining({
             path: 'stages.1.combat.enemies.0.count',
-            reason: expect.any(String),
-          },
+          }),
         ]),
       },
     })

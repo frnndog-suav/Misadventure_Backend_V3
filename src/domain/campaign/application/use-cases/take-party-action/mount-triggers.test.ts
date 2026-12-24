@@ -85,7 +85,7 @@ const SKITTISH = makeMountCard({
   effects: [onFlee([{ kind: 'loseMount' }], 'Perca a montaria.')],
 })
 
-const enemy = makeEnemy({ count: 1, health: 30 })
+const enemy = makeEnemy({ health: 30 })
 const combatCard = makeCombatEventCard({
   goodOutcome: emptyOutcome,
   badOutcome: emptyOutcome,

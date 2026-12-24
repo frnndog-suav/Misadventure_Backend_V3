@@ -123,7 +123,7 @@ function setup(
     id: MOUNT.cardId,
     abilities: slot === 'mount' ? [ability] : [],
   })
-  const enemy = makeEnemy({ count: 1, health: 200 })
+  const enemy = makeEnemy({ health: 200 })
   const combatCard = makeCombatEventCard({
     goodOutcome: emptyOutcome,
     badOutcome: emptyOutcome,
