@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.152 · **Data:** 2026-12-24
+> **Versão do contrato:** 1.154 · **Data:** 2026-12-24
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -748,7 +748,7 @@ interface CombatEventCard {
 interface Enemy {
   name: string
   flavorText: string | null
-  /** Quantos iguais a este no combate (ex.: "2× Lobo Cinzento"); ≥ 1. */
+  /** Quantos iguais a este no combate (ex.: "2× Lobo Cinzento"); ≥ 1. Sai com o aditivo "Um inimigo por bloco". */
   count: number
   /** 1 ou mais, sem repetição. */
   enemyTypes: EnemyType[]
@@ -2601,7 +2601,7 @@ interface CombatResult {
 }
 ```
 
-`Party` ganha `combat: CombatState | null` e `lastCombatResult: CombatResult | null`. `PlayerState` ganha `down: boolean`. IDs de combate, participantes e turnos são estáveis durante recarga. O ID do jogador na ordem é `memberId`. Inimigos derrotados continuam projetados com 0 PV e saem da seleção de alvos. A ordem só é recalculada por ciclo ou alterada por efeito explícito. `blockIndex` e `copyIndex` começam em zero. A lista de opções contém somente ações elegíveis. Envie `targetId` para alvo individual escolhido e omita-o para alvo próprio ou conjunto fixo.
+`Party` ganha `combat: CombatState | null` e `lastCombatResult: CombatResult | null`. `PlayerState` ganha `down: boolean`. IDs de combate, participantes e turnos são estáveis durante recarga. O ID do jogador na ordem é `memberId`. Inimigos derrotados continuam projetados com 0 PV e saem da seleção de alvos. A ordem só é recalculada por ciclo ou alterada por efeito explícito. `blockIndex` e `copyIndex` começam em zero (`copyIndex` sai com o aditivo "Um inimigo por bloco"). A lista de opções contém somente ações elegíveis. Envie `targetId` para alvo individual escolhido e omita-o para alvo próprio ou conjunto fixo.
 
 Cada entrada de `paymentCosts` corresponde ao índice a partir de zero do custo da carta. `text` é a instrução ou descrição em pt-BR pronta para exibir. Entradas `automatic` incluem saldos, descarte integral e sorteios feitos pelo backend. Nas demais, `count` é a quantidade exata de escolhas, ou de cópias para recursos. Para recursos, selecione de 1 a `maxCopies` por ID usado, com soma igual a `count` naquela entrada. Monte o `EventPayment` juntando as escolhas manuais, somando cópias do mesmo recurso por `cardId` e usando cada cópia de mão e slot uma vez. Omita `payment` quando todas as entradas forem automáticas ou a lista estiver vazia. O backend encontra uma alocação válida do lote aos custos na ordem da carta, com os critérios de cada custo e o saldo compartilhado. Candidatos e limites projetados por custo podem se sobrepor. Uma combinação incompatível recebe `paymentInvalid` sem cobrança parcial.
 
@@ -5783,6 +5783,42 @@ Campanhas do preparador (`node test/prepare-feat-47.cjs campaigns`), já com o c
 7. Silenciar o chefe depois do anúncio: `combatAnnouncementCanceled` com `silenced` na mesma resposta, `announcement: null` e nenhum custo pago. Com efeito de perder o turno, o motivo é `turnSkipped`.
 8. Em grupo, o único alvo anunciado cai ou foge antes da execução: `combatAnnouncementCanceled` com `noTarget`, sem trocar de alvo, e o ataque básico segue o perfil.
 
+### Aditivo FEAT-04 / FEAT-13 / FEAT-31 — Um inimigo por bloco — `proposto (BE)`
+
+README 13.1, 14 e 18.1 (B.31 AE1 e AE2); SPEC-FRONTEND REQ-312. Um bloco de `enemies` é um inimigo.
+
+**Formato.**
+
+- `Enemy` perde `count`. Vale em `CombatEventCard.enemies`, `QuestCombat.enemies`, `finalBoss.enemies`, nas cartas gravadas nos saves, nas respostas do Editor e na exportação.
+- `CombatState.enemies[]` e a variante `enemy` de `CombatParticipant` perdem `copyIndex`. `blockIndex` é a posição do bloco em `card.enemies` (começa em 0) e passa a identificar um único combatente.
+- `name` do participante é o nome impresso no bloco, sem índice. O "#n" que distingue os iguais é do frontend (REQ-262).
+
+**Entrada com `count` (conversão).** Vale para a importação de coleção, para criar e substituir carta no Editor e para todos os arquivos de conteúdo já gravados no backend, inclusive rascunhos:
+
+- um bloco com `count: N` (inteiro de 1 a 99) vira N blocos iguais, sem `count`, consecutivos e na posição do original; os demais blocos mantêm a ordem;
+- sem `count`, o bloco é um inimigo (deixa de ser obrigatório);
+- `count` fora de 1 a 99 ou não inteiro → `400 CONTENT_INVALID` em `enemies.{n}.count` (ou no caminho equivalente de missão e chefe final);
+- em qualquer erro do bloco, `{n}` é o índice do corpo enviado, antes da conversão.
+
+**Saves existentes.** Continuam abrindo. As cartas gravadas neles passam pela mesma conversão. Num combate em andamento, cada combatente mantém `id`, vida, Vigor, estados e lugar na ordem; só `blockIndex` passa a apontar o bloco dele.
+
+**Respostas já gravadas.** A repetição idempotente de uma ação anterior à mudança devolve a resposta como foi gravada, ainda com `count` e `copyIndex`. O frontend ignora os dois campos.
+
+**Inimigos distintos.** Em `onEnemyDefeated` com `distinct: true`, blocos com os mesmos dados impressos contam como um só inimigo (README B.31 AE2).
+
+**Sem mudança:** rotas, códigos de erro, glossário e as demais regras de combate (a ordem impressa dos iguais é a ordem dos blocos).
+
+#### Cenários de validação
+
+1. `GET /catalog/cards/fixture.howling-wolves` → `200`; `enemies` tem 2 blocos, ambos com `name: "Lobo Cinzento"` e `health: 6`, iguais entre si, sem a chave `count`.
+2. No Editor, substituir uma carta `combatEvent` enviando os blocos A (`count: 3`) e B (sem `count`) → a leitura e a exportação trazem `[A, A, A, B]`, sem `count`.
+3. Importar um arquivo de coleção com um bloco `count: 2` → `201`; a carta volta com 2 blocos iguais.
+4. Substituir a carta com `enemies.0.count: 0` → `400` `CONTENT_INVALID` com `fields` apontando `enemies.0.count`; a carta não muda.
+5. Iniciar o combate de `fixture.howling-wolves` → `combat.enemies` tem 2 itens com `id` distintos, `blockIndex` 0 e 1, sem `copyIndex`; `combatStarted.participants` traz os 2 com `name: "Lobo Cinzento"`.
+6. Save anterior com esse combate em andamento e um lobo ferido → `GET /parties/:partyId` devolve `200`, a carta com 2 blocos e os combatentes com os mesmos `id` e vida, `blockIndex` 0 e 1.
+7. Substituir a carta com `enemies.0.count: 100` → `400` `CONTENT_INVALID` com `fields` apontando `enemies.0.count`; a carta não muda.
+8. Enviar os blocos A (`count: 3`) e B com `health: 0` → `400` `CONTENT_INVALID` com `fields` apontando `enemies.1.health` (não `enemies.3.health`); a carta não muda.
+
 ## 4. Códigos de erro
 
 | Código | Quando acontece | FEAT |
@@ -6132,3 +6168,5 @@ interface ActivatableEffect {
 | 1.150 | 2026-12-24 | BE | Aditivo T-336 da FEAT-22 `acordado`, sem mudanças: `card` em `roster`, `invite` e `order`, a partir da carta já gravada no recrutamento. Sem mudança no formato do save. |
 | 1.151 | 2026-12-24 | BE | Aditivo T-336 da FEAT-22 `implementado (BE)` (T-238, REQ-295). Os cinco cenários passam nos testes unitários e e2e. Formato e cenários inalterados. |
 | 1.152 | 2026-12-24 | FE | Aditivo T-336 da FEAT-22 `validado`: os cinco cenários passaram contra o backend real (health 1.151), sem MSW. Com a ordem padrão, o combate do desempate terminou na própria resposta; a igualdade com `combat.card` foi conferida pela outra ordem. Formato e cenários inalterados. |
+| 1.153 | 2026-12-24 | FE | Aditivo FEAT-04 / FEAT-13 / FEAT-31 "Um inimigo por bloco" `proposto (FE)` (T-337, REQ-312, README B.31): saem `Enemy.count` e `copyIndex`; entradas, conteúdo e saves com `count` maior que 1 são convertidos em blocos iguais. Seis cenários. |
+| 1.154 | 2026-12-24 | BE | Revisão do aditivo "Um inimigo por bloco", agora `proposto (BE)`: `count` de entrada vai de 1 a 99; a conversão vale para todo o conteúdo gravado; `{n}` dos erros é sempre o do corpo enviado; respostas idempotentes antigas ficam como gravadas; blocos iguais contam como 1 em `onEnemyDefeated` com `distinct` (README B.31 AE2). Cenários 7 e 8 novos. |
