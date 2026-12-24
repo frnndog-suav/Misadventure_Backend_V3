@@ -53,10 +53,14 @@ export function combatCandidates(
     dimensionCompletion: combat.finalBoss ? 1 : 0,
     quests: party.questAttempt ? 1 : 0,
   }
+  // Segurança do melhor golpe que vence sem nocautear o ajudante: fugir ou
+  // passar não valem mais que ele (REQ-279).
+  let victory = 0
   const candidates: Candidate[] = combat.attackTargetIds
     .slice(0, MAX_TARGETS)
     .map((targetId) => {
       const hit = estimate({ targetId })
+      if (hit.wins) victory = Math.max(victory, 1 - hit.risk)
       return {
         action: { type: 'combatAttack', ...ids, targetId },
         alliedFocus: focused(targetId),
@@ -122,12 +126,14 @@ export function combatCandidates(
   if (options.includes('escapeCombat'))
     candidates.push({
       action: { type: 'escapeCombat', ...ids },
-      scores: { avoidKnockout: 1 },
+      scores: { avoidKnockout: victory || 1 },
     })
   if (options.includes('endCombatTurn'))
     candidates.push({
       action: { type: 'endCombatTurn', ...ids },
-      scores: { avoidKnockout: 1 - estimate({}).risk },
+      scores: {
+        avoidKnockout: Math.min(victory || 1, 1 - estimate({}).risk),
+      },
     })
   const best = Math.max(0, ...candidates.map((c) => c.scores?.peak ?? 0)) || 1
   for (const c of candidates)
@@ -279,6 +285,7 @@ export function combatCandidates(
           base.forecast(response).received -
           projected.forecast(response).received
       }
+      if (released && hit.wins) victory = Math.max(victory, 1 - hit.risk)
       if (!released) benefit /= ability?.channel?.chargesRequired ?? 1
       for (const id of next.changed.hand.slice(recipient.hand.length))
         benefit += value(id)

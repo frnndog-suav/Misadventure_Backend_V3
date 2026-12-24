@@ -55,7 +55,7 @@ export function combatEstimate(
   const actor = fighters.find((f) => f.memberId === state.memberId)!
   return (action: Action) => {
     let dealt = 0
-    if (action.escape) return { risk: 0, dealt, received: 0 }
+    if (action.escape) return { risk: 0, dealt, received: 0, wins: false }
     let current = state
     let total = 0
     const health = actor.health + (action.healing ?? 0)
@@ -117,10 +117,13 @@ export function combatEstimate(
         }
       }
     }
+    // O golpe, sem contar reflexos do turno inimigo, encerra o combate.
+    const wins = total < health && !current.enemies.some((e) => e.health > 0)
     const result = () => ({
       risk: health > 0 ? Math.min(1, total / health) : 1,
       dealt,
       received: total,
+      wins,
     })
     if (action.outgoingOnly || total >= health) return result()
     const members = fighters.map((f) => ({
