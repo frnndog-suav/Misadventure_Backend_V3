@@ -52,10 +52,11 @@ API_URL=http://localhost:3334 node test/prepare-one-enemy-per-block.cjs save
 - Os 826 saves do banco local, só leitura: todos abrem e regravam; os 89 combates abertos mantêm ids, vida, Vigor e ordem.
 - Conteúdo real válido: 8 coleções, 779 cartas. Typecheck, build, domain-guard, ESLint e Prettier dos arquivos alterados sem erros.
 - O preparador foi testado contra um servidor de teste com o código anterior. O comando `docker compose run` não foi executado pelo agente. Revisão feita pelo próprio agente, sem o `spec-reviewer`.
+- API local atualizada pelo autor em 2026-12-24 (1.151 → 1.156), com as fixtures. O save do cenário 6, criado na 1.151 (`8de6d947-27f0-4349-b640-887cc9c8f899`), abriu na 1.156 com os mesmos ids, vidas (5 e 6) e ordem, `blockIndex` 0 e 1 e sem `count` nem `copyIndex`. O cenário 1 também foi conferido. Para o cenário 5, o save `375ef87c-05f6-43e5-a771-5b637b8a791e` tem os lobos no topo do baralho. Falta a validação do FE.
 
 ## Ponte com o frontend
 
-Levar CONTRATO v1.156 e ROADMAP v1.122. O cliente atual exige `count` e `copyIndex`: só atualizar o backend local junto com a T-338. Depois da atualização, um save regravado (v14) ou um arquivo de conteúdo editado não abre mais na versão antiga.
+Levar CONTRATO v1.156 e ROADMAP v1.123 (junta as duas v1.122, a daqui e a do FE, escritas em paralelo; o FE já tem a T-338 pronta com MSW). O cliente atual exige `count` e `copyIndex`: só atualizar o backend local junto com a T-338. Depois da atualização, um save regravado (v14) ou um arquivo de conteúdo editado não abre mais na versão antiga.
 
 ## Commit sugerido
 

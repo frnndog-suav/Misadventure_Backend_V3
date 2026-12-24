@@ -1,6 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
 
-> **Versão:** 1.122 · **Data:** 2026-12-24
+> **Versão:** 1.123 · **Data:** 2026-12-24
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -368,3 +368,4 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.120 | 2026-12-24 | Aditivo "Um inimigo por bloco" revisado pelo BE: `proposto (BE)` (CONTRATO v1.154, README B.31 AE2). Falta o aceite do FE; a T-338 continua esperando. |
 | 1.121 | 2026-12-24 | Aditivo "Um inimigo por bloco" `acordado` (CONTRATO v1.155, README B.31). FE: T-338 liberada com MSW. BE `a fazer`. As três FEATs continuam `validado` no restante. |
 | 1.122 | 2026-12-24 | Aditivo "Um inimigo por bloco": BE `pronto` (`implementado (BE)`, CONTRATO v1.156, T-239). Aguarda a T-338 e a validação do FE na API real. As três FEATs continuam `validado` no restante. |
+| 1.123 | 2026-12-24 | Junta as duas versões 1.122, escritas em paralelo. Aditivo "Um inimigo por bloco": FE pronto com MSW (T-338, SPEC-FRONTEND 2.152) e BE `pronto` (`implementado (BE)`, CONTRATO v1.156, T-239). Falta o FE validar os oito cenários na API real; o save do cenário 6 é criado antes de atualizar a API. As três FEATs continuam `validado` no restante. |
