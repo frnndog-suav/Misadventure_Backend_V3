@@ -1,6 +1,6 @@
 # T-238 — Carta nas decisões anteriores ao primeiro ciclo (FEAT-22, aditivo T-336)
 
-2026-12-24 · Aguardando revisão · SPEC-BACKEND v1.120 · CONTRATO v1.151 · Horas 0.25 (auto, 12:24–12:35)
+2026-12-24 · Concluída · SPEC-BACKEND v1.121 · CONTRATO v1.152 · Horas 0.75 (auto, 12:24–12:35 e 12:36–14:13)
 
 ## Objetivo e decisões
 
@@ -41,3 +41,11 @@ CONTENT_DIR=test/fixtures/content npm run test:e2e -- ai-advance health
 Levar CONTRATO v1.151 e ROADMAP v1.117 ao frontend. A validação na API real usa `test/prepare-feat-22.cjs`, cuja carta de evento é "Lobos Uivantes" e cujo chefe é "Guardião".
 
 Commit sugerido `feat/send combat card in pending recruitment decisions (t-238)`
+
+## Revisão 2026-12-24 — validação do frontend
+
+O frontend informou que os cinco cenários da T-336 passaram contra a API real (health 1.151), com MSW desligado. No desempate, com a ordem padrão o combate terminou na própria resposta; a igualdade com `combat.card` foi conferida pela outra ordem.
+
+Copiados do frontend `docs/CONTRATO.md` v1.152 e `docs/ROADMAP.md` v1.118 (só situação, versão e histórico). Atualizados `docs/SPEC-BACKEND.md` v1.121, o índice e esta entrada. `CONTRACT_VERSION` continua 1.151, a versão implementada, porque formato e código não mudaram. Testes não foram rodados de novo. Sem pendências do aditivo.
+
+Commit sugerido `docs/close combat card addendum after integrated validation (t-238)`

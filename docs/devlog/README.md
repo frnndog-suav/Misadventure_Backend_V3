@@ -306,4 +306,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 275 | T-229 a T-231 | [Critérios dos inimigos implementados (FEAT-46)](275-T-229-T-231-criterios-inimigos.md) | concluída |
 | 276 | T-232 | [Fases por vida, ataque anunciado e proposta da FEAT-47](276-T-232-fases-ataque-anunciado.md) | concluída |
 | 277 | T-233 a T-236 | [Fases por vida e ataque anunciado implementados (FEAT-47)](277-T-233-T-236-fases-ataque-anunciado.md) | concluída |
-| 278 | T-238 | [Carta nas decisões anteriores ao primeiro ciclo (FEAT-22, aditivo T-336)](278-T-238-carta-nas-decisoes.md) | aguardando revisão |
+| 278 | T-238 | [Carta nas decisões anteriores ao primeiro ciclo (FEAT-22, aditivo T-336)](278-T-238-carta-nas-decisoes.md) | concluída |

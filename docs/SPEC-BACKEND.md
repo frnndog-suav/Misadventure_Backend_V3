@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.120 · **Data:** 2026-12-24
+> **Versão da spec:** 1.121 · **Data:** 2026-12-24
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -1614,3 +1614,4 @@ Sem pré-requisito de contrato. Todas as tarefas: unitários com conteúdo de te
 | 1.118 | 2026-12-23 | T-236 concluída. FEAT-47 validada nos dois lados após 8/8 cenários da T-329 (CONTRATO v1.148, ROADMAP v1.114). |
 | 1.119 | 2026-12-24 | Aditivo T-336 da FEAT-22 `acordado` (CONTRATO v1.150): REQ-295 e T-238. |
 | 1.120 | 2026-12-24 | T-238 concluída: REQ-295 implementado (CONTRATO v1.151). Aguarda a validação do frontend. |
+| 1.121 | 2026-12-24 | Aditivo T-336 da FEAT-22 validado nos dois lados após os cinco cenários do frontend (T-238, CONTRATO v1.152, ROADMAP v1.118). |
