@@ -16,8 +16,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.agua-de-vau-ao-contrario",
@@ -56,8 +55,7 @@
     "stockPrice": 13,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.algodao-macio",
@@ -76,8 +74,7 @@
     "stockPrice": 4,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.alicate-do-terceiro-turno",
@@ -96,8 +93,7 @@
     "stockPrice": 20,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.ampola-de-ceu-raso",
@@ -137,8 +133,7 @@
     "stockPrice": 12,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.anel-da-arvore-mae",
@@ -157,8 +152,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.argola-de-plastico",
@@ -177,8 +171,7 @@
     "stockPrice": 4,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.aro-enferrujado",
@@ -197,8 +190,7 @@
     "stockPrice": 4,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.banha-curada",
@@ -217,8 +209,7 @@
     "stockPrice": 4,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.barra-de-aco",
@@ -237,8 +228,7 @@
     "stockPrice": 12,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.barra-de-ouro-sacro",
@@ -257,8 +247,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.bilhete-de-volta-da-duna",
@@ -297,8 +286,7 @@
     "stockPrice": 24,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.biscoito-de-farofa-compactada",
@@ -341,8 +329,7 @@
     "stockPrice": 7,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.bloco-de-basalto",
@@ -361,8 +348,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.borracha-verde",
@@ -381,8 +367,7 @@
     "stockPrice": 4,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.broa-de-quilometro",
@@ -421,8 +406,7 @@
     "stockPrice": 4,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.cabo-de-vassoura",
@@ -441,8 +425,7 @@
     "stockPrice": 4,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.caderno-de-afinacao-da-serra",
@@ -475,8 +458,7 @@
       ],
       "gold": 20,
       "consumed": true
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.cafe-do-quarto-turno",
@@ -515,8 +497,7 @@
     "stockPrice": 8,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.caixa-de-papelao-astral",
@@ -535,8 +516,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.caldo-de-casca-dourada",
@@ -575,8 +555,7 @@
     "stockPrice": 6,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.camarao-fresco",
@@ -595,8 +574,7 @@
     "stockPrice": 4,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.carvao-mineral",
@@ -615,8 +593,7 @@
     "stockPrice": 4,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.cera-de-portao",
@@ -660,8 +637,7 @@
     "stockPrice": 10,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.cha-do-reflexo-torto",
@@ -705,8 +681,7 @@
     "stockPrice": 11,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.chapa-esmaltada",
@@ -725,8 +700,7 @@
     "stockPrice": 12,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.concha-de-duas-mares",
@@ -768,8 +742,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.coracao-de-golem",
@@ -788,8 +761,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.corda-encerada",
@@ -808,8 +780,7 @@
     "stockPrice": 4,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.coroa-de-leite-vencido",
@@ -828,8 +799,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.couro-curtido",
@@ -848,8 +818,7 @@
     "stockPrice": 4,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.couro-fino",
@@ -868,8 +837,7 @@
     "stockPrice": 12,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.couro-sombrio",
@@ -888,8 +856,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.cristal-puro",
@@ -908,8 +875,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.curativo-de-casca-viva",
@@ -948,8 +914,7 @@
     "stockPrice": 12,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.dente-do-pente-da-bruxa",
@@ -995,8 +960,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.descosturador-de-palafita",
@@ -1015,8 +979,7 @@
     "stockPrice": 20,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.detector-de-troco-real",
@@ -1035,8 +998,7 @@
     "stockPrice": 25,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.ectoplasma",
@@ -1055,8 +1017,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.escama-draconica",
@@ -1075,8 +1036,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.escova-de-escavacao-real",
@@ -1095,8 +1055,7 @@
     "stockPrice": 25,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.essencia-sombria",
@@ -1115,8 +1074,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.facho-de-cerracao",
@@ -1155,8 +1113,7 @@
     "stockPrice": 9,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.fecho-de-ouro",
@@ -1175,8 +1132,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.fio-de-eter",
@@ -1195,8 +1151,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.fio-de-prata",
@@ -1215,8 +1170,7 @@
     "stockPrice": 12,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.fio-de-seda",
@@ -1235,8 +1189,7 @@
     "stockPrice": 12,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.fita-adesiva",
@@ -1255,8 +1208,7 @@
     "stockPrice": 4,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.fita-adesiva-magica",
@@ -1275,8 +1227,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.folego-engarrafado",
@@ -1315,8 +1266,7 @@
     "stockPrice": 15,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.fragmento-de-obsidiana",
@@ -1335,8 +1285,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.fragmento-estelar",
@@ -1355,8 +1304,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.gancho-de-recuperacao",
@@ -1375,8 +1323,7 @@
     "stockPrice": 25,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.gel-de-rocha-branda",
@@ -1415,8 +1362,7 @@
     "stockPrice": 10,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.gema-bruta",
@@ -1435,8 +1381,7 @@
     "stockPrice": 12,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.giz-de-saida",
@@ -1474,8 +1419,7 @@
     "stockPrice": 25,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.gota-de-meio-dia",
@@ -1514,8 +1458,7 @@
     "stockPrice": 20,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.ima-de-ferro-fundo",
@@ -1534,8 +1477,7 @@
     "stockPrice": 20,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.lacre-de-lance-unico",
@@ -1575,8 +1517,7 @@
     "stockPrice": 14,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.lagrima-solar",
@@ -1595,8 +1536,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.leite-de-raiz-amarga",
@@ -1635,8 +1575,7 @@
     "stockPrice": 12,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.lingote-de-bronze",
@@ -1655,8 +1594,7 @@
     "stockPrice": 4,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.lingote-de-ferro",
@@ -1675,8 +1613,7 @@
     "stockPrice": 4,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.lingote-de-latao",
@@ -1695,8 +1632,7 @@
     "stockPrice": 4,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.lingote-de-mithril",
@@ -1715,8 +1651,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.lingote-de-ouro",
@@ -1735,8 +1670,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.lingote-de-prata",
@@ -1755,8 +1689,7 @@
     "stockPrice": 12,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.lona-encerada",
@@ -1775,8 +1708,7 @@
     "stockPrice": 4,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.madeira-de-freixo",
@@ -1795,8 +1727,7 @@
     "stockPrice": 4,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.madeira-de-teixo",
@@ -1815,8 +1746,7 @@
     "stockPrice": 12,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.madeira-nobre",
@@ -1835,8 +1765,7 @@
     "stockPrice": 12,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.madeira-petrificada",
@@ -1855,8 +1784,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.madeira-reforcada",
@@ -1875,8 +1803,7 @@
     "stockPrice": 12,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.madeira-viva",
@@ -1895,8 +1822,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.migalha-de-sorte",
@@ -1938,8 +1864,7 @@
     "stockPrice": 12,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.minerio-de-ferro",
@@ -1958,8 +1883,7 @@
     "stockPrice": 4,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.miolo-do-marco-errante",
@@ -2000,8 +1924,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.mola-de-aco",
@@ -2020,8 +1943,7 @@
     "stockPrice": 12,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.molde-do-paves-suspenso",
@@ -2054,8 +1976,7 @@
       ],
       "gold": 10,
       "consumed": true
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.musgo-brilhante",
@@ -2074,8 +1995,7 @@
     "stockPrice": 12,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.nucleo-criogenico",
@@ -2094,8 +2014,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.nucleo-de-magma",
@@ -2114,8 +2033,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.nucleo-de-terra",
@@ -2134,8 +2052,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.oleo-de-trilho-vivo",
@@ -2174,8 +2091,7 @@
     "stockPrice": 11,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.olho-do-anciao-de-freixo",
@@ -2219,8 +2135,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.osso-antigo",
@@ -2239,8 +2154,7 @@
     "stockPrice": 12,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.palha-encantada",
@@ -2259,8 +2173,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.papelao-reforcado",
@@ -2279,8 +2192,7 @@
     "stockPrice": 4,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.pastilha-do-coro-mudo",
@@ -2319,8 +2231,7 @@
     "stockPrice": 9,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.patente-do-ovo-de-guarda",
@@ -2353,8 +2264,7 @@
       ],
       "gold": 10,
       "consumed": true
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.pavio-de-orvalho",
@@ -2394,8 +2304,7 @@
     "stockPrice": 10,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.pedagio-do-farol-afundado",
@@ -2414,8 +2323,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.pedra-de-sal",
@@ -2434,8 +2342,7 @@
     "stockPrice": 4,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.pele-de-lobo",
@@ -2454,8 +2361,7 @@
     "stockPrice": 12,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.pena-chamuscada",
@@ -2474,8 +2380,7 @@
     "stockPrice": 12,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.pena-de-grifo",
@@ -2494,8 +2399,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.pendulo-de-pressao",
@@ -2539,8 +2443,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.peneira-de-luar",
@@ -2559,8 +2462,7 @@
     "stockPrice": 25,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.pente-de-colheita-tardia",
@@ -2579,8 +2481,7 @@
     "stockPrice": 20,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.pergaminho-antigo",
@@ -2599,8 +2500,7 @@
     "stockPrice": 12,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.petala-de-rumo",
@@ -2643,8 +2543,7 @@
     "stockPrice": 10,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.picareta-de-contracanto",
@@ -2663,8 +2562,7 @@
     "stockPrice": 20,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.pimenta-de-estopim",
@@ -2708,8 +2606,7 @@
     "stockPrice": 11,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.pinca-de-enxertia",
@@ -2728,8 +2625,7 @@
     "stockPrice": 25,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.pistao-de-ferro",
@@ -2748,8 +2644,7 @@
     "stockPrice": 12,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.placa-de-circuito",
@@ -2768,8 +2663,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.placa-de-comando-original",
@@ -2788,8 +2682,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.pluma-ignea",
@@ -2808,8 +2701,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.po-arcano",
@@ -2828,8 +2720,7 @@
     "stockPrice": 12,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.poeira-de-asa-alta",
@@ -2873,8 +2764,7 @@
     "stockPrice": 10,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.polvora-prismatica",
@@ -2893,8 +2783,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.pomada-de-espinho-invertido",
@@ -2938,8 +2827,7 @@
     "stockPrice": 11,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.prego-de-ferro",
@@ -2958,8 +2846,7 @@
     "stockPrice": 4,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.presa-afiada",
@@ -2978,8 +2865,7 @@
     "stockPrice": 12,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.primeiro-rebite-do-golem",
@@ -2998,8 +2884,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.rapadura-de-escora",
@@ -3038,8 +2923,7 @@
     "stockPrice": 16,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.raspadinha-de-nucleo",
@@ -3079,8 +2963,7 @@
     "stockPrice": 10,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.rede-de-meia-ponte",
@@ -3099,8 +2982,7 @@
     "stockPrice": 20,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.remendo-de-borracha",
@@ -3119,8 +3001,7 @@
     "stockPrice": 4,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.retalho-de-algodao",
@@ -3139,8 +3020,7 @@
     "stockPrice": 4,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.roda-de-queijo-curado",
@@ -3159,8 +3039,7 @@
     "stockPrice": 12,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.rolo-de-la-grossa",
@@ -3179,8 +3058,7 @@
     "stockPrice": 4,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.rolo-de-linho",
@@ -3199,8 +3077,7 @@
     "stockPrice": 4,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.rubi-solar",
@@ -3219,8 +3096,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.sabao-de-mare-negra",
@@ -3263,8 +3139,7 @@
     "stockPrice": 17,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.sal-de-vigilia",
@@ -3308,8 +3183,7 @@
     "stockPrice": 5,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.seda-polar",
@@ -3328,8 +3202,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.seiva-toxica",
@@ -3348,8 +3221,7 @@
     "stockPrice": 12,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.selo-real-amassado",
@@ -3368,8 +3240,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.semente-de-segunda-folha",
@@ -3411,8 +3282,7 @@
     "stockPrice": 12,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.semente-estelar",
@@ -3431,8 +3301,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.serrote-dos-desvios",
@@ -3451,8 +3320,7 @@
     "stockPrice": 20,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.soldo-do-guarda-ausente",
@@ -3496,8 +3364,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.sucata-plastica",
@@ -3516,8 +3383,7 @@
     "stockPrice": 4,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.tabua-de-carvalho",
@@ -3536,8 +3402,7 @@
     "stockPrice": 4,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.tabua-de-pinho",
@@ -3556,8 +3421,7 @@
     "stockPrice": 4,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.tabua-podre",
@@ -3576,8 +3440,7 @@
     "stockPrice": 4,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.tecido-astral",
@@ -3596,8 +3459,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.tecido-ignifugo",
@@ -3616,8 +3478,7 @@
     "stockPrice": null,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.tecido-impermeavel",
@@ -3636,8 +3497,7 @@
     "stockPrice": 12,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.tira-de-borracha",
@@ -3656,8 +3516,7 @@
     "stockPrice": 4,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.tranca-de-junco-seco",
@@ -3701,8 +3560,7 @@
     "stockPrice": 6,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.tubo-de-latao",
@@ -3721,8 +3579,7 @@
     "stockPrice": 12,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.vela-de-cera-negra",
@@ -3762,8 +3619,7 @@
     "stockPrice": 22,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.ventosa",
@@ -3782,8 +3638,7 @@
     "stockPrice": 4,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   },
   {
     "id": "123-123-123.vidro-reforcado",
@@ -3802,7 +3657,6 @@
     "stockPrice": 12,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null,
-    "status": "draft"
+    "recipe": null
   }
 ]

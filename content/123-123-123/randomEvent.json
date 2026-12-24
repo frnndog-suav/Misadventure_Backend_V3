@@ -58,8 +58,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.a-bainha-da-noite",
@@ -109,8 +108,7 @@
       ]
     },
     "escapeThreshold": 12,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.a-bainha-da-ponte",
@@ -159,8 +157,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": true,
-    "status": "draft"
+    "noEscape": true
   },
   {
     "id": "123-123-123.a-cerca-de-mola",
@@ -221,8 +218,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": true,
-    "status": "draft"
+    "noEscape": true
   },
   {
     "id": "123-123-123.a-costura-da-neblina",
@@ -272,8 +268,7 @@
       ]
     },
     "escapeThreshold": 12,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.a-dobra-verde",
@@ -334,8 +329,7 @@
       ]
     },
     "escapeThreshold": 11,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.a-emenda-do-vau",
@@ -385,8 +379,7 @@
       ]
     },
     "escapeThreshold": 12,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.a-escada-de-cerco-interno",
@@ -435,8 +428,7 @@
       ]
     },
     "escapeThreshold": 11,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.a-estaca-que-criou-raiz",
@@ -486,8 +478,7 @@
       ]
     },
     "escapeThreshold": 12,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.a-estrela-no-prumo",
@@ -537,8 +528,7 @@
       ]
     },
     "escapeThreshold": 10,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.a-fenix-do-semaforo",
@@ -588,8 +578,7 @@
       ]
     },
     "escapeThreshold": 11,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.a-fila-de-aluguel",
@@ -650,8 +639,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.a-flor-que-pisca",
@@ -701,8 +689,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.a-goteira-de-baixo",
@@ -762,8 +749,7 @@
       ]
     },
     "escapeThreshold": 8,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.a-janela-acesa",
@@ -812,8 +798,7 @@
       ]
     },
     "escapeThreshold": 12,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.a-mancha-sobe-o-rio",
@@ -862,8 +847,7 @@
       ]
     },
     "escapeThreshold": 9,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.a-manga-interditada",
@@ -913,8 +897,7 @@
       ]
     },
     "escapeThreshold": 8,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.a-mare-bate-ponto",
@@ -963,8 +946,7 @@
       ]
     },
     "escapeThreshold": 10,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.a-nota-que-falta",
@@ -1014,8 +996,7 @@
       ]
     },
     "escapeThreshold": 13,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.a-ponte-de-costelas",
@@ -1064,8 +1045,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": true,
-    "status": "draft"
+    "noEscape": true
   },
   {
     "id": "123-123-123.a-ponte-de-gorjeta",
@@ -1126,8 +1106,7 @@
       ]
     },
     "escapeThreshold": 8,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.a-porta-da-seca",
@@ -1176,8 +1155,7 @@
       ]
     },
     "escapeThreshold": 10,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.a-procissao-do-desvio",
@@ -1226,8 +1204,7 @@
       ]
     },
     "escapeThreshold": 10,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.a-quarta-nota",
@@ -1276,8 +1253,7 @@
       ]
     },
     "escapeThreshold": 9,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.a-quilha-da-ponte",
@@ -1326,8 +1302,7 @@
       ]
     },
     "escapeThreshold": 9,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.a-roda-sobressalente",
@@ -1377,8 +1352,7 @@
       ]
     },
     "escapeThreshold": 8,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.a-rua-vai-zarpar",
@@ -1427,8 +1401,7 @@
       ]
     },
     "escapeThreshold": 12,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.a-saida-de-bolso",
@@ -1477,8 +1450,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.a-sesta-do-agrimensor",
@@ -1538,8 +1510,7 @@
       ]
     },
     "escapeThreshold": 8,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.a-sombra-da-segunda-via",
@@ -1588,8 +1559,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": true,
-    "status": "draft"
+    "noEscape": true
   },
   {
     "id": "123-123-123.a-sombra-do-campanario",
@@ -1638,8 +1608,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": true,
-    "status": "draft"
+    "noEscape": true
   },
   {
     "id": "123-123-123.a-torre-de-mao-em-mao",
@@ -1688,8 +1657,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": true,
-    "status": "draft"
+    "noEscape": true
   },
   {
     "id": "123-123-123.a-ultima-estaca",
@@ -1739,8 +1707,7 @@
       ]
     },
     "escapeThreshold": 14,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.a-vez-do-balde",
@@ -1801,8 +1768,7 @@
       ]
     },
     "escapeThreshold": 9,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.a-virgula-fugitiva",
@@ -1851,8 +1817,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.a-volta-do-atalho",
@@ -1912,8 +1877,7 @@
       ]
     },
     "escapeThreshold": 8,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.achados-da-bigorna",
@@ -1963,8 +1927,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.adicional-de-cinza",
@@ -2024,8 +1987,7 @@
       ]
     },
     "escapeThreshold": 9,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.altar-do-desentupidor-sagrado",
@@ -2096,8 +2058,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.ameias-por-um-fio",
@@ -2147,8 +2108,7 @@
       ]
     },
     "escapeThreshold": 13,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.ampulheta-enterrada-na-duna",
@@ -2220,8 +2180,7 @@
       ]
     },
     "escapeThreshold": 12,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.aposento-de-cabeca-para-baixo",
@@ -2281,8 +2240,7 @@
       ]
     },
     "escapeThreshold": 8,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.armadilha-de-caca-enferrujada",
@@ -2360,8 +2318,7 @@
       ]
     },
     "escapeThreshold": 12,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.arsenal-da-muralha-esquecida",
@@ -2415,8 +2372,7 @@
       ]
     },
     "escapeThreshold": 11,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.as-janelas-da-mina",
@@ -2466,8 +2422,7 @@
       ]
     },
     "escapeThreshold": 9,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.avalanche-de-pedras-soltas",
@@ -2516,8 +2471,7 @@
       ]
     },
     "escapeThreshold": 11,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.balsa-de-tabuas-podres",
@@ -2588,8 +2542,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.banco-de-camaroes-na-mare-baixa",
@@ -2644,8 +2597,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.banho-de-lama-real",
@@ -2705,8 +2657,7 @@
       ]
     },
     "escapeThreshold": 8,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.batida-fora-do-ponto",
@@ -2756,8 +2707,7 @@
       ]
     },
     "escapeThreshold": 11,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.beco-dos-sussurros-trocados",
@@ -2841,8 +2791,7 @@
       ]
     },
     "escapeThreshold": 12,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.biruta-de-aluguel",
@@ -2902,8 +2851,7 @@
       ]
     },
     "escapeThreshold": 8,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.boia-de-flamingo-a-deriva",
@@ -2958,8 +2906,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.caldeira-de-pressao-critica",
@@ -3025,8 +2972,7 @@
       ]
     },
     "escapeThreshold": 13,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.caravana-do-batedor-sedento",
@@ -3080,8 +3026,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.cascata-do-veu-prateado",
@@ -3147,8 +3092,7 @@
       ]
     },
     "escapeThreshold": 11,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.catapulta-de-aves-improvisada",
@@ -3203,8 +3147,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.cinzas-do-sudario-antigo",
@@ -3254,8 +3197,7 @@
       ]
     },
     "escapeThreshold": 12,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.clareira-do-musgo-fosforescente",
@@ -3322,8 +3264,7 @@
       ]
     },
     "escapeThreshold": 11,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.colheita-de-algodao-tardio",
@@ -3378,8 +3319,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.concurso-de-queijo-curado",
@@ -3429,8 +3369,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.confessionario-das-mascaras-frias",
@@ -3517,8 +3456,7 @@
       ]
     },
     "escapeThreshold": 12,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.correio-de-cupim",
@@ -3567,8 +3505,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.correio-de-varal",
@@ -3617,8 +3554,7 @@
       ]
     },
     "escapeThreshold": 9,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.corrente-de-ar-gelido",
@@ -3688,8 +3624,7 @@
       ]
     },
     "escapeThreshold": 11,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.de-olhos-na-estaca",
@@ -3739,8 +3674,7 @@
       ]
     },
     "escapeThreshold": 14,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.descida-sem-estacao",
@@ -3790,8 +3724,7 @@
       ]
     },
     "escapeThreshold": 14,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.diaria-de-cavalete",
@@ -3851,8 +3784,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.dois-calcos-a-menos",
@@ -3902,8 +3834,7 @@
       ]
     },
     "escapeThreshold": 12,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.ensaio-de-carga",
@@ -3952,8 +3883,7 @@
       ]
     },
     "escapeThreshold": 12,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.escoras-em-flor",
@@ -4003,8 +3933,7 @@
       ]
     },
     "escapeThreshold": 11,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.espantalho-de-palha-arcana",
@@ -4055,8 +3984,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.espelho-dagua-hipnotico",
@@ -4128,8 +4056,7 @@
       ]
     },
     "escapeThreshold": 12,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.extracao-de-seiva-venenosa",
@@ -4180,8 +4107,7 @@
       ]
     },
     "escapeThreshold": 12,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.farinha-de-primeira-mao",
@@ -4242,8 +4168,7 @@
       ]
     },
     "escapeThreshold": 8,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.favor-devolver-a-embalagem",
@@ -4298,8 +4223,7 @@
       ]
     },
     "escapeThreshold": 11,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.fiscal-do-cone-sagrado",
@@ -4348,8 +4272,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.fissura-de-obsidiana-viva",
@@ -4400,8 +4323,7 @@
       ]
     },
     "escapeThreshold": 13,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.fogo-fatuo-do-brejo",
@@ -4452,8 +4374,7 @@
       ]
     },
     "escapeThreshold": 13,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.galinheiro-em-fuga",
@@ -4508,8 +4429,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.geiser-de-vapor-sulfuroso",
@@ -4563,8 +4483,7 @@
       ]
     },
     "escapeThreshold": 12,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.geodo-na-galeria-escura",
@@ -4619,8 +4538,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.goteira-de-dragao",
@@ -4670,8 +4588,7 @@
       ]
     },
     "escapeThreshold": 14,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.inspecao-do-inquisidor-cego",
@@ -4742,8 +4659,7 @@
       ]
     },
     "escapeThreshold": 12,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.junco-trancado-da-margem",
@@ -4797,8 +4713,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.lagrimas-de-dobradica",
@@ -4848,8 +4763,7 @@
       ]
     },
     "escapeThreshold": 11,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.leilao-da-caixa-misteriosa",
@@ -4905,8 +4819,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.leilao-de-ecos",
@@ -4955,8 +4868,7 @@
       ]
     },
     "escapeThreshold": 8,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.linha-de-montagem-emperrada",
@@ -5012,8 +4924,7 @@
       ]
     },
     "escapeThreshold": 12,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.lotacao-de-uma-ra",
@@ -5063,8 +4974,7 @@
       ]
     },
     "escapeThreshold": 8,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.luzes-de-marcha-a-re",
@@ -5125,8 +5035,7 @@
       ]
     },
     "escapeThreshold": 11,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.mare-subita-nas-falesias",
@@ -5187,8 +5096,7 @@
       ]
     },
     "escapeThreshold": 11,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.moedas-de-dois-fundos",
@@ -5237,8 +5145,7 @@
       ]
     },
     "escapeThreshold": 9,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.monolito-de-pedra-antiga",
@@ -5304,8 +5211,7 @@
       ]
     },
     "escapeThreshold": 11,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.naufragio-da-lona-salgada",
@@ -5359,8 +5265,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.ninho-no-penhasco-ventoso",
@@ -5411,8 +5316,7 @@
       ]
     },
     "escapeThreshold": 12,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.o-atalho-da-alcateia",
@@ -5462,8 +5366,7 @@
       ]
     },
     "escapeThreshold": 14,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.o-atalho-dos-fardos",
@@ -5513,8 +5416,7 @@
       ]
     },
     "escapeThreshold": 10,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.o-avesso-da-marca",
@@ -5564,8 +5466,7 @@
       ]
     },
     "escapeThreshold": 11,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.o-avesso-do-abrigo",
@@ -5614,8 +5515,7 @@
       ]
     },
     "escapeThreshold": 10,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.o-banco-dos-reus",
@@ -5676,8 +5576,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.o-berrante-de-bolso",
@@ -5738,8 +5637,7 @@
       ]
     },
     "escapeThreshold": 8,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.o-canal-de-pe",
@@ -5800,8 +5698,7 @@
       ]
     },
     "escapeThreshold": 11,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.o-coracao-do-granizo",
@@ -5851,8 +5748,7 @@
       ]
     },
     "escapeThreshold": 11,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.o-coracao-do-rolo",
@@ -5902,8 +5798,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": true,
-    "status": "draft"
+    "noEscape": true
   },
   {
     "id": "123-123-123.o-coro-de-marretas",
@@ -5964,8 +5859,7 @@
       ]
     },
     "escapeThreshold": 10,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.o-degrau-seco",
@@ -6015,8 +5909,7 @@
       ]
     },
     "escapeThreshold": 12,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.o-desvio-emperrado",
@@ -6066,8 +5959,7 @@
       ]
     },
     "escapeThreshold": 12,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.o-eco-da-chamada",
@@ -6116,8 +6008,7 @@
       ]
     },
     "escapeThreshold": 9,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.o-eco-de-ontem",
@@ -6178,8 +6069,7 @@
       ]
     },
     "escapeThreshold": 11,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.o-estojo-do-mateiro",
@@ -6228,8 +6118,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.o-guarda-de-cal",
@@ -6279,8 +6168,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.o-lacre-por-dentro",
@@ -6329,8 +6217,7 @@
       ]
     },
     "escapeThreshold": 9,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.o-no-do-afogado",
@@ -6380,8 +6267,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": true,
-    "status": "draft"
+    "noEscape": true
   },
   {
     "id": "123-123-123.o-olho-do-arco",
@@ -6430,8 +6316,7 @@
       ]
     },
     "escapeThreshold": 10,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.o-peso-da-devocao",
@@ -6481,8 +6366,7 @@
       ]
     },
     "escapeThreshold": 12,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.o-peso-da-lanterna",
@@ -6532,8 +6416,7 @@
       ]
     },
     "escapeThreshold": 14,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.o-peso-da-palavra",
@@ -6582,8 +6465,7 @@
       ]
     },
     "escapeThreshold": 8,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.o-peso-do-mundo",
@@ -6633,8 +6515,7 @@
       ]
     },
     "escapeThreshold": 11,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.o-porao-do-viaduto",
@@ -6683,8 +6564,7 @@
       ]
     },
     "escapeThreshold": 11,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.o-porta-estandarte",
@@ -6733,8 +6613,7 @@
       ]
     },
     "escapeThreshold": 8,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.o-primeiro-destroco",
@@ -6782,8 +6661,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.o-rastro-sem-volta",
@@ -6832,8 +6710,7 @@
       ]
     },
     "escapeThreshold": 10,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.o-sino-de-baixo",
@@ -6883,8 +6760,7 @@
       ]
     },
     "escapeThreshold": 9,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.o-sol-chora-ao-meio-dia",
@@ -6934,8 +6810,7 @@
       ]
     },
     "escapeThreshold": 10,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.o-troco-da-lua",
@@ -6996,8 +6871,7 @@
       ]
     },
     "escapeThreshold": 9,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.o-troco-da-montanha",
@@ -7047,8 +6921,7 @@
       ]
     },
     "escapeThreshold": 12,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.o-tronco-que-quebrou-o-machado",
@@ -7098,8 +6971,7 @@
       ]
     },
     "escapeThreshold": 11,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.o-turno-da-gaivota",
@@ -7160,8 +7032,7 @@
       ]
     },
     "escapeThreshold": 8,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.o-turno-que-falta",
@@ -7221,8 +7092,7 @@
       ]
     },
     "escapeThreshold": 11,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.o-ultimo-contrapeso",
@@ -7273,8 +7143,7 @@
       ]
     },
     "escapeThreshold": 14,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.o-ultimo-dente",
@@ -7324,8 +7193,7 @@
       ]
     },
     "escapeThreshold": 12,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.os-dois-foles",
@@ -7375,8 +7243,7 @@
       ]
     },
     "escapeThreshold": 11,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.ossario-do-arauto-esquecido",
@@ -7431,8 +7298,7 @@
       ]
     },
     "escapeThreshold": 13,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.pedagio-de-sombra",
@@ -7493,8 +7359,7 @@
       ]
     },
     "escapeThreshold": 8,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.pegadas-de-amanha",
@@ -7555,8 +7420,7 @@
       ]
     },
     "escapeThreshold": 10,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.pepitas-na-corredeira",
@@ -7622,8 +7486,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.piquenique-abandonado-na-colina",
@@ -7699,8 +7562,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.poco-dos-desejos-entupido",
@@ -7767,8 +7629,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.ponto-atras",
@@ -7818,8 +7679,7 @@
       ]
     },
     "escapeThreshold": 14,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.porteira-de-contrapeso",
@@ -7868,8 +7728,7 @@
       ]
     },
     "escapeThreshold": 11,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.quilometro-de-comer",
@@ -7918,8 +7777,7 @@
       ]
     },
     "escapeThreshold": 8,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.rebanho-de-la-grossa",
@@ -7974,8 +7832,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.relicario-do-sol-poente",
@@ -8030,8 +7887,7 @@
       ]
     },
     "escapeThreshold": 12,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.revezamento-de-muralha",
@@ -8092,8 +7948,7 @@
       ]
     },
     "escapeThreshold": 9,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.sal-de-prumo",
@@ -8142,8 +7997,7 @@
       ]
     },
     "escapeThreshold": 9,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.santuario-do-sapo-coaxante",
@@ -8199,8 +8053,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.sete-cores-de-espirro",
@@ -8250,8 +8103,7 @@
       ]
     },
     "escapeThreshold": 12,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.sinal-vermelho-no-ceu",
@@ -8301,8 +8153,7 @@
       ]
     },
     "escapeThreshold": 12,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.sucata-da-geladeira-arcana",
@@ -8357,8 +8208,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.telhado-de-pesca",
@@ -8407,8 +8257,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.tempestade-de-areia-cortante",
@@ -8479,8 +8328,7 @@
       ]
     },
     "escapeThreshold": 12,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.troca-na-estalagem-torta",
@@ -8536,8 +8384,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.tronco-oco-de-teixo",
@@ -8593,8 +8440,7 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.um-berco-no-oco",
@@ -8655,8 +8501,7 @@
       ]
     },
     "escapeThreshold": 8,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.um-minuto-de-silencio",
@@ -8717,8 +8562,7 @@
       ]
     },
     "escapeThreshold": 9,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.uma-carroca-de-cada-vez",
@@ -8768,8 +8612,7 @@
       ]
     },
     "escapeThreshold": 14,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.uma-luz-de-cada-vez",
@@ -8818,8 +8661,7 @@
       ]
     },
     "escapeThreshold": 9,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.vaga-para-pica-pau",
@@ -8880,8 +8722,7 @@
       ]
     },
     "escapeThreshold": 8,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   },
   {
     "id": "123-123-123.veio-de-ferro-exposto",
@@ -8935,7 +8776,6 @@
       ]
     },
     "escapeThreshold": null,
-    "noEscape": false,
-    "status": "draft"
+    "noEscape": false
   }
 ]

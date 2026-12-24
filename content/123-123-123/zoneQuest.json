@@ -1,5 +1,49 @@
 [
   {
+    "id": "123-123-123.a-arvore-que-entrou-na-fila",
+    "title": "A Árvore que Entrou na Fila",
+    "summary": "Uma árvore da vila pegou senha para ser demolida. Os guardiões querem saber por quê.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "inhabited"
+        },
+        "text": "Converse com a Árvore na Fila.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.a-arvore-na-fila"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "inhabited"
+        },
+        "text": "Encontre O Avesso da Marca no tronco.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.o-avesso-da-marca"
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Vila do Carvalho Dourado"
+        },
+        "text": "Avise os guardiões no carvalho central.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.rolo-de-linho",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ]
+  },
+  {
     "id": "123-123-123.a-coroa-do-ossario",
     "title": "A Coroa do Ossário",
     "summary": "Desça ao geodo, preste reverência ao ossário e derrote o Rei das Catacumbas.",
@@ -48,8 +92,591 @@
         "type": "drawRewards",
         "count": 2
       }
+    ]
+  },
+  {
+    "id": "123-123-123.a-embalagem-de-volta",
+    "title": "A Embalagem de Volta",
+    "summary": "A Forja exige as caixas do golem de volta antes de aceitar qualquer reclamação.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "industrial"
+        },
+        "text": "Cumpra o aviso Favor Devolver a Embalagem.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.favor-devolver-a-embalagem"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "industrial"
+        },
+        "text": "Acerte a Batida Fora do Ponto da linha de montagem.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.batida-fora-do-ponto"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "industrial"
+        },
+        "text": "Vença um combate na indústria contra as máquinas soltas.",
+        "type": "objectives",
+        "randomEventSuccesses": 0,
+        "combatVictories": 1
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Forja Arcana dos Golems"
+        },
+        "text": "Protocole a reclamação na Forja Arcana dos Golems.",
+        "type": "interaction"
+      }
     ],
-    "status": "draft"
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.pistao-de-ferro",
+        "copies": 1
+      },
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.tubo-de-latao",
+        "copies": 2
+      },
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.locomula-do-terceiro-turno",
+        "copies": 1
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.a-fila-da-ultima-caravana",
+    "title": "A Fila da Última Caravana",
+    "summary": "Guarde a vez da última caravana sem pagar duas diárias pela mesma capa.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "urban"
+        },
+        "text": "Desfaça o negócio da Fila de Aluguel.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.a-fila-de-aluguel"
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Valoria, a Capital Real"
+        },
+        "text": "Entregue a senha da caravana ao fiscal da praça.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.papelao-reforcado",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.a-forja-no-gelo",
+    "title": "A Forja no Gelo",
+    "summary": "Do alto do Pico dá para ver onde fica a forja que fabricou o golem.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "mountainous"
+        },
+        "text": "Atravesse A Costura da Neblina.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.a-costura-da-neblina"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "mountainous"
+        },
+        "text": "Mire pelo Olho do Arco de gelo.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.o-olho-do-arco"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "mountainous"
+        },
+        "text": "Vença um combate na montanha contra quem guarda o cume.",
+        "type": "objectives",
+        "randomEventSuccesses": 0,
+        "combatVictories": 1
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Pico da Coroa Gelada"
+        },
+        "text": "Marque a direção da forja no Pico da Coroa Gelada.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.seda-polar",
+        "copies": 1
+      },
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.nucleo-criogenico",
+        "copies": 1
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      },
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.grifo-de-vigia",
+        "copies": 1
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.a-mancha-negra",
+    "title": "A Mancha Negra",
+    "summary": "Algo vaza do canteiro e escurece as raízes do manguezal.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "swamp"
+        },
+        "text": "Siga A Mancha que Sobe o Rio.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.a-mancha-sobe-o-rio"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "swamp"
+        },
+        "text": "Carregue O Peso da Lanterna até a fonte.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.o-peso-da-lanterna"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "swamp"
+        },
+        "text": "Vença um combate no pântano contra o que guarda o vazamento.",
+        "type": "objectives",
+        "randomEventSuccesses": 0,
+        "combatVictories": 1
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Manguezal da Maré Negra"
+        },
+        "text": "Mostre às bruxas do Manguezal da Maré Negra de onde vem a mancha.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.seiva-toxica",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.a-matriz-de-ferro-fundo",
+    "title": "A Matriz de Ferro-Fundo",
+    "summary": "Ajude os Fundidores de Pedraforja a resgatar a Placa de Comando Original escondida nas minas.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Pedraforja, a Cidadela Anã"
+        },
+        "text": "Ouça dos Fundidores de Pedraforja onde a matriz foi escondida.",
+        "type": "interaction"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "underground"
+        },
+        "text": "Desça pelo poço que perdeu a última estação.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.descida-sem-estacao"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "underground"
+        },
+        "text": "Abra caminho por duas galerias ocupadas.",
+        "type": "objectives",
+        "randomEventSuccesses": 0,
+        "combatVictories": 2
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Minas Abandonadas de Ferro-Fundo"
+        },
+        "text": "Destrave a matriz dos trilhos nas Minas Abandonadas de Ferro-Fundo.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.placa-de-comando-original",
+        "copies": 1
+      },
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.minerio-de-ferro",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.a-ordem-no-eco",
+    "title": "A Ordem no Eco",
+    "summary": "No fundo do abismo, o eco ainda repete a ordem original do golem. Algo não quer que ela seja ouvida.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "underground"
+        },
+        "text": "Siga O Eco de Ontem.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.o-eco-de-ontem"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "underground"
+        },
+        "text": "Vença dois combates no subsolo.",
+        "type": "objectives",
+        "randomEventSuccesses": 0,
+        "combatVictories": 2
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Abismo dos Ecos Esquecidos"
+        },
+        "text": "Ouça a ordem completa no Abismo dos Ecos Esquecidos.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.osso-antigo",
+        "copies": 2
+      },
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.essencia-sombria",
+        "copies": 1
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.a-placa-ilegivel",
+    "title": "A Placa Ilegível",
+    "summary": "Os magos não conseguem ler a placa da obra. Alguém lacrou a resposta.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "urban"
+        },
+        "text": "Abra o Lacre por Dentro.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.o-lacre-por-dentro"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "urban"
+        },
+        "text": "Descubra no Beco dos Sussurros Trocados quem trocou as letras.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.beco-dos-sussurros-trocados"
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Arcana, a Torre dos Magos"
+        },
+        "text": "Leve a leitura correta à Torre dos Magos.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "drawRewards",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.a-ponte-levadica-cobra-pedagio",
+    "title": "A Ponte Levadiça Cobra Pedágio",
+    "summary": "A ponte da Fortaleza só baixa com gorjeta. Os fiscais querem saber quem embolsa.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "fortified"
+        },
+        "text": "Atravesse A Ponte de Gorjeta.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.a-ponte-de-gorjeta"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "fortified"
+        },
+        "text": "Siga a moeda pela Torre de Mão em Mão.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.a-torre-de-mao-em-mao"
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Valoria, a Capital Real"
+        },
+        "text": "Relate o esquema aos Fiscais de Valoria.",
+        "type": "interaction"
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Fortaleza da Muralha de Ferro"
+        },
+        "text": "Feche o caixa da ponte na Fortaleza da Muralha de Ferro.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.lingote-de-ferro",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.a-ponte-pela-metade",
+    "title": "A Ponte pela Metade",
+    "summary": "A ponte de Vau-Fundo foi construída só até o meio. A outra metade apareceu no mar.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "fluvial"
+        },
+        "text": "Examine A Bainha da Ponte.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.a-bainha-da-ponte"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "fluvial"
+        },
+        "text": "Arranque A Última Estaca do traçado errado.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.a-ultima-estaca"
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Falésias do Vento Salgado"
+        },
+        "text": "Compare com A Quilha da Ponte que chegou à costa.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.a-quilha-da-ponte"
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Porto de Maré-Alta"
+        },
+        "text": "Leve o relatório aos Barqueiros de Maré-Alta.",
+        "type": "interaction"
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Rio Prateado de Vau-Fundo"
+        },
+        "text": "Marque a correção no Rio Prateado de Vau-Fundo.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.fio-de-prata",
+        "copies": 2
+      },
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.aro-enferrujado",
+        "copies": 1
+      },
+      {
+        "type": "drawRewards",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.a-ponte-que-ainda-nao-existe",
+    "title": "A Ponte que Ainda Não Existe",
+    "summary": "A maré trouxe destroços de uma ponte que ninguém construiu. Os barqueiros querem saber de onde vieram.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "urban"
+        },
+        "text": "Examine o Primeiro Destroço no cais.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.o-primeiro-destroco"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "urban"
+        },
+        "text": "Siga o Canal de Pé até onde a água não deveria estar.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.o-canal-de-pe"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "coastal"
+        },
+        "text": "Resolva um evento na costa procurando o resto da ponte.",
+        "type": "objectives",
+        "randomEventSuccesses": 1,
+        "combatVictories": 0
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Aldeia dos Pescadores de Bruma"
+        },
+        "text": "Pergunte aos pescadores pelo novo traçado do rio.",
+        "type": "interaction"
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Porto de Maré-Alta"
+        },
+        "text": "Mostre o traçado aos Barqueiros de Maré-Alta.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.lona-encerada",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.a-procissao-desviada",
+    "title": "A Procissão Desviada",
+    "summary": "O desvio da obra mandou a procissão do Sol para dentro do canteiro.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "religious"
+        },
+        "text": "Guie A Procissão do Desvio de volta à rota.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.a-procissao-do-desvio"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "religious"
+        },
+        "text": "Reconheça o Relicário do Sol Poente perdido no caminho.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.relicario-do-sol-poente"
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Templo do Sol Dourado"
+        },
+        "text": "Conduza os devotos ao disco do Templo do Sol Dourado.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.barra-de-ouro-sacro",
+        "copies": 1
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ]
   },
   {
     "id": "123-123-123.a-reliquia-do-desentupidor",
@@ -101,8 +728,581 @@
         "cardId": "123-123-123.pergaminho-antigo",
         "copies": 1
       }
+    ]
+  },
+  {
+    "id": "123-123-123.a-rota-das-bandeiras",
+    "title": "A Rota das Bandeiras",
+    "summary": "Os caravaneiros perderam a rota quando a obra arrancou as bandeiras da planície.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "grassland"
+        },
+        "text": "Acompanhe O Porta-Estandarte.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.o-porta-estandarte"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "grassland"
+        },
+        "text": "Alugue a Biruta de Aluguel para ler o vento.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.biruta-de-aluguel"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "grassland"
+        },
+        "text": "Marque Uma Luz de Cada Vez na Pradaria das Flores Estelares.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.uma-luz-de-cada-vez"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "grassland"
+        },
+        "text": "Vença um combate na campina para abrir a passagem.",
+        "type": "objectives",
+        "randomEventSuccesses": 0,
+        "combatVictories": 1
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Planície dos Ventos Livres"
+        },
+        "text": "Finque as bandeiras na Planície dos Ventos Livres.",
+        "type": "interaction"
+      }
     ],
-    "status": "draft"
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.tecido-astral",
+        "copies": 1
+      },
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.fio-de-seda",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.abrigo-sob-as-raizes",
+    "title": "Abrigo sob as Raízes",
+    "summary": "Os refugiados da obra precisam de um abrigo seco entre as raízes.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "swamp"
+        },
+        "text": "Encontre O Avesso do Abrigo.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.o-avesso-do-abrigo"
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Brejo das Raízes Retorcidas"
+        },
+        "text": "Guie os refugiados ao Brejo das Raízes Retorcidas.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.musgo-brilhante",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.amarras-na-rua",
+    "title": "Amarras na Rua",
+    "summary": "Uma rua inteira do porto soltou as amarras. Traga-a de volta antes da maré.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "urban"
+        },
+        "text": "Segure a Rua que Vai Zarpar.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.a-rua-vai-zarpar"
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Porto de Maré-Alta"
+        },
+        "text": "Amarre a rua de volta ao Porto de Maré-Alta.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.lona-encerada",
+        "copies": 1
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.ameias-de-emergencia",
+    "title": "Ameias de Emergência",
+    "summary": "O que restou das ameias está preso por um fio, e o inimigo sabe.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "fortified"
+        },
+        "text": "Segure as Ameias por um Fio.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.ameias-por-um-fio"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "fortified"
+        },
+        "text": "Vença um combate nas muralhas antes que elas caiam.",
+        "type": "objectives",
+        "randomEventSuccesses": 0,
+        "combatVictories": 1
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.prego-de-ferro",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.armadilhas-da-obra",
+    "title": "Armadilhas da Obra",
+    "summary": "Os derrubadores deixaram armadilhas enferrujadas e algo faminto ronda a mata.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "forest"
+        },
+        "text": "Desarme a Armadilha de Caça Enferrujada.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.armadilha-de-caca-enferrujada"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "forest"
+        },
+        "text": "Vença dois combates na floresta.",
+        "type": "objectives",
+        "randomEventSuccesses": 0,
+        "combatVictories": 2
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Floresta Negra de Espinhos"
+        },
+        "text": "Entregue as armadilhas aos guardiões na Floresta Negra de Espinhos.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.madeira-nobre",
+        "copies": 1
+      },
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.tabua-de-carvalho",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.atalho-entre-espinhos",
+    "title": "Atalho entre Espinhos",
+    "summary": "Os lobos conhecem um caminho pelos espinhos que a estrada nova pretende cortar.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "forest"
+        },
+        "text": "Siga O Atalho da Alcateia.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.o-atalho-da-alcateia"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "forest"
+        },
+        "text": "Escute O Eco da Chamada dos lobos.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.o-eco-da-chamada"
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Floresta Negra de Espinhos"
+        },
+        "text": "Marque o atalho na entrada da Floresta Negra de Espinhos.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.presa-afiada",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.aves-de-plantao",
+    "title": "Aves de Plantão",
+    "summary": "A catapulta de aves da Fortaleza dispara sozinha toda vez que alguém espirra.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "fortified"
+        },
+        "text": "Desarme a Catapulta de Aves Improvisada.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.catapulta-de-aves-improvisada"
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Fortaleza da Muralha de Ferro"
+        },
+        "text": "Entregue as aves ao portão da Fortaleza da Muralha de Ferro.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.chapa-esmaltada",
+        "copies": 1
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.aviso-de-enchente",
+    "title": "Aviso de Enchente",
+    "summary": "O rio desviado vai subir. Avise a aldeia antes da névoa baixar.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "inhabited"
+        },
+        "text": "Suba no Telhado de Pesca para ver o nível da água.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.telhado-de-pesca"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "inhabited"
+        },
+        "text": "Toque O Sino de Baixo.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.o-sino-de-baixo"
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Aldeia dos Pescadores de Bruma"
+        },
+        "text": "Reúna os pescadores na Aldeia dos Pescadores de Bruma.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.lona-encerada",
+        "copies": 1
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.balde-na-fila",
+    "title": "Balde na Fila",
+    "summary": "Só há um balde para todas as escavações, e ele tem senha.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "desert"
+        },
+        "text": "Espere A Vez do Balde.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.a-vez-do-balde"
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Deserto das Ruínas Soterradas"
+        },
+        "text": "Devolva o balde aos escavadores do Deserto das Ruínas Soterradas.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.madeira-petrificada",
+        "copies": 1
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.balsa-de-emergencia",
+    "title": "Balsa de Emergência",
+    "summary": "Sem ponte, só uma balsa podre cruza o rio, e algo morde o casco.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "fluvial"
+        },
+        "text": "Embarque na Balsa de Tábuas Podres.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.balsa-de-tabuas-podres"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "fluvial"
+        },
+        "text": "Vença um combate no rio durante a travessia.",
+        "type": "objectives",
+        "randomEventSuccesses": 0,
+        "combatVictories": 1
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Rio Prateado de Vau-Fundo"
+        },
+        "text": "Atraque no Rio Prateado de Vau-Fundo.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.fio-de-prata",
+        "copies": 1
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.berrante-perdido",
+    "title": "Berrante Perdido",
+    "summary": "O pastor perdeu o berrante, e o rebanho agora só obedece ao eco.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "mountainous"
+        },
+        "text": "Sopre O Berrante de Bolso.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.o-berrante-de-bolso"
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Encosta das Pedras Cantantes"
+        },
+        "text": "Reúna o rebanho na Encosta das Pedras Cantantes.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.carvao-mineral",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.carga-maxima",
+    "title": "Carga Máxima",
+    "summary": "Prove que a nova viga de Pedraforja aguenta o peso de um golem.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "urban"
+        },
+        "text": "Acompanhe o Ensaio de Carga.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.ensaio-de-carga"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "urban"
+        },
+        "text": "Vença um combate na cidade para afastar os curiosos do andaime.",
+        "type": "objectives",
+        "randomEventSuccesses": 0,
+        "combatVictories": 1
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Forja Arcana dos Golems"
+        },
+        "text": "Compare a viga com as peças da Forja Arcana dos Golems.",
+        "type": "interaction"
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Pedraforja, a Cidadela Anã"
+        },
+        "text": "Leve o laudo aos Fundidores de Pedraforja.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.lingote-de-ferro",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.duzentos-invernos",
+    "title": "Duzentos Invernos",
+    "summary": "Prove aos Guardiões do Carvalho que a floresta é mais antiga que a estrada e receba o Anel da Árvore-Mãe.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "forest"
+        },
+        "text": "Acorde o agrimensor que cochila sobre o mapa da nova estrada.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.a-sesta-do-agrimensor"
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Bosque dos Sussurros"
+        },
+        "text": "Anote os números de lote que as árvores repetem no Bosque dos Sussurros.",
+        "type": "interaction"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "forest"
+        },
+        "text": "Afaste da mata quem já marca troncos para derrubar.",
+        "type": "objectives",
+        "randomEventSuccesses": 0,
+        "combatVictories": 1
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Clareira da Árvore-Mãe"
+        },
+        "text": "Leia os números aos Guardiões do Carvalho na Clareira da Árvore-Mãe.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.anel-da-arvore-mae",
+        "copies": 1
+      },
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.madeira-viva",
+        "copies": 1
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ]
   },
   {
     "id": "123-123-123.encomenda-da-estalagem-torta",
@@ -156,8 +1356,157 @@
           "mark": null
         }
       }
+    ]
+  },
+  {
+    "id": "123-123-123.farinha-para-a-caravana",
+    "title": "Farinha para a Caravana",
+    "summary": "A última caravana de Valoria precisa de farinha antes de partir.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "rural"
+        },
+        "text": "Garanta a Farinha de Primeira Mão.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.farinha-de-primeira-mao"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "rural"
+        },
+        "text": "Leve os sacos pelo Atalho dos Fardos.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.o-atalho-dos-fardos"
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Campos Dourados de Trigo"
+        },
+        "text": "Carregue a carroça no moinho dos Campos Dourados de Trigo.",
+        "type": "interaction"
+      }
     ],
-    "status": "draft"
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.algodao-macio",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.ferramentas-de-obsidiana",
+    "title": "Ferramentas de Obsidiana",
+    "summary": "Os fundidores precisam de obsidiana para forjar ferramentas que o golem não consiga entortar.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "volcanic"
+        },
+        "text": "Colha da Fissura de Obsidiana Viva.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.fissura-de-obsidiana-viva"
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Campo de Lava de Obsidiana"
+        },
+        "text": "Leve a obsidiana aos fundidores do Campo de Lava de Obsidiana.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.bloco-de-basalto",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.flamingo-a-deriva",
+    "title": "Flamingo à Deriva",
+    "summary": "A boia de flamingo da Lagoa fugiu de novo e leva um sapo como passageiro.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "lacustrine"
+        },
+        "text": "Alcance a Boia de Flamingo à Deriva.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.boia-de-flamingo-a-deriva"
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Lagoa das Vitórias-Régias"
+        },
+        "text": "Amarre a boia nas folhas da Lagoa das Vitórias-Régias.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.argola-de-plastico",
+        "copies": 2
+      },
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.coaxador-de-aluguel",
+        "copies": 1
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.fogo-que-anda-de-re",
+    "title": "Fogo que Anda de Ré",
+    "summary": "Luzes de marcha à ré atraem viajantes para dentro do mangue.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "swamp"
+        },
+        "text": "Apague as Luzes de Marcha à Ré.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.luzes-de-marcha-a-re"
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Manguezal da Maré Negra"
+        },
+        "text": "Avise as bruxas no Manguezal da Maré Negra.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.tira-de-borracha",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ]
   },
   {
     "id": "123-123-123.furia-no-galinheiro-rural",
@@ -209,8 +1558,254 @@
         "type": "drawRewards",
         "count": 1
       }
+    ]
+  },
+  {
+    "id": "123-123-123.inscricoes-no-geodo",
+    "title": "Inscrições no Geodo",
+    "summary": "Os mineiros acham que as inscrições no cristal contam como o golem foi montado.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "underground"
+        },
+        "text": "Espie pelas Janelas da Mina.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.as-janelas-da-mina"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "underground"
+        },
+        "text": "Ilumine o caminho com O Último Contrapeso.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.o-ultimo-contrapeso"
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Cavernas de Cristal Azul"
+        },
+        "text": "Ilumine as inscrições nas Cavernas de Cristal Azul.",
+        "type": "interaction"
+      }
     ],
-    "status": "draft"
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.lingote-de-prata",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.leilao-as-avessas",
+    "title": "Leilão às Avessas",
+    "summary": "A caixa misteriosa do leilão é de um mago. Recupere-a antes que alguém a abra.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "urban"
+        },
+        "text": "Dispute o Leilão da Caixa Misteriosa.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.leilao-da-caixa-misteriosa"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "urban"
+        },
+        "text": "Vença um combate na cidade contra quem quer a caixa.",
+        "type": "objectives",
+        "randomEventSuccesses": 0,
+        "combatVictories": 1
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Arcana, a Torre dos Magos"
+        },
+        "text": "Devolva a caixa fechada à Torre dos Magos.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.abotoadura-de-safira",
+        "copies": 1
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.lona-de-naufragio",
+    "title": "Lona de Naufrágio",
+    "summary": "Os barqueiros precisam de lona para cobrir as barcaças antes da chuva.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "coastal"
+        },
+        "text": "Recupere a lona no Naufrágio da Lona Salgada.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.naufragio-da-lona-salgada"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "coastal"
+        },
+        "text": "Desate O Nó do Afogado que prende a carga.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.o-no-do-afogado"
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Enseada dos Naufrágios"
+        },
+        "text": "Estenda a lona nos cascos da Enseada dos Naufrágios.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.tecido-impermeavel",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.mapa-dos-desvios",
+    "title": "Mapa dos Desvios",
+    "summary": "Os batedores precisam mapear os desvios que o golem abriu durante a noite.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "inhabited"
+        },
+        "text": "Siga A Volta do Atalho.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.a-volta-do-atalho"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "inhabited"
+        },
+        "text": "Fique De Olhos na Estaca de demarcação.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.de-olhos-na-estaca"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "inhabited"
+        },
+        "text": "Vença um combate perto das vilas para liberar a trilha.",
+        "type": "objectives",
+        "randomEventSuccesses": 0,
+        "combatVictories": 1
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Acampamento dos Batedores"
+        },
+        "text": "Entregue o mapa no Acampamento dos Batedores.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.couro-fino",
+        "copies": 2
+      },
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.pele-de-lobo",
+        "copies": 1
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.o-campanario-sem-sino",
+    "title": "O Campanário sem Sino",
+    "summary": "Algo vive na sombra do campanário e espanta os devotos.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "religious"
+        },
+        "text": "Investigue A Sombra do Campanário.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.a-sombra-do-campanario"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "religious"
+        },
+        "text": "Vença um combate em zona religiosa.",
+        "type": "objectives",
+        "randomEventSuccesses": 0,
+        "combatVictories": 1
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "religious"
+        },
+        "text": "Resolva um evento religioso para reconsagrar o lugar.",
+        "type": "objectives",
+        "randomEventSuccesses": 1,
+        "combatVictories": 0
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Santuário da Lua Silenciosa"
+        },
+        "text": "Devolva a paz ao Santuário da Lua Silenciosa.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.rubi-solar",
+        "copies": 1
+      },
+      {
+        "type": "drawRewards",
+        "count": 2
+      }
+    ]
   },
   {
     "id": "123-123-123.o-canto-da-bruxa-do-mangue",
@@ -261,8 +1856,42 @@
         "type": "drawRewards",
         "count": 2
       }
+    ]
+  },
+  {
+    "id": "123-123-123.o-coro-da-obra",
+    "title": "O Coro da Obra",
+    "summary": "Os operários ensaiam o hino do Templo com marretas. O sacerdote quer o silêncio de volta.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "religious"
+        },
+        "text": "Reja O Coro de Marretas.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.o-coro-de-marretas"
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Templo do Sol Dourado"
+        },
+        "text": "Apresente o coro afinado ao Templo do Sol Dourado.",
+        "type": "interaction"
+      }
     ],
-    "status": "draft"
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.lagrima-solar",
+        "copies": 1
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ]
   },
   {
     "id": "123-123-123.o-despertar-da-serra",
@@ -326,8 +1955,175 @@
           "mark": null
         }
       }
+    ]
+  },
+  {
+    "id": "123-123-123.o-dia-em-que-o-sol-chorou",
+    "title": "O Dia em que o Sol Chorou",
+    "summary": "Os devotos guardam os sinais do dia em que a obra chegou ao Templo. Alguém quer apagá-los.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "religious"
+        },
+        "text": "Testemunhe O Sol Chora ao Meio-Dia.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.o-sol-chora-ao-meio-dia"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "religious"
+        },
+        "text": "Leia o Sinal Vermelho no Céu.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.sinal-vermelho-no-ceu"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "religious"
+        },
+        "text": "Suporte O Peso da Devoção.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.o-peso-da-devocao"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "religious"
+        },
+        "text": "Vença dois combates em zona religiosa.",
+        "type": "objectives",
+        "randomEventSuccesses": 0,
+        "combatVictories": 2
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Santuário da Lua Silenciosa"
+        },
+        "text": "Registre os sinais no altar do Santuário da Lua Silenciosa.",
+        "type": "interaction"
+      }
     ],
-    "status": "draft"
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.lagrima-solar",
+        "copies": 1
+      },
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.po-arcano",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.o-espantalho-sindicalizado",
+    "title": "O Espantalho Sindicalizado",
+    "summary": "O espantalho arcano da fazenda entrou em greve e exige um chapéu novo.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "rural"
+        },
+        "text": "Negocie com o Espantalho de Palha Arcana.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.espantalho-de-palha-arcana"
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Fazenda da Colina Verde"
+        },
+        "text": "Leve o acordo aos lavradores da Fazenda da Colina Verde.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.pena-chamuscada",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.o-farol-do-turno",
+    "title": "O Farol do Turno",
+    "summary": "O vigia do farol torto sumiu, e uma gaivota assumiu o turno.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "coastal"
+        },
+        "text": "Cubra O Turno da Gaivota.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.o-turno-da-gaivota"
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Falésias do Vento Salgado"
+        },
+        "text": "Devolva o farol aos vigias das Falésias do Vento Salgado.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.pedra-de-sal",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.o-fecho-da-bigorna",
+    "title": "O Fecho da Bigorna",
+    "summary": "Os fundidores perderam algo valioso entre as lascas da bigorna monumental.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "urban"
+        },
+        "text": "Revire os Achados da Bigorna.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.achados-da-bigorna"
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Pedraforja, a Cidadela Anã"
+        },
+        "text": "Devolva o que encontrou à oficina da bigorna.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "drawRewards",
+        "count": 2
+      }
+    ]
   },
   {
     "id": "123-123-123.o-misterio-do-cone-sagrado",
@@ -383,8 +2179,350 @@
           "mark": null
         }
       }
+    ]
+  },
+  {
+    "id": "123-123-123.o-plano-do-aqueduto",
+    "title": "O Plano do Aqueduto",
+    "summary": "Sob as dunas há um aqueduto antigo, construído sem derrubar nada. Os escavadores querem o projeto original.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "desert"
+        },
+        "text": "Desenterre a Ampulheta Enterrada na Duna.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.ampulheta-enterrada-na-duna"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "desert"
+        },
+        "text": "Siga as Pegadas de Amanhã até o aqueduto.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.pegadas-de-amanha"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "desert"
+        },
+        "text": "Desça ao Porão do Viaduto soterrado.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.o-porao-do-viaduto"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "desert"
+        },
+        "text": "Vença um combate no deserto contra quem guarda as ruínas.",
+        "type": "objectives",
+        "randomEventSuccesses": 0,
+        "combatVictories": 1
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Deserto das Ruínas Soterradas"
+        },
+        "text": "Entregue o plano aos escavadores do Deserto das Ruínas Soterradas.",
+        "type": "interaction"
+      }
     ],
-    "status": "draft"
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.pergaminho-antigo",
+        "copies": 2
+      },
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.vidro-reforcado",
+        "copies": 1
+      },
+      {
+        "type": "drawRewards",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.o-primeiro-erro",
+    "title": "O Primeiro Erro",
+    "summary": "A primeira torre que o golem derrubou guarda a prova de que a ordem foi mal escrita.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "fortified"
+        },
+        "text": "Suba A Escada de Cerco Interno da torre tombada.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.a-escada-de-cerco-interno"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "fortified"
+        },
+        "text": "Vasculhe o Arsenal da Muralha Esquecida atrás do registro da obra.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.arsenal-da-muralha-esquecida"
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Castelo das Torres Quebradas"
+        },
+        "text": "Mostre o primeiro erro aos soldados do Castelo das Torres Quebradas.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.lingote-de-bronze",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.o-queijo-do-concurso",
+    "title": "O Queijo do Concurso",
+    "summary": "O queijo campeão sumiu na véspera do concurso da vila.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "inhabited"
+        },
+        "text": "Resolva o Concurso de Queijo Curado.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.concurso-de-queijo-curado"
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Vila do Carvalho Dourado"
+        },
+        "text": "Apresente o resultado aos jurados da Vila do Carvalho Dourado.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.couro-curtido",
+        "copies": 1
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.o-rebanho-desviado",
+    "title": "O Rebanho Desviado",
+    "summary": "A obra fechou o pasto e o rebanho foi parar onde não devia.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "rural"
+        },
+        "text": "Reúna o Rebanho de Lã Grossa.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.rebanho-de-la-grossa"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "rural"
+        },
+        "text": "Prenda a Porteira de Contrapeso antes que ele fuja de novo.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.porteira-de-contrapeso"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "rural"
+        },
+        "text": "Vença um combate no campo para proteger os animais.",
+        "type": "objectives",
+        "randomEventSuccesses": 0,
+        "combatVictories": 1
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Fazenda da Colina Verde"
+        },
+        "text": "Devolva o rebanho ao celeiro da Fazenda da Colina Verde.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.rolo-de-la-grossa",
+        "copies": 2
+      },
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.banha-curada",
+        "copies": 1
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.o-reflexo-da-capital",
+    "title": "O Reflexo da Capital",
+    "summary": "O lago mostra Valoria demolida. Os oráculos querem saber se é aviso ou ameaça.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "lacustrine"
+        },
+        "text": "Encare o Espelho d'Água Hipnótico.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.espelho-dagua-hipnotico"
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Lago do Espelho Sombrio"
+        },
+        "text": "Conte aos oráculos o que viu no Lago do Espelho Sombrio.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.ectoplasma",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.o-selo-sob-a-grade",
+    "title": "O Selo sob a Grade",
+    "summary": "Consiga uma ordem de busca em Valoria e recupere o Selo Real Amassado antes que a Fortaleza o perca de vez.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Valoria, a Capital Real"
+        },
+        "text": "Peça aos Fiscais de Valoria uma ordem de busca carimbada.",
+        "type": "interaction"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "fortified"
+        },
+        "text": "Passe pela Inspeção do Inquisidor Cego com a ordem em mãos.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.inspecao-do-inquisidor-cego"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "fortified"
+        },
+        "text": "Resolva um evento e vença um combate nas muralhas enquanto procura o mensageiro.",
+        "type": "objectives",
+        "randomEventSuccesses": 1,
+        "combatVictories": 1
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Fortaleza da Muralha de Ferro"
+        },
+        "text": "Apresente a ordem ao portão da Fortaleza da Muralha de Ferro.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.selo-real-amassado",
+        "copies": 1
+      },
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.lingote-de-ferro",
+        "copies": 1
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "123-123-123.o-sinal-das-pedras",
+    "title": "O Sinal das Pedras",
+    "summary": "Os monólitos cantam um aviso, mas falta uma nota para entender o recado.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "mountainous"
+        },
+        "text": "Encontre A Nota que Falta.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.a-nota-que-falta"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "mountainous"
+        },
+        "text": "Escute A Quarta Nota no vento.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.a-quarta-nota"
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Encosta das Pedras Cantantes"
+        },
+        "text": "Toque o sinal completo para os pastores da Encosta das Pedras Cantantes.",
+        "type": "interaction"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.minerio-de-ferro",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 1
+      }
+    ]
   },
   {
     "id": "123-123-123.o-terceiro-turno-da-fabrica",
@@ -435,8 +2573,66 @@
         "type": "drawRewards",
         "count": 2
       }
+    ]
+  },
+  {
+    "id": "123-123-123.o-ultimo-pescador-da-enseada",
+    "title": "O Último Pescador da Enseada",
+    "summary": "O último pescador da enseada não volta desde a maré súbita. Encontre-o e traga o almoço da vila.",
+    "stages": [
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "coastal"
+        },
+        "text": "Colha o Banco de Camarões na Maré Baixa.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.banco-de-camaroes-na-mare-baixa"
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Falésias do Vento Salgado"
+        },
+        "text": "Sobreviva à Maré Súbita nas Falésias do Vento Salgado.",
+        "type": "randomEvent",
+        "eventCardId": "123-123-123.mare-subita-nas-falesias"
+      },
+      {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "coastal"
+        },
+        "text": "Vença um combate na costa para trazer o pescador de volta.",
+        "type": "objectives",
+        "randomEventSuccesses": 0,
+        "combatVictories": 1
+      },
+      {
+        "location": {
+          "type": "zoneTitle",
+          "title": "Enseada dos Naufrágios"
+        },
+        "text": "Devolva o pescador à Enseada dos Naufrágios.",
+        "type": "interaction"
+      }
     ],
-    "status": "draft"
+    "rewards": [
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.camarao-fresco",
+        "copies": 2
+      },
+      {
+        "type": "grantReward",
+        "cardId": "123-123-123.pedra-de-sal",
+        "copies": 2
+      },
+      {
+        "type": "drawRewards",
+        "count": 2
+      }
+    ]
   },
   {
     "id": "123-123-123.segredos-do-bosque-de-teixo",
@@ -487,221 +2683,7 @@
         "type": "drawRewards",
         "count": 2
       }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.duzentos-invernos",
-    "title": "Duzentos Invernos",
-    "summary": "Prove aos Guardiões do Carvalho que a floresta é mais antiga que a estrada e receba o Anel da Árvore-Mãe.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Acorde o agrimensor que cochila sobre o mapa da nova estrada.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "forest"
-        },
-        "eventCardId": "123-123-123.a-sesta-do-agrimensor"
-      },
-      {
-        "type": "interaction",
-        "text": "Anote os números de lote que as árvores repetem no Bosque dos Sussurros.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Bosque dos Sussurros"
-        }
-      },
-      {
-        "type": "objectives",
-        "text": "Afaste da mata quem já marca troncos para derrubar.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "forest"
-        },
-        "randomEventSuccesses": 0,
-        "combatVictories": 1
-      },
-      {
-        "type": "interaction",
-        "text": "Leia os números aos Guardiões do Carvalho na Clareira da Árvore-Mãe.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Clareira da Árvore-Mãe"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.anel-da-arvore-mae",
-        "copies": 1
-      },
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.madeira-viva",
-        "copies": 1
-      },
-      {
-        "type": "drawRewards",
-        "count": 1
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.o-selo-sob-a-grade",
-    "title": "O Selo sob a Grade",
-    "summary": "Consiga uma ordem de busca em Valoria e recupere o Selo Real Amassado antes que a Fortaleza o perca de vez.",
-    "stages": [
-      {
-        "type": "interaction",
-        "text": "Peça aos Fiscais de Valoria uma ordem de busca carimbada.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Valoria, a Capital Real"
-        }
-      },
-      {
-        "type": "randomEvent",
-        "text": "Passe pela Inspeção do Inquisidor Cego com a ordem em mãos.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "fortified"
-        },
-        "eventCardId": "123-123-123.inspecao-do-inquisidor-cego"
-      },
-      {
-        "type": "objectives",
-        "text": "Resolva um evento e vença um combate nas muralhas enquanto procura o mensageiro.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "fortified"
-        },
-        "randomEventSuccesses": 1,
-        "combatVictories": 1
-      },
-      {
-        "type": "interaction",
-        "text": "Apresente a ordem ao portão da Fortaleza da Muralha de Ferro.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Fortaleza da Muralha de Ferro"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.selo-real-amassado",
-        "copies": 1
-      },
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.lingote-de-ferro",
-        "copies": 1
-      },
-      {
-        "type": "drawRewards",
-        "count": 1
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.a-matriz-de-ferro-fundo",
-    "title": "A Matriz de Ferro-Fundo",
-    "summary": "Ajude os Fundidores de Pedraforja a resgatar a Placa de Comando Original escondida nas minas.",
-    "stages": [
-      {
-        "type": "interaction",
-        "text": "Ouça dos Fundidores de Pedraforja onde a matriz foi escondida.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Pedraforja, a Cidadela Anã"
-        }
-      },
-      {
-        "type": "randomEvent",
-        "text": "Desça pelo poço que perdeu a última estação.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "underground"
-        },
-        "eventCardId": "123-123-123.descida-sem-estacao"
-      },
-      {
-        "type": "objectives",
-        "text": "Abra caminho por duas galerias ocupadas.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "underground"
-        },
-        "randomEventSuccesses": 0,
-        "combatVictories": 2
-      },
-      {
-        "type": "interaction",
-        "text": "Destrave a matriz dos trilhos nas Minas Abandonadas de Ferro-Fundo.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Minas Abandonadas de Ferro-Fundo"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.placa-de-comando-original",
-        "copies": 1
-      },
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.minerio-de-ferro",
-        "copies": 2
-      },
-      {
-        "type": "drawRewards",
-        "count": 1
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.a-fila-da-ultima-caravana",
-    "title": "A Fila da Última Caravana",
-    "summary": "Guarde a vez da última caravana sem pagar duas diárias pela mesma capa.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Desfaça o negócio da Fila de Aluguel.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "urban"
-        },
-        "eventCardId": "123-123-123.a-fila-de-aluguel"
-      },
-      {
-        "type": "interaction",
-        "text": "Entregue a senha da caravana ao fiscal da praça.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Valoria, a Capital Real"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.papelao-reforcado",
-        "copies": 2
-      },
-      {
-        "type": "drawRewards",
-        "count": 1
-      }
-    ],
-    "status": "draft"
+    ]
   },
   {
     "id": "123-123-123.segunda-via-da-ordem",
@@ -709,30 +2691,30 @@
     "summary": "A ordem de demolição tem uma cópia a mais. Descubra quem a assinou.",
     "stages": [
       {
-        "type": "randomEvent",
-        "text": "Siga a Sombra da Segunda Via pelos becos.",
         "location": {
           "type": "zoneType",
           "zoneType": "urban"
         },
+        "text": "Siga a Sombra da Segunda Via pelos becos.",
+        "type": "randomEvent",
         "eventCardId": "123-123-123.a-sombra-da-segunda-via"
       },
       {
-        "type": "randomEvent",
-        "text": "Recupere a Vírgula Fugitiva que mudou o sentido da ordem.",
         "location": {
           "type": "zoneType",
           "zoneType": "urban"
         },
+        "text": "Recupere a Vírgula Fugitiva que mudou o sentido da ordem.",
+        "type": "randomEvent",
         "eventCardId": "123-123-123.a-virgula-fugitiva"
       },
       {
-        "type": "interaction",
-        "text": "Entregue a segunda via corrigida aos Fiscais de Valoria.",
         "location": {
           "type": "zoneTitle",
           "title": "Valoria, a Capital Real"
-        }
+        },
+        "text": "Entregue a segunda via corrigida aos Fiscais de Valoria.",
+        "type": "interaction"
       }
     ],
     "rewards": [
@@ -745,509 +2727,51 @@
         "type": "drawRewards",
         "count": 1
       }
-    ],
-    "status": "draft"
+    ]
   },
   {
-    "id": "123-123-123.o-fecho-da-bigorna",
-    "title": "O Fecho da Bigorna",
-    "summary": "Os fundidores perderam algo valioso entre as lascas da bigorna monumental.",
+    "id": "123-123-123.testemunhos-ao-luar",
+    "title": "Testemunhos ao Luar",
+    "summary": "Os devotos do Santuário guardam testemunhos de quem viu o golem passar.",
     "stages": [
       {
+        "location": {
+          "type": "zoneType",
+          "zoneType": "religious"
+        },
+        "text": "Ouça o Confessionário das Máscaras Frias.",
         "type": "randomEvent",
-        "text": "Revire os Achados da Bigorna.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "urban"
-        },
-        "eventCardId": "123-123-123.achados-da-bigorna"
+        "eventCardId": "123-123-123.confessionario-das-mascaras-frias"
       },
       {
-        "type": "interaction",
-        "text": "Devolva o que encontrou à oficina da bigorna.",
         "location": {
-          "type": "zoneTitle",
-          "title": "Pedraforja, a Cidadela Anã"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "drawRewards",
-        "count": 2
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.carga-maxima",
-    "title": "Carga Máxima",
-    "summary": "Prove que a nova viga de Pedraforja aguenta o peso de um golem.",
-    "stages": [
-      {
+          "type": "zoneType",
+          "zoneType": "religious"
+        },
+        "text": "Respeite Um Minuto de Silêncio pelos que perderam a casa.",
         "type": "randomEvent",
-        "text": "Acompanhe o Ensaio de Carga.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "urban"
-        },
-        "eventCardId": "123-123-123.ensaio-de-carga"
+        "eventCardId": "123-123-123.um-minuto-de-silencio"
       },
       {
-        "type": "objectives",
-        "text": "Vença um combate na cidade para afastar os curiosos do andaime.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "urban"
-        },
-        "randomEventSuccesses": 0,
-        "combatVictories": 1
-      },
-      {
-        "type": "interaction",
-        "text": "Compare a viga com as peças da Forja Arcana dos Golems.",
         "location": {
           "type": "zoneTitle",
-          "title": "Forja Arcana dos Golems"
-        }
-      },
-      {
-        "type": "interaction",
-        "text": "Leve o laudo aos Fundidores de Pedraforja.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Pedraforja, a Cidadela Anã"
-        }
+          "title": "Santuário da Lua Silenciosa"
+        },
+        "text": "Guarde os testemunhos no altar do Santuário da Lua Silenciosa.",
+        "type": "interaction"
       }
     ],
     "rewards": [
       {
         "type": "grantReward",
-        "cardId": "123-123-123.lingote-de-ferro",
+        "cardId": "123-123-123.po-arcano",
         "copies": 2
       },
       {
         "type": "drawRewards",
         "count": 1
       }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.a-ponte-que-ainda-nao-existe",
-    "title": "A Ponte que Ainda Não Existe",
-    "summary": "A maré trouxe destroços de uma ponte que ninguém construiu. Os barqueiros querem saber de onde vieram.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Examine o Primeiro Destroço no cais.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "urban"
-        },
-        "eventCardId": "123-123-123.o-primeiro-destroco"
-      },
-      {
-        "type": "randomEvent",
-        "text": "Siga o Canal de Pé até onde a água não deveria estar.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "urban"
-        },
-        "eventCardId": "123-123-123.o-canal-de-pe"
-      },
-      {
-        "type": "objectives",
-        "text": "Resolva um evento na costa procurando o resto da ponte.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "coastal"
-        },
-        "randomEventSuccesses": 1,
-        "combatVictories": 0
-      },
-      {
-        "type": "interaction",
-        "text": "Pergunte aos pescadores pelo novo traçado do rio.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Aldeia dos Pescadores de Bruma"
-        }
-      },
-      {
-        "type": "interaction",
-        "text": "Mostre o traçado aos Barqueiros de Maré-Alta.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Porto de Maré-Alta"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.lona-encerada",
-        "copies": 2
-      },
-      {
-        "type": "drawRewards",
-        "count": 2
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.amarras-na-rua",
-    "title": "Amarras na Rua",
-    "summary": "Uma rua inteira do porto soltou as amarras. Traga-a de volta antes da maré.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Segure a Rua que Vai Zarpar.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "urban"
-        },
-        "eventCardId": "123-123-123.a-rua-vai-zarpar"
-      },
-      {
-        "type": "interaction",
-        "text": "Amarre a rua de volta ao Porto de Maré-Alta.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Porto de Maré-Alta"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.lona-encerada",
-        "copies": 1
-      },
-      {
-        "type": "drawRewards",
-        "count": 1
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.a-placa-ilegivel",
-    "title": "A Placa Ilegível",
-    "summary": "Os magos não conseguem ler a placa da obra. Alguém lacrou a resposta.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Abra o Lacre por Dentro.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "urban"
-        },
-        "eventCardId": "123-123-123.o-lacre-por-dentro"
-      },
-      {
-        "type": "randomEvent",
-        "text": "Descubra no Beco dos Sussurros Trocados quem trocou as letras.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "urban"
-        },
-        "eventCardId": "123-123-123.beco-dos-sussurros-trocados"
-      },
-      {
-        "type": "interaction",
-        "text": "Leve a leitura correta à Torre dos Magos.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Arcana, a Torre dos Magos"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "drawRewards",
-        "count": 2
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.leilao-as-avessas",
-    "title": "Leilão às Avessas",
-    "summary": "A caixa misteriosa do leilão é de um mago. Recupere-a antes que alguém a abra.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Dispute o Leilão da Caixa Misteriosa.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "urban"
-        },
-        "eventCardId": "123-123-123.leilao-da-caixa-misteriosa"
-      },
-      {
-        "type": "objectives",
-        "text": "Vença um combate na cidade contra quem quer a caixa.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "urban"
-        },
-        "randomEventSuccesses": 0,
-        "combatVictories": 1
-      },
-      {
-        "type": "interaction",
-        "text": "Devolva a caixa fechada à Torre dos Magos.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Arcana, a Torre dos Magos"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.abotoadura-de-safira",
-        "copies": 1
-      },
-      {
-        "type": "drawRewards",
-        "count": 1
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.o-queijo-do-concurso",
-    "title": "O Queijo do Concurso",
-    "summary": "O queijo campeão sumiu na véspera do concurso da vila.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Resolva o Concurso de Queijo Curado.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "inhabited"
-        },
-        "eventCardId": "123-123-123.concurso-de-queijo-curado"
-      },
-      {
-        "type": "interaction",
-        "text": "Apresente o resultado aos jurados da Vila do Carvalho Dourado.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Vila do Carvalho Dourado"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.couro-curtido",
-        "copies": 1
-      },
-      {
-        "type": "drawRewards",
-        "count": 1
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.a-arvore-que-entrou-na-fila",
-    "title": "A Árvore que Entrou na Fila",
-    "summary": "Uma árvore da vila pegou senha para ser demolida. Os guardiões querem saber por quê.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Converse com a Árvore na Fila.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "inhabited"
-        },
-        "eventCardId": "123-123-123.a-arvore-na-fila"
-      },
-      {
-        "type": "randomEvent",
-        "text": "Encontre O Avesso da Marca no tronco.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "inhabited"
-        },
-        "eventCardId": "123-123-123.o-avesso-da-marca"
-      },
-      {
-        "type": "interaction",
-        "text": "Avise os guardiões no carvalho central.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Vila do Carvalho Dourado"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.rolo-de-linho",
-        "copies": 2
-      },
-      {
-        "type": "drawRewards",
-        "count": 1
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.mapa-dos-desvios",
-    "title": "Mapa dos Desvios",
-    "summary": "Os batedores precisam mapear os desvios que o golem abriu durante a noite.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Siga A Volta do Atalho.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "inhabited"
-        },
-        "eventCardId": "123-123-123.a-volta-do-atalho"
-      },
-      {
-        "type": "randomEvent",
-        "text": "Fique De Olhos na Estaca de demarcação.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "inhabited"
-        },
-        "eventCardId": "123-123-123.de-olhos-na-estaca"
-      },
-      {
-        "type": "objectives",
-        "text": "Vença um combate perto das vilas para liberar a trilha.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "inhabited"
-        },
-        "randomEventSuccesses": 0,
-        "combatVictories": 1
-      },
-      {
-        "type": "interaction",
-        "text": "Entregue o mapa no Acampamento dos Batedores.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Acampamento dos Batedores"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.couro-fino",
-        "copies": 2
-      },
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.pele-de-lobo",
-        "copies": 1
-      },
-      {
-        "type": "drawRewards",
-        "count": 1
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.aviso-de-enchente",
-    "title": "Aviso de Enchente",
-    "summary": "O rio desviado vai subir. Avise a aldeia antes da névoa baixar.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Suba no Telhado de Pesca para ver o nível da água.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "inhabited"
-        },
-        "eventCardId": "123-123-123.telhado-de-pesca"
-      },
-      {
-        "type": "randomEvent",
-        "text": "Toque O Sino de Baixo.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "inhabited"
-        },
-        "eventCardId": "123-123-123.o-sino-de-baixo"
-      },
-      {
-        "type": "interaction",
-        "text": "Reúna os pescadores na Aldeia dos Pescadores de Bruma.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Aldeia dos Pescadores de Bruma"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.lona-encerada",
-        "copies": 1
-      },
-      {
-        "type": "drawRewards",
-        "count": 1
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.o-primeiro-erro",
-    "title": "O Primeiro Erro",
-    "summary": "A primeira torre que o golem derrubou guarda a prova de que a ordem foi mal escrita.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Suba A Escada de Cerco Interno da torre tombada.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "fortified"
-        },
-        "eventCardId": "123-123-123.a-escada-de-cerco-interno"
-      },
-      {
-        "type": "randomEvent",
-        "text": "Vasculhe o Arsenal da Muralha Esquecida atrás do registro da obra.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "fortified"
-        },
-        "eventCardId": "123-123-123.arsenal-da-muralha-esquecida"
-      },
-      {
-        "type": "interaction",
-        "text": "Mostre o primeiro erro aos soldados do Castelo das Torres Quebradas.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Castelo das Torres Quebradas"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.lingote-de-bronze",
-        "copies": 2
-      },
-      {
-        "type": "drawRewards",
-        "count": 1
-      }
-    ],
-    "status": "draft"
+    ]
   },
   {
     "id": "123-123-123.torre-de-revezamento",
@@ -1255,31 +2779,31 @@
     "summary": "Os soldados se revezam para segurar o que restou das torres. Falta gente para o último turno.",
     "stages": [
       {
-        "type": "randomEvent",
-        "text": "Assuma um posto no Revezamento de Muralha.",
         "location": {
           "type": "zoneType",
           "zoneType": "fortified"
         },
+        "text": "Assuma um posto no Revezamento de Muralha.",
+        "type": "randomEvent",
         "eventCardId": "123-123-123.revezamento-de-muralha"
       },
       {
-        "type": "objectives",
-        "text": "Vença dois combates nas muralhas durante o turno.",
         "location": {
           "type": "zoneType",
           "zoneType": "fortified"
         },
+        "text": "Vença dois combates nas muralhas durante o turno.",
+        "type": "objectives",
         "randomEventSuccesses": 0,
         "combatVictories": 2
       },
       {
-        "type": "interaction",
-        "text": "Passe o posto aos soldados do Castelo das Torres Quebradas.",
         "location": {
           "type": "zoneTitle",
           "title": "Castelo das Torres Quebradas"
-        }
+        },
+        "text": "Passe o posto aos soldados do Castelo das Torres Quebradas.",
+        "type": "interaction"
       }
     ],
     "rewards": [
@@ -1297,1080 +2821,7 @@
         "type": "drawRewards",
         "count": 1
       }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.aves-de-plantao",
-    "title": "Aves de Plantão",
-    "summary": "A catapulta de aves da Fortaleza dispara sozinha toda vez que alguém espirra.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Desarme a Catapulta de Aves Improvisada.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "fortified"
-        },
-        "eventCardId": "123-123-123.catapulta-de-aves-improvisada"
-      },
-      {
-        "type": "interaction",
-        "text": "Entregue as aves ao portão da Fortaleza da Muralha de Ferro.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Fortaleza da Muralha de Ferro"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.chapa-esmaltada",
-        "copies": 1
-      },
-      {
-        "type": "drawRewards",
-        "count": 1
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.a-ponte-levadica-cobra-pedagio",
-    "title": "A Ponte Levadiça Cobra Pedágio",
-    "summary": "A ponte da Fortaleza só baixa com gorjeta. Os fiscais querem saber quem embolsa.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Atravesse A Ponte de Gorjeta.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "fortified"
-        },
-        "eventCardId": "123-123-123.a-ponte-de-gorjeta"
-      },
-      {
-        "type": "randomEvent",
-        "text": "Siga a moeda pela Torre de Mão em Mão.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "fortified"
-        },
-        "eventCardId": "123-123-123.a-torre-de-mao-em-mao"
-      },
-      {
-        "type": "interaction",
-        "text": "Relate o esquema aos Fiscais de Valoria.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Valoria, a Capital Real"
-        }
-      },
-      {
-        "type": "interaction",
-        "text": "Feche o caixa da ponte na Fortaleza da Muralha de Ferro.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Fortaleza da Muralha de Ferro"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.lingote-de-ferro",
-        "copies": 2
-      },
-      {
-        "type": "drawRewards",
-        "count": 1
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.testemunhos-ao-luar",
-    "title": "Testemunhos ao Luar",
-    "summary": "Os devotos do Santuário guardam testemunhos de quem viu o golem passar.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Ouça o Confessionário das Máscaras Frias.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "religious"
-        },
-        "eventCardId": "123-123-123.confessionario-das-mascaras-frias"
-      },
-      {
-        "type": "randomEvent",
-        "text": "Respeite Um Minuto de Silêncio pelos que perderam a casa.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "religious"
-        },
-        "eventCardId": "123-123-123.um-minuto-de-silencio"
-      },
-      {
-        "type": "interaction",
-        "text": "Guarde os testemunhos no altar do Santuário da Lua Silenciosa.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Santuário da Lua Silenciosa"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.po-arcano",
-        "copies": 2
-      },
-      {
-        "type": "drawRewards",
-        "count": 1
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.o-campanario-sem-sino",
-    "title": "O Campanário sem Sino",
-    "summary": "Algo vive na sombra do campanário e espanta os devotos.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Investigue A Sombra do Campanário.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "religious"
-        },
-        "eventCardId": "123-123-123.a-sombra-do-campanario"
-      },
-      {
-        "type": "objectives",
-        "text": "Vença um combate em zona religiosa.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "religious"
-        },
-        "randomEventSuccesses": 0,
-        "combatVictories": 1
-      },
-      {
-        "type": "objectives",
-        "text": "Resolva um evento religioso para reconsagrar o lugar.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "religious"
-        },
-        "randomEventSuccesses": 1,
-        "combatVictories": 0
-      },
-      {
-        "type": "interaction",
-        "text": "Devolva a paz ao Santuário da Lua Silenciosa.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Santuário da Lua Silenciosa"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.rubi-solar",
-        "copies": 1
-      },
-      {
-        "type": "drawRewards",
-        "count": 2
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.o-coro-da-obra",
-    "title": "O Coro da Obra",
-    "summary": "Os operários ensaiam o hino do Templo com marretas. O sacerdote quer o silêncio de volta.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Reja O Coro de Marretas.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "religious"
-        },
-        "eventCardId": "123-123-123.o-coro-de-marretas"
-      },
-      {
-        "type": "interaction",
-        "text": "Apresente o coro afinado ao Templo do Sol Dourado.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Templo do Sol Dourado"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.lagrima-solar",
-        "copies": 1
-      },
-      {
-        "type": "drawRewards",
-        "count": 1
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.a-procissao-desviada",
-    "title": "A Procissão Desviada",
-    "summary": "O desvio da obra mandou a procissão do Sol para dentro do canteiro.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Guie A Procissão do Desvio de volta à rota.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "religious"
-        },
-        "eventCardId": "123-123-123.a-procissao-do-desvio"
-      },
-      {
-        "type": "randomEvent",
-        "text": "Reconheça o Relicário do Sol Poente perdido no caminho.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "religious"
-        },
-        "eventCardId": "123-123-123.relicario-do-sol-poente"
-      },
-      {
-        "type": "interaction",
-        "text": "Conduza os devotos ao disco do Templo do Sol Dourado.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Templo do Sol Dourado"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.barra-de-ouro-sacro",
-        "copies": 1
-      },
-      {
-        "type": "drawRewards",
-        "count": 1
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.atalho-entre-espinhos",
-    "title": "Atalho entre Espinhos",
-    "summary": "Os lobos conhecem um caminho pelos espinhos que a estrada nova pretende cortar.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Siga O Atalho da Alcateia.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "forest"
-        },
-        "eventCardId": "123-123-123.o-atalho-da-alcateia"
-      },
-      {
-        "type": "randomEvent",
-        "text": "Escute O Eco da Chamada dos lobos.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "forest"
-        },
-        "eventCardId": "123-123-123.o-eco-da-chamada"
-      },
-      {
-        "type": "interaction",
-        "text": "Marque o atalho na entrada da Floresta Negra de Espinhos.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Floresta Negra de Espinhos"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.presa-afiada",
-        "copies": 2
-      },
-      {
-        "type": "drawRewards",
-        "count": 1
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.armadilhas-da-obra",
-    "title": "Armadilhas da Obra",
-    "summary": "Os derrubadores deixaram armadilhas enferrujadas e algo faminto ronda a mata.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Desarme a Armadilha de Caça Enferrujada.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "forest"
-        },
-        "eventCardId": "123-123-123.armadilha-de-caca-enferrujada"
-      },
-      {
-        "type": "objectives",
-        "text": "Vença dois combates na floresta.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "forest"
-        },
-        "randomEventSuccesses": 0,
-        "combatVictories": 2
-      },
-      {
-        "type": "interaction",
-        "text": "Entregue as armadilhas aos guardiões na Floresta Negra de Espinhos.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Floresta Negra de Espinhos"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.madeira-nobre",
-        "copies": 1
-      },
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.tabua-de-carvalho",
-        "copies": 2
-      },
-      {
-        "type": "drawRewards",
-        "count": 1
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.o-espantalho-sindicalizado",
-    "title": "O Espantalho Sindicalizado",
-    "summary": "O espantalho arcano da fazenda entrou em greve e exige um chapéu novo.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Negocie com o Espantalho de Palha Arcana.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "rural"
-        },
-        "eventCardId": "123-123-123.espantalho-de-palha-arcana"
-      },
-      {
-        "type": "interaction",
-        "text": "Leve o acordo aos lavradores da Fazenda da Colina Verde.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Fazenda da Colina Verde"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.pena-chamuscada",
-        "copies": 2
-      },
-      {
-        "type": "drawRewards",
-        "count": 1
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.o-rebanho-desviado",
-    "title": "O Rebanho Desviado",
-    "summary": "A obra fechou o pasto e o rebanho foi parar onde não devia.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Reúna o Rebanho de Lã Grossa.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "rural"
-        },
-        "eventCardId": "123-123-123.rebanho-de-la-grossa"
-      },
-      {
-        "type": "randomEvent",
-        "text": "Prenda a Porteira de Contrapeso antes que ele fuja de novo.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "rural"
-        },
-        "eventCardId": "123-123-123.porteira-de-contrapeso"
-      },
-      {
-        "type": "objectives",
-        "text": "Vença um combate no campo para proteger os animais.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "rural"
-        },
-        "randomEventSuccesses": 0,
-        "combatVictories": 1
-      },
-      {
-        "type": "interaction",
-        "text": "Devolva o rebanho ao celeiro da Fazenda da Colina Verde.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Fazenda da Colina Verde"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.rolo-de-la-grossa",
-        "copies": 2
-      },
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.banha-curada",
-        "copies": 1
-      },
-      {
-        "type": "drawRewards",
-        "count": 1
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.farinha-para-a-caravana",
-    "title": "Farinha para a Caravana",
-    "summary": "A última caravana de Valoria precisa de farinha antes de partir.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Garanta a Farinha de Primeira Mão.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "rural"
-        },
-        "eventCardId": "123-123-123.farinha-de-primeira-mao"
-      },
-      {
-        "type": "randomEvent",
-        "text": "Leve os sacos pelo Atalho dos Fardos.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "rural"
-        },
-        "eventCardId": "123-123-123.o-atalho-dos-fardos"
-      },
-      {
-        "type": "interaction",
-        "text": "Carregue a carroça no moinho dos Campos Dourados de Trigo.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Campos Dourados de Trigo"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.algodao-macio",
-        "copies": 2
-      },
-      {
-        "type": "drawRewards",
-        "count": 1
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.a-mancha-negra",
-    "title": "A Mancha Negra",
-    "summary": "Algo vaza do canteiro e escurece as raízes do manguezal.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Siga A Mancha que Sobe o Rio.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "swamp"
-        },
-        "eventCardId": "123-123-123.a-mancha-sobe-o-rio"
-      },
-      {
-        "type": "randomEvent",
-        "text": "Carregue O Peso da Lanterna até a fonte.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "swamp"
-        },
-        "eventCardId": "123-123-123.o-peso-da-lanterna"
-      },
-      {
-        "type": "objectives",
-        "text": "Vença um combate no pântano contra o que guarda o vazamento.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "swamp"
-        },
-        "randomEventSuccesses": 0,
-        "combatVictories": 1
-      },
-      {
-        "type": "interaction",
-        "text": "Mostre às bruxas do Manguezal da Maré Negra de onde vem a mancha.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Manguezal da Maré Negra"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.seiva-toxica",
-        "copies": 2
-      },
-      {
-        "type": "drawRewards",
-        "count": 2
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.fogo-que-anda-de-re",
-    "title": "Fogo que Anda de Ré",
-    "summary": "Luzes de marcha à ré atraem viajantes para dentro do mangue.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Apague as Luzes de Marcha à Ré.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "swamp"
-        },
-        "eventCardId": "123-123-123.luzes-de-marcha-a-re"
-      },
-      {
-        "type": "interaction",
-        "text": "Avise as bruxas no Manguezal da Maré Negra.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Manguezal da Maré Negra"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.tira-de-borracha",
-        "copies": 2
-      },
-      {
-        "type": "drawRewards",
-        "count": 1
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.abrigo-sob-as-raizes",
-    "title": "Abrigo sob as Raízes",
-    "summary": "Os refugiados da obra precisam de um abrigo seco entre as raízes.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Encontre O Avesso do Abrigo.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "swamp"
-        },
-        "eventCardId": "123-123-123.o-avesso-do-abrigo"
-      },
-      {
-        "type": "interaction",
-        "text": "Guie os refugiados ao Brejo das Raízes Retorcidas.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Brejo das Raízes Retorcidas"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.musgo-brilhante",
-        "copies": 2
-      },
-      {
-        "type": "drawRewards",
-        "count": 1
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.o-ultimo-pescador-da-enseada",
-    "title": "O Último Pescador da Enseada",
-    "summary": "O último pescador da enseada não volta desde a maré súbita. Encontre-o e traga o almoço da vila.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Colha o Banco de Camarões na Maré Baixa.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "coastal"
-        },
-        "eventCardId": "123-123-123.banco-de-camaroes-na-mare-baixa"
-      },
-      {
-        "type": "randomEvent",
-        "text": "Sobreviva à Maré Súbita nas Falésias do Vento Salgado.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Falésias do Vento Salgado"
-        },
-        "eventCardId": "123-123-123.mare-subita-nas-falesias"
-      },
-      {
-        "type": "objectives",
-        "text": "Vença um combate na costa para trazer o pescador de volta.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "coastal"
-        },
-        "randomEventSuccesses": 0,
-        "combatVictories": 1
-      },
-      {
-        "type": "interaction",
-        "text": "Devolva o pescador à Enseada dos Naufrágios.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Enseada dos Naufrágios"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.camarao-fresco",
-        "copies": 2
-      },
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.pedra-de-sal",
-        "copies": 2
-      },
-      {
-        "type": "drawRewards",
-        "count": 2
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.lona-de-naufragio",
-    "title": "Lona de Naufrágio",
-    "summary": "Os barqueiros precisam de lona para cobrir as barcaças antes da chuva.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Recupere a lona no Naufrágio da Lona Salgada.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "coastal"
-        },
-        "eventCardId": "123-123-123.naufragio-da-lona-salgada"
-      },
-      {
-        "type": "randomEvent",
-        "text": "Desate O Nó do Afogado que prende a carga.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "coastal"
-        },
-        "eventCardId": "123-123-123.o-no-do-afogado"
-      },
-      {
-        "type": "interaction",
-        "text": "Estenda a lona nos cascos da Enseada dos Naufrágios.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Enseada dos Naufrágios"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.tecido-impermeavel",
-        "copies": 2
-      },
-      {
-        "type": "drawRewards",
-        "count": 1
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.a-ponte-pela-metade",
-    "title": "A Ponte pela Metade",
-    "summary": "A ponte de Vau-Fundo foi construída só até o meio. A outra metade apareceu no mar.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Examine A Bainha da Ponte.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "fluvial"
-        },
-        "eventCardId": "123-123-123.a-bainha-da-ponte"
-      },
-      {
-        "type": "randomEvent",
-        "text": "Arranque A Última Estaca do traçado errado.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "fluvial"
-        },
-        "eventCardId": "123-123-123.a-ultima-estaca"
-      },
-      {
-        "type": "randomEvent",
-        "text": "Compare com A Quilha da Ponte que chegou à costa.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Falésias do Vento Salgado"
-        },
-        "eventCardId": "123-123-123.a-quilha-da-ponte"
-      },
-      {
-        "type": "interaction",
-        "text": "Leve o relatório aos Barqueiros de Maré-Alta.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Porto de Maré-Alta"
-        }
-      },
-      {
-        "type": "interaction",
-        "text": "Marque a correção no Rio Prateado de Vau-Fundo.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Rio Prateado de Vau-Fundo"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.fio-de-prata",
-        "copies": 2
-      },
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.aro-enferrujado",
-        "copies": 1
-      },
-      {
-        "type": "drawRewards",
-        "count": 2
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.balsa-de-emergencia",
-    "title": "Balsa de Emergência",
-    "summary": "Sem ponte, só uma balsa podre cruza o rio, e algo morde o casco.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Embarque na Balsa de Tábuas Podres.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "fluvial"
-        },
-        "eventCardId": "123-123-123.balsa-de-tabuas-podres"
-      },
-      {
-        "type": "objectives",
-        "text": "Vença um combate no rio durante a travessia.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "fluvial"
-        },
-        "randomEventSuccesses": 0,
-        "combatVictories": 1
-      },
-      {
-        "type": "interaction",
-        "text": "Atraque no Rio Prateado de Vau-Fundo.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Rio Prateado de Vau-Fundo"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.fio-de-prata",
-        "copies": 1
-      },
-      {
-        "type": "drawRewards",
-        "count": 1
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.o-reflexo-da-capital",
-    "title": "O Reflexo da Capital",
-    "summary": "O lago mostra Valoria demolida. Os oráculos querem saber se é aviso ou ameaça.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Encare o Espelho d'Água Hipnótico.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "lacustrine"
-        },
-        "eventCardId": "123-123-123.espelho-dagua-hipnotico"
-      },
-      {
-        "type": "interaction",
-        "text": "Conte aos oráculos o que viu no Lago do Espelho Sombrio.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Lago do Espelho Sombrio"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.ectoplasma",
-        "copies": 2
-      },
-      {
-        "type": "drawRewards",
-        "count": 1
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.flamingo-a-deriva",
-    "title": "Flamingo à Deriva",
-    "summary": "A boia de flamingo da Lagoa fugiu de novo e leva um sapo como passageiro.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Alcance a Boia de Flamingo à Deriva.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "lacustrine"
-        },
-        "eventCardId": "123-123-123.boia-de-flamingo-a-deriva"
-      },
-      {
-        "type": "interaction",
-        "text": "Amarre a boia nas folhas da Lagoa das Vitórias-Régias.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Lagoa das Vitórias-Régias"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.argola-de-plastico",
-        "copies": 2
-      },
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.coaxador-de-aluguel",
-        "copies": 1
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.o-sinal-das-pedras",
-    "title": "O Sinal das Pedras",
-    "summary": "Os monólitos cantam um aviso, mas falta uma nota para entender o recado.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Encontre A Nota que Falta.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "mountainous"
-        },
-        "eventCardId": "123-123-123.a-nota-que-falta"
-      },
-      {
-        "type": "randomEvent",
-        "text": "Escute A Quarta Nota no vento.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "mountainous"
-        },
-        "eventCardId": "123-123-123.a-quarta-nota"
-      },
-      {
-        "type": "interaction",
-        "text": "Toque o sinal completo para os pastores da Encosta das Pedras Cantantes.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Encosta das Pedras Cantantes"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.minerio-de-ferro",
-        "copies": 2
-      },
-      {
-        "type": "drawRewards",
-        "count": 1
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.berrante-perdido",
-    "title": "Berrante Perdido",
-    "summary": "O pastor perdeu o berrante, e o rebanho agora só obedece ao eco.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Sopre O Berrante de Bolso.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "mountainous"
-        },
-        "eventCardId": "123-123-123.o-berrante-de-bolso"
-      },
-      {
-        "type": "interaction",
-        "text": "Reúna o rebanho na Encosta das Pedras Cantantes.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Encosta das Pedras Cantantes"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.carvao-mineral",
-        "copies": 2
-      },
-      {
-        "type": "drawRewards",
-        "count": 1
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.a-forja-no-gelo",
-    "title": "A Forja no Gelo",
-    "summary": "Do alto do Pico dá para ver onde fica a forja que fabricou o golem.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Atravesse A Costura da Neblina.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "mountainous"
-        },
-        "eventCardId": "123-123-123.a-costura-da-neblina"
-      },
-      {
-        "type": "randomEvent",
-        "text": "Mire pelo Olho do Arco de gelo.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "mountainous"
-        },
-        "eventCardId": "123-123-123.o-olho-do-arco"
-      },
-      {
-        "type": "objectives",
-        "text": "Vença um combate na montanha contra quem guarda o cume.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "mountainous"
-        },
-        "randomEventSuccesses": 0,
-        "combatVictories": 1
-      },
-      {
-        "type": "interaction",
-        "text": "Marque a direção da forja no Pico da Coroa Gelada.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Pico da Coroa Gelada"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.seda-polar",
-        "copies": 1
-      },
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.nucleo-criogenico",
-        "copies": 1
-      },
-      {
-        "type": "drawRewards",
-        "count": 1
-      },
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.grifo-de-vigia",
-        "copies": 1
-      }
-    ],
-    "status": "draft"
+    ]
   },
   {
     "id": "123-123-123.uma-carroca-por-vez",
@@ -2378,31 +2829,31 @@
     "summary": "A obra estreitou a passagem e as caravanas brigam pela vez.",
     "stages": [
       {
-        "type": "randomEvent",
-        "text": "Organize Uma Carroça de Cada Vez.",
         "location": {
           "type": "zoneType",
           "zoneType": "mountainous"
         },
+        "text": "Organize Uma Carroça de Cada Vez.",
+        "type": "randomEvent",
         "eventCardId": "123-123-123.uma-carroca-de-cada-vez"
       },
       {
-        "type": "objectives",
-        "text": "Vença um combate na montanha para limpar a trilha.",
         "location": {
           "type": "zoneType",
           "zoneType": "mountainous"
         },
+        "text": "Vença um combate na montanha para limpar a trilha.",
+        "type": "objectives",
         "randomEventSuccesses": 0,
         "combatVictories": 1
       },
       {
-        "type": "interaction",
-        "text": "Proteja a Passagem de Pedra Alta para a última caravana.",
         "location": {
           "type": "zoneTitle",
           "title": "Passagem de Pedra Alta"
-        }
+        },
+        "text": "Proteja a Passagem de Pedra Alta para a última caravana.",
+        "type": "interaction"
       }
     ],
     "rewards": [
@@ -2415,517 +2866,6 @@
         "type": "drawRewards",
         "count": 1
       }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.inscricoes-no-geodo",
-    "title": "Inscrições no Geodo",
-    "summary": "Os mineiros acham que as inscrições no cristal contam como o golem foi montado.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Espie pelas Janelas da Mina.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "underground"
-        },
-        "eventCardId": "123-123-123.as-janelas-da-mina"
-      },
-      {
-        "type": "randomEvent",
-        "text": "Ilumine o caminho com O Último Contrapeso.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "underground"
-        },
-        "eventCardId": "123-123-123.o-ultimo-contrapeso"
-      },
-      {
-        "type": "interaction",
-        "text": "Ilumine as inscrições nas Cavernas de Cristal Azul.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Cavernas de Cristal Azul"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.lingote-de-prata",
-        "copies": 2
-      },
-      {
-        "type": "drawRewards",
-        "count": 1
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.a-ordem-no-eco",
-    "title": "A Ordem no Eco",
-    "summary": "No fundo do abismo, o eco ainda repete a ordem original do golem. Algo não quer que ela seja ouvida.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Siga O Eco de Ontem.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "underground"
-        },
-        "eventCardId": "123-123-123.o-eco-de-ontem"
-      },
-      {
-        "type": "objectives",
-        "text": "Vença dois combates no subsolo.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "underground"
-        },
-        "randomEventSuccesses": 0,
-        "combatVictories": 2
-      },
-      {
-        "type": "interaction",
-        "text": "Ouça a ordem completa no Abismo dos Ecos Esquecidos.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Abismo dos Ecos Esquecidos"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.osso-antigo",
-        "copies": 2
-      },
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.essencia-sombria",
-        "copies": 1
-      },
-      {
-        "type": "drawRewards",
-        "count": 1
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.o-plano-do-aqueduto",
-    "title": "O Plano do Aqueduto",
-    "summary": "Sob as dunas há um aqueduto antigo, construído sem derrubar nada. Os escavadores querem o projeto original.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Desenterre a Ampulheta Enterrada na Duna.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "desert"
-        },
-        "eventCardId": "123-123-123.ampulheta-enterrada-na-duna"
-      },
-      {
-        "type": "randomEvent",
-        "text": "Siga as Pegadas de Amanhã até o aqueduto.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "desert"
-        },
-        "eventCardId": "123-123-123.pegadas-de-amanha"
-      },
-      {
-        "type": "randomEvent",
-        "text": "Desça ao Porão do Viaduto soterrado.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "desert"
-        },
-        "eventCardId": "123-123-123.o-porao-do-viaduto"
-      },
-      {
-        "type": "objectives",
-        "text": "Vença um combate no deserto contra quem guarda as ruínas.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "desert"
-        },
-        "randomEventSuccesses": 0,
-        "combatVictories": 1
-      },
-      {
-        "type": "interaction",
-        "text": "Entregue o plano aos escavadores do Deserto das Ruínas Soterradas.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Deserto das Ruínas Soterradas"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.pergaminho-antigo",
-        "copies": 2
-      },
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.vidro-reforcado",
-        "copies": 1
-      },
-      {
-        "type": "drawRewards",
-        "count": 2
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.balde-na-fila",
-    "title": "Balde na Fila",
-    "summary": "Só há um balde para todas as escavações, e ele tem senha.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Espere A Vez do Balde.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "desert"
-        },
-        "eventCardId": "123-123-123.a-vez-do-balde"
-      },
-      {
-        "type": "interaction",
-        "text": "Devolva o balde aos escavadores do Deserto das Ruínas Soterradas.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Deserto das Ruínas Soterradas"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.madeira-petrificada",
-        "copies": 1
-      },
-      {
-        "type": "drawRewards",
-        "count": 1
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.a-embalagem-de-volta",
-    "title": "A Embalagem de Volta",
-    "summary": "A Forja exige as caixas do golem de volta antes de aceitar qualquer reclamação.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Cumpra o aviso Favor Devolver a Embalagem.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "industrial"
-        },
-        "eventCardId": "123-123-123.favor-devolver-a-embalagem"
-      },
-      {
-        "type": "randomEvent",
-        "text": "Acerte a Batida Fora do Ponto da linha de montagem.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "industrial"
-        },
-        "eventCardId": "123-123-123.batida-fora-do-ponto"
-      },
-      {
-        "type": "objectives",
-        "text": "Vença um combate na indústria contra as máquinas soltas.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "industrial"
-        },
-        "randomEventSuccesses": 0,
-        "combatVictories": 1
-      },
-      {
-        "type": "interaction",
-        "text": "Protocole a reclamação na Forja Arcana dos Golems.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Forja Arcana dos Golems"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.pistao-de-ferro",
-        "copies": 1
-      },
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.tubo-de-latao",
-        "copies": 2
-      },
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.locomula-do-terceiro-turno",
-        "copies": 1
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.ferramentas-de-obsidiana",
-    "title": "Ferramentas de Obsidiana",
-    "summary": "Os fundidores precisam de obsidiana para forjar ferramentas que o golem não consiga entortar.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Colha da Fissura de Obsidiana Viva.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "volcanic"
-        },
-        "eventCardId": "123-123-123.fissura-de-obsidiana-viva"
-      },
-      {
-        "type": "interaction",
-        "text": "Leve a obsidiana aos fundidores do Campo de Lava de Obsidiana.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Campo de Lava de Obsidiana"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.bloco-de-basalto",
-        "copies": 2
-      },
-      {
-        "type": "drawRewards",
-        "count": 1
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.a-rota-das-bandeiras",
-    "title": "A Rota das Bandeiras",
-    "summary": "Os caravaneiros perderam a rota quando a obra arrancou as bandeiras da planície.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Acompanhe O Porta-Estandarte.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "grassland"
-        },
-        "eventCardId": "123-123-123.o-porta-estandarte"
-      },
-      {
-        "type": "randomEvent",
-        "text": "Alugue a Biruta de Aluguel para ler o vento.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "grassland"
-        },
-        "eventCardId": "123-123-123.biruta-de-aluguel"
-      },
-      {
-        "type": "randomEvent",
-        "text": "Marque Uma Luz de Cada Vez na Pradaria das Flores Estelares.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "grassland"
-        },
-        "eventCardId": "123-123-123.uma-luz-de-cada-vez"
-      },
-      {
-        "type": "objectives",
-        "text": "Vença um combate na campina para abrir a passagem.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "grassland"
-        },
-        "randomEventSuccesses": 0,
-        "combatVictories": 1
-      },
-      {
-        "type": "interaction",
-        "text": "Finque as bandeiras na Planície dos Ventos Livres.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Planície dos Ventos Livres"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.tecido-astral",
-        "copies": 1
-      },
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.fio-de-seda",
-        "copies": 2
-      },
-      {
-        "type": "drawRewards",
-        "count": 2
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.ameias-de-emergencia",
-    "title": "Ameias de Emergência",
-    "summary": "O que restou das ameias está preso por um fio, e o inimigo sabe.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Segure as Ameias por um Fio.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "fortified"
-        },
-        "eventCardId": "123-123-123.ameias-por-um-fio"
-      },
-      {
-        "type": "objectives",
-        "text": "Vença um combate nas muralhas antes que elas caiam.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "fortified"
-        },
-        "randomEventSuccesses": 0,
-        "combatVictories": 1
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.prego-de-ferro",
-        "copies": 2
-      },
-      {
-        "type": "drawRewards",
-        "count": 1
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.o-dia-em-que-o-sol-chorou",
-    "title": "O Dia em que o Sol Chorou",
-    "summary": "Os devotos guardam os sinais do dia em que a obra chegou ao Templo. Alguém quer apagá-los.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Testemunhe O Sol Chora ao Meio-Dia.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "religious"
-        },
-        "eventCardId": "123-123-123.o-sol-chora-ao-meio-dia"
-      },
-      {
-        "type": "randomEvent",
-        "text": "Leia o Sinal Vermelho no Céu.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "religious"
-        },
-        "eventCardId": "123-123-123.sinal-vermelho-no-ceu"
-      },
-      {
-        "type": "randomEvent",
-        "text": "Suporte O Peso da Devoção.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "religious"
-        },
-        "eventCardId": "123-123-123.o-peso-da-devocao"
-      },
-      {
-        "type": "objectives",
-        "text": "Vença dois combates em zona religiosa.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "religious"
-        },
-        "randomEventSuccesses": 0,
-        "combatVictories": 2
-      },
-      {
-        "type": "interaction",
-        "text": "Registre os sinais no altar do Santuário da Lua Silenciosa.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Santuário da Lua Silenciosa"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.lagrima-solar",
-        "copies": 1
-      },
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.po-arcano",
-        "copies": 2
-      },
-      {
-        "type": "drawRewards",
-        "count": 2
-      }
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "123-123-123.o-farol-do-turno",
-    "title": "O Farol do Turno",
-    "summary": "O vigia do farol torto sumiu, e uma gaivota assumiu o turno.",
-    "stages": [
-      {
-        "type": "randomEvent",
-        "text": "Cubra O Turno da Gaivota.",
-        "location": {
-          "type": "zoneType",
-          "zoneType": "coastal"
-        },
-        "eventCardId": "123-123-123.o-turno-da-gaivota"
-      },
-      {
-        "type": "interaction",
-        "text": "Devolva o farol aos vigias das Falésias do Vento Salgado.",
-        "location": {
-          "type": "zoneTitle",
-          "title": "Falésias do Vento Salgado"
-        }
-      }
-    ],
-    "rewards": [
-      {
-        "type": "grantReward",
-        "cardId": "123-123-123.pedra-de-sal",
-        "copies": 2
-      },
-      {
-        "type": "drawRewards",
-        "count": 1
-      }
-    ],
-    "status": "draft"
+    ]
   }
 ]

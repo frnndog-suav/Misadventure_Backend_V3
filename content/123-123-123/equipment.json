@@ -19,6 +19,7 @@
     ],
     "peakRequirement": 10,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["golpe-rapido"],
     "effects": [
@@ -63,8 +64,7 @@
       ]
     },
     "priceMultiplier": 0.9,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.agulha-da-arvore-mae",
@@ -82,6 +82,7 @@
     ],
     "peakRequirement": 45,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["enxerto-vital"],
     "effects": [
@@ -128,8 +129,7 @@
       ]
     },
     "priceMultiplier": 1.3,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.alabarda-da-guarda-real",
@@ -155,6 +155,7 @@
     ],
     "peakRequirement": 52,
     "classRestriction": ["warrior"],
+    "specializationRestriction": [],
     "blocksShield": true,
     "abilityIds": ["varredura-de-haste"],
     "effects": [
@@ -225,8 +226,7 @@
       ]
     },
     "priceMultiplier": 1.35,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.alaude-de-cordas-prateadas",
@@ -248,6 +248,7 @@
     ],
     "peakRequirement": 20,
     "classRestriction": ["bard"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["acorde-ressonante"],
     "effects": [
@@ -312,8 +313,7 @@
       ]
     },
     "priceMultiplier": 1.1,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.ampulheta-do-tempo-partido",
@@ -339,6 +339,7 @@
     ],
     "peakRequirement": 82,
     "classRestriction": ["mage", "artificer", "sorcerer"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["distorcao-temporal"],
     "effects": [
@@ -369,8 +370,7 @@
       ]
     },
     "priceMultiplier": 1.5,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.amuleto-do-coracao-congelado",
@@ -392,6 +392,7 @@
     ],
     "peakRequirement": 30,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["aura-glacial"],
     "effects": [],
@@ -405,8 +406,7 @@
       ]
     },
     "priceMultiplier": 1.25,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.anel-de-cobre-da-sorte",
@@ -428,6 +428,7 @@
     ],
     "peakRequirement": 10,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": [],
     "effects": [
@@ -450,8 +451,7 @@
     "refinement": null,
     "enchantment": null,
     "priceMultiplier": 0.95,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.aquario-portatil-de-polvo-conselheiro",
@@ -477,6 +477,7 @@
     ],
     "peakRequirement": 78,
     "classRestriction": ["mage", "alchemist", "artificer"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["tentaculo-tatico"],
     "effects": [
@@ -539,8 +540,7 @@
       ]
     },
     "priceMultiplier": 1.5,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.arco-longo-de-teixo",
@@ -562,6 +562,7 @@
     ],
     "peakRequirement": 18,
     "classRestriction": ["warrior", "rogue", "ranger"],
+    "specializationRestriction": [],
     "blocksShield": true,
     "abilityIds": ["disparo-perfurante"],
     "effects": [
@@ -610,8 +611,7 @@
       ]
     },
     "priceMultiplier": 1.05,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.armadura-de-placas-do-inquisidor",
@@ -633,6 +633,7 @@
     ],
     "peakRequirement": 35,
     "classRestriction": ["warrior", "cleric"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["julgamento-ferreo"],
     "effects": [
@@ -675,8 +676,7 @@
       ]
     },
     "priceMultiplier": 1.3,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.armadura-de-queijo-suico-petrificado",
@@ -698,6 +698,7 @@
     ],
     "peakRequirement": 52,
     "classRestriction": ["warrior", "cleric", "monk"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["buraco-conveniente"],
     "effects": [
@@ -744,8 +745,7 @@
       ]
     },
     "priceMultiplier": 1.35,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.asas-tecidas-da-fenix",
@@ -771,6 +771,7 @@
     ],
     "peakRequirement": 80,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["renascimento-cinzento"],
     "effects": [
@@ -817,8 +818,7 @@
       ]
     },
     "priceMultiplier": 1.5,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.astrolabio-da-duna-fixa",
@@ -836,6 +836,7 @@
     ],
     "peakRequirement": 30,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["norte-imovel"],
     "effects": [
@@ -888,8 +889,7 @@
       ]
     },
     "priceMultiplier": 1.15,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.bacinete-de-aco-temperado",
@@ -911,6 +911,7 @@
     ],
     "peakRequirement": 20,
     "classRestriction": ["warrior", "ranger"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": [],
     "effects": [],
@@ -932,8 +933,7 @@
       ]
     },
     "priceMultiplier": 1.05,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.badalo-do-meio-dia",
@@ -955,6 +955,7 @@
     ],
     "peakRequirement": 50,
     "classRestriction": ["cleric", "bard"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["doze-badaladas"],
     "effects": [],
@@ -984,8 +985,7 @@
       ]
     },
     "priceMultiplier": 1.35,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.balde-de-madeira-furado-do-oraculo",
@@ -1007,6 +1007,7 @@
     ],
     "peakRequirement": 10,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": [],
     "effects": [
@@ -1061,8 +1062,7 @@
     },
     "enchantment": null,
     "priceMultiplier": 0.8,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.baluarte-draconico-de-basalto",
@@ -1084,6 +1084,7 @@
     ],
     "peakRequirement": 72,
     "classRestriction": ["warrior"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["muralha-de-magma"],
     "effects": [
@@ -1134,8 +1135,7 @@
       ]
     },
     "priceMultiplier": 1.5,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.besta-lancadora-de-galinhas-explosivas",
@@ -1157,6 +1157,7 @@
     ],
     "peakRequirement": 35,
     "classRestriction": ["ranger", "alchemist", "artificer"],
+    "specializationRestriction": [],
     "blocksShield": true,
     "abilityIds": ["cacarejo-incendiario"],
     "effects": [
@@ -1207,8 +1208,7 @@
       ]
     },
     "priceMultiplier": 1.3,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.boia-de-flamingo-inflavel-blindada",
@@ -1230,6 +1230,7 @@
     ],
     "peakRequirement": 20,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": [],
     "effects": [
@@ -1278,8 +1279,7 @@
       ]
     },
     "priceMultiplier": 1.05,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.bolha-de-plastico-infinita-antiestresse",
@@ -1301,6 +1301,7 @@
     ],
     "peakRequirement": 30,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["estouro-terapeutico"],
     "effects": [],
@@ -1314,8 +1315,7 @@
       ]
     },
     "priceMultiplier": 1.25,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.botas-de-caminhante-enlameadas",
@@ -1337,6 +1337,7 @@
     ],
     "peakRequirement": 10,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": [],
     "effects": [],
@@ -1351,8 +1352,7 @@
     },
     "enchantment": null,
     "priceMultiplier": 0.9,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.botas-ferradas-de-alpinista",
@@ -1374,6 +1374,7 @@
     ],
     "peakRequirement": 18,
     "classRestriction": ["warrior", "ranger"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": [],
     "effects": [
@@ -1426,8 +1427,7 @@
       ]
     },
     "priceMultiplier": 1.05,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.botins-da-mare-vazada",
@@ -1445,6 +1445,7 @@
     ],
     "peakRequirement": 15,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["rastro-de-espuma"],
     "effects": [
@@ -1497,8 +1498,7 @@
       ]
     },
     "priceMultiplier": 1,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.bracelete-de-prata-do-juramento",
@@ -1520,6 +1520,7 @@
     ],
     "peakRequirement": 20,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": [],
     "effects": [
@@ -1570,8 +1571,7 @@
       ]
     },
     "priceMultiplier": 1.1,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.brigantina-de-couro-fervido",
@@ -1593,6 +1593,7 @@
     ],
     "peakRequirement": 12,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": [],
     "effects": [],
@@ -1611,8 +1612,7 @@
     },
     "enchantment": null,
     "priceMultiplier": 0.95,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.broche-de-luz-perdida",
@@ -1634,6 +1634,7 @@
     ],
     "peakRequirement": 32,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": [],
     "effects": [],
@@ -1659,8 +1660,7 @@
       ]
     },
     "priceMultiplier": 1.2,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.broquel-de-carvalho-reforcado",
@@ -1682,6 +1682,7 @@
     ],
     "peakRequirement": 10,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["aparar-golpe"],
     "effects": [],
@@ -1707,8 +1708,7 @@
       ]
     },
     "priceMultiplier": 0.9,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.broquel-do-sol-cativo",
@@ -1726,6 +1726,7 @@
     ],
     "peakRequirement": 45,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["reserva-do-poente"],
     "effects": [
@@ -1771,8 +1772,7 @@
       ]
     },
     "priceMultiplier": 1.3,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.caixa-de-papelao-tatica-militar",
@@ -1794,6 +1794,7 @@
     ],
     "peakRequirement": 30,
     "classRestriction": ["rogue", "ranger"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["camuflagem-de-deposito"],
     "effects": [
@@ -1835,8 +1836,7 @@
       ]
     },
     "priceMultiplier": 1.15,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.cajado-retorcido-de-raiz-morta",
@@ -1858,6 +1858,7 @@
     ],
     "peakRequirement": 28,
     "classRestriction": ["mage", "druid", "warlock"],
+    "specializationRestriction": [],
     "blocksShield": true,
     "abilityIds": ["espinhos-venenosos"],
     "effects": [
@@ -1938,8 +1939,7 @@
       ]
     },
     "priceMultiplier": 1.2,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.calcas-de-cacador-reforcadas",
@@ -1961,6 +1961,7 @@
     ],
     "peakRequirement": 10,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": [],
     "effects": [],
@@ -1975,8 +1976,7 @@
     },
     "enchantment": null,
     "priceMultiplier": 0.9,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.calcas-de-lastro-variavel",
@@ -1994,6 +1994,7 @@
     ],
     "peakRequirement": 15,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["contrapeso"],
     "effects": [
@@ -2044,8 +2045,7 @@
       ]
     },
     "priceMultiplier": 1,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.calcoes-de-batedor-do-deserto",
@@ -2067,6 +2067,7 @@
     ],
     "peakRequirement": 10,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": [],
     "effects": [
@@ -2108,8 +2109,7 @@
     },
     "enchantment": null,
     "priceMultiplier": 0.9,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.calcoes-do-pulo-parcelado",
@@ -2127,6 +2127,7 @@
     ],
     "peakRequirement": 15,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["prestacao-vencida"],
     "effects": [
@@ -2179,8 +2180,7 @@
       ]
     },
     "priceMultiplier": 1,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.canhao-portatil-de-confete-arcano",
@@ -2202,6 +2202,7 @@
     ],
     "peakRequirement": 52,
     "classRestriction": ["bard", "alchemist", "artificer"],
+    "specializationRestriction": [],
     "blocksShield": true,
     "abilityIds": ["festa-surpresa"],
     "effects": [],
@@ -2231,8 +2232,7 @@
       ]
     },
     "priceMultiplier": 1.4,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.capa-de-fila-preferencial",
@@ -2250,6 +2250,7 @@
     ],
     "peakRequirement": 15,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["contrapeso"],
     "effects": [
@@ -2300,8 +2301,7 @@
       ]
     },
     "priceMultiplier": 1,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.capa-de-pele-de-lobo",
@@ -2323,6 +2323,7 @@
     ],
     "peakRequirement": 16,
     "classRestriction": ["warrior", "ranger", "druid"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": [],
     "effects": [
@@ -2360,8 +2361,7 @@
       ]
     },
     "priceMultiplier": 1,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.capa-invisivel-so-o-fecho-aparece",
@@ -2387,6 +2387,7 @@
     ],
     "peakRequirement": 80,
     "classRestriction": ["mage", "rogue", "bard"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["onde-foi-parar"],
     "effects": [
@@ -2428,8 +2429,7 @@
       ]
     },
     "priceMultiplier": 1.5,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.capuz-de-couro-gasto",
@@ -2451,6 +2451,7 @@
     ],
     "peakRequirement": 10,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": [],
     "effects": [],
@@ -2465,8 +2466,7 @@
     },
     "enchantment": null,
     "priceMultiplier": 0.9,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.capuz-do-ultimo-eco",
@@ -2484,6 +2484,7 @@
     ],
     "peakRequirement": 30,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["voz-devolvida"],
     "effects": [
@@ -2534,8 +2535,7 @@
       ]
     },
     "priceMultiplier": 1.15,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.carimbo-de-indeferir-milagres",
@@ -2553,6 +2553,7 @@
     ],
     "peakRequirement": 30,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["fora-do-molde"],
     "effects": [
@@ -2605,8 +2606,7 @@
       ]
     },
     "priceMultiplier": 1.15,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.cetro-primordial-da-arvore-mundo",
@@ -2632,6 +2632,7 @@
     ],
     "peakRequirement": 75,
     "classRestriction": ["mage", "cleric", "druid"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["florescer-ancestral"],
     "effects": [
@@ -2694,8 +2695,7 @@
       ]
     },
     "priceMultiplier": 1.5,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.chapeu-de-ovo-em-plantao",
@@ -2713,6 +2713,7 @@
     ],
     "peakRequirement": 15,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["nascer-adiantado"],
     "effects": [
@@ -2765,8 +2766,7 @@
       ]
     },
     "priceMultiplier": 1,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.chinelos-de-dedo-com-meia-branca",
@@ -2788,6 +2788,7 @@
     ],
     "peakRequirement": 10,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": [],
     "effects": [
@@ -2823,8 +2824,7 @@
     },
     "enchantment": null,
     "priceMultiplier": 0.85,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.cimitarra-das-dunas-cortantes",
@@ -2846,6 +2846,7 @@
     ],
     "peakRequirement": 22,
     "classRestriction": ["warrior", "rogue", "ranger"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["corte-crescente"],
     "effects": [],
@@ -2867,8 +2868,7 @@
       ]
     },
     "priceMultiplier": 1.1,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.colete-de-queijo-de-emergencia",
@@ -2886,6 +2886,7 @@
     ],
     "peakRequirement": 15,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["racao-de-reserva"],
     "effects": [
@@ -2936,8 +2937,7 @@
       ]
     },
     "priceMultiplier": 1,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.colher-de-provar-caldeira",
@@ -2955,6 +2955,7 @@
     ],
     "peakRequirement": 30,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": true,
     "abilityIds": ["ruptura-harmonica"],
     "effects": [
@@ -2996,8 +2997,7 @@
       ]
     },
     "priceMultiplier": 1.15,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.cone-de-sinalizacao-do-paladino",
@@ -3019,6 +3019,7 @@
     ],
     "peakRequirement": 10,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": [],
     "effects": [
@@ -3060,8 +3061,7 @@
     },
     "enchantment": null,
     "priceMultiplier": 0.85,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.coroa-de-ossos-do-abismo",
@@ -3083,6 +3083,7 @@
     ],
     "peakRequirement": 50,
     "classRestriction": ["cleric", "warlock"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["olhar-sepultural"],
     "effects": [
@@ -3132,8 +3133,7 @@
       ]
     },
     "priceMultiplier": 1.4,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.cortina-de-banheiro-do-arquimago",
@@ -3155,6 +3155,7 @@
     ],
     "peakRequirement": 16,
     "classRestriction": ["mage", "alchemist", "sorcerer"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": [],
     "effects": [
@@ -3211,8 +3212,7 @@
       ]
     },
     "priceMultiplier": 0.9,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.cota-de-malha-enferrujada",
@@ -3234,6 +3234,7 @@
     ],
     "peakRequirement": 20,
     "classRestriction": ["warrior", "cleric", "ranger"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": [],
     "effects": [
@@ -3276,8 +3277,7 @@
       ]
     },
     "priceMultiplier": 1,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.cota-de-sangria-verde",
@@ -3295,6 +3295,7 @@
     ],
     "peakRequirement": 30,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["sangria-limpa"],
     "effects": [
@@ -3336,8 +3337,7 @@
       ]
     },
     "priceMultiplier": 1.15,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.coturnos-do-passo-espectral",
@@ -3359,6 +3359,7 @@
     ],
     "peakRequirement": 52,
     "classRestriction": ["rogue", "monk", "warlock"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["desvanecer"],
     "effects": [],
@@ -3384,8 +3385,7 @@
       ]
     },
     "priceMultiplier": 1.4,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.couraca-de-escamas-de-dragao",
@@ -3407,6 +3407,7 @@
     ],
     "peakRequirement": 55,
     "classRestriction": ["warrior"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["escamas-ardentes"],
     "effects": [
@@ -3457,8 +3458,7 @@
       ]
     },
     "priceMultiplier": 1.45,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.coxotes-de-malha-de-mithril",
@@ -3480,6 +3480,7 @@
     ],
     "peakRequirement": 32,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": [],
     "effects": [],
@@ -3501,8 +3502,7 @@
       ]
     },
     "priceMultiplier": 1.3,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.desentupidor-de-pia-sagrado",
@@ -3524,6 +3524,7 @@
     ],
     "peakRequirement": 10,
     "classRestriction": ["warrior", "cleric"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": [],
     "effects": [
@@ -3566,8 +3567,7 @@
     },
     "enchantment": null,
     "priceMultiplier": 0.85,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.diadema-do-sol-poente",
@@ -3589,6 +3589,7 @@
     ],
     "peakRequirement": 48,
     "classRestriction": ["cleric", "bard"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["aura-solar"],
     "effects": [
@@ -3635,8 +3636,7 @@
       ]
     },
     "priceMultiplier": 1.4,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.diapasao-da-pedra-oca",
@@ -3654,6 +3654,7 @@
     ],
     "peakRequirement": 30,
     "classRestriction": ["bard"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["ruptura-harmonica"],
     "effects": [
@@ -3706,8 +3707,7 @@
       ]
     },
     "priceMultiplier": 1.15,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.egide-espelhada-de-cristal",
@@ -3729,6 +3729,7 @@
     ],
     "peakRequirement": 56,
     "classRestriction": ["mage", "cleric", "artificer"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["refletir-feitico"],
     "effects": [
@@ -3779,8 +3780,7 @@
       ]
     },
     "priceMultiplier": 1.4,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.elmo-de-ferro-rebitado",
@@ -3798,6 +3798,7 @@
     ],
     "peakRequirement": 18,
     "classRestriction": ["warrior", "cleric"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": [],
     "effects": [
@@ -3860,8 +3861,7 @@
       ]
     },
     "priceMultiplier": 1,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.elmo-de-licitacao-fechada",
@@ -3879,6 +3879,7 @@
     ],
     "peakRequirement": 30,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["lance-as-cegas"],
     "effects": [
@@ -3931,8 +3932,7 @@
       ]
     },
     "priceMultiplier": 1.15,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.escudo-de-atendimento-ao-polvo",
@@ -3950,6 +3950,7 @@
     ],
     "peakRequirement": 30,
     "classRestriction": ["alchemist", "warlock", "sorcerer"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["parecer-unanime"],
     "effects": [
@@ -4000,8 +4001,7 @@
       ]
     },
     "priceMultiplier": 1.15,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.escudo-de-molas-da-estalagem",
@@ -4023,6 +4023,7 @@
     ],
     "peakRequirement": 34,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": [],
     "effects": [],
@@ -4048,8 +4049,7 @@
       ]
     },
     "priceMultiplier": 1.2,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.escudo-redondo-de-pinho-e-ferro",
@@ -4071,6 +4071,7 @@
     ],
     "peakRequirement": 18,
     "classRestriction": ["warrior", "cleric", "ranger"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": [],
     "effects": [],
@@ -4096,8 +4097,7 @@
       ]
     },
     "priceMultiplier": 1,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.escudo-torre-da-muralha",
@@ -4119,6 +4119,7 @@
     ],
     "peakRequirement": 32,
     "classRestriction": ["warrior", "cleric"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["postura-inabalavel"],
     "effects": [
@@ -4161,8 +4162,7 @@
       ]
     },
     "priceMultiplier": 1.2,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.espada-de-papelao-do-heroi-imaginario",
@@ -4188,6 +4188,7 @@
     ],
     "peakRequirement": 85,
     "classRestriction": ["warrior", "bard", "sorcerer"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["golpe-de-pura-imaginacao"],
     "effects": [
@@ -4275,8 +4276,7 @@
       ]
     },
     "priceMultiplier": 1.5,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.foice-do-trigo-dormente",
@@ -4294,6 +4294,7 @@
     ],
     "peakRequirement": 15,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": true,
     "abilityIds": ["ceifa-rente"],
     "effects": [
@@ -4343,8 +4344,7 @@
       ]
     },
     "priceMultiplier": 1,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.frigideira-de-ferro-fundido-da-vovo",
@@ -4366,6 +4366,7 @@
     ],
     "peakRequirement": 10,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["clang-ensurdecedor"],
     "effects": [],
@@ -4391,8 +4392,7 @@
       ]
     },
     "priceMultiplier": 0.95,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.galochas-de-sapo-coaxante",
@@ -4414,6 +4414,7 @@
     ],
     "peakRequirement": 20,
     "classRestriction": ["ranger", "druid", "alchemist"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": [],
     "effects": [
@@ -4462,8 +4463,7 @@
       ]
     },
     "priceMultiplier": 1,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.gravata-da-locomula",
@@ -4481,6 +4481,7 @@
     ],
     "peakRequirement": 15,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["apito-de-saida"],
     "effects": [
@@ -4533,8 +4534,7 @@
       ]
     },
     "priceMultiplier": 1,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.grevas-de-bronze-antigo",
@@ -4556,6 +4556,7 @@
     ],
     "peakRequirement": 22,
     "classRestriction": ["warrior", "cleric", "monk"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": [],
     "effects": [
@@ -4604,8 +4605,7 @@
       ]
     },
     "priceMultiplier": 1.05,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.grimorio-acorrentado-do-vazio",
@@ -4627,6 +4627,7 @@
     ],
     "peakRequirement": 34,
     "classRestriction": ["mage", "warlock"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["sifao-abissal"],
     "effects": [],
@@ -4652,8 +4653,7 @@
       ]
     },
     "priceMultiplier": 1.3,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.lamina-solar-do-juizo",
@@ -4679,6 +4679,7 @@
     ],
     "peakRequirement": 85,
     "classRestriction": ["warrior", "cleric"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["veredito-celestial"],
     "effects": [
@@ -4725,8 +4726,7 @@
       ]
     },
     "priceMultiplier": 1.5,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.lanca-de-freixo-de-milicia",
@@ -4748,6 +4748,7 @@
     ],
     "peakRequirement": 10,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": true,
     "abilityIds": [],
     "effects": [],
@@ -4766,8 +4767,7 @@
     },
     "enchantment": null,
     "priceMultiplier": 0.9,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.manto-da-ultima-reverencia",
@@ -4789,6 +4789,7 @@
     ],
     "peakRequirement": 48,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": [],
     "effects": [
@@ -4839,8 +4840,7 @@
       ]
     },
     "priceMultiplier": 1.35,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.manto-de-camuflagem-do-pantano",
@@ -4862,6 +4862,7 @@
     ],
     "peakRequirement": 30,
     "classRestriction": ["rogue", "ranger", "druid"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["sumir-na-nevoa"],
     "effects": [
@@ -4914,8 +4915,7 @@
       ]
     },
     "priceMultiplier": 1.2,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.manto-de-la-de-vigia",
@@ -4933,6 +4933,7 @@
     ],
     "peakRequirement": 10,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": [],
     "effects": [
@@ -4968,8 +4969,7 @@
     },
     "enchantment": null,
     "priceMultiplier": 0.9,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.manto-de-vidro-fiado",
@@ -4987,6 +4987,7 @@
     ],
     "peakRequirement": 30,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["refracao-inversa"],
     "effects": [
@@ -5039,8 +5040,7 @@
       ]
     },
     "priceMultiplier": 1.15,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.manto-estelar-do-arquimago",
@@ -5066,6 +5066,7 @@
     ],
     "peakRequirement": 75,
     "classRestriction": ["mage", "sorcerer"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["veu-cosmico"],
     "effects": [
@@ -5128,8 +5129,7 @@
       ]
     },
     "priceMultiplier": 1.5,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.marreta-de-guerra-da-forja",
@@ -5151,6 +5151,7 @@
     ],
     "peakRequirement": 35,
     "classRestriction": ["warrior", "artificer"],
+    "specializationRestriction": [],
     "blocksShield": true,
     "abilityIds": ["esmagar-armadura"],
     "effects": [
@@ -5223,8 +5224,7 @@
       ]
     },
     "priceMultiplier": 1.25,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.marreta-do-ponto-final",
@@ -5246,6 +5246,7 @@
     ],
     "peakRequirement": 52,
     "classRestriction": ["warrior", "artificer"],
+    "specializationRestriction": [],
     "blocksShield": true,
     "abilityIds": ["bater-o-ponto"],
     "effects": [
@@ -5296,8 +5297,7 @@
       ]
     },
     "priceMultiplier": 1.35,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.mascara-funeraria-de-obsidiana",
@@ -5319,6 +5319,7 @@
     ],
     "peakRequirement": 30,
     "classRestriction": ["rogue", "warlock"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["visao-do-veu"],
     "effects": [
@@ -5364,8 +5365,7 @@
       ]
     },
     "priceMultiplier": 1.25,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.montante-do-matador-de-titas",
@@ -5387,6 +5387,7 @@
     ],
     "peakRequirement": 55,
     "classRestriction": ["warrior"],
+    "specializationRestriction": [],
     "blocksShield": true,
     "abilityIds": ["fenda-sismica"],
     "effects": [
@@ -5437,8 +5438,7 @@
       ]
     },
     "priceMultiplier": 1.45,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.pantufas-de-coelho-assassino",
@@ -5460,6 +5460,7 @@
     ],
     "peakRequirement": 34,
     "classRestriction": ["rogue", "monk", "bard"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["salto-dentuco"],
     "effects": [
@@ -5501,8 +5502,7 @@
       ]
     },
     "priceMultiplier": 1.25,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.paves-da-ponte-suspensa",
@@ -5520,6 +5520,7 @@
     ],
     "peakRequirement": 15,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["sustentar-a-linha"],
     "effects": [
@@ -5572,8 +5573,7 @@
       ]
     },
     "priceMultiplier": 1,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.perneiras-das-sombras-silenciosas",
@@ -5595,6 +5595,7 @@
     ],
     "peakRequirement": 35,
     "classRestriction": ["rogue", "ranger"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["passo-espectral"],
     "effects": [
@@ -5636,8 +5637,7 @@
       ]
     },
     "priceMultiplier": 1.3,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.perneiras-de-crosta-fria",
@@ -5655,6 +5655,7 @@
     ],
     "peakRequirement": 30,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["tempera-subita"],
     "effects": [
@@ -5707,8 +5708,7 @@
       ]
     },
     "priceMultiplier": 1.15,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.porta-de-geladeira-blindada",
@@ -5730,6 +5730,7 @@
     ],
     "peakRequirement": 54,
     "classRestriction": ["warrior", "artificer"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["onda-de-freezer"],
     "effects": [
@@ -5780,8 +5781,7 @@
       ]
     },
     "priceMultiplier": 1.4,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.regua-de-corte-do-mestre",
@@ -5799,6 +5799,7 @@
     ],
     "peakRequirement": 30,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["fora-do-molde"],
     "effects": [
@@ -5848,8 +5849,7 @@
       ]
     },
     "priceMultiplier": 1.15,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.sabatons-do-colosso-de-ferro",
@@ -5871,6 +5871,7 @@
     ],
     "peakRequirement": 48,
     "classRestriction": ["warrior", "cleric"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["pisada-sismica"],
     "effects": [
@@ -5921,8 +5922,7 @@
       ]
     },
     "priceMultiplier": 1.35,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.sandalias-do-vento-ligeiro",
@@ -5944,6 +5944,7 @@
     ],
     "peakRequirement": 34,
     "classRestriction": ["ranger", "monk", "bard"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["impulso-aereo"],
     "effects": [
@@ -5986,8 +5987,7 @@
       ]
     },
     "priceMultiplier": 1.25,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.sinetes-do-voto-partido",
@@ -6005,6 +6005,7 @@
     ],
     "peakRequirement": 15,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["sustentar-a-linha"],
     "effects": [
@@ -6057,8 +6058,7 @@
       ]
     },
     "priceMultiplier": 1,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.smoking-de-pinguim-aristocrata",
@@ -6084,6 +6084,7 @@
     ],
     "peakRequirement": 70,
     "classRestriction": ["rogue", "bard", "sorcerer"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["etiqueta-glacial"],
     "effects": [
@@ -6145,8 +6146,7 @@
       ]
     },
     "priceMultiplier": 1.5,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.sudario-de-cinzas-vulcanicas",
@@ -6168,6 +6168,7 @@
     ],
     "peakRequirement": 50,
     "classRestriction": ["mage", "warlock", "sorcerer"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["mortalha-ignea"],
     "effects": [],
@@ -6197,8 +6198,7 @@
       ]
     },
     "priceMultiplier": 1.4,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.tamancos-de-balsa-individual",
@@ -6216,6 +6216,7 @@
     ],
     "peakRequirement": null,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["rastro-de-espuma"],
     "effects": [
@@ -6261,8 +6262,7 @@
     },
     "enchantment": null,
     "priceMultiplier": 1,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.teclado-mecanico-barulhento-do-bardo",
@@ -6284,6 +6284,7 @@
     ],
     "peakRequirement": 34,
     "classRestriction": ["bard", "artificer"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["rajada-de-switches-azuis"],
     "effects": [],
@@ -6309,8 +6310,7 @@
       ]
     },
     "priceMultiplier": 1.25,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.tiara-de-cristal-arcano",
@@ -6332,6 +6332,7 @@
     ],
     "peakRequirement": 32,
     "classRestriction": ["mage", "warlock", "sorcerer"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["foco-arcano"],
     "effects": [],
@@ -6357,8 +6358,7 @@
       ]
     },
     "priceMultiplier": 1.25,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.toalha-de-mesa-de-cantina-quadriculada",
@@ -6380,6 +6380,7 @@
     ],
     "peakRequirement": 10,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": [],
     "effects": [
@@ -6415,8 +6416,7 @@
     },
     "enchantment": null,
     "priceMultiplier": 0.9,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.tunica-de-linho-rustico",
@@ -6438,6 +6438,7 @@
     ],
     "peakRequirement": 10,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": [],
     "effects": [],
@@ -6452,8 +6453,7 @@
     },
     "enchantment": null,
     "priceMultiplier": 0.85,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.vassoura-voadora-com-motor-de-popa",
@@ -6475,6 +6475,7 @@
     ],
     "peakRequirement": 50,
     "classRestriction": ["mage", "artificer", "warlock"],
+    "specializationRestriction": [],
     "blocksShield": true,
     "abilityIds": ["varredura-turbinada"],
     "effects": [
@@ -6521,8 +6522,7 @@
       ]
     },
     "priceMultiplier": 1.35,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.vestes-do-eremita-da-montanha",
@@ -6544,6 +6544,7 @@
     ],
     "peakRequirement": 18,
     "classRestriction": ["cleric", "druid", "monk"],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": [],
     "effects": [
@@ -6592,8 +6593,7 @@
       ]
     },
     "priceMultiplier": 1,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.veu-da-lua-minguante",
@@ -6611,6 +6611,7 @@
     ],
     "peakRequirement": 45,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": ["lua-nova"],
     "effects": [
@@ -6665,8 +6666,7 @@
       ]
     },
     "priceMultiplier": 1.3,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   },
   {
     "id": "123-123-123.viseira-da-via-interditada",
@@ -6688,6 +6688,7 @@
     ],
     "peakRequirement": 30,
     "classRestriction": [],
+    "specializationRestriction": [],
     "blocksShield": false,
     "abilityIds": [],
     "effects": [],
@@ -6713,7 +6714,6 @@
       ]
     },
     "priceMultiplier": 1.2,
-    "scavengeTool": null,
-    "status": "draft"
+    "scavengeTool": null
   }
 ]

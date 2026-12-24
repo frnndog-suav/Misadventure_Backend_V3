@@ -23,6 +23,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -32,8 +33,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.438Z"
   },
   {
     "ability": {
@@ -100,6 +101,7 @@
         "text": "Amplificar: Você pode descartar até 2 cartas de Carisma para ganhar +5 de Poder por carta neste uso."
       },
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -109,8 +111,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.894Z"
   },
   {
     "ability": {
@@ -136,6 +138,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -145,8 +148,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.569Z"
   },
   {
     "ability": {
@@ -194,6 +197,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -203,8 +207,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.964Z"
   },
   {
     "ability": {
@@ -252,6 +256,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -261,8 +266,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.094Z"
   },
   {
     "ability": {
@@ -288,6 +293,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -297,8 +303,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.861Z"
   },
   {
     "ability": {
@@ -351,6 +357,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -360,8 +367,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.903Z"
   },
   {
     "ability": {
@@ -412,6 +419,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -421,8 +429,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.057Z"
   },
   {
     "ability": {
@@ -448,6 +456,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -457,8 +466,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.682Z"
   },
   {
     "ability": {
@@ -484,6 +493,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -493,8 +503,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.129Z"
   },
   {
     "ability": {
@@ -520,6 +530,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -529,8 +540,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.819Z"
   },
   {
     "ability": {
@@ -556,6 +567,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -565,8 +577,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.407Z"
   },
   {
     "ability": {
@@ -592,6 +604,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -601,8 +614,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.498Z"
   },
   {
     "ability": {
@@ -628,6 +641,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -637,8 +651,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.639Z"
   },
   {
     "ability": {
@@ -664,6 +678,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -673,8 +688,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.663Z"
   },
   {
     "ability": {
@@ -700,6 +715,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -709,8 +725,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.304Z"
   },
   {
     "ability": {
@@ -752,6 +768,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -761,8 +778,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.924Z"
   },
   {
     "ability": {
@@ -823,6 +840,7 @@
         "text": "Amplificar: Você pode descartar até 2 cartas de Sorte para ganhar +8 de Poder por carta neste uso."
       },
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -832,8 +850,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.948Z"
   },
   {
     "ability": {
@@ -859,6 +877,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -868,8 +887,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.279Z"
   },
   {
     "ability": {
@@ -917,6 +936,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -926,8 +946,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.975Z"
   },
   {
     "ability": {
@@ -953,6 +973,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -962,8 +983,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.540Z"
   },
   {
     "ability": {
@@ -989,6 +1010,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -998,8 +1020,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.667Z"
   },
   {
     "ability": {
@@ -1025,6 +1047,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -1034,8 +1057,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.562Z"
   },
   {
     "ability": {
@@ -1101,6 +1124,7 @@
         "text": "Amplificar: Você pode descartar até 2 cartas de Destreza para ganhar +4 de Poder por carta neste uso."
       },
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -1110,8 +1134,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.085Z"
   },
   {
     "ability": {
@@ -1137,6 +1161,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -1146,8 +1171,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.478Z"
   },
   {
     "ability": {
@@ -1173,6 +1198,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -1182,8 +1208,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.834Z"
   },
   {
     "ability": {
@@ -1231,6 +1257,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -1240,8 +1267,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.090Z"
   },
   {
     "ability": {
@@ -1267,6 +1294,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -1276,8 +1304,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.581Z"
   },
   {
     "ability": {
@@ -1303,6 +1331,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -1312,8 +1341,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.710Z"
   },
   {
     "ability": {
@@ -1339,6 +1368,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -1348,8 +1378,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.866Z"
   },
   {
     "ability": {
@@ -1375,6 +1405,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -1384,8 +1415,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.677Z"
   },
   {
     "ability": {
@@ -1426,6 +1457,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -1435,8 +1467,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.986Z"
   },
   {
     "ability": {
@@ -1462,6 +1494,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -1471,8 +1504,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.025Z"
   },
   {
     "ability": {
@@ -1498,6 +1531,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -1507,8 +1541,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.418Z"
   },
   {
     "ability": {
@@ -1534,6 +1568,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -1543,8 +1578,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.502Z"
   },
   {
     "ability": {
@@ -1584,6 +1619,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -1652,6 +1688,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -1729,6 +1766,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -1801,6 +1839,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -1837,6 +1876,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -1846,8 +1886,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.507Z"
   },
   {
     "ability": {
@@ -1891,6 +1931,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -1969,6 +2010,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -2005,6 +2047,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -2014,8 +2057,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.724Z"
   },
   {
     "ability": {
@@ -2041,6 +2084,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -2050,8 +2094,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.762Z"
   },
   {
     "ability": {
@@ -2093,6 +2137,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -2159,6 +2204,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -2195,6 +2241,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -2204,8 +2251,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.644Z"
   },
   {
     "ability": {
@@ -2231,6 +2278,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -2240,8 +2288,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.596Z"
   },
   {
     "ability": {
@@ -2289,6 +2337,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -2298,8 +2347,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.048Z"
   },
   {
     "ability": {
@@ -2366,6 +2415,7 @@
         "text": "Amplificar: Você pode descartar até 2 cartas de Destreza para ganhar +5 de Poder por carta neste uso."
       },
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -2375,8 +2425,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.913Z"
   },
   {
     "ability": {
@@ -2418,6 +2468,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -2427,8 +2478,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.899Z"
   },
   {
     "ability": {
@@ -2454,6 +2505,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -2463,8 +2515,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.334Z"
   },
   {
     "ability": {
@@ -2490,6 +2542,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -2499,8 +2552,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.938Z"
   },
   {
     "ability": {
@@ -2526,6 +2579,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -2535,8 +2589,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.360Z"
   },
   {
     "ability": {
@@ -2562,6 +2616,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -2571,8 +2626,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.756Z"
   },
   {
     "ability": {
@@ -2598,6 +2653,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -2607,8 +2663,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.653Z"
   },
   {
     "ability": {
@@ -2654,6 +2710,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -2663,8 +2720,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.885Z"
   },
   {
     "ability": {
@@ -2690,6 +2747,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -2699,8 +2757,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.319Z"
   },
   {
     "ability": {
@@ -2757,6 +2815,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -2766,8 +2825,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.053Z"
   },
   {
     "ability": {
@@ -2833,6 +2892,7 @@
         "text": "Amplificar: Você pode descartar até 2 cartas de Força para ganhar +7 de Poder por carta neste uso."
       },
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -2842,8 +2902,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.124Z"
   },
   {
     "ability": {
@@ -2910,6 +2970,7 @@
         "text": "Amplificar: Você pode descartar até 2 cartas de Sabedoria para ganhar +6 de Poder por carta neste uso."
       },
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -2919,8 +2980,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.981Z"
   },
   {
     "ability": {
@@ -2946,6 +3007,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -2955,8 +3017,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.719Z"
   },
   {
     "ability": {
@@ -2982,6 +3044,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -2991,8 +3054,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.458Z"
   },
   {
     "ability": {
@@ -3018,6 +3081,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -3027,8 +3091,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.443Z"
   },
   {
     "ability": {
@@ -3054,6 +3118,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -3063,8 +3128,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.413Z"
   },
   {
     "ability": {
@@ -3090,6 +3155,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -3099,8 +3165,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.658Z"
   },
   {
     "ability": {
@@ -3157,6 +3223,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -3166,8 +3233,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.953Z"
   },
   {
     "ability": {
@@ -3215,6 +3282,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -3224,8 +3292,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.175Z"
   },
   {
     "ability": {
@@ -3251,6 +3319,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -3260,8 +3329,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.488Z"
   },
   {
     "ability": {
@@ -3306,6 +3375,7 @@
         "text": "Amplificar: Você pode descartar até 3 cartas de Força para ganhar +6 de Poder por carta neste uso."
       },
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -3315,8 +3385,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.138Z"
   },
   {
     "ability": {
@@ -3383,6 +3453,7 @@
         "text": "Amplificar: Você pode descartar até 2 cartas de Inteligência para ganhar +8 de Poder por carta neste uso."
       },
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -3392,8 +3463,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.997Z"
   },
   {
     "ability": {
@@ -3419,6 +3490,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -3428,8 +3500,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.423Z"
   },
   {
     "ability": {
@@ -3455,6 +3527,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -3464,8 +3537,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.696Z"
   },
   {
     "ability": {
@@ -3507,6 +3580,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -3516,8 +3590,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.016Z"
   },
   {
     "ability": {
@@ -3555,6 +3629,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -3564,8 +3639,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.192Z"
   },
   {
     "ability": {
@@ -3607,6 +3682,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -3616,8 +3692,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.012Z"
   },
   {
     "ability": {
@@ -3643,6 +3719,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -3652,8 +3729,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.875Z"
   },
   {
     "ability": {
@@ -3695,6 +3772,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -3731,6 +3809,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -3740,8 +3819,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.625Z"
   },
   {
     "ability": {
@@ -3767,6 +3846,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -3776,8 +3856,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.587Z"
   },
   {
     "ability": {
@@ -3803,6 +3883,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -3812,8 +3893,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.610Z"
   },
   {
     "ability": {
@@ -3839,6 +3920,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -3848,8 +3930,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.372Z"
   },
   {
     "ability": {
@@ -3870,6 +3952,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -3925,6 +4008,7 @@
         "text": "Amplificar: Você pode descartar até 2 cartas de Sanidade para ganhar +10 de Poder por carta neste uso."
       },
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -3934,8 +4018,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.081Z"
   },
   {
     "ability": {
@@ -3980,6 +4064,7 @@
         "text": "Amplificar: Você pode descartar até 2 cartas de Destreza para ganhar +4 de Poder por carta neste uso."
       },
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -3989,8 +4074,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.880Z"
   },
   {
     "ability": {
@@ -4011,6 +4096,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -4047,6 +4133,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -4056,8 +4143,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.843Z"
   },
   {
     "ability": {
@@ -4094,6 +4181,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -4103,8 +4191,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.171Z"
   },
   {
     "ability": {
@@ -4141,6 +4229,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -4177,6 +4266,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -4186,8 +4276,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.634Z"
   },
   {
     "ability": {
@@ -4213,6 +4303,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -4222,8 +4313,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.312Z"
   },
   {
     "ability": {
@@ -4249,6 +4340,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -4258,8 +4350,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.383Z"
   },
   {
     "ability": {
@@ -4307,6 +4399,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -4316,8 +4409,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.918Z"
   },
   {
     "ability": {
@@ -4343,6 +4436,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -4352,8 +4446,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.852Z"
   },
   {
     "ability": {
@@ -4379,6 +4473,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -4388,8 +4483,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.776Z"
   },
   {
     "ability": {
@@ -4415,6 +4510,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -4424,8 +4520,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.824Z"
   },
   {
     "ability": {
@@ -4471,6 +4567,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -4480,8 +4577,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.067Z"
   },
   {
     "ability": {
@@ -4507,6 +4604,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -4516,8 +4614,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.556Z"
   },
   {
     "ability": {
@@ -4543,6 +4641,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -4552,8 +4651,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.790Z"
   },
   {
     "ability": {
@@ -4579,6 +4678,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -4588,8 +4688,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.800Z"
   },
   {
     "ability": {
@@ -4631,6 +4731,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -4640,8 +4741,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.209Z"
   },
   {
     "ability": {
@@ -4667,6 +4768,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -4676,8 +4778,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.534Z"
   },
   {
     "ability": {
@@ -4703,6 +4805,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -4712,8 +4815,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.771Z"
   },
   {
     "ability": {
@@ -4739,6 +4842,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -4748,8 +4852,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.630Z"
   },
   {
     "ability": {
@@ -4775,6 +4879,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -4784,8 +4889,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.804Z"
   },
   {
     "ability": {
@@ -4811,6 +4916,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -4820,8 +4926,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.483Z"
   },
   {
     "ability": {
@@ -4847,6 +4953,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -4856,8 +4963,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.397Z"
   },
   {
     "ability": {
@@ -4883,6 +4990,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -4892,8 +5000,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.473Z"
   },
   {
     "ability": {
@@ -4919,6 +5027,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -4928,8 +5037,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.392Z"
   },
   {
     "ability": {
@@ -4955,6 +5064,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -4964,8 +5074,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.742Z"
   },
   {
     "ability": {
@@ -4991,6 +5101,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -5000,8 +5111,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.463Z"
   },
   {
     "ability": {
@@ -5054,6 +5165,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -5063,8 +5175,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.180Z"
   },
   {
     "ability": {
@@ -5090,6 +5202,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -5099,8 +5212,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.529Z"
   },
   {
     "ability": {
@@ -5183,6 +5296,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -5192,8 +5306,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.943Z"
   },
   {
     "ability": {
@@ -5255,6 +5369,7 @@
         "text": "Amplificar: Você pode descartar até 2 cartas de Força para ganhar +3 de Poder por carta neste uso."
       },
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -5264,8 +5379,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.021Z"
   },
   {
     "ability": {
@@ -5291,6 +5406,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -5300,8 +5416,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.326Z"
   },
   {
     "ability": {
@@ -5343,6 +5459,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -5352,8 +5469,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.934Z"
   },
   {
     "ability": {
@@ -5379,6 +5496,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -5388,8 +5506,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.785Z"
   },
   {
     "ability": {
@@ -5456,6 +5574,7 @@
         "text": "Amplificar: Você pode descartar até 2 cartas de Espírito para ganhar +7 de Poder por carta neste uso."
       },
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -5465,8 +5584,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.039Z"
   },
   {
     "ability": {
@@ -5492,6 +5611,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -5501,8 +5621,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.615Z"
   },
   {
     "ability": {
@@ -5541,6 +5661,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -5611,6 +5732,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -5664,6 +5786,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -5673,8 +5796,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.161Z"
   },
   {
     "ability": {
@@ -5725,6 +5848,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -5734,8 +5858,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.002Z"
   },
   {
     "ability": {
@@ -5761,6 +5885,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -5770,8 +5895,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.513Z"
   },
   {
     "ability": {
@@ -5797,6 +5922,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -5806,8 +5932,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.752Z"
   },
   {
     "ability": {
@@ -5849,6 +5975,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -5858,8 +5985,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.071Z"
   },
   {
     "ability": {
@@ -5907,6 +6034,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -5916,8 +6044,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.152Z"
   },
   {
     "ability": {
@@ -5943,6 +6071,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -5952,8 +6081,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.601Z"
   },
   {
     "ability": {
@@ -5979,6 +6108,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -5988,8 +6118,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.620Z"
   },
   {
     "ability": {
@@ -6015,6 +6145,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -6024,8 +6155,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.550Z"
   },
   {
     "ability": {
@@ -6051,6 +6182,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -6060,8 +6192,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.402Z"
   },
   {
     "ability": {
@@ -6087,6 +6219,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -6096,8 +6229,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.733Z"
   },
   {
     "ability": {
@@ -6145,6 +6278,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -6154,8 +6288,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.166Z"
   },
   {
     "ability": {
@@ -6181,6 +6315,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -6190,8 +6325,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.829Z"
   },
   {
     "ability": {
@@ -6217,6 +6352,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -6226,8 +6362,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.575Z"
   },
   {
     "ability": {
@@ -6253,6 +6389,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -6262,8 +6399,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.809Z"
   },
   {
     "ability": {
@@ -6289,6 +6426,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -6298,8 +6436,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.433Z"
   },
   {
     "ability": {
@@ -6350,6 +6488,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -6359,8 +6498,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.076Z"
   },
   {
     "ability": {
@@ -6386,6 +6525,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -6395,8 +6535,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.428Z"
   },
   {
     "ability": {
@@ -6422,6 +6562,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -6431,8 +6572,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.795Z"
   },
   {
     "ability": {
@@ -6458,6 +6599,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -6467,8 +6609,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.839Z"
   },
   {
     "ability": {
@@ -6494,6 +6636,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -6503,8 +6646,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.367Z"
   },
   {
     "ability": {
@@ -6576,6 +6719,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -6585,8 +6729,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.991Z"
   },
   {
     "ability": {
@@ -6607,6 +6751,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -6638,6 +6783,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -6669,6 +6815,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -6725,6 +6872,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -6734,8 +6882,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.030Z"
   },
   {
     "ability": {
@@ -6761,6 +6909,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -6770,8 +6919,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.738Z"
   },
   {
     "ability": {
@@ -6797,6 +6946,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -6806,8 +6956,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.856Z"
   },
   {
     "ability": {
@@ -6833,6 +6983,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -6842,8 +6993,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.468Z"
   },
   {
     "ability": {
@@ -6910,6 +7061,7 @@
         "text": "Amplificar: Você pode descartar até 2 cartas de Carisma para ganhar +6 de Poder por carta neste uso."
       },
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -6919,8 +7071,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.185Z"
   },
   {
     "ability": {
@@ -6946,6 +7098,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -6955,8 +7108,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.767Z"
   },
   {
     "ability": {
@@ -6982,6 +7135,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -6991,8 +7145,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.377Z"
   },
   {
     "ability": {
@@ -7018,6 +7172,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -7027,8 +7182,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.605Z"
   },
   {
     "ability": {
@@ -7070,6 +7225,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -7079,8 +7235,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.958Z"
   },
   {
     "ability": {
@@ -7106,6 +7262,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -7115,8 +7272,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.686Z"
   },
   {
     "ability": {
@@ -7142,6 +7299,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -7151,8 +7309,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.848Z"
   },
   {
     "ability": {
@@ -7200,6 +7358,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -7209,8 +7368,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.062Z"
   },
   {
     "ability": {
@@ -7255,6 +7414,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -7264,8 +7424,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.115Z"
   },
   {
     "ability": {
@@ -7291,6 +7451,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -7300,8 +7461,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.870Z"
   },
   {
     "ability": {
@@ -7327,6 +7488,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -7336,8 +7498,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.700Z"
   },
   {
     "ability": {
@@ -7363,6 +7525,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -7372,8 +7535,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.814Z"
   },
   {
     "ability": {
@@ -7415,6 +7578,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -7424,8 +7588,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.929Z"
   },
   {
     "ability": {
@@ -7467,6 +7631,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -7476,8 +7641,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.969Z"
   },
   {
     "ability": {
@@ -7503,6 +7668,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -7512,8 +7678,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.295Z"
   },
   {
     "ability": {
@@ -7539,6 +7705,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -7548,8 +7715,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.691Z"
   },
   {
     "ability": {
@@ -7575,6 +7742,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -7584,8 +7752,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.648Z"
   },
   {
     "ability": {
@@ -7652,6 +7820,7 @@
         "text": "Amplificar: Você pode descartar até 2 cartas de Espírito para ganhar +3 de Poder por carta neste uso."
       },
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -7661,8 +7830,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.034Z"
   },
   {
     "ability": {
@@ -7688,6 +7857,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -7697,8 +7867,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.705Z"
   },
   {
     "ability": {
@@ -7724,6 +7894,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -7733,8 +7904,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.448Z"
   },
   {
     "ability": {
@@ -7760,6 +7931,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -7769,8 +7941,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.143Z"
   },
   {
     "ability": {
@@ -7812,6 +7984,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -7821,8 +7994,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.044Z"
   },
   {
     "ability": {
@@ -7848,6 +8021,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -7857,8 +8031,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.346Z"
   },
   {
     "ability": {
@@ -7884,6 +8058,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -7893,8 +8068,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.453Z"
   },
   {
     "ability": {
@@ -7936,6 +8111,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -7945,8 +8121,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.099Z"
   },
   {
     "ability": {
@@ -7972,6 +8148,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -7981,8 +8158,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.780Z"
   },
   {
     "ability": {
@@ -8008,6 +8185,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -8017,8 +8195,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.591Z"
   },
   {
     "ability": {
@@ -8044,6 +8222,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -8053,8 +8232,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.388Z"
   },
   {
     "ability": {
@@ -8080,6 +8259,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -8089,8 +8269,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.747Z"
   },
   {
     "ability": {
@@ -8141,6 +8321,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -8150,8 +8331,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.109Z"
   },
   {
     "ability": {
@@ -8198,6 +8379,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -8207,8 +8389,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.147Z"
   },
   {
     "ability": {
@@ -8234,6 +8416,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -8243,8 +8426,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.523Z"
   },
   {
     "ability": {
@@ -8290,6 +8473,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -8299,8 +8483,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.157Z"
   },
   {
     "ability": {
@@ -8348,6 +8532,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -8357,8 +8542,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.908Z"
   },
   {
     "ability": {
@@ -8384,6 +8569,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -8393,8 +8579,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.493Z"
   },
   {
     "ability": {
@@ -8420,6 +8606,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -8429,8 +8616,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.518Z"
   },
   {
     "ability": {
@@ -8456,6 +8643,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -8465,8 +8653,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:14.508Z"
   },
   {
     "ability": {
@@ -8492,6 +8680,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -8501,8 +8690,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.728Z"
   },
   {
     "ability": {
@@ -8547,6 +8736,7 @@
         "text": "Amplificar: Você pode descartar até 2 cartas de Força para ganhar +6 de Poder por carta neste uso."
       },
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -8556,8 +8746,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.889Z"
   },
   {
     "ability": {
@@ -8583,6 +8773,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -8592,8 +8783,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.203Z"
   },
   {
     "ability": {
@@ -8619,6 +8810,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -8628,8 +8820,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.104Z"
   },
   {
     "ability": {
@@ -8655,6 +8847,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -8664,8 +8857,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.672Z"
   },
   {
     "ability": {
@@ -8716,6 +8909,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -8725,8 +8919,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.120Z"
   },
   {
     "ability": {
@@ -8780,6 +8974,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -8789,8 +8984,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.134Z"
   },
   {
     "ability": {
@@ -8816,6 +9011,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -8825,8 +9021,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.715Z"
   },
   {
     "ability": {
@@ -8852,6 +9048,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "enemy",
       "equipmentRestriction": {
         "slots": [],
@@ -8861,8 +9058,8 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:26.353Z"
   },
   {
     "ability": {
@@ -8904,6 +9101,7 @@
       "channel": null,
       "amplify": null,
       "specializationRestriction": [],
+      "telegraphed": false,
       "holder": "player",
       "equipmentRestriction": {
         "slots": [],
@@ -8913,7 +9111,7 @@
         "rarities": []
       }
     },
-    "status": "draft",
-    "updatedAt": "2026-12-19T21:41:55.784Z"
+    "status": "published",
+    "updatedAt": "2026-12-24T19:51:27.006Z"
   }
 ]

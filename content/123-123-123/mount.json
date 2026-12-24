@@ -33,8 +33,7 @@
         "mark": "buff"
       }
     ],
-    "abilityIds": [],
-    "status": "draft"
+    "abilityIds": []
   },
   {
     "id": "123-123-123.cabra-de-cone",
@@ -70,8 +69,7 @@
         "mark": "buff"
       }
     ],
-    "abilityIds": [],
-    "status": "draft"
+    "abilityIds": []
   },
   {
     "id": "123-123-123.carneiro-de-pedra-solta",
@@ -103,8 +101,7 @@
         "mark": "buff"
       }
     ],
-    "abilityIds": [],
-    "status": "draft"
+    "abilityIds": []
   },
   {
     "id": "123-123-123.coaxador-de-aluguel",
@@ -136,8 +133,7 @@
         "mark": "buff"
       }
     ],
-    "abilityIds": [],
-    "status": "draft"
+    "abilityIds": []
   },
   {
     "id": "123-123-123.flamingo-de-boia",
@@ -173,8 +169,7 @@
         "mark": "buff"
       }
     ],
-    "abilityIds": [],
-    "status": "draft"
+    "abilityIds": []
   },
   {
     "id": "123-123-123.galo-de-pavio-curto",
@@ -206,8 +201,7 @@
         "mark": "buff"
       }
     ],
-    "abilityIds": [],
-    "status": "draft"
+    "abilityIds": []
   },
   {
     "id": "123-123-123.golem-de-sela-revogado",
@@ -247,8 +241,7 @@
         "mark": "buff"
       }
     ],
-    "abilityIds": [],
-    "status": "draft"
+    "abilityIds": []
   },
   {
     "id": "123-123-123.grifo-de-vigia",
@@ -288,8 +281,7 @@
         "mark": "buff"
       }
     ],
-    "abilityIds": [],
-    "status": "draft"
+    "abilityIds": []
   },
   {
     "id": "123-123-123.javali-de-escavacao",
@@ -325,8 +317,7 @@
         "mark": "buff"
       }
     ],
-    "abilityIds": [],
-    "status": "draft"
+    "abilityIds": []
   },
   {
     "id": "123-123-123.lagarto-de-duna-lenta",
@@ -362,8 +353,7 @@
         "mark": "buff"
       }
     ],
-    "abilityIds": [],
-    "status": "draft"
+    "abilityIds": []
   },
   {
     "id": "123-123-123.locomula-do-terceiro-turno",
@@ -399,8 +389,7 @@
         "mark": "buff"
       }
     ],
-    "abilityIds": [],
-    "status": "draft"
+    "abilityIds": []
   },
   {
     "id": "123-123-123.tartaruga-de-muralha",
@@ -436,7 +425,6 @@
         "mark": "buff"
       }
     ],
-    "abilityIds": [],
-    "status": "draft"
+    "abilityIds": []
   }
 ]

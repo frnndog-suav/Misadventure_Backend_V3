@@ -44,7 +44,6 @@
           {
             "name": "O Empreiteiro Perpétuo",
             "flavorText": "Uma régua de agrimensor no lugar do braço e uma fornalha cheia de decretos. Antes de desligar, ele quer terminar a última tarefa.",
-            "count": 1,
             "enemyTypes": ["construct"],
             "creature": "Golem de ferro",
             "enemyCategory": "boss",
@@ -2748,7 +2747,6 @@
           }
         ]
       }
-    ],
-    "status": "draft"
+    ]
   }
 ]

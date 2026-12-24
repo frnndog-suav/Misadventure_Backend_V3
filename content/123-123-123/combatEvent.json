@@ -8,7 +8,6 @@
       {
         "name": "Lobo sem Sombra",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["spirit"],
         "creature": "Lobo sem Sombra",
         "enemyCategory": "common",
@@ -77,8 +76,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.a-casa-sobre-patas",
@@ -89,7 +87,6 @@
       {
         "name": "Bruxa do Mangue",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["humanoid"],
         "creature": "Bruxa do Mangue",
         "enemyCategory": "elite",
@@ -177,8 +174,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.a-casca-do-campeao",
@@ -189,7 +185,6 @@
       {
         "name": "Queijo de Guarda",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["construct"],
         "creature": "Queijo de Guarda",
         "enemyCategory": "common",
@@ -258,8 +253,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.a-conta-da-casa",
@@ -269,7 +263,6 @@
       {
         "name": "Caneco de Espuma",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["construct"],
         "creature": "Caneco de Espuma",
         "enemyCategory": "common",
@@ -358,8 +351,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.a-margem-que-respira",
@@ -369,7 +361,6 @@
       {
         "name": "Vitória-Régia Abissal",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["plant"],
         "creature": "Vitória-Régia Abissal",
         "enemyCategory": "elite",
@@ -458,8 +449,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.a-montanha-troca-de-pele",
@@ -469,7 +459,6 @@
       {
         "name": "Matriarca da Caldeira",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["draconic"],
         "creature": "Matriarca da Caldeira",
         "enemyCategory": "elite",
@@ -564,8 +553,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.a-ronda-dos-invisiveis",
@@ -575,7 +563,6 @@
       {
         "name": "Fecho Fugitivo",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["spirit"],
         "creature": "Fecho Fugitivo",
         "enemyCategory": "common",
@@ -644,8 +631,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.ameias-de-papelao",
@@ -655,7 +641,6 @@
       {
         "name": "Caixa Tática",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["construct"],
         "creature": "Caixa Tática",
         "enemyCategory": "common",
@@ -744,8 +729,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.areia-emprestada",
@@ -755,7 +739,6 @@
       {
         "name": "Escorpião da Ampulheta",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["beast"],
         "creature": "Escorpião da Ampulheta",
         "enemyCategory": "common",
@@ -846,8 +829,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.aves-de-cerco",
@@ -857,7 +839,27 @@
       {
         "name": "Galo de Catapulta",
         "flavorText": null,
-        "count": 2,
+        "enemyTypes": ["beast"],
+        "creature": "Galo de Catapulta",
+        "enemyCategory": "common",
+        "element": "air",
+        "health": 15,
+        "modifiers": {
+          "attack": 5,
+          "defense": 2,
+          "accuracy": 0,
+          "evasion": 0,
+          "celerity": 3,
+          "piercing": 2,
+          "reflection": 0
+        },
+        "vigor": 8,
+        "abilityIds": ["voo-balistico"],
+        "behavior": "aggressive"
+      },
+      {
+        "name": "Galo de Catapulta",
+        "flavorText": null,
         "enemyTypes": ["beast"],
         "creature": "Galo de Catapulta",
         "enemyCategory": "common",
@@ -946,8 +948,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.bafo-da-galeria",
@@ -957,7 +958,27 @@
       {
         "name": "Morcego de Geada",
         "flavorText": null,
-        "count": 2,
+        "enemyTypes": ["beast"],
+        "creature": "Morcego de Geada",
+        "enemyCategory": "common",
+        "element": "frost",
+        "health": 18,
+        "modifiers": {
+          "attack": 5,
+          "defense": 2,
+          "accuracy": 3,
+          "evasion": 4,
+          "celerity": 1,
+          "piercing": 0,
+          "reflection": 2
+        },
+        "vigor": 4,
+        "abilityIds": ["eco-frio"],
+        "behavior": "hunter"
+      },
+      {
+        "name": "Morcego de Geada",
+        "flavorText": null,
         "enemyTypes": ["beast"],
         "creature": "Morcego de Geada",
         "enemyCategory": "common",
@@ -1026,8 +1047,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.balde-ao-fundo",
@@ -1037,7 +1057,27 @@
       {
         "name": "Oráculo Afogado",
         "flavorText": null,
-        "count": 2,
+        "enemyTypes": ["undead"],
+        "creature": "Oráculo Afogado",
+        "enemyCategory": "common",
+        "element": "water",
+        "health": 15,
+        "modifiers": {
+          "attack": 5,
+          "defense": 2,
+          "accuracy": 0,
+          "evasion": 2,
+          "celerity": 6,
+          "piercing": 2,
+          "reflection": 0
+        },
+        "vigor": 8,
+        "abilityIds": ["pressagio-liquido"],
+        "behavior": "aggressive"
+      },
+      {
+        "name": "Oráculo Afogado",
+        "flavorText": null,
         "enemyTypes": ["undead"],
         "creature": "Oráculo Afogado",
         "enemyCategory": "common",
@@ -1121,8 +1161,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.bandeira-no-pico",
@@ -1132,7 +1171,6 @@
       {
         "name": "Porta-Estandarte do Vendaval",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["humanoid"],
         "creature": "Porta-Estandarte do Vendaval",
         "enemyCategory": "common",
@@ -1154,7 +1192,6 @@
       {
         "name": "Grifo de Rajada",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["beast"],
         "creature": "Grifo de Rajada",
         "enemyCategory": "common",
@@ -1243,8 +1280,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.banho-de-enxofre",
@@ -1254,7 +1290,27 @@
       {
         "name": "Gêiser Malcriado",
         "flavorText": null,
-        "count": 2,
+        "enemyTypes": ["elemental"],
+        "creature": "Gêiser Malcriado",
+        "enemyCategory": "common",
+        "element": "toxic",
+        "health": 17,
+        "modifiers": {
+          "attack": 5,
+          "defense": 2,
+          "accuracy": 2,
+          "evasion": 1,
+          "celerity": 5,
+          "piercing": 1,
+          "reflection": 0
+        },
+        "vigor": 6,
+        "abilityIds": ["jato-amarelo"],
+        "behavior": "defensive"
+      },
+      {
+        "name": "Gêiser Malcriado",
+        "flavorText": null,
         "enemyTypes": ["elemental"],
         "creature": "Gêiser Malcriado",
         "enemyCategory": "common",
@@ -1355,8 +1411,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.banquete-frio",
@@ -1366,7 +1421,6 @@
       {
         "name": "Cozinheiro do Além",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["undead"],
         "creature": "Cozinheiro do Além",
         "enemyCategory": "common",
@@ -1388,7 +1442,6 @@
       {
         "name": "Colchão Faminto",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["aberration"],
         "creature": "Colchão Faminto",
         "enemyCategory": "common",
@@ -1467,8 +1520,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.boia-a-vista",
@@ -1478,7 +1530,6 @@
       {
         "name": "Flamingo Blindado",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["construct"],
         "creature": "Flamingo Blindado",
         "enemyCategory": "common",
@@ -1546,8 +1597,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.botas-na-lama",
@@ -1557,7 +1607,6 @@
       {
         "name": "Lodo Sapateiro",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["aberration"],
         "creature": "Lodo Sapateiro",
         "enemyCategory": "common",
@@ -1626,8 +1675,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.caca-ao-milho",
@@ -1637,7 +1685,6 @@
       {
         "name": "Corvo de Lata",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["construct"],
         "creature": "Corvo de Lata",
         "enemyCategory": "common",
@@ -1659,7 +1706,6 @@
       {
         "name": "Galinha de Estopim",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["beast"],
         "creature": "Galinha de Estopim",
         "enemyCategory": "common",
@@ -1726,8 +1772,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.cantis-vazios",
@@ -1737,7 +1782,6 @@
       {
         "name": "Batedor da Miragem",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["humanoid"],
         "creature": "Batedor da Miragem",
         "enemyCategory": "common",
@@ -1806,8 +1850,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.capulhos-abertos",
@@ -1817,7 +1860,27 @@
       {
         "name": "Algodão Carnívoro",
         "flavorText": null,
-        "count": 2,
+        "enemyTypes": ["plant"],
+        "creature": "Algodão Carnívoro",
+        "enemyCategory": "common",
+        "element": "organic",
+        "health": 18,
+        "modifiers": {
+          "attack": 5,
+          "defense": 2,
+          "accuracy": 3,
+          "evasion": 1,
+          "celerity": 4,
+          "piercing": 0,
+          "reflection": 0
+        },
+        "vigor": 4,
+        "abilityIds": ["fio-dental"],
+        "behavior": "hunter"
+      },
+      {
+        "name": "Algodão Carnívoro",
+        "flavorText": null,
         "enemyTypes": ["plant"],
         "creature": "Algodão Carnívoro",
         "enemyCategory": "common",
@@ -1892,8 +1955,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.casco-de-porcelana",
@@ -1903,7 +1965,6 @@
       {
         "name": "Cágado Esmaltado",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["beast"],
         "creature": "Cágado Esmaltado",
         "enemyCategory": "common",
@@ -1978,8 +2039,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.cerco-pelo-avesso",
@@ -1989,7 +2049,6 @@
       {
         "name": "Castelão de Mithril",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["construct"],
         "creature": "Castelão de Mithril",
         "enemyCategory": "boss",
@@ -2062,8 +2121,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.conselho-das-raizes",
@@ -2073,7 +2131,6 @@
       {
         "name": "Ancião de Freixo",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["plant"],
         "creature": "Ancião de Freixo",
         "enemyCategory": "elite",
@@ -2162,8 +2219,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.controle-de-qualidade",
@@ -2173,7 +2229,6 @@
       {
         "name": "Inspetor de Bolhas",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["humanoid"],
         "creature": "Inspetor de Bolhas",
         "enemyCategory": "common",
@@ -2242,8 +2297,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.coro-do-brejo",
@@ -2253,7 +2307,6 @@
       {
         "name": "Sapo Sacristão",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["beast"],
         "creature": "Sapo Sacristão",
         "enemyCategory": "common",
@@ -2348,8 +2401,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.coroa-no-escuro",
@@ -2359,7 +2411,6 @@
       {
         "name": "Rei das Catacumbas",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["undead"],
         "creature": "Rei das Catacumbas",
         "enemyCategory": "boss",
@@ -2452,8 +2503,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.debaixo-da-falesia",
@@ -2463,7 +2513,27 @@
       {
         "name": "Ostra de Pressão",
         "flavorText": null,
-        "count": 2,
+        "enemyTypes": ["beast"],
+        "creature": "Ostra de Pressão",
+        "enemyCategory": "common",
+        "element": "sonic",
+        "health": 16,
+        "modifiers": {
+          "attack": 5,
+          "defense": 2,
+          "accuracy": 1,
+          "evasion": 3,
+          "celerity": 5,
+          "piercing": 1,
+          "reflection": 2
+        },
+        "vigor": 6,
+        "abilityIds": ["estalo-da-concha"],
+        "behavior": "defensive"
+      },
+      {
+        "name": "Ostra de Pressão",
+        "flavorText": null,
         "enemyTypes": ["beast"],
         "creature": "Ostra de Pressão",
         "enemyCategory": "common",
@@ -2542,8 +2612,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.dentes-na-trilha",
@@ -2553,7 +2622,27 @@
       {
         "name": "Armadilha Andante",
         "flavorText": null,
-        "count": 2,
+        "enemyTypes": ["construct"],
+        "creature": "Armadilha Andante",
+        "enemyCategory": "common",
+        "element": "earth",
+        "health": 16,
+        "modifiers": {
+          "attack": 5,
+          "defense": 2,
+          "accuracy": 1,
+          "evasion": 0,
+          "celerity": 2,
+          "piercing": 1,
+          "reflection": 0
+        },
+        "vigor": 6,
+        "abilityIds": ["mordida-de-ferrugem"],
+        "behavior": "defensive"
+      },
+      {
+        "name": "Armadilha Andante",
+        "flavorText": null,
         "enemyTypes": ["construct"],
         "creature": "Armadilha Andante",
         "enemyCategory": "common",
@@ -2628,8 +2717,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.dizimo-da-horta",
@@ -2639,7 +2727,6 @@
       {
         "name": "Abóbora de Aluguel",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["plant"],
         "creature": "Abóbora de Aluguel",
         "enemyCategory": "elite",
@@ -2727,8 +2814,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.duna-de-navalhas",
@@ -2738,7 +2824,27 @@
       {
         "name": "Raia de Areia",
         "flavorText": null,
-        "count": 2,
+        "enemyTypes": ["beast"],
+        "creature": "Raia de Areia",
+        "enemyCategory": "common",
+        "element": "earth",
+        "health": 16,
+        "modifiers": {
+          "attack": 5,
+          "defense": 2,
+          "accuracy": 1,
+          "evasion": 0,
+          "celerity": 2,
+          "piercing": 1,
+          "reflection": 0
+        },
+        "vigor": 6,
+        "abilityIds": ["mergulho-seco"],
+        "behavior": "defensive"
+      },
+      {
+        "name": "Raia de Areia",
+        "flavorText": null,
         "enemyTypes": ["beast"],
         "creature": "Raia de Areia",
         "enemyCategory": "common",
@@ -2807,8 +2913,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.estouro-da-manada",
@@ -2818,7 +2923,6 @@
       {
         "name": "Bisão de Basalto",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["beast"],
         "creature": "Bisão de Basalto",
         "enemyCategory": "elite",
@@ -2905,8 +3009,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.farofa-em-perigo",
@@ -2916,7 +3019,27 @@
       {
         "name": "Formiga de Piquenique",
         "flavorText": null,
-        "count": 2,
+        "enemyTypes": ["beast"],
+        "creature": "Formiga de Piquenique",
+        "enemyCategory": "common",
+        "element": "organic",
+        "health": 18,
+        "modifiers": {
+          "attack": 5,
+          "defense": 2,
+          "accuracy": 3,
+          "evasion": 1,
+          "celerity": 4,
+          "piercing": 0,
+          "reflection": 0
+        },
+        "vigor": 4,
+        "abilityIds": ["marcha-de-migalhas"],
+        "behavior": "hunter"
+      },
+      {
+        "name": "Formiga de Piquenique",
+        "flavorText": null,
         "enemyTypes": ["beast"],
         "creature": "Formiga de Piquenique",
         "enemyCategory": "common",
@@ -2985,8 +3108,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.farol-a-deriva",
@@ -2996,7 +3118,6 @@
       {
         "name": "Medusa de Tempestade",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["aberration"],
         "creature": "Medusa de Tempestade",
         "enemyCategory": "elite",
@@ -3080,8 +3201,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.ferro-nervoso",
@@ -3091,7 +3211,6 @@
       {
         "name": "Cabrito Magnético",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["beast"],
         "creature": "Cabrito Magnético",
         "enemyCategory": "common",
@@ -3166,8 +3285,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.flor-do-oasis",
@@ -3177,7 +3295,6 @@
       {
         "name": "Cacto de Seda",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["plant"],
         "creature": "Cacto de Seda",
         "enemyCategory": "common",
@@ -3199,7 +3316,6 @@
       {
         "name": "Batedor da Miragem",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["humanoid"],
         "creature": "Batedor da Miragem",
         "enemyCategory": "common",
@@ -3272,8 +3388,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.fome-de-carvao",
@@ -3283,7 +3398,6 @@
       {
         "name": "Salamandra de Fornalha",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["draconic"],
         "creature": "Salamandra de Fornalha",
         "enemyCategory": "common",
@@ -3305,7 +3419,6 @@
       {
         "name": "Arauto Desossado",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["undead"],
         "creature": "Arauto Desossado",
         "enemyCategory": "common",
@@ -3400,8 +3513,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.garimpo-a-dente",
@@ -3411,7 +3523,6 @@
       {
         "name": "Lontra de Pirita",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["beast"],
         "creature": "Lontra de Pirita",
         "enemyCategory": "common",
@@ -3496,8 +3607,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.geodo-com-pulso",
@@ -3507,7 +3617,6 @@
       {
         "name": "Aranha de Ametista",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["beast"],
         "creature": "Aranha de Ametista",
         "enemyCategory": "common",
@@ -3582,8 +3691,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.interdicao-da-viela",
@@ -3593,7 +3701,6 @@
       {
         "name": "Paladino do Cone",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["humanoid"],
         "creature": "Paladino do Cone",
         "enemyCategory": "common",
@@ -3660,8 +3767,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.julgamento-as-cegas",
@@ -3671,7 +3777,6 @@
       {
         "name": "Inquisidor Velado",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["humanoid"],
         "creature": "Inquisidor Velado",
         "enemyCategory": "common",
@@ -3756,8 +3861,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.la-em-pe",
@@ -3767,7 +3871,6 @@
       {
         "name": "Carneiro de Faísca",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["beast"],
         "creature": "Carneiro de Faísca",
         "enemyCategory": "common",
@@ -3836,8 +3939,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.lampiao-sem-dono",
@@ -3847,7 +3949,27 @@
       {
         "name": "Fogo-Fátuo Guloso",
         "flavorText": null,
-        "count": 2,
+        "enemyTypes": ["spirit"],
+        "creature": "Fogo-Fátuo Guloso",
+        "enemyCategory": "common",
+        "element": "fire",
+        "health": 19,
+        "modifiers": {
+          "attack": 5,
+          "defense": 2,
+          "accuracy": 4,
+          "evasion": 4,
+          "celerity": 6,
+          "piercing": 2,
+          "reflection": 0
+        },
+        "vigor": 8,
+        "abilityIds": ["pavio-curto"],
+        "behavior": "aggressive"
+      },
+      {
+        "name": "Fogo-Fátuo Guloso",
+        "flavorText": null,
         "enemyTypes": ["spirit"],
         "creature": "Fogo-Fátuo Guloso",
         "enemyCategory": "common",
@@ -3922,8 +4044,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.lance-de-dentro",
@@ -3933,7 +4054,6 @@
       {
         "name": "Baú de Pregão",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["construct"],
         "creature": "Baú de Pregão",
         "enemyCategory": "common",
@@ -4017,8 +4137,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.lascas-vivas",
@@ -4028,7 +4147,6 @@
       {
         "name": "Lagarto de Obsidiana",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["draconic"],
         "creature": "Lagarto de Obsidiana",
         "enemyCategory": "common",
@@ -4118,8 +4236,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.luar-no-fundo",
@@ -4129,7 +4246,6 @@
       {
         "name": "Enguia de Éter",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["beast"],
         "creature": "Enguia de Éter",
         "enemyCategory": "common",
@@ -4151,7 +4267,6 @@
       {
         "name": "Junco Tecelão",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["plant"],
         "creature": "Junco Tecelão",
         "enemyCategory": "common",
@@ -4219,8 +4334,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.luzes-no-musgo",
@@ -4230,7 +4344,6 @@
       {
         "name": "Mariposa de Lume",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["beast"],
         "creature": "Mariposa de Lume",
         "enemyCategory": "common",
@@ -4305,8 +4418,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.mare-de-pincas",
@@ -4316,7 +4428,6 @@
       {
         "name": "Camarão Pugilista",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["beast"],
         "creature": "Camarão Pugilista",
         "enemyCategory": "common",
@@ -4401,8 +4512,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.o-coracao-da-fabrica",
@@ -4412,7 +4522,6 @@
       {
         "name": "Golem de Três Turnos",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["construct"],
         "creature": "Golem de Três Turnos",
         "enemyCategory": "boss",
@@ -4485,8 +4594,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.o-dorso-da-serra",
@@ -4496,7 +4604,6 @@
       {
         "name": "Dragão de Granito",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["draconic"],
         "creature": "Dragão de Granito",
         "enemyCategory": "boss",
@@ -4590,8 +4697,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.o-marco-se-move",
@@ -4601,7 +4707,6 @@
       {
         "name": "Monólito Peregrino",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["construct"],
         "creature": "Monólito Peregrino",
         "enemyCategory": "common",
@@ -4675,8 +4780,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.o-ninho-assobia",
@@ -4686,7 +4790,6 @@
       {
         "name": "Grifo de Rajada",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["beast"],
         "creature": "Grifo de Rajada",
         "enemyCategory": "common",
@@ -4759,8 +4862,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.o-outro-lado-do-lago",
@@ -4770,7 +4872,6 @@
       {
         "name": "Reflexo Impaciente",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["spirit"],
         "creature": "Reflexo Impaciente",
         "enemyCategory": "common",
@@ -4859,8 +4960,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.o-prado-escuta",
@@ -4870,7 +4970,6 @@
       {
         "name": "Girassol de Vigília",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["plant"],
         "creature": "Girassol de Vigília",
         "enemyCategory": "common",
@@ -4892,7 +4991,6 @@
       {
         "name": "Monólito Peregrino",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["construct"],
         "creature": "Monólito Peregrino",
         "enemyCategory": "common",
@@ -4975,8 +5073,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.o-rio-da-meia-volta",
@@ -4986,7 +5083,6 @@
       {
         "name": "Cavalo de Torrente",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["elemental"],
         "creature": "Cavalo de Torrente",
         "enemyCategory": "elite",
@@ -5075,8 +5171,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.o-sudario-fumega",
@@ -5086,7 +5181,6 @@
       {
         "name": "Peregrino de Cinza",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["undead"],
         "creature": "Peregrino de Cinza",
         "enemyCategory": "common",
@@ -5170,8 +5264,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.o-sulco-reverso",
@@ -5181,7 +5274,6 @@
       {
         "name": "Toupeira de Arado",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["beast"],
         "creature": "Toupeira de Arado",
         "enemyCategory": "common",
@@ -5276,8 +5368,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.o-teixo-oco",
@@ -5287,7 +5378,6 @@
       {
         "name": "Lince da Casca",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["beast"],
         "creature": "Lince da Casca",
         "enemyCategory": "common",
@@ -5356,8 +5446,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.o-trilho-termina-aqui",
@@ -5367,7 +5456,6 @@
       {
         "name": "Vagonete Cego",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["construct"],
         "creature": "Vagonete Cego",
         "enemyCategory": "common",
@@ -5467,8 +5555,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.o-vitral-desce",
@@ -5478,7 +5565,6 @@
       {
         "name": "Serafim dos Cacos",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["celestial"],
         "creature": "Serafim dos Cacos",
         "enemyCategory": "elite",
@@ -5566,8 +5652,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.oasis-de-vidro",
@@ -5577,7 +5662,6 @@
       {
         "name": "Esfinge Solar",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["celestial"],
         "creature": "Esfinge Solar",
         "enemyCategory": "elite",
@@ -5656,8 +5740,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.ovo-com-pavio",
@@ -5667,7 +5750,6 @@
       {
         "name": "Galinha de Estopim",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["beast"],
         "creature": "Galinha de Estopim",
         "enemyCategory": "common",
@@ -5735,8 +5817,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.palha-em-pe",
@@ -5746,7 +5827,6 @@
       {
         "name": "Espantalho de Estopa",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["construct"],
         "creature": "Espantalho de Estopa",
         "enemyCategory": "common",
@@ -5810,8 +5890,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.papelada-pendente",
@@ -5821,7 +5900,6 @@
       {
         "name": "Tabelião de Tinta",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["aberration"],
         "creature": "Tabelião de Tinta",
         "enemyCategory": "elite",
@@ -5898,8 +5976,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.parecer-do-aquario",
@@ -5909,7 +5986,27 @@
       {
         "name": "Polvo Conselheiro",
         "flavorText": null,
-        "count": 2,
+        "enemyTypes": ["beast"],
+        "creature": "Polvo Conselheiro",
+        "enemyCategory": "common",
+        "element": "psychic",
+        "health": 17,
+        "modifiers": {
+          "attack": 5,
+          "defense": 2,
+          "accuracy": 2,
+          "evasion": 3,
+          "celerity": 2,
+          "piercing": 1,
+          "reflection": 0
+        },
+        "vigor": 6,
+        "abilityIds": ["veto-unanime"],
+        "behavior": "defensive"
+      },
+      {
+        "name": "Polvo Conselheiro",
+        "flavorText": null,
         "enemyTypes": ["beast"],
         "creature": "Polvo Conselheiro",
         "enemyCategory": "common",
@@ -6000,8 +6097,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.passo-em-falso",
@@ -6011,7 +6107,6 @@
       {
         "name": "Bota de Alpinista",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["construct"],
         "creature": "Bota de Alpinista",
         "enemyCategory": "common",
@@ -6095,8 +6190,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.pedagio-de-sal",
@@ -6106,7 +6200,6 @@
       {
         "name": "Caranguejo de Bronze",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["beast"],
         "creature": "Caranguejo de Bronze",
         "enemyCategory": "common",
@@ -6128,7 +6221,6 @@
       {
         "name": "Corsário de Lona",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["undead"],
         "creature": "Corsário de Lona",
         "enemyCategory": "common",
@@ -6207,8 +6299,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.pedras-em-marcha",
@@ -6218,7 +6309,27 @@
       {
         "name": "Seixo de Sentinela",
         "flavorText": null,
-        "count": 2,
+        "enemyTypes": ["elemental"],
+        "creature": "Seixo de Sentinela",
+        "enemyCategory": "common",
+        "element": "earth",
+        "health": 15,
+        "modifiers": {
+          "attack": 5,
+          "defense": 2,
+          "accuracy": 0,
+          "evasion": 0,
+          "celerity": 3,
+          "piercing": 2,
+          "reflection": 2
+        },
+        "vigor": 8,
+        "abilityIds": ["rolamento"],
+        "behavior": "aggressive"
+      },
+      {
+        "name": "Seixo de Sentinela",
+        "flavorText": null,
         "enemyTypes": ["elemental"],
         "creature": "Seixo de Sentinela",
         "enemyCategory": "common",
@@ -6307,8 +6418,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.pesca-reversa",
@@ -6318,7 +6428,6 @@
       {
         "name": "Bagre de Bigode",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["beast"],
         "creature": "Bagre de Bigode",
         "enemyCategory": "common",
@@ -6340,7 +6449,6 @@
       {
         "name": "Barqueiro Oco",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["undead"],
         "creature": "Barqueiro Oco",
         "enemyCategory": "common",
@@ -6429,8 +6537,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.pomar-de-vidro",
@@ -6440,7 +6547,6 @@
       {
         "name": "Macieira de Cristal",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["plant"],
         "creature": "Macieira de Cristal",
         "enemyCategory": "common",
@@ -6462,7 +6568,6 @@
       {
         "name": "Mariposa de Lume",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["beast"],
         "creature": "Mariposa de Lume",
         "enemyCategory": "common",
@@ -6535,8 +6640,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.ponte-de-cordas",
@@ -6546,7 +6650,6 @@
       {
         "name": "Serpente Encerada",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["beast"],
         "creature": "Serpente Encerada",
         "enemyCategory": "common",
@@ -6630,8 +6733,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.ponte-de-crosta",
@@ -6641,7 +6743,6 @@
       {
         "name": "Caracol de Magma",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["beast"],
         "creature": "Caracol de Magma",
         "enemyCategory": "common",
@@ -6710,8 +6811,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.porta-entreaberta",
@@ -6721,7 +6821,6 @@
       {
         "name": "Geladeira Arcana",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["construct"],
         "creature": "Geladeira Arcana",
         "enemyCategory": "common",
@@ -6801,8 +6900,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.pressao-no-vermelho",
@@ -6812,7 +6910,27 @@
       {
         "name": "Caldeira de Rebite",
         "flavorText": null,
-        "count": 2,
+        "enemyTypes": ["construct"],
+        "creature": "Caldeira de Rebite",
+        "enemyCategory": "common",
+        "element": "fire",
+        "health": 19,
+        "modifiers": {
+          "attack": 5,
+          "defense": 2,
+          "accuracy": 4,
+          "evasion": 4,
+          "celerity": 4,
+          "piercing": 0,
+          "reflection": 0
+        },
+        "vigor": 4,
+        "abilityIds": ["valvula-de-escape"],
+        "behavior": "hunter"
+      },
+      {
+        "name": "Caldeira de Rebite",
+        "flavorText": null,
         "enemyTypes": ["construct"],
         "creature": "Caldeira de Rebite",
         "enemyCategory": "common",
@@ -6881,8 +6999,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.procissao-sem-fim",
@@ -6892,7 +7009,6 @@
       {
         "name": "Acólito de Cera",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["elemental"],
         "creature": "Acólito de Cera",
         "enemyCategory": "common",
@@ -6914,7 +7030,6 @@
       {
         "name": "Sacerdote do Poente",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["humanoid"],
         "creature": "Sacerdote do Poente",
         "enemyCategory": "common",
@@ -7003,8 +7118,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.quarto-ocupado",
@@ -7014,7 +7128,6 @@
       {
         "name": "Colchão Faminto",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["aberration"],
         "creature": "Colchão Faminto",
         "enemyCategory": "common",
@@ -7081,8 +7194,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.ralo-do-santuario",
@@ -7092,7 +7204,6 @@
       {
         "name": "Guardião da Ventosa",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["celestial"],
         "creature": "Guardião da Ventosa",
         "enemyCategory": "common",
@@ -7177,8 +7288,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.recado-do-ossario",
@@ -7188,7 +7298,6 @@
       {
         "name": "Arauto Desossado",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["undead"],
         "creature": "Arauto Desossado",
         "enemyCategory": "common",
@@ -7257,8 +7366,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.remendo-permanente",
@@ -7268,7 +7376,6 @@
       {
         "name": "Gosma Adesiva",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["aberration"],
         "creature": "Gosma Adesiva",
         "enemyCategory": "common",
@@ -7290,7 +7397,6 @@
       {
         "name": "Geladeira Arcana",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["construct"],
         "creature": "Geladeira Arcana",
         "enemyCategory": "common",
@@ -7363,8 +7469,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.salva-de-honra",
@@ -7374,7 +7479,6 @@
       {
         "name": "Artilheiro de Confete",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["humanoid"],
         "creature": "Artilheiro de Confete",
         "enemyCategory": "common",
@@ -7396,7 +7500,6 @@
       {
         "name": "Inquisidor Velado",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["humanoid"],
         "creature": "Inquisidor Velado",
         "enemyCategory": "common",
@@ -7485,8 +7588,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.sangria-verde",
@@ -7496,7 +7598,6 @@
       {
         "name": "Cipó de Seiva",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["plant"],
         "creature": "Cipó de Seiva",
         "enemyCategory": "common",
@@ -7585,8 +7686,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.segredo-de-confissao",
@@ -7596,7 +7696,27 @@
       {
         "name": "Máscara de Gelo",
         "flavorText": null,
-        "count": 2,
+        "enemyTypes": ["spirit"],
+        "creature": "Máscara de Gelo",
+        "enemyCategory": "common",
+        "element": "frost",
+        "health": 18,
+        "modifiers": {
+          "attack": 5,
+          "defense": 2,
+          "accuracy": 3,
+          "evasion": 4,
+          "celerity": 1,
+          "piercing": 0,
+          "reflection": 0
+        },
+        "vigor": 4,
+        "abilityIds": ["silencio-branco"],
+        "behavior": "hunter"
+      },
+      {
+        "name": "Máscara de Gelo",
+        "flavorText": null,
         "enemyTypes": ["spirit"],
         "creature": "Máscara de Gelo",
         "enemyCategory": "common",
@@ -7671,8 +7791,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.serenata-na-contramao",
@@ -7682,7 +7801,6 @@
       {
         "name": "Trovador Desafinado",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["humanoid"],
         "creature": "Trovador Desafinado",
         "enemyCategory": "common",
@@ -7704,7 +7822,6 @@
       {
         "name": "Baú de Pregão",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["construct"],
         "creature": "Baú de Pregão",
         "enemyCategory": "common",
@@ -7783,8 +7900,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.sombra-a-venda",
@@ -7794,7 +7910,6 @@
       {
         "name": "Mercador de Eclipse",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["demon"],
         "creature": "Mercador de Eclipse",
         "enemyCategory": "common",
@@ -7873,8 +7988,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.sopro-da-fenda",
@@ -7884,7 +7998,6 @@
       {
         "name": "Fole Infernal",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["demon"],
         "creature": "Fole Infernal",
         "enemyCategory": "common",
@@ -7906,7 +8019,6 @@
       {
         "name": "Peregrino de Cinza",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["undead"],
         "creature": "Peregrino de Cinza",
         "enemyCategory": "common",
@@ -7985,8 +8097,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.tranca-apertada",
@@ -7996,7 +8107,6 @@
       {
         "name": "Junco Tecelão",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["plant"],
         "creature": "Junco Tecelão",
         "enemyCategory": "common",
@@ -8096,8 +8206,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.travessia-de-ida",
@@ -8108,7 +8217,6 @@
       {
         "name": "Barqueiro Oco",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["undead"],
         "creature": "Barqueiro Oco",
         "enemyCategory": "common",
@@ -8175,8 +8283,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.tributo-de-sangue",
@@ -8186,7 +8293,6 @@
       {
         "name": "Sanguessuga Real",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["beast"],
         "creature": "Sanguessuga Real",
         "enemyCategory": "common",
@@ -8208,7 +8314,6 @@
       {
         "name": "Cipó de Seiva",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["plant"],
         "creature": "Cipó de Seiva",
         "enemyCategory": "common",
@@ -8275,8 +8380,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.troca-da-guarda",
@@ -8286,7 +8390,6 @@
       {
         "name": "Alabardeiro de Latão",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["construct"],
         "creature": "Alabardeiro de Latão",
         "enemyCategory": "common",
@@ -8355,8 +8458,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.troco-miudo",
@@ -8366,7 +8468,27 @@
       {
         "name": "Duende da Sarjeta",
         "flavorText": null,
-        "count": 2,
+        "enemyTypes": ["humanoid"],
+        "creature": "Duende da Sarjeta",
+        "enemyCategory": "common",
+        "element": "earth",
+        "health": 19,
+        "modifiers": {
+          "attack": 5,
+          "defense": 2,
+          "accuracy": 4,
+          "evasion": 2,
+          "celerity": 3,
+          "piercing": 2,
+          "reflection": 0
+        },
+        "vigor": 8,
+        "abilityIds": ["chuva-de-cobre"],
+        "behavior": "aggressive"
+      },
+      {
+        "name": "Duende da Sarjeta",
+        "flavorText": null,
         "enemyTypes": ["humanoid"],
         "creature": "Duende da Sarjeta",
         "enemyCategory": "common",
@@ -8435,8 +8557,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.turno-extra",
@@ -8446,7 +8567,6 @@
       {
         "name": "Braço de Montagem",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["construct"],
         "creature": "Braço de Montagem",
         "enemyCategory": "common",
@@ -8536,8 +8656,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.ultima-chamada",
@@ -8547,7 +8666,6 @@
       {
         "name": "Sino da Pensão",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["construct"],
         "creature": "Sino da Pensão",
         "enemyCategory": "elite",
@@ -8620,8 +8738,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.velas-ao-chao",
@@ -8631,7 +8748,6 @@
       {
         "name": "Corsário de Lona",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["undead"],
         "creature": "Corsário de Lona",
         "enemyCategory": "common",
@@ -8700,8 +8816,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.vento-de-cauda",
@@ -8711,7 +8826,6 @@
       {
         "name": "Lebre de Pipa",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["beast"],
         "creature": "Lebre de Pipa",
         "enemyCategory": "common",
@@ -8780,8 +8894,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.vesperas-de-ouro",
@@ -8791,7 +8904,6 @@
       {
         "name": "Sacerdote do Poente",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["humanoid"],
         "creature": "Sacerdote do Poente",
         "enemyCategory": "common",
@@ -8876,8 +8988,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.veu-da-cascata",
@@ -8887,7 +8998,27 @@
       {
         "name": "Noiva de Espuma",
         "flavorText": null,
-        "count": 2,
+        "enemyTypes": ["spirit"],
+        "creature": "Noiva de Espuma",
+        "enemyCategory": "common",
+        "element": "water",
+        "health": 15,
+        "modifiers": {
+          "attack": 5,
+          "defense": 2,
+          "accuracy": 0,
+          "evasion": 2,
+          "celerity": 6,
+          "piercing": 2,
+          "reflection": 0
+        },
+        "vigor": 8,
+        "abilityIds": ["arrasto-nupcial"],
+        "behavior": "aggressive"
+      },
+      {
+        "name": "Noiva de Espuma",
+        "flavorText": null,
         "enemyTypes": ["spirit"],
         "creature": "Noiva de Espuma",
         "enemyCategory": "common",
@@ -8982,8 +9113,7 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   },
   {
     "id": "123-123-123.voto-quebrado",
@@ -8993,7 +9123,6 @@
       {
         "name": "Cavaleiro do Bracelete",
         "flavorText": null,
-        "count": 1,
         "enemyTypes": ["undead"],
         "creature": "Cavaleiro do Bracelete",
         "enemyCategory": "common",
@@ -9062,7 +9191,6 @@
           }
         }
       ]
-    },
-    "status": "draft"
+    }
   }
 ]
