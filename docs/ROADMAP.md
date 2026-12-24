@@ -1,6 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
 
-> **Versão:** 1.114 · **Data:** 2026-12-23
+> **Versão:** 1.117 · **Data:** 2026-12-24
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -360,3 +360,6 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.112 | 2026-12-23 | FEAT-47 entregue no backend (T-233 a T-236, CONTRATO v1.147). Falta o frontend implementar e validar contra a API real. |
 | 1.113 | 2026-12-23 | FEAT-47 implementada no frontend com MSW (T-328). Falta validar os oito cenários contra a API real (T-329). |
 | 1.114 | 2026-12-23 | FEAT-47 validada nos dois lados (T-329, CONTRATO v1.148). Oito cenários aprovados na API real. |
+| 1.115 | 2026-12-24 | Aditivo FEAT-22 "Carta nas decisões anteriores ao primeiro ciclo" `proposto (FE)` (CONTRATO v1.149, T-336, REQ-311). FE `aguardando outro lado`: a T-336 espera o aceite do BE. A FEAT-22 continua `validado` no restante. |
+| 1.116 | 2026-12-24 | Aditivo T-336 da FEAT-22 `acordado` (CONTRATO v1.150). FE liberado para a T-336 com MSW; BE implementa a projeção. A FEAT-22 continua `validado` no restante. |
+| 1.117 | 2026-12-24 | Aditivo T-336 da FEAT-22 `implementado (BE)` (T-238, CONTRATO v1.151). Aguarda a T-336 e a validação do FE na API real. A FEAT-22 continua `validado` no restante. |

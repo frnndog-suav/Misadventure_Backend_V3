@@ -279,7 +279,7 @@ describe('DrizzlePartyMapper', () => {
     expect(invited.rngState).toEqual(party.rngState)
     expect(
       PartyPresenter.toHTTP(invited, new Map()).pendingCombatDecision
-    ).toEqual(decision)
+    ).toEqual({ ...decision, card })
     expect(
       invited
         .respondCombatInvite(

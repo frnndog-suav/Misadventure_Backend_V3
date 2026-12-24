@@ -882,7 +882,7 @@ describe('FEAT-22: decisões persistidas', () => {
   afterAll(async () => app?.close())
 
   it.each([true, false])(
-    'REQ-187 / REQ-191: recupera o convite de IA e responde uma vez (aceite %s)',
+    'REQ-187 / REQ-191 / REQ-295: recupera o convite de IA e responde uma vez (aceite %s)',
     async (accept) => {
       const api = () => request(app.getHttpServer())
       const created = await api()
@@ -957,7 +957,9 @@ describe('FEAT-22: decisões persistidas', () => {
         type: 'invite',
         memberId: human.id,
         initiatorMemberId: helper.id,
+        card: { id: wolves, title: decision.cardTitle },
       })
+      expect(opened.body.combat).toBeNull()
       expect((await current()).body.pendingCombatDecision).toEqual(decision)
       expect((await open().expect(200)).body.pendingCombatDecision).toEqual(
         decision
@@ -979,6 +981,7 @@ describe('FEAT-22: decisões persistidas', () => {
           .error.details.reason
       ).toBe('combatDecisionExpired')
       expect(await stored()).toEqual(before)
+      expect((await current()).body.pendingCombatDecision).toEqual(decision)
       const otherOwner = await stored()
       const recruitment = otherOwner.state.combatRecruitment!
       if (recruitment.phase !== 'recruiting') throw new Error('Invite missing')
@@ -1077,6 +1080,8 @@ describe('FEAT-22: decisões persistidas', () => {
       )
       if (accept) {
         const turn = winner.body.pendingCombatDecision
+        expect(winner.body.combat.card).toEqual(decision.card)
+        expect(turn).not.toHaveProperty('card')
         expect(turn).toMatchObject({ type: 'turn', memberId: human.id })
         expect(turn.id).not.toBe(decision.id)
         expect(winner.body.turn.memberId).toBe(helper.id)
@@ -1115,8 +1120,69 @@ describe('FEAT-22: decisões persistidas', () => {
     }
   )
 
+  it('REQ-295: o elenco de um evento traz a carta revelada na ação e no GET', async () => {
+    const api = () => request(app.getHttpServer())
+    const created = await api()
+      .post('/parties')
+      .send({ ...WARRIOR_BODY, aiHelperCount: 1 })
+      .expect(201)
+    const root = '/parties/' + created.body.id
+    const row = DrizzlePartyMapper.toDrizzle(
+      (await repository.findById(created.body.id))!
+    )
+    const [human, helper] = row.state.members
+    const wolves = 'fixture.howling-wolves'
+    row.state.turnOrder = [human.id, helper.id]
+    row.state.turn.memberId = human.id
+    helper.player.zoneId = human.player.zoneId
+    row.state.eventDecks = [{ zoneType: 'urban', cards: [wolves], discard: [] }]
+    await repository.save(DrizzlePartyMapper.toDomain(row))
+
+    const catalog = app.get(CardCatalog)
+    const findCard = catalog.findCard.bind(catalog)
+    vi.spyOn(catalog, 'findCard').mockImplementation(async (cardId) => {
+      const card = await findCard(cardId)
+      if (card?.type === 'zone' && card.id === human.player.zoneId)
+        return { ...card, zoneActions: ['startEvent'] }
+      if (card?.id !== wolves || card.type !== 'combatEvent') return card
+      return {
+        ...card,
+        title: 'Emboscada de Goblins',
+        enemies: [{ ...card.enemies[0], name: 'Goblin Salteador' }],
+        goodOutcome: { ...card.goodOutcome, steps: [] },
+        badOutcome: { ...card.badOutcome, steps: [] },
+      }
+    })
+    const act = (body: object) =>
+      api()
+        .post(root + '/actions')
+        .set('Idempotency-Key', crypto.randomUUID())
+        .send(body)
+        .expect(200)
+    await api()
+      .post(root + '/session')
+      .expect(200)
+    const started = await act({ type: 'startEvent' })
+    const revealed = await act({
+      type: 'revealEvent',
+      encounterId: started.body.randomEventEncounter.id,
+    })
+    const decision = revealed.body.pendingCombatDecision
+    expect(decision).toMatchObject({
+      type: 'roster',
+      card: {
+        id: wolves,
+        title: 'Emboscada de Goblins',
+        enemies: [{ name: 'Goblin Salteador' }],
+      },
+    })
+    expect(revealed.body.combat).toBeNull()
+    const read = await api().get(root).expect(200)
+    expect(read.body.pendingCombatDecision).toEqual(decision)
+  })
+
   it.each([true, false])(
-    'REQ-186 / REQ-188 a REQ-190: confirma elenco e ordem e conclui o chefe (fuga %s)',
+    'REQ-186 / REQ-188 a REQ-190 / REQ-295: confirma elenco e ordem e conclui o chefe (fuga %s)',
     async (escape) => {
       const api = () => request(app.getHttpServer())
       const created = await api()
@@ -1207,6 +1273,7 @@ describe('FEAT-22: decisões persistidas', () => {
       expect(roster).toMatchObject({
         type: 'roster',
         candidateMemberIds: [helper.id],
+        card: { id: dimension.id, title: wolves.title },
       })
       expect(entered.body.turn.actionPoints).toBe(1)
       const confirm = {
@@ -1229,6 +1296,7 @@ describe('FEAT-22: decisões persistidas', () => {
         type: 'order',
         defaultMemberIds: [helper.id, human.id],
         alternativeMemberOrders: [[human.id, helper.id]],
+        card: roster.card,
       })
       const ordered = await act(TURN_KEY, {
         type: 'confirmCombatOrder',
@@ -1237,6 +1305,7 @@ describe('FEAT-22: decisões persistidas', () => {
         memberIds: [human.id, helper.id],
       }).expect(200)
       expect(ordered.body.combat.turn.actorId).toBe(human.id)
+      expect(ordered.body.combat.card).toEqual(roster.card)
       expect(ordered.body.combatUpdates[0].type).toBe('combatStarted')
       const newKey = () => crypto.randomUUID()
       const late = await act(newKey(), {

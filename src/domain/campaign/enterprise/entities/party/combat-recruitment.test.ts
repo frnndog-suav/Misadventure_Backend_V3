@@ -101,7 +101,7 @@ function encounter(
 
 describe('REQ-186 — recrutamento de combate', () => {
   it.each(['quest', 'finalBoss'])(
-    'abre o recrutamento e cobra uma vez em %s',
+    'REQ-186 / REQ-295: abre o recrutamento com a carta e cobra uma vez em %s',
     (source) => {
       const quest: TZoneQuestCard = {
         type: 'zoneQuest',
@@ -171,6 +171,10 @@ describe('REQ-186 — recrutamento de combate', () => {
       expect(decision).toMatchObject({
         type: 'roster',
         candidateMemberIds: ['ai'],
+        card:
+          source === 'finalBoss'
+            ? { id: dimension.id, title: card.title }
+            : { title: quest.title },
       })
       expect(party.turn.actionPoints).toBe(0)
       expect(
@@ -189,6 +193,7 @@ describe('REQ-186 — recrutamento de combate', () => {
       expect(party.combat).toMatchObject({
         id: decision.combatId,
         finalBoss: source === 'finalBoss',
+        card: 'card' in decision ? decision.card : undefined,
       })
       if (source === 'quest')
         expect(party.questAttempt?.encounterId).toBe(decision.combatId)
@@ -411,6 +416,83 @@ describe('REQ-186 — recrutamento de combate', () => {
       declinedMemberIds: ['below'],
     })
     expect(party.rngState).toEqual(rng)
+  })
+})
+
+describe('REQ-295 — carta nas decisões anteriores ao primeiro ciclo', () => {
+  const ambush = makeCombatEventCard({
+    ...card,
+    id: 'fixture.goblin-ambush',
+    title: 'Emboscada de Goblins',
+    enemies: [makeEnemy({ name: 'Goblin Salteador' })],
+  })
+  const catalog = new Map(cards).set(ambush.id, ambush)
+
+  it('REQ-295: elenco e desempate trazem a carta do combate que vai começar', () => {
+    const human = member('human', 'human')
+    const ai = member('ai', 'aiHelper')
+    const { party, combatId } = encounter(
+      [human, ai],
+      human,
+      [ai, human],
+      ambush
+    )
+    const roster = party.pendingCombatDecision!
+    expect(party.combat).toBeNull()
+    expect(roster).toMatchObject({
+      type: 'roster',
+      card: {
+        title: 'Emboscada de Goblins',
+        enemies: [{ name: 'Goblin Salteador' }],
+      },
+    })
+    party.confirmCombatRoster(
+      'human',
+      combatId,
+      roster.id,
+      ['ai'],
+      catalog,
+      now
+    )
+    const order = party.pendingCombatDecision!
+    expect(party.combat).toBeNull()
+    expect(order).toMatchObject({ type: 'order', card: ambush })
+    party.confirmCombatOrder(
+      'human',
+      combatId,
+      order.id,
+      ['human', 'ai'],
+      catalog,
+      now
+    )
+    expect(party.combat?.card).toEqual(ambush)
+    expect(party.pendingCombatDecision).toMatchObject({ type: 'turn' })
+    expect(party.pendingCombatDecision).not.toHaveProperty('card')
+  })
+
+  it('REQ-295: o convite mantém a carta após uma resposta superada', () => {
+    const human = member('human', 'human')
+    const ai = member('ai', 'aiHelper')
+    const { party, combatId } = encounter([human, ai], ai, [human, ai], ambush)
+    const invite = party.pendingCombatDecision!
+    expect(invite).toMatchObject({
+      type: 'invite',
+      cardTitle: ambush.title,
+      card: ambush,
+    })
+    const respond = (decisionId: string) =>
+      party.respondCombatInvite(
+        'human',
+        combatId,
+        decisionId,
+        true,
+        catalog,
+        now
+      )
+    expect(respond('old').value).toBe('combatDecisionExpired')
+    expect(party.pendingCombatDecision).toEqual(invite)
+    expect(respond(invite.id).isRight()).toBe(true)
+    expect(party.combat?.card).toEqual(ambush)
   })
 })
 

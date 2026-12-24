@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.118 · **Data:** 2026-12-23
+> **Versão da spec:** 1.120 · **Data:** 2026-12-24
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -721,6 +721,8 @@ README B.30 (c) aprovado pelo autor em 2026-12-23 (T-232). CONTRATO v1.148, seç
 - **REQ-293 — Objetivos da coleção (FEAT-19, CONTRATO v1.134).** Dado um grupo, quando uma resposta atual devolver Party, então mostrar em objectives a dimensão e o requisito em ordem, quantidades e faltas não negativas por membro, sem somar entre membros. Sem conclusão, steps vazio. Quando um membro reunir tudo, então marcar a coleta concluída e revelar zona e chefe (título e Sem fuga), independente de PA e posição. Se perder o requisito, ocultar de novo. Grupo inexistente mantém 404 PARTY_NOT_FOUND.
 - **REQ-294 — Histórico da coleção.** Dada uma conclusão direta ou por chefe, quando gravar o save, então registrar id, nome e data na mesma transação, em ordem cronológica. Mostrar a sucessora quando preparada e current nulo até lá, inclusive congelado. Ao reabrir save antigo, combinar resumos dos recibos do grupo e do save por dimensão e data, sem inferir lacunas. Recibos históricos podem omitir objectives.
 
+- **REQ-295 — Carta nas decisões anteriores ao primeiro ciclo (FEAT-22, Aditivo T-336, CONTRATO v1.150).** Dado um combate de evento, missão ou chefe final com elenco, convite ou desempate pendente (README 19.5), quando uma resposta atual devolver a Party, então `pendingCombatDecision` (`roster`, `invite`, `order`) traz em `card` a carta gravada no recrutamento, a mesma de `combat.card` quando o combate começar. No chefe final, `card.id` é o da Carta de Dimensão. Vale para saves com recrutamento já pendente, sem mudar o formato do save. `turn` e `reward` não têm `card`. Recibos históricos podem omiti-la.
+
 ## Decisões
 
 - **D-111 — Persistência da FEAT-15.** Salvar quadro, deck de origem, missões e etapas, vínculo de tentativa, concessões e entrega pendente pelas portas existentes. Usar IDs e RNG pelas portas, com transições atômicas e ordem estável. Recusas preservam save, decks e RNG. GET e reabertura não reaplicam progresso e preservam a retomada do nocaute da FEAT-14.
@@ -1380,6 +1382,10 @@ Sem pré-requisito de contrato. Todas as tarefas: unitários com conteúdo de te
 
 - [x] **T-237 — Party.objectives (REQ-293 e REQ-294).** Cobrir os nove cenários do aditivo, persistência, negociação e recuperação legada.
 
+### Aditivo FEAT-22 — Carta nas decisões anteriores ao primeiro ciclo
+
+- [x] **T-238 — `card` em `pendingCombatDecision` (REQ-295).** TDD: os cinco cenários do Aditivo T-336 (elenco, convite, desempate, chefe final e decisão superada).
+
 ## 8. Histórico
 
 | Versão | Data | Mudança |
@@ -1606,3 +1612,5 @@ Sem pré-requisito de contrato. Todas as tarefas: unitários com conteúdo de te
 | 1.116 | 2026-12-23 | FEAT-47 acordada (CONTRATO v1.146) e T-232 concluída. D-227 (f) a (h) confirmadas, sem mudança de formato. |
 | 1.117 | 2026-12-23 | FEAT-47 implementada (CONTRATO v1.147): T-233 a T-235 concluídas. D-227 (i) a (n) com as decisões da implementação; save v13. T-236 aguarda a validação do frontend. |
 | 1.118 | 2026-12-23 | T-236 concluída. FEAT-47 validada nos dois lados após 8/8 cenários da T-329 (CONTRATO v1.148, ROADMAP v1.114). |
+| 1.119 | 2026-12-24 | Aditivo T-336 da FEAT-22 `acordado` (CONTRATO v1.150): REQ-295 e T-238. |
+| 1.120 | 2026-12-24 | T-238 concluída: REQ-295 implementado (CONTRATO v1.151). Aguarda a validação do frontend. |

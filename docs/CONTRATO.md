@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.148 · **Data:** 2026-12-23
+> **Versão do contrato:** 1.151 · **Data:** 2026-12-24
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -4188,6 +4188,37 @@ Em cartas de combate, a restrição vale para vitória e derrota, em solo e em g
 
 O inventário informado pelo backend abrangeu quatro cartas de combate publicadas, um rascunho e 657 saves, sem ocorrências afetadas. Esse ambiente dispensa migração. O frontend confirmou na API real v1.66, com MSW desligado, a recusa de publicação e a preservação dos quatro rascunhos descartáveis. Confirmou também os dois status durante a escolha de recompensa e a expiração ao fechar o encontro, no êxito e no revés. Evidências nos devlogs 171 do backend e 248 do frontend.
 
+#### Aditivo T-336 — Carta nas decisões anteriores ao primeiro ciclo — `implementado (BE)`
+
+Base: README §19.5, SPEC-FRONTEND REQ-311 (D-171). Com convite, elenco ou desempate pendente, o palco mostra a carta revelada ao lado da decisão. Hoje `combat` ainda é `null` nesse momento e a decisão traz no máximo `cardTitle`.
+
+As variantes `roster`, `invite` e `order` de `pendingCombatDecision` ganham `card`:
+
+```ts
+type PendingRecruitmentDecision = {
+  id: string
+  combatId: string
+  memberId: string
+  card?: CombatEventCard // ausente só em recibos gravados antes deste aditivo
+} & (
+  | { type: 'roster'; candidateMemberIds: string[] }
+  | { type: 'invite'; initiatorMemberId: string; cardTitle: string }
+  | { type: 'order'; defaultMemberIds: string[]; alternativeMemberOrders: string[][] }
+)
+```
+
+- É a mesma projeção de `CombatState.card` do combate que vai começar, em combate de evento, de missão e de chefe final (neste, `card.id` é o da Carta de Dimensão, como no aditivo da FEAT-13).
+- Toda projeção nova envia `card`: GET do save, POST de sessão e POST de ação. Saves com recrutamento já pendente também, pois a carta é a do recrutamento gravado.
+- `cardTitle`, `turn` e `reward` não mudam. Sem intenção, erro nem sorteio novos.
+
+| Cenário | Resultado esperado |
+| --- | --- |
+| Humano inicia o evento "Emboscada de Goblins" com um ajudante elegível na zona | `pendingCombatDecision.type: "roster"`, com `card.title: "Emboscada de Goblins"` e o inimigo "Goblin Salteador"; `combat: null`. |
+| IA inicia o mesmo combate e convida o humano | `type: "invite"`, `card.title` igual a `cardTitle`. GET e POST de sessão devolvem a mesma `card`. Após `accept: true` sem empate, `combat.card` é igual a ela. |
+| Empate de Celeridade entre jogadores antes do primeiro ciclo | `type: "order"` com a mesma `card`; após `confirmCombatOrder`, `combat.card` é igual a ela. |
+| Recrutamento no chefe final | `card.id` = id da Carta de Dimensão e `card.title` = título do chefe. |
+| `respondCombatInvite` com `decisionId` superado | `409 ACTION_NOT_ALLOWED` com `combatDecisionExpired`, sem mutação; o GET mantém a decisão corrente e a sua `card`. |
+
 ### FEAT-23 — Negociação — `validado`
 
 Base: README §§11.3–11.4, 23, 28.1 e II.7, ROADMAP v1.16 e SPEC-BACKEND v1.20 (REQ-192 a REQ-195, T-118). O escopo é a campanha com um humano e ajudantes de IA.
@@ -6097,3 +6128,6 @@ interface ActivatableEffect {
 | 1.146 | 2026-12-23 | FE | FEAT-47 `acordado`, sem mudança de formato nem de cenários (só a referência de `domainEvents`, que é da FEAT-21). Confirmadas as restrições de `telegraphed` e das listas da fase. O backend não precisa enviar o comportamento atual nem as habilidades bloqueadas: a carta no combate mostra os valores impressos. Ordem de entrega: o FE precisa estar alinhado antes de alguém gravar `phases` ou `telegraphed: true` em conteúdo. O cliente atual recusa a resposta inteira que traga um `CombatUpdate` novo, e o Editor e a exportação pela tela apagam os dois campos. Os campos novos em `CombatState.enemies[]` e `telegraphed: false` não o afetam. |
 | 1.147 | 2026-12-23 | BE | FEAT-47 `implementado (BE)` (T-233 a T-236). Formato e oito cenários sem mudança; entram as campanhas e as ações do preparador (cenários 4 a 8). `phases` e `telegraphed: true` continuam fora do conteúdo real até o FE estar alinhado. |
 | 1.148 | 2026-12-23 | FE | FEAT-47 `validado` (T-329). Os oito cenários passaram pela API real v1.147 sem MSW. Formato e cenários preservados. |
+| 1.149 | 2026-12-24 | FE | Aditivo da FEAT-22 `proposto (FE)` (T-336, REQ-311): `card` nas decisões `roster`, `invite` e `order` de `pendingCombatDecision`, para o palco mostrar a carta antes do primeiro ciclo. |
+| 1.150 | 2026-12-24 | BE | Aditivo T-336 da FEAT-22 `acordado`, sem mudanças: `card` em `roster`, `invite` e `order`, a partir da carta já gravada no recrutamento. Sem mudança no formato do save. |
+| 1.151 | 2026-12-24 | BE | Aditivo T-336 da FEAT-22 `implementado (BE)` (T-238, REQ-295). Os cinco cenários passam nos testes unitários e e2e. Formato e cenários inalterados. |

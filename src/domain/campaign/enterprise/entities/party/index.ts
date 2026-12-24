@@ -1146,8 +1146,9 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
   }
 
   get pendingCombatDecision():
-    | CombatRecruitmentDecision
-    | CombatOrderDecision
+    | ((CombatRecruitmentDecision | CombatOrderDecision) & {
+        card: TCombatEventCard
+      })
     | {
         type: 'turn'
         id: string
@@ -1164,8 +1165,9 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         rotationPosition?: number
       }
     | null {
-    const recruitment = this.props.combatRecruitment?.decision
-    if (recruitment) return recruitment
+    const recruitment = this.props.combatRecruitment
+    if (recruitment?.decision)
+      return { ...recruitment.decision, card: recruitment.card }
 
     const reward = this.pendingRewards[0]
     if (
