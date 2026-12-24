@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.124 · **Data:** 2026-12-24
+> **Versão da spec:** 1.125 · **Data:** 2026-12-24
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -1627,3 +1627,4 @@ Sem pré-requisito de contrato. Todas as tarefas: unitários com conteúdo de te
 | 1.122 | 2026-12-24 | REQ-279 ajustado (aprovado pelo autor): fugir e encerrar o turno não são mais seguros que um golpe que vence sem nocautear o ajudante. Corrige a regressão da T-219 em REQ-182 (devlog 279). Sem mudança de contrato, save ou regra do jogo. |
 | 1.123 | 2026-12-24 | Aditivo "Um inimigo por bloco" `acordado` (CONTRATO v1.155, README B.31): REQ-296 a REQ-298, D-228 e T-239. Save v14. |
 | 1.124 | 2026-12-24 | T-239 concluída: REQ-296 a REQ-298 implementados (CONTRATO v1.156). Aguarda a validação do frontend. |
+| 1.125 | 2026-12-24 | Aditivo "Um inimigo por bloco" validado nos dois lados após os oito cenários do frontend (T-239, CONTRATO v1.157, ROADMAP v1.124). |

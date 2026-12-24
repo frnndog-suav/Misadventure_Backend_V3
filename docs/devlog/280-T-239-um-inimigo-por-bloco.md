@@ -1,6 +1,6 @@
 # 280 — T-239 — Um inimigo por bloco (aditivo FEAT-04 / FEAT-13 / FEAT-31)
 
-2026-12-24 · aguardando revisão · SPEC-BACKEND v1.124 · CONTRATO v1.156 · Horas 0.25 (auto, 14:30–15:55)
+2026-12-24 · Concluída · SPEC-BACKEND v1.125 · CONTRATO v1.157 · Horas 1 (auto, 14:30–15:55 e 15:56–16:33)
 
 ## Objetivo
 
@@ -61,3 +61,11 @@ Levar CONTRATO v1.156 e ROADMAP v1.123 (junta as duas v1.122, a daqui e a do FE,
 ## Commit sugerido
 
 `feat/one enemy per block (t-239)`
+
+## Revisão 2026-12-24 — validação do frontend
+
+O frontend informou que os oito cenários passaram contra a API real (health 1.156).
+
+Copiados do frontend `docs/CONTRATO.md` v1.157 e `docs/ROADMAP.md` v1.124 (só situação, versão e histórico). Atualizados `docs/SPEC-BACKEND.md` v1.125, o índice e esta entrada. `CONTRACT_VERSION` continua 1.156, a versão implementada, porque formato e código não mudaram. Testes não foram rodados de novo. Sem pendências do aditivo. A API de teste e os dois saves citados em Checks podem ser descartados pelo autor.
+
+Commit sugerido `docs/close one enemy per block after integrated validation (t-239)`

@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.156 · **Data:** 2026-12-24
+> **Versão do contrato:** 1.157 · **Data:** 2026-12-24
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -5781,7 +5781,7 @@ Campanhas do preparador (`node test/prepare-feat-47.cjs campaigns`), já com o c
 7. Silenciar o chefe depois do anúncio: `combatAnnouncementCanceled` com `silenced` na mesma resposta, `announcement: null` e nenhum custo pago. Com efeito de perder o turno, o motivo é `turnSkipped`.
 8. Em grupo, o único alvo anunciado cai ou foge antes da execução: `combatAnnouncementCanceled` com `noTarget`, sem trocar de alvo, e o ataque básico segue o perfil.
 
-### Aditivo FEAT-04 / FEAT-13 / FEAT-31 — Um inimigo por bloco — `implementado (BE)`
+### Aditivo FEAT-04 / FEAT-13 / FEAT-31 — Um inimigo por bloco — `validado`
 
 README 13.1, 14 e 18.1 (B.31 AE1 e AE2); SPEC-FRONTEND REQ-312. Um bloco de `enemies` é um inimigo.
 
@@ -6170,3 +6170,4 @@ interface ActivatableEffect {
 | 1.154 | 2026-12-24 | BE | Revisão do aditivo "Um inimigo por bloco", agora `proposto (BE)`: `count` de entrada vai de 1 a 99; a conversão vale para todo o conteúdo gravado; `{n}` dos erros é sempre o do corpo enviado; respostas idempotentes antigas ficam como gravadas; blocos iguais contam como 1 em `onEnemyDefeated` com `distinct` (README B.31 AE2). Cenários 7 e 8 novos. |
 | 1.155 | 2026-12-24 | FE | Aditivo "Um inimigo por bloco" `acordado`, sem mudança de formato nem de cenários. Ordem de entrega: o cliente atual exige `count` e `copyIndex`, então o backend local só deve ser atualizado junto com a T-338 do FE e depois de criado o save do cenário 6. |
 | 1.156 | 2026-12-24 | BE | Aditivo "Um inimigo por bloco" `implementado (BE)` (T-239). Os tipos `Enemy`, `CombatState` e `CombatParticipant` já aparecem sem `count` e `copyIndex`. Formato e cenários inalterados. Falta o frontend validar na API real, depois de criado o save do cenário 6. |
+| 1.157 | 2026-12-24 | FE | Aditivo "Um inimigo por bloco" `validado` (T-338, SPEC-FRONTEND v2.153): os oito cenários passaram contra o backend real (health 1.156), sem MSW. As entradas com `count` (2, 3, 4, 7 e 8) foram por HTTP, porque o Editor não envia mais o campo. Formato e cenários inalterados. |
