@@ -37,7 +37,9 @@ export class StartSessionUseCase {
         if (!party) return left(new PartyNotFoundError())
         const result = await this.open(party)
         if (result.isLeft()) return left(result.value)
-        if (result.value) await save(party)
+        // Fora de `open` (D-229 e): vale mesmo quando a abertura não muda nada.
+        const unmarked = party.dropPlayTimeMark()
+        if (result.value || unmarked) await save(party)
         return right({ party })
       }
     )

@@ -687,6 +687,7 @@ describe('DrizzlePartyMapper', () => {
         ],
         next: { type: 'frozen' },
         completedAt: '2026-11-26T12:00:00.000Z',
+        playTimeSeconds: 40,
       },
       grandPrizeRewards: ['reward-1', 'reward-2'].map((id) => ({
         id,

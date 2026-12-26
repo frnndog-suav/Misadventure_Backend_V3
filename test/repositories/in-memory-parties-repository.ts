@@ -91,6 +91,8 @@ function snapshot(party: Party): Party {
           ({ source }) => source.type === 'grandPrize'
         )
       ),
+      completedDimensions: structuredClone(party.completedDimensions),
+      playTime: structuredClone(party.playTime),
       lastDimensionCompletion: structuredClone(party.lastDimensionCompletion),
       questRewardDelivery: structuredClone(party.questRewardDelivery),
       boosterQueue: structuredClone(party.boosterQueue),

@@ -209,6 +209,13 @@ import {
 } from '../../random-event'
 import type { TPartyTurn } from '../../party-turn'
 import {
+  countPlayTime,
+  playTimeSeconds,
+  settlePlayTime,
+  type TPlayTime,
+  type TPlayTimeState,
+} from '../../play-time'
+import {
   combatStatusesAfterEnd,
   combatStatusesAfterTurn,
   statusAfterTurn,
@@ -593,6 +600,8 @@ export type TDimensionCompletionResult = {
     | { type: 'nextDimension'; dimensionCardId: string; name: string }
     | { type: 'frozen' }
   completedAt: string
+  /** `null` = já visto (REQ-304); ausente = conclusão anterior à FEAT-48. */
+  playTimeSeconds?: number | null
 }
 
 export type TCompletedDimension = Readonly<{
@@ -603,6 +612,8 @@ export type TCompletedDimension = Readonly<{
 
 export interface TPartyProps {
   completedDimensions?: readonly TCompletedDimension[]
+  /** Tempo na dimensão atual (D-229); ausente = 0, sem marca. */
+  playTime?: TPlayTime
   revision?: number
   name: string
   members: PartyMember[]
@@ -978,6 +989,43 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
 
   get lastDimensionCompletion(): TDimensionCompletionResult | null {
     return this.props.lastDimensionCompletion ?? null
+  }
+
+  get playTime(): TPlayTime | undefined {
+    return this.props.playTime
+  }
+
+  get playTimeSeconds(): number {
+    return playTimeSeconds(this.props.playTime)
+  }
+
+  /** Aviso de tela aberta ou fechada (REQ-301). Não é jogada: `savedAt` não muda (REQ-305). */
+  recordPlayTime(
+    state: TPlayTimeState,
+    at: Date
+  ): Either<'sessionNotActive', void> {
+    if (this.status !== 'inSession') return left('sessionNotActive')
+    this.props.playTime = countPlayTime(this.props.playTime, state, at)
+    return right(undefined)
+  }
+
+  /** Abrir a sessão apaga a marca sem somar (REQ-303). Devolve se havia marca. */
+  dropPlayTimeMark(): boolean {
+    const { playTime } = this.props
+    if (!playTime?.markedAt) return false
+    this.props.playTime = { ...playTime, markedAt: null }
+    return true
+  }
+
+  /** Resumo visto (REQ-304). Devolve se havia tempo a apagar. */
+  acknowledgeDimensionCompletion(): boolean {
+    const completion = this.lastDimensionCompletion
+    if (typeof completion?.playTimeSeconds !== 'number') return false
+    this.props.lastDimensionCompletion = {
+      ...completion,
+      playTimeSeconds: null,
+    }
+    return true
   }
 
   get questRewardDelivery(): QuestRewardDelivery | undefined {
@@ -1905,7 +1953,9 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
           }
         : { type: 'frozen' },
       completedAt: at.toISOString(),
+      playTimeSeconds: playTimeSeconds(settlePlayTime(this.props.playTime, at)),
     }
+    this.props.playTime = undefined
     const base = { occurredAt: at, aggregateId: this.id }
     this.addDomainEvent({
       type: 'TurnEnded',
@@ -7654,6 +7704,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         return left('sessionNotActive')
       case 'inSession':
         this.props.status = 'idle'
+        if (this.props.playTime)
+          this.props.playTime = settlePlayTime(this.props.playTime, at)
         this.props.savedAt = at
         this.addDomainEvent({
           type: 'SessionEnded',

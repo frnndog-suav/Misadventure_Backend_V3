@@ -70,6 +70,23 @@ describe('StartSessionUseCase', () => {
     expect(result.value.party.pullDomainEvents()).toEqual([])
   })
 
+  it.each(['idle', 'inSession'] as const)(
+    'REQ-303: abrir a sessão de um save %s apaga a marca sem somar',
+    async (status) => {
+      const party = makeParty({
+        status,
+        playTime: { elapsedMs: 1_000, markedAt: '2026-11-14T11:59:40.000Z' },
+      })
+      await repository.create(party)
+
+      const result = await sut.execute({ partyId: party.id.toString() })
+
+      expect(result.isRight()).toBe(true)
+      const stored = await repository.findById(party.id.toString())
+      expect(stored?.playTime).toEqual({ elapsedMs: 1_000, markedAt: null })
+    }
+  )
+
   it('REQ-20: inexistente → PARTY_NOT_FOUND', async () => {
     const result = await sut.execute({ partyId: 'nao-existe' })
 

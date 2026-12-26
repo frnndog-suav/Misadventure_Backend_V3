@@ -3262,7 +3262,11 @@ it('REQ-169/REQ-170: avança pela ordem de lançamento com o prêmio pendente do
     publishedCollections: [later.collectionId, next.collectionId],
   })
 
+  markPlayTime(game.party())
   const advanced = await game.accept({ type: 'completeDimension' })
+  // REQ-303: a dimensão seguinte começa com o tempo em 0 e sem marca.
+  expect(advanced.lastDimensionCompletion?.playTimeSeconds).toBe(40)
+  expect(advanced.playTime).toBeUndefined()
   expect(advanced.status).toBe('inSession')
   expect(advanced.dimension.dimensionCardId).toBe(next.id)
   expect(game.playerState()).toMatchObject({
@@ -3451,6 +3455,7 @@ describe('TakePartyActionUseCase — chefe final (T-83)', () => {
       })
     )
     const battle = started.combat!
+    markPlayTime(game.party())
     const victory = await game.accept({
       type: 'combatAttack',
       combatId: battle.id,
@@ -3462,6 +3467,9 @@ describe('TakePartyActionUseCase — chefe final (T-83)', () => {
       resolution: 'victory',
       peakDelta: 23,
     })
+    // REQ-303: a vitória contra o chefe também fecha o tempo da dimensão.
+    expect(victory.lastDimensionCompletion?.playTimeSeconds).toBe(40)
+    expect(victory.playTime).toBeUndefined()
     expect(game.playerState().peak).toBe(58)
     expect(victory.completedDimensions).toEqual([
       {
@@ -3787,7 +3795,11 @@ it('REQ-171/REQ-172: reabre o save congelado, projeta idle após publicação e 
     },
     additionalCards: [shard, next, city],
   })
+  markPlayTime(game.party())
   const frozen = await game.accept({ type: 'completeDimension' })
+  // REQ-303: o congelamento e o descongelamento (abaixo) preservam o total.
+  expect(frozen.lastDimensionCompletion?.playTimeSeconds).toBe(40)
+  expect(frozen.playTime).toBeUndefined()
   expect(frozen.status).toBe('frozen')
   expect(frozen.lastDimensionCompletion?.next).toEqual({ type: 'frozen' })
   expect(frozen.pendingRewards).toHaveLength(1)
@@ -3892,6 +3904,34 @@ it('REQ-171/REQ-172: reabre o save congelado, projeta idle após publicação e 
   )
 })
 
+it('REQ-303: a conclusão na vez de um ajudante de IA fecha o tempo', async () => {
+  const shard = makeItemCard({ id: 'fixture.shard', completionItem: true })
+  const game = setup({
+    completion: {
+      zoneTitle: harbor.title,
+      requirement: [{ cardId: shard.id, count: 1 }],
+      grandPrize: { cards: [], gold: 0 },
+      finalBoss: null,
+    },
+    otherMember: makePlayerState({
+      completionItems: [{ cardId: shard.id, quantity: 1 }],
+    }),
+    otherMemberKind: 'aiHelper',
+    additionalCards: [shard],
+  })
+  await game.accept({ type: 'endTurn' })
+  markPlayTime(game.party())
+
+  const result = await game.aiTurn()
+
+  if (result.isLeft()) throw new Error(result.value.message)
+  expect(game.party().lastDimensionCompletion).toMatchObject({
+    completedByMemberId: 'member-2',
+    playTimeSeconds: 40,
+  })
+  expect(game.party().playTime).toBeUndefined()
+})
+
 it('REQ-183 / FEAT-21: captura as fases públicas mesmo após encerrar o encontro', async () => {
   const game = setup({
     eventDecks: [
@@ -3920,6 +3960,14 @@ it('REQ-183 / FEAT-21: captura as fases públicas mesmo após encerrar o encontr
     },
   ])
 })
+
+/** 30 s já somados e uma marca de 10 s antes do relógio do `setup`. */
+function markPlayTime(party: ReturnType<typeof makeParty>) {
+  for (const time of ['11:59:20', '11:59:50']) {
+    const at = fixedClock(`2026-11-20T${time}.000Z`).now()
+    expect(party.recordPlayTime('active', at).isRight()).toBe(true)
+  }
+}
 
 function setup({
   requirements = [minimum],
@@ -4081,6 +4129,7 @@ function setup({
   const handCopies = () => playerState().handCopies ?? []
   return {
     accept,
+    aiTurn: () => sut.executeAiTurn(party),
     catalog,
     refuse,
     start,

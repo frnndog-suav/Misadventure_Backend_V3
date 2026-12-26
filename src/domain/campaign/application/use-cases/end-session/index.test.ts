@@ -67,6 +67,19 @@ describe('EndSessionUseCase', () => {
     expect(party.savedAt.toISOString()).toBe(BEFORE)
   })
 
+  it('REQ-303: soma o intervalo pendente e apaga a marca', async () => {
+    const party = makeParty({
+      status: 'inSession',
+      playTime: { elapsedMs: 1_000, markedAt: '2026-11-14T11:59:40.000Z' },
+    })
+    await repository.create(party)
+
+    await sut.execute({ partyId: party.id.toString() })
+
+    const stored = await repository.findById(party.id.toString())
+    expect(stored?.playTime).toEqual({ elapsedMs: 21_000, markedAt: null })
+  })
+
   it('REQ-21: inexistente → PARTY_NOT_FOUND', async () => {
     const result = await sut.execute({ partyId: 'nao-existe' })
 

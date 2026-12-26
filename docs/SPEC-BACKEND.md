@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.126 · **Data:** 2026-12-26
+> **Versão da spec:** 1.127 · **Data:** 2026-12-26
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -1414,7 +1414,7 @@ Sem pré-requisito de contrato. Todas as tarefas: unitários com conteúdo de te
 
 Contrato necessário: já `acordado` (CONTRATO v1.159). Sem carta nova, sem chave de laboratório e sem migração do Drizzle.
 
-- [ ] **T-240 — Domínio do tempo (REQ-301 a REQ-305, D-229).** TDD: contagem, limites e relógio que volta; casos de uso do aviso e do resumo visto, com a ordem dos erros; encerrar sessão, abrir sessão e as três formas de conclusão; `PlayTimeInvalidError`. O repositório em memória passa a copiar o tempo e o histórico. **Verificação:** unitários.
+- [x] **T-240 — Domínio do tempo (REQ-301 a REQ-305, D-229).** TDD: contagem, limites e relógio que volta; casos de uso do aviso e do resumo visto, com a ordem dos erros; encerrar sessão, abrir sessão e as três formas de conclusão; `PlayTimeInvalidError`. O repositório em memória passa a copiar o tempo e o histórico. Antecipado da T-241: `playTimeSeconds` opcional no schema do mapper, para o save com dimensão concluída continuar abrindo. **Verificação:** unitários.
 - [ ] **T-241 — Persistência (REQ-300, REQ-303 a REQ-305, D-229, D-230).** TDD com PostgreSQL: tempo no save e save anterior; `revision` parada nos dois POSTs e subindo nas demais gravações; limpeza dos recibos no `acknowledge` e na nova conclusão; histórico legado em `findAll`. **Verificação:** testes do mapper e e2e com banco.
 - [ ] **T-242 — Rotas (REQ-299 a REQ-305, D-229 (e), D-230).** TDD e2e dos doze cenários do contrato: `GET /catalog/dimensions`, os dois POSTs, `PartySummary`, `playTimeSeconds` nas respostas e nos recibos, marca apagada em `PartyAdvanceService` e entrada de `/parties/*/play-time` no filtro de JSON malformado. **Verificação:** e2e dos controllers e regressão de sessão, conclusão e lista.
 - [ ] **T-243 — Entrega da FEAT-48.** Preparador com `fixture-next` e um grupo com ajudantes pronto para concluir, `curl` dos cenários, `/contrato` marca `implementado (BE)`; `validado` com o retorno do frontend.
@@ -1653,3 +1653,4 @@ Contrato necessário: já `acordado` (CONTRATO v1.159). Sem carta nova, sem chav
 | 1.124 | 2026-12-24 | T-239 concluída: REQ-296 a REQ-298 implementados (CONTRATO v1.156). Aguarda a validação do frontend. |
 | 1.125 | 2026-12-24 | Aditivo "Um inimigo por bloco" validado nos dois lados após os oito cenários do frontend (T-239, CONTRATO v1.157, ROADMAP v1.124). |
 | 1.126 | 2026-12-26 | FEAT-48 planejada (CONTRATO v1.159, README B.32): REQ-299 a REQ-305, D-229, D-230 e T-240 a T-243. Sem migração do Drizzle. |
+| 1.127 | 2026-12-26 | T-240 concluída: domínio do tempo da partida (REQ-301 a REQ-305). Persistência na T-241 e rotas na T-242. |

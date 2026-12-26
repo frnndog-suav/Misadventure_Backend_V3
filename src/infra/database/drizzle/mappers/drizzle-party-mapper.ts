@@ -542,6 +542,7 @@ const dimensionCompletion = z.strictObject({
     }),
   ]),
   completedAt: z.iso.datetime(),
+  playTimeSeconds: count.nullable().optional(),
 })
 const boosterOpeningSchema = z.strictObject({
   boosterCardId: id,
