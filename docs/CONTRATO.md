@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.157 · **Data:** 2026-12-24
+> **Versão do contrato:** 1.159 · **Data:** 2026-12-26
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -378,6 +378,15 @@ Base dos nomes no código dos dois lados e dos termos com destaque e tooltip (RE
 | Restrição de especialização | `specializationRestriction` | equipamento e habilidade |
 | Slot de habilidade | `EnchantmentKind` `ability` | README 25.3 |
 | Referência às habilidades | `abilityIds` / `abilityId` | entrada do editor |
+
+### 2.24 Modo de jogo e tempo da partida (README 1.4, 28.1) — FEAT-48
+
+| Termo | Identificador | Observação |
+|---|---|---|
+| Ordem da campanha | `CatalogDimension` (`GET /catalog/dimensions`) | dimensões lançadas, por `releaseOrder` |
+| Tempo da partida (na dimensão) | `playTimeSeconds` | segundos inteiros, contados pelo backend |
+| Aviso de tempo / contando / pausado | `play-time` / `active` / `paused` | |
+| Resumo da conclusão visto | `dimension-completion/acknowledge` | apaga o tempo |
 
 ## 3. Features
 
@@ -5817,6 +5826,125 @@ README 13.1, 14 e 18.1 (B.31 AE1 e AE2); SPEC-FRONTEND REQ-312. Um bloco de `ene
 7. Substituir a carta com `enemies.0.count: 100` → `400` `CONTENT_INVALID` com `fields` apontando `enemies.0.count`; a carta não muda.
 8. Enviar os blocos A (`count: 3`) e B com `health: 0` → `400` `CONTENT_INVALID` com `fields` apontando `enemies.1.health` (não `enemies.3.health`); a carta não muda.
 
+### FEAT-48 — Modo de jogo, continuar campanha e tempo da partida — `acordado`
+
+Origem: pedido do autor de 2026-12-26 (SPEC-FRONTEND v2.157, REQ-314 a REQ-319, D-177). Regras: README 28.1 e B.32 (AF1 e AF2). O frontend precisa de três coisas novas: a ordem das dimensões lançadas, mais dados em cada save da lista e o tempo da partida.
+
+**Altera:** `PartySummary` (FEAT-05) ganha dois campos e `DimensionCompletionResult` (FEAT-19) ganha um. Tudo é aditivo.
+
+**Fora desta FEAT:** campo de modo no save e filtro por modo. Todo save é de campanha, e o campo entra com o segundo modo (decisão do autor de 2026-12-26). Também ficam fora a data de lançamento das dimensões e a lista por dono, que depende da FEAT-25.
+
+#### Endpoints
+
+| Método | Rota | Pedido | Resposta | Erros |
+|---|---|---|---|---|
+| GET | `/catalog/dimensions` | — | `200` `CatalogDimension[]` | — |
+| POST | `/parties/:partyId/play-time` | `PlayTimeRequest` | `204` | `400` `PLAY_TIME_INVALID`, `404` `PARTY_NOT_FOUND`, `409` `PARTY_SESSION_NOT_ACTIVE` |
+| POST | `/parties/:partyId/dimension-completion/acknowledge` | — | `204` | `404` `PARTY_NOT_FOUND` |
+
+#### Tipos
+
+```ts
+/** Uma por Carta de Dimensão `published`, em `releaseOrder` crescente. */
+interface CatalogDimension {
+  dimensionCardId: string
+  name: string
+  collectionId: string
+  collectionName: string
+  releaseOrder: number
+  /** Arte da Carta de Dimensão (FEAT-35) e a miniatura (FEAT-40); `null` = sem arte. */
+  imageUrl: string | null
+  thumbnailUrl: string | null
+}
+
+interface PartySummary {
+  // … campos atuais
+  /**
+   * Dimensão em andamento. `null` no save congelado e enquanto a sucessora não é
+   * preparada, como em `PartyObjectives.current`.
+   */
+  currentDimension: {
+    dimensionCardId: string
+    name: string
+    collectionId: string
+    collectionName: string
+    /** Rodada atual. */
+    round: number
+    /** Tempo da partida nesta dimensão. */
+    playTimeSeconds: number
+  } | null
+  /** Tamanho de `PartyObjectives.completedDimensions`. */
+  completedDimensionCount: number
+}
+
+interface PlayTimeRequest {
+  /** `active`: a tela da partida está visível. `paused`: deixou de estar. */
+  state: 'active' | 'paused'
+}
+
+interface DimensionCompletionResult {
+  // … campos atuais
+  /** Tempo da dimensão concluída. `null` = já visto e apagado, ou conclusão anterior a esta FEAT. */
+  playTimeSeconds: number | null
+}
+
+/** `details` do erro PLAY_TIME_INVALID. */
+interface PlayTimeInvalidDetails {
+  fields: { field: 'state' | null; reason: 'invalidBody' | 'required' | 'invalidValue' }[]
+}
+```
+
+#### Como o tempo é contado
+
+O frontend envia `active` ao mostrar a partida e a cada 30 s enquanto ela está visível, e `paused` ao deixar de estar. O backend usa só o próprio relógio e guarda, por save, o tempo somado e o instante do último `active` (a marca).
+
+- **`active`:** se há marca com até 60 s, soma o intervalo desde ela. A marca passa a ser agora. Sem marca, ou com marca mais antiga, nada é somado: o intervalo não é prova de tela aberta.
+- **`paused`:** soma pela mesma regra e apaga a marca.
+- **Encerrar sessão, concluir a dimensão e abrir a sessão** apagam a marca. Os dois primeiros somam antes o intervalo pendente, pela mesma regra.
+- **Conclusão:** o total vai para `lastDimensionCompletion.playTimeSeconds` na mesma transação, e o tempo do save volta a 0. O tempo da próxima dimensão começa no primeiro `active` seguinte.
+- **Duas telas do mesmo save** dividem a mesma marca, então o tempo nunca conta em dobro.
+- **O que não muda:** os dois POSTs desta FEAT não alteram `savedAt` nem `revision`, não disparam vezes automáticas e são aceitos com avanço de IA pendente (sem `ACTION_ADVANCE_PENDING`).
+- O valor sai em segundos inteiros, arredondado para baixo.
+- **Saves anteriores** começam em 0. Conclusões já gravadas leem `null`.
+
+#### Como o tempo é apagado
+
+- `acknowledge` grava `playTimeSeconds: null` em `lastDimensionCompletion`. O resto do resumo continua como na FEAT-19.
+- O valor também some dos **recibos** já gravados do grupo (FEAT-20 e FEAT-21), que guardam o `Party` inteiro. Reenviar a chave depois disso devolve o mesmo recibo com `playTimeSeconds: null`.
+- É idempotente: repetir, ou chamar sem conclusão gravada, devolve `204`. Vale também em save `idle` ou `frozen`.
+- Abandonar o save apaga o tempo junto com ele.
+
+Mensagem: `PLAY_TIME_INVALID` "Aviso de tempo inválido.".
+
+#### Esclarecimentos (v1.159, BE)
+
+- **Ordem dos erros no `play-time`:** 404 → 400 → 409. JSON malformado dá `400` com `invalidBody` antes de tudo. Campo a mais é ignorado. Save `frozen` dá `409`, como o `idle`.
+- **Limite:** um intervalo de exatamente 60 s conta. A soma guarda milissegundos; só a saída é arredondada. Se o relógio do servidor voltar, soma 0.
+- **Abrir a sessão:** todo `POST …/session` aceito apaga a marca, mesmo com a sessão já aberta. Com duas telas, perde-se no máximo o intervalo desde o último aviso. Reenviar uma chave já concluída não mexe na marca.
+- **Nova conclusão:** também apaga dos recibos o tempo da conclusão anterior, mesmo sem `acknowledge` (README B.32 AF2).
+- **Recibos anteriores à FEAT-48:** voltam com `playTimeSeconds: null` quando têm conclusão. O campo nunca falta.
+- **`currentDimension.name` e `collectionName`** são os nomes atuais do catálogo, como em `objectives.current`.
+- **Cenário 3:** o `revision` é conferido em `GET /parties/:partyId`, porque a lista não traz esse campo.
+
+#### Cenários de validação
+
+Contra a `fixture` da FEAT-19 (`fixture-next` com a "Segunda Dimensão", `releaseOrder` 2). `G` = grupo solo criado e com a sessão aberta. Nos testes do backend, o relógio é controlado; na validação integrada, os tempos são reais, com tolerância de 2 s.
+
+| # | Dado / Quando | Então |
+|---|---|---|
+| 1 | `fixture-next` publicada; `GET /catalog/dimensions` | `200` com duas entradas, nesta ordem: `fixture.test-dimension` ("Dimensão de Teste", `collectionId: "fixture"`, `collectionName: "Coleção de Teste"`, `releaseOrder: 1`) e `fixture-next.next-dimension` ("Segunda Dimensão", `releaseOrder: 2`). Com `fixture-next` em rascunho, só a primeira. |
+| 2 | `G` recém-criado; `GET /parties` | Item de `G` com `completedDimensionCount: 0` e `currentDimension` = `{ "dimensionCardId": "fixture.test-dimension", "name": "Dimensão de Teste", "collectionId": "fixture", "collectionName": "Coleção de Teste", "round": 1, "playTimeSeconds": 0 }`. |
+| 3 | `active`; 30 s depois, `active`; 10 s depois, `paused` | Três `204`. `GET /parties` mostra `playTimeSeconds: 40`, com `savedAt` e `revision` iguais aos de antes. |
+| 4 | Depois do 3, 5 min sem avisos e um `active` | `playTimeSeconds` continua 40. |
+| 5 | `active` e, 61 s depois, outro `active` | Nada é somado. |
+| 6 | `active`; 20 s depois, `POST …/session/end` | Soma 20 s. Um `active` seguinte → `409` `PARTY_SESSION_NOT_ACTIVE`. |
+| 7 | `{ "state": "x" }` | `400` `PLAY_TIME_INVALID` com `fields: [{ "field": "state", "reason": "invalidValue" }]`. Em `/parties/nope/play-time` com corpo válido → `404` `PARTY_NOT_FOUND`. |
+| 8 | Com 40 s somados e sem marca, `completeDimension` com a sucessora publicada | `lastDimensionCompletion.playTimeSeconds: 40`, igual no GET. `GET /parties`: `completedDimensionCount: 1`, `currentDimension` = "Segunda Dimensão", `round: 1`, `playTimeSeconds: 0`. |
+| 9 | Depois do 8, `acknowledge` duas vezes | Dois `204`. O GET devolve o mesmo resumo com `playTimeSeconds: null`. |
+| 10 | Grupo com ajudantes de IA: concluir com `Idempotency-Key`, `acknowledge` e reenviar a mesma chave e corpo | O recibo volta igual, exceto `lastDimensionCompletion.playTimeSeconds: null`. |
+| 11 | Concluir sem sucessora publicada | Save `frozen`, `currentDimension: null`, `completedDimensionCount: 1` e o tempo no resumo. `acknowledge` → `204` e `null`. |
+| 12 | `/parties/nope/dimension-completion/acknowledge` | `404` `PARTY_NOT_FOUND`. |
+
 ## 4. Códigos de erro
 
 | Código | Quando acontece | FEAT |
@@ -5855,6 +5983,7 @@ README 13.1, 14 e 18.1 (B.31 AE1 e AE2); SPEC-FRONTEND REQ-312. Um bloco de `ene
 | `IMPORT_TOO_LARGE` | Corpo do import acima de 50 MB (413). Nada é gravado. | FEAT-35 |
 | `BUILD_INVALID` | Corpo de `build-check` malformado (400). | FEAT-39 |
 | `PREFERENCES_INVALID` | Preferência com forma ou id inválido (400). | FEAT-39 |
+| `PLAY_TIME_INVALID` | Aviso de tempo da partida malformado (400); `details.fields` diz o campo e o motivo. | FEAT-48 |
 
 ### Aditivo FEAT-13 / FEAT-20 — Nocaute encerra buffs temporários e desfechos opcionais no combate — `validado`
 
@@ -6171,3 +6300,5 @@ interface ActivatableEffect {
 | 1.155 | 2026-12-24 | FE | Aditivo "Um inimigo por bloco" `acordado`, sem mudança de formato nem de cenários. Ordem de entrega: o cliente atual exige `count` e `copyIndex`, então o backend local só deve ser atualizado junto com a T-338 do FE e depois de criado o save do cenário 6. |
 | 1.156 | 2026-12-24 | BE | Aditivo "Um inimigo por bloco" `implementado (BE)` (T-239). Os tipos `Enemy`, `CombatState` e `CombatParticipant` já aparecem sem `count` e `copyIndex`. Formato e cenários inalterados. Falta o frontend validar na API real, depois de criado o save do cenário 6. |
 | 1.157 | 2026-12-24 | FE | Aditivo "Um inimigo por bloco" `validado` (T-338, SPEC-FRONTEND v2.153): os oito cenários passaram contra o backend real (health 1.156), sem MSW. As entradas com `count` (2, 3, 4, 7 e 8) foram por HTTP, porque o Editor não envia mais o campo. Formato e cenários inalterados. |
+| 1.158 | 2026-12-26 | FE | FEAT-48 `proposto (FE)` (REQ-314 a REQ-319, README B.32): `GET /catalog/dimensions`; `PartySummary` com `currentDimension` e `completedDimensionCount`; tempo da partida por dimensão com `POST …/play-time`, `playTimeSeconds` na conclusão e `POST …/dimension-completion/acknowledge`, que o apaga. Glossário §2.24 e erro `PLAY_TIME_INVALID`. Doze cenários. |
+| 1.159 | 2026-12-26 | BE | FEAT-48 `acordado`, sem mudança de formato. `PartySummary` ganha dois campos (o texto dizia quatro). Esclarecidos: ordem dos erros, limite de 60 s, marca ao abrir a sessão, tempo antigo nos recibos, nomes do catálogo e o cenário 3. |

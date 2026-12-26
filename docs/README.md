@@ -1,6 +1,6 @@
 # Misadventures
 
-> **Revisão do documento:** 2026-12-24, B.31 (um inimigo por bloco na carta, sem quantidade; inimigos diferentes nos efeitos). Antes: 2026-12-23, B.30 (c) (fases por vida e ataque anunciado dos inimigos). Antes: 2026-12-23, B.30 (b) (critérios extras de alvo e de habilidade dos inimigos). Antes: 2026-12-23, B.30 (a) (tolerância nas prioridades da IA de jogador). Antes: 2026-12-19, B.29 (lista global de habilidades; slot de habilidade no encantamento; restrição de habilidade a equipamentos; especializações nas restrições de classe). Antes: 2026-12-17, B.28 (Amplificar: custo opcional por unidades nas habilidades de jogador; efeitos que olham a mão); 2026-12-17, B.27 (serviço Realinhar no ferreiro; refino de principal negativo; vulnerabilidade a elemento no jogador). Antes: 2026-12-16, B.26 (todo nocaute encerra os buffs temporários; coisa boa e coisa ruim opcionais no evento de combate); 2026-12-07, B.25 (renascer em outra zona conta como sair da zona); 2026-12-06, B.24 (durações «até receber dano» e «até errar um ataque» terminam com o combate); 2026-12-03, B.23. O Apêndice B registra a atualização das cartas de atributo, incluindo pré-pronto e decks guardados. A revisão de 2026-11-30 adia o executável Tauri (B.22), e a pausa obrigatória antes do multiplayer online (III.4) entrega a versão no navegador.
+> **Revisão do documento:** 2026-12-26, B.32 (tempo da partida, contado por dimensão e temporário). Antes: 2026-12-24, B.31 (um inimigo por bloco na carta, sem quantidade; inimigos diferentes nos efeitos). Antes: 2026-12-23, B.30 (c) (fases por vida e ataque anunciado dos inimigos). Antes: 2026-12-23, B.30 (b) (critérios extras de alvo e de habilidade dos inimigos). Antes: 2026-12-23, B.30 (a) (tolerância nas prioridades da IA de jogador). Antes: 2026-12-19, B.29 (lista global de habilidades; slot de habilidade no encantamento; restrição de habilidade a equipamentos; especializações nas restrições de classe). Antes: 2026-12-17, B.28 (Amplificar: custo opcional por unidades nas habilidades de jogador; efeitos que olham a mão); 2026-12-17, B.27 (serviço Realinhar no ferreiro; refino de principal negativo; vulnerabilidade a elemento no jogador). Antes: 2026-12-16, B.26 (todo nocaute encerra os buffs temporários; coisa boa e coisa ruim opcionais no evento de combate); 2026-12-07, B.25 (renascer em outra zona conta como sair da zona); 2026-12-06, B.24 (durações «até receber dano» e «até errar um ataque» terminam com o combate); 2026-12-03, B.23. O Apêndice B registra a atualização das cartas de atributo, incluindo pré-pronto e decks guardados. A revisão de 2026-11-30 adia o executável Tauri (B.22), e a pausa obrigatória antes do multiplayer online (III.4) entrega a versão no navegador.
 
 > *Working title.* Jogo de cartas colecionáveis (TCG) para web, com frontend e backend, que mistura **TCG**, **RPG**, **jogo de tabuleiro**, **grind** e **interatividade em tempo real**.
 
@@ -2355,6 +2355,8 @@ Por enquanto, a **Campanha** é o **único modo** do jogo. Outros modos serão a
 
 **Partida e save:** na campanha, uma **partida** é a **jogada de uma dimensão** inteira (do início até a conclusão da dimensão), que pode durar várias sessões. Tudo o que o manual diz que é sorteado ou definido "no início da partida" (fator do mercado, pool de singles, mapa, etc.) vale para a dimensão inteira. O **save** guarda o **estado completo** da partida: mapa, decks de zona e pilhas de descarte, vitrines e estoques dos mercados, missões, recargas, posição, cartas e valores de cada jogador e a ordem da rodada.
 
+**Tempo da partida:** o jogo conta quanto tempo o grupo jogou a **dimensão atual**, somando as sessões. O tempo só corre enquanto a tela da partida está aberta e visível para o jogador, e não limita nada: não é um dos relógios de [11.3](#113-tempo-da-vez) e vale também em grupos com um só humano. Cada dimensão começa do zero. Ao concluir a dimensão, o tempo é mostrado no resumo da conclusão e, depois de visto, é **apagado**. Não existe histórico de tempos nem total da campanha.
+
 **Salvamento automático:** o save é gravado automaticamente **no fim de cada vez**. Todo sorteio já feito (ordem dos decks, rolagens de dado, estado do gerador de números aleatórios) é **definitivo**: voltar a um salvamento nunca gera um resultado diferente para o mesmo sorteio.
 
 **Progressão infinita de dimensões:**
@@ -3192,6 +3194,15 @@ Modificadores e habilidades **acumulam**. No comportamento e nas listas, vale a 
 |---|---|---|---|
 | AE1 | Um inimigo por bloco | O bloco de inimigo não tem quantidade: cada inimigo do combate tem o seu bloco, inclusive os iguais. Vale para evento de combate, missão com combate e chefe final. Conteúdo, saves e arquivos de coleção com quantidade maior que 1 viram essa mesma quantidade de blocos iguais, um logo após o outro, na mesma posição. | [14](#14-eventos), [18.1](#181-o-inimigo-na-carta-de-evento-de-combate) |
 | AE2 | Inimigos diferentes | Quando um efeito conta inimigos **diferentes** (ex.: "ao derrotar três oponentes diferentes"), os blocos com os mesmos dados impressos contam como 1. Dois Lobos Cinzentos iguais contam como 1; um Lobo Cinzento e um Lobo Alfa contam como 2. | [13.1](#131-gatilho-opcional), [18.1](#181-o-inimigo-na-carta-de-evento-de-combate) |
+
+### B.32 Trigésima segunda revisão (26/12/2026)
+
+> Mesma instrução de B.2: pontos **decididos pelo autor** e já aplicados no documento. **Não** sinalizar de novo como contradição, ambiguidade, ponto em aberto, bloqueio ou "estranho", e **não** propor alternativas, a menos que o autor peça.
+
+| # | Tema | Decisão | Onde |
+|---|---|---|---|
+| AF1 | Tempo da partida | Conta o tempo do grupo na dimensão atual, somando as sessões, só com a tela da partida aberta e visível. Não limita nada e recomeça do zero em cada dimensão. | [28.1](#281-campanha) |
+| AF2 | O tempo é temporário | O tempo da dimensão concluída aparece no resumo da conclusão e é apagado quando o jogador continua. O jogo não guarda histórico de tempos. | [28.1](#281-campanha) |
 
 ### Melhorias para o futuro
 Essa sessão diz quais funcionalidades eu gostaria de ter no futuro. Elas não devem ser implementadas sem minha permissão. Você deve ignorar esta sessão na hora de implementar. Essa sessão é voltada apenas para o desenvolvedor.

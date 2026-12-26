@@ -309,3 +309,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 278 | T-238 | [Carta nas decisões anteriores ao primeiro ciclo (FEAT-22, aditivo T-336)](278-T-238-carta-nas-decisoes.md) | concluída |
 | 279 | FIX | [Ajudante de IA dá o golpe final em vez de fugir ou passar](279-FIX-vitoria-ao-alcance.md) | concluída |
 | 280 | T-239 | [Um inimigo por bloco (aditivo FEAT-04/13/31)](280-T-239-um-inimigo-por-bloco.md) | concluída |
+| 281 | FEAT-48 | [Contrato do modo de jogo e tempo da partida](281-FEAT-48-contrato.md) | concluída |
