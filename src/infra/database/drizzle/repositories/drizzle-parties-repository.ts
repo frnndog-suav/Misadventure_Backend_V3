@@ -1,8 +1,12 @@
 import { isDeepStrictEqual } from 'node:util'
 import { Inject, Injectable, Optional } from '@nestjs/common'
-import { and, eq, isNull, sql } from 'drizzle-orm'
+import { and, eq, inArray, isNull, sql } from 'drizzle-orm'
 import { PartiesRepository } from '@/domain/campaign/application/repositories/parties-repository'
-import type { Party } from '@/domain/campaign/enterprise/entities/party'
+import type {
+  Party,
+  TCompletedDimension,
+  TDimensionCompletionResult,
+} from '@/domain/campaign/enterprise/entities/party'
 import { GameConfigRepository } from '@/domain/lab/application/repositories/game-config-repository'
 import { ABILITY_RENAMES, type Database, DRIZZLE } from '../../database.tokens'
 import type { TAbilityRename } from '../mappers/ability-renames'
@@ -21,6 +25,49 @@ interface TLockedReceipts {
   findPending(): Promise<TReceipt[]>
   save(receipt: Omit<TReceipt, 'partyId'>): Promise<void>
 }
+
+type TStoredRow = ReturnType<typeof DrizzlePartyMapper.toDrizzle>
+
+/** A linha como o `jsonb` a devolve: sem as chaves `undefined`. */
+const stored = (row: TStoredRow): TStoredRow => JSON.parse(JSON.stringify(row))
+
+/** D-229 (c): o que conta para a `revision` é tudo menos o tempo da partida. */
+function withoutPlayTime({ state, ...row }: TStoredRow) {
+  return {
+    ...row,
+    state: {
+      ...state,
+      playTime: undefined,
+      lastDimensionCompletion: {
+        ...state.lastDimensionCompletion,
+        playTimeSeconds: undefined,
+      },
+    },
+  }
+}
+
+/** D-229 (d): o resumo perdeu o tempo (visto) ou deu lugar a outra conclusão. */
+function dropsReceiptTime(
+  before: TDimensionCompletionResult | null | undefined,
+  next: TDimensionCompletionResult | null | undefined
+): boolean {
+  if (!before) return false
+  const sameCompletion =
+    next?.completedAt === before.completedAt &&
+    next.completedDimensionCardId === before.completedDimensionCardId
+  return (
+    !sameCompletion ||
+    (typeof before.playTimeSeconds === 'number' &&
+      typeof next.playTimeSeconds !== 'number')
+  )
+}
+
+/** Save anterior ao histórico (REQ-294): só os recibos dizem as conclusões antigas. */
+const needsReceiptHistory = ({ state }: TPartyRow): boolean =>
+  typeof state === 'object' &&
+  state !== null &&
+  !('completedDimensions' in state) &&
+  'lastDimensionCompletion' in state
 
 /** Um save = uma linha; cada gravação é um único comando, logo atômica (D-31, REQ-22). */
 @Injectable()
@@ -44,19 +91,37 @@ export class DrizzlePartiesRepository implements PartiesRepository {
     })
   }
 
-  private async restore(db: Pick<Database, 'selectDistinct'>, row: TPartyRow) {
-    const state = row.state
-    if (
-      !state ||
-      typeof state !== 'object' ||
-      'completedDimensions' in state ||
-      !('lastDimensionCompletion' in state)
-    ) {
-      return DrizzlePartyMapper.toDomain(row, this.abilityRenames)
+  /** Uma consulta de histórico para todos os saves que precisarem (D-230). */
+  private async restore(
+    db: Pick<Database, 'selectDistinct'>,
+    rows: readonly TPartyRow[]
+  ): Promise<Party[]> {
+    const ids = rows.filter(needsReceiptHistory).map(({ id }) => id)
+    const histories = new Map<string, TCompletedDimension[]>()
+    if (ids.length) {
+      for (const { partyId, ...entry } of await this.receiptHistory(db, ids)) {
+        const history = histories.get(partyId)
+        if (history) history.push(entry)
+        else histories.set(partyId, [entry])
+      }
     }
+    return rows.map((row) =>
+      DrizzlePartyMapper.toDomain(
+        row,
+        this.abilityRenames,
+        histories.get(row.id)
+      )
+    )
+  }
+
+  private receiptHistory(
+    db: Pick<Database, 'selectDistinct'>,
+    partyIds: string[]
+  ) {
     const summary = sql`${partyActionReceipts.response}->'lastDimensionCompletion'`
-    const history = await db
+    return db
       .selectDistinct({
+        partyId: partyActionReceipts.partyId,
         dimensionCardId: sql<string>`${summary}->>'completedDimensionCardId'`,
         name: sql<string>`${summary}->>'completedDimensionName'`,
         completedAt: sql<string>`${summary}->>'completedAt'`,
@@ -64,18 +129,18 @@ export class DrizzlePartiesRepository implements PartiesRepository {
       .from(partyActionReceipts)
       .where(
         and(
-          eq(partyActionReceipts.partyId, row.id),
+          inArray(partyActionReceipts.partyId, partyIds),
           sql`${summary}->>'completedAt' is not null`
         )
       )
-    return DrizzlePartyMapper.toDomain(row, this.abilityRenames, history)
   }
 
   async findById(id: string): Promise<Party | null> {
     // A coluna é `uuid`: outro texto faria o Postgres lançar; não existe, logo `null`.
     if (!UUID.test(id)) return null
-    const [row] = await this.db.select().from(parties).where(eq(parties.id, id))
-    return row ? this.restore(this.db, row) : null
+    const rows = await this.db.select().from(parties).where(eq(parties.id, id))
+    const [party] = await this.restore(this.db, rows)
+    return party ?? null
   }
 
   async withLockedParty<T>(
@@ -87,41 +152,55 @@ export class DrizzlePartiesRepository implements PartiesRepository {
     ) => Promise<T>
   ): Promise<T> {
     return this.db.transaction(async (tx) => {
-      const [row] = UUID.test(id)
+      const rows = UUID.test(id)
         ? await tx
             .select()
             .from(parties)
             .where(eq(parties.id, id))
             .for('update')
         : []
-      const current = row ? await this.restore(tx, row) : null
-      const revision = current?.revision ?? 1
-      const before = current
-        ? JSON.stringify(DrizzlePartyMapper.toDrizzle(current))
-        : null
+      const [current = null] = await this.restore(tx, rows)
+      let revision = current?.revision ?? 1
+      let before = current && stored(DrizzlePartyMapper.toDrizzle(current))
       const forParty = eq(partyActionReceipts.partyId, id)
       return run(
         current,
         async (party) => {
-          const next = { ...DrizzlePartyMapper.toDrizzle(party), revision }
-          if (
-            before !== null &&
-            isDeepStrictEqual(
-              JSON.parse(before),
-              JSON.parse(JSON.stringify(next))
-            )
-          ) {
+          const row = { ...DrizzlePartyMapper.toDrizzle(party), revision }
+          const next = stored(row)
+          if (before && isDeepStrictEqual(before, next)) {
             party.recordSavedRevision(revision)
             return
           }
-          const newRevision = revision + 1
-          if (!Number.isSafeInteger(newRevision))
+          const onlyPlayTime =
+            before &&
+            isDeepStrictEqual(withoutPlayTime(before), withoutPlayTime(next))
+          if (!onlyPlayTime) revision += 1
+          if (!Number.isSafeInteger(revision))
             throw new Error('Revisão do save excedida')
           await tx
             .update(parties)
-            .set({ ...next, revision: newRevision })
+            .set({ ...row, revision })
             .where(eq(parties.id, id))
-          party.recordSavedRevision(newRevision)
+          if (
+            dropsReceiptTime(
+              before?.state.lastDimensionCompletion,
+              next.state.lastDimensionCompletion
+            )
+          )
+            await tx
+              .update(partyActionReceipts)
+              .set({
+                response: sql`jsonb_set(${partyActionReceipts.response}, '{lastDimensionCompletion,playTimeSeconds}', 'null')`,
+              })
+              .where(
+                and(
+                  forParty,
+                  sql`jsonb_typeof(${partyActionReceipts.response}->'lastDimensionCompletion'->'playTimeSeconds') = 'number'`
+                )
+              )
+          before = { ...next, revision }
+          party.recordSavedRevision(revision)
         },
         {
           find: async (route, key) => {
@@ -178,9 +257,7 @@ export class DrizzlePartiesRepository implements PartiesRepository {
 
   async findAll(): Promise<Party[]> {
     const rows = await this.db.select().from(parties)
-    return rows.map((row) =>
-      DrizzlePartyMapper.toDomain(row, this.abilityRenames)
-    )
+    return this.restore(this.db, rows)
   }
 
   /** REQ-39: lê todos os saves; o editor só existe em dev (II.6). */

@@ -2305,3 +2305,29 @@ it('REQ-281 preserva a mao privada do ajudante (REQ-180)', () => {
     PartyPresenter.toHTTP(party, new Map()).members[0].player.hand
   ).toEqual([])
 })
+
+describe('DrizzlePartyMapper — tempo da partida (REQ-301, D-229)', () => {
+  function roundTrip(party: Party) {
+    const row = DrizzlePartyMapper.toDrizzle(party)
+    const state = JSON.parse(JSON.stringify(row.state))
+    return { state, party: DrizzlePartyMapper.toDomain({ ...row, state }) }
+  }
+
+  it.each([
+    { elapsedMs: 40_500, markedAt: '2026-12-26T12:00:00.000Z' },
+    { elapsedMs: 61_000, markedAt: null },
+  ])('REQ-301: tempo e marca voltam iguais (%o)', (playTime) => {
+    const restored = roundTrip(makeParty({ playTime }))
+
+    expect(restored.party.playTime).toEqual(playTime)
+    expect(restored.state.schemaVersion).toBe(14)
+  })
+
+  it('REQ-301: save anterior começa em 0, sem marca e sem a chave', () => {
+    const restored = roundTrip(makeParty())
+
+    expect(restored.state).not.toHaveProperty('playTime')
+    expect(restored.party.playTime).toBeUndefined()
+    expect(restored.party.playTimeSeconds).toBe(0)
+  })
+})

@@ -544,6 +544,11 @@ const dimensionCompletion = z.strictObject({
   completedAt: z.iso.datetime(),
   playTimeSeconds: count.nullable().optional(),
 })
+// REQ-301, D-229: opcional, sem subir a versão; ausente = 0 e sem marca.
+const playTime = z.strictObject({
+  elapsedMs: count,
+  markedAt: z.iso.datetime().nullable(),
+})
 const boosterOpeningSchema = z.strictObject({
   boosterCardId: id,
   via: z.enum(['prepare', 'useVault']),
@@ -1381,6 +1386,7 @@ const v11State = v8State.extend({
   grandPrizeRewards: z.array(pendingReward).optional(),
   completedDimensions: z.array(completedDimension).optional(),
   lastDimensionCompletion: dimensionCompletion.nullable().optional(),
+  playTime: playTime.optional(),
   ...v9Fields,
   ...stateFields(
     currentConfigSchema,
@@ -1531,6 +1537,7 @@ export class DrizzlePartyMapper {
           completedDimensions:
             state.completedDimensions ?? legacyHistory(receiptHistory),
           lastDimensionCompletion: state.lastDimensionCompletion,
+          playTime: state.playTime,
           pendingTrade: state.pendingTrade,
           automaticTradeAttempted: state.automaticTradeAttempted,
         }),
@@ -1774,6 +1781,7 @@ export class DrizzlePartyMapper {
         ...(party.lastDimensionCompletion && {
           lastDimensionCompletion: party.lastDimensionCompletion,
         }),
+        ...(party.playTime && { playTime: { ...party.playTime } }),
         ...(party.questRewardDelivery && {
           questRewardDelivery: questRewardDelivery.parse(
             party.questRewardDelivery
