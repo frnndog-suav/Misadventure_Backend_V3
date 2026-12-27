@@ -312,4 +312,5 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 281 | FEAT-48 | [Contrato do modo de jogo e tempo da partida](281-FEAT-48-contrato.md) | concluída |
 | 282 | T-240 | [Domínio do tempo da partida (FEAT-48)](282-T-240-dominio-do-tempo.md) | concluída |
 | 283 | T-241 | [Persistência do tempo da partida (FEAT-48)](283-T-241-persistencia-do-tempo.md) | concluída |
-| 284 | T-242 | [Rotas do tempo da partida e das dimensões (FEAT-48)](284-T-242-rotas-do-tempo.md) | aguardando revisão |
+| 284 | T-242 | [Rotas do tempo da partida e das dimensões (FEAT-48)](284-T-242-rotas-do-tempo.md) | concluída |
+| 285 | T-243 | [Entrega da FEAT-48](285-T-243-entrega-feat-48.md) | aguardando revisão |

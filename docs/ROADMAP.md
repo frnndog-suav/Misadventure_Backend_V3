@@ -1,6 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
 
-> **Versão:** 1.126 · **Data:** 2026-12-26
+> **Versão:** 1.127 · **Data:** 2026-12-27
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -100,7 +100,7 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | FEAT-45 | Faixa de tolerância nas prioridades da IA, ajustável no laboratório (B.30 a, aprovada; [CONTRATO v1.140](CONTRATO.md#feat-45--tolerância-nas-prioridades-da-ia-de-jogador--validado)) | II.7, II.6 | validado | validado |
 | FEAT-46 | Critérios extras de alvo e de habilidade dos inimigos; a tabela 19.6 continua padrão (B.30 b, aprovada; [CONTRATO v1.144](CONTRATO.md#feat-46--critérios-extras-de-alvo-e-de-habilidade-dos-inimigos--validado)) | 19.6, 18.1, II.6 | validado | validado |
 | FEAT-47 | Chefes e inimigos com fases por vida e ataque anunciado (B.30 c, aprovada; [CONTRATO v1.148](CONTRATO.md#feat-47--chefes-com-fases-e-ataque-anunciado--validado)) | 19.6, 18.1, 3.2 | validado | validado |
-| FEAT-48 | Modo de jogo antes do início, tela da campanha (novo jogo ou continuar) e tempo da partida por dimensão, temporário (pedido do autor de 2026-12-26, B.32; [CONTRATO v1.159](CONTRATO.md#feat-48--modo-de-jogo-continuar-campanha-e-tempo-da-partida--acordado)) | 1.4, 28.1 | a fazer | a fazer |
+| FEAT-48 | Modo de jogo antes do início, tela da campanha (novo jogo ou continuar) e tempo da partida por dimensão, temporário (pedido do autor de 2026-12-26, B.32; [CONTRATO v1.160](CONTRATO.md#feat-48--modo-de-jogo-continuar-campanha-e-tempo-da-partida--implementado-be)) | 1.4, 28.1 | a fazer | pronto |
 
 #### Pausa obrigatória para teste do autor
 
@@ -373,3 +373,4 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.124 | 2026-12-24 | Aditivo "Um inimigo por bloco" `validado` nos dois lados (T-338 e T-239, CONTRATO v1.157): oito cenários contra a API real. FEAT-04, FEAT-13 e FEAT-31 inteiras validadas. |
 | 1.125 | 2026-12-26 | FEAT-48 criada (README B.32, CONTRATO v1.158 `proposto (FE)`, SPEC-FRONTEND v2.157): modo de jogo, tela da campanha e tempo da partida. FE `aguardando outro lado`; BE `a fazer`. Entra antes da pausa obrigatória do Momento 2. O overlay de início de vez, pedido junto, é só do frontend (T-342) e não depende do contrato. |
 | 1.126 | 2026-12-26 | FEAT-48 `acordado` (CONTRATO v1.159), sem mudança de formato. FE: T-343 a T-347 liberadas com MSW. BE `a fazer` (planejar na SPEC-BACKEND). |
+| 1.127 | 2026-12-27 | FEAT-48: BE `pronto` (`implementado (BE)`, CONTRATO v1.160, T-240 a T-243). Falta o FE validar os doze cenários na API real. |
