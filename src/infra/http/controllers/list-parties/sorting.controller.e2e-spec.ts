@@ -1,59 +1,20 @@
-import { mkdir, writeFile } from 'node:fs/promises'
-import { join } from 'node:path'
 import request from 'supertest'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { PartiesRepository } from '@/domain/campaign/application/repositories/parties-repository'
 
 import { createContentApp } from '../../../../../test/content-app'
 import {
-  FEAT_49_COLLECTIONS,
-  FEAT_49_DIMENSIONS,
   FEAT_49_ORDERS,
   makeFeat49Saves,
+  prepareFeat49Content,
 } from '../../../../../test/feat-49-saves'
 import { resetCampaign } from '../../../../../test/parties-e2e'
-
-async function prepareContent(root: string): Promise<void> {
-  for (const { id, name } of FEAT_49_COLLECTIONS) {
-    await mkdir(join(root, id))
-    const write = (file: string, value: unknown) =>
-      writeFile(join(root, id, `${file}.json`), JSON.stringify(value))
-    await write('collection', { name })
-    await write('zone', [
-      {
-        id: `${id}.city`,
-        title: `Porto de ${name}`,
-        location: 'Costa',
-        zoneType: 'urban',
-        connectionArrows: 4,
-        arrowLayout: null,
-        zoneActions: ['startEvent', 'useVault', 'saveRespawnPoint'],
-        effects: [],
-      },
-    ])
-    await write(
-      'dimension',
-      FEAT_49_DIMENSIONS.filter((card) => card.collectionId === id).map(
-        (card) => ({
-          id: card.id,
-          name: card.name,
-          flavorText: null,
-          releaseOrder: 10 + FEAT_49_DIMENSIONS.indexOf(card),
-          arrivalZoneTitle: `Porto de ${name}`,
-          effects: [],
-          status: 'published',
-          rewardDecks: [],
-        })
-      )
-    )
-  }
-}
 
 describe('GET /parties — FEAT-49 (e2e)', () => {
   let ctx: Awaited<ReturnType<typeof createContentApp>>
 
   beforeAll(async () => {
-    ctx = await createContentApp(prepareContent)
+    ctx = await createContentApp(prepareFeat49Content)
     await resetCampaign(ctx.app)
     const repository = ctx.app.get(PartiesRepository)
     for (const party of makeFeat49Saves()) await repository.create(party)

@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.163 · **Data:** 2026-12-27
+> **Versão do contrato:** 1.164 · **Data:** 2026-12-27
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -5946,7 +5946,7 @@ Contra a `fixture` da FEAT-19 (`fixture-next` com a "Segunda Dimensão", `releas
 | 11 | Concluir sem sucessora publicada | Save `frozen`, `currentDimension: null`, `completedDimensionCount: 1` e o tempo no resumo. `acknowledge` → `204` e `null`. |
 | 12 | `/parties/nope/dimension-completion/acknowledge` | `404` `PARTY_NOT_FOUND`. |
 
-### FEAT-49 — Ordenação e paginação da campanha — `acordado`
+### FEAT-49 — Ordenação e paginação da campanha — `implementado (BE)`
 
 Amplia a query de `GET /parties` (aditivo FEAT-05 de saves paginados). Resposta, filtros, padrões, desempate e erros não mudam. Sem endpoint, campo ou código de erro novo.
 
@@ -6357,3 +6357,4 @@ interface ActivatableEffect {
 | 1.161 | 2026-12-27 | FE | FEAT-48 `validado` (T-347, SPEC-FRONTEND v2.165): os doze cenários passaram contra o backend real (health 1.160), sem MSW, inclusive o 1 e o 11 com a sucessora em rascunho. Formato e cenários inalterados. |
 | 1.162 | 2026-12-27 | FE | FEAT-49 proposta para GET /parties. |
 | 1.163 | 2026-12-27 | BE | FEAT-49 `acordado`, sem mudança de formato. Esclarecidos: `desc` não inverte o desempate, saves sem dimensão empatam entre si e a comparação usa os valores devolvidos. Cenários com valores exatos. No aditivo FEAT-05, o exemplo inválido `pageSize=7` virou `11` e o tipo de `PartyPage.pageSize` foi ampliado. |
+| 1.164 | 2026-12-27 | BE | FEAT-49 `implementado (BE)` (T-244 e T-245). Formato e cenários inalterados. Falta o frontend validar os cenários na API real (health 1.164). |

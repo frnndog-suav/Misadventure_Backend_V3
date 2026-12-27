@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.133 · **Data:** 2026-12-27
+> **Versão da spec:** 1.134 · **Data:** 2026-12-27
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -741,7 +741,7 @@ Contrato: CONTRATO v1.161, seção FEAT-48 (`validado`), com os esclarecimentos 
 
 ### FEAT-49 — Ordenação e paginação da campanha
 
-Contrato: CONTRATO v1.163, seção FEAT-49 (`acordado`), com os saves S1 a S6 dos cenários. Amplia REQ-268 a REQ-270; o que não está aqui continua como lá.
+Contrato: CONTRATO v1.164, seção FEAT-49 (`implementado (BE)`), com os saves S1 a S6 dos cenários. Amplia REQ-268 a REQ-270; o que não está aqui continua como lá.
 
 - **REQ-306 — Novas ordens.** Dados os saves S1 a S6, quando `GET /parties?q=ordem&pageSize=2` com `sort` `dimension`, `members`, `round`, `playTimeSeconds` ou `completedDimensionCount`, então as páginas 1 a 3 seguem a tabela do contrato nos dois sentidos, com `total: 5`; sem `order`, vale `asc`. A ordem é calculada depois dos filtros e antes da paginação, sobre os valores que `PartySummary` devolve (REQ-300). `dimension` compara `collectionName` e depois `name`; `members`, os nomes unidos por `", "`; textos como em `name` (D-216). Save com `currentDimension: null` fica por último em `dimension`, `round` e `playTimeSeconds`, nos dois sentidos. O desempate de REQ-269 não se inverte. As quatro ordens anteriores não mudam.
 - **REQ-307 — Tamanho da página.** Dado `pageSize` inteiro de 1 a 10, 25 ou 50, então `200` com esse `pageSize` e no máximo essa quantidade de itens; ausente = 10. Qualquer outro valor (`0`, `11`, `07`, vazio) → `400 PARTY_QUERY_INVALID` com `pageSize` `invalidValue`. Substitui os valores aceitos em REQ-268 e o exemplo `pageSize=7` de REQ-270. `sort` fora das nove chaves → `sort` `invalidValue`.
@@ -1432,7 +1432,7 @@ Contrato necessário: já `acordado` (CONTRATO v1.159). Sem carta nova, sem chav
 Contrato necessário: já `acordado` (CONTRATO v1.163). Sem carta nova, sem chave de laboratório e sem migração do Drizzle.
 
 - [x] **T-244 — Ordens e tamanhos de página (REQ-306, REQ-307, D-231).** TDD: unitários do `ListPartiesUseCase` com os saves S1 a S6 (cinco ordens, dois sentidos, três páginas, empates, sem dimensão, sucessora por preparar) e os tamanhos aceitos e recusados; e2e Supertest dos cenários do contrato. Ajustar os testes que esperam recusa de `pageSize=7`. Mover as funções de D-231 (b) e ampliar o tipo de `pageSize`. **Verificação:** unitários e e2e da lista, com regressão das quatro ordens anteriores e do `GET /parties/:partyId`.
-- [ ] **T-245 — Entrega da FEAT-49.** Preparador que grava os saves S1 a S6 no banco local (duas coleções com o nome "Ártico": cada coleção tem no máximo uma Carta de Dimensão), `curl` dos cenários, `client.http` (o exemplo `pageSize=7` vira `11`), `contract-version.ts`; `/contrato` marca `implementado (BE)`. `validado` com o retorno do frontend.
+- [x] **T-245 — Entrega da FEAT-49.** Preparador que grava os saves S1 a S6 no banco local (duas coleções com o nome "Ártico": cada coleção tem no máximo uma Carta de Dimensão), `curl` dos cenários, `client.http` (o exemplo `pageSize=7` vira `11`), `contract-version.ts`; `/contrato` marca `implementado (BE)`. `validado` com o retorno do frontend.
 
 ## 8. Histórico
 
@@ -1675,3 +1675,4 @@ Contrato necessário: já `acordado` (CONTRATO v1.163). Sem carta nova, sem chav
 | 1.131 | 2026-12-27 | FEAT-48 validada nos dois lados após os doze cenários do frontend (T-240 a T-243, CONTRATO v1.161, ROADMAP v1.129). |
 | 1.132 | 2026-12-27 | FEAT-49 planejada (CONTRATO v1.163 `acordado`): REQ-306 e REQ-307 (ampliam REQ-268 a REQ-270), D-231, T-244 e T-245. Sem migração do Drizzle. |
 | 1.133 | 2026-12-27 | T-244 concluída: cinco ordens novas e `pageSize` de 1 a 10, 25 ou 50 em `GET /parties` (REQ-306, REQ-307); D-231 cita o arquivo das funções compartilhadas; T-245 detalhada. |
+| 1.134 | 2026-12-27 | T-245 concluída: `test/prepare-feat-49.cjs` e FEAT-49 `implementado (BE)` (CONTRATO v1.164). Falta a validação do frontend. |

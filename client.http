@@ -90,7 +90,13 @@ GET {{baseUrl}}/parties
 GET {{baseUrl}}/parties?q=teim&status=idle&sort=name&order=asc&page=1&pageSize=25
 
 ### FEAT-05 — consulta inválida (400 PARTY_QUERY_INVALID, fields: pageSize invalidValue)
-GET {{baseUrl}}/parties?pageSize=7
+GET {{baseUrl}}/parties?pageSize=11
+
+### FEAT-49 — ordens novas e página menor (200 PartyPage; sort=dimension|members|round|playTimeSeconds|completedDimensionCount)
+GET {{baseUrl}}/parties?q=ordem&sort=dimension&order=desc&page=1&pageSize=2
+
+### FEAT-49 — ordem desconhecida (400 PARTY_QUERY_INVALID, fields: sort invalidValue)
+GET {{baseUrl}}/parties?sort=collection
 
 ### FEAT-05 — um save (200 Party)
 GET {{baseUrl}}/parties/{{createParty.response.body.id}}

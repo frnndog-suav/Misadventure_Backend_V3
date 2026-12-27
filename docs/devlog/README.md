@@ -314,5 +314,6 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 283 | T-241 | [Persistência do tempo da partida (FEAT-48)](283-T-241-persistencia-do-tempo.md) | concluída |
 | 284 | T-242 | [Rotas do tempo da partida e das dimensões (FEAT-48)](284-T-242-rotas-do-tempo.md) | concluída |
 | 285 | T-243 | [Entrega da FEAT-48](285-T-243-entrega-feat-48.md) | concluída |
-| 286 | FEAT-49 | [Contrato e planejamento da ordenação da campanha](286-FEAT-49-contrato-e-planejamento.md) | aguardando revisão |
-| 287 | T-244 | [Ordens e tamanhos de página da campanha (FEAT-49)](287-T-244-ordens-e-paginas-da-campanha.md) | aguardando revisão |
+| 286 | FEAT-49 | [Contrato e planejamento da ordenação da campanha](286-FEAT-49-contrato-e-planejamento.md) | concluída |
+| 287 | T-244 | [Ordens e tamanhos de página da campanha (FEAT-49)](287-T-244-ordens-e-paginas-da-campanha.md) | concluída |
+| 288 | T-245 | [Entrega da FEAT-49](288-T-245-entrega-feat-49.md) | aguardando revisão |
