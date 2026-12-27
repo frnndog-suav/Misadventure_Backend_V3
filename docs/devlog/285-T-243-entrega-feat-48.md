@@ -1,6 +1,6 @@
 # 285 — T-243 — Entrega da FEAT-48 (modo de jogo e tempo da partida)
 
-2026-12-27 · Aguardando revisão · SPEC-BACKEND v1.130 · CONTRATO v1.160 · ROADMAP v1.127 · Horas 0,25 (auto, 21:24–17:32)
+2026-12-27 · Concluída · SPEC-BACKEND v1.131 · CONTRATO v1.161 · ROADMAP v1.129 · Horas 0,5 (auto, 21:24–17:32 e 17:38–18:52)
 
 ## Objetivo
 
@@ -61,3 +61,13 @@ Levar CONTRATO v1.160 e ROADMAP v1.127. Falta o frontend validar os doze cenári
 ## Commit sugerido
 
 `feat/deliver feat-48 with scenario preparer (t-243)`
+
+## Revisão 2026-12-27 — validação do frontend
+
+O frontend informou que os doze cenários passaram contra a API real (health 1.160), inclusive o 1 e o 11 com a `fixture-next` em rascunho.
+
+Copiados do frontend `docs/CONTRATO.md` v1.161 e `docs/ROADMAP.md` v1.129 (só situação, versão e histórico). Atualizados `docs/SPEC-BACKEND.md` v1.131, o índice, `tempo.html` e esta entrada. `CONTRACT_VERSION` continua 1.160, a versão implementada, porque formato e código não mudaram. Testes não foram rodados de novo.
+
+O servidor ainda respondia com o conteúdo `rascunho` neste registro. Para voltar a `fixture-next` publicada, o autor reinicia o backend com o comando `content` sem `rascunho` (ver "Como verificar"), no mesmo banco e sem repetir o `campaigns`.
+
+Commit sugerido `docs/close feat-48 after integrated validation (t-243)`

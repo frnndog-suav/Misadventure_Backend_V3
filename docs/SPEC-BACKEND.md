@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.130 · **Data:** 2026-12-27
+> **Versão da spec:** 1.131 · **Data:** 2026-12-27
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -729,7 +729,7 @@ README B.30 (c) aprovado pelo autor em 2026-12-23 (T-232). CONTRATO v1.148, seç
 
 ### FEAT-48 — Modo de jogo, continuar campanha e tempo da partida
 
-Contrato: CONTRATO v1.160, seção FEAT-48 (`implementado (BE)`), com os esclarecimentos do BE. Regras: README 28.1 e B.32 (AF1 e AF2). A tela de modo de jogo é só do frontend.
+Contrato: CONTRATO v1.161, seção FEAT-48 (`validado`), com os esclarecimentos do BE. Regras: README 28.1 e B.32 (AF1 e AF2). A tela de modo de jogo é só do frontend.
 
 - **REQ-299 — Ordem da campanha.** Dadas "Dimensão de Teste" (`releaseOrder` 1) e "Segunda Dimensão" (`releaseOrder` 2) publicadas, quando `GET /catalog/dimensions`, então `200` com as duas nessa ordem, cada uma com id, nome, coleção, `releaseOrder`, `imageUrl` e `thumbnailUrl` (`null` sem arte). Rascunho não aparece. Sem nenhuma publicada → `[]`. Não depende do laboratório.
 - **REQ-300 — Resumo do save.** Dado um save na rodada 1 da "Dimensão de Teste", quando `GET /parties`, então o item traz `currentDimension` (ids, nomes atuais do catálogo, `round: 1`, `playTimeSeconds`) e `completedDimensionCount: 0`. `currentDimension` é `null` nos mesmos casos em que `objectives.current` é: save congelado, também quando projetado como `idle`, e sucessora ainda não preparada. `completedDimensionCount` é sempre o tamanho de `objectives.completedDimensions`, inclusive em save antigo com histórico só nos recibos (REQ-294).
@@ -1657,3 +1657,4 @@ Contrato necessário: já `acordado` (CONTRATO v1.159). Sem carta nova, sem chav
 | 1.128 | 2026-12-26 | T-241 concluída: tempo da partida no save, `revision` parada quando só ele muda, tempo apagado dos recibos e histórico legado em `findAll`. D-229 (g). |
 | 1.129 | 2026-12-26 | T-242 concluída: `GET /catalog/dimensions`, os dois POSTs, `PartySummary` com a dimensão atual e `playTimeSeconds` sempre presente nas respostas e nos recibos. Falta a entrega da FEAT-48 (T-243). |
 | 1.130 | 2026-12-27 | T-243 concluída: `test/prepare-feat-48.cjs` e FEAT-48 `implementado (BE)` (CONTRATO v1.160). Falta a validação do frontend. |
+| 1.131 | 2026-12-27 | FEAT-48 validada nos dois lados após os doze cenários do frontend (T-240 a T-243, CONTRATO v1.161, ROADMAP v1.129). |

@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.160 · **Data:** 2026-12-27
+> **Versão do contrato:** 1.161 · **Data:** 2026-12-27
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -5826,7 +5826,7 @@ README 13.1, 14 e 18.1 (B.31 AE1 e AE2); SPEC-FRONTEND REQ-312. Um bloco de `ene
 7. Substituir a carta com `enemies.0.count: 100` → `400` `CONTENT_INVALID` com `fields` apontando `enemies.0.count`; a carta não muda.
 8. Enviar os blocos A (`count: 3`) e B com `health: 0` → `400` `CONTENT_INVALID` com `fields` apontando `enemies.1.health` (não `enemies.3.health`); a carta não muda.
 
-### FEAT-48 — Modo de jogo, continuar campanha e tempo da partida — `implementado (BE)`
+### FEAT-48 — Modo de jogo, continuar campanha e tempo da partida — `validado`
 
 Origem: pedido do autor de 2026-12-26 (SPEC-FRONTEND v2.157, REQ-314 a REQ-319, D-177). Regras: README 28.1 e B.32 (AF1 e AF2). O frontend precisa de três coisas novas: a ordem das dimensões lançadas, mais dados em cada save da lista e o tempo da partida.
 
@@ -6303,3 +6303,4 @@ interface ActivatableEffect {
 | 1.158 | 2026-12-26 | FE | FEAT-48 `proposto (FE)` (REQ-314 a REQ-319, README B.32): `GET /catalog/dimensions`; `PartySummary` com `currentDimension` e `completedDimensionCount`; tempo da partida por dimensão com `POST …/play-time`, `playTimeSeconds` na conclusão e `POST …/dimension-completion/acknowledge`, que o apaga. Glossário §2.24 e erro `PLAY_TIME_INVALID`. Doze cenários. |
 | 1.159 | 2026-12-26 | BE | FEAT-48 `acordado`, sem mudança de formato. `PartySummary` ganha dois campos (o texto dizia quatro). Esclarecidos: ordem dos erros, limite de 60 s, marca ao abrir a sessão, tempo antigo nos recibos, nomes do catálogo e o cenário 3. |
 | 1.160 | 2026-12-27 | BE | FEAT-48 `implementado (BE)` (T-240 a T-243). Formato e cenários inalterados. Falta o frontend validar os doze cenários na API real (health 1.160). |
+| 1.161 | 2026-12-27 | FE | FEAT-48 `validado` (T-347, SPEC-FRONTEND v2.165): os doze cenários passaram contra o backend real (health 1.160), sem MSW, inclusive o 1 e o 11 com a sucessora em rascunho. Formato e cenários inalterados. |
