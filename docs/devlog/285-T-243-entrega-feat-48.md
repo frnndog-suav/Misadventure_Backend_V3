@@ -56,6 +56,8 @@ Para o cenário 11, pare o backend e repita os dois terminais com `content rascu
 
 Levar CONTRATO v1.160 e ROADMAP v1.127. Falta o frontend validar os doze cenários.
 
+**Retorno parcial (2026-12-27).** O frontend informou que os cenários 1 (duas dimensões publicadas) a 10 e 12 passaram na API real. Faltam o 11 e a parte do 1 com a `fixture-next` em rascunho, que dependem de o autor reiniciar o backend com `content rascunho`, no mesmo banco. O `campaigns` não é repetido: o cenário 11 usa a campanha `28182509-cf50-446b-b3c0-a80841d078d2`, já criada. `docs/ROADMAP.md` v1.128 aplicado (junta as duas v1.127). A FEAT-48 continua `implementado (BE)`.
+
 ## Commit sugerido
 
 `feat/deliver feat-48 with scenario preparer (t-243)`
