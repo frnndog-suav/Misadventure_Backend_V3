@@ -1,6 +1,6 @@
 # 288 — T-245 — Entrega da FEAT-49 (ordenação e paginação da campanha)
 
-2026-12-27 · Aguardando revisão · SPEC-BACKEND v1.134 · CONTRATO v1.164 · ROADMAP v1.132 · Horas 0,25 (auto, 20:15–20:24)
+2026-12-27 · Concluída · SPEC-BACKEND v1.134 · CONTRATO v1.164 · ROADMAP v1.132 · Horas 0,25 (auto, 20:15–20:24)
 
 ## Objetivo
 
@@ -55,7 +55,9 @@ curl -s -w ' %{http_code}\n' "http://localhost:3333/parties?pageSize=11"
 
 ## Ponte com o frontend
 
-Levar CONTRATO v1.164 e ROADMAP v1.132. Falta o frontend validar os cenários na API real.
+Em 2026-12-27, o frontend confirmou a T-350 (SPEC-FRONTEND v2.170, devlog 498) com MSW desligado e GET /health 1.164. Passaram as nove ordenações, as sequências de S1 a S5 com S6 excluído, filtros, desempates, três páginas, limites de pageSize e erros. Após a correção do redimensionamento de 1920×1080 para 1280×720, a campanha ficou sem rolagem. O frontend informou 96 testes Vitest e 3 Chromium aprovados, TypeScript e ESLint sem erros.
+
+Fechamento documental da FEAT-49 (horas a preencher). As cópias dos dois repositórios eram idênticas antes da edição. Atualizados docs/CONTRATO.md v1.165, docs/ROADMAP.md v1.133, esta entrada e docs/devlog/README.md. Conferidos os históricos, o link e os estados no diff e executado git diff --check. Sem divergências ou mudanças na API. Levar os dois documentos compartilhados completos ao frontend. Mantida a pausa antes do Momento 3.
 
 ## Commit sugerido
 
