@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.131 · **Data:** 2026-12-27
+> **Versão da spec:** 1.133 · **Data:** 2026-12-27
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -739,6 +739,13 @@ Contrato: CONTRATO v1.161, seção FEAT-48 (`validado`), com os esclarecimentos 
 - **REQ-304 — Resumo visto.** Dada uma conclusão com tempo, quando `POST …/dimension-completion/acknowledge`, então `204` e `playTimeSeconds: null` no save e em todos os recibos do grupo, na mesma transação; o resto do resumo não muda. Repetir, ou chamar sem conclusão, → `204`. Vale em qualquer situação do save. Grupo inexistente → `404 PARTY_NOT_FOUND`. Uma nova conclusão também apaga o tempo da anterior nos recibos. Conclusão ou recibo anterior a esta FEAT → `playTimeSeconds: null`, nunca ausente.
 - **REQ-305 — Sem efeito no jogo.** Dado qualquer save, quando os dois POSTs forem aceitos, então `savedAt`, `revision`, RNG e vez não mudam, nenhuma vez automática roda e um avanço de IA pendente não os recusa.
 
+### FEAT-49 — Ordenação e paginação da campanha
+
+Contrato: CONTRATO v1.163, seção FEAT-49 (`acordado`), com os saves S1 a S6 dos cenários. Amplia REQ-268 a REQ-270; o que não está aqui continua como lá.
+
+- **REQ-306 — Novas ordens.** Dados os saves S1 a S6, quando `GET /parties?q=ordem&pageSize=2` com `sort` `dimension`, `members`, `round`, `playTimeSeconds` ou `completedDimensionCount`, então as páginas 1 a 3 seguem a tabela do contrato nos dois sentidos, com `total: 5`; sem `order`, vale `asc`. A ordem é calculada depois dos filtros e antes da paginação, sobre os valores que `PartySummary` devolve (REQ-300). `dimension` compara `collectionName` e depois `name`; `members`, os nomes unidos por `", "`; textos como em `name` (D-216). Save com `currentDimension: null` fica por último em `dimension`, `round` e `playTimeSeconds`, nos dois sentidos. O desempate de REQ-269 não se inverte. As quatro ordens anteriores não mudam.
+- **REQ-307 — Tamanho da página.** Dado `pageSize` inteiro de 1 a 10, 25 ou 50, então `200` com esse `pageSize` e no máximo essa quantidade de itens; ausente = 10. Qualquer outro valor (`0`, `11`, `07`, vazio) → `400 PARTY_QUERY_INVALID` com `pageSize` `invalidValue`. Substitui os valores aceitos em REQ-268 e o exemplo `pageSize=7` de REQ-270. `sort` fora das nove chaves → `sort` `invalidValue`.
+
 ## Decisões
 
 - **D-111 — Persistência da FEAT-15.** Salvar quadro, deck de origem, missões e etapas, vínculo de tentativa, concessões e entrega pendente pelas portas existentes. Usar IDs e RNG pelas portas, com transições atômicas e ordem estável. Recusas preservam save, decks e RNG. GET e reabertura não reaplicam progresso e preservam a retomada do nocaute da FEAT-14.
@@ -1013,6 +1020,7 @@ Contrato: CONTRATO v1.161, seção FEAT-48 (`validado`), com os esclarecimentos 
 
 - **D-229 — Tempo da partida no agregado (FEAT-48; aprovada pelo autor, 2026-12-26).** (a) O tempo (`elapsedMs` e `markedAt`) fica em `Party`, e a conclusão o soma e o zera junto com o resto. Pró: uma transação e uma regra só. Contra: cada aviso (a cada 30 s) lê e regrava o save inteiro. Alternativa recusada: tabela própria, que deixaria o aviso mais leve, mas levaria uma regra do README para o banco. (b) Vai no JSON do save, em campos opcionais, sem migração do Drizzle e sem subir a versão, como `completedDimensions`. Contra: depois de regravado, o save não abre num backend anterior. (c) `DrizzlePartiesRepository.save` só sobe a `revision` quando muda algo além do tempo e de `lastDimensionCompletion.playTimeSeconds`. A porta não muda. (d) O mesmo `save` limpa o tempo dos recibos quando o resumo gravado perde o tempo ou dá lugar a outra conclusão, antes de o recibo novo ser gravado. (e) A marca é apagada fora de `StartSessionUseCase.open`, que `PartyAdvanceService` pula com decisão ou avanço pendente. (f) O limite de 60 s é constante do domínio: é tolerância de transporte do contrato, não valor do Apêndice A. (g) Em `withLockedParty`, a `revision` e o save de comparação acompanham cada gravação: gravar só o tempo depois de outra mudança, na mesma transação, não devolve a `revision` anterior (T-241).
 - **D-230 — Resumo na lista (FEAT-48).** O controller busca no catálogo só as dimensões e coleções da página devolvida. A regra de quando não há dimensão atual fica numa função só, usada por `PartyPresenter` e `PartySummaryPresenter`. `findAll` passa a recuperar o histórico legado dos recibos, como `findById`, com uma consulta para todos os saves que precisarem.
+- **D-231 — Ordem pelos valores do resumo (FEAT-49).** (a) A ordem continua em memória, em `ListPartiesUseCase` (D-216). Pró: sem mudança no repositório nem migração do Drizzle. Contra: continua carregando todos os saves; filtro no SQL segue para a FEAT-25. (b) `currentDimensionCard` e a busca de dimensões e coleções (`findSummaryDimensions`) saem dos presenters e vão para a aplicação do domínio, que hoje não pode importá-las do infra. Caso de uso, `PartyPresenter` e `PartySummaryPresenter` usam as mesmas funções, para a ordem nunca divergir do valor exibido. Ficam em `src/domain/campaign/application/current-dimension.ts` (T-244). Recusado: copiar a regra no caso de uso. (c) Só `dimension`, `round` e `playTimeSeconds` consultam o catálogo antes de paginar, uma vez por dimensão distinta dos saves filtrados; nas outras ordens, D-230 continua valendo.
 
 ## 4. Tarefas
 
@@ -1419,6 +1427,13 @@ Contrato necessário: já `acordado` (CONTRATO v1.159). Sem carta nova, sem chav
 - [x] **T-242 — Rotas (REQ-299 a REQ-305, D-229 (e), D-230).** TDD e2e dos doze cenários do contrato: `GET /catalog/dimensions`, os dois POSTs, `PartySummary`, `playTimeSeconds` nas respostas e nos recibos, marca apagada em `PartyAdvanceService` e entrada de `/parties/*/play-time` no filtro de JSON malformado. **Verificação:** e2e dos controllers e regressão de sessão, conclusão e lista.
 - [x] **T-243 — Entrega da FEAT-48.** Preparador com `fixture-next` e um grupo com ajudantes pronto para concluir, `curl` dos cenários, `/contrato` marca `implementado (BE)`; `validado` com o retorno do frontend.
 
+### FEAT-49 — Ordenação e paginação da campanha
+
+Contrato necessário: já `acordado` (CONTRATO v1.163). Sem carta nova, sem chave de laboratório e sem migração do Drizzle.
+
+- [x] **T-244 — Ordens e tamanhos de página (REQ-306, REQ-307, D-231).** TDD: unitários do `ListPartiesUseCase` com os saves S1 a S6 (cinco ordens, dois sentidos, três páginas, empates, sem dimensão, sucessora por preparar) e os tamanhos aceitos e recusados; e2e Supertest dos cenários do contrato. Ajustar os testes que esperam recusa de `pageSize=7`. Mover as funções de D-231 (b) e ampliar o tipo de `pageSize`. **Verificação:** unitários e e2e da lista, com regressão das quatro ordens anteriores e do `GET /parties/:partyId`.
+- [ ] **T-245 — Entrega da FEAT-49.** Preparador que grava os saves S1 a S6 no banco local (duas coleções com o nome "Ártico": cada coleção tem no máximo uma Carta de Dimensão), `curl` dos cenários, `client.http` (o exemplo `pageSize=7` vira `11`), `contract-version.ts`; `/contrato` marca `implementado (BE)`. `validado` com o retorno do frontend.
+
 ## 8. Histórico
 
 | Versão | Data | Mudança |
@@ -1658,3 +1673,5 @@ Contrato necessário: já `acordado` (CONTRATO v1.159). Sem carta nova, sem chav
 | 1.129 | 2026-12-26 | T-242 concluída: `GET /catalog/dimensions`, os dois POSTs, `PartySummary` com a dimensão atual e `playTimeSeconds` sempre presente nas respostas e nos recibos. Falta a entrega da FEAT-48 (T-243). |
 | 1.130 | 2026-12-27 | T-243 concluída: `test/prepare-feat-48.cjs` e FEAT-48 `implementado (BE)` (CONTRATO v1.160). Falta a validação do frontend. |
 | 1.131 | 2026-12-27 | FEAT-48 validada nos dois lados após os doze cenários do frontend (T-240 a T-243, CONTRATO v1.161, ROADMAP v1.129). |
+| 1.132 | 2026-12-27 | FEAT-49 planejada (CONTRATO v1.163 `acordado`): REQ-306 e REQ-307 (ampliam REQ-268 a REQ-270), D-231, T-244 e T-245. Sem migração do Drizzle. |
+| 1.133 | 2026-12-27 | T-244 concluída: cinco ordens novas e `pageSize` de 1 a 10, 25 ou 50 em `GET /parties` (REQ-306, REQ-307); D-231 cita o arquivo das funções compartilhadas; T-245 detalhada. |

@@ -1,6 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
 
-> **Versão:** 1.129 · **Data:** 2026-12-27
+> **Versão:** 1.131 · **Data:** 2026-12-27
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -101,6 +101,7 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | FEAT-46 | Critérios extras de alvo e de habilidade dos inimigos; a tabela 19.6 continua padrão (B.30 b, aprovada; [CONTRATO v1.144](CONTRATO.md#feat-46--critérios-extras-de-alvo-e-de-habilidade-dos-inimigos--validado)) | 19.6, 18.1, II.6 | validado | validado |
 | FEAT-47 | Chefes e inimigos com fases por vida e ataque anunciado (B.30 c, aprovada; [CONTRATO v1.148](CONTRATO.md#feat-47--chefes-com-fases-e-ataque-anunciado--validado)) | 19.6, 18.1, 3.2 | validado | validado |
 | FEAT-48 | Modo de jogo antes do início, tela da campanha (novo jogo ou continuar) e tempo da partida por dimensão, temporário (pedido do autor de 2026-12-26, B.32; [CONTRATO v1.161](CONTRATO.md#feat-48--modo-de-jogo-continuar-campanha-e-tempo-da-partida--validado)) | 1.4, 28.1 | validado | validado |
+| FEAT-49 | Ordenação global e páginas menores na campanha ([CONTRATO v1.163](CONTRATO.md#feat-49--ordenação-e-paginação-da-campanha--acordado)) | 1.4 | a fazer | a fazer |
 
 #### Pausa obrigatória para teste do autor
 
@@ -376,3 +377,5 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.127 | 2026-12-27 | FEAT-48: FE `pronto` com MSW (T-343 a T-346, SPEC-FRONTEND v2.163). Falta o BE implementar e o FE validar os doze cenários na API real (T-347). |
 | 1.128 | 2026-12-27 | Junta as duas versões 1.127, escritas em paralelo. FEAT-48: FE pronto com MSW (T-343 a T-346) e BE `pronto` (`implementado (BE)`, CONTRATO v1.160, T-240 a T-243). Na API real, passaram os cenários 1 (duas dimensões publicadas) a 10 e 12; faltam o 11 e a parte do 1 com a sucessora em rascunho (T-347). |
 | 1.129 | 2026-12-27 | FEAT-48 `validado` nos dois lados (T-347 e T-240 a T-243, CONTRATO v1.161): doze cenários contra a API real. |
+| 1.130 | 2026-12-27 | FEAT-49 proposta antes da pausa do Momento 2. Demais ajustes visuais independentes. |
+| 1.131 | 2026-12-27 | FEAT-49 `acordado` (CONTRATO v1.163), sem mudança de formato. FE sai de `aguardando outro lado` para `a fazer`. BE planejado (SPEC-BACKEND v1.132, T-244 e T-245). |

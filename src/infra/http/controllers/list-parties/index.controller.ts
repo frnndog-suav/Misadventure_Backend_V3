@@ -1,4 +1,5 @@
 import { Controller, Get, Query } from '@nestjs/common'
+import { findSummaryDimensions } from '@/domain/campaign/application/current-dimension'
 import {
   ListPartiesUseCase,
   type TListPartiesQuery,
@@ -6,7 +7,6 @@ import {
 import { CardCatalog } from '@/domain/catalog/application/repositories/card-catalog'
 import { DomainErrorException } from '../../errors/domain-error-exception'
 import {
-  findSummaryDimensions,
   PartyPagePresenter,
   type TPartyPageHttp,
 } from '../../presenters/party-summary-presenter'

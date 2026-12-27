@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { UniqueEntityID } from '@/core/entities/unique-entity-id'
 import { PartyMember } from '@/domain/campaign/enterprise/entities/party-member'
@@ -7,6 +7,12 @@ import {
   makeParty,
   makePlayerState,
 } from '../../../../../../test/factories/make-party'
+import {
+  FEAT_49_COLLECTIONS,
+  FEAT_49_DIMENSIONS,
+  FEAT_49_ORDERS,
+  makeFeat49Saves,
+} from '../../../../../../test/feat-49-saves'
 import { fixedClock } from '../../../../../../test/fakes/fixed-clock'
 import { InMemoryCardCatalog } from '../../../../../../test/fakes/in-memory-card-catalog'
 import { InMemoryPartiesRepository } from '../../../../../../test/repositories/in-memory-parties-repository'
@@ -280,7 +286,7 @@ describe('ListPartiesUseCase', () => {
       [{ page: '0' }, [{ field: 'page', reason: 'invalidValue' }]],
       [{ page: '1.5' }, [{ field: 'page', reason: 'invalidValue' }]],
       [{ page: 'a' }, [{ field: 'page', reason: 'invalidValue' }]],
-      [{ pageSize: '7' }, [{ field: 'pageSize', reason: 'invalidValue' }]],
+      [{ pageSize: '11' }, [{ field: 'pageSize', reason: 'invalidValue' }]],
       [{ savedFrom: 'ontem' }, [{ field: 'savedFrom', reason: 'invalidDate' }]],
       [
         { savedTo: '2026-13-45T00:00:00Z' },
@@ -318,6 +324,159 @@ describe('ListPartiesUseCase', () => {
       await seed()
       expect(await ids({ q: ['teim', 'avidos'], extra: 'x' })).toEqual(['A'])
       expect(await ids({ character: ['bia', 'joao'] })).toEqual(['C'])
+    })
+  })
+
+  describe('FEAT-49: novas ordens e tamanhos de página', () => {
+    let catalog: InMemoryCardCatalog
+
+    beforeEach(async () => {
+      catalog = new InMemoryCardCatalog()
+      catalog.collections.push(...FEAT_49_COLLECTIONS)
+      catalog.cards.push(
+        ...FEAT_49_DIMENSIONS.map((card) => makeDimensionCard(card))
+      )
+      sut = new ListPartiesUseCase(repository, catalog)
+      for (const party of makeFeat49Saves()) await repository.create(party)
+    })
+
+    const run = async (query: TQuery) => {
+      const result = await sut.execute(query)
+      if (!result.isRight()) throw new Error('esperava sucesso')
+      return result.value
+    }
+
+    it.each(FEAT_49_ORDERS)(
+      'REQ-306: sort=%s order=%s → %j em três páginas',
+      async (sort, order, expected) => {
+        const all = expected.map((n) => `Ordem ${n}`)
+        for (const page of [1, 2, 3]) {
+          const result = await run({
+            q: 'ordem',
+            pageSize: '2',
+            page: String(page),
+            sort,
+            ...(order && { order }),
+          })
+          expect(result).toMatchObject({ total: 5, page, pageSize: 2 })
+          expect(result.parties.map(({ name }) => name)).toEqual(
+            all.slice((page - 1) * 2, page * 2)
+          )
+        }
+      }
+    )
+
+    it.each(['dimension', 'round', 'playTimeSeconds'])(
+      'REQ-306: sort=%s deixa por último a sucessora por preparar e a carta ou coleção ausente',
+      async (sort) => {
+        const [base] = makeFeat49Saves()
+        const extra = (
+          name: string,
+          minute: number,
+          override: Parameters<typeof makeParty>[0]
+        ) =>
+          repository.create(
+            makeParty(
+              {
+                name,
+                savedAt: at(`2026-12-27T11:0${minute}:00.000Z`),
+                ...override,
+              },
+              new UniqueEntityID(name)
+            )
+          )
+        catalog.cards.push(
+          makeDimensionCard({
+            id: 'arctic.next',
+            collectionId: 'arctic',
+            releaseOrder: 2,
+          }),
+          makeDimensionCard({ id: 'lost.dimension', collectionId: 'lost' })
+        )
+        await extra('sucessora', 3, {
+          status: 'frozen',
+          dimension: base.dimension,
+          lastDimensionCompletion: {
+            completedDimensionCardId: 'arctic.valley',
+            completedDimensionName: 'Vale',
+            completedByMemberId: base.hostMemberId.toString(),
+            finalBossDefeated: true,
+            members: [],
+            next: { type: 'frozen' },
+            completedAt: '2026-12-01T10:00:00.000Z',
+          },
+        })
+        await extra('sem carta', 2, {
+          dimension: { ...base.dimension, dimensionCardId: 'gone' },
+        })
+        await extra('sem coleção', 1, {
+          dimension: { ...base.dimension, dimensionCardId: 'lost.dimension' },
+        })
+
+        for (const order of ['asc', 'desc']) {
+          const { parties } = await run({ sort, order })
+          expect(parties.slice(4).map(({ name }) => name)).toEqual([
+            'sucessora',
+            'sem carta',
+            'sem coleção',
+            'Ordem 4',
+            'Ordem 5',
+          ])
+          expect(parties[4].status).toBe('idle')
+        }
+      }
+    )
+
+    it('REQ-306 (D-231 c): só as ordens da dimensão consultam o catálogo, uma vez por dimensão dos saves filtrados', async () => {
+      const findCard = vi.spyOn(catalog, 'findCard')
+
+      for (const sort of [
+        'savedAt',
+        'createdAt',
+        'name',
+        'status',
+        'members',
+        'completedDimensionCount',
+      ])
+        await run({ sort })
+      expect(findCard).not.toHaveBeenCalled()
+
+      await run({ sort: 'dimension', character: 'bia' })
+      expect(findCard.mock.calls.flat().sort()).toEqual([
+        'arctic-peak.peak',
+        'arctic.valley',
+      ])
+      findCard.mockClear()
+      await run({ sort: 'round' })
+      expect(findCard).toHaveBeenCalledTimes(3)
+    })
+
+    it.each([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 25, 50])(
+      'REQ-307: pageSize=%i é aceito e limita os itens',
+      async (pageSize) => {
+        const result = await run({ pageSize: String(pageSize) })
+        expect(result).toMatchObject({ total: 6, page: 1, pageSize })
+        expect(result.parties).toHaveLength(Math.min(6, pageSize))
+      }
+    )
+
+    it.each([
+      { pageSize: '0' },
+      { pageSize: '11' },
+      { pageSize: '07' },
+      { pageSize: '' },
+      { pageSize: '-1' },
+      { pageSize: '1.5' },
+      { pageSize: ' 5' },
+      { pageSize: '24' },
+      { pageSize: ['5', '5'] },
+      { sort: 'collection' },
+    ])('REQ-307: consulta %o → invalidValue', async (query) => {
+      const result = await sut.execute(query)
+      if (!result.isLeft()) throw new Error('esperava erro')
+      expect(result.value.details.fields).toEqual([
+        { field: Object.keys(query)[0], reason: 'invalidValue' },
+      ])
     })
   })
 })

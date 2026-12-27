@@ -1,10 +1,12 @@
+import {
+  summaryDimensionOf,
+  type TSummaryDimensions,
+} from '@/domain/campaign/application/current-dimension'
+import type { TPartyPageSize } from '@/domain/campaign/application/use-cases/list-parties'
 import type {
   Party,
   TPartyStatus,
 } from '@/domain/campaign/enterprise/entities/party'
-import type { CardCatalog } from '@/domain/catalog/application/repositories/card-catalog'
-import type { TDimensionCard } from '@/domain/catalog/enterprise/value-objects/card'
-import { currentDimensionCard } from '../party-presenter'
 
 /** CONTRATO FEAT-05, tipo `PartySummary`. */
 export interface TPartySummaryHttp {
@@ -25,38 +27,12 @@ export interface TPartySummaryHttp {
   completedDimensionCount: number
 }
 
-export type TSummaryDimensions = ReadonlyMap<
-  string,
-  { card: TDimensionCard; collectionName: string }
->
-
-/** D-230: só as dimensões e coleções dos saves da página. */
-export async function findSummaryDimensions(
-  catalog: CardCatalog,
-  parties: readonly Party[]
-): Promise<TSummaryDimensions> {
-  const dimensions = new Map<
-    string,
-    { card: TDimensionCard; collectionName: string }
-  >()
-  const ids = new Set(parties.map((party) => party.dimension.dimensionCardId))
-  for (const id of ids) {
-    const card = await catalog.findCard(id)
-    if (card?.type !== 'dimension') continue
-    const collection = await catalog.findCollection(card.collectionId)
-    if (collection)
-      dimensions.set(id, { card, collectionName: collection.name })
-  }
-  return dimensions
-}
-
 export class PartySummaryPresenter {
   static toHTTP(
     party: Party,
     dimensions: TSummaryDimensions
   ): TPartySummaryHttp {
-    const found = dimensions.get(party.dimension.dimensionCardId)
-    const card = currentDimensionCard(party, found?.card)
+    const current = summaryDimensionOf(party, dimensions)
     return {
       id: party.id.toString(),
       name: party.name,
@@ -64,17 +40,14 @@ export class PartySummaryPresenter {
       characterNames: party.members.map((member) => member.characterName),
       createdAt: party.createdAt.toISOString(),
       savedAt: party.savedAt.toISOString(),
-      currentDimension:
-        found && card
-          ? {
-              dimensionCardId: card.id,
-              name: card.name,
-              collectionId: card.collectionId,
-              collectionName: found.collectionName,
-              round: party.turn.round,
-              playTimeSeconds: party.playTimeSeconds,
-            }
-          : null,
+      currentDimension: current && {
+        dimensionCardId: current.card.id,
+        name: current.card.name,
+        collectionId: current.card.collectionId,
+        collectionName: current.collectionName,
+        round: party.turn.round,
+        playTimeSeconds: party.playTimeSeconds,
+      },
       completedDimensionCount: party.completedDimensions.length,
     }
   }
@@ -85,7 +58,7 @@ export interface TPartyPageHttp {
   items: TPartySummaryHttp[]
   total: number
   page: number
-  pageSize: 10 | 25 | 50
+  pageSize: TPartyPageSize
 }
 
 export class PartyPagePresenter {
@@ -94,7 +67,7 @@ export class PartyPagePresenter {
       parties: Party[]
       total: number
       page: number
-      pageSize: 10 | 25 | 50
+      pageSize: TPartyPageSize
     },
     dimensions: TSummaryDimensions
   ): TPartyPageHttp {

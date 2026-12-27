@@ -32,6 +32,7 @@ import type {
   TServiceEquipment,
 } from '@/domain/campaign/enterprise/blacksmith'
 import type { TPlayerStatus } from '@/domain/campaign/enterprise/player-status'
+import { currentDimensionCard } from '@/domain/campaign/application/current-dimension'
 import { findMarketBoosters } from '@/domain/campaign/application/market-catalog'
 import {
   isBooster,
@@ -77,7 +78,6 @@ import { questBoard } from '@/domain/campaign/enterprise/zone-quests'
 import type { CardCatalog } from '@/domain/catalog/application/repositories/card-catalog'
 import type {
   TCard,
-  TDimensionCard,
   TClassDefinition,
   TEquipmentCard,
   TEquipmentSlot,
@@ -276,21 +276,6 @@ export function completionToHTTP(
       playTimeSeconds: completion.playTimeSeconds ?? null,
     }
   )
-}
-
-/**
- * A carta da dimensão em andamento; `null` no save congelado, com a sucessora
- * por preparar ou sem a carta no catálogo (REQ-300, D-230).
- */
-export function currentDimensionCard(
-  party: Party,
-  card: TCard | null | undefined
-): TDimensionCard | null {
-  return party.status === 'frozen' ||
-    party.lastDimensionCompletion?.next.type === 'frozen' ||
-    card?.type !== 'dimension'
-    ? null
-    : card
 }
 
 /** CONTRATO FEAT-05/FEAT-06, tipo `Party`. */

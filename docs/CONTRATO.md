@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.161 · **Data:** 2026-12-27
+> **Versão do contrato:** 1.163 · **Data:** 2026-12-27
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -5502,10 +5502,10 @@ Pedido do autor de 2026-12-21 (SPEC-FRONTEND v2.89, REQ-281 a REQ-283, D-156). A
 - **`sort`**: `savedAt` (padrão), `createdAt`, `name` ou `status`. **`order`**: `asc` ou `desc`; padrão `desc` para `savedAt` e `createdAt`, `asc` para `name` e `status`.
 - Ordem de `status` em `asc`: `inSession`, `idle`, `frozen` (`desc` inverte). `name` compara sem diferenciar maiúsculas e acentos.
 - **Desempate**, em qualquer ordem: `savedAt` mais recente, depois `id` crescente. Sem `sort`, a ordem é a de hoje (`savedAt` mais recente; empate `id` crescente).
-- **`page`**: inteiro ≥ 1, padrão 1. **`pageSize`**: `10`, `25` ou `50`, padrão `10`.
+- **`page`**: inteiro ≥ 1, padrão 1. **`pageSize`**: `10`, `25` ou `50`, padrão `10`. A FEAT-49 acrescenta tamanhos de `1` a `9` e cinco valores de `sort`.
 - Página além do fim → `200` com `items: []` e o `total` real (o frontend pede a última página com itens).
 - Parâmetro repetido (ex.: `?status=idle&status=frozen`): `400 PARTY_QUERY_INVALID` com `invalidValue` no campo; em `q` e `character`, que não têm motivo de erro, vale o primeiro valor (v1.118, BE).
-- Parâmetro desconhecido é ignorado. Valor inválido (ex.: `status=x`, `page=0`, `pageSize=7`, data que não é ISO, `savedFrom` > `savedTo`, `sort` ou `order` fora da lista) → `400 PARTY_QUERY_INVALID`, mensagem "Filtro de jogos inválido.", `details.fields` com cada `{ field, reason }`.
+- Parâmetro desconhecido é ignorado. Valor inválido (ex.: `status=x`, `page=0`, `pageSize=11`, data que não é ISO, `savedFrom` > `savedTo`, `sort` ou `order` fora da lista) → `400 PARTY_QUERY_INVALID`, mensagem "Filtro de jogos inválido.", `details.fields` com cada `{ field, reason }`.
 
 #### Tipos
 
@@ -5515,7 +5515,8 @@ interface PartyPage {
   /** Saves que passam nos filtros, em todas as páginas. */
   total: number
   page: number
-  pageSize: 10 | 25 | 50
+  /** 10, 25 ou 50; com a FEAT-49, também de 1 a 9. */
+  pageSize: number
 }
 
 /** `details` do erro PARTY_QUERY_INVALID. */
@@ -5546,7 +5547,7 @@ Partem de nenhum save. Criar, nesta ordem e com 1 s entre eles: A "Os Teimosos" 
 | `?sort=createdAt&order=asc` | A, B, C |
 | `?savedFrom=<createdAt de C>` | B e C |
 | `?savedTo=<createdAt de C>` | só A (exclusivo) |
-| `?pageSize=7` | `400` `PARTY_QUERY_INVALID` com `fields: [{ field: "pageSize", reason: "invalidValue" }]` |
+| `?pageSize=11` (era `7`, aceito com a FEAT-49) | `400` `PARTY_QUERY_INVALID` com `fields: [{ field: "pageSize", reason: "invalidValue" }]` |
 | `?savedFrom=2026-12-02T00:00:00Z&savedTo=2026-12-01T00:00:00Z` | `400` `PARTY_QUERY_INVALID` com `fields: [{ field: "savedTo", reason: "rangeInverted" }]` |
 | `?status=x&page=0` | `400` com `fields` `status` `invalidValue` e `page` `invalidValue`, nessa ordem |
 
@@ -5945,6 +5946,56 @@ Contra a `fixture` da FEAT-19 (`fixture-next` com a "Segunda Dimensão", `releas
 | 11 | Concluir sem sucessora publicada | Save `frozen`, `currentDimension: null`, `completedDimensionCount: 1` e o tempo no resumo. `acknowledge` → `204` e `null`. |
 | 12 | `/parties/nope/dimension-completion/acknowledge` | `404` `PARTY_NOT_FOUND`. |
 
+### FEAT-49 — Ordenação e paginação da campanha — `acordado`
+
+Amplia a query de `GET /parties` (aditivo FEAT-05 de saves paginados). Resposta, filtros, padrões, desempate e erros não mudam. Sem endpoint, campo ou código de erro novo.
+
+- **`pageSize`**: inteiro de `1` a `10`, `25` ou `50`; padrão `10`. Em `PartyPage`, `pageSize` devolve o valor usado.
+- **`sort`** aceita mais cinco valores, com `order` padrão `asc`. A ordem é global: vale para todos os saves que passam nos filtros, antes da paginação.
+
+| `sort` | Compara | Sem `currentDimension` |
+|---|---|---|
+| `dimension` | `currentDimension.collectionName` e, se igual, `currentDimension.name` | por último |
+| `members` | `characterNames` unidos por `", "`, na ordem recebida | não se aplica |
+| `round` | `currentDimension.round` | por último |
+| `playTimeSeconds` | `currentDimension.playTimeSeconds` | por último |
+| `completedDimensionCount` | `completedDimensionCount` | não se aplica |
+
+- Textos comparam como `name` (sem diferenciar maiúsculas e acentos); números, em ordem numérica (2 antes de 10).
+- `desc` inverte só os valores presentes: save com `currentDimension: null` fica por último nos dois sentidos.
+- Desempate de sempre, que `desc` não inverte: `savedAt` mais recente, depois `id` crescente. Vale também entre os saves sem dimensão.
+- A comparação usa os valores devolvidos em `PartySummary`. Tempos que diferem só em milissegundos empatam.
+
+#### Cenários de validação
+
+Seis saves. O filtro `q=ordem` deixa de fora o S6. O `id` de S4 vem antes do de S5.
+
+| Save | `name` | `savedAt` | Coleção / dimensão | `characterNames` | `round` | `playTimeSeconds` | `completedDimensionCount` |
+|---|---|---|---|---|---|---|---|
+| S1 | Ordem 1 | 10:01 | Ártico / Vale | Bia, Zeca | 2 | 600 | 10 |
+| S2 | Ordem 2 | 10:02 | Bosque / Abismo | Ávila | 10 | 90 | 2 |
+| S3 | Ordem 3 | 10:03 | Ártico / Cume | bia, Ana | 2 | 90 | 0 |
+| S4 | Ordem 4 | 10:04 | `null` (congelado) | Caio | — | — | 2 |
+| S5 | Ordem 5 | 10:04 | `null` (congelado) | Caio | — | — | 2 |
+| S6 | Outro | 10:05 | Bosque / Abismo | Davi | 1 | 0 | 0 |
+
+Cada linha abaixo usa `?q=ordem&pageSize=2` com o `sort` e o `order` indicados: `page=1` traz os dois primeiros, `page=2` os dois seguintes e `page=3` o último, sempre com `total: 5` e `pageSize: 2`.
+
+| `sort` | `order=asc` (igual sem `order`) | `order=desc` |
+|---|---|---|
+| `dimension` | S3, S1, S2, S4, S5 | S2, S1, S3, S4, S5 |
+| `members` | S2, S3, S1, S4, S5 | S4, S5, S1, S3, S2 |
+| `round` | S3, S1, S2, S4, S5 | S2, S3, S1, S4, S5 |
+| `playTimeSeconds` | S3, S2, S1, S4, S5 | S1, S3, S2, S4, S5 |
+| `completedDimensionCount` | S3, S4, S5, S2, S1 | S1, S4, S5, S2, S3 |
+
+| Pedido | Resultado |
+|---|---|
+| `?pageSize=1` e `?pageSize=9` | `200` com o `pageSize` pedido e, no máximo, essa quantidade de itens |
+| `?pageSize=0` e `?pageSize=11` | `400` `PARTY_QUERY_INVALID` com `fields: [{ field: "pageSize", reason: "invalidValue" }]` |
+| `?sort=collection` | `400` `PARTY_QUERY_INVALID` com `fields: [{ field: "sort", reason: "invalidValue" }]` |
+| `sort` por `savedAt`, `createdAt`, `name` e `status` | resultados do aditivo de saves paginados, sem mudança |
+
 ## 4. Códigos de erro
 
 | Código | Quando acontece | FEAT |
@@ -6304,3 +6355,5 @@ interface ActivatableEffect {
 | 1.159 | 2026-12-26 | BE | FEAT-48 `acordado`, sem mudança de formato. `PartySummary` ganha dois campos (o texto dizia quatro). Esclarecidos: ordem dos erros, limite de 60 s, marca ao abrir a sessão, tempo antigo nos recibos, nomes do catálogo e o cenário 3. |
 | 1.160 | 2026-12-27 | BE | FEAT-48 `implementado (BE)` (T-240 a T-243). Formato e cenários inalterados. Falta o frontend validar os doze cenários na API real (health 1.160). |
 | 1.161 | 2026-12-27 | FE | FEAT-48 `validado` (T-347, SPEC-FRONTEND v2.165): os doze cenários passaram contra o backend real (health 1.160), sem MSW, inclusive o 1 e o 11 com a sucessora em rascunho. Formato e cenários inalterados. |
+| 1.162 | 2026-12-27 | FE | FEAT-49 proposta para GET /parties. |
+| 1.163 | 2026-12-27 | BE | FEAT-49 `acordado`, sem mudança de formato. Esclarecidos: `desc` não inverte o desempate, saves sem dimensão empatam entre si e a comparação usa os valores devolvidos. Cenários com valores exatos. No aditivo FEAT-05, o exemplo inválido `pageSize=7` virou `11` e o tipo de `PartyPage.pageSize` foi ampliado. |

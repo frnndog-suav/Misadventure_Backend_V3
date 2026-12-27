@@ -196,9 +196,9 @@ describe('GET /parties (e2e)', () => {
       expect(await names(`?savedTo=${from}`)).toEqual(['Os Teimosos'])
     })
 
-    it('pageSize=7 → 400 PARTY_QUERY_INVALID', async () => {
+    it('pageSize=11 → 400 PARTY_QUERY_INVALID', async () => {
       const response = await request(app.getHttpServer()).get(
-        '/parties?pageSize=7'
+        '/parties?pageSize=11'
       )
 
       expect(response.status).toBe(400)
