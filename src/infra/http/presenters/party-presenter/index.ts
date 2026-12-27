@@ -77,6 +77,7 @@ import { questBoard } from '@/domain/campaign/enterprise/zone-quests'
 import type { CardCatalog } from '@/domain/catalog/application/repositories/card-catalog'
 import type {
   TCard,
+  TDimensionCard,
   TClassDefinition,
   TEquipmentCard,
   TEquipmentSlot,
@@ -260,6 +261,38 @@ export interface TPartyDimensionHttp {
   }
 }
 
+/** CONTRATO FEAT-19 e FEAT-48: `playTimeSeconds` nunca falta. */
+type TDimensionCompletionHttp = NonNullable<
+  Party['lastDimensionCompletion']
+> & { playTimeSeconds: number | null }
+
+/** Também normaliza os recibos anteriores à FEAT-48 (REQ-304). */
+export function completionToHTTP(
+  completion: Party['lastDimensionCompletion']
+): TDimensionCompletionHttp | null {
+  return (
+    completion && {
+      ...completion,
+      playTimeSeconds: completion.playTimeSeconds ?? null,
+    }
+  )
+}
+
+/**
+ * A carta da dimensão em andamento; `null` no save congelado, com a sucessora
+ * por preparar ou sem a carta no catálogo (REQ-300, D-230).
+ */
+export function currentDimensionCard(
+  party: Party,
+  card: TCard | null | undefined
+): TDimensionCard | null {
+  return party.status === 'frozen' ||
+    party.lastDimensionCompletion?.next.type === 'frozen' ||
+    card?.type !== 'dimension'
+    ? null
+    : card
+}
+
 /** CONTRATO FEAT-05/FEAT-06, tipo `Party`. */
 export interface TPartyHttp {
   id: string
@@ -285,7 +318,7 @@ export interface TPartyHttp {
   combat: Party['combat']
   lastCombatResult: Party['lastCombatResult']
   objectives: ReturnType<typeof partyObjectives>
-  lastDimensionCompletion: Party['lastDimensionCompletion']
+  lastDimensionCompletion: TDimensionCompletionHttp | null
   createdAt: string
   revision: number
   savedAt: string
@@ -794,13 +827,11 @@ function tradeOptions(party: Party, cards: TPartyCards) {
 
 function partyObjectives(party: Party, cards: TPartyCards) {
   const completedDimensions = party.completedDimensions
-  const dimension = cards.get(party.dimension.dimensionCardId)
-  if (
-    party.status === 'frozen' ||
-    party.lastDimensionCompletion?.next.type === 'frozen' ||
-    dimension?.type !== 'dimension'
+  const dimension = currentDimensionCard(
+    party,
+    cards.get(party.dimension.dimensionCardId)
   )
-    return { completedDimensions, current: null }
+  if (!dimension) return { completedDimensions, current: null }
   const { completion } = dimension
   const current = { dimensionCardId: dimension.id, name: dimension.name }
   if (!completion)
@@ -912,7 +943,7 @@ export class PartyPresenter {
       combat: party.describeCombat(cards),
       lastCombatResult: party.lastCombatResult,
       objectives: partyObjectives(party, cards),
-      lastDimensionCompletion: party.lastDimensionCompletion,
+      lastDimensionCompletion: completionToHTTP(party.lastDimensionCompletion),
       createdAt: party.createdAt.toISOString(),
       revision: party.revision,
       savedAt: party.savedAt.toISOString(),

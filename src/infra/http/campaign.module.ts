@@ -5,6 +5,8 @@ import { Clock } from '@/core/ports/clock'
 import { IdGenerator } from '@/core/ports/id-generator'
 import { SeedGenerator } from '@/core/ports/seed-generator'
 import { PartiesRepository } from '@/domain/campaign/application/repositories/parties-repository'
+import { AcknowledgeDimensionCompletionUseCase } from '@/domain/campaign/application/use-cases/acknowledge-dimension-completion'
+import { RecordPlayTimeUseCase } from '@/domain/campaign/application/use-cases/record-play-time'
 import { AbandonPartyUseCase } from '@/domain/campaign/application/use-cases/abandon-party'
 import { CreatePartyUseCase } from '@/domain/campaign/application/use-cases/create-party'
 import { CardCatalog } from '@/domain/catalog/application/repositories/card-catalog'
@@ -20,6 +22,8 @@ import { GetGameConfigUseCase } from '@/domain/lab/application/use-cases/get-gam
 import { SystemClock } from '../clock/system-clock'
 import { UuidIdGenerator } from '../ids/uuid-id-generator'
 import { CryptoSeedGenerator } from '../rng/crypto-seed-generator'
+import { AcknowledgeDimensionCompletionController } from './controllers/acknowledge-dimension-completion/index.controller'
+import { RecordPlayTimeController } from './controllers/record-play-time/index.controller'
 import { AbandonPartyController } from './controllers/abandon-party/index.controller'
 import { CheckBuildController } from './controllers/check-build/index.controller'
 import { CreatePartyController } from './controllers/create-party/index.controller'
@@ -42,6 +46,8 @@ import { PartyAdvanceService } from './party-advance.service'
     EndSessionController,
     AbandonPartyController,
     TakePartyActionController,
+    RecordPlayTimeController,
+    AcknowledgeDimensionCompletionController,
   ],
   providers: [
     PartyAdvanceService,
@@ -143,6 +149,18 @@ import { PartyAdvanceService } from './party-advance.service'
         ids: IdGenerator
         // A exposição HTTP depende do mapper e da projeção da T-43.
       ) => new TakePartyActionUseCase(parties, clock, catalog, ids),
+    },
+    {
+      provide: RecordPlayTimeUseCase,
+      inject: [PartiesRepository, Clock],
+      useFactory: (parties: PartiesRepository, clock: Clock) =>
+        new RecordPlayTimeUseCase(parties, clock),
+    },
+    {
+      provide: AcknowledgeDimensionCompletionUseCase,
+      inject: [PartiesRepository],
+      useFactory: (parties: PartiesRepository) =>
+        new AcknowledgeDimensionCompletionUseCase(parties),
     },
     {
       provide: AbandonPartyUseCase,

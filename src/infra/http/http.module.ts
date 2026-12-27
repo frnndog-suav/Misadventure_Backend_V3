@@ -17,6 +17,7 @@ import { ListMapBackgroundsUseCase } from '@/domain/catalog/application/use-case
 import { UpdatePlayerPreferencesUseCase } from '@/domain/catalog/application/use-cases/update-player-preferences'
 import { UploadAssetUseCase } from '@/domain/catalog/application/use-cases/upload-asset'
 import { UploadPlayerImageUseCase } from '@/domain/catalog/application/use-cases/upload-player-image'
+import { ListCatalogDimensionsUseCase } from '@/domain/catalog/application/use-cases/list-catalog-dimensions'
 import { ListClassesUseCase } from '@/domain/catalog/application/use-cases/list-classes'
 import { ListCollectionCardsUseCase } from '@/domain/catalog/application/use-cases/list-collection-cards'
 import { ListCollectionsUseCase } from '@/domain/catalog/application/use-cases/list-collections'
@@ -30,6 +31,7 @@ import { ListMapBackgroundsController } from './controllers/list-map-backgrounds
 import { GetCardController } from './controllers/get-card/index.controller'
 import { HealthController } from './controllers/health/index.controller'
 import { ListAvatarsController } from './controllers/list-avatars/index.controller'
+import { ListCatalogDimensionsController } from './controllers/list-catalog-dimensions/index.controller'
 import { ListClassesController } from './controllers/list-classes/index.controller'
 import { ListCollectionCardsController } from './controllers/list-collection-cards/index.controller'
 import { ListCollectionsController } from './controllers/list-collections/index.controller'
@@ -42,6 +44,7 @@ import { AllExceptionsFilter } from './errors/all-exceptions-filter'
     ListCollectionCardsController,
     GetCardController,
     ListClassesController,
+    ListCatalogDimensionsController,
     ListAvatarsController,
     CreatePlayerAvatarController,
     CreateMapBackgroundController,
@@ -66,6 +69,12 @@ import { AllExceptionsFilter } from './errors/all-exceptions-filter'
       provide: GetCardUseCase,
       inject: [CardCatalog],
       useFactory: (catalog: CardCatalog) => new GetCardUseCase(catalog),
+    },
+    {
+      provide: ListCatalogDimensionsUseCase,
+      inject: [CardCatalog],
+      useFactory: (catalog: CardCatalog) =>
+        new ListCatalogDimensionsUseCase(catalog),
     },
     {
       provide: ListClassesUseCase,

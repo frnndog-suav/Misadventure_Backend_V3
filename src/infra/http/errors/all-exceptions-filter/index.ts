@@ -122,6 +122,10 @@ const INVALID_BODY_BY_PATH: readonly {
     },
   },
   {
+    prefix: '/parties/*/play-time',
+    body: invalidBody('PLAY_TIME_INVALID', 'Aviso de tempo inválido.'),
+  },
+  {
     prefix: '/parties',
     body: invalidBody('PARTY_INVALID', 'Dados do grupo inválidos.'),
   },

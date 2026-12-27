@@ -26,14 +26,15 @@ Com o Postgres no ar:
 cd /d/Github/Misadventure_Backend_V3
 npx vitest run src/infra/database/drizzle/mappers/drizzle-party-mapper.test.ts -t "REQ-301"
 CONTENT_DIR=test/fixtures/content npm run test:e2e -- drizzle-parties-repository -t "FEAT-48" --reporter=verbose
+CONTENT_DIR=test/fixtures/content npm run test:e2e -- drizzle-parties-repository -t "inexistente" --reporter=verbose
 ```
 
-Esperado: 3 e 7 testes passando.
+Esperado: 3, 7 e 2 testes passando. O último é o caso de erro: gravar um grupo inexistente lança e não grava nada.
 
 ## Problemas
 
 - Com os checks estáticos, os unitários e os 45 arquivos e2e rodando ao mesmo tempo, 3 testes e2e passaram de 5 s e falharam (`index.amplify`, `index.effects` e `ai-advance`). Sozinhos, os três arquivos passam (53 testes). Rode os e2e sem outra carga.
-- No Git Bash, o Vitest falhou uma vez com "failed to find the runner" e passou depois, como nos devlogs 191 e 239.
+- No Git Bash, o Vitest às vezes falha com "failed to find the runner" e "no tests"; repetir resolve, como nos devlogs 191 e 239. Uma execução e a consulta ao Docker também travaram uma vez, sem causa identificada; depois o Docker respondeu normalmente.
 
 ## Checks
 

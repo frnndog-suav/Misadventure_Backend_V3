@@ -28,6 +28,7 @@ import type {
 } from '../database/drizzle/schema/parties'
 import { DomainErrorException } from './errors/domain-error-exception'
 import {
+  completionToHTTP,
   findPartyCards,
   PartyPresenter,
   type TPartyHttp,
@@ -117,6 +118,11 @@ function restoreReceipt(response: TStoredPartyActionHttp): TPartyActionHttp {
     ...response,
     revision: response.revision ?? 0,
     domainEvents: response.domainEvents ?? [],
+    ...(response.lastDimensionCompletion && {
+      lastDimensionCompletion: completionToHTTP(
+        response.lastDimensionCompletion
+      ),
+    }),
   }
 }
 
@@ -241,11 +247,15 @@ export class PartyAdvanceService {
         if (previous && previous.response)
           return restoreReceipt(previous.response)
         const [pending] = await receipts.findPending()
+        let changed = false
         if (party.status !== 'inSession' || (!pending && !awaitsHuman(party))) {
           const opened = await this.sessions.open(party)
           if (opened.isLeft()) throw new DomainErrorException(opened.value)
-          if (opened.value) await save(party)
+          changed = opened.value
         }
+        // Vale mesmo quando `open` é pulado (REQ-303, D-229 e).
+        const unmarked = party.dropPlayTimeMark()
+        if (changed || unmarked) await save(party)
         if (previous) return null
         const { combatUpdates = [], domainEvents = [] } = pending ?? {}
         const result =

@@ -311,4 +311,5 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 280 | T-239 | [Um inimigo por bloco (aditivo FEAT-04/13/31)](280-T-239-um-inimigo-por-bloco.md) | concluída |
 | 281 | FEAT-48 | [Contrato do modo de jogo e tempo da partida](281-FEAT-48-contrato.md) | concluída |
 | 282 | T-240 | [Domínio do tempo da partida (FEAT-48)](282-T-240-dominio-do-tempo.md) | concluída |
-| 283 | T-241 | [Persistência do tempo da partida (FEAT-48)](283-T-241-persistencia-do-tempo.md) | aguardando revisão |
+| 283 | T-241 | [Persistência do tempo da partida (FEAT-48)](283-T-241-persistencia-do-tempo.md) | concluída |
+| 284 | T-242 | [Rotas do tempo da partida e das dimensões (FEAT-48)](284-T-242-rotas-do-tempo.md) | aguardando revisão |

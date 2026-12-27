@@ -584,3 +584,23 @@ Content-Type: application/json
 
 ### T-172 — apagar a coleção de teste (204)
 DELETE {{baseUrl}}/lab/content/collections/t172-setas
+
+### FEAT-48 — ordem da campanha (200)
+GET {{baseUrl}}/catalog/dimensions
+
+### FEAT-48 — aviso de tempo da partida (204; sessão aberta; troque o id abaixo)
+@partyId = 00000000-0000-0000-0000-000000000000
+
+POST {{baseUrl}}/parties/{{partyId}}/play-time
+Content-Type: application/json
+
+{"state":"active"}
+
+### FEAT-48 — aviso inválido (400 PLAY_TIME_INVALID)
+POST {{baseUrl}}/parties/{{partyId}}/play-time
+Content-Type: application/json
+
+{"state":"x"}
+
+### FEAT-48 — resumo da dimensão visto (204)
+POST {{baseUrl}}/parties/{{partyId}}/dimension-completion/acknowledge

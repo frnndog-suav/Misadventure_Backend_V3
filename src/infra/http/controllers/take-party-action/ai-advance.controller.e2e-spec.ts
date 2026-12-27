@@ -185,6 +185,24 @@ describe('FEAT-20: avanço e recuperação (T-90)', () => {
     expect((await action(id, KEY, offer).expect(200)).body).toEqual(accepted)
   })
 
+  it('REQ-303: abrir a sessão com decisão humana pendente apaga a marca', async () => {
+    const { id } = await tradeFixture('helper', 'human')
+    const opened = (await session(id).expect(200)).body
+    expect(opened.pendingTrade).not.toBeNull()
+    await api()
+      .post('/parties/' + id + '/play-time')
+      .send({ state: 'active' })
+      .expect(204)
+    expect((await stored(id)).state.playTime?.markedAt).not.toBeNull()
+
+    await session(id).expect(200)
+
+    expect((await stored(id)).state.playTime).toEqual({
+      elapsedMs: 0,
+      markedAt: null,
+    })
+  })
+
   it.each([true, false])(
     'REQ-195: oferta da IA, consumo único e recuperação (aceite %s)',
     async (accept) => {

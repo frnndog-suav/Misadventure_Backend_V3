@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.128 · **Data:** 2026-12-26
+> **Versão da spec:** 1.129 · **Data:** 2026-12-26
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -1416,7 +1416,7 @@ Contrato necessário: já `acordado` (CONTRATO v1.159). Sem carta nova, sem chav
 
 - [x] **T-240 — Domínio do tempo (REQ-301 a REQ-305, D-229).** TDD: contagem, limites e relógio que volta; casos de uso do aviso e do resumo visto, com a ordem dos erros; encerrar sessão, abrir sessão e as três formas de conclusão; `PlayTimeInvalidError`. O repositório em memória passa a copiar o tempo e o histórico. Antecipado da T-241: `playTimeSeconds` opcional no schema do mapper, para o save com dimensão concluída continuar abrindo. **Verificação:** unitários.
 - [x] **T-241 — Persistência (REQ-300, REQ-303 a REQ-305, D-229, D-230).** TDD com PostgreSQL: tempo no save e save anterior; `revision` parada nos dois POSTs e subindo nas demais gravações; limpeza dos recibos no `acknowledge` e na nova conclusão; histórico legado em `findAll`. **Verificação:** testes do mapper e e2e com banco.
-- [ ] **T-242 — Rotas (REQ-299 a REQ-305, D-229 (e), D-230).** TDD e2e dos doze cenários do contrato: `GET /catalog/dimensions`, os dois POSTs, `PartySummary`, `playTimeSeconds` nas respostas e nos recibos, marca apagada em `PartyAdvanceService` e entrada de `/parties/*/play-time` no filtro de JSON malformado. **Verificação:** e2e dos controllers e regressão de sessão, conclusão e lista.
+- [x] **T-242 — Rotas (REQ-299 a REQ-305, D-229 (e), D-230).** TDD e2e dos doze cenários do contrato: `GET /catalog/dimensions`, os dois POSTs, `PartySummary`, `playTimeSeconds` nas respostas e nos recibos, marca apagada em `PartyAdvanceService` e entrada de `/parties/*/play-time` no filtro de JSON malformado. **Verificação:** e2e dos controllers e regressão de sessão, conclusão e lista.
 - [ ] **T-243 — Entrega da FEAT-48.** Preparador com `fixture-next` e um grupo com ajudantes pronto para concluir, `curl` dos cenários, `/contrato` marca `implementado (BE)`; `validado` com o retorno do frontend.
 
 ## 8. Histórico
@@ -1655,3 +1655,4 @@ Contrato necessário: já `acordado` (CONTRATO v1.159). Sem carta nova, sem chav
 | 1.126 | 2026-12-26 | FEAT-48 planejada (CONTRATO v1.159, README B.32): REQ-299 a REQ-305, D-229, D-230 e T-240 a T-243. Sem migração do Drizzle. |
 | 1.127 | 2026-12-26 | T-240 concluída: domínio do tempo da partida (REQ-301 a REQ-305). Persistência na T-241 e rotas na T-242. |
 | 1.128 | 2026-12-26 | T-241 concluída: tempo da partida no save, `revision` parada quando só ele muda, tempo apagado dos recibos e histórico legado em `findAll`. D-229 (g). |
+| 1.129 | 2026-12-26 | T-242 concluída: `GET /catalog/dimensions`, os dois POSTs, `PartySummary` com a dimensão atual e `playTimeSeconds` sempre presente nas respostas e nos recibos. Falta a entrega da FEAT-48 (T-243). |
