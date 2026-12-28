@@ -908,6 +908,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
               {
                 player,
                 characterName: member.characterName,
+                avatarId: member.avatarId,
                 kind: member.kind,
               },
               member.id
@@ -9427,6 +9428,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         ? PartyMember.create(
             {
               characterName: member.characterName,
+              avatarId: member.avatarId,
               kind: member.kind,
               player: reconcileHand(member.player, player),
             },
@@ -9463,6 +9465,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     return PartyMember.create(
       {
         characterName: member.characterName,
+        avatarId: member.avatarId,
         kind: member.kind,
         player: { ...member.player, statuses: active },
       },

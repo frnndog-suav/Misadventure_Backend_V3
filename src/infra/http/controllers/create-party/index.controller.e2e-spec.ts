@@ -550,6 +550,36 @@ describe('POST /parties (e2e)', () => {
     expect(read.body.members[0].avatarId).toBe('test-avatar-b')
   })
 
+  it.each(['move', 'startEvent'])(
+    'REQ-202: conserva o avatar ao abrir e executar %s, inclusive no save',
+    async (type) => {
+      const { id } = await postParty(app, {
+        ...WARRIOR,
+        avatarId: 'test-avatar-b',
+      })
+      const api = request(app.getHttpServer())
+      const path = `/parties/${id}`
+      const readHost = async () => {
+        const { body } = await api.get(path).expect(200)
+        expect(body.members[0].avatarId).toBe('test-avatar-b')
+        return body.members[0]
+      }
+
+      await api.post(`${path}/session`).expect(200)
+      const host = await readHost()
+      const action =
+        type === 'move'
+          ? { type, zoneId: host.player.moveTargets[0] }
+          : { type }
+      const { body } = await api
+        .post(`${path}/actions`)
+        .send(action)
+        .expect(200)
+      expect(body.members[0].avatarId).toBe('test-avatar-b')
+      await readHost()
+    }
+  )
+
   it('REQ-202: sem avatarId → null; ajudantes de IA → null', async () => {
     const created = await postParty(app, { ...WARRIOR, aiHelperCount: 2 })
 

@@ -317,3 +317,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 286 | FEAT-49 | [Contrato e planejamento da ordenação da campanha](286-FEAT-49-contrato-e-planejamento.md) | concluída |
 | 287 | T-244 | [Ordens e tamanhos de página da campanha (FEAT-49)](287-T-244-ordens-e-paginas-da-campanha.md) | concluída |
 | 288 | T-245 | [Entrega da FEAT-49](288-T-245-entrega-feat-49.md) | concluída |
+| 289 | FEAT-34 | [Preservar avatar nas ações](289-FEAT-34-avatar-acoes.md) | aguardando validação |
