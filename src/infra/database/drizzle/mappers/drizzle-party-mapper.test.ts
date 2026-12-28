@@ -1067,6 +1067,7 @@ describe('DrizzlePartyMapper', () => {
     expect(restored.config).toEqual({
       ...GAME_CONFIG_DEFAULTS,
       aiPriorityTolerancePercent: 0,
+      maxCombatCycles: 20,
       initialGold: 40,
       maxCopiesPerCard: 4,
       tcgFolderCapacity: 30,
@@ -1101,6 +1102,7 @@ describe('DrizzlePartyMapper', () => {
     expect(restored.config).toEqual({
       ...GAME_CONFIG_DEFAULTS,
       aiPriorityTolerancePercent: 0,
+      maxCombatCycles: 20,
       initialGold: 40,
       inventoryCapacity: 10,
       purseCapacity: 300,
@@ -1125,6 +1127,7 @@ describe('DrizzlePartyMapper', () => {
     expect(restored.config).toEqual({
       ...GAME_CONFIG_DEFAULTS,
       aiPriorityTolerancePercent: 0,
+      maxCombatCycles: 20,
       initialGold: 40,
       inventoryCapacity: 12,
       vaultCapacity: 30,
@@ -2167,6 +2170,28 @@ describe('DrizzlePartyMapper — save v10 (REQ-147, D-131)', () => {
       'test-avatar-a'
     )
   })
+
+  it.each([
+    ['sem a chave', undefined, 20],
+    ['com 20', 20, 20],
+    ['com 40', 40, 40],
+  ])(
+    'REQ-308/D-232: save %s mantém o limite de ciclos',
+    (_name, saved, expected) => {
+      const row = DrizzlePartyMapper.toDrizzle(makeParty())
+      const config: Record<string, unknown> = { ...row.state.config }
+      delete config.maxCombatCycles
+      if (saved !== undefined) config.maxCombatCycles = saved
+      const savedRow = {
+        ...row,
+        state: { ...row.state, config },
+      } as TPartyRow
+
+      expect(DrizzlePartyMapper.toDomain(savedRow).config.maxCombatCycles).toBe(
+        expected
+      )
+    }
+  )
 
   it('REQ-203: membro de save anterior sem avatarId → null', () => {
     const row = DrizzlePartyMapper.toDrizzle(makeParty())

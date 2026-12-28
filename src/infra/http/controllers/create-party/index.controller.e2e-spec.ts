@@ -580,7 +580,7 @@ describe('POST /parties (e2e)', () => {
     }
   )
 
-  it('REQ-202: sem avatarId → null; ajudantes de IA → null', async () => {
+  it('REQ-202/REQ-309: sem avatarId → null; ajudantes sem o avatar da classe na galeria → null', async () => {
     const created = await postParty(app, { ...WARRIOR, aiHelperCount: 2 })
 
     const members = created.members as { avatarId: string | null }[]

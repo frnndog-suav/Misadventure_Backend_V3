@@ -318,4 +318,5 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 287 | T-244 | [Ordens e tamanhos de página da campanha (FEAT-49)](287-T-244-ordens-e-paginas-da-campanha.md) | concluída |
 | 288 | T-245 | [Entrega da FEAT-49](288-T-245-entrega-feat-49.md) | concluída |
 | 289 | FEAT-34 | [Preservar avatar nas ações](289-FEAT-34-avatar-acoes.md) | aguardando validação |
-| 290 | FEAT-50 | [Planejamento do combate por turnos visíveis](290-FEAT-50-planejamento.md) | aguardando revisão |
+| 290 | FEAT-50 | [Planejamento do combate por turnos visíveis](290-FEAT-50-planejamento.md) | concluída |
+| 291 | T-246 | [Limite de 40 ciclos e avatar dos ajudantes](291-T-246-limite-de-ciclos-e-avatar-dos-ajudantes.md) | aguardando revisão (e2e pendentes) |

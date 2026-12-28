@@ -41,6 +41,11 @@ describe('GameConfig', () => {
     expect(GameConfig.withDefaults().values).toEqual(GAME_CONFIG_DEFAULTS)
   })
 
+  it('REQ-308: maxCombatCycles tem padrão 40 e faixa de 1 a 100', () => {
+    expect(GAME_CONFIG_DEFAULTS.maxCombatCycles).toBe(40)
+    expect(GAME_CONFIG_LIMITS.maxCombatCycles).toEqual({ min: 1, max: 100 })
+  })
+
   it('REQ-80: vaultCapacity, vaultDeckSlots e vaultGoldCapacity com padrão e limites de D-89', () => {
     expect(GAME_CONFIG_DEFAULTS).toMatchObject({
       vaultCapacity: 30,

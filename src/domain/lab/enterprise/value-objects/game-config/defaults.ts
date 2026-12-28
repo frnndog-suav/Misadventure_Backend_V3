@@ -12,7 +12,7 @@ import type {
 } from '@/domain/catalog/enterprise/value-objects/card'
 
 const COMBAT_NUMERIC_DEFAULTS = {
-  maxCombatCycles: 20,
+  maxCombatCycles: 40,
   combatEscapeThreshold: 10,
   combatEscapePeakLoss: 2,
   exhaustionPenaltyPercent: 10,

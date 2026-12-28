@@ -4,6 +4,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { createApp } from '../../../../../test/lab-app'
 
 const DEFAULTS = {
+  maxCombatCycles: 40,
   minPlayers: 1,
   maxPlayers: 6,
   actionPointsPerTurn: 3,
@@ -43,6 +44,7 @@ const DEFAULTS = {
 }
 
 const LIMITS = {
+  maxCombatCycles: { min: 1, max: 100 },
   minPlayers: { min: 1, max: 6 },
   maxPlayers: { min: 1, max: 6 },
   actionPointsPerTurn: { min: 1, max: 10 },

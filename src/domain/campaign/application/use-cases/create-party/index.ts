@@ -76,6 +76,7 @@ export class CreatePartyUseCase {
         ? await listHelperClasses(this.cardCatalog)
         : undefined
 
+    const gallery = await this.avatarCatalog.list()
     const result = Party.create(
       {
         name: body.name,
@@ -87,11 +88,11 @@ export class CreatePartyUseCase {
           body.build === undefined ? undefined : await this.listAllCards(),
         avatarIds:
           typeof body.avatarId === 'string'
-            ? [
-                ...(await this.avatarCatalog.list()),
-                ...(await this.playerUploads.list('avatar')),
-              ].map(({ id }) => id)
+            ? [...gallery, ...(await this.playerUploads.list('avatar'))].map(
+                ({ id }) => id
+              )
             : [],
+        galleryAvatarIds: gallery.map(({ id }) => id),
         aiHelperCount: count,
         helperClasses,
         classDefinition,

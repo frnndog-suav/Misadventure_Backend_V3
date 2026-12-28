@@ -209,6 +209,21 @@ it('REQ-279: lethal attack beats healing, escape beats a nonlethal attack', () =
   expect(state.enemies[0].health).toBe(8)
 })
 
+it('REQ-308: o combate usa o limite do grupo (40 no novo, 20 no anterior)', () => {
+  const fighter = {
+    memberId: 'ai',
+    health: 6,
+    modifiers: makeEnemy().modifiers,
+  }
+  const start = (config: typeof GAME_CONFIG_DEFAULTS) =>
+    createCombat('fight', makeCombatEventCard(), 'ai', fighter, config)
+
+  expect(start(GAME_CONFIG_DEFAULTS).maxCycles).toBe(40)
+  expect(
+    start({ ...GAME_CONFIG_DEFAULTS, maxCombatCycles: 20 }).maxCycles
+  ).toBe(20)
+})
+
 it('REQ-279: a hunter uses the strongest available power then attacks the weakest member', () => {
   const modifiers = {
     ...makeEnemy().modifiers,

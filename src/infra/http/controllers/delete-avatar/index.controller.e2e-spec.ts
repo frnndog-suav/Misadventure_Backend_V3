@@ -73,4 +73,45 @@ describe('DELETE /lab/content/avatars/:avatarId (e2e)', () => {
     await request(server()).delete('/lab/content/avatars/lia').expect(204)
     await request(server()).delete(`/lab/content/assets/${RED_ID}`).expect(204)
   })
+
+  it('REQ-309/D-236: ajudante usa o avatar da classe, que passa a contar como em uso', async () => {
+    await request(server())
+      .post('/lab/content/assets')
+      .attach('file', 'test/fixtures/assets/red-4x2.png')
+      .expect(201)
+    for (const id of ['guerreiro', 'ladino']) {
+      await request(server())
+        .post('/lab/content/avatars')
+        .send({ id, name: id, assetId: RED_ID })
+        .expect(201)
+    }
+
+    const party = await postParty(ctx.app, {
+      ...WARRIOR_BODY,
+      aiHelperCount: 2,
+    })
+    const { body } = await request(server())
+      .get(`/parties/${String(party.id)}`)
+      .expect(200)
+    const table: Record<string, string> = {
+      warrior: 'guerreiro',
+      rogue: 'ladino',
+    }
+    const helpers = body.members.slice(1) as {
+      avatarId: string | null
+      player: { playerClasses: { playerClass: string }[] }
+    }[]
+    expect(helpers).toHaveLength(2)
+    for (const helper of helpers) {
+      expect(helper.avatarId).toBe(
+        table[helper.player.playerClasses[0].playerClass]
+      )
+    }
+
+    const used = await request(server()).delete(
+      `/lab/content/avatars/${helpers[0].avatarId}`
+    )
+    expect(used.status).toBe(409)
+    expect(used.body.error.code).toBe('CONTENT_IN_USE')
+  })
 })

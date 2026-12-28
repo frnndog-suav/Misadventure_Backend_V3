@@ -117,6 +117,7 @@ import {
   withWornState,
   wornStateOf,
 } from '../../equipment-state'
+import { helperAvatarId } from '../../helper-avatar'
 import type { TInventorySlot } from '../../inventory'
 import {
   holdingsIn,
@@ -677,6 +678,8 @@ export interface TCreatePartyInput {
   avatarId?: unknown
   /** Ids da galeria de avatares (REQ-201); sem lista, nenhum id é aceito. */
   avatarIds?: readonly string[]
+  /** Só a galeria padrão, para os ajudantes (REQ-309); sem lista, ficam sem avatar. */
+  galleryAvatarIds?: readonly string[]
   aiHelperCount?: unknown
   helperClasses?: readonly {
     classDefinition: TClassDefinition
@@ -7505,7 +7508,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       | 'rngState'
       | 'now'
     > &
-      Partial<Pick<TCreatePartyInput, 'attributeCards'>>,
+      Partial<Pick<TCreatePartyInput, 'attributeCards' | 'galleryAvatarIds'>>,
     name: string,
     human: {
       characterName: string
@@ -7574,6 +7577,10 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
           {
             characterName: `Ajudante ${index + 1}`,
             kind: 'aiHelper',
+            avatarId: helperAvatarId(
+              starter.classDefinition.playerClass,
+              input.galleryAvatarIds ?? []
+            ),
             player: createStartingPlayer({
               config: input.config,
               ...starter,

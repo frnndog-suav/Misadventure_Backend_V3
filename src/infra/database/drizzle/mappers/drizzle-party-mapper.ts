@@ -1505,6 +1505,8 @@ export class DrizzlePartyMapper {
     const config: TGameConfigValues = {
       ...GAME_CONFIG_DEFAULTS,
       aiPriorityTolerancePercent: 0,
+      // D-232: o limite de quando o save foi criado, não o padrão novo.
+      maxCombatCycles: 20,
       ...savedConfig,
     }
 

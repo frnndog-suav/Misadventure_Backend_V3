@@ -39,6 +39,7 @@ let parties: InMemoryPartiesRepository
 let configs: InMemoryGameConfigRepository
 let catalog: InMemoryCardCatalog
 let uploads: InMemoryPlayerUploadsRepository
+let avatars: InMemoryAvatarCatalog
 let sut: CreatePartyUseCase
 
 describe('CreatePartyUseCase', () => {
@@ -47,6 +48,7 @@ describe('CreatePartyUseCase', () => {
     configs = new InMemoryGameConfigRepository()
     catalog = new InMemoryCardCatalog()
     uploads = new InMemoryPlayerUploadsRepository()
+    avatars = new InMemoryAvatarCatalog()
     const fixture = makeFixtureContent()
     catalog.collections = fixture.collections
     catalog.cards = fixture.cards
@@ -58,7 +60,7 @@ describe('CreatePartyUseCase', () => {
       fixedClock(NOW),
       sequentialIds('p'),
       fixedSeed(42),
-      new InMemoryAvatarCatalog(),
+      avatars,
       uploads
     )
   })
@@ -417,7 +419,7 @@ describe('CreatePartyUseCase', () => {
     await sut.execute({ body: BODY })
     expect(create).toHaveBeenCalledTimes(1)
   })
-  it('REQ-202: avatarId da galeria vai para o humano; ajudantes ficam com null', async () => {
+  it('REQ-202/REQ-309: avatarId da galeria vai para o humano; sem o avatar da classe, ajudantes ficam com null', async () => {
     const result = await sut.execute({
       body: { ...BODY, avatarId: 'test-avatar-b', aiHelperCount: 2 },
     })
@@ -431,6 +433,75 @@ describe('CreatePartyUseCase', () => {
     ])
     const stored = await parties.findById(party.id.toString())
     expect(stored?.members[0]?.avatarId).toBe('test-avatar-b')
+  })
+
+  it('REQ-309: cada ajudante recebe o avatar da classe sorteada, com os mesmos sorteios de antes', async () => {
+    const body = { ...BODY, aiHelperCount: 5 }
+    const without = await sut.execute({ body })
+    avatars.items = [
+      { id: 'guerreiro', name: 'Guerreiro', assetId: null },
+      { id: 'ladino', name: 'Ladino', assetId: null },
+    ]
+    const withGallery = await sut.execute({ body })
+
+    if (!without.isRight() || !withGallery.isRight())
+      throw new Error('esperava sucesso')
+    const { party } = withGallery.value
+    const table: Record<string, string> = {
+      warrior: 'guerreiro',
+      rogue: 'ladino',
+    }
+    const [host, ...helpers] = party.members
+    expect(host.avatarId).toBeNull()
+    expect(helpers).toHaveLength(5)
+    for (const helper of helpers) {
+      expect(helper.avatarId).toBe(
+        table[helper.player.playerClasses[0].playerClass]
+      )
+    }
+    expect(party.rngState).toEqual(without.value.party.rngState)
+    expect(party.members.map((m) => m.player.playerClasses)).toEqual(
+      without.value.party.members.map((m) => m.player.playerClasses)
+    )
+    const stored = await parties.findById(party.id.toString())
+    expect(stored?.members.map((m) => m.avatarId)).toEqual(
+      party.members.map((m) => m.avatarId)
+    )
+  })
+
+  it('REQ-309: imagem enviada por jogador com o id da tabela não vale para o ajudante', async () => {
+    uploads.items = [
+      {
+        id: 'guerreiro',
+        kind: 'avatar',
+        assetId: 'a.png',
+        ownerId: null,
+        createdAt: fixedClock(NOW).now(),
+      },
+    ]
+
+    const result = await sut.execute({
+      body: { ...BODY, avatarId: 'guerreiro', aiHelperCount: 2 },
+    })
+
+    if (!result.isRight()) throw new Error('esperava sucesso')
+    expect(result.value.party.members.map((m) => m.avatarId)).toEqual([
+      'guerreiro',
+      null,
+      null,
+    ])
+  })
+
+  it('REQ-308: grupo novo nasce com 40 ciclos; ajuste salvo vale para os seguintes', async () => {
+    const first = await sut.execute({ body: BODY })
+    const update = new UpdateGameConfigUseCase(configs, catalog)
+    await update.execute({ patch: { maxCombatCycles: 12 } })
+    const second = await sut.execute({ body: BODY })
+
+    if (!first.isRight() || !second.isRight())
+      throw new Error('esperava sucesso')
+    expect(first.value.party.config.maxCombatCycles).toBe(40)
+    expect(second.value.party.config.maxCombatCycles).toBe(12)
   })
 
   it('REQ-233: avatarId de um avatar enviado vale como os da galeria', async () => {

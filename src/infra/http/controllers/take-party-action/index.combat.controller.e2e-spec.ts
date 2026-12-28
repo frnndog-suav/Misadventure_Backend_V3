@@ -185,6 +185,32 @@ describe('Combate solo (HTTP e save)', () => {
     expect(fight.turn.memberId.toString()).toBe(hostId)
   })
 
+  it.each([
+    ['grupo novo', false, 40],
+    ['save sem a chave', true, 20],
+  ])('REQ-308/D-232: %s → combat.maxCycles', async (_name, legacy, limit) => {
+    const id = await setup()
+    if (legacy) {
+      const { state } = DrizzlePartyMapper.toDrizzle(
+        DrizzlePartyMapper.toDomain(await stored(id))
+      )
+      const config: Record<string, unknown> = { ...state.config }
+      delete config.maxCombatCycles
+      await db()
+        .update(parties)
+        .set({ state: { ...state, config } })
+        .where(eq(parties.id, id))
+    }
+
+    const started = await act(id, { type: 'startEvent' }).expect(200)
+    const revealed = await act(id, {
+      type: 'revealEvent',
+      encounterId: started.body.randomEventEncounter.id,
+    }).expect(200)
+
+    expect(revealed.body.combat.maxCycles).toBe(limit)
+  })
+
   it('REQ-204/REQ-205: composição em combate bate com effectiveModifiers', async () => {
     const id = await setup()
     const started = await act(id, { type: 'startEvent' }).expect(200)
