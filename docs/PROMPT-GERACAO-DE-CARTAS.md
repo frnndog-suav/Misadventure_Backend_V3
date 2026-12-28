@@ -496,7 +496,9 @@ Entregue JSON **só quando pedirem**. Fichas e JSON com o mesmo conteúdo; JSON 
   - `combatEvent`: o bloco `combat` com os inimigos **dentro da etapa**. Uma etapa não aponta para uma carta de evento de combate. Para "vencer um combate qualquer", use `objectives` com `combatVictories`.
 
   Veja o exemplo de cada tipo de etapa na missão `recado` da §8.3.
-- Dimensão: `eventDecks` e `rewardDecks` por tipo de zona, com IDs completos. Itens de conclusão: `completionItem: true` no item e `{ cardId, count }` em `completion.requirement`. `completion.finalBoss` usa o bloco de inimigos, sem desfechos.
+- Dimensão: `eventDecks` e `rewardDecks` por tipo de zona, com IDs completos. Itens de conclusão: `completionItem: true` no item e `{ cardId, count, hint }` em `completion.requirement`. `completion.finalBoss` usa o bloco de inimigos, sem desfechos.
+- Dica (CONTRATO v1.169, FEAT-50). Escreva em `hint` uma pista vaga de até 200 caracteres sobre como encontrar o item, sem nomear zona, evento ou inimigo. Exemplo: “Siga os trilhos sob a terra.” Ausência ou só espaços vira `null`. A saída sempre inclui a chave.
+- Revelação (CONTRATO v1.169, FEAT-50). Use `{ "kind": "revealEnemyInfo", "info": ["modifiers", "abilities"], "target": "enemy" }` com duração `immediate`. Escolha de uma a quatro informações distintas. O grupo vê os dados até o fim do combate. Use `enemy` em efeito sem gatilho e com custo de item, equipamento ou montaria, ou em habilidade de jogador contra `opponent` ou `allOpponents` (inclusive gatilhos e Amplificar). Em outros efeitos de combate use `allEnemies`. Habilidades exigem `holder: "player"`. Contra oponentes, `enemy` revela os atingidos e `allEnemies` exige ao menos um acerto. Só inimigos vivos são revelados.
 - `status: "draft"` por padrão; `"published"` só se pedirem e se as dependências estiverem publicadas.
 - Imagem já cadastrada: `artAssetId`. Sem imagem: `artAssetId: null` e `imageUrl: null`.
 
@@ -1190,6 +1192,7 @@ type Activation =
   | { kind: 'elementVulnerability'; element: Element }
   | { kind: 'elementVigorCostModifier'; element: Element; percent: number }
   | { kind: 'defeatEnemy' }
+  | { kind: 'revealEnemyInfo'; info: Array<'modifiers' | 'abilities' | 'vigor' | 'phases'>; target: 'enemy' | 'allEnemies' }
   | { kind: 'extraAttack'; count: number }
   | { kind: 'skipEnemyTurn'; count: number }
   | { kind: 'swapCombatOrder' }
@@ -1582,7 +1585,7 @@ type FinalBoss = {
 
 type DimensionCompletion = {
   zoneTitle: string
-  requirement: Array<{ cardId: string; count: Int /* mín 1 */ }> /* mín 1 */
+  requirement: Array<{ cardId: string; count: Int /* mín 1 */; hint?: string | null /* máx 200 */ }> /* mín 1 */
   grandPrize: { cards: Array<{ cardId: string; copies: Int /* mín 1 */ }>; gold: Int /* mín 0 */ }
   finalBoss: FinalBoss | null
 }

@@ -13,15 +13,18 @@
       "requirement": [
         {
           "cardId": "123-123-123.anel-da-arvore-mae",
-          "count": 1
+          "count": 1,
+          "hint": "Procure onde as raízes antigas levantam as estacas da estrada."
         },
         {
           "cardId": "123-123-123.selo-real-amassado",
-          "count": 1
+          "count": 1,
+          "hint": "Siga o rastro das carroças até onde a grade desce para barrar a passagem."
         },
         {
           "cardId": "123-123-123.placa-de-comando-original",
-          "count": 1
+          "count": 1,
+          "hint": "Siga os trilhos sob a terra. Os fundidores gravaram a ordem no próprio ferro."
         }
       ],
       "grandPrize": {

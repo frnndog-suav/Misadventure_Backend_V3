@@ -3658,5 +3658,117 @@
     "stockQuantity": 1,
     "boosterCollectionId": null,
     "recipe": null
+  },
+  {
+    "id": "123-123-123.giz-de-vistoria",
+    "name": "Giz de Vistoria",
+    "flavorText": "O traço engrossa onde a armadura é mais forte.",
+    "rarity": "common",
+    "itemCategory": "consumable",
+    "completionItem": false,
+    "tags": [],
+    "effects": [
+      {
+        "text": "Consuma para revelar ao grupo os modificadores de um inimigo à escolha até o fim do combate.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "consumeSelf"
+          }
+        ],
+        "activation": [
+          {
+            "kind": "revealEnemyInfo",
+            "info": [
+              "modifiers"
+            ],
+            "target": "enemy"
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
+        "mark": null
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.ampulheta-de-turno",
+    "name": "Ampulheta de Turno",
+    "flavorText": "A areia troca de cor antes de cada mudança de ritmo.",
+    "rarity": "common",
+    "itemCategory": "consumable",
+    "completionItem": false,
+    "tags": [],
+    "effects": [
+      {
+        "text": "Consuma para revelar ao grupo as fases de um inimigo à escolha até o fim do combate.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "consumeSelf"
+          }
+        ],
+        "activation": [
+          {
+            "kind": "revealEnemyInfo",
+            "info": [
+              "phases"
+            ],
+            "target": "enemy"
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
+        "mark": null
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.laudo-em-branco",
+    "name": "Laudo em Branco",
+    "flavorText": "A tinta aparece assim que o fiscal vira as costas.",
+    "rarity": "rare",
+    "itemCategory": "consumable",
+    "completionItem": false,
+    "tags": [],
+    "effects": [
+      {
+        "text": "Consuma para revelar ao grupo os modificadores e as habilidades de um inimigo à escolha até o fim do combate.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "consumeSelf"
+          }
+        ],
+        "activation": [
+          {
+            "kind": "revealEnemyInfo",
+            "info": [
+              "modifiers",
+              "abilities"
+            ],
+            "target": "enemy"
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
+        "mark": null
+      }
+    ],
+    "toolKind": null,
+    "scavengeZoneTypes": [],
+    "scavengeTool": null,
+    "status": "draft"
   }
 ]

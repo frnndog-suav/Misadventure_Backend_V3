@@ -325,3 +325,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 294 | T-249 | [Transições com alvos e vida](294-T-249-transicoes-com-alvos-e-vida.md) | aguardando revisão |
 | 295 | T-250 | [Conteúdo de revealEnemyInfo](295-T-250-revelar-informacoes.md) | concluída |
 | 296 | T-251 | [Revelação no combate](296-T-251-revelacao-combate.md) | concluída |
+| 297 | T-252 | [Cartas de revelação e dicas](297-T-252-cartas-e-dicas.md) | aguardando revisão |

@@ -9113,5 +9113,61 @@
     },
     "status": "published",
     "updatedAt": "2026-12-24T19:51:27.006Z"
+  },
+  {
+    "ability": {
+      "name": "Golpe de Sondagem",
+      "text": "Ataque + Poder 6. Se acertar, revele as habilidades do alvo para o grupo até o fim do combate.",
+      "id": "golpe-de-sondagem",
+      "form": "targeted",
+      "element": null,
+      "cost": [
+        {
+          "kind": "spendVigor",
+          "amount": 2
+        }
+      ],
+      "power": 6,
+      "effects": [
+        {
+          "text": "Revele as habilidades do inimigo atingido até o fim do combate.",
+          "trigger": null,
+          "cost": [],
+          "activation": [
+            {
+              "kind": "revealEnemyInfo",
+              "info": [
+                "abilities"
+              ],
+              "target": "enemy"
+            }
+          ],
+          "duration": {
+            "kind": "immediate"
+          },
+          "mark": null
+        }
+      ],
+      "cooldown": 2,
+      "timing": "combat",
+      "classRestriction": [],
+      "usesPerTurn": 1,
+      "target": "opponent",
+      "duration": null,
+      "channel": null,
+      "amplify": null,
+      "specializationRestriction": [],
+      "telegraphed": false,
+      "holder": "player",
+      "equipmentRestriction": {
+        "slots": [],
+        "tags": [],
+        "classes": [],
+        "specializations": [],
+        "rarities": []
+      }
+    },
+    "status": "draft",
+    "updatedAt": "2026-12-28T17:18:15.986Z"
   }
 ]

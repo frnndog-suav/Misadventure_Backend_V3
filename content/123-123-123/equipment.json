@@ -6715,5 +6715,71 @@
     },
     "priceMultiplier": 1.2,
     "scavengeTool": null
+  },
+  {
+    "id": "123-123-123.pendulo-de-obra",
+    "name": "Pêndulo de Obra",
+    "flavorText": "O fio oscila no ritmo do próximo golpe.",
+    "rarity": "rare",
+    "slot": "accessory",
+    "tags": [],
+    "modifiers": [],
+    "peakRequirement": null,
+    "classRestriction": [],
+    "specializationRestriction": [],
+    "blocksShield": false,
+    "abilityIds": [],
+    "effects": [
+      {
+        "text": "Gaste 2 de Vigor para revelar ao grupo o Vigor de todos os inimigos até o fim do combate.",
+        "trigger": null,
+        "cost": [
+          {
+            "kind": "spendVigor",
+            "amount": 2
+          }
+        ],
+        "activation": [
+          {
+            "kind": "revealEnemyInfo",
+            "info": [
+              "vigor"
+            ],
+            "target": "allEnemies"
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
+        "mark": null
+      }
+    ],
+    "refinement": null,
+    "enchantment": null,
+    "priceMultiplier": 1,
+    "scavengeTool": null,
+    "status": "draft"
+  },
+  {
+    "id": "123-123-123.luva-do-inspetor",
+    "name": "Luva do Inspetor",
+    "flavorText": "Uma batida basta para ouvir o que há por dentro.",
+    "rarity": "rare",
+    "slot": "accessory",
+    "tags": [],
+    "modifiers": [],
+    "peakRequirement": null,
+    "classRestriction": [],
+    "specializationRestriction": [],
+    "blocksShield": false,
+    "abilityIds": [
+      "golpe-de-sondagem"
+    ],
+    "effects": [],
+    "refinement": null,
+    "enchantment": null,
+    "priceMultiplier": 1,
+    "scavengeTool": null,
+    "status": "draft"
   }
 ]
