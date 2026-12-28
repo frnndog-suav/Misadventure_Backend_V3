@@ -274,6 +274,7 @@ Use em efeito de zona sem gatilho ou custo, com duração `whileInThisZone` ou `
 | `extraAttack` | `count: int ≥1` | "Ganhe um ataque extra neste turno." | 13.3 | FEAT-13 | entra |
 | `skipEnemyTurn` | `count: int ≥1` | "O inimigo perde o próximo turno de combate." | 13.3 | FEAT-13 | entra |
 | `swapCombatOrder` | — | "Troque de lugar na ordem de Celeridade com outro participante." | 13.3 | FEAT-13 | entra |
+| `revealEnemyInfo` | `info`: 1 a 4 sem repetir (`modifiers`, `abilities`, `vigor`, `phases`), `target`: `enemy` ou `allEnemies`, duração `immediate` | "Revele o Vigor do inimigo até o fim do combate." | 13.3, AG3 | FEAT-50 | entra |
 | `reviveAlly` | `healthPercent: int [1..100]` | "Ressuscite um aliado nocauteado com metade da vida máxima (`healthPercent: 50`)." | 13.3 | FEAT-14 | entra |
 
 ### Interação de movimento (só o próprio jogador, 13.3)

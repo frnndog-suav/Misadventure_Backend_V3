@@ -191,6 +191,10 @@ const ACTIVATION_CASES: Record<string, Record<string, unknown>> = {
   extraAttack: { count: 1 },
   skipEnemyTurn: { count: 1 },
   swapCombatOrder: {},
+  revealEnemyInfo: {
+    info: ['modifiers', 'abilities', 'vigor', 'phases'],
+    target: 'enemy',
+  },
   reviveAlly: { healthPercent: 50 },
   teleportToRespawn: {},
   moveToZoneOfType: { zoneType: 'sameAsCurrent' },
@@ -273,7 +277,7 @@ const UNIONS = [
 ] as const
 
 describe('REQ-98: espelho das uniões do domínio', () => {
-  it('as quatro uniões cobrem as 175 variações do catálogo (46/11/59/59)', () => {
+  it('as quatro uniões cobrem as 176 variações do catálogo (46/11/60/59)', () => {
     for (const [name, schema, cases] of UNIONS) {
       const domainKinds = [...EFFECT_KINDS[name]]
       expect(Object.keys(cases).sort(), name).toEqual(domainKinds.sort())

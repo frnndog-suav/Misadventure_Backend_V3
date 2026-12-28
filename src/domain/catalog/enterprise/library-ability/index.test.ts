@@ -1,12 +1,78 @@
 import { describe, expect, it } from 'vitest'
 
-import { makeClassDefinition } from '../../../../../test/factories/make-card'
+import {
+  makeClassDefinition,
+  makeEffect,
+} from '../../../../../test/factories/make-card'
 import { makeLibraryAbility } from '../../../../../test/factories/make-library-ability'
 import {
   libraryAbilityIssues,
   satisfiesEquipmentRestriction,
   type TEquipmentDescription,
 } from '.'
+
+describe('REQ-315: habilidade que revela', () => {
+  const effect = makeEffect({
+    cost: [],
+    activation: [{ kind: 'revealEnemyInfo', info: ['vigor'], target: 'enemy' }],
+  })
+  const amplify = {
+    unitCost: [{ kind: 'payGold' as const, amount: 1 }],
+    maxUnits: 2,
+    powerPerUnit: 1,
+    effectsPerUnit: [effect],
+    text: 'Revele.',
+  }
+  it.each(['enemy', 'both'] as const)('recusa holder %s', (holder) => {
+    expect(
+      libraryAbilityIssues(
+        makeLibraryAbility({ holder, effects: [effect] }),
+        []
+      )
+    ).toContainEqual({ path: 'holder', reason: 'invalidAbility' })
+  })
+  it.each(['opponent', 'allOpponents'] as const)(
+    'aceita gatilho e Amplificar em %s',
+    (target) => {
+      expect(
+        libraryAbilityIssues(
+          makeLibraryAbility({
+            target,
+            effects: [{ ...effect, trigger: { kind: 'onCombatFleeAttempt' } }],
+            amplify,
+          }),
+          []
+        )
+      ).toEqual([])
+    }
+  )
+  it.each(['self', 'ally'] as const)('aceita todos em %s', (target) => {
+    const all = makeEffect({
+      cost: [],
+      activation: [
+        { kind: 'revealEnemyInfo', info: ['abilities'], target: 'allEnemies' },
+      ],
+    })
+    expect(
+      libraryAbilityIssues(
+        makeLibraryAbility({
+          target,
+          effects: [all],
+          amplify: { ...amplify, effectsPerUnit: [all] },
+        }),
+        []
+      )
+    ).toEqual([])
+  })
+  it.each(['self', 'ally'] as const)('recusa escolha em %s', (target) => {
+    expect(
+      libraryAbilityIssues(makeLibraryAbility({ target, amplify }), [])
+    ).toContainEqual({
+      path: 'amplify.effectsPerUnit.0.activation.0.target',
+      reason: 'revealNeedsEnemy',
+    })
+  })
+})
 
 const knight = {
   id: 'knight',

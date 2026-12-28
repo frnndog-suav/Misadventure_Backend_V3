@@ -7,6 +7,7 @@ import {
 import {
   checkEffects,
   checkEnemyAbilityExecution,
+  checkAbilityReveal,
   checkAbilityDurations,
   checkAbilityPaymentRestrictions,
   checkEventCost,
@@ -1319,6 +1320,11 @@ function checkAbility(
   report: TReport,
   ofEnemy: boolean
 ): void {
+  if (
+    checkAbilityReveal(ability, field, report) &&
+    ('holder' in ability ? ability.holder !== 'player' : ofEnemy)
+  )
+    report(field + '.holder', 'invalidAbility')
   checkAbilityPaymentRestrictions(ability, field, report)
   checkAbilityDurations(ability, field, report)
   if ((ability.form === 'channeled') !== (ability.channel !== null)) {

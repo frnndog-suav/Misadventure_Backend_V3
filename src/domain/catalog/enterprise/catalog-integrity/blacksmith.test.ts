@@ -329,6 +329,31 @@ describe('REQ-145 — conteúdo do ferreiro (README 3.4, 5.1, 5.2, 25; D-129)', 
       ])
     })
 
+    it('REQ-315: encantamento com custo só revela todos os inimigos', () => {
+      const reveal = (target: 'enemy' | 'allEnemies') =>
+        effectEnchant({
+          effects: [
+            makeEffect({
+              cost: [{ kind: 'payGold', amount: 1 }],
+              activation: [
+                { kind: 'revealEnemyInfo', info: ['abilities'], target },
+              ],
+            }),
+          ],
+        })
+      expect(
+        check([shard, harbor({ enchantments: [reveal('allEnemies')] })])
+      ).toEqual([])
+      expect(
+        reasons([shard, harbor({ enchantments: [reveal('enemy')] })])
+      ).toEqual([
+        [
+          zone,
+          'blacksmith.enchantments.0.effects[0].activation[0].target',
+          'revealNeedsEnemy',
+        ],
+      ])
+    })
     it('REQ-145/REQ-261: encantamento de efeito tem ao menos um efeito (a habilidade vai no encantamento ability)', () => {
       expect(
         check([shard, harbor({ enchantments: [effectEnchant()] })])

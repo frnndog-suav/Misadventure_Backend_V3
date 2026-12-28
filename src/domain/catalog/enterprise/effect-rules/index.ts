@@ -24,6 +24,8 @@ import type {
  */
 
 export type TEffectIssueReason =
+  | 'revealDuration'
+  | 'revealNeedsEnemy'
   | 'unknownEffectKind'
   | 'exactlyOneRequired'
   | 'filterRequired'
@@ -258,6 +260,7 @@ const ACTIVATIONS: Record<TActivationKind, Rule> = {
   extraAttack: countOf(GE1),
   skipEnemyTurn: countOf(GE1),
   swapCombatOrder: NONE,
+  revealEnemyInfo: {},
   reviveAlly: { ints: { healthPercent: [1, 100] } },
   teleportToRespawn: NONE,
   loseMount: NONE,
@@ -337,6 +340,58 @@ export const EFFECT_KINDS = {
 } as const
 
 type Rec = Readonly<Record<string, unknown>>
+
+/** REQ-315: o alvo escolhido depende da origem da ativação. */
+function checkReveal(
+  effect: Rec,
+  path: string,
+  chosen: boolean,
+  report: TEffectReport
+): boolean {
+  if (!Array.isArray(effect.activation)) return false
+  let reveals = false
+  effect.activation.forEach((entry, index) => {
+    if (!isRec(entry) || entry.kind !== 'revealEnemyInfo') return
+    reveals = true
+    const field = path + '.activation[' + index + ']'
+    if (entry.target === 'enemy' && !chosen)
+      report(field + '.target', 'revealNeedsEnemy')
+    if (Array.isArray(entry.info)) {
+      if (!entry.info.length) report(field + '.info', 'empty')
+      const seen = new Set<unknown>()
+      entry.info.forEach((value, i) => {
+        if (seen.has(value))
+          report(field + '.info[' + i + ']', 'duplicateValue')
+        seen.add(value)
+      })
+    }
+  })
+  if (reveals && isRec(effect.duration) && effect.duration.kind !== 'immediate')
+    report(path + '.duration', 'revealDuration')
+  return reveals
+}
+
+export function checkAbilityReveal(
+  ability: TExecutableAbility,
+  path: string,
+  report: TEffectReport
+): boolean {
+  const chosen =
+    ability.target === 'opponent' || ability.target === 'allOpponents'
+  let reveals = false
+  for (const [name, effects] of [
+    ['effects', ability.effects],
+    ['amplify.effectsPerUnit', ability.amplify?.effectsPerUnit ?? []],
+  ] as const) {
+    effects.forEach((effect, i) => {
+      if (
+        checkReveal(effect, path + '.' + name + '[' + i + ']', chosen, report)
+      )
+        reveals = true
+    })
+  }
+  return reveals
+}
 
 function isRec(value: unknown): value is Rec {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -602,6 +657,14 @@ export function checkEffects(card: TEffectSource, report: TEffectReport): void {
       report(`${path}.cost`, 'consumableNeedsConsumeSelf')
     }
 
+    checkReveal(
+      draft,
+      path,
+      draft.trigger === null &&
+        cost.length > 0 &&
+        ['item', 'equipment', 'mount'].includes(card.type),
+      report
+    )
     const activation = draft.activation
     if (!Array.isArray(activation) || activation.length === 0) {
       report(`${path}.activation`, 'empty')

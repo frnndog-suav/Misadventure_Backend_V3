@@ -262,7 +262,15 @@ export type TModifierChange<K extends string> = Readonly<
 
 export type TPaymentCostKind = TCost['kind'] | 'attributes' | 'actionPoints'
 
+export const ENEMY_INFO = ['modifiers', 'abilities', 'vigor', 'phases'] as const
+export type TEnemyInfo = (typeof ENEMY_INFO)[number]
+
 export type TActivation =
+  | Readonly<{
+      kind: 'revealEnemyInfo'
+      info: readonly TEnemyInfo[]
+      target: 'enemy' | 'allEnemies'
+    }>
   | Readonly<{ kind: 'forbidTrade' }>
   | Readonly<{
       kind: 'restrictPayment'

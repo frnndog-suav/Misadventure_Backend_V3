@@ -56,6 +56,37 @@ describe('POST /lab/content/import (e2e)', () => {
     })
   })
 
+  it('REQ-315: importação recusa inimigo escolhido em atributo sem substituir a coleção', async () => {
+    const server = ctx.app.getHttpServer()
+    const draft = structuredClone(exported) as {
+      cards: { card: { effects: unknown[] } }[]
+    }
+    draft.cards[0].card.effects = [
+      {
+        text: 'Revele.',
+        trigger: null,
+        cost: [],
+        activation: [
+          { kind: 'revealEnemyInfo', info: ['vigor'], target: 'enemy' },
+        ],
+        duration: { kind: 'immediate' },
+        mark: null,
+      },
+    ]
+    const response = await request(server)
+      .post('/lab/content/import?replace=true')
+      .send(draft)
+      .expect(400)
+    expect(response.body.error.code).toBe('CONTENT_INVALID')
+    expect(response.body.error.details.fields).toContainEqual({
+      path: 'cards.0.card.effects.0.activation.0.target',
+      message: 'Sem inimigo escolhido, use todos os inimigos.',
+    })
+    expect(
+      (await request(server).get('/lab/content/collections/bosque/export')).body
+    ).toEqual(exported)
+  })
+
   it('REQ-48: com replace=true troca a coleção (201) e reproduz o export', async () => {
     const server = ctx.app.getHttpServer()
     const response = await request(server)

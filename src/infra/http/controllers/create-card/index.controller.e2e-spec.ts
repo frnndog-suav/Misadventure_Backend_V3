@@ -171,6 +171,84 @@ describe('POST /lab/content/collections/:collectionId/cards (e2e)', () => {
     })
   })
 
+  it('REQ-315: recusa revelação inválida sem alterar a carta', async () => {
+    const server = ctx.app.getHttpServer()
+    const create = (card: object) =>
+      request(server).post('/lab/content/collections/bosque/cards').send(card)
+    const item = {
+      slug: 'revelar-info',
+      type: 'item',
+      name: 'Lente',
+      flavorText: null,
+      rarity: 'common',
+      itemCategory: 'treasure',
+      tags: [],
+      toolKind: null,
+      scavengeZoneTypes: [],
+      scavengeTool: null,
+    }
+    const effect = {
+      text: 'Recupera 5 de vida.',
+      trigger: null,
+      cost: [],
+      activation: [{ kind: 'heal', amount: 5 }],
+      duration: { kind: 'immediate' },
+      mark: null,
+    }
+
+    const reveal = {
+      kind: 'revealEnemyInfo',
+      target: 'allEnemies',
+      info: ['vigor'],
+    }
+    const prefix = 'effects.0.activation.0.'
+    const url = '/lab/content/cards/bosque.revelar-info'
+    await create({
+      ...item,
+      effects: [{ ...effect, activation: [reveal] }],
+    }).expect(201)
+    const before = await request(server).get(url).expect(200)
+    for (const [change, path, message] of [
+      [{ info: [] }, prefix + 'info', 'Não pode ficar vazio.'],
+      [{ info: ['vigor', 'vigor'] }, prefix + 'info.1', 'Valor repetido.'],
+      [{ info: ['unknown'] }, prefix + 'info.0', 'Formato inválido.'],
+      [{ target: 'unknown' }, prefix + 'target', 'Formato inválido.'],
+      [
+        { target: 'enemy' },
+        prefix + 'target',
+        'Sem inimigo escolhido, use todos os inimigos.',
+      ],
+      [
+        {},
+        'effects.0.duration',
+        'Revelar informação do inimigo sempre dura até o fim do combate.',
+      ],
+    ] as const) {
+      const result = await request(server)
+        .put(url)
+        .send({
+          ...item,
+          effects: [
+            {
+              ...effect,
+              activation: [{ ...reveal, ...change }],
+              ...(path === 'effects.0.duration'
+                ? { duration: { kind: 'infinite' }, mark: 'buff' }
+                : {}),
+            },
+          ],
+        })
+        .expect(400)
+      expect(result.body.error.code).toBe('CONTENT_INVALID')
+      expect(result.body.error.details.fields).toContainEqual({ path, message })
+    }
+
+    const after = await request(server).get(url).expect(200)
+    expect(after.body).toEqual(before.body)
+    await request(server)
+      .post(url + '/publish')
+      .expect(200)
+  })
   it('REQ-99: o editor aponta estrutura, faixa, marca e citações inválidas', async () => {
     const server = ctx.app.getHttpServer()
     const create = (card: object) =>
@@ -297,6 +375,7 @@ describe('POST /lab/content/collections/:collectionId/cards (e2e)', () => {
       card: {
         type: 'item',
         id: 'bosque.tonico',
+        completionItem: false,
         collectionId: 'bosque',
         artAssetId: null,
         imageUrl: null,

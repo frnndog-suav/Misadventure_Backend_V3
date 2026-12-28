@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { ENEMY_INFO } from '@/domain/catalog/enterprise/value-objects/effect'
 
 import {
   ATTRIBUTES,
@@ -477,6 +478,11 @@ export const activationSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('extraAttack'), count: z.number() }),
   z.strictObject({ kind: z.literal('skipEnemyTurn'), count: z.number() }),
   z.strictObject({ kind: z.literal('swapCombatOrder') }),
+  z.strictObject({
+    kind: z.literal('revealEnemyInfo'),
+    info: z.array(z.enum(ENEMY_INFO, { error: 'Formato inválido.' })),
+    target: z.enum(['enemy', 'allEnemies'], { error: 'Formato inválido.' }),
+  }),
   z.strictObject({
     kind: z.literal('reviveAlly'),
     healthPercent: z.number(),

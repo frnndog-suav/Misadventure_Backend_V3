@@ -107,6 +107,9 @@ const CATALOG_MESSAGES: Record<TCatalogIssueReason, string> = {
   amplifyPowerRequired:
     'A habilidade precisa ter Poder para que o Amplificar some Poder.',
   amplifyEffectInvalid: 'O efeito por unidade não pode ter gatilho nem custo.',
+  revealDuration:
+    'Revelar informação do inimigo sempre dura até o fim do combate.',
+  revealNeedsEnemy: 'Sem inimigo escolhido, use todos os inimigos.',
   unknownEffectKind: 'Variação de efeito desconhecida.',
   exactlyOneRequired: 'Informe exatamente um dos dois campos.',
   filterRequired: 'Informe pelo menos um filtro.',
@@ -304,6 +307,8 @@ export function contentIssueMessage(issue: TContentIssue): string {
     case 'amplifyGainRequired':
     case 'amplifyPowerRequired':
     case 'amplifyEffectInvalid':
+    case 'revealDuration':
+    case 'revealNeedsEnemy':
     case 'unknownEffectKind':
     case 'exactlyOneRequired':
     case 'filterRequired':

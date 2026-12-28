@@ -100,6 +100,37 @@ describe('/lab/content/abilities (e2e)', () => {
     expect(response.body.error.code).toBe('CONTENT_ID_TAKEN')
   })
 
+  it('REQ-315: só jogador pode revelar', async () => {
+    const result = await request(server())
+      .post('/lab/content/abilities')
+      .send({
+        ...NEW_ABILITY,
+        id: 'fixture.reveal',
+        holder: 'both',
+        effects: [
+          {
+            text: 'Revele.',
+            trigger: null,
+            cost: [],
+            activation: [
+              {
+                kind: 'revealEnemyInfo',
+                info: ['abilities'],
+                target: 'allEnemies',
+              },
+            ],
+            duration: { kind: 'immediate' },
+            mark: null,
+          },
+        ],
+      })
+      .expect(400)
+    expect(result.body.error.code).toBe('CONTENT_INVALID')
+    expect(result.body.error.details.fields).toContainEqual({
+      path: 'holder',
+      message: 'O campo é incompatível com a habilidade.',
+    })
+  })
   it('REQ-259: holder inválido e inimigo com restrição → 400 CONTENT_INVALID por campo, em pt-BR', async () => {
     const holder = await request(server())
       .post('/lab/content/abilities')

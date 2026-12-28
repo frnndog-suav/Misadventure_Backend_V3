@@ -16,6 +16,7 @@ import {
   makeDimensionCard,
   makeEffect,
   makeEquipmentCard,
+  makeMountCard,
   makeItemCard,
   makeZoneCard,
   makeZoneEffect,
@@ -35,12 +36,45 @@ const potion = (effect: Partial<TEffect>) =>
   makeItemCard({ effects: [makeEffect(effect)] })
 const gear = (effect: Partial<TEffect>) =>
   makeEquipmentCard({ effects: [makeEffect({ cost: [], ...effect })] })
+describe('REQ-315: revelar informações', () => {
+  const activation = [
+    { kind: 'revealEnemyInfo', info: ['phases'], target: 'enemy' },
+  ] as const
+  const cost = [{ kind: 'payGold', amount: 1 }] as const
+  it('aceita inimigo escolhido em item, equipamento e montaria', () => {
+    expect(problems(potion({ activation }))).toEqual([])
+    expect(problems(gear({ activation, cost }))).toEqual([])
+    expect(
+      problems(makeMountCard({ effects: [makeEffect({ activation, cost })] }))
+    ).toEqual([])
+  })
+  it('sem escolha ou com gatilho só aceita todos', () => {
+    for (const override of [
+      {},
+      { cost, trigger: { kind: 'onCombatFleeAttempt' } as const },
+    ]) {
+      expect(problems(gear({ ...override, activation }))).toContainEqual([
+        'effects[0].activation[0].target',
+        'revealNeedsEnemy',
+      ])
+      expect(
+        problems(
+          gear({
+            ...override,
+            activation: [{ ...activation[0], target: 'allEnemies' }],
+          })
+        )
+      ).toEqual([])
+    }
+  })
+})
+
 const unknown = <T>(value: unknown) => value as T
 
 describe('REQ-98: catálogo de variações (D-96, D-97)', () => {
-  it('REQ-98: as quatro uniões cobrem as 175 variações do catálogo validado', () => {
+  it('REQ-98: as quatro uniões cobrem as 176 variações do catálogo validado', () => {
     expect(Object.values(EFFECT_KINDS).map((kinds) => kinds.length)).toEqual([
-      46, 11, 59, 59,
+      46, 11, 60, 59,
     ])
   })
 
