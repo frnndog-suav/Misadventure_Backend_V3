@@ -321,4 +321,5 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 290 | FEAT-50 | [Planejamento do combate por turnos visíveis](290-FEAT-50-planejamento.md) | concluída |
 | 291 | T-246 | [Limite de 40 ciclos e avatar dos ajudantes](291-T-246-limite-de-ciclos-e-avatar-dos-ajudantes.md) | concluída |
 | 292 | T-247 | [Opções indisponíveis no combate](292-T-247-opcoes-indisponiveis.md) | concluída |
-| 293 | T-248 | [Dicas dos itens de conclusão](293-T-248-dicas-dos-itens-de-conclusao.md) | aguardando revisão |
+| 293 | T-248 | [Dicas dos itens de conclusão](293-T-248-dicas-dos-itens-de-conclusao.md) | concluída |
+| 294 | T-249 | [Transições com alvos e vida](294-T-249-transicoes-com-alvos-e-vida.md) | aguardando revisão |

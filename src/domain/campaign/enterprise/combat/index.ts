@@ -382,8 +382,25 @@ export type TCombatUpdate = { combatId: string } & (
       mountAbility: boolean
       /** REQ-254: unidades de Amplificar pagas neste uso (0 sem Amplificar). */
       amplifiedUnits: number
+      /** REQ-313: alvos na ordem de resolução, antes de saber quem foi acertado. */
+      targetIds: string[]
     }
-  | { type: 'combatEffectActivated'; actorId: string; effectId: string }
+  | {
+      type: 'combatEffectActivated'
+      actorId: string
+      effectId: string
+      text: string
+      cardId: string | null
+      targetIds: string[]
+    }
+  | {
+      type: 'combatHealthChanged'
+      /** Quem usou a habilidade ou o efeito; `null` sem autor. */
+      actorId: string | null
+      targetId: string
+      amount: number
+      targetHealth: number
+    }
   | { type: 'combatPhaseEntered'; actorId: string; phase: number }
   | {
       type: 'combatAbilityAnnounced'
@@ -449,6 +466,31 @@ export type CombatPlayer = {
     statuses: readonly TPlayerStatus[],
     broken: readonly TEquipmentSlot[]
   ) => CombatPlayer
+}
+
+export type HealthReport = (
+  actorId: string | null,
+  targetId: string,
+  before: number,
+  after: number
+) => void
+
+/** REQ-314 (D-234): o saldo de um pagamento ou de um efeito; 0 não gera. */
+export function healthReporter(
+  update: CombatPlayer['update'],
+  combatId: string
+): HealthReport {
+  return (actorId, targetId, before, after) => {
+    if (before === after) return
+    update?.({
+      type: 'combatHealthChanged',
+      combatId,
+      actorId,
+      targetId,
+      amount: after - before,
+      targetHealth: after,
+    })
+  }
 }
 
 export function combatTurnStarted(state: TCombatState): TCombatUpdate {
@@ -991,14 +1033,27 @@ export function damageEnemy(
     ),
     config
   )
-  if (damage <= 0 || element === null) return damaged
+  return reactToElementDamage(damaged, id, damage, element, config)
+}
+
+function reactToElementDamage(
+  state: TCombatState,
+  id: string,
+  damage: number,
+  element: TElement | null,
+  config: TGameConfigValues,
+  report?: HealthReport
+) {
+  if (damage <= 0 || element === null) return state
   return resolveEnemyAbilityTriggers(
-    damaged,
+    state,
     id,
     config,
     (trigger) =>
       trigger?.kind === 'onElementDamageTaken' &&
-      (trigger.element === null || trigger.element === element)
+      (trigger.element === null || trigger.element === element),
+    undefined,
+    report
   )
 }
 
@@ -1113,6 +1168,7 @@ export function resolvePlayerAbility(
   const advantageTargets: string[] = []
   const roll = () => rng.nextUint32() / 2 ** 32
   const form = ability.channel?.releaseForm ?? ability.form
+  const report = healthReporter(player.update, state.id)
   for (const { id } of targets) {
     const enemy = current.enemies.find((entry) => entry.id === id)
     if (!enemy?.health) continue
@@ -1149,15 +1205,17 @@ export function resolvePlayerAbility(
       missed ||= result.hit === false
       reflected += result.reflectedDamage
       const beforeHit = current
-      current = damageEnemy(
+      current = damageEnemy(current, enemy.id, result.damage, config)
+      health = Math.max(0, health - result.reflectedDamage)
+      reportDamage(player, current, state.memberId, 'ability', result, health)
+      current = reactToElementDamage(
         current,
         enemy.id,
         result.damage,
+        ability.element,
         config,
-        ability.element
+        report
       )
-      health = Math.max(0, health - result.reflectedDamage)
-      reportDamage(player, current, state.memberId, 'ability', result, health)
       reportEnemyChanges(player, beforeHit, current)
       current = interruptChannel(
         current,
@@ -1213,13 +1271,7 @@ export function resolvePlayerAbility(
             ),
           })
           const beforeHit = current
-          current = damageEnemy(
-            current,
-            enemy.id,
-            result.damage,
-            config,
-            ability.element
-          )
+          current = damageEnemy(current, enemy.id, result.damage, config)
           reportDamage(
             player,
             current,
@@ -1227,6 +1279,14 @@ export function resolvePlayerAbility(
             'effect',
             result,
             health
+          )
+          current = reactToElementDamage(
+            current,
+            enemy.id,
+            result.damage,
+            ability.element,
+            config,
+            report
           )
           reportEnemyChanges(player, beforeHit, current)
         }
@@ -1260,6 +1320,14 @@ export function resolvePlayerAbility(
         ),
       }
       current = refreshEnemyCountModifiers(beforeEffect, current, config)
+      const healthOf = ({ enemies }: TCombatState) =>
+        enemies.find((entry) => entry.id === enemy.id)!.health
+      report(
+        state.memberId,
+        enemy.id,
+        healthOf(beforeEffect),
+        healthOf(current)
+      )
       reportEnemyChanges(player, beforeEffect, current)
     }
   }
@@ -1279,7 +1347,8 @@ export function reactToEnemyAbilityUse(
   state: TCombatState,
   actorId: string,
   used: TExecutableAbility,
-  config: TGameConfigValues
+  config: TGameConfigValues,
+  report?: HealthReport
 ) {
   if (used.element === null) return state
   return resolveEnemyAbilityTriggers(
@@ -1289,7 +1358,8 @@ export function reactToEnemyAbilityUse(
     (trigger) =>
       trigger?.kind === 'onElementAbilityUsed' &&
       trigger.element === used.element,
-    used.id
+    used.id,
+    report
   )
 }
 
@@ -1298,7 +1368,8 @@ function resolveEnemyAbilityTriggers(
   actorId: string,
   config: TGameConfigValues,
   matches: (trigger: TTrigger | null) => boolean,
-  usedAbilityId?: string
+  usedAbilityId?: string,
+  report?: HealthReport
 ) {
   const actor = state.enemies.find(({ id }) => id === actorId)
   if (!actor?.health) return state
@@ -1333,6 +1404,7 @@ function resolveEnemyAbilityTriggers(
         continue
       const paid = payEnemyCosts(changed, effect.cost, ability.element)
       if (!paid?.health) continue
+      report?.(actorId, actorId, changed.health, paid.health)
       changed = applyEnemyEffect(
         state,
         paid,
@@ -1341,6 +1413,7 @@ function resolveEnemyAbilityTriggers(
         index,
         config
       )
+      report?.(actorId, actorId, paid.health, changed.health)
     }
   }
   if (changed === actor) return state
@@ -1628,10 +1701,12 @@ export function prepareEnemyAbility(
   actor: CombatEnemy,
   option: EnemyAbilityOption,
   use: number,
-  config: TGameConfigValues
+  config: TGameConfigValues,
+  report?: HealthReport
 ) {
   let current = state
   const { ability, paid, wounded } = option
+  report?.(actor.id, actor.id, actor.health, paid.health)
   const registered = registerCombatAbility(
     current,
     actor.id,
@@ -1656,7 +1731,7 @@ export function prepareEnemyAbility(
   }
   if (paid.health === 0) return { current, strike: null }
   if (registered.charging) {
-    current = reactToEnemyAbilityUse(current, actor.id, ability, config)
+    current = reactToEnemyAbilityUse(current, actor.id, ability, config, report)
     return { current, strike: null }
   }
   let payer = current.enemies.find(({ id }) => id === actor.id)!
@@ -1669,6 +1744,7 @@ export function prepareEnemyAbility(
     if (!matches) return []
     const cost = payEnemyCosts(payer, effect.cost, ability.element)
     if (!cost || cost.health === 0) return []
+    report?.(actor.id, actor.id, payer.health, cost.health)
     payer = cost
     return [effect]
   })
@@ -1689,18 +1765,18 @@ export function prepareEnemyAbility(
       ...current,
       enemies: current.enemies.map((entry) =>
         entry.id === beneficiary.id
-          ? effects.reduce(
-              (changed, effect, index) =>
-                applyEnemyEffect(
-                  current,
-                  changed,
-                  abilityEffectDuration(ability, effect),
-                  `${state.turn.id}:${actor.id}:${use}:${index}`,
-                  index,
-                  config
-                ),
-              entry
-            )
+          ? effects.reduce((changed, effect, index) => {
+              const next = applyEnemyEffect(
+                current,
+                changed,
+                abilityEffectDuration(ability, effect),
+                `${state.turn.id}:${actor.id}:${use}:${index}`,
+                index,
+                config
+              )
+              report?.(actor.id, entry.id, changed.health, next.health)
+              return next
+            }, entry)
           : entry
       ),
     }
@@ -1721,7 +1797,7 @@ export function prepareEnemyAbility(
           },
         }
     }
-    current = reactToEnemyAbilityUse(current, actor.id, ability, config)
+    current = reactToEnemyAbilityUse(current, actor.id, ability, config, report)
     return { current, strike: null }
   }
   const form = ability.channel?.releaseForm ?? ability.form
@@ -1817,6 +1893,7 @@ function resolveEnemyAbilities(
   const standingIds = groupArea?.fighters().map(({ memberId }) => memberId) ?? [
     state.memberId,
   ]
+  const report = healthReporter(player.update, state.id)
   for (
     let use = state.turn.enemyAbilitiesResolved ?? 0;
     use < limit && health > 0;
@@ -1858,7 +1935,25 @@ function resolveEnemyAbilities(
       continue
     }
     const { option, targetIds } = plan
-    const { ability } = option
+    const { ability, wounded } = option
+    const charging = !releasesCharges(
+      ability,
+      combatAbilityUsage(current, actor.id, null, ability.id)?.charges
+    )
+    const area = Boolean(
+      groupArea &&
+      current.group &&
+      ((ability.channel?.releaseForm ?? ability.form) === 'area' || targetIds)
+    )
+    const aimedAt = charging
+      ? []
+      : ability.target === 'self'
+        ? [actor.id]
+        : ability.target === 'ally'
+          ? [wounded!.id]
+          : area
+            ? standingIds.filter((id) => !targetIds || targetIds.includes(id))
+            : [state.memberId]
     player.update?.({
       type: 'combatAbilityUsed',
       combatId: state.id,
@@ -1867,10 +1962,18 @@ function resolveEnemyAbilities(
       equipmentSlot: null,
       mountAbility: false,
       amplifiedUnits: 0,
+      targetIds: aimedAt,
     })
 
     const beforeUse = current
-    const prepared = prepareEnemyAbility(current, actor, option, use, config)
+    const prepared = prepareEnemyAbility(
+      current,
+      actor,
+      option,
+      use,
+      config,
+      report
+    )
     current = prepared.current
     reportEnemyChanges(player, beforeUse, current)
     if (!prepared.strike) continue
@@ -2013,6 +2116,7 @@ function resolveEnemyAbilities(
               config
             )
           }
+          report(actor.id, memberId, health, changed.health)
           player = player.withSnapshot(changed)
           health = changed.health
           statuses = changed.statuses
@@ -2050,7 +2154,13 @@ function resolveEnemyAbilities(
       brokenEquipment = player.brokenEquipment ?? []
       current = { ...current, memberId: state.memberId }
       const beforeTriggers = current
-      current = reactToEnemyAbilityUse(current, actor.id, ability, config)
+      current = reactToEnemyAbilityUse(
+        current,
+        actor.id,
+        ability,
+        config,
+        report
+      )
       reportEnemyChanges(player, beforeTriggers, current)
       current = {
         ...current,
@@ -2066,7 +2176,7 @@ function resolveEnemyAbilities(
     statuses = player.statuses ?? []
     brokenEquipment = player.brokenEquipment ?? []
     const beforeTriggers = current
-    current = reactToEnemyAbilityUse(current, actor.id, ability, config)
+    current = reactToEnemyAbilityUse(current, actor.id, ability, config, report)
     reportEnemyChanges(player, beforeTriggers, current)
     const reaction = notifyCombat(
       player,

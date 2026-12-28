@@ -713,6 +713,18 @@ describe('REQ-188 — alvos, nocaute, ressurreição e limite', () => {
           condition: 'standing',
           health: 11,
         })
+        // T-249: a ressurreição gera a mudança de vida logo depois.
+        const at = party.combatUpdates.findIndex(
+          ({ type }) => type === 'combatParticipantRevived'
+        )
+        expect(party.combatUpdates[at + 1]).toEqual({
+          type: 'combatHealthChanged',
+          combatId,
+          actorId: 'human',
+          targetId: 'ai',
+          amount: 11,
+          targetHealth: 11,
+        })
       }
       expect(
         combatAction(setup, {
@@ -739,8 +751,78 @@ describe('REQ-188 — alvos, nocaute, ressurreição e limite', () => {
         gold: 10,
       })
       if (revived) expect(party.members[1].player.peak).toBe(11)
+      // D-238: renascer depois do combate não gera mudança de vida.
+      expect(
+        party.combatUpdates.filter(({ type }) => type === 'combatHealthChanged')
+      ).toHaveLength(revived ? 1 : 0)
     }
   )
+
+  it('REQ-313 e REQ-314: habilidade que cura um aliado traz o aliado e a vida dele', () => {
+    const mend: TExecutableAbility = {
+      id: 'mend',
+      name: 'Remendo',
+      text: '',
+      form: 'targeted',
+      target: 'ally',
+      element: null,
+      cost: [],
+      power: null,
+      effects: [makeEffect({ cost: [] })],
+      cooldown: 0,
+      timing: 'combat',
+      classRestriction: [],
+      usesPerTurn: 1,
+      duration: null,
+      channel: null,
+    }
+    const staff = makeEquipmentCard({
+      id: 'fixture.staff',
+      abilities: [mend],
+      peakRequirement: null,
+    })
+    const members = [
+      combatMember('human', 'human', 9, {
+        equipment: { ...makePlayerState().equipment, weapon: staff.id },
+      }),
+      combatMember('ai', 'aiHelper', 8, { health: 15 }),
+    ]
+    const catalog = new Map(cards).set(trial.id, trial).set(staff.id, staff)
+    const setup = encounter(members, members[0], members, trial, 3, catalog)
+    recruit(setup, 'ai')
+    const { party, combatId } = setup
+    party.clearCombatUpdates()
+
+    expect(
+      party
+        .takeCombatAction(
+          {
+            type: 'useAbility',
+            combatId,
+            turnId: party.combat!.turn.id,
+            abilityId: 'mend',
+            equipmentSlot: 'weapon',
+            targetId: 'ai',
+          },
+          catalog,
+          now
+        )
+        .isRight()
+    ).toBe(true)
+
+    const max = party.members[1].maxHealth
+    expect(party.combatUpdates).toEqual([
+      expect.objectContaining({ type: 'combatAbilityUsed', targetIds: ['ai'] }),
+      {
+        type: 'combatHealthChanged',
+        combatId,
+        actorId: 'human',
+        targetId: 'ai',
+        amount: Math.min(10, max - 15),
+        targetHealth: Math.min(25, max),
+      },
+    ])
+  })
 
   it('REQ-310/REQ-311: em grupo, reviver fica indisponível até alguém cair', () => {
     const human = combatMember('human', 'human', 9, {
@@ -1025,6 +1107,41 @@ describe('REQ-188 — ordem recalculada e ataques inimigos', () => {
 })
 
 describe('REQ-188 — encerramento sem dano e turno de inimigo pulado', () => {
+  it('REQ-314: a vida cortada pela redução do Pico na fuga sai sem autor', () => {
+    const full = makePlayerState({ peak: 10, health: 22 })
+    const human = combatMember('human', 'human', 8, full)
+    const helper = combatMember('ai', 'aiHelper', 8, full)
+    const enemy = makeEnemy()
+    const trial = makeCombatEventCard({
+      noEscape: true,
+      enemies: [makeEnemy({ modifiers: { ...enemy.modifiers, accuracy: 0 } })],
+      goodOutcome: { text: '', steps: [] },
+      badOutcome: { text: '', steps: [] },
+    })
+    const setup = encounter([human, helper], human, [human, helper], trial, 1)
+    recruit(setup, 'ai')
+    for (let turn = 0; turn < 2; turn++)
+      expect(combatAction(setup, { type: 'endCombatTurn' }).isRight()).toBe(
+        true
+      )
+
+    // Pico 10 → 8: a vida máxima cai de 22 para 21.
+    const changes = setup.party.combatUpdates.filter(
+      ({ type }) => type === 'combatHealthChanged'
+    )
+    expect(changes).toEqual(
+      ['human', 'ai'].map((targetId) => ({
+        type: 'combatHealthChanged',
+        combatId: setup.combatId,
+        actorId: null,
+        targetId,
+        amount: -1,
+        targetHealth: 21,
+      }))
+    )
+    expect(setup.party.combatUpdates.at(-1)?.type).toBe('combatEnded')
+  })
+
   it('classifica o limite como fuga quando todos seguem de pé', () => {
     const human = combatMember('human', 'human', 8, { vigor: 4 })
     const helper = combatMember('ai', 'aiHelper', 8, { vigor: 3 })
@@ -1825,6 +1942,38 @@ describe('REQ-291 — ataque anunciado no combate em grupo', () => {
       'ability:human',
       'attack:human',
     ])
+    expect(
+      setup.party.combatUpdates.find(({ type }) => type === 'combatAbilityUsed')
+    ).toMatchObject({ targetIds: ['human'] })
+  })
+
+  it('REQ-313: a Área em grupo traz os jogadores de pé que ela atinge', () => {
+    const setup = start({
+      ...slam,
+      form: 'area',
+      target: 'allOpponents',
+      telegraphed: false,
+    })
+    setup.party.clearCombatUpdates()
+    while (
+      !setup.party.combatUpdates.some(
+        ({ type }) => type === 'combatAbilityUsed'
+      )
+    )
+      expect(combatAction(setup, { type: 'endCombatTurn' }).isRight()).toBe(
+        true
+      )
+
+    const used = setup.party.combatUpdates.find(
+      ({ type }) => type === 'combatAbilityUsed'
+    )
+    const struck = setup.party.combatUpdates.flatMap((update) =>
+      update.type === 'combatDamageResolved' && update.source === 'ability'
+        ? [update.targetId]
+        : []
+    )
+    expect(used).toMatchObject({ targetIds: struck })
+    expect([...struck].sort()).toEqual(['ai', 'human'])
   })
 
   it('REQ-291 (cenário 8): o alvo anunciado saiu → noTarget, sem trocar de alvo', () => {

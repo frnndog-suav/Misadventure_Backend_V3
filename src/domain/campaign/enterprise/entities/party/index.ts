@@ -83,6 +83,7 @@ import {
   type TCombatState,
   type CombatNotice,
   type TCombatUpdate,
+  healthReporter,
 } from '../../combat'
 import {
   abilitySlotOf,
@@ -1142,6 +1143,13 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
   recordAutomaticTurn(events: TAutomaticTurnEvent[] | undefined): void {
     this.automaticTurnEvents = events
     this.automaticCombatIndex = 0
+  }
+
+  private healthReport(combatId: string) {
+    return healthReporter(
+      (update) => this.recordCombatUpdates(update),
+      combatId
+    )
   }
 
   private recordCombatUpdates(...updates: TCombatUpdate[]): void {
@@ -3540,12 +3548,14 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       resolution === 'escaped'
         ? Math.max(0, player.peak - this.config.combatEscapePeakLoss)
         : player.peak
+    const health = Math.min(player.health, maxHealthOf({ ...player, peak }))
+    this.healthReport(state.id)(null, state.memberId, player.health, health)
     player = {
       ...player,
       down,
       peak,
       vigor: Math.min(peak, player.vigor),
-      health: Math.min(player.health, maxHealthOf({ ...player, peak })),
+      health,
       abilityUsage: undefined,
       statuses: combatStatusesAfterEnd(player.statuses, won),
     }
@@ -3751,7 +3761,21 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       equipmentSlot: slot === 'mount' ? null : slot,
       mountAbility: slot === 'mount',
       amplifiedUnits: units,
+      targetIds: !releasesCharges(modified, usage?.charges)
+        ? []
+        : ability.target === 'self'
+          ? [state.memberId]
+          : allyTarget
+            ? [action.targetId!]
+            : targets.map(({ id }) => id),
     })
+    const report = this.healthReport(state.id)
+    report(
+      state.memberId,
+      state.memberId,
+      player.health,
+      paid.value.player.health
+    )
     const registered = registerCombatAbility(
       state,
       state.memberId,
@@ -3781,7 +3805,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         card,
         ability,
         rng.state(),
-        living.length
+        living.length,
+        (before, after) => report(state.memberId, state.memberId, before, after)
       )
       changed = active.player
       rng = SeededRng.fromState(active.rngState)
@@ -3792,41 +3817,41 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         const ally = this.props.members[allyIndex].player
         this.replaceActor(
           allyIndex,
-          effects.reduce(
-            (current, effect, effectIndex) =>
-              applyAbilityEffect(
-                current,
-                abilityEffectDuration(ability, effect),
-                card.id,
-                [
-                  state.turn.id,
-                  slot,
-                  ability.id,
-                  usage?.uses ?? 0,
-                  effectIndex,
-                ].join(':'),
-                capacitiesOf(this.config, current.expansions).purse,
-                effectIndex,
-                this.limboSink
-              ),
-            ally
-          )
-        )
-        combat = this.applyCombatAllyEffects(combat, memberId, effects)
-      } else if (ability.target === 'self') {
-        changed = effects.reduce(
-          (current, effect, effectIndex) =>
-            applyAbilityEffect(
+          effects.reduce((current, effect, effectIndex) => {
+            const next = applyAbilityEffect(
               current,
               abilityEffectDuration(ability, effect),
               card.id,
-              `${state.turn.id}:${slot}:${ability.id}:${usage?.uses ?? 0}:${effectIndex}`,
-              capacitiesOf(this.config, changed.expansions).purse,
+              [
+                state.turn.id,
+                slot,
+                ability.id,
+                usage?.uses ?? 0,
+                effectIndex,
+              ].join(':'),
+              capacitiesOf(this.config, current.expansions).purse,
               effectIndex,
               this.limboSink
-            ),
-          changed
+            )
+            report(state.memberId, memberId, current.health, next.health)
+            return next
+          }, ally)
         )
+        combat = this.applyCombatAllyEffects(combat, memberId, effects)
+      } else if (ability.target === 'self') {
+        changed = effects.reduce((current, effect, effectIndex) => {
+          const next = applyAbilityEffect(
+            current,
+            abilityEffectDuration(ability, effect),
+            card.id,
+            `${state.turn.id}:${slot}:${ability.id}:${usage?.uses ?? 0}:${effectIndex}`,
+            capacitiesOf(this.config, changed.expansions).purse,
+            effectIndex,
+            this.limboSink
+          )
+          report(state.memberId, state.memberId, current.health, next.health)
+          return next
+        }, changed)
       } else {
         const resolved = resolvePlayerAbility(
           combat,
@@ -3963,9 +3988,14 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       combatId: state.id,
       actorId: state.memberId,
       effectId: option.effectId,
+      text: effect.text,
+      cardId: origin.cardId,
+      targetIds: [action.targetId ?? state.memberId],
     })
+    const report = this.healthReport(state.id)
     const rng = SeededRng.fromState(paid.value.rngState)
     const changed = paid.value.player
+    report(state.memberId, state.memberId, player.health, changed.health)
     const resolved = target
       ? resolvePlayerAbility(
           state,
@@ -3997,6 +4027,13 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
             this.limboSink
           ),
         }
+    if ('player' in resolved)
+      report(
+        state.memberId,
+        state.memberId,
+        changed.health,
+        resolved.player.health
+      )
     const battle =
       action.targetId && !target
         ? this.applyCombatAllyEffects(resolved.state, action.targetId, [effect])
@@ -4162,7 +4199,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     card: Readonly<{ id: string }>,
     ability: TExecutableAbility,
     initialRng: RngState,
-    enemyCount = 0
+    enemyCount = 0,
+    onPaid?: (before: number, after: number) => void
   ) {
     let changed = player
     let rngState = initialRng
@@ -4178,6 +4216,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         { enemyCount }
       )
       if (paid.isLeft()) return []
+      onPaid?.(changed.health, paid.value.player.health)
       changed = paid.value.player
       rngState = paid.value.rngState
       return [effect]
@@ -4231,13 +4270,21 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         )
         if (paid.isLeft()) return
         rngState = paid.value.rngState
-        changed = this.applyTriggeredEffect(
+        const applied = this.applyTriggeredEffect(
           paid.value.player,
           effect,
           origin.id,
           effectId,
           effectIndex
         )
+        if (battle) {
+          const report = this.healthReport(battle.id)
+          const { memberId } = battle
+          // D-238: zona e dimensão agem sozinhas; ninguém usou o efeito.
+          report(null, memberId, changed.health, paid.value.player.health)
+          report(null, memberId, paid.value.player.health, applied.health)
+        }
+        changed = applied
       })
     }
     if (usedAbility?.includeOwnEffects) {
@@ -4455,17 +4502,31 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     player: TPlayerState,
     cards: ReadonlyMap<string, TCard>,
     rngState: RngState,
-    battle?: TCombatState
+    battle?: TCombatState,
+    healthBeforeCost = player.health
   ) {
     const { effect, origin, effectId, effectIndex, targetIds } = selected
-    if (battle)
+    const victims =
+      battle && targetIds && 'mark' in effect && selected.ability
+        ? battle.enemies.filter(
+            ({ id, health }) => health > 0 && targetIds.includes(id)
+          )
+        : null
+    const report = battle && this.healthReport(battle.id)
+    if (battle) {
+      const { memberId } = battle
       this.recordCombatUpdates({
         type: 'combatEffectActivated',
         combatId: battle.id,
-        actorId: battle.memberId,
+        actorId: memberId,
         effectId,
+        text: effect.text,
+        cardId: origin.cardId,
+        targetIds: victims?.map(({ id }) => id) ?? [memberId],
       })
-    if (battle && targetIds && 'mark' in effect && selected.ability) {
+      report?.(memberId, memberId, healthBeforeCost, player.health)
+    }
+    if (battle && victims && 'mark' in effect && selected.ability) {
       const rng = SeededRng.fromState(rngState)
       const resolved = resolvePlayerAbility(
         battle,
@@ -4475,7 +4536,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
           power: null,
           effects: [{ ...effect, trigger: null }],
         },
-        battle.enemies.filter(({ id }) => targetIds.includes(id)),
+        victims,
         origin.cardId,
         this.config,
         rng
@@ -4486,14 +4547,17 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         battle: this.applyCombatTurnEffects(resolved.state, [effect]),
       }
     }
+    const applied = this.applyTriggeredEffect(
+      player,
+      effect,
+      origin.cardId,
+      effectId,
+      effectIndex
+    )
+    if (battle)
+      report?.(battle.memberId, battle.memberId, player.health, applied.health)
     return {
-      player: this.applyTriggeredEffect(
-        player,
-        effect,
-        origin.cardId,
-        effectId,
-        effectIndex
-      ),
+      player: applied,
       rngState,
       battle: battle && this.applyCombatTurnEffects(battle, [effect]),
     }
@@ -4529,6 +4593,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       (selected.effect.cost.length === 0) !== (action.decision === 'resolve')
     )
       return left('triggeredEffectUnavailable')
+    const healthBeforeCost = player.health
     if (action.decision === 'pay') {
       const paid = payAbility(
         player,
@@ -4554,7 +4619,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         player,
         cards,
         rngState,
-        battle
+        battle,
+        healthBeforeCost
       )
       player = applied.player
       rngState = applied.rngState
@@ -5622,19 +5688,22 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     }
     const index = this.combatMemberIndex(memberId)
     const member = this.props.members[index]
-    this.replaceActor(index, {
-      ...member.player,
-      down: false,
-      health: Math.max(
-        1,
-        Math.floor((member.maxHealth * effect.healthPercent) / 100)
-      ),
-    })
+    const health = Math.max(
+      1,
+      Math.floor((member.maxHealth * effect.healthPercent) / 100)
+    )
+    this.replaceActor(index, { ...member.player, down: false, health })
     this.recordCombatUpdates({
       type: 'combatParticipantRevived',
       combatId: state.id,
       memberId,
     })
+    this.healthReport(state.id)(
+      state.memberId,
+      memberId,
+      member.player.health,
+      health
+    )
     return {
       ...state,
       group: {
@@ -6150,12 +6219,9 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     const player = this.props.members[index].player
     const peak = Math.max(0, player.peak - this.config.combatEscapePeakLoss)
     const vigor = Math.min(peak, player.vigor)
-    this.replaceActor(index, {
-      ...player,
-      peak,
-      vigor,
-      health: Math.min(player.health, maxHealthOf({ ...player, peak })),
-    })
+    const health = Math.min(player.health, maxHealthOf({ ...player, peak }))
+    this.replaceActor(index, { ...player, peak, vigor, health })
+    this.healthReport(state.id)(null, memberId, player.health, health)
     const group = state.group!
     return {
       ...state,

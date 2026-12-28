@@ -183,7 +183,16 @@ describe('REQ-290 — fases por vida', () => {
     expect(entered).toEqual([1, 2])
     expect(battle.boss().effectiveModifiers.attack).toBe(10)
 
-    expect(battle.use(effect([{ kind: 'heal', amount: 60 }]))).toEqual([])
+    expect(battle.use(effect([{ kind: 'heal', amount: 60 }]))).toEqual([
+      {
+        type: 'combatHealthChanged',
+        combatId: 'fight',
+        actorId: 'ana',
+        targetId: battle.boss().id,
+        amount: 60,
+        targetHealth: 85,
+      },
+    ])
     expect(battle.boss()).toMatchObject({ health: 85, phase: 2 })
     battle.player.modifiers.attack = 80
     expect(types(battle.turn())).not.toContain('combatPhaseEntered')
@@ -227,6 +236,7 @@ describe('REQ-290 — fases por vida', () => {
     })
     expect(types(byCost.turn(false))).toEqual([
       'combatAbilityUsed',
+      'combatHealthChanged',
       'combatPhaseEntered',
       'combatDamageResolved',
       'combatDamageResolved',

@@ -1,0 +1,233 @@
+import { randomUUID } from 'node:crypto'
+import { readFile, writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import { eq } from 'drizzle-orm'
+import request from 'supertest'
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
+import type { TCombatUpdate } from '@/domain/campaign/enterprise/combat'
+import { DRIZZLE, type Database } from '@/infra/database/database.tokens'
+import { DrizzlePartyMapper } from '@/infra/database/drizzle/mappers/drizzle-party-mapper'
+import { parties, partyActionReceipts } from '@/infra/database/drizzle/schema'
+import { createContentApp } from '../../../../../test/content-app'
+import { addLibraryVariants } from '../../../../../test/library-abilities'
+import {
+  postParty,
+  resetCampaign,
+  WARRIOR_BODY,
+  withoutMarkets,
+} from '../../../../../test/parties-e2e'
+
+// CONTRATO FEAT-50, cenários 4 e 8, e recibo antigo (T-249; REQ-313, REQ-314).
+
+const wolves = 'fixture.howling-wolves'
+const axe = 'fixture.rune-axe'
+
+describe('FEAT-50 — transições com alvos e vida (e2e, T-249)', () => {
+  let ctx: Awaited<ReturnType<typeof createContentApp>>
+
+  beforeAll(async () => {
+    ctx = await createContentApp(async (root) => {
+      const path = join(root, 'fixture', 'combatEvent.json')
+      const [card] = JSON.parse(await readFile(path, 'utf8'))
+      const [enemy] = card.enemies
+      const base = {
+        amplify: null,
+        cost: [],
+        element: null,
+        classRestriction: [],
+      }
+      await addLibraryVariants(root, 'cleave', [
+        {
+          ...base,
+          id: 't249-mend',
+          target: 'self',
+          power: null,
+          effects: [
+            {
+              text: 'Recupere 15 de vida.',
+              trigger: null,
+              cost: [],
+              activation: [{ kind: 'heal', amount: 15 }],
+              duration: { kind: 'immediate' },
+              mark: null,
+            },
+          ],
+        },
+        { ...base, id: 't249-bite', holder: 'enemy', power: 5 },
+      ])
+      await writeFile(
+        path,
+        JSON.stringify([
+          {
+            ...card,
+            goodOutcome: { text: 'Fim.', steps: [] },
+            badOutcome: { text: 'Derrota.', steps: [] },
+            enemies: [
+              {
+                ...enemy,
+                count: 1,
+                health: 200,
+                abilityIds: ['t249-bite'],
+                modifiers: {
+                  ...enemy.modifiers,
+                  attack: 0,
+                  accuracy: 500,
+                  celerity: 0,
+                },
+              },
+            ],
+          },
+        ])
+      )
+      const equipmentPath = join(root, 'fixture', 'equipment.json')
+      const equipment = JSON.parse(await readFile(equipmentPath, 'utf8'))
+      equipment.find(({ id }: { id: string }) => id === axe).abilityIds = [
+        't249-mend',
+      ]
+      await writeFile(equipmentPath, JSON.stringify(equipment))
+    })
+  })
+  beforeEach(async () => resetCampaign(ctx.app))
+  afterAll(async () => ctx.close())
+
+  const server = () => ctx.app.getHttpServer()
+  const db = () => ctx.app.get<Database>(DRIZZLE)
+  const act = (id: string, body: object, key = randomUUID()) =>
+    request(server())
+      .post(`/parties/${id}/actions`)
+      .set('Idempotency-Key', key)
+      .send(body)
+      .expect(200)
+
+  /**
+   * Combate aberto, na vez do jogador: 10 de vida, de 20. O ajudante, quando
+   * há (só grupo com ajudante grava recibo), está caído e fica de fora.
+   */
+  async function combat(aiHelperCount = 0) {
+    const { id } = await postParty(ctx.app, { ...WARRIOR_BODY, aiHelperCount })
+    const [row] = await db().select().from(parties).where(eq(parties.id, id))
+    const { state } = DrizzlePartyMapper.toDrizzle(
+      DrizzlePartyMapper.toDomain(row)
+    )
+    const human = state.members.find(({ kind }) => kind === 'human')!.id
+    await db()
+      .update(parties)
+      .set({
+        state: withoutMarkets({
+          ...state,
+          turnOrder: [human, ...state.turnOrder.filter((one) => one !== human)],
+          turn: { ...state.turn, memberId: human },
+          eventDecks: [{ zoneType: 'urban', cards: [wolves], discard: [] }],
+          members: state.members.map((member) => ({
+            ...member,
+            player: {
+              ...member.player,
+              baseHealth: 20,
+              peak: 0,
+              ...(member.kind === 'human'
+                ? { health: 10 }
+                : { health: 0, down: true }),
+              equipment: { ...member.player.equipment, weapon: axe },
+              modifiers: { ...member.player.modifiers, celerity: 500 },
+            },
+          })),
+        }),
+      })
+      .where(eq(parties.id, id))
+    await request(server())
+      .post(`/parties/${id}/session`)
+      .set('Idempotency-Key', randomUUID())
+      .expect(200)
+    const started = await act(id, { type: 'startEvent' })
+    const { body } = await act(id, {
+      type: 'revealEvent',
+      encounterId: started.body.randomEventEncounter.id,
+    })
+    const turn = { combatId: body.combat.id, turnId: body.combat.turn.id }
+    return {
+      id,
+      memberId: body.members.find(
+        ({ kind }: { kind: string }) => kind === 'human'
+      ).id as string,
+      enemyId: body.combat.enemies[0].id as string,
+      turn,
+      mend: {
+        type: 'useAbility',
+        ...turn,
+        abilityId: 't249-mend',
+        equipmentSlot: 'weapon',
+      },
+    }
+  }
+
+  it('REQ-314 (cenário 8): vida 10 de 20, cura 15 → amount 10 e targetHealth 20', async () => {
+    const { id, memberId, turn, mend } = await combat()
+
+    const { body } = await act(id, mend)
+
+    expect(body.combatUpdates).toEqual([
+      {
+        type: 'combatAbilityUsed',
+        combatId: turn.combatId,
+        actorId: memberId,
+        abilityId: 't249-mend',
+        equipmentSlot: 'weapon',
+        mountAbility: false,
+        amplifiedUnits: 0,
+        targetIds: [memberId],
+      },
+      {
+        type: 'combatHealthChanged',
+        combatId: turn.combatId,
+        actorId: memberId,
+        targetId: memberId,
+        amount: 10,
+        targetHealth: 20,
+      },
+    ])
+    const saved = await request(server()).get(`/parties/${id}`).expect(200)
+    expect(saved.body.members[0].player.health).toBe(20)
+  })
+
+  it('REQ-313 (cenário 4): o inimigo usa uma habilidade → targetIds [jogador]', async () => {
+    const { id, memberId, enemyId, turn } = await combat()
+
+    const { body } = await act(id, { type: 'endCombatTurn', ...turn })
+
+    expect(body.combatUpdates).toContainEqual(
+      expect.objectContaining({
+        type: 'combatAbilityUsed',
+        actorId: enemyId,
+        abilityId: 't249-bite',
+        targetIds: [memberId],
+      })
+    )
+  })
+
+  it('REQ-313: recibo gravado antes desta versão volta como foi gravado', async () => {
+    const { id, mend } = await combat(1)
+    const key = randomUUID()
+    await act(id, mend, key)
+    const mine = eq(partyActionReceipts.key, key)
+    const [receipt] = await db().select().from(partyActionReceipts).where(mine)
+    const old = receipt.combatUpdates.flatMap((update) => {
+      const legacy: Partial<TCombatUpdate> & { targetIds?: unknown } = {
+        ...update,
+      }
+      delete legacy.targetIds
+      return update.type === 'combatHealthChanged' ? [] : [legacy]
+    }) as TCombatUpdate[]
+    await db()
+      .update(partyActionReceipts)
+      .set({
+        combatUpdates: old,
+        response: { ...receipt.response!, combatUpdates: old },
+      })
+      .where(mine)
+
+    const { body } = await act(id, mend, key)
+
+    expect(old).toHaveLength(1)
+    expect(body.combatUpdates).toEqual(old)
+  })
+})
