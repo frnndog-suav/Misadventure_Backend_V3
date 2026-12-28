@@ -615,7 +615,12 @@ export type TFinalBoss = Readonly<{
 
 export type TDimensionCompletion = Readonly<{
   zoneTitle: string
-  requirement: readonly { cardId: string; count: number }[]
+  /** `hint` (REQ-312): o schema sempre o preenche; `null` = sem dica. */
+  requirement: readonly {
+    cardId: string
+    count: number
+    hint?: string | null
+  }[]
   grandPrize: Readonly<{
     cards: readonly { cardId: string; copies: number }[]
     gold: number

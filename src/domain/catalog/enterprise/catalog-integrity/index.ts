@@ -120,6 +120,8 @@ export type TCatalogIssueReason =
   | 'tooManyItems'
   | 'emptyText'
   | 'textTooLong'
+  // REQ-312
+  | 'hintTooLong'
   // REQ-250
   | 'amplifyNotAllowed'
   | 'amplifyCostKindInvalid'
@@ -415,6 +417,9 @@ function checkClasses(
     checkClassPresentation(definition, assetIds, report)
   }
 }
+
+/** Limite da dica de um item de conclusão (REQ-312). */
+const COMPLETION_HINT_MAX_LENGTH = 200
 
 /** Limite de `description` (REQ-228). */
 const DESCRIPTION_MAX_LENGTH = 600
@@ -921,7 +926,7 @@ export function checkDimensionCompletion(
 
   if (requirement.length === 0) report('completion.requirement', 'empty')
   const seen = new Set<string>()
-  requirement.forEach(({ cardId, count }, index) => {
+  requirement.forEach(({ cardId, count, hint }, index) => {
     const path = `completion.requirement.${index}`
     const item = cardsById.get(cardId)
     if (item?.type !== 'item' || !item.completionItem) {
@@ -931,6 +936,8 @@ export function checkDimensionCompletion(
     seen.add(cardId)
     if (!isIntegerBetween(count, 1, Infinity))
       report(`${path}.count`, 'outOfRange')
+    if (hint && hint.length > COMPLETION_HINT_MAX_LENGTH)
+      report(`${path}.hint`, 'hintTooLong')
   })
 
   grandPrize.cards.forEach(({ cardId, copies }, index) => {

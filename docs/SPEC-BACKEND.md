@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.137 · **Data:** 2026-12-28
+> **Versão da spec:** 1.138 · **Data:** 2026-12-28
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -1046,6 +1046,7 @@ Contrato: CONTRATO v1.169, seção FEAT-50 (`acordado`), com os cenários 1 a 12
 - **D-234 — Transições de vida (FEAT-50).** (a) A vida é comparada antes e depois de cada pagamento e de cada efeito, em vez de instrumentar cada ativação. Pró: cobre toda origem, inclusive a redução do Pico. Contra: cura e perda no mesmo efeito viram um saldo só. (b) `damageEnemy` aplica o dano e, junto, os gatilhos do inimigo ao receber dano; hoje `combatDamageResolved.targetHealth` já sai com a cura do gatilho somada. As duas etapas são separadas: `targetHealth` passa a ser a vida logo após o golpe, e o gatilho gera a própria transição. O resultado do combate não muda.
 - **D-235 — Revelação no estado do combate (FEAT-50).** (a) `revealedInfo` fica no inimigo, dentro do combate salvo, com padrão `[]` na leitura: sem migração do Drizzle e sem subir a versão do save, como em D-229 (b). Contra: um save regravado não abre num backend anterior. (b) Dentro de um efeito, a ordem é dano, vida e revelação. (c) A IA de jogador não ganha nota para revelar, porque já decide com os dados completos. Contra: na prática, o ajudante não revela para o grupo.
 - **D-236 — Avatar do ajudante (FEAT-50).** A tabela classe → id é uma constante do domínio, e `CreatePartyUseCase` informa os ids da galeria padrão. Consequência: o avatar usado por um ajudante passa a contar como em uso, e excluí-lo ou renomeá-lo no Editor responde `CONTENT_IN_USE`. As campanhas simuladas do laboratório ficam sem avatar.
+- **D-237 — Texto da dica (FEAT-50, T-248).** (a) A dica com texto é guardada como veio, e os espaços das pontas contam nos 200 caracteres. Pró: a leitura devolve o que o autor salvou. Contra: difere dos textos de classe (REQ-272), que contam sem os espaços das pontas. (b) Só com espaços vira `null` antes da conferência de tamanho. (c) O limite fica na integridade, com o motivo interno `hintTooLong`: `textTooLong` tem a mensagem de 160 caracteres, e o relatório do boot não recebe o caminho.
 
 ## 4. Tarefas
 
@@ -1465,7 +1466,7 @@ Contrato necessário: já `acordado` (CONTRATO v1.169, com os esclarecimentos de
 
 - [x] **T-246 — Limite de 40 ciclos e avatar dos ajudantes (REQ-308, REQ-309, D-232, D-236).** TDD: padrão, reset e ajuste salvo; grupo novo com 40, save com 20 e save sem a chave; as 12 classes da tabela, galeria sem o id (`null`), RNG igual ao de antes; e2e de `/lab/config` e da criação do grupo. **Verificação:** unitários, testes do mapper e e2e.
 - [x] **T-247 — Opções indisponíveis (REQ-310, REQ-311, D-233).** TDD: um caso por motivo, a ordem entre motivos, singular e plural; cenários 6 e 7; turno de inimigo e de ajudante; montaria; combate em grupo. **Verificação:** unitários, e2e de combate e regressão de `abilities`, `effects`, intenções e IA.
-- [ ] **T-248 — Dicas dos itens de conclusão (REQ-312).** Tipo, schema, integridade, mensagem, `objectives` e exportação. TDD: cenário 9, ausente, só espaços, 200 e 201 caracteres, importação. **Verificação:** unitários e e2e do Editor, do catálogo e de `objectives`.
+- [x] **T-248 — Dicas dos itens de conclusão (REQ-312).** Tipo, schema, integridade, mensagem, `objectives` e exportação. TDD: cenário 9, ausente, só espaços, 200 e 201 caracteres, importação. **Verificação:** unitários e e2e do Editor, do catálogo e de `objectives`.
 - [ ] **T-249 — Transições com alvos e vida (REQ-313, REQ-314, D-234).** TDD: cenários 4 e 8; custo em vida de jogador e de inimigo; cura, `loseLife`, `defeatEnemy`, ressurreição e redução do Pico; gatilho do inimigo ao receber dano; área em grupo, anúncio executado, Canalizada carregando, efeito com gatilho automático e opcional; recibo antigo. **Verificação:** unitários e e2e de combate; mesma semente com o mesmo resultado de antes.
 - [ ] **T-250 — Conteúdo de `revealEnemyInfo` (REQ-315).** Tipo, schema, regras por lugar (efeito, encantamento, habilidade, Amplificar), mensagens e a linha em `docs/EFEITOS-CATALOGO.md`. TDD: cenário 12, uma recusa por linha da tabela, e os lugares aceitos. **Verificação:** unitários e e2e do Editor e da importação.
 - [ ] **T-251 — Revelar no combate (REQ-316, D-235).** TDD: cenários 1, 2, 3 e 5; acerto, erro e área; gatilho; inimigo derrotado; grupo; save com combate em andamento; fora de combate. **Verificação:** unitários, testes do mapper e e2e de combate.
@@ -1717,3 +1718,4 @@ Contrato necessário: já `acordado` (CONTRATO v1.169, com os esclarecimentos de
 | 1.135 | 2026-12-28 | FEAT-50 planejada (CONTRATO v1.169 `acordado`, README B.33): REQ-308 a REQ-316, D-232 a D-236, T-246 a T-253. Sem migração do Drizzle. Aprovada pelo autor. |
 | 1.136 | 2026-12-28 | T-246 concluída: `maxCombatCycles` padrão 40, saves sem a chave leem 20 (D-232) e avatar dos ajudantes pela classe (D-236). |
 | 1.137 | 2026-12-28 | T-247 concluída: `unavailableOptions` com o motivo pronto (REQ-310, REQ-311), da mesma avaliação de `abilities` e `effects`; D-233 (d) fixa a frase dos custos sem texto próprio. |
+| 1.138 | 2026-12-28 | T-248 concluída: `hint` nos itens de conclusão da Carta de Dimensão e em `objectives` (REQ-312). D-237 fixa o tratamento dos espaços e o motivo do limite. |

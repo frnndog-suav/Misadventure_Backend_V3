@@ -821,9 +821,10 @@ function partyObjectives(party: Party, cards: TPartyCards) {
   const current = { dimensionCardId: dimension.id, name: dimension.name }
   if (!completion)
     return { completedDimensions, current: { ...current, steps: [] } }
-  const items = completion.requirement.map(({ cardId, count }) => ({
+  const items = completion.requirement.map(({ cardId, count, hint }) => ({
     cardId,
     required: count,
+    hint: hint ?? null,
   }))
   const members = party.members.map(({ id, player }) => ({
     memberId: id.toString(),

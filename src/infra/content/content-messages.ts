@@ -94,6 +94,7 @@ const CATALOG_MESSAGES: Record<TCatalogIssueReason, string> = {
   tooManyItems: 'Use no máximo 6 itens.',
   emptyText: 'Preencha o texto.',
   textTooLong: 'Use no máximo 160 caracteres.',
+  hintTooLong: 'Use no máximo 200 caracteres.',
   invalidAbility: 'O campo é incompatível com a habilidade.',
   unknownAbility: 'A habilidade informada não existe neste bloco.',
   unknownSpecialization: 'A especialização não existe nesta classe.',
@@ -295,6 +296,7 @@ export function contentIssueMessage(issue: TContentIssue): string {
     case 'tooManyItems':
     case 'emptyText':
     case 'textTooLong':
+    case 'hintTooLong':
     case 'invalidAbility':
     case 'unknownAbility':
     case 'amplifyNotAllowed':

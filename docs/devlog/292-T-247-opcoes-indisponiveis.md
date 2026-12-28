@@ -1,6 +1,6 @@
 # 292 — T-247 — Opções indisponíveis no combate
 
-2026-12-28 · Aguardando revisão · SPEC-BACKEND v1.137 · CONTRATO v1.169 · ROADMAP v1.138
+2026-12-28 · Concluída · SPEC-BACKEND v1.137 · CONTRATO v1.169 · ROADMAP v1.138
 
 ## Objetivo
 

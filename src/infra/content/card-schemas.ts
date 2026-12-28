@@ -49,6 +49,12 @@ import {
 const text = z.string().min(1)
 const flavorText = z.string().min(1).nullable()
 const ruleText = z.strictObject({ text })
+// REQ-312: ausente ou só com espaços → `null`; o tamanho é da integridade.
+const completionHint = z
+  .string()
+  .transform((value) => (value.trim() ? value : null))
+  .nullable()
+  .default(null)
 const legacyAbility = z.strictObject({ name: text, text })
 // REQ-267: só efeitos de habilidade podem referir a própria carta por null.
 const abilityEffectSchema = effectSchema.extend({
@@ -534,7 +540,11 @@ const cardSchemas = {
       .strictObject({
         zoneTitle: text,
         requirement: z.array(
-          z.strictObject({ cardId: text, count: z.number() })
+          z.strictObject({
+            cardId: text,
+            count: z.number(),
+            hint: completionHint,
+          })
         ),
         grandPrize: z.strictObject({
           cards: z.array(z.strictObject({ cardId: text, copies: z.number() })),

@@ -88,7 +88,7 @@ it('REQ-171/REQ-172: congela, projeta idle e serializa a conclusão e a retomada
     {
       type: 'gatherItems',
       status: 'current',
-      items: [{ cardId: shard.id, required: 1 }],
+      items: [{ cardId: shard.id, required: 1, hint: null }],
       members: [
         {
           memberId: member.id,
@@ -211,22 +211,20 @@ it('REQ-171/REQ-172: congela, projeta idle e serializa a conclusão e a retomada
     completedAt: '2000-01-01T00:00:00.000Z',
   }
   for (let i = 0; i < 2; i++) {
-    await db
-      .insert(partyActionReceipts)
-      .values({
-        partyId: id,
-        key: randomUUID(),
-        combatUpdates: [],
-        response: {
-          ...frozen,
-          lastDimensionCompletion: {
-            ...frozen.lastDimensionCompletion,
-            completedDimensionCardId: earlier.dimensionCardId,
-            completedDimensionName: earlier.name,
-            completedAt: earlier.completedAt,
-          },
+    await db.insert(partyActionReceipts).values({
+      partyId: id,
+      key: randomUUID(),
+      combatUpdates: [],
+      response: {
+        ...frozen,
+        lastDimensionCompletion: {
+          ...frozen.lastDimensionCompletion,
+          completedDimensionCardId: earlier.dimensionCardId,
+          completedDimensionName: earlier.name,
+          completedAt: earlier.completedAt,
         },
-      })
+      },
+    })
   }
   const legacy = await request(server).get(root).expect(200)
   expect(legacy.body.objectives.completedDimensions).toEqual([

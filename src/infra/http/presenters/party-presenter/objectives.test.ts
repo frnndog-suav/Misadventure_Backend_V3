@@ -9,7 +9,12 @@ import { makeDimensionCard } from '../../../../../test/factories/make-card'
 import { PartyPresenter } from '.'
 
 const cardId = 'fixture.shard'
-function project(counts: number[], enabled = true, frozen = false) {
+function project(
+  counts: number[],
+  enabled = true,
+  frozen = false,
+  hint?: string
+) {
   const members = counts.map((quantity, i) =>
     PartyMember.create(
       {
@@ -43,7 +48,7 @@ function project(counts: number[], enabled = true, frozen = false) {
     completion: enabled
       ? {
           zoneTitle: 'Mina',
-          requirement: [{ cardId, count: 3 }],
+          requirement: [{ cardId, count: 3, ...(hint && { hint }) }],
           grandPrize: { cards: [], gold: 0 },
           finalBoss: {
             title: 'Guardião',
@@ -69,7 +74,7 @@ it('REQ-293 mantém o requisito individual e esconde passos futuros', () => {
         {
           type: 'gatherItems',
           status: 'current',
-          items: [{ cardId, required: 3 }],
+          items: [{ cardId, required: 3, hint: null }],
           members: [
             {
               memberId: 'member-1',
@@ -83,6 +88,14 @@ it('REQ-293 mantém o requisito individual e esconde passos futuros', () => {
         },
       ],
     },
+  })
+})
+it('REQ-312 envia a dica do item no passo de juntar', () => {
+  expect(
+    project([0], true, false, 'Nas raízes.').current?.steps[0]
+  ).toMatchObject({
+    items: [{ cardId, required: 3, hint: 'Nas raízes.' }],
+    members: [{ items: [{ cardId, quantity: 0, missing: 3 }] }],
   })
 })
 it('REQ-293 revela o chefe mesmo fora da zona, sem falta negativa', () => {
