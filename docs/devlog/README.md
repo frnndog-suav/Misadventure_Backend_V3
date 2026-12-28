@@ -326,3 +326,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 295 | T-250 | [Conteúdo de revealEnemyInfo](295-T-250-revelar-informacoes.md) | concluída |
 | 296 | T-251 | [Revelação no combate](296-T-251-revelacao-combate.md) | concluída |
 | 297 | T-252 | [Cartas de revelação e dicas](297-T-252-cartas-e-dicas.md) | aguardando revisão |
+| 298 | T-253 | [Entrega da FEAT-50](298-T-253-entrega-feat-50.md) | concluída |

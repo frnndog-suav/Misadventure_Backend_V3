@@ -610,3 +610,105 @@ Content-Type: application/json
 
 ### FEAT-48 — resumo da dimensão visto (204)
 POST {{baseUrl}}/parties/{{partyId}}/dimension-completion/acknowledge
+
+### FEAT-50 — T-253. IDs do preparador campaigns. Atualize turno e combate pela última resposta.
+@party50 = substituir
+@combat50 = substituir
+@turn50 = substituir
+# Cole o valor JSON de effectId com as aspas externas e os escapes da saída de campaigns.
+@effect50 = "substituir"
+@e1 = substituir
+@e2 = substituir
+
+### 1, 2, 6, 7 e 11 — revelações persistidas, opções indisponíveis e maxCycles
+GET {{baseUrl}}/parties/{{party50}}
+
+### 2 — Sondagem
+POST {{baseUrl}}/parties/{{party50}}/actions
+Content-Type: application/json
+Idempotency-Key: {{$guid}}
+
+{"type":"activateCombatEffect","combatId":"{{combat50}}","turnId":"{{turn50}}","effectId":{{effect50}},"targetId":"{{e1}}"}
+
+### 3 — habilidades e Vigor
+POST {{baseUrl}}/parties/{{party50}}/actions
+Content-Type: application/json
+Idempotency-Key: {{$guid}}
+
+{"type":"useAbility","combatId":"{{combat50}}","turnId":"{{turn50}}","equipmentSlot":"weapon","abilityId":"t253-scan"}
+
+### 4 — ação dos lobos
+POST {{baseUrl}}/parties/{{party50}}/actions
+Content-Type: application/json
+Idempotency-Key: {{$guid}}
+
+{"type":"endCombatTurn","combatId":"{{combat50}}","turnId":"{{turn50}}"}
+
+### 5 — derrotar E2
+POST {{baseUrl}}/parties/{{party50}}/actions
+Content-Type: application/json
+Idempotency-Key: {{$guid}}
+
+{"type":"useAbility","combatId":"{{combat50}}","turnId":"{{turn50}}","equipmentSlot":"weapon","abilityId":"t253-hit","targetId":"{{e2}}"}
+
+### 5 — derrotar E1
+POST {{baseUrl}}/parties/{{party50}}/actions
+Content-Type: application/json
+Idempotency-Key: {{$guid}}
+
+{"type":"useAbility","combatId":"{{combat50}}","turnId":"{{turn50}}","equipmentSlot":"weapon","abilityId":"t253-hit","targetId":"{{e1}}"}
+
+### 5 — encerrar turno
+POST {{baseUrl}}/parties/{{party50}}/actions
+Content-Type: application/json
+Idempotency-Key: {{$guid}}
+
+{"type":"endTurn"}
+
+### 5 — novo encontro
+POST {{baseUrl}}/parties/{{party50}}/actions
+Content-Type: application/json
+Idempotency-Key: {{$guid}}
+
+{"type":"startEvent"}
+
+### 5 — mesma carta, informação vazia
+@encounter50 = substituir
+POST {{baseUrl}}/parties/{{party50}}/actions
+Content-Type: application/json
+Idempotency-Key: {{$guid}}
+
+{"type":"revealEvent","encounterId":"{{encounter50}}"}
+
+### 7 — preparação encerrada
+POST {{baseUrl}}/parties/{{party50}}/actions
+Content-Type: application/json
+Idempotency-Key: {{$guid}}
+
+{"type":"combatAttack","combatId":"{{combat50}}","turnId":"{{turn50}}","targetId":"{{e1}}"}
+
+### 8 — cura efetiva de 10
+POST {{baseUrl}}/parties/{{party50}}/actions
+Content-Type: application/json
+Idempotency-Key: {{$guid}}
+
+{"type":"useAbility","combatId":"{{combat50}}","turnId":"{{turn50}}","equipmentSlot":"weapon","abilityId":"t253-heal"}
+
+### 9 e 12 — conferir a dica antes e após as recusas do Editor
+GET {{baseUrl}}/lab/content/cards/fixture.test-dimension
+
+### 9 — exportação
+GET {{baseUrl}}/lab/content/collections/fixture/export
+
+### 10 — galeria
+GET {{baseUrl}}/catalog/avatars
+
+### 10 — comparar avatarId com a classe dos ajudantes
+POST {{baseUrl}}/parties
+Content-Type: application/json
+Idempotency-Key: {{$guid}}
+
+{"name":"T-253 galeria","characterName":"Lia","playerClass":"warrior","aiHelperCount":2}
+
+### 11 — values.maxCombatCycles = 40
+GET {{baseUrl}}/lab/config

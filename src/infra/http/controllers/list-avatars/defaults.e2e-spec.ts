@@ -1,3 +1,4 @@
+import { avatars } from '../../../../../test/prepare-feat-50.cjs'
 import request from 'supertest'
 import { expect, it, vi } from 'vitest'
 import { thumbnailId } from '@/core/ports/asset-storage'
@@ -8,6 +9,8 @@ it('REQ-273: GET /catalog/avatars começa pelos 12 avatares reais', async () => 
   vi.stubEnv('CONTENT_DIR', 'content')
   const app = await createApp(false)
   try {
+    await app.listen(0, '127.0.0.1')
+    await avatars(await app.getUrl(), true)
     const gallery = await loadAvatars('content')
     if (!gallery.ok) throw new Error('Galeria inválida')
     const { body } = await request(app.getHttpServer())
