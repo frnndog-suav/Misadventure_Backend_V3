@@ -607,6 +607,7 @@ describe('DrizzlePartyMapper', () => {
             vigor: null,
             element: null,
             effectiveModifiers: card.enemies[0].modifiers,
+            revealedInfo: ['vigor' as const],
             phase: 0,
             announcement: null,
             statuses: [
@@ -657,6 +658,13 @@ describe('DrizzlePartyMapper', () => {
       })
 
       expect(restored.combat).toEqual(party.combat)
+      // REQ-316: combate salvo antes da revelação.
+      const legacy = JSON.parse(JSON.stringify(row.state))
+      delete legacy.combat.enemies[0].revealedInfo
+      expect(
+        DrizzlePartyMapper.toDomain({ ...row, state: legacy }).combat
+          ?.enemies[0].revealedInfo
+      ).toEqual([])
       expect(restored.combat?.finalBoss).toBe(finalBoss)
       expect(DrizzlePartyMapper.toDrizzle(restored).state).toMatchObject({
         schemaVersion: 14,

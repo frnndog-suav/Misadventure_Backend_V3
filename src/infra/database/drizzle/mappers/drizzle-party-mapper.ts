@@ -9,6 +9,7 @@ import {
 } from '@/infra/content/card-schemas'
 import {
   EFFECT_MARKS,
+  ENEMY_INFO,
   EVENT_PHASES,
 } from '@/domain/catalog/enterprise/value-objects/effect'
 import { applyAbilityRenames, type TAbilityRename } from './ability-renames'
@@ -779,6 +780,7 @@ const combat = z.strictObject({
       vigor: count.nullable(),
       element: element.nullable(),
       effectiveModifiers: modifiersSchema,
+      revealedInfo: z.array(z.enum(ENEMY_INFO)).default([]),
       statuses: z.array(statusSchema),
       skippedTurns: count.optional(),
       phase: count.default(0),

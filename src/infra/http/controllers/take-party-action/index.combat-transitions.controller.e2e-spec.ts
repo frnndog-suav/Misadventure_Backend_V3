@@ -53,6 +53,28 @@ describe('FEAT-50 — transições com alvos e vida (e2e, T-249)', () => {
             },
           ],
         },
+        {
+          ...base,
+          id: 't251-scan',
+          target: 'self',
+          power: null,
+          effects: [
+            {
+              text: 'Revele.',
+              trigger: null,
+              cost: [],
+              activation: [
+                {
+                  kind: 'revealEnemyInfo',
+                  target: 'allEnemies',
+                  info: ['vigor'],
+                },
+              ],
+              duration: { kind: 'immediate' },
+              mark: null,
+            },
+          ],
+        },
         { ...base, id: 't249-bite', holder: 'enemy', power: 5 },
       ])
       await writeFile(
@@ -83,6 +105,7 @@ describe('FEAT-50 — transições com alvos e vida (e2e, T-249)', () => {
       const equipment = JSON.parse(await readFile(equipmentPath, 'utf8'))
       equipment.find(({ id }: { id: string }) => id === axe).abilityIds = [
         't249-mend',
+        't251-scan',
       ]
       await writeFile(equipmentPath, JSON.stringify(equipment))
     })
@@ -160,6 +183,22 @@ describe('FEAT-50 — transições com alvos e vida (e2e, T-249)', () => {
     }
   }
 
+  it('REQ-316: o grupo conserva a revelação no GET', async () => {
+    const { id, mend, enemyId } = await combat(1)
+    const { body } = await act(id, { ...mend, abilityId: 't251-scan' })
+    expect(body.combatUpdates).toContainEqual(
+      expect.objectContaining({
+        type: 'combatEnemyInfoRevealed',
+        targetIds: [enemyId],
+        info: ['vigor'],
+      })
+    )
+    const saved = await request(server())
+      .get('/parties/' + id)
+      .expect(200)
+    expect(saved.body.combat.enemies[0].revealedInfo).toEqual(['vigor'])
+  })
+
   it('REQ-314 (cenário 8): vida 10 de 20, cura 15 → amount 10 e targetHealth 20', async () => {
     const { id, memberId, turn, mend } = await combat()
 
@@ -194,6 +233,7 @@ describe('FEAT-50 — transições com alvos e vida (e2e, T-249)', () => {
 
     const { body } = await act(id, { type: 'endCombatTurn', ...turn })
 
+    expect(body.combat.enemies[0].revealedInfo).toEqual([])
     expect(body.combatUpdates).toContainEqual(
       expect.objectContaining({
         type: 'combatAbilityUsed',

@@ -34,3 +34,24 @@ describe('efeito repairEquipment (D-134)', () => {
     })
   })
 })
+
+it('REQ-316: revelar fora de combate preserva o jogador', () => {
+  const player = makePlayerState()
+  expect(
+    applyAbilityEffect(
+      player,
+      {
+        activation: [
+          { kind: 'revealEnemyInfo', target: 'allEnemies', info: ['vigor'] },
+        ],
+        duration: { kind: 'immediate' },
+        mark: null,
+        text: 'Revele.',
+      },
+      'fixture.scan',
+      'scan',
+      100,
+      0
+    )
+  ).toEqual(player)
+})

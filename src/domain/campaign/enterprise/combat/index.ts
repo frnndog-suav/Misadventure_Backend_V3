@@ -13,6 +13,7 @@ import type {
 import type { TGameConfigValues } from '@/domain/lab/enterprise/value-objects/game-config/defaults'
 import type {
   TEffect,
+  TEnemyInfo,
   TQuantity,
   TTrigger,
 } from '@/domain/catalog/enterprise/value-objects/effect'
@@ -257,6 +258,7 @@ export function elementalRules(
 }
 
 type CombatEnemy = {
+  revealedInfo: readonly TEnemyInfo[]
   id: string
   blockIndex: number
   health: number
@@ -384,6 +386,12 @@ export type TCombatUpdate = { combatId: string } & (
       amplifiedUnits: number
       /** REQ-313: alvos na ordem de resolução, antes de saber quem foi acertado. */
       targetIds: string[]
+    }
+  | {
+      type: 'combatEnemyInfoRevealed'
+      actorId: string
+      targetIds: string[]
+      info: readonly TEnemyInfo[]
     }
   | {
       type: 'combatEffectActivated'
@@ -725,6 +733,7 @@ export function createCombat(
     vigor: enemy.vigor,
     element: enemy.element,
     effectiveModifiers: enemy.modifiers,
+    revealedInfo: [],
     statuses: [],
     phase: 0,
     announcement: null,

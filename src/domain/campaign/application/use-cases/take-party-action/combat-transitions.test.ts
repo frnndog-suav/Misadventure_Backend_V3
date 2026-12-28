@@ -819,3 +819,183 @@ describe('REQ-313 e REQ-314: turno do inimigo', () => {
     expect(game.battle().enemies[0].health).toBe(33 - strike.damage)
   })
 })
+
+describe('REQ-316: informações do inimigo', () => {
+  const single = {
+    kind: 'revealEnemyInfo',
+    target: 'enemy',
+    info: ['modifiers'],
+  } as const
+  const all = {
+    ...single,
+    target: 'allEnemies',
+    info: ['vigor', 'abilities'],
+  } as const
+  const infos = (game: Awaited<ReturnType<typeof started>>) =>
+    game.battle().enemies.map((e) => e.revealedInfo)
+  it('cenários 1, 2, 3 e 5: escolhe um, acumula para todos e reinicia', async () => {
+    const setup = {
+      item: effect([single]),
+      abilities: [ability({ effects: [effect([all, all])] })],
+    }
+    const game = await started(setup)
+    expect(infos(game)).toEqual([[], []])
+    const targetIds = [game.enemyId()]
+    expect(await game.activate(targetIds[0])).toMatchObject([
+      { type: 'combatEffectActivated', targetIds },
+      {
+        type: 'combatEnemyInfoRevealed',
+        targetIds,
+        info: single.info,
+        actorId: me,
+      },
+    ])
+    expect(infos(game)).toEqual([single.info, []])
+    const updates = await game.use('skill')
+    expect(updates.slice(1)).toEqual(
+      [1, 2].map(() =>
+        expect.objectContaining({
+          type: 'combatEnemyInfoRevealed',
+          info: all.info,
+          targetIds: [game.enemyId(), game.enemyId(1)],
+        })
+      )
+    )
+    expect(infos(game)).toEqual([
+      ['modifiers', 'abilities', 'vigor'],
+      ['abilities', 'vigor'],
+    ])
+    expect(infos(await started(setup))).toEqual([[], []])
+  })
+  it('todos sem escolha, exceto derrotados', async () => {
+    const game = await started({ item: effect([all]) })
+    game.battle().enemies[1].health = 0
+    expect((await game.activate())[1]).toMatchObject({
+      targetIds: [game.enemyId()],
+    })
+    expect(infos(game)).toEqual([['abilities', 'vigor'], []])
+  })
+  it('área revela cada atingido e emite uma transição para todos', async () => {
+    const game = await started({
+      abilities: [
+        ability({
+          target: 'allOpponents',
+          form: 'area',
+          power: 1,
+          effects: [effect([single, all])],
+        }),
+      ],
+    })
+    const updates = await game.use('skill')
+    expect(
+      updates.filter(
+        (u) => u.type === 'combatEnemyInfoRevealed' && u.info.includes('vigor')
+      )
+    ).toHaveLength(1)
+    expect(infos(game)).toEqual(
+      [0, 1].map(() => ['modifiers', 'abilities', 'vigor'])
+    )
+  })
+  it.each([0, 500])(
+    'ataque com precisão %i só revela se acertar',
+    async (accuracy) => {
+      const game = await started({
+        player: {
+          modifiers: {
+            ...makePlayerState().modifiers,
+            accuracy,
+            celerity: 500,
+          },
+        },
+        abilities: [
+          ability({
+            target: 'opponent',
+            power: 1,
+            effects: [effect([single, all])],
+          }),
+        ],
+      })
+      const updates = await game.use('skill', { targetId: game.enemyId() })
+      expect(
+        updates.filter((u) => u.type === 'combatEnemyInfoRevealed')
+      ).toHaveLength(accuracy ? 2 : 0)
+      expect(infos(game)).toEqual(
+        accuracy
+          ? [
+              ['modifiers', 'abilities', 'vigor'],
+              ['abilities', 'vigor'],
+            ]
+          : [[], []]
+      )
+    }
+  )
+  it('gatilho allEnemies após golpe fatal revela os sobreviventes', async () => {
+    const game = await started({
+      abilities: [
+        ability({
+          target: 'opponent',
+          power: 500,
+          element: 'fire',
+          effects: [
+            effect([all], { trigger: { kind: 'onElementalAdvantageHit' } }),
+          ],
+        }),
+      ],
+      enemy: { element: 'frost' },
+    })
+    const updates = await game.use('skill', { targetId: game.enemyId() })
+    expect(updates).toContainEqual(
+      expect.objectContaining({
+        type: 'combatEnemyInfoRevealed',
+        targetIds: [game.enemyId(1)],
+      })
+    )
+    expect(infos(game)).toEqual([[], ['abilities', 'vigor']])
+  })
+  it('gatilho de zona revela todos os vivos', async () => {
+    const game = await started({
+      abilities: [ability()],
+      zoneEffects: [
+        makeZoneEffect({
+          trigger: {
+            kind: 'onAbilityUsed',
+            slots: [],
+            excludeSlots: [],
+            tags: [],
+            cardId: null,
+          },
+          activation: [all],
+          duration: { kind: 'immediate' },
+        }),
+      ],
+    })
+    await game.use('skill')
+    expect(infos(game)).toEqual([
+      ['abilities', 'vigor'],
+      ['abilities', 'vigor'],
+    ])
+  })
+  it('gatilho no atingido após a perda de vida', async () => {
+    const game = await started({
+      abilities: [
+        ability({
+          target: 'opponent',
+          power: 1,
+          element: 'fire',
+          effects: [
+            effect([single, { kind: 'loseLife', amount: 1 }], {
+              trigger: { kind: 'onElementalAdvantageHit' },
+            }),
+          ],
+        }),
+      ],
+      enemy: { element: 'frost' },
+    })
+    const updates = await game.use('skill', { targetId: game.enemyId(1) })
+    expect(updates.slice(-2).map((u) => u.type)).toEqual([
+      'combatHealthChanged',
+      'combatEnemyInfoRevealed',
+    ])
+    expect(infos(game)).toEqual([[], single.info])
+  })
+})

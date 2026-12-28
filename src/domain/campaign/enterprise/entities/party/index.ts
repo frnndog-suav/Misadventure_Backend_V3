@@ -46,6 +46,7 @@ import {
   classifyAttributeArt,
   EQUIPMENT_SLOTS,
 } from '@/domain/catalog/enterprise/value-objects/card'
+import { ENEMY_INFO } from '@/domain/catalog/enterprise/value-objects/effect'
 import type {
   TEffect,
   TTrigger,
@@ -1362,6 +1363,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         vigor: enemy.vigor,
         element: enemy.element,
         effectiveModifiers: enemy.effectiveModifiers,
+        revealedInfo: enemy.revealedInfo,
         statuses: enemy.statuses,
         phase: enemy.phase,
         announcement: enemy.announcement,
@@ -1801,8 +1803,10 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       .flatMap(({ card, equipmentSlot }) =>
         card.effects.map((effect, effectIndex) => {
           if (effect.trigger !== null || !effect.cost.length) return null
-          const targetsEnemy = effect.activation.some(
-            ({ kind }) =>
+          const targetsEnemy = effect.activation.some((entry) => {
+            const { kind } = entry
+            return (
+              (kind === 'revealEnemyInfo' && entry.target === 'enemy') ||
               kind === 'effectDamage' ||
               kind === 'enemyModifierFlat' ||
               kind === 'defeatEnemy' ||
@@ -1810,7 +1814,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
               kind === 'skipEnemyTurn' ||
               kind === 'swapCombatOrder' ||
               kind === 'elementVulnerability'
-          )
+            )
+          })
           const revives = effect.activation.some(
             ({ kind }) => kind === 'reviveAlly'
           )
@@ -3883,7 +3888,11 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         }
         if (resolved.advantageHit) notices.push({ type: 'elementalAdvantage' })
       }
-      combat = this.applyCombatTurnEffects(combat, effects)
+      combat = this.applyCombatTurnEffects(
+        combat,
+        effects,
+        usedAbility.hitTargets
+      )
     }
     let reactions = this.resolveCombatReactions(
       changed,
@@ -3923,10 +3932,55 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     return right(undefined)
   }
 
-  private applyCombatTurnEffects(
+  private revealEnemyInfo(
     state: TCombatState,
-    effects: readonly Pick<TEffect, 'activation'>[]
+    effects: readonly Pick<TEffect, 'activation'>[],
+    hitTargets?: readonly string[]
   ) {
+    // REQ-316: uma transição por ativação, depois do dano e da vida.
+    for (const activation of effects.flatMap((effect) => effect.activation)) {
+      if (activation.kind !== 'revealEnemyInfo' || hitTargets?.length === 0)
+        continue
+      const targetIds = state.enemies
+        .filter(
+          ({ id, health }) =>
+            health > 0 &&
+            (activation.target === 'allEnemies' || hitTargets?.includes(id))
+        )
+        .map(({ id }) => id)
+      if (!targetIds.length) continue
+      const { info } = activation
+      this.recordCombatUpdates({
+        type: 'combatEnemyInfoRevealed',
+        combatId: state.id,
+        actorId: state.memberId,
+        targetIds,
+        info,
+      })
+      state = {
+        ...state,
+        enemies: state.enemies.map((enemy) =>
+          targetIds.includes(enemy.id)
+            ? {
+                ...enemy,
+                revealedInfo: ENEMY_INFO.filter(
+                  (key) =>
+                    enemy.revealedInfo.includes(key) || info.includes(key)
+                ),
+              }
+            : enemy
+        ),
+      }
+    }
+    return state
+  }
+
+  private applyCombatTurnEffects(
+    battle: TCombatState,
+    effects: readonly Pick<TEffect, 'activation'>[],
+    hitTargets?: readonly string[]
+  ) {
+    const state = this.revealEnemyInfo(battle, effects, hitTargets)
     const extraAttacks = effects
       .flatMap(({ activation }) => activation)
       .reduce(
@@ -4038,7 +4092,11 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       action.targetId && !target
         ? this.applyCombatAllyEffects(resolved.state, action.targetId, [effect])
         : resolved.state
-    const combat = this.applyCombatTurnEffects(battle, [effect])
+    const combat = this.applyCombatTurnEffects(
+      battle,
+      [effect],
+      target ? [target.id] : undefined
+    )
     const reactions = this.resolveCombatReactions(
       'player' in resolved
         ? resolved.player
@@ -4283,6 +4341,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
           // D-238: zona e dimensão agem sozinhas; ninguém usou o efeito.
           report(null, memberId, changed.health, paid.value.player.health)
           report(null, memberId, paid.value.player.health, applied.health)
+          battle = this.revealEnemyInfo(battle, [effect])
         }
         changed = applied
       })
@@ -4399,7 +4458,13 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         if (
           entry.targetIds &&
           !battle?.enemies.some(
-            ({ id, health }) => health > 0 && entry.targetIds?.includes(id)
+            ({ id, health }) =>
+              health > 0 &&
+              (entry.targetIds?.includes(id) ||
+                effect.activation.some(
+                  (a) =>
+                    a.kind === 'revealEnemyInfo' && a.target === 'allEnemies'
+                ))
           )
         )
           return []
@@ -4544,7 +4609,11 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       return {
         player: { ...player, health: resolved.health },
         rngState: rng.state(),
-        battle: this.applyCombatTurnEffects(resolved.state, [effect]),
+        battle: this.applyCombatTurnEffects(
+          resolved.state,
+          [effect],
+          targetIds
+        ),
       }
     }
     const applied = this.applyTriggeredEffect(
