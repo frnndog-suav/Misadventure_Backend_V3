@@ -1,6 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
 
-> **Versão:** 1.133 · **Data:** 2026-12-27
+> **Versão:** 1.135 · **Data:** 2026-12-28
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -102,6 +102,7 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | FEAT-47 | Chefes e inimigos com fases por vida e ataque anunciado (B.30 c, aprovada; [CONTRATO v1.148](CONTRATO.md#feat-47--chefes-com-fases-e-ataque-anunciado--validado)) | 19.6, 18.1, 3.2 | validado | validado |
 | FEAT-48 | Modo de jogo antes do início, tela da campanha (novo jogo ou continuar) e tempo da partida por dimensão, temporário (pedido do autor de 2026-12-26, B.32; [CONTRATO v1.161](CONTRATO.md#feat-48--modo-de-jogo-continuar-campanha-e-tempo-da-partida--validado)) | 1.4, 28.1 | validado | validado |
 | FEAT-49 | Ordenação global e páginas menores na campanha ([CONTRATO v1.165](CONTRATO.md#feat-49--ordenação-e-paginação-da-campanha--validado)) | 1.4 | validado | validado |
+| FEAT-50 | Combate por turnos visíveis, informações ocultas do inimigo, dicas dos objetivos, avatar dos ajudantes e limite de 40 ciclos (pedido do autor de 2026-12-28, B.33; [CONTRATO v1.167](CONTRATO.md#feat-50--combate-por-turnos-visíveis-informações-ocultas-e-dicas--proposto-be)) | 13.3, 18.1, 19.1 | em andamento | aguardando outro lado |
 
 #### Pausa obrigatória para teste do autor
 
@@ -381,3 +382,5 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.131 | 2026-12-27 | FEAT-49 `acordado` (CONTRATO v1.163), sem mudança de formato. FE sai de `aguardando outro lado` para `a fazer`. BE planejado (SPEC-BACKEND v1.132, T-244 e T-245). |
 | 1.132 | 2026-12-27 | FEAT-49: BE `pronto` (`implementado (BE)`, CONTRATO v1.164, T-244 e T-245). Falta o FE validar os cenários na API real. |
 | 1.133 | 2026-12-27 | FEAT-49 concluída nos dois lados (T-244, T-245 e T-350, CONTRATO v1.165). O frontend validou as nove ordenações, filtros, desempates, paginação responsiva e erros na API real. |
+| 1.134 | 2026-12-28 | FEAT-50 criada (README B.33, CONTRATO v1.166 `proposto (FE)`, SPEC-FRONTEND v2.176). A parte visual (T-357 a T-363) é só do frontend e segue sem esperar o acordo; as T-364 e T-365 esperam o BE. |
+| 1.135 | 2026-12-28 | FEAT-50 revisada pelo BE (CONTRATO v1.167 `proposto (BE)`): seis ajustes aprovados pelo autor, sem mudança de tipos. BE `aguardando outro lado`; FE `em andamento` (parte visual pronta; T-364 e T-365 seguem após confirmar). |
