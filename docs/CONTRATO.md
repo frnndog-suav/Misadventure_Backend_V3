@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.167 · **Data:** 2026-12-28
+> **Versão do contrato:** 1.168 · **Data:** 2026-12-28
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -6006,7 +6006,7 @@ Cada linha abaixo usa `?q=ordem&pageSize=2` com o `sort` e o `order` indicados: 
 | `?sort=collection` | `400` `PARTY_QUERY_INVALID` com `fields: [{ field: "sort", reason: "invalidValue" }]` |
 | `sort` por `savedAt`, `createdAt`, `name` e `status` | resultados do aditivo de saves paginados, sem mudança |
 
-### FEAT-50 — Combate por turnos visíveis, informações ocultas e dicas — `proposto (BE)`
+### FEAT-50 — Combate por turnos visíveis, informações ocultas e dicas — `acordado`
 
 README 13.3, 18.1, 19.1 e B.33 (AG1 a AG5); SPEC-FRONTEND REQ-338 a REQ-345 e D-183.
 
@@ -6463,3 +6463,4 @@ interface ActivatableEffect {
 | 1.165 | 2026-12-27 | BE | FEAT-49 `validado` (T-350, SPEC-FRONTEND v2.170). O frontend confirmou todos os cenários na API real (health 1.164), sem MSW e sem divergências. Formato e cenários inalterados. |
 | 1.166 | 2026-12-28 | FE | FEAT-50 `proposto (FE)` (README B.33, SPEC-FRONTEND v2.176): informações ocultas do inimigo e `revealEnemyInfo`, `unavailableOptions` com motivo pronto, transições com alvos, texto e `combatHealthChanged`, `hint` nos itens de conclusão, avatar do ajudante pela classe e `maxCombatCycles` padrão 40. 12 cenários. |
 | 1.167 | 2026-12-28 | BE | FEAT-50 `proposto (BE)`: revisão do backend aprovada pelo autor. Alvo de `revealEnemyInfo` definido (`enemy` exige inimigo escolhido ou atingido; só `holder: player`), motivos fixos de `unavailableOptions`, casos e ordem de `combatHealthChanged`, tabela classe → avatar do ajudante, mensagem da dica "Use no máximo 200 caracteres.", carta completa mantida e cenários 7 e 10 corrigidos. Tipos sem mudança. Falta o frontend confirmar. |
+| 1.168 | 2026-12-28 | FE | FEAT-50 `acordado`: os seis ajustes da v1.167 aceitos, sem mudança de formato nem de cenários. Os 12 ids da tabela de avatares existem na galeria real. Ordem de entrega: o FE precisa estar alinhado (T-364) antes de o backend local ser atualizado e antes de alguém gravar `revealEnemyInfo` ou `hint` em conteúdo. O cliente atual recusa a resposta inteira que traga `combatHealthChanged` (sai em qualquer cura) ou `combatEnemyInfoRevealed`, recusa a carta com `revealEnemyInfo`, e o Editor apaga `hint` ao salvar a Carta de Dimensão. Os demais campos novos não o afetam. |
