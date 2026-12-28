@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.135 · **Data:** 2026-12-28
+> **Versão da spec:** 1.136 · **Data:** 2026-12-28
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -1463,7 +1463,7 @@ Contrato necessário: já `acordado` (CONTRATO v1.163). Sem carta nova, sem chav
 
 Contrato necessário: já `acordado` (CONTRATO v1.169, com os esclarecimentos de REQ-313, REQ-314 e REQ-316). Sem chave nova de laboratório e sem migração do Drizzle. **Trava com o frontend:** o cliente atual recusa respostas com `combatHealthChanged` ou `combatEnemyInfoRevealed` e cartas com `revealEnemyInfo`, e o Editor dele apaga `hint`. O backend local só sobe com este código depois da T-364 do frontend; até lá, só testes.
 
-- [ ] **T-246 — Limite de 40 ciclos e avatar dos ajudantes (REQ-308, REQ-309, D-232, D-236).** TDD: padrão, reset e ajuste salvo; grupo novo com 40, save com 20 e save sem a chave; as 12 classes da tabela, galeria sem o id (`null`), RNG igual ao de antes; e2e de `/lab/config` e da criação do grupo. **Verificação:** unitários, testes do mapper e e2e.
+- [x] **T-246 — Limite de 40 ciclos e avatar dos ajudantes (REQ-308, REQ-309, D-232, D-236).** TDD: padrão, reset e ajuste salvo; grupo novo com 40, save com 20 e save sem a chave; as 12 classes da tabela, galeria sem o id (`null`), RNG igual ao de antes; e2e de `/lab/config` e da criação do grupo. **Verificação:** unitários, testes do mapper e e2e.
 - [ ] **T-247 — Opções indisponíveis (REQ-310, REQ-311, D-233).** TDD: um caso por motivo, a ordem entre motivos, singular e plural; cenários 6 e 7; turno de inimigo e de ajudante; montaria; combate em grupo. **Verificação:** unitários, e2e de combate e regressão de `abilities`, `effects`, intenções e IA.
 - [ ] **T-248 — Dicas dos itens de conclusão (REQ-312).** Tipo, schema, integridade, mensagem, `objectives` e exportação. TDD: cenário 9, ausente, só espaços, 200 e 201 caracteres, importação. **Verificação:** unitários e e2e do Editor, do catálogo e de `objectives`.
 - [ ] **T-249 — Transições com alvos e vida (REQ-313, REQ-314, D-234).** TDD: cenários 4 e 8; custo em vida de jogador e de inimigo; cura, `loseLife`, `defeatEnemy`, ressurreição e redução do Pico; gatilho do inimigo ao receber dano; área em grupo, anúncio executado, Canalizada carregando, efeito com gatilho automático e opcional; recibo antigo. **Verificação:** unitários e e2e de combate; mesma semente com o mesmo resultado de antes.
@@ -1715,3 +1715,4 @@ Contrato necessário: já `acordado` (CONTRATO v1.169, com os esclarecimentos de
 | 1.133 | 2026-12-27 | T-244 concluída: cinco ordens novas e `pageSize` de 1 a 10, 25 ou 50 em `GET /parties` (REQ-306, REQ-307); D-231 cita o arquivo das funções compartilhadas; T-245 detalhada. |
 | 1.134 | 2026-12-27 | T-245 concluída: `test/prepare-feat-49.cjs` e FEAT-49 `implementado (BE)` (CONTRATO v1.164). Falta a validação do frontend. |
 | 1.135 | 2026-12-28 | FEAT-50 planejada (CONTRATO v1.169 `acordado`, README B.33): REQ-308 a REQ-316, D-232 a D-236, T-246 a T-253. Sem migração do Drizzle. Aprovada pelo autor. |
+| 1.136 | 2026-12-28 | T-246 concluída: `maxCombatCycles` padrão 40, saves sem a chave leem 20 (D-232) e avatar dos ajudantes pela classe (D-236). |

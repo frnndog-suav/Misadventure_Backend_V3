@@ -1,6 +1,6 @@
 # 291 — T-246 — Limite de 40 ciclos e avatar dos ajudantes
 
-2026-12-28 · Aguardando revisão (e2e pendentes) · SPEC-BACKEND v1.135 · CONTRATO v1.169 · ROADMAP v1.138
+2026-12-28 · Aguardando revisão · SPEC-BACKEND v1.136 · CONTRATO v1.169 · ROADMAP v1.138
 
 ## Objetivo
 
@@ -27,13 +27,13 @@ Com o Docker Desktop aberto e `docker compose up -d postgres`:
 ```bash
 cd /d/Github/Misadventure_Backend_V3
 npm test
-npx vitest run --config vitest.config.e2e.ts src/infra/http/controllers/get-lab-config src/infra/http/controllers/reset-lab-config src/infra/http/controllers/create-party src/infra/http/controllers/delete-avatar src/infra/http/controllers/take-party-action/index.combat.controller.e2e-spec.ts
+CONTENT_DIR=test/fixtures/content npx vitest run --config vitest.config.e2e.ts src/infra/http/controllers/get-lab-config src/infra/http/controllers/reset-lab-config src/infra/http/controllers/create-party src/infra/http/controllers/delete-avatar src/infra/http/controllers/take-party-action/index.combat.controller.e2e-spec.ts
 ```
 
 ## Checks
 
 - Unitários: 3122 passaram, 1 pulado. Tipos, guarda do domínio e build: ok.
-- E2E: não rodaram, porque o Docker estava parado. A T-246 fica `[ ]` na spec até passarem.
+- E2E afetados: 363 passaram (42 arquivos: configuração do laboratório, criação do grupo, avatares, ações e repositórios). Sem `CONTENT_DIR=test/fixtures/content` eles leem o conteúdo real do `.env` e 31 falham (devlog 282).
 - `npm run lint` e `npm run format:check` acusam só arquivos que esta tarefa não tocou (118 erros em 5 scripts de apoio; 3 arquivos sem formatação).
 
 ## Ponte com o frontend
