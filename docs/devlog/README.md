@@ -319,4 +319,5 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 288 | T-245 | [Entrega da FEAT-49](288-T-245-entrega-feat-49.md) | concluída |
 | 289 | FEAT-34 | [Preservar avatar nas ações](289-FEAT-34-avatar-acoes.md) | aguardando validação |
 | 290 | FEAT-50 | [Planejamento do combate por turnos visíveis](290-FEAT-50-planejamento.md) | concluída |
-| 291 | T-246 | [Limite de 40 ciclos e avatar dos ajudantes](291-T-246-limite-de-ciclos-e-avatar-dos-ajudantes.md) | aguardando revisão |
+| 291 | T-246 | [Limite de 40 ciclos e avatar dos ajudantes](291-T-246-limite-de-ciclos-e-avatar-dos-ajudantes.md) | concluída |
+| 292 | T-247 | [Opções indisponíveis no combate](292-T-247-opcoes-indisponiveis.md) | aguardando revisão |

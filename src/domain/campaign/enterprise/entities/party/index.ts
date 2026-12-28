@@ -97,14 +97,23 @@ import {
   type TAbilitySlot,
 } from '../../combat/abilities'
 import {
+  cooldownReason,
+  costBlockReason,
+  peakReason,
+  UNAVAILABLE_REASONS,
+} from '../../combat/unavailable'
+import {
   describeAbilityPayment,
   describeAmplify,
   payAbility,
   payAbilityAmplified,
 } from '../../combat/payment'
 import {
+  abilityMatchesOwner,
+  abilitySourceWorks,
   effectiveModifiers,
   equipmentWorks,
+  mountAbilitiesWork,
   modifierBreakdown,
   type TEffectiveModifiersInput,
 } from '../../effective-modifiers'
@@ -1352,6 +1361,11 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       escape: this.combatEscape(state, player, cards),
       attackTargetIds: combatAttackTargets(state, player.health),
       abilities: this.abilityOptions(player, cards, state),
+      unavailableOptions: this.combatUnavailableOptions(
+        state,
+        this.props.members[index],
+        cards
+      ),
       effects: this.combatEffectOptions(state, player, cards).map(
         ({ effectId, text, origin, vigorCost, paymentCosts, targetIds }) => ({
           effectId,
@@ -1498,11 +1512,24 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     cards: ReadonlyMap<string, TCard>,
     state?: TCombatState
   ) {
+    return this.evaluateAbilities(player, cards, state).flatMap((entry) =>
+      'option' in entry ? [entry.option] : []
+    )
+  }
+
+  /**
+   * D-233: cada habilidade possuída devolve a opção ou o primeiro motivo que a
+   * impede (REQ-311), para as duas listas saírem da mesma avaliação.
+   */
+  private evaluateAbilities(
+    player: TPlayerState,
+    cards: ReadonlyMap<string, TCard>,
+    state?: TCombatState
+  ) {
     if (
       player.health === 0 ||
       (state &&
         (state.turn.actorId !== state.memberId ||
-          state.turn.phase !== 'prepare' ||
           combatIsTerminal(state, player.health)))
     )
       return []
@@ -1512,24 +1539,40 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     return ABILITY_SLOTS.flatMap((equipmentSlot) => {
       const card = this.abilityCard(player, equipmentSlot, cards)
       if (!card) return []
-      return card.abilities.flatMap((ability) => {
-        const allies =
-          state && ability.id !== undefined && ability.target === 'ally'
-            ? this.combatAllyTargets(state, ability.effects)
-            : []
+      const slotRef =
+        equipmentSlot === 'mount'
+          ? { mountAbility: true as const }
+          : { equipmentSlot }
+      return card.abilities.map((ability) => {
         if (
           ability.id === undefined ||
           ability.form === 'passive' ||
-          (ability.target === 'ally' && allies.length === 0) ||
-          !equippedAbility(
-            player,
-            cards,
-            equipmentSlot,
-            ability.id,
-            Boolean(state)
-          )
+          (state
+            ? ability.timing === 'outsideCombat'
+            : !equippedAbility(player, cards, equipmentSlot, ability.id, false))
         )
-          return []
+          return null
+        const ref = {
+          type: 'ability' as const,
+          abilityId: ability.id,
+          ...slotRef,
+        }
+        const picksEnemy = ability.target === 'opponent'
+        const blocked = (reasonText: string) => ({
+          ref,
+          picksEnemy,
+          reasonText,
+        })
+        if (state && state.turn.phase !== 'prepare')
+          return blocked(UNAVAILABLE_REASONS.preparationOver)
+        const sourceReason = this.abilitySourceReason(
+          player,
+          equipmentSlot,
+          card
+        )
+        if (sourceReason) return blocked(sourceReason)
+        if (!abilityMatchesOwner(ability, player, Boolean(state)))
+          return blocked(UNAVAILABLE_REASONS.ownerRestricted)
         const combatUsage = state
           ? combatAbilityUsage(state, state.memberId, equipmentSlot, ability.id)
           : undefined
@@ -1538,12 +1581,30 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
           : player.abilityUsage?.[
               adventureAbilityKey(equipmentSlot, card.id, ability.id)
             ]
+        if ((usage?.uses ?? 0) >= ability.usesPerTurn)
+          return blocked(UNAVAILABLE_REASONS.alreadyUsed)
         if (
-          (usage?.cooldown ?? 0) > 0 ||
-          (usage?.uses ?? 0) >= ability.usesPerTurn ||
-          (state && this.continuousAbilityActive(state, equipmentSlot, ability))
+          state &&
+          this.continuousAbilityActive(state, equipmentSlot, ability)
         )
-          return []
+          return blocked(UNAVAILABLE_REASONS.alreadyActive)
+        if ((usage?.cooldown ?? 0) > 0)
+          // O mesmo número de `cooldownRemaining`.
+          return blocked(
+            cooldownReason(usage!.cooldown - Number(Boolean(usage!.uses)))
+          )
+        const allies =
+          state && ability.target === 'ally'
+            ? this.combatAllyTargets(state, ability.effects)
+            : []
+        if (ability.target === 'ally' && allies.length === 0)
+          return blocked(
+            ability.effects.some(({ activation }) =>
+              activation.some(({ kind }) => kind === 'reviveAlly')
+            )
+              ? UNAVAILABLE_REASONS.noKnockedOutAlly
+              : UNAVAILABLE_REASONS.noAlly
+          )
         const { cost } = abilityWithModifiers(
           ability,
           player,
@@ -1558,36 +1619,114 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
           this.rngState,
           enemies.length
         )
-        if (!payment) return []
-        return [
-          {
-            ...payment,
-            amplify:
-              ability.amplify && releasesCharges(ability, combatUsage?.charges)
-                ? describeAmplify(
-                    player,
-                    card.id,
-                    cost,
-                    ability.amplify,
-                    cards,
-                    this.rngState,
-                    enemies.length
-                  )
-                : null,
-            ...(equipmentSlot === 'mount'
-              ? { mountAbility: true as const }
-              : { equipmentSlot }),
-            abilityId: ability.id,
-            targetIds:
-              ability.target === 'opponent' || ability.target === 'allOpponents'
-                ? enemies
-                : ability.target === 'ally'
-                  ? allies
-                  : [],
-          },
-        ]
+        if (!payment)
+          return blocked(
+            costBlockReason(
+              player,
+              card.id,
+              cost,
+              cards,
+              this.rngState,
+              enemies.length
+            )
+          )
+        const option = {
+          ...payment,
+          amplify:
+            ability.amplify && releasesCharges(ability, combatUsage?.charges)
+              ? describeAmplify(
+                  player,
+                  card.id,
+                  cost,
+                  ability.amplify,
+                  cards,
+                  this.rngState,
+                  enemies.length
+                )
+              : null,
+          ...slotRef,
+          abilityId: ability.id,
+          targetIds:
+            ability.target === 'opponent' || ability.target === 'allOpponents'
+              ? enemies
+              : ability.target === 'ally'
+                ? allies
+                : [],
+        }
+        return { ref, picksEnemy, option }
       })
-    })
+    }).flatMap((entry) => (entry ? [entry] : []))
+  }
+
+  private abilitySourceReason(
+    player: TPlayerState,
+    slot: TAbilitySlot,
+    card: TEquipmentCard | TMountCard
+  ): string | null {
+    if (slot === 'mount' || card.type === 'mount')
+      return mountAbilitiesWork(player.statuses)
+        ? null
+        : UNAVAILABLE_REASONS.nullified
+    return (
+      this.equipmentReason(player, slot, card) ??
+      (abilitySourceWorks(card, slot, player)
+        ? null
+        : UNAVAILABLE_REASONS.nullified)
+    )
+  }
+
+  private equipmentReason(
+    player: TPlayerState,
+    slot: TEquipmentSlot,
+    card: TEquipmentCard
+  ): string | null {
+    if (player.brokenEquipment?.includes(slot))
+      return UNAVAILABLE_REASONS.broken
+    return card.peakRequirement !== null && !equipmentWorks(card, player.peak)
+      ? peakReason(card.peakRequirement)
+      : null
+  }
+
+  /** REQ-310: o que o humano do turno possui e não pode usar agora. */
+  private combatUnavailableOptions(
+    state: TCombatState,
+    member: PartyMember,
+    cards: ReadonlyMap<string, TCard>
+  ) {
+    const { player } = member
+    if (
+      member.kind !== 'human' ||
+      state.turn.actorId !== state.memberId ||
+      combatIsTerminal(state, player.health)
+    )
+      return []
+    const defeated = state.enemies
+      .filter(({ health }) => health === 0)
+      .map(({ id }) => id)
+    // Um só formato de entrada, com `targetId` nulo ou o do derrotado.
+    const entry = <TRef extends object>(
+      ref: TRef,
+      targetId: string | null,
+      reasonText: string
+    ) => ({ ...ref, targetId, reasonText })
+    const perDefeated = <TRef extends object>(ref: TRef) =>
+      defeated.map((id) => entry(ref, id, UNAVAILABLE_REASONS.enemyDefeated))
+    const attack = { type: 'attack' as const }
+    return [
+      ...(state.turn.attacksRemaining === 0
+        ? [entry(attack, null, UNAVAILABLE_REASONS.noAttacks)]
+        : perDefeated(attack)),
+      ...[
+        ...this.evaluateAbilities(player, cards, state),
+        ...this.evaluateEffects(state, player, cards),
+      ].flatMap((evaluated) =>
+        'reasonText' in evaluated
+          ? [entry(evaluated.ref, null, evaluated.reasonText)]
+          : evaluated.picksEnemy
+            ? perDefeated(evaluated.ref)
+            : []
+      ),
+    ]
   }
 
   private continuousAbilityActive(
@@ -1612,9 +1751,23 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     cards: ReadonlyMap<string, TCard>,
     respectRestrictions = true
   ) {
+    return this.evaluateEffects(
+      state,
+      player,
+      cards,
+      respectRestrictions
+    ).flatMap((entry) => ('option' in entry ? [entry.option] : []))
+  }
+
+  /** D-233: o mesmo que `evaluateAbilities`, para os efeitos ativáveis. */
+  private evaluateEffects(
+    state: TCombatState,
+    player: TPlayerState,
+    cards: ReadonlyMap<string, TCard>,
+    respectRestrictions = true
+  ) {
     if (
       state.turn.actorId !== state.memberId ||
-      state.turn.phase !== 'prepare' ||
       combatIsTerminal(state, player.health)
     )
       return []
@@ -1631,65 +1784,112 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       ),
       ...EQUIPMENT_SLOTS.flatMap((equipmentSlot) => {
         const card = this.equippedCard(player, equipmentSlot, cards)
-        return card &&
-          !player.brokenEquipment?.includes(equipmentSlot) &&
-          (card.peakRequirement === null || player.peak >= card.peakRequirement)
-          ? [{ card, equipmentSlot }]
-          : []
+        return card ? [{ card, equipmentSlot }] : []
       }),
       // A montaria em uso, sem requisito de Pico (REQ-157).
       ...(mount ? [{ card: mount, equipmentSlot: 'mount' as const }] : []),
     ]
-    return sources.flatMap(({ card, equipmentSlot }) =>
-      card.effects.flatMap((effect, effectIndex) => {
-        if (effect.trigger !== null || !effect.cost.length) return []
-        const nullified = player.statuses.some(({ activation }) =>
-          activation.some(
-            (entry) =>
-              entry.kind === 'nullifyEffects' &&
-              ((equipmentSlot &&
-                equipmentSlot !== 'mount' &&
-                entry.target === 'equipment' &&
-                (!entry.slots.length || entry.slots.includes(equipmentSlot))) ||
-                (card.type === 'item' &&
-                  entry.target === 'item' &&
-                  (!entry.itemCategories.length ||
-                    entry.itemCategories.includes(card.itemCategory))))
+    return sources
+      .flatMap(({ card, equipmentSlot }) =>
+        card.effects.map((effect, effectIndex) => {
+          if (effect.trigger !== null || !effect.cost.length) return null
+          const targetsEnemy = effect.activation.some(
+            ({ kind }) =>
+              kind === 'effectDamage' ||
+              kind === 'enemyModifierFlat' ||
+              kind === 'defeatEnemy' ||
+              kind === 'removeEnemyElement' ||
+              kind === 'skipEnemyTurn' ||
+              kind === 'swapCombatOrder' ||
+              kind === 'elementVulnerability'
           )
-        )
-        if (nullified) return []
-        const payment = describeAbilityPayment(
-          player,
-          card.id,
-          effect.cost,
-          cards,
-          this.rngState,
-          state.enemies.filter(({ health }) => health > 0).length,
-          false,
-          respectRestrictions
-        )
-        if (!payment) return []
-        const targetsEnemy = effect.activation.some(
-          ({ kind }) =>
-            kind === 'effectDamage' ||
-            kind === 'enemyModifierFlat' ||
-            kind === 'defeatEnemy' ||
-            kind === 'removeEnemyElement' ||
-            kind === 'skipEnemyTurn' ||
-            kind === 'swapCombatOrder' ||
-            kind === 'elementVulnerability'
-        )
-        const revives = effect.activation.some(
-          ({ kind }) => kind === 'reviveAlly'
-        )
-        const swaps = effect.activation.some(
-          ({ kind }) => kind === 'swapCombatOrder'
-        )
-        const allies =
-          revives || swaps ? this.combatAllyTargets(state, [effect]) : []
-        if (revives && allies.length === 0) return []
-        return [
-          {
+          const revives = effect.activation.some(
+            ({ kind }) => kind === 'reviveAlly'
+          )
+          const swaps = effect.activation.some(
+            ({ kind }) => kind === 'swapCombatOrder'
+          )
+          const ref = {
+            type: 'effect' as const,
+            effectId: JSON.stringify([
+              state.turn.id,
+              equipmentSlot,
+              card.id,
+              effectIndex,
+            ]),
+            text: effect.text,
+            origin:
+              equipmentSlot === null
+                ? { type: 'inventory' as const, cardId: card.id, effectIndex }
+                : equipmentSlot === 'mount'
+                  ? { type: 'mount' as const, cardId: card.id, effectIndex }
+                  : {
+                      type: 'equipment' as const,
+                      equipmentSlot,
+                      cardId: card.id,
+                      effectIndex,
+                    },
+          }
+          const picksEnemy = targetsEnemy && !revives
+          const blocked = (reasonText: string) => ({
+            ref,
+            picksEnemy,
+            reasonText,
+          })
+          if (state.turn.phase !== 'prepare')
+            return blocked(UNAVAILABLE_REASONS.preparationOver)
+          const sourceReason =
+            card.type === 'equipment' &&
+            equipmentSlot !== null &&
+            equipmentSlot !== 'mount'
+              ? this.equipmentReason(player, equipmentSlot, card)
+              : null
+          if (sourceReason) return blocked(sourceReason)
+          const nullified = player.statuses.some(({ activation }) =>
+            activation.some(
+              (entry) =>
+                entry.kind === 'nullifyEffects' &&
+                ((equipmentSlot &&
+                  equipmentSlot !== 'mount' &&
+                  entry.target === 'equipment' &&
+                  (!entry.slots.length ||
+                    entry.slots.includes(equipmentSlot))) ||
+                  (card.type === 'item' &&
+                    entry.target === 'item' &&
+                    (!entry.itemCategories.length ||
+                      entry.itemCategories.includes(card.itemCategory))))
+            )
+          )
+          if (nullified) return blocked(UNAVAILABLE_REASONS.nullified)
+          const allies =
+            revives || swaps ? this.combatAllyTargets(state, [effect]) : []
+          if (revives && allies.length === 0)
+            return blocked(UNAVAILABLE_REASONS.noKnockedOutAlly)
+          const enemyCount = state.enemies.filter(
+            ({ health }) => health > 0
+          ).length
+          const payment = describeAbilityPayment(
+            player,
+            card.id,
+            effect.cost,
+            cards,
+            this.rngState,
+            enemyCount,
+            false,
+            respectRestrictions
+          )
+          if (!payment)
+            return blocked(
+              costBlockReason(
+                player,
+                card.id,
+                effect.cost,
+                cards,
+                this.rngState,
+                enemyCount
+              )
+            )
+          const option = {
             ...payment,
             effect,
             text: effect.text,
@@ -1703,27 +1903,13 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
                     ...allies,
                   ]
                 : [],
-            effectId: JSON.stringify([
-              state.turn.id,
-              equipmentSlot,
-              card.id,
-              effectIndex,
-            ]),
-            origin:
-              equipmentSlot === null
-                ? { type: 'inventory' as const, cardId: card.id, effectIndex }
-                : equipmentSlot === 'mount'
-                  ? { type: 'mount' as const, cardId: card.id, effectIndex }
-                  : {
-                      type: 'equipment' as const,
-                      equipmentSlot,
-                      cardId: card.id,
-                      effectIndex,
-                    },
-          },
-        ]
-      })
-    )
+            effectId: ref.effectId,
+            origin: ref.origin,
+          }
+          return { ref, picksEnemy, option }
+        })
+      )
+      .flatMap((entry) => (entry ? [entry] : []))
   }
 
   eventActionBlock(

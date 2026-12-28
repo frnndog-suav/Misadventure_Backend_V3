@@ -428,6 +428,105 @@ describe('Combate solo (HTTP e save)', () => {
     }
   )
 
+  it('REQ-310/REQ-311 (cenários 6 e 7): GET e POST trazem unavailableOptions com o motivo', async () => {
+    const id = await setup()
+    const started = await act(id, { type: 'startEvent' }).expect(200)
+    await act(id, {
+      type: 'revealEvent',
+      encounterId: started.body.randomEventEncounter.id,
+    }).expect(200)
+    const mount = makeMountCard({
+      id: 'fixture.costly-mount',
+      abilities: [
+        {
+          id: 'costly',
+          name: 'Investida',
+          text: 'Recupere 3 de vida.',
+          form: 'targeted',
+          element: null,
+          cost: [{ kind: 'spendVigor', amount: 3 }],
+          power: null,
+          effects: [],
+          cooldown: 0,
+          timing: 'combat',
+          classRestriction: [],
+          usesPerTurn: 1,
+          target: 'self',
+          duration: null,
+          channel: null,
+        },
+      ],
+    })
+    const row = DrizzlePartyMapper.toDrizzle(
+      DrizzlePartyMapper.toDomain(await stored(id))
+    )
+    Object.assign(row.state.members[0].player, {
+      vigor: 1,
+      inventory: [{ cardId: potion, quantity: 1 }],
+      mount: { cardId: mount.id, inventory: [], tcgFolder: [] },
+    })
+    await db()
+      .update(parties)
+      .set({ state: row.state })
+      .where(eq(parties.id, id))
+    const catalog = ctx.app.get(CardCatalog)
+    const findCard = catalog.findCard.bind(catalog)
+    const original = await findCard(potion)
+    if (original?.type !== 'item') throw new Error('Recurso ausente')
+    const bomb = {
+      ...original,
+      effects: original.effects.map((effect) => ({
+        ...effect,
+        activation: [{ kind: 'effectDamage' as const, amount: 1 }],
+      })),
+    }
+    const lookup = vi
+      .spyOn(catalog, 'findCard')
+      .mockImplementation((cardId) =>
+        cardId === mount.id
+          ? Promise.resolve(mount)
+          : cardId === potion
+            ? Promise.resolve(bomb)
+            : findCard(cardId)
+      )
+    try {
+      const lowVigor = {
+        type: 'ability',
+        abilityId: 'costly',
+        mountAbility: true,
+        targetId: null,
+        reasonText: 'Faltam 2 de Vigor.',
+      }
+      const { combat } = (await get(id).expect(200)).body
+      const [first, second] = combat.enemies
+      expect(combat.abilities).toEqual([])
+      expect(combat.unavailableOptions).toEqual([lowVigor])
+
+      const attacked = await act(id, {
+        type: 'combatAttack',
+        combatId: combat.id,
+        turnId: combat.turn.id,
+        targetId: first.id,
+      }).expect(200)
+
+      const after = attacked.body.combat
+      expect(after.effects[0].targetIds).toEqual([second.id])
+      const defeated = {
+        targetId: first.id,
+        reasonText: 'Este inimigo já foi derrotado.',
+      }
+      const { effectId, text, origin } = after.effects[0]
+      expect(after.unavailableOptions).toEqual([
+        { type: 'attack', ...defeated },
+        expect.objectContaining({ abilityId: 'costly', targetId: null }),
+        { type: 'effect', effectId, text, origin, ...defeated },
+      ])
+      expect((await get(id).expect(200)).body.combat).toEqual(after)
+    } finally {
+      lookup.mockRestore()
+    }
+  })
+
   it('REQ-123/REQ-127/REQ-129: preserva a escolha legada sem PA e persiste o respawn no POST', async () => {
     const id = await setup()
     const started = await act(id, { type: 'startEvent' }).expect(200)

@@ -742,6 +742,40 @@ describe('REQ-188 — alvos, nocaute, ressurreição e limite', () => {
     }
   )
 
+  it('REQ-310/REQ-311: em grupo, reviver fica indisponível até alguém cair', () => {
+    const human = combatMember('human', 'human', 9, {
+      inventory: [{ cardId: revive.id, quantity: 1 }],
+    })
+    const helper = combatMember('ai', 'aiHelper', 8, {
+      modifiers: {
+        ...makePlayerState().modifiers,
+        celerity: 8,
+        defense: 0,
+        evasion: 0,
+      },
+    })
+    const catalog = new Map(cards).set(trial.id, trial).set(revive.id, revive)
+    const members = [human, helper]
+    const setup = encounter(members, human, members, trial, 3, catalog)
+    recruit(setup, 'ai')
+    const { party } = setup
+
+    expect(party.combat?.effects).toEqual([])
+    expect(party.combat?.unavailableOptions).toEqual([
+      expect.objectContaining({
+        type: 'effect',
+        origin: { type: 'inventory', cardId: revive.id, effectIndex: 0 },
+        targetId: null,
+        reasonText: 'Nenhum aliado nocauteado.',
+      }),
+    ])
+
+    expect(combatAction(setup, { type: 'endCombatTurn' }).isRight()).toBe(true)
+
+    expect(party.combat?.effects[0].targetIds).toEqual(['ai'])
+    expect(party.combat?.unavailableOptions).toEqual([])
+  })
+
   it('aplica o limite em Sem fuga e só dá revés a quem foi nocauteado', () => {
     const human = combatMember('human', 'human', 9, { vigor: 3 })
     const helper = combatMember('ai', 'aiHelper', 7, {
