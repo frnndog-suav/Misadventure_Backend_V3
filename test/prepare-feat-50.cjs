@@ -485,7 +485,7 @@ async function main() {
   await prepareGroups(api)
 }
 async function checkContent(api) {
-  assert.equal((await api('/health')).contractVersion, '1.170')
+  assert.equal((await api('/health')).contractVersion, '1.171')
   const weapon = await api('/catalog/cards/' + axe)
   assert(
     weapon.abilities.some((x) => x.id === 't253-scan'),

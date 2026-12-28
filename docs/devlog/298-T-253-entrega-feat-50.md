@@ -76,6 +76,14 @@ Após a confirmação do autor, GET /health em http://localhost:3333 retornou ok
 
 Levar CONTRATO v1.170 e ROADMAP v1.139 completos. Manter PostgreSQL e API com a cópia até o retorno da T-365. Para o segundo ramo do cenário 10, combinar com o autor a troca para content após os testes da cópia. Pendente a revisão do campo de erro do cenário 12. Sem validação do frontend nesta etapa.
 
+## Retorno parcial da T-365 (2026-12-28)
+
+O frontend informou 11 de 12 cenários aprovados com MSW desligado. No 10, três ajudantes com avatar nulo na galeria de teste. Falta criar grupo novo com a galeria real (REQ-309). Os grupos 1, 7, 8 e 11 avançaram.
+
+No 12, todas as recusas ao salvar e quatro na importação (info vazia ou desconhecida, duração e dica longa). Publicação não exercitada porque o rascunho inválido não pode ser salvo. O BE aceita separar `effects.0.activation.0.info.N` e `effects.0.activation.0.target` com “Formato inválido.” na tabela do FE, conforme o preparador e o E2E de create-card (REQ-315). Sem mudança de código. Aguardar o retorno da galeria e o contrato corrigido. FEAT-50 permanece implementado (BE).
+
+Após a troca para content pelo autor, GET /health em localhost:3333 retornou ok e 1.170. GET /catalog/avatars trouxe os 12 IDs da tabela com origin gallery. A URL da imagem do alquimista em localhost:8080 recusou conexão. O cenário 10 verifica os IDs no grupo novo e no catálogo. A exibição das imagens depende do serviço de assets.
+
 ## Commit sugerido
 
 `feat/deliver feat-50 with scenario preparer (t-253)`

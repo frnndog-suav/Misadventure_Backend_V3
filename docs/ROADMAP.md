@@ -1,6 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
 
-> **Versão:** 1.139 · **Data:** 2026-12-28
+> **Versão:** 1.140 · **Data:** 2026-12-28
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -102,7 +102,7 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | FEAT-47 | Chefes e inimigos com fases por vida e ataque anunciado (B.30 c, aprovada; [CONTRATO v1.148](CONTRATO.md#feat-47--chefes-com-fases-e-ataque-anunciado--validado)) | 19.6, 18.1, 3.2 | validado | validado |
 | FEAT-48 | Modo de jogo antes do início, tela da campanha (novo jogo ou continuar) e tempo da partida por dimensão, temporário (pedido do autor de 2026-12-26, B.32; [CONTRATO v1.161](CONTRATO.md#feat-48--modo-de-jogo-continuar-campanha-e-tempo-da-partida--validado)) | 1.4, 28.1 | validado | validado |
 | FEAT-49 | Ordenação global e páginas menores na campanha ([CONTRATO v1.165](CONTRATO.md#feat-49--ordenação-e-paginação-da-campanha--validado)) | 1.4 | validado | validado |
-| FEAT-50 | Combate por turnos visíveis, informações ocultas do inimigo, dicas dos objetivos, avatar dos ajudantes e limite de 40 ciclos (pedido do autor de 2026-12-28, B.33; [CONTRATO v1.170](CONTRATO.md#feat-50--combate-por-turnos-visíveis-informações-ocultas-e-dicas--implementado-be)) | 13.3, 18.1, 19.1 | pronto | pronto |
+| FEAT-50 | Combate por turnos visíveis, informações ocultas do inimigo, dicas dos objetivos, avatar dos ajudantes e limite de 40 ciclos (pedido do autor de 2026-12-28, B.33; [CONTRATO v1.171](CONTRATO.md#feat-50--combate-por-turnos-visíveis-informações-ocultas-e-dicas--validado)) | 13.3, 18.1, 19.1 | validado | validado |
 
 #### Pausa obrigatória para teste do autor
 
@@ -388,3 +388,4 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.137 | 2026-12-28 | FEAT-50 planejada no BE (SPEC-BACKEND v1.135, T-246 a T-253); BE `em andamento`. CONTRATO v1.169 traz esclarecimentos, sem mudança de formato. A T-252 e a T-253 do BE esperam a T-364 do FE. |
 | 1.138 | 2026-12-28 | Junta as duas versões 1.137, escritas em paralelo. FEAT-50: FE `pronto` com MSW (T-364, SPEC-FRONTEND v2.179) e BE `em andamento` (SPEC-BACKEND v1.135, T-246 a T-253; CONTRATO v1.169). O backend local já pode ser atualizado, e a T-252 e a T-253 do BE não esperam mais o FE. Depois do BE, falta validar na API real (T-365). |
 | 1.139 | 2026-12-28 | FEAT-50 com BE `pronto` (T-253, CONTRATO v1.170). A T-365 do frontend valida os 12 cenários na API real. |
+| 1.140 | 2026-12-28 | FEAT-50 `validado` nos dois lados (T-365, CONTRATO v1.171). O frontend validou os 12 cenários na API real. |

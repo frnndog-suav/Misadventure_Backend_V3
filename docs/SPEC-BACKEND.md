@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.139 · **Data:** 2026-12-28
+> **Versão da spec:** 1.140 · **Data:** 2026-12-28
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -1469,10 +1469,10 @@ Contrato necessário: já `acordado` (CONTRATO v1.169, com os esclarecimentos de
 - [x] **T-247 — Opções indisponíveis (REQ-310, REQ-311, D-233).** TDD: um caso por motivo, a ordem entre motivos, singular e plural; cenários 6 e 7; turno de inimigo e de ajudante; montaria; combate em grupo. **Verificação:** unitários, e2e de combate e regressão de `abilities`, `effects`, intenções e IA.
 - [x] **T-248 — Dicas dos itens de conclusão (REQ-312).** Tipo, schema, integridade, mensagem, `objectives` e exportação. TDD: cenário 9, ausente, só espaços, 200 e 201 caracteres, importação. **Verificação:** unitários e e2e do Editor, do catálogo e de `objectives`.
 - [x] **T-249 — Transições com alvos e vida (REQ-313, REQ-314, D-234).** TDD: cenários 4 e 8; custo em vida de jogador e de inimigo; cura, `loseLife`, `defeatEnemy`, ressurreição e redução do Pico; gatilho do inimigo ao receber dano; área em grupo, anúncio executado, Canalizada carregando, efeito com gatilho automático e opcional; recibo antigo. **Verificação:** unitários e e2e de combate; mesma semente com o mesmo resultado de antes.
-- [ ] **T-250 — Conteúdo de `revealEnemyInfo` (REQ-315).** Tipo, schema, regras por lugar (efeito, encantamento, habilidade, Amplificar), mensagens e a linha em `docs/EFEITOS-CATALOGO.md`. TDD: cenário 12, uma recusa por linha da tabela, e os lugares aceitos. **Verificação:** unitários e e2e do Editor e da importação.
-- [ ] **T-251 — Revelar no combate (REQ-316, D-235).** TDD: cenários 1, 2, 3 e 5; acerto, erro e área; gatilho; inimigo derrotado; grupo; save com combate em andamento; fora de combate. **Verificação:** unitários, testes do mapper e e2e de combate.
-- [ ] **T-252 — Cartas e dicas (contrato, "Conteúdo pedido ao backend").** Depois da T-364 do frontend. `content-author` cria em rascunho uma carta por informação e uma que revele mais de uma, variando entre item, efeito de equipamento e habilidade, e escreve as dicas dos itens de conclusão da coleção em uso, sem citar zona, evento ou inimigo. Atualizar `docs/PROMPT-GERACAO-DE-CARTAS.md` com a ativação e a dica. **Verificação:** `npm run validate:content` e revisão do autor.
-- [ ] **T-253 — Entrega da FEAT-50.** Depois da T-364 do frontend. Preparador `test/prepare-feat-50.cjs` com `J`, `E1` e `E2` dos cenários, `curl` dos doze, `client.http`, `contract-version.ts`; `/contrato` marca `implementado (BE)`. `validado` com o retorno do frontend.
+- [x] **T-250 — Conteúdo de `revealEnemyInfo` (REQ-315).** Tipo, schema, regras por lugar (efeito, encantamento, habilidade, Amplificar), mensagens e a linha em `docs/EFEITOS-CATALOGO.md`. TDD: cenário 12, uma recusa por linha da tabela, e os lugares aceitos. **Verificação:** unitários e e2e do Editor e da importação.
+- [x] **T-251 — Revelar no combate (REQ-316, D-235).** TDD: cenários 1, 2, 3 e 5; acerto, erro e área; gatilho; inimigo derrotado; grupo; save com combate em andamento; fora de combate. **Verificação:** unitários, testes do mapper e e2e de combate.
+- [x] **T-252 — Cartas e dicas (contrato, "Conteúdo pedido ao backend").** Depois da T-364 do frontend. `content-author` cria em rascunho uma carta por informação e uma que revele mais de uma, variando entre item, efeito de equipamento e habilidade, e escreve as dicas dos itens de conclusão da coleção em uso, sem citar zona, evento ou inimigo. Atualizar `docs/PROMPT-GERACAO-DE-CARTAS.md` com a ativação e a dica. **Verificação:** `npm run validate:content` e revisão do autor.
+- [x] **T-253 — Entrega da FEAT-50.** Depois da T-364 do frontend. Preparador `test/prepare-feat-50.cjs` com `J`, `E1` e `E2` dos cenários, `curl` dos doze, `client.http`, `contract-version.ts`; `/contrato` marca `implementado (BE)`. `validado` com o retorno do frontend.
 
 ## 8. Histórico
 
@@ -1721,3 +1721,4 @@ Contrato necessário: já `acordado` (CONTRATO v1.169, com os esclarecimentos de
 | 1.137 | 2026-12-28 | T-247 concluída: `unavailableOptions` com o motivo pronto (REQ-310, REQ-311), da mesma avaliação de `abilities` e `effects`; D-233 (d) fixa a frase dos custos sem texto próprio. |
 | 1.138 | 2026-12-28 | T-248 concluída: `hint` nos itens de conclusão da Carta de Dimensão e em `objectives` (REQ-312). D-237 fixa o tratamento dos espaços e o motivo do limite. |
 | 1.139 | 2026-12-28 | T-249 concluída: `targetIds`, `text` e `cardId` nas transições e `combatHealthChanged` (REQ-313, REQ-314); `combatDamageResolved.targetHealth` passa a ser a vida logo após o golpe. D-238 fixa o fim do combate e a autoria. |
+| 1.140 | 2026-12-28 | FEAT-50 validada na T-365. Registro de conclusão das T-250 a T-253 (devlogs 295 a 299), sem mudança de requisitos. |
