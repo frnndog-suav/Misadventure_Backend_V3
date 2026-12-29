@@ -109,8 +109,16 @@ export class TakePartyActionUseCase {
     if (parsed.isLeft()) return left(new ActionInvalidError(parsed.value))
     if (party.status !== 'inSession')
       return left(new PartySessionNotActiveError())
-    if (party.pendingCombatDecision)
+    // Em grupo, o turno do humano também é uma decisão pendente (REQ-327).
+    const decision = party.pendingCombatDecision
+    if (decision && decision.type !== 'turn')
       return left(new ActionNotAllowedError('combatDecisionPending'))
+    if (
+      decision &&
+      (decision.combatId !== parsed.value.combatId ||
+        decision.turnId !== parsed.value.turnId)
+    )
+      return left(new ActionNotAllowedError('combatDecisionExpired'))
     const { cards } = await this.findEventCatalog(party)
     const result = party.previewAttackBoost(
       parsed.value,

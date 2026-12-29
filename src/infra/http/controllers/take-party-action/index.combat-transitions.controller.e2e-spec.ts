@@ -122,11 +122,8 @@ describe('FEAT-50 — transições com alvos e vida (e2e, T-249)', () => {
       .send(body)
       .expect(200)
 
-  /**
-   * Combate aberto, na vez do jogador: 10 de vida, de 20. O ajudante, quando
-   * há (só grupo com ajudante grava recibo), está caído e fica de fora.
-   */
-  async function combat(aiHelperCount = 0) {
+  /** Carta de combate revelada na vez do jogador: 10 de vida, de 20. */
+  async function reveal(aiHelperCount: number, helperStanding = false) {
     const { id } = await postParty(ctx.app, { ...WARRIOR_BODY, aiHelperCount })
     const [row] = await db().select().from(parties).where(eq(parties.id, id))
     const { state } = DrizzlePartyMapper.toDrizzle(
@@ -149,7 +146,9 @@ describe('FEAT-50 — transições com alvos e vida (e2e, T-249)', () => {
               peak: 0,
               ...(member.kind === 'human'
                 ? { health: 10 }
-                : { health: 0, down: true }),
+                : helperStanding
+                  ? {}
+                  : { health: 0, down: true }),
               equipment: { ...member.player.equipment, weapon: axe },
               modifiers: { ...member.player.modifiers, celerity: 500 },
             },
@@ -166,9 +165,19 @@ describe('FEAT-50 — transições com alvos e vida (e2e, T-249)', () => {
       type: 'revealEvent',
       encounterId: started.body.randomEventEncounter.id,
     })
+    return { id, body }
+  }
+
+  /**
+   * Combate aberto. O ajudante, quando há (só grupo com ajudante grava
+   * recibo), está caído e fica de fora.
+   */
+  async function combat(aiHelperCount = 0) {
+    const { id, body } = await reveal(aiHelperCount)
     const turn = { combatId: body.combat.id, turnId: body.combat.turn.id }
     return {
       id,
+      body,
       memberId: body.members.find(
         ({ kind }: { kind: string }) => kind === 'human'
       ).id as string,
@@ -197,6 +206,56 @@ describe('FEAT-50 — transições com alvos e vida (e2e, T-249)', () => {
       .get('/parties/' + id)
       .expect(200)
     expect(saved.body.combat.enemies[0].revealedInfo).toEqual(['vigor'])
+  })
+
+  const previewBoost = (id: string, body: object) =>
+    request(server())
+      .post(`/parties/${id}/combat/attack-boost-preview`)
+      .send(body)
+
+  it('REQ-327: em grupo, a prévia do Reforço faz a conta do solo sem mudar o save', async () => {
+    const preview = async (aiHelperCount: number) => {
+      const { id, body, turn } = await combat(aiHelperCount)
+      expect(body.pendingCombatDecision?.type).toBe(
+        aiHelperCount ? 'turn' : undefined
+      )
+      const [{ copyId }] = body.combat.boostableCards
+      const stored = () => db().select().from(parties).where(eq(parties.id, id))
+      const before = await stored()
+      const sent = await previewBoost(id, {
+        ...turn,
+        boostCopyIds: [copyId],
+      }).expect(200)
+      expect(await stored()).toEqual(before)
+      return sent.body
+    }
+
+    const group = await preview(1)
+
+    expect(group.bonusPercent).toBe(20)
+    expect(group).toEqual(await preview(0))
+  })
+
+  it('REQ-327: em grupo, combatId ou turnId antigo → combatDecisionExpired', async () => {
+    const { id, body, turn } = await combat(1)
+    const boostCopyIds = [body.combat.boostableCards[0].copyId]
+    for (const stale of [{ combatId: 'old' }, { turnId: 'old' }]) {
+      const sent = await previewBoost(id, { ...turn, ...stale, boostCopyIds })
+      expect(sent.status).toBe(409)
+      expect(sent.body.error.details.reason).toBe('combatDecisionExpired')
+    }
+  })
+
+  it('REQ-327: com outra decisão pendente → combatDecisionPending', async () => {
+    const { id, body } = await reveal(1, true)
+    expect(body.pendingCombatDecision.type).toBe('roster')
+    const sent = await previewBoost(id, {
+      combatId: body.pendingCombatDecision.combatId,
+      turnId: 'any',
+      boostCopyIds: ['any'],
+    })
+    expect(sent.status).toBe(409)
+    expect(sent.body.error.details.reason).toBe('combatDecisionPending')
   })
 
   it('REQ-314 (cenário 8): vida 10 de 20, cura 15 → amount 10 e targetHealth 20', async () => {
