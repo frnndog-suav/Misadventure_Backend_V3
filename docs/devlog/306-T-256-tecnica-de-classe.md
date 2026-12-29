@@ -1,6 +1,6 @@
 # 306 — T-256 — FEAT-53 — Técnica de classe
 
-2026-12-29 · concluída no backend · SPEC-BACKEND v1.143 · CONTRATO v1.178 · ROADMAP v1.149 · Horas a preencher
+2026-12-29 · concluída no backend · SPEC-BACKEND v1.143 · CONTRATO v1.178 · ROADMAP v1.149 · 0,25 h (01:24–01:40)
 
 ## Objetivo
 
