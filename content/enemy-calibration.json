@@ -1,0 +1,2328 @@
+{
+  "appliedAt": "2026-12-29T04:56:50.184Z",
+  "collectionId": "123-123-123",
+  "entries": [
+    {
+      "cardId": "123-123-123.a-capa-uiva",
+      "blockIndex": 0,
+      "name": "Lobo sem Sombra",
+      "category": "common",
+      "before": {
+        "health": 24,
+        "accuracy": 1,
+        "evasion": 0,
+        "defense": 3
+      },
+      "after": {
+        "health": 19,
+        "accuracy": 17,
+        "evasion": 4,
+        "defense": 2
+      }
+    },
+    {
+      "cardId": "123-123-123.a-casa-sobre-patas",
+      "blockIndex": 0,
+      "name": "Bruxa do Mangue",
+      "category": "elite",
+      "before": {
+        "health": 58,
+        "accuracy": 1,
+        "evasion": 3,
+        "defense": 3
+      },
+      "after": {
+        "health": 58,
+        "accuracy": 22,
+        "evasion": 15,
+        "defense": 3
+      }
+    },
+    {
+      "cardId": "123-123-123.a-casca-do-campeao",
+      "blockIndex": 0,
+      "name": "Queijo de Guarda",
+      "category": "common",
+      "before": {
+        "health": 33,
+        "accuracy": 3,
+        "evasion": 4,
+        "defense": 6
+      },
+      "after": {
+        "health": 26,
+        "accuracy": 27,
+        "evasion": 16,
+        "defense": 3
+      }
+    },
+    {
+      "cardId": "123-123-123.a-conta-da-casa",
+      "blockIndex": 0,
+      "name": "Caneco de Espuma",
+      "category": "common",
+      "before": {
+        "health": 29,
+        "accuracy": 2,
+        "evasion": 1,
+        "defense": 2
+      },
+      "after": {
+        "health": 23,
+        "accuracy": 22,
+        "evasion": 7,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.a-margem-que-respira",
+      "blockIndex": 0,
+      "name": "Vitória-Régia Abissal",
+      "category": "elite",
+      "before": {
+        "health": 52,
+        "accuracy": 1,
+        "evasion": 0,
+        "defense": 6
+      },
+      "after": {
+        "health": 52,
+        "accuracy": 22,
+        "evasion": 6,
+        "defense": 6
+      }
+    },
+    {
+      "cardId": "123-123-123.a-montanha-troca-de-pele",
+      "blockIndex": 0,
+      "name": "Matriarca da Caldeira",
+      "category": "elite",
+      "before": {
+        "health": 46,
+        "accuracy": 1,
+        "evasion": 3,
+        "defense": 3
+      },
+      "after": {
+        "health": 46,
+        "accuracy": 22,
+        "evasion": 15,
+        "defense": 3
+      }
+    },
+    {
+      "cardId": "123-123-123.a-ronda-dos-invisiveis",
+      "blockIndex": 0,
+      "name": "Fecho Fugitivo",
+      "category": "common",
+      "before": {
+        "health": 37,
+        "accuracy": 4,
+        "evasion": 2,
+        "defense": 4
+      },
+      "after": {
+        "health": 30,
+        "accuracy": 32,
+        "evasion": 10,
+        "defense": 2
+      }
+    },
+    {
+      "cardId": "123-123-123.ameias-de-papelao",
+      "blockIndex": 0,
+      "name": "Caixa Tática",
+      "category": "common",
+      "before": {
+        "health": 38,
+        "accuracy": 2,
+        "evasion": 3,
+        "defense": 5
+      },
+      "after": {
+        "health": 30,
+        "accuracy": 22,
+        "evasion": 13,
+        "defense": 3
+      }
+    },
+    {
+      "cardId": "123-123-123.areia-emprestada",
+      "blockIndex": 0,
+      "name": "Escorpião da Ampulheta",
+      "category": "common",
+      "before": {
+        "health": 40,
+        "accuracy": 2,
+        "evasion": 3,
+        "defense": 7
+      },
+      "after": {
+        "health": 32,
+        "accuracy": 22,
+        "evasion": 13,
+        "defense": 3
+      }
+    },
+    {
+      "cardId": "123-123-123.aves-de-cerco",
+      "blockIndex": 0,
+      "name": "Galo de Catapulta",
+      "category": "common",
+      "before": {
+        "health": 15,
+        "accuracy": 0,
+        "evasion": 0,
+        "defense": 2
+      },
+      "after": {
+        "health": 12,
+        "accuracy": 12,
+        "evasion": 4,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.aves-de-cerco",
+      "blockIndex": 1,
+      "name": "Galo de Catapulta",
+      "category": "common",
+      "before": {
+        "health": 15,
+        "accuracy": 0,
+        "evasion": 0,
+        "defense": 2
+      },
+      "after": {
+        "health": 12,
+        "accuracy": 12,
+        "evasion": 4,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.bafo-da-galeria",
+      "blockIndex": 0,
+      "name": "Morcego de Geada",
+      "category": "common",
+      "before": {
+        "health": 18,
+        "accuracy": 3,
+        "evasion": 4,
+        "defense": 2
+      },
+      "after": {
+        "health": 14,
+        "accuracy": 27,
+        "evasion": 16,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.bafo-da-galeria",
+      "blockIndex": 1,
+      "name": "Morcego de Geada",
+      "category": "common",
+      "before": {
+        "health": 18,
+        "accuracy": 3,
+        "evasion": 4,
+        "defense": 2
+      },
+      "after": {
+        "health": 14,
+        "accuracy": 27,
+        "evasion": 16,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.balde-ao-fundo",
+      "blockIndex": 0,
+      "name": "Oráculo Afogado",
+      "category": "common",
+      "before": {
+        "health": 15,
+        "accuracy": 0,
+        "evasion": 2,
+        "defense": 2
+      },
+      "after": {
+        "health": 12,
+        "accuracy": 12,
+        "evasion": 10,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.balde-ao-fundo",
+      "blockIndex": 1,
+      "name": "Oráculo Afogado",
+      "category": "common",
+      "before": {
+        "health": 15,
+        "accuracy": 0,
+        "evasion": 2,
+        "defense": 2
+      },
+      "after": {
+        "health": 12,
+        "accuracy": 12,
+        "evasion": 10,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.bandeira-no-pico",
+      "blockIndex": 0,
+      "name": "Porta-Estandarte do Vendaval",
+      "category": "common",
+      "before": {
+        "health": 27,
+        "accuracy": 4,
+        "evasion": 2,
+        "defense": 6
+      },
+      "after": {
+        "health": 22,
+        "accuracy": 32,
+        "evasion": 10,
+        "defense": 3
+      }
+    },
+    {
+      "cardId": "123-123-123.bandeira-no-pico",
+      "blockIndex": 1,
+      "name": "Grifo de Rajada",
+      "category": "common",
+      "before": {
+        "health": 15,
+        "accuracy": 0,
+        "evasion": 0,
+        "defense": 2
+      },
+      "after": {
+        "health": 12,
+        "accuracy": 12,
+        "evasion": 4,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.banho-de-enxofre",
+      "blockIndex": 0,
+      "name": "Gêiser Malcriado",
+      "category": "common",
+      "before": {
+        "health": 17,
+        "accuracy": 2,
+        "evasion": 1,
+        "defense": 2
+      },
+      "after": {
+        "health": 14,
+        "accuracy": 22,
+        "evasion": 7,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.banho-de-enxofre",
+      "blockIndex": 1,
+      "name": "Gêiser Malcriado",
+      "category": "common",
+      "before": {
+        "health": 17,
+        "accuracy": 2,
+        "evasion": 1,
+        "defense": 2
+      },
+      "after": {
+        "health": 14,
+        "accuracy": 22,
+        "evasion": 7,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.banquete-frio",
+      "blockIndex": 0,
+      "name": "Cozinheiro do Além",
+      "category": "common",
+      "before": {
+        "health": 30,
+        "accuracy": 4,
+        "evasion": 4,
+        "defense": 3
+      },
+      "after": {
+        "health": 24,
+        "accuracy": 32,
+        "evasion": 16,
+        "defense": 2
+      }
+    },
+    {
+      "cardId": "123-123-123.banquete-frio",
+      "blockIndex": 1,
+      "name": "Colchão Faminto",
+      "category": "common",
+      "before": {
+        "health": 15,
+        "accuracy": 0,
+        "evasion": 2,
+        "defense": 2
+      },
+      "after": {
+        "health": 12,
+        "accuracy": 12,
+        "evasion": 10,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.boia-a-vista",
+      "blockIndex": 0,
+      "name": "Flamingo Blindado",
+      "category": "common",
+      "before": {
+        "health": 39,
+        "accuracy": 1,
+        "evasion": 3,
+        "defense": 6
+      },
+      "after": {
+        "health": 31,
+        "accuracy": 17,
+        "evasion": 13,
+        "defense": 3
+      }
+    },
+    {
+      "cardId": "123-123-123.botas-na-lama",
+      "blockIndex": 0,
+      "name": "Lodo Sapateiro",
+      "category": "common",
+      "before": {
+        "health": 34,
+        "accuracy": 4,
+        "evasion": 4,
+        "defense": 7
+      },
+      "after": {
+        "health": 27,
+        "accuracy": 32,
+        "evasion": 16,
+        "defense": 3
+      }
+    },
+    {
+      "cardId": "123-123-123.caca-ao-milho",
+      "blockIndex": 0,
+      "name": "Corvo de Lata",
+      "category": "common",
+      "before": {
+        "health": 33,
+        "accuracy": 0,
+        "evasion": 0,
+        "defense": 6
+      },
+      "after": {
+        "health": 26,
+        "accuracy": 12,
+        "evasion": 4,
+        "defense": 3
+      }
+    },
+    {
+      "cardId": "123-123-123.caca-ao-milho",
+      "blockIndex": 1,
+      "name": "Galinha de Estopim",
+      "category": "common",
+      "before": {
+        "health": 18,
+        "accuracy": 3,
+        "evasion": 1,
+        "defense": 2
+      },
+      "after": {
+        "health": 14,
+        "accuracy": 27,
+        "evasion": 7,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.cantis-vazios",
+      "blockIndex": 0,
+      "name": "Batedor da Miragem",
+      "category": "common",
+      "before": {
+        "health": 23,
+        "accuracy": 4,
+        "evasion": 2,
+        "defense": 2
+      },
+      "after": {
+        "health": 18,
+        "accuracy": 32,
+        "evasion": 10,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.capulhos-abertos",
+      "blockIndex": 0,
+      "name": "Algodão Carnívoro",
+      "category": "common",
+      "before": {
+        "health": 18,
+        "accuracy": 3,
+        "evasion": 1,
+        "defense": 2
+      },
+      "after": {
+        "health": 14,
+        "accuracy": 27,
+        "evasion": 7,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.capulhos-abertos",
+      "blockIndex": 1,
+      "name": "Algodão Carnívoro",
+      "category": "common",
+      "before": {
+        "health": 18,
+        "accuracy": 3,
+        "evasion": 1,
+        "defense": 2
+      },
+      "after": {
+        "health": 14,
+        "accuracy": 27,
+        "evasion": 7,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.casco-de-porcelana",
+      "blockIndex": 0,
+      "name": "Cágado Esmaltado",
+      "category": "common",
+      "before": {
+        "health": 31,
+        "accuracy": 4,
+        "evasion": 2,
+        "defense": 4
+      },
+      "after": {
+        "health": 25,
+        "accuracy": 32,
+        "evasion": 10,
+        "defense": 2
+      }
+    },
+    {
+      "cardId": "123-123-123.cerco-pelo-avesso",
+      "blockIndex": 0,
+      "name": "Castelão de Mithril",
+      "category": "boss",
+      "before": {
+        "health": 120,
+        "accuracy": 4,
+        "evasion": 2,
+        "defense": 8
+      },
+      "after": {
+        "health": 120,
+        "accuracy": 55,
+        "evasion": 14,
+        "defense": 8
+      }
+    },
+    {
+      "cardId": "123-123-123.conselho-das-raizes",
+      "blockIndex": 0,
+      "name": "Ancião de Freixo",
+      "category": "elite",
+      "before": {
+        "health": 52,
+        "accuracy": 0,
+        "evasion": 2,
+        "defense": 6
+      },
+      "after": {
+        "health": 52,
+        "accuracy": 17,
+        "evasion": 12,
+        "defense": 6
+      }
+    },
+    {
+      "cardId": "123-123-123.controle-de-qualidade",
+      "blockIndex": 0,
+      "name": "Inspetor de Bolhas",
+      "category": "common",
+      "before": {
+        "health": 33,
+        "accuracy": 1,
+        "evasion": 3,
+        "defense": 6
+      },
+      "after": {
+        "health": 26,
+        "accuracy": 17,
+        "evasion": 13,
+        "defense": 3
+      }
+    },
+    {
+      "cardId": "123-123-123.coro-do-brejo",
+      "blockIndex": 0,
+      "name": "Sapo Sacristão",
+      "category": "common",
+      "before": {
+        "health": 38,
+        "accuracy": 0,
+        "evasion": 2,
+        "defense": 5
+      },
+      "after": {
+        "health": 30,
+        "accuracy": 12,
+        "evasion": 10,
+        "defense": 3
+      }
+    },
+    {
+      "cardId": "123-123-123.coroa-no-escuro",
+      "blockIndex": 0,
+      "name": "Rei das Catacumbas",
+      "category": "boss",
+      "before": {
+        "health": 124,
+        "accuracy": 2,
+        "evasion": 1,
+        "defense": 7
+      },
+      "after": {
+        "health": 124,
+        "accuracy": 45,
+        "evasion": 11,
+        "defense": 7
+      }
+    },
+    {
+      "cardId": "123-123-123.debaixo-da-falesia",
+      "blockIndex": 0,
+      "name": "Ostra de Pressão",
+      "category": "common",
+      "before": {
+        "health": 16,
+        "accuracy": 1,
+        "evasion": 3,
+        "defense": 2
+      },
+      "after": {
+        "health": 13,
+        "accuracy": 17,
+        "evasion": 13,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.debaixo-da-falesia",
+      "blockIndex": 1,
+      "name": "Ostra de Pressão",
+      "category": "common",
+      "before": {
+        "health": 16,
+        "accuracy": 1,
+        "evasion": 3,
+        "defense": 2
+      },
+      "after": {
+        "health": 13,
+        "accuracy": 17,
+        "evasion": 13,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.dentes-na-trilha",
+      "blockIndex": 0,
+      "name": "Armadilha Andante",
+      "category": "common",
+      "before": {
+        "health": 16,
+        "accuracy": 1,
+        "evasion": 0,
+        "defense": 2
+      },
+      "after": {
+        "health": 13,
+        "accuracy": 17,
+        "evasion": 4,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.dentes-na-trilha",
+      "blockIndex": 1,
+      "name": "Armadilha Andante",
+      "category": "common",
+      "before": {
+        "health": 16,
+        "accuracy": 1,
+        "evasion": 0,
+        "defense": 2
+      },
+      "after": {
+        "health": 13,
+        "accuracy": 17,
+        "evasion": 4,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.dizimo-da-horta",
+      "blockIndex": 0,
+      "name": "Abóbora de Aluguel",
+      "category": "elite",
+      "before": {
+        "health": 68,
+        "accuracy": 2,
+        "evasion": 3,
+        "defense": 8
+      },
+      "after": {
+        "health": 68,
+        "accuracy": 27,
+        "evasion": 15,
+        "defense": 8
+      }
+    },
+    {
+      "cardId": "123-123-123.duna-de-navalhas",
+      "blockIndex": 0,
+      "name": "Raia de Areia",
+      "category": "common",
+      "before": {
+        "health": 16,
+        "accuracy": 1,
+        "evasion": 0,
+        "defense": 2
+      },
+      "after": {
+        "health": 13,
+        "accuracy": 17,
+        "evasion": 4,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.duna-de-navalhas",
+      "blockIndex": 1,
+      "name": "Raia de Areia",
+      "category": "common",
+      "before": {
+        "health": 16,
+        "accuracy": 1,
+        "evasion": 0,
+        "defense": 2
+      },
+      "after": {
+        "health": 13,
+        "accuracy": 17,
+        "evasion": 4,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.estouro-da-manada",
+      "blockIndex": 0,
+      "name": "Bisão de Basalto",
+      "category": "elite",
+      "before": {
+        "health": 56,
+        "accuracy": 2,
+        "evasion": 3,
+        "defense": 8
+      },
+      "after": {
+        "health": 56,
+        "accuracy": 27,
+        "evasion": 15,
+        "defense": 8
+      }
+    },
+    {
+      "cardId": "123-123-123.farofa-em-perigo",
+      "blockIndex": 0,
+      "name": "Formiga de Piquenique",
+      "category": "common",
+      "before": {
+        "health": 18,
+        "accuracy": 3,
+        "evasion": 1,
+        "defense": 2
+      },
+      "after": {
+        "health": 14,
+        "accuracy": 27,
+        "evasion": 7,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.farofa-em-perigo",
+      "blockIndex": 1,
+      "name": "Formiga de Piquenique",
+      "category": "common",
+      "before": {
+        "health": 18,
+        "accuracy": 3,
+        "evasion": 1,
+        "defense": 2
+      },
+      "after": {
+        "health": 14,
+        "accuracy": 27,
+        "evasion": 7,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.farol-a-deriva",
+      "blockIndex": 0,
+      "name": "Medusa de Tempestade",
+      "category": "elite",
+      "before": {
+        "health": 46,
+        "accuracy": 0,
+        "evasion": 0,
+        "defense": 3
+      },
+      "after": {
+        "health": 46,
+        "accuracy": 17,
+        "evasion": 6,
+        "defense": 3
+      }
+    },
+    {
+      "cardId": "123-123-123.ferro-nervoso",
+      "blockIndex": 0,
+      "name": "Cabrito Magnético",
+      "category": "common",
+      "before": {
+        "health": 30,
+        "accuracy": 3,
+        "evasion": 1,
+        "defense": 3
+      },
+      "after": {
+        "health": 24,
+        "accuracy": 27,
+        "evasion": 7,
+        "defense": 2
+      }
+    },
+    {
+      "cardId": "123-123-123.flor-do-oasis",
+      "blockIndex": 0,
+      "name": "Cacto de Seda",
+      "category": "common",
+      "before": {
+        "health": 37,
+        "accuracy": 3,
+        "evasion": 4,
+        "defense": 4
+      },
+      "after": {
+        "health": 30,
+        "accuracy": 27,
+        "evasion": 16,
+        "defense": 2
+      }
+    },
+    {
+      "cardId": "123-123-123.flor-do-oasis",
+      "blockIndex": 1,
+      "name": "Batedor da Miragem",
+      "category": "common",
+      "before": {
+        "health": 19,
+        "accuracy": 4,
+        "evasion": 2,
+        "defense": 2
+      },
+      "after": {
+        "health": 15,
+        "accuracy": 32,
+        "evasion": 10,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.fome-de-carvao",
+      "blockIndex": 0,
+      "name": "Salamandra de Fornalha",
+      "category": "common",
+      "before": {
+        "health": 30,
+        "accuracy": 0,
+        "evasion": 2,
+        "defense": 3
+      },
+      "after": {
+        "health": 24,
+        "accuracy": 12,
+        "evasion": 10,
+        "defense": 2
+      }
+    },
+    {
+      "cardId": "123-123-123.fome-de-carvao",
+      "blockIndex": 1,
+      "name": "Arauto Desossado",
+      "category": "common",
+      "before": {
+        "health": 16,
+        "accuracy": 1,
+        "evasion": 0,
+        "defense": 2
+      },
+      "after": {
+        "health": 13,
+        "accuracy": 17,
+        "evasion": 4,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.garimpo-a-dente",
+      "blockIndex": 0,
+      "name": "Lontra de Pirita",
+      "category": "common",
+      "before": {
+        "health": 27,
+        "accuracy": 3,
+        "evasion": 4,
+        "defense": 6
+      },
+      "after": {
+        "health": 22,
+        "accuracy": 27,
+        "evasion": 16,
+        "defense": 3
+      }
+    },
+    {
+      "cardId": "123-123-123.geodo-com-pulso",
+      "blockIndex": 0,
+      "name": "Aranha de Ametista",
+      "category": "common",
+      "before": {
+        "health": 40,
+        "accuracy": 1,
+        "evasion": 0,
+        "defense": 7
+      },
+      "after": {
+        "health": 32,
+        "accuracy": 17,
+        "evasion": 4,
+        "defense": 3
+      }
+    },
+    {
+      "cardId": "123-123-123.interdicao-da-viela",
+      "blockIndex": 0,
+      "name": "Paladino do Cone",
+      "category": "common",
+      "before": {
+        "health": 23,
+        "accuracy": 0,
+        "evasion": 0,
+        "defense": 2
+      },
+      "after": {
+        "health": 18,
+        "accuracy": 12,
+        "evasion": 4,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.julgamento-as-cegas",
+      "blockIndex": 0,
+      "name": "Inquisidor Velado",
+      "category": "common",
+      "before": {
+        "health": 36,
+        "accuracy": 3,
+        "evasion": 1,
+        "defense": 3
+      },
+      "after": {
+        "health": 29,
+        "accuracy": 27,
+        "evasion": 7,
+        "defense": 2
+      }
+    },
+    {
+      "cardId": "123-123-123.la-em-pe",
+      "blockIndex": 0,
+      "name": "Carneiro de Faísca",
+      "category": "common",
+      "before": {
+        "health": 37,
+        "accuracy": 1,
+        "evasion": 3,
+        "defense": 4
+      },
+      "after": {
+        "health": 30,
+        "accuracy": 17,
+        "evasion": 13,
+        "defense": 2
+      }
+    },
+    {
+      "cardId": "123-123-123.lampiao-sem-dono",
+      "blockIndex": 0,
+      "name": "Fogo-Fátuo Guloso",
+      "category": "common",
+      "before": {
+        "health": 19,
+        "accuracy": 4,
+        "evasion": 4,
+        "defense": 2
+      },
+      "after": {
+        "health": 15,
+        "accuracy": 32,
+        "evasion": 16,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.lampiao-sem-dono",
+      "blockIndex": 1,
+      "name": "Fogo-Fátuo Guloso",
+      "category": "common",
+      "before": {
+        "health": 19,
+        "accuracy": 4,
+        "evasion": 4,
+        "defense": 2
+      },
+      "after": {
+        "health": 15,
+        "accuracy": 32,
+        "evasion": 16,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.lance-de-dentro",
+      "blockIndex": 0,
+      "name": "Baú de Pregão",
+      "category": "common",
+      "before": {
+        "health": 24,
+        "accuracy": 2,
+        "evasion": 3,
+        "defense": 3
+      },
+      "after": {
+        "health": 19,
+        "accuracy": 22,
+        "evasion": 13,
+        "defense": 2
+      }
+    },
+    {
+      "cardId": "123-123-123.lascas-vivas",
+      "blockIndex": 0,
+      "name": "Lagarto de Obsidiana",
+      "category": "common",
+      "before": {
+        "health": 32,
+        "accuracy": 0,
+        "evasion": 2,
+        "defense": 5
+      },
+      "after": {
+        "health": 26,
+        "accuracy": 12,
+        "evasion": 10,
+        "defense": 3
+      }
+    },
+    {
+      "cardId": "123-123-123.luar-no-fundo",
+      "blockIndex": 0,
+      "name": "Enguia de Éter",
+      "category": "common",
+      "before": {
+        "health": 32,
+        "accuracy": 1,
+        "evasion": 0,
+        "defense": 5
+      },
+      "after": {
+        "health": 26,
+        "accuracy": 17,
+        "evasion": 4,
+        "defense": 3
+      }
+    },
+    {
+      "cardId": "123-123-123.luar-no-fundo",
+      "blockIndex": 1,
+      "name": "Junco Tecelão",
+      "category": "common",
+      "before": {
+        "health": 17,
+        "accuracy": 2,
+        "evasion": 3,
+        "defense": 2
+      },
+      "after": {
+        "health": 14,
+        "accuracy": 22,
+        "evasion": 13,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.luzes-no-musgo",
+      "blockIndex": 0,
+      "name": "Mariposa de Lume",
+      "category": "common",
+      "before": {
+        "health": 29,
+        "accuracy": 4,
+        "evasion": 2,
+        "defense": 2
+      },
+      "after": {
+        "health": 23,
+        "accuracy": 32,
+        "evasion": 10,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.mare-de-pincas",
+      "blockIndex": 0,
+      "name": "Camarão Pugilista",
+      "category": "common",
+      "before": {
+        "health": 25,
+        "accuracy": 2,
+        "evasion": 1,
+        "defense": 4
+      },
+      "after": {
+        "health": 20,
+        "accuracy": 22,
+        "evasion": 7,
+        "defense": 2
+      }
+    },
+    {
+      "cardId": "123-123-123.o-coracao-da-fabrica",
+      "blockIndex": 0,
+      "name": "Golem de Três Turnos",
+      "category": "boss",
+      "before": {
+        "health": 112,
+        "accuracy": 3,
+        "evasion": 1,
+        "defense": 10
+      },
+      "after": {
+        "health": 112,
+        "accuracy": 50,
+        "evasion": 11,
+        "defense": 10
+      }
+    },
+    {
+      "cardId": "123-123-123.o-dorso-da-serra",
+      "blockIndex": 0,
+      "name": "Dragão de Granito",
+      "category": "boss",
+      "before": {
+        "health": 156,
+        "accuracy": 4,
+        "evasion": 2,
+        "defense": 9
+      },
+      "after": {
+        "health": 156,
+        "accuracy": 55,
+        "evasion": 14,
+        "defense": 9
+      }
+    },
+    {
+      "cardId": "123-123-123.o-marco-se-move",
+      "blockIndex": 0,
+      "name": "Monólito Peregrino",
+      "category": "common",
+      "before": {
+        "health": 31,
+        "accuracy": 1,
+        "evasion": 3,
+        "defense": 4
+      },
+      "after": {
+        "health": 25,
+        "accuracy": 17,
+        "evasion": 13,
+        "defense": 2
+      }
+    },
+    {
+      "cardId": "123-123-123.o-ninho-assobia",
+      "blockIndex": 0,
+      "name": "Grifo de Rajada",
+      "category": "common",
+      "before": {
+        "health": 31,
+        "accuracy": 0,
+        "evasion": 0,
+        "defense": 4
+      },
+      "after": {
+        "health": 25,
+        "accuracy": 12,
+        "evasion": 4,
+        "defense": 2
+      }
+    },
+    {
+      "cardId": "123-123-123.o-outro-lado-do-lago",
+      "blockIndex": 0,
+      "name": "Reflexo Impaciente",
+      "category": "common",
+      "before": {
+        "health": 35,
+        "accuracy": 0,
+        "evasion": 0,
+        "defense": 2
+      },
+      "after": {
+        "health": 28,
+        "accuracy": 12,
+        "evasion": 4,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.o-prado-escuta",
+      "blockIndex": 0,
+      "name": "Girassol de Vigília",
+      "category": "common",
+      "before": {
+        "health": 27,
+        "accuracy": 0,
+        "evasion": 0,
+        "defense": 6
+      },
+      "after": {
+        "health": 22,
+        "accuracy": 12,
+        "evasion": 4,
+        "defense": 3
+      }
+    },
+    {
+      "cardId": "123-123-123.o-prado-escuta",
+      "blockIndex": 1,
+      "name": "Monólito Peregrino",
+      "category": "common",
+      "before": {
+        "health": 16,
+        "accuracy": 1,
+        "evasion": 3,
+        "defense": 2
+      },
+      "after": {
+        "health": 13,
+        "accuracy": 17,
+        "evasion": 13,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.o-rio-da-meia-volta",
+      "blockIndex": 0,
+      "name": "Cavalo de Torrente",
+      "category": "elite",
+      "before": {
+        "health": 72,
+        "accuracy": 4,
+        "evasion": 4,
+        "defense": 4
+      },
+      "after": {
+        "health": 72,
+        "accuracy": 37,
+        "evasion": 18,
+        "defense": 4
+      }
+    },
+    {
+      "cardId": "123-123-123.o-sudario-fumega",
+      "blockIndex": 0,
+      "name": "Peregrino de Cinza",
+      "category": "common",
+      "before": {
+        "health": 33,
+        "accuracy": 2,
+        "evasion": 1,
+        "defense": 6
+      },
+      "after": {
+        "health": 26,
+        "accuracy": 22,
+        "evasion": 7,
+        "defense": 3
+      }
+    },
+    {
+      "cardId": "123-123-123.o-sulco-reverso",
+      "blockIndex": 0,
+      "name": "Toupeira de Arado",
+      "category": "common",
+      "before": {
+        "health": 39,
+        "accuracy": 0,
+        "evasion": 0,
+        "defense": 6
+      },
+      "after": {
+        "health": 31,
+        "accuracy": 12,
+        "evasion": 4,
+        "defense": 3
+      }
+    },
+    {
+      "cardId": "123-123-123.o-teixo-oco",
+      "blockIndex": 0,
+      "name": "Lince da Casca",
+      "category": "common",
+      "before": {
+        "health": 35,
+        "accuracy": 4,
+        "evasion": 2,
+        "defense": 2
+      },
+      "after": {
+        "health": 28,
+        "accuracy": 32,
+        "evasion": 10,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.o-trilho-termina-aqui",
+      "blockIndex": 0,
+      "name": "Vagonete Cego",
+      "category": "common",
+      "before": {
+        "health": 36,
+        "accuracy": 0,
+        "evasion": 2,
+        "defense": 3
+      },
+      "after": {
+        "health": 29,
+        "accuracy": 12,
+        "evasion": 10,
+        "defense": 2
+      }
+    },
+    {
+      "cardId": "123-123-123.o-vitral-desce",
+      "blockIndex": 0,
+      "name": "Serafim dos Cacos",
+      "category": "elite",
+      "before": {
+        "health": 50,
+        "accuracy": 2,
+        "evasion": 1,
+        "defense": 5
+      },
+      "after": {
+        "health": 50,
+        "accuracy": 27,
+        "evasion": 9,
+        "defense": 5
+      }
+    },
+    {
+      "cardId": "123-123-123.oasis-de-vidro",
+      "blockIndex": 0,
+      "name": "Esfinge Solar",
+      "category": "elite",
+      "before": {
+        "health": 62,
+        "accuracy": 3,
+        "evasion": 4,
+        "defense": 5
+      },
+      "after": {
+        "health": 62,
+        "accuracy": 32,
+        "evasion": 18,
+        "defense": 5
+      }
+    },
+    {
+      "cardId": "123-123-123.ovo-com-pavio",
+      "blockIndex": 0,
+      "name": "Galinha de Estopim",
+      "category": "common",
+      "before": {
+        "health": 26,
+        "accuracy": 3,
+        "evasion": 1,
+        "defense": 5
+      },
+      "after": {
+        "health": 21,
+        "accuracy": 27,
+        "evasion": 7,
+        "defense": 3
+      }
+    },
+    {
+      "cardId": "123-123-123.palha-em-pe",
+      "blockIndex": 0,
+      "name": "Espantalho de Estopa",
+      "category": "common",
+      "before": {
+        "health": 25,
+        "accuracy": 1,
+        "evasion": 3,
+        "defense": 4
+      },
+      "after": {
+        "health": 20,
+        "accuracy": 17,
+        "evasion": 13,
+        "defense": 2
+      }
+    },
+    {
+      "cardId": "123-123-123.papelada-pendente",
+      "blockIndex": 0,
+      "name": "Tabelião de Tinta",
+      "category": "elite",
+      "before": {
+        "health": 78,
+        "accuracy": 3,
+        "evasion": 4,
+        "defense": 7
+      },
+      "after": {
+        "health": 78,
+        "accuracy": 32,
+        "evasion": 18,
+        "defense": 7
+      }
+    },
+    {
+      "cardId": "123-123-123.parecer-do-aquario",
+      "blockIndex": 0,
+      "name": "Polvo Conselheiro",
+      "category": "common",
+      "before": {
+        "health": 17,
+        "accuracy": 2,
+        "evasion": 3,
+        "defense": 2
+      },
+      "after": {
+        "health": 14,
+        "accuracy": 22,
+        "evasion": 13,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.parecer-do-aquario",
+      "blockIndex": 1,
+      "name": "Polvo Conselheiro",
+      "category": "common",
+      "before": {
+        "health": 17,
+        "accuracy": 2,
+        "evasion": 3,
+        "defense": 2
+      },
+      "after": {
+        "health": 14,
+        "accuracy": 22,
+        "evasion": 13,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.passo-em-falso",
+      "blockIndex": 0,
+      "name": "Bota de Alpinista",
+      "category": "common",
+      "before": {
+        "health": 26,
+        "accuracy": 2,
+        "evasion": 3,
+        "defense": 5
+      },
+      "after": {
+        "health": 21,
+        "accuracy": 22,
+        "evasion": 13,
+        "defense": 3
+      }
+    },
+    {
+      "cardId": "123-123-123.pedagio-de-sal",
+      "blockIndex": 0,
+      "name": "Caranguejo de Bronze",
+      "category": "common",
+      "before": {
+        "health": 40,
+        "accuracy": 3,
+        "evasion": 1,
+        "defense": 7
+      },
+      "after": {
+        "health": 32,
+        "accuracy": 27,
+        "evasion": 7,
+        "defense": 3
+      }
+    },
+    {
+      "cardId": "123-123-123.pedagio-de-sal",
+      "blockIndex": 1,
+      "name": "Corsário de Lona",
+      "category": "common",
+      "before": {
+        "health": 19,
+        "accuracy": 4,
+        "evasion": 4,
+        "defense": 2
+      },
+      "after": {
+        "health": 15,
+        "accuracy": 32,
+        "evasion": 16,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.pedras-em-marcha",
+      "blockIndex": 0,
+      "name": "Seixo de Sentinela",
+      "category": "common",
+      "before": {
+        "health": 15,
+        "accuracy": 0,
+        "evasion": 0,
+        "defense": 2
+      },
+      "after": {
+        "health": 12,
+        "accuracy": 12,
+        "evasion": 4,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.pedras-em-marcha",
+      "blockIndex": 1,
+      "name": "Seixo de Sentinela",
+      "category": "common",
+      "before": {
+        "health": 15,
+        "accuracy": 0,
+        "evasion": 0,
+        "defense": 2
+      },
+      "after": {
+        "health": 12,
+        "accuracy": 12,
+        "evasion": 4,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.pesca-reversa",
+      "blockIndex": 0,
+      "name": "Bagre de Bigode",
+      "category": "common",
+      "before": {
+        "health": 35,
+        "accuracy": 2,
+        "evasion": 1,
+        "defense": 2
+      },
+      "after": {
+        "health": 28,
+        "accuracy": 22,
+        "evasion": 7,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.pesca-reversa",
+      "blockIndex": 1,
+      "name": "Barqueiro Oco",
+      "category": "common",
+      "before": {
+        "health": 15,
+        "accuracy": 0,
+        "evasion": 2,
+        "defense": 2
+      },
+      "after": {
+        "health": 12,
+        "accuracy": 12,
+        "evasion": 10,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.pomar-de-vidro",
+      "blockIndex": 0,
+      "name": "Macieira de Cristal",
+      "category": "common",
+      "before": {
+        "health": 25,
+        "accuracy": 3,
+        "evasion": 4,
+        "defense": 4
+      },
+      "after": {
+        "health": 20,
+        "accuracy": 27,
+        "evasion": 16,
+        "defense": 2
+      }
+    },
+    {
+      "cardId": "123-123-123.pomar-de-vidro",
+      "blockIndex": 1,
+      "name": "Mariposa de Lume",
+      "category": "common",
+      "before": {
+        "health": 19,
+        "accuracy": 4,
+        "evasion": 2,
+        "defense": 2
+      },
+      "after": {
+        "health": 15,
+        "accuracy": 32,
+        "evasion": 10,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.ponte-de-cordas",
+      "blockIndex": 0,
+      "name": "Serpente Encerada",
+      "category": "common",
+      "before": {
+        "health": 23,
+        "accuracy": 2,
+        "evasion": 1,
+        "defense": 2
+      },
+      "after": {
+        "health": 18,
+        "accuracy": 22,
+        "evasion": 7,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.ponte-de-crosta",
+      "blockIndex": 0,
+      "name": "Caracol de Magma",
+      "category": "common",
+      "before": {
+        "health": 28,
+        "accuracy": 4,
+        "evasion": 4,
+        "defense": 7
+      },
+      "after": {
+        "health": 22,
+        "accuracy": 32,
+        "evasion": 16,
+        "defense": 3
+      }
+    },
+    {
+      "cardId": "123-123-123.porta-entreaberta",
+      "blockIndex": 0,
+      "name": "Geladeira Arcana",
+      "category": "common",
+      "before": {
+        "health": 38,
+        "accuracy": 4,
+        "evasion": 4,
+        "defense": 5
+      },
+      "after": {
+        "health": 30,
+        "accuracy": 32,
+        "evasion": 16,
+        "defense": 3
+      }
+    },
+    {
+      "cardId": "123-123-123.pressao-no-vermelho",
+      "blockIndex": 0,
+      "name": "Caldeira de Rebite",
+      "category": "common",
+      "before": {
+        "health": 19,
+        "accuracy": 4,
+        "evasion": 4,
+        "defense": 2
+      },
+      "after": {
+        "health": 15,
+        "accuracy": 32,
+        "evasion": 16,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.pressao-no-vermelho",
+      "blockIndex": 1,
+      "name": "Caldeira de Rebite",
+      "category": "common",
+      "before": {
+        "health": 19,
+        "accuracy": 4,
+        "evasion": 4,
+        "defense": 2
+      },
+      "after": {
+        "health": 15,
+        "accuracy": 32,
+        "evasion": 16,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.procissao-sem-fim",
+      "blockIndex": 0,
+      "name": "Acólito de Cera",
+      "category": "common",
+      "before": {
+        "health": 24,
+        "accuracy": 0,
+        "evasion": 2,
+        "defense": 3
+      },
+      "after": {
+        "health": 19,
+        "accuracy": 12,
+        "evasion": 10,
+        "defense": 2
+      }
+    },
+    {
+      "cardId": "123-123-123.procissao-sem-fim",
+      "blockIndex": 1,
+      "name": "Sacerdote do Poente",
+      "category": "common",
+      "before": {
+        "health": 16,
+        "accuracy": 1,
+        "evasion": 0,
+        "defense": 2
+      },
+      "after": {
+        "health": 13,
+        "accuracy": 17,
+        "evasion": 4,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.quarto-ocupado",
+      "blockIndex": 0,
+      "name": "Colchão Faminto",
+      "category": "common",
+      "before": {
+        "health": 34,
+        "accuracy": 0,
+        "evasion": 2,
+        "defense": 7
+      },
+      "after": {
+        "health": 27,
+        "accuracy": 12,
+        "evasion": 10,
+        "defense": 3
+      }
+    },
+    {
+      "cardId": "123-123-123.ralo-do-santuario",
+      "blockIndex": 0,
+      "name": "Guardião da Ventosa",
+      "category": "common",
+      "before": {
+        "health": 27,
+        "accuracy": 4,
+        "evasion": 2,
+        "defense": 6
+      },
+      "after": {
+        "health": 22,
+        "accuracy": 32,
+        "evasion": 10,
+        "defense": 3
+      }
+    },
+    {
+      "cardId": "123-123-123.recado-do-ossario",
+      "blockIndex": 0,
+      "name": "Arauto Desossado",
+      "category": "common",
+      "before": {
+        "health": 34,
+        "accuracy": 1,
+        "evasion": 0,
+        "defense": 7
+      },
+      "after": {
+        "health": 27,
+        "accuracy": 17,
+        "evasion": 4,
+        "defense": 3
+      }
+    },
+    {
+      "cardId": "123-123-123.remendo-permanente",
+      "blockIndex": 0,
+      "name": "Gosma Adesiva",
+      "category": "common",
+      "before": {
+        "health": 34,
+        "accuracy": 3,
+        "evasion": 1,
+        "defense": 7
+      },
+      "after": {
+        "health": 27,
+        "accuracy": 27,
+        "evasion": 7,
+        "defense": 3
+      }
+    },
+    {
+      "cardId": "123-123-123.remendo-permanente",
+      "blockIndex": 1,
+      "name": "Geladeira Arcana",
+      "category": "common",
+      "before": {
+        "health": 19,
+        "accuracy": 4,
+        "evasion": 4,
+        "defense": 2
+      },
+      "after": {
+        "health": 15,
+        "accuracy": 32,
+        "evasion": 16,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.salva-de-honra",
+      "blockIndex": 0,
+      "name": "Artilheiro de Confete",
+      "category": "common",
+      "before": {
+        "health": 32,
+        "accuracy": 2,
+        "evasion": 3,
+        "defense": 5
+      },
+      "after": {
+        "health": 26,
+        "accuracy": 22,
+        "evasion": 13,
+        "defense": 3
+      }
+    },
+    {
+      "cardId": "123-123-123.salva-de-honra",
+      "blockIndex": 1,
+      "name": "Inquisidor Velado",
+      "category": "common",
+      "before": {
+        "health": 18,
+        "accuracy": 3,
+        "evasion": 1,
+        "defense": 2
+      },
+      "after": {
+        "health": 14,
+        "accuracy": 27,
+        "evasion": 7,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.sangria-verde",
+      "blockIndex": 0,
+      "name": "Cipó de Seiva",
+      "category": "common",
+      "before": {
+        "health": 39,
+        "accuracy": 2,
+        "evasion": 1,
+        "defense": 6
+      },
+      "after": {
+        "health": 31,
+        "accuracy": 22,
+        "evasion": 7,
+        "defense": 3
+      }
+    },
+    {
+      "cardId": "123-123-123.segredo-de-confissao",
+      "blockIndex": 0,
+      "name": "Máscara de Gelo",
+      "category": "common",
+      "before": {
+        "health": 18,
+        "accuracy": 3,
+        "evasion": 4,
+        "defense": 2
+      },
+      "after": {
+        "health": 14,
+        "accuracy": 27,
+        "evasion": 16,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.segredo-de-confissao",
+      "blockIndex": 1,
+      "name": "Máscara de Gelo",
+      "category": "common",
+      "before": {
+        "health": 18,
+        "accuracy": 3,
+        "evasion": 4,
+        "defense": 2
+      },
+      "after": {
+        "health": 14,
+        "accuracy": 27,
+        "evasion": 16,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.serenata-na-contramao",
+      "blockIndex": 0,
+      "name": "Trovador Desafinado",
+      "category": "common",
+      "before": {
+        "health": 38,
+        "accuracy": 1,
+        "evasion": 0,
+        "defense": 5
+      },
+      "after": {
+        "health": 30,
+        "accuracy": 17,
+        "evasion": 4,
+        "defense": 3
+      }
+    },
+    {
+      "cardId": "123-123-123.serenata-na-contramao",
+      "blockIndex": 1,
+      "name": "Baú de Pregão",
+      "category": "common",
+      "before": {
+        "health": 17,
+        "accuracy": 2,
+        "evasion": 3,
+        "defense": 2
+      },
+      "after": {
+        "health": 14,
+        "accuracy": 22,
+        "evasion": 13,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.sombra-a-venda",
+      "blockIndex": 0,
+      "name": "Mercador de Eclipse",
+      "category": "common",
+      "before": {
+        "health": 36,
+        "accuracy": 1,
+        "evasion": 0,
+        "defense": 3
+      },
+      "after": {
+        "health": 29,
+        "accuracy": 17,
+        "evasion": 4,
+        "defense": 2
+      }
+    },
+    {
+      "cardId": "123-123-123.sopro-da-fenda",
+      "blockIndex": 0,
+      "name": "Fole Infernal",
+      "category": "common",
+      "before": {
+        "health": 29,
+        "accuracy": 1,
+        "evasion": 3,
+        "defense": 2
+      },
+      "after": {
+        "health": 23,
+        "accuracy": 17,
+        "evasion": 13,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.sopro-da-fenda",
+      "blockIndex": 1,
+      "name": "Peregrino de Cinza",
+      "category": "common",
+      "before": {
+        "health": 17,
+        "accuracy": 2,
+        "evasion": 1,
+        "defense": 2
+      },
+      "after": {
+        "health": 14,
+        "accuracy": 22,
+        "evasion": 7,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.tranca-apertada",
+      "blockIndex": 0,
+      "name": "Junco Tecelão",
+      "category": "common",
+      "before": {
+        "health": 36,
+        "accuracy": 2,
+        "evasion": 3,
+        "defense": 3
+      },
+      "after": {
+        "health": 29,
+        "accuracy": 22,
+        "evasion": 13,
+        "defense": 2
+      }
+    },
+    {
+      "cardId": "123-123-123.travessia-de-ida",
+      "blockIndex": 0,
+      "name": "Barqueiro Oco",
+      "category": "common",
+      "before": {
+        "health": 28,
+        "accuracy": 0,
+        "evasion": 2,
+        "defense": 7
+      },
+      "after": {
+        "health": 22,
+        "accuracy": 12,
+        "evasion": 10,
+        "defense": 3
+      }
+    },
+    {
+      "cardId": "123-123-123.tributo-de-sangue",
+      "blockIndex": 0,
+      "name": "Sanguessuga Real",
+      "category": "common",
+      "before": {
+        "health": 35,
+        "accuracy": 1,
+        "evasion": 3,
+        "defense": 2
+      },
+      "after": {
+        "health": 28,
+        "accuracy": 17,
+        "evasion": 13,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.tributo-de-sangue",
+      "blockIndex": 1,
+      "name": "Cipó de Seiva",
+      "category": "common",
+      "before": {
+        "health": 17,
+        "accuracy": 2,
+        "evasion": 1,
+        "defense": 2
+      },
+      "after": {
+        "health": 14,
+        "accuracy": 22,
+        "evasion": 7,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.troca-da-guarda",
+      "blockIndex": 0,
+      "name": "Alabardeiro de Latão",
+      "category": "common",
+      "before": {
+        "health": 24,
+        "accuracy": 3,
+        "evasion": 1,
+        "defense": 3
+      },
+      "after": {
+        "health": 19,
+        "accuracy": 27,
+        "evasion": 7,
+        "defense": 2
+      }
+    },
+    {
+      "cardId": "123-123-123.troco-miudo",
+      "blockIndex": 0,
+      "name": "Duende da Sarjeta",
+      "category": "common",
+      "before": {
+        "health": 19,
+        "accuracy": 4,
+        "evasion": 2,
+        "defense": 2
+      },
+      "after": {
+        "health": 15,
+        "accuracy": 32,
+        "evasion": 10,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.troco-miudo",
+      "blockIndex": 1,
+      "name": "Duende da Sarjeta",
+      "category": "common",
+      "before": {
+        "health": 19,
+        "accuracy": 4,
+        "evasion": 2,
+        "defense": 2
+      },
+      "after": {
+        "health": 15,
+        "accuracy": 32,
+        "evasion": 10,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.turno-extra",
+      "blockIndex": 0,
+      "name": "Braço de Montagem",
+      "category": "common",
+      "before": {
+        "health": 37,
+        "accuracy": 2,
+        "evasion": 1,
+        "defense": 4
+      },
+      "after": {
+        "health": 30,
+        "accuracy": 22,
+        "evasion": 7,
+        "defense": 2
+      }
+    },
+    {
+      "cardId": "123-123-123.ultima-chamada",
+      "blockIndex": 0,
+      "name": "Sino da Pensão",
+      "category": "elite",
+      "before": {
+        "health": 48,
+        "accuracy": 4,
+        "evasion": 4,
+        "defense": 4
+      },
+      "after": {
+        "health": 48,
+        "accuracy": 37,
+        "evasion": 18,
+        "defense": 4
+      }
+    },
+    {
+      "cardId": "123-123-123.velas-ao-chao",
+      "blockIndex": 0,
+      "name": "Corsário de Lona",
+      "category": "common",
+      "before": {
+        "health": 26,
+        "accuracy": 4,
+        "evasion": 4,
+        "defense": 5
+      },
+      "after": {
+        "health": 21,
+        "accuracy": 32,
+        "evasion": 16,
+        "defense": 3
+      }
+    },
+    {
+      "cardId": "123-123-123.vento-de-cauda",
+      "blockIndex": 0,
+      "name": "Lebre de Pipa",
+      "category": "common",
+      "before": {
+        "health": 26,
+        "accuracy": 3,
+        "evasion": 1,
+        "defense": 5
+      },
+      "after": {
+        "health": 21,
+        "accuracy": 27,
+        "evasion": 7,
+        "defense": 3
+      }
+    },
+    {
+      "cardId": "123-123-123.vesperas-de-ouro",
+      "blockIndex": 0,
+      "name": "Sacerdote do Poente",
+      "category": "common",
+      "before": {
+        "health": 28,
+        "accuracy": 1,
+        "evasion": 0,
+        "defense": 7
+      },
+      "after": {
+        "health": 22,
+        "accuracy": 17,
+        "evasion": 4,
+        "defense": 3
+      }
+    },
+    {
+      "cardId": "123-123-123.veu-da-cascata",
+      "blockIndex": 0,
+      "name": "Noiva de Espuma",
+      "category": "common",
+      "before": {
+        "health": 15,
+        "accuracy": 0,
+        "evasion": 2,
+        "defense": 2
+      },
+      "after": {
+        "health": 12,
+        "accuracy": 12,
+        "evasion": 10,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.veu-da-cascata",
+      "blockIndex": 1,
+      "name": "Noiva de Espuma",
+      "category": "common",
+      "before": {
+        "health": 15,
+        "accuracy": 0,
+        "evasion": 2,
+        "defense": 2
+      },
+      "after": {
+        "health": 12,
+        "accuracy": 12,
+        "evasion": 10,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.voto-quebrado",
+      "blockIndex": 0,
+      "name": "Cavaleiro do Bracelete",
+      "category": "common",
+      "before": {
+        "health": 23,
+        "accuracy": 3,
+        "evasion": 4,
+        "defense": 2
+      },
+      "after": {
+        "health": 18,
+        "accuracy": 27,
+        "evasion": 16,
+        "defense": 1
+      }
+    },
+    {
+      "cardId": "123-123-123.o-reino-em-obras",
+      "blockIndex": 0,
+      "name": "O Empreiteiro Perpétuo",
+      "category": "boss",
+      "before": {
+        "health": 180,
+        "accuracy": 4,
+        "evasion": 0,
+        "defense": 12
+      },
+      "after": {
+        "health": 180,
+        "accuracy": 55,
+        "evasion": 8,
+        "defense": 12
+      }
+    }
+  ]
+}

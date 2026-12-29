@@ -46,8 +46,8 @@ beforeEach(async () => {
 })
 afterEach(async () => rm(root, { recursive: true, force: true }))
 
-async function catalog() {
-  const result = await loadContent(root)
+async function catalog(path = root) {
+  const result = await loadContent(path)
   if (!result.ok) throw new Error(formatContentReport(result.problems))
   return result.content
 }
@@ -140,13 +140,16 @@ it('REQ-326 mantém o combate salvo e usa os novos valores no próximo', async (
   })
 })
 it('REQ-324 todas as classes ferem comuns sem equipamento no Pico 10', async () => {
-  await calibrateEnemies(root, date)
-  const { cards, classes } = await catalog()
+  const { cards, classes } = await catalog('content')
   const defenses = cards.flatMap(({ card }) =>
     card.collectionId === '123-123-123' && card.type === 'combatEvent'
       ? card.enemies
           .filter((e) => e.enemyCategory === 'common')
-          .map((e) => e.modifiers.defense)
+          .map((e) => {
+            expect(e.modifiers.accuracy).toBeGreaterThanOrEqual(12)
+            expect(e.modifiers.defense).toBeLessThanOrEqual(3)
+            return e.modifiers.defense
+          })
       : []
   )
   expect(defenses.length).toBeGreaterThan(0)

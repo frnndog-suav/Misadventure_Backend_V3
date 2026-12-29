@@ -55,8 +55,8 @@
             "modifiers": {
               "attack": 20,
               "defense": 12,
-              "accuracy": 4,
-              "evasion": 0,
+              "accuracy": 55,
+              "evasion": 8,
               "celerity": 5,
               "piercing": 3,
               "reflection": 2

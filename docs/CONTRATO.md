@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.179 · **Data:** 2026-12-29
+> **Versão do contrato:** 1.180 · **Data:** 2026-12-29
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -6270,9 +6270,9 @@ interface GameConfigValues {
 5. Em combate, sem Vigor, com menos de 2 cartas, com a trava não cumprida ou sem básica no deck → `available: false` com o motivo, e a ação é recusada com `techniqueUnavailable`.
 6. No começo da vez seguinte do jogador, volta a ficar disponível.
 
-### FEAT-54 — Calibragem dos inimigos (só conteúdo) — `acordado`
+### FEAT-54 — Calibragem dos inimigos (só conteúdo) — `implementado (BE)`
 
-README 18.1, 28.1 e B.34 (AH6). **Sem mudança de formato, tela ou MSW.** O backend ajusta os valores onde o conteúdo está gravado, em todas as coleções publicadas, inclusive nas missões com combate e no chefe final.
+README 18.1, 28.1 e B.34 (AH6). **Sem mudança de formato, tela ou MSW.** A primeira dimensão usa apenas O Reino em Obras (`123-123-123`). A calibragem abrange os 128 inimigos das cartas de combate e o chefe final. A coleção da dimensão seguinte e as de teste permanecem intactas.
 
 **Problema medido em O Reino em Obras** (128 inimigos): a Precisão impressa vai de 0 a 4, contra uma Esquiva de 16 a 28 dos jogadores com Pico 10, então o inimigo mediano acerta cerca de 9% dos ataques. E em 36% dos pares classe × combate comum, o ataque sem equipamento não passa da Defesa de algum inimigo.
 
@@ -6285,7 +6285,7 @@ README 18.1, 28.1 e B.34 (AH6). **Sem mudança de formato, tela ou MSW.** O back
 | Defesa | 60% da atual, de 1 a 3 | sem mudança | sem mudança |
 | Vida | 80% da atual | sem mudança | sem mudança |
 
-- **De onde vêm:** a coluna Comum foi simulada com as 12 classes, Pico 10, sem equipamento, habilidades nem fuga, já com o Reforço: 55% de vitórias e 6 turnos medianos (hoje, 59% e 17 turnos). Elite e chefe são estimativas para a faixa de Pico de cada um (README 28.1) e **não foram simulados**: confira-os no backend antes de gravar.
+- **De onde vêm:** a simulação inicial da coluna Comum com as 12 classes, Pico 10, sem equipamento, habilidades nem fuga, já com o Reforço, deu 55% de vitórias e 6 turnos medianos (antes, 59% e 17 turnos). O backend simulou também elites e chefes nas respectivas faixas de Pico (README 28.1) e manteve os valores propostos.
 - **Só na primeira dimensão da campanha.** Se a dimensão for usada em outra posição, a faixa de Pico muda.
 - **Sem aplicar duas vezes:** a migração precisa de um registro de que já rodou, porque as fórmulas partem do valor atual. Guarde uma cópia do conteúdo antes.
 - **Saves:** combates em andamento mantêm os valores com que começaram.
@@ -6673,3 +6673,4 @@ interface ActivatableEffect {
 | 1.177 | 2026-12-29 | FE | FEAT-51 `validado` (T-384, SPEC-FRONTEND v2.199). O frontend confirmou os quatro cenários na API real (health 1.176), sem MSW. Sem mudança de formato. |
 | 1.178 | 2026-12-29 | BE | FEAT-53 `implementado (BE)` (T-256). Os seis cenários cobertos por e2e. Formato inalterado; esclarecidas a ordem das recusas, `notString` e `paymentRestricted`. Falta o frontend validar na API real (health 1.178). |
 | 1.179 | 2026-12-29 | FE | FEAT-53 `validado` (T-384, SPEC-FRONTEND v2.200). O frontend confirmou os seis cenários na API real (health 1.178), sem MSW. Sem mudança de formato. |
+| 1.180 | 2026-12-29 | BE | FEAT-54 `implementado (BE)` (T-258). Simulação de elites e chefes concluída antes da gravação (D-241). Três cenários aprovados no backend. Pendente validação integrada. |
