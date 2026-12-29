@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import { expect, it } from 'vitest'
+import { ARCANE_SMITH_SPECIALIZATION_ID } from '@/domain/campaign/enterprise/blacksmith'
 import { loadContent } from './load-content'
 
 type TSpec = {
@@ -66,4 +67,14 @@ it('REQ-275: exemplos do contrato (warrior/barbarian, rogue/assassin)', async ()
 it('REQ-275: o conteúdo real continua válido', async () => {
   const result = await loadContent('content')
   expect(result.ok).toBe(true)
+})
+
+it('REQ-151 (D-242): o id do Ferreiro Arcano da regra é o do conteúdo de fábrica', async () => {
+  const artificer = (await realClasses()).find(
+    ({ playerClass }) => playerClass === 'artificer'
+  )
+  const smith = artificer?.specializations.find(
+    ({ name }) => name === 'Ferreiro Arcano'
+  )
+  expect(smith?.id).toBe(ARCANE_SMITH_SPECIALIZATION_ID)
 })

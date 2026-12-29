@@ -180,8 +180,8 @@ export const artificerActive = (player: Pick<TPlayerState, 'playerClasses'>) =>
     ({ playerClass, deckLockMet }) => playerClass === 'artificer' && deckLockMet
   )
 
-/** Id da especialização Ferreiro Arcano do Artífice (D-139). */
-export const ARCANE_SMITH_SPECIALIZATION_ID = 'arcaneSmith'
+/** Id da especialização Ferreiro Arcano do Artífice (D-242). */
+export const ARCANE_SMITH_SPECIALIZATION_ID = 'arcane-smith'
 
 /** Ferreiro Arcano ativo (D-133, D-139): a especialização com a trava cumprida. */
 export const arcaneSmithActive = (

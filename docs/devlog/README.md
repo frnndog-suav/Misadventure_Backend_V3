@@ -344,3 +344,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 314 | REUTILIZACAO | [Reutilização primeiro, trabalho mais rápido e instruções separadas](314-REUTILIZACAO-instrucoes.md) | aguardando revisão |
 | 315 | INSTRUCOES | [Auditoria das instruções de trabalho](315-INSTRUCOES-auditoria.md) | aguardando revisão |
 | 316 | FEAT-56 a FEAT-59 | [Revisão do contrato e diagnóstico do Reforço](316-FEAT-56-revisao-contrato.md) | aguardando revisão |
+| 317 | T-259 e T-260 | [Prévia do Reforço em grupo e id do Ferreiro Arcano](317-T-259-T-260-correcoes.md) | aguardando revisão |

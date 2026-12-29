@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.148 · **Data:** 2026-12-29
+> **Versão da spec:** 1.149 · **Data:** 2026-12-29
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -1239,7 +1239,7 @@ Contrato necessário (seção FEAT-11, a propor pelo backend com `/contrato FEAT
 
 #### Correção do Ferreiro Arcano
 
-- [ ] **T-260 — Id do Ferreiro Arcano (D-242).** Trocar o id no domínio, nos testes e no preparador da FEAT-17. Antes, contar os saves com `arcaneSmith`. **Verificação:** unitários do ferreiro e um teste que confere o id contra o conteúdo de fábrica.
+- [x] **T-260 — Id do Ferreiro Arcano (D-242).** Trocar o id no domínio, nos testes e no preparador da FEAT-17. Antes, contar os saves com `arcaneSmith`. **Verificação:** unitários do ferreiro e um teste que confere o id contra o conteúdo de fábrica.
 
 ### FEAT-18 — Montarias e Estábulo
 
@@ -1509,7 +1509,7 @@ Contrato necessário: já `acordado` (CONTRATO v1.169, com os esclarecimentos de
 ### FEAT-52 — Reforço de ataque
 
 - [x] **T-254 — Reforço (REQ-317 a REQ-319, D-239).** Implementação e oito cenários HTTP no backend. Validada pelo frontend.
-- [ ] **T-259 — Corrigir a prévia do Reforço em grupo (REQ-327).** Primeiro um e2e que falha, com um ajudante no grupo; depois a correção só no caso de uso da prévia. **Verificação:** o e2e novo, os do Reforço e o pedido da prévia no grupo "Batatinha".
+- [x] **T-259 — Corrigir a prévia do Reforço em grupo (REQ-327).** Primeiro um e2e que falha, com um ajudante no grupo; depois a correção só no caso de uso da prévia. **Verificação:** o e2e novo, os do Reforço e o pedido da prévia no grupo "Batatinha".
 
 ### FEAT-51 — Recuperar e dicas diretas
 
@@ -1780,3 +1780,4 @@ Contrato necessário: já `acordado` (CONTRATO v1.169, com os esclarecimentos de
 | 1.146 | 2026-12-29 | FEAT-55 (modelos 3D pontuais) registrada como adiada no §1, conforme README B.36 e ROADMAP v1.153. Sem REQ, decisão ou tarefa. |
 | 1.147 | 2026-12-29 | Só redação: §3.2, a regra do catálogo de efeitos (FEAT-11) e D-01, D-06, D-101, D-220 e outras decisões passam a texto neutro, sem citar ferramentas de trabalho. Nenhum comportamento, requisito ou tarefa mudou. |
 | 1.148 | 2026-12-29 | Correções aprovadas pelo autor: REQ-327 e T-259 (prévia do Reforço em grupo com ajudantes), D-242 e T-260 (id do Ferreiro Arcano; substitui a D-139 a). |
+| 1.149 | 2026-12-29 | T-259 e T-260 concluídas (devlog 317). CONTRATO v1.185 recebido: FEAT-56 a FEAT-59 e o aditivo de travas e textos da FEAT-39 `acordado`, ainda sem requisitos nem tarefas aqui. |

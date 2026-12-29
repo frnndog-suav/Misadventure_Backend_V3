@@ -771,7 +771,7 @@ describe('Encantar (REQ-151)', () => {
     specializations: [
       {
         playerClass: 'artificer' as const,
-        specializationId: 'arcaneSmith',
+        specializationId: 'arcane-smith',
         deckLockMet: true,
       },
     ],
@@ -1111,7 +1111,7 @@ describe('Encantar â€” bordas da D-139 (REQ-151)', () => {
     specializations: [
       {
         playerClass: 'artificer' as const,
-        specializationId: 'arcaneSmith',
+        specializationId: 'arcane-smith',
         deckLockMet: true,
       },
     ],

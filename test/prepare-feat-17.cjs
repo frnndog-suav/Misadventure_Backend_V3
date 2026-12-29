@@ -90,7 +90,7 @@ async function writeT73Content(root) {
             name: 'Artífice',
             // O conteúdo pede quatro opções ou nenhuma; só o Ferreiro Arcano tem regra (D-134).
             specializations: [
-              ['arcaneSmith', 'Ferreiro Arcano'],
+              ['arcane-smith', 'Ferreiro Arcano'],
               ['tinkerer', 'Engenhoqueiro'],
               ['inventor', 'Inventor'],
               ['builder', 'Construtor'],
@@ -258,7 +258,7 @@ function seed(saved, scenario) {
     player.specializations = [
       {
         playerClass: 'artificer',
-        specializationId: 'arcaneSmith',
+        specializationId: 'arcane-smith',
         deckLockMet: true,
       },
     ]
