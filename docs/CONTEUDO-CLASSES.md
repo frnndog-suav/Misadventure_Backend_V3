@@ -1,8 +1,8 @@
 # Misadventures — Textos padrão das classes e especializações
 
-> **Versão:** 1.0 · **Data:** 2026-12-21 · **Arquivo compartilhado** (frontend e backend), como o CONTRATO.
+> **Versão:** 1.1 · **Data:** 2026-12-29 · **Arquivo compartilhado** (frontend e backend), como o CONTRATO.
 >
-> Conteúdo de fábrica da coleção `base` (CONTRATO, Aditivo FEAT-39 "Conteúdo padrão das classes", v1.125). Atributos adicionais e reforçados vêm do README 8.6. Os textos partem dos conceitos do README 8.7 e 8.8. São **apresentação**: não criam regra e não têm números, porque os valores são configuráveis. Os exemplos são ilustrativos. Textos escritos pelo agente do frontend a pedido do autor (D-160). O autor continua podendo editá-los no Editor.
+> Conteúdo de fábrica da coleção `base` (CONTRATO, Aditivo FEAT-39 "Conteúdo padrão das classes", v1.125). Atributos adicionais e reforçados vêm do README 8.6. Os textos partem dos conceitos do README 8.7 e 8.8. São **apresentação**: não criam regra e não têm números, porque os valores são configuráveis. Os exemplos são ilustrativos. Textos escritos no frontend, a pedido do autor (D-160). O autor continua podendo editá-los no Editor.
 >
 > Formato: `description` da classe; depois, para cada especialização, `id` · nome · adicionais · reforçados e a `description`. `flavorText`, `strengths` e `weaknesses` ficam como estão (`null` e `[]`).
 

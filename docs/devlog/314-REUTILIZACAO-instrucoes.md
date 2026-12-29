@@ -55,7 +55,7 @@ Outros 10 auxiliares de teste aparecem em 2 arquivos cada. Há também auxiliare
 ## Problemas
 
 - O `docs/ROADMAP.md` v1.154, com o protocolo de avisos em texto neutro, chegou depois do pedido. Comparado com a v1.153 daqui, só mudavam a versão, o parágrafo de avisos e o histórico; aplicado em 2026-12-29.
-- As menções a ferramentas de trabalho em `docs/README.md` (III.1 e III.2), `docs/CONTRATO.md` (§3) e `docs/ROADMAP.md` (§2 e FEAT-00) saíram com as cópias do frontend de 2026-12-29. A introdução de `docs/CONTEUDO-CLASSES.md` continua na v1.0: a v1.1 foi anunciada, mas o arquivo não chegou.
+- As menções a ferramentas de trabalho em `docs/README.md` (III.1 e III.2), `docs/CONTRATO.md` (§3) e `docs/ROADMAP.md` (§2 e FEAT-00) saíram com as cópias do frontend de 2026-12-29. A da introdução de `docs/CONTEUDO-CLASSES.md` saiu com a v1.1, recebida depois, na mesma data.
 - `docs/PROMPT-AGENTES-E-SKILLS.md` era um guia dedicado a uma IA. O README III.1 deixou de citá-lo (B.37), e o autor decidiu apagá-lo daqui em 2026-12-29. A entrada 000 ainda o menciona; o conteúdo está no histórico do Git.
 
 ## Checks
@@ -65,7 +65,7 @@ Outros 10 auxiliares de teste aparecem em 2 arquivos cada. Há também auxiliare
 
 ## Ponte com o frontend
 
-Recebidos e aplicados: README B.37, ROADMAP v1.155 (inclui a v1.154) e CONTRATO v1.182, só com mudança de redação. `docs/GUIA-MODELOS-3D.md` recebido é igual à cópia daqui. Falta receber `docs/CONTEUDO-CLASSES.md` v1.1.
+Recebidos e aplicados: README B.37, ROADMAP v1.155 (inclui a v1.154), CONTRATO v1.182 e CONTEUDO-CLASSES v1.1, só com mudança de redação. `docs/GUIA-MODELOS-3D.md` recebido é igual à cópia daqui. Nada pendente.
 
 ## Commit sugerido
 
