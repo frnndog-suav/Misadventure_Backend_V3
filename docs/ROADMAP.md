@@ -1,6 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
 
-> **Versão:** 1.147 · **Data:** 2026-12-29
+> **Versão:** 1.148 · **Data:** 2026-12-29
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -103,7 +103,7 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | FEAT-48 | Modo de jogo antes do início, tela da campanha (novo jogo ou continuar) e tempo da partida por dimensão, temporário (pedido do autor de 2026-12-26, B.32; [CONTRATO v1.161](CONTRATO.md#feat-48--modo-de-jogo-continuar-campanha-e-tempo-da-partida--validado)) | 1.4, 28.1 | validado | validado |
 | FEAT-49 | Ordenação global e páginas menores na campanha ([CONTRATO v1.165](CONTRATO.md#feat-49--ordenação-e-paginação-da-campanha--validado)) | 1.4 | validado | validado |
 | FEAT-50 | Combate por turnos visíveis, informações ocultas do inimigo, dicas dos objetivos, avatar dos ajudantes e limite de 40 ciclos (pedido do autor de 2026-12-28, B.33; [CONTRATO v1.171](CONTRATO.md#feat-50--combate-por-turnos-visíveis-informações-ocultas-e-dicas--validado)) | 13.3, 18.1, 19.1 | validado | validado |
-| FEAT-51 | Recuperar sem mexer nas cartas e dicas diretas dos objetivos (pedido do autor de 2026-12-28, B.34; CONTRATO v1.176) | 12.5, 3.2 | aguardando outro lado | pronto |
+| FEAT-51 | Recuperar sem mexer nas cartas e dicas diretas dos objetivos (pedido do autor de 2026-12-28, B.34; CONTRATO v1.177) | 12.5, 3.2 | validado | validado |
 | FEAT-52 | Reforço de ataque com cartas da mão (B.34; CONTRATO v1.175) | 19.3 | validado | validado |
 | FEAT-53 | Técnica de classe (B.34; CONTRATO v1.173) | 8.9 | aguardando outro lado | a fazer |
 | FEAT-54 | Calibragem dos inimigos, só conteúdo (B.34; CONTRATO v1.173) | 18.1, 28.1 | não se aplica | a fazer |
@@ -401,3 +401,4 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.145 | 2026-12-29 | Junta as duas versões 1.144, escritas em paralelo. FEAT-52: BE `pronto` (`implementado (BE)`, T-254), falta validar na API real. FEAT-53: FE pronto com MSW (T-382), à espera do backend. |
 | 1.146 | 2026-12-29 | FEAT-52 `validado` nos dois lados (T-384, CONTRATO v1.175). O frontend validou os oito cenários na API real. |
 | 1.147 | 2026-12-29 | FEAT-51 pronta no backend (T-255, CONTRATO v1.176). Pendente validação do frontend na API real. |
+| 1.148 | 2026-12-29 | FEAT-51 `validado` nos dois lados (T-384, CONTRATO v1.177). O frontend validou os quatro cenários na API real. |

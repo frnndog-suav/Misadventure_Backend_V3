@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.176 · **Data:** 2026-12-29
+> **Versão do contrato:** 1.177 · **Data:** 2026-12-29
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -6110,7 +6110,7 @@ Criar em rascunho, para revisão do autor, pelo menos uma carta para cada inform
 11. `GET /lab/config` sem alteração salva → `maxCombatCycles: 40`; grupo criado depois tem `combat.maxCycles: 40`; um grupo anterior mantém 20.
 12. Cada linha da tabela de recusas → `400 CONTENT_INVALID` com o `path` e a mensagem; a carta não muda.
 
-### FEAT-51 — Recuperar sem mexer nas cartas e dicas diretas — `implementado (BE)`
+### FEAT-51 — Recuperar sem mexer nas cartas e dicas diretas — `validado`
 
 README 12.2, 12.5, 3.2 e B.34 (AH3 e AH4); SPEC-FRONTEND REQ-360. **Altera** a FEAT-09 (`RecoverAction`). O formato de `hint` (FEAT-50) não muda, só a regra de escrita.
 
@@ -6669,3 +6669,4 @@ interface ActivatableEffect {
 | 1.174 | 2026-12-28 | BE | FEAT-52 `implementado (BE)`. Oito cenários aprovados no backend, sem alteração do acordo. Falta validar no frontend. |
 | 1.175 | 2026-12-29 | FE | FEAT-52 `validado` (T-384, SPEC-FRONTEND v2.197). O frontend confirmou os oito cenários na API real (health 1.174), sem MSW. Sem mudança de formato. |
 | 1.176 | 2026-12-29 | BE | FEAT-51 `implementado (BE)` (T-255). FEAT-09 e FEAT-50 alinhadas ao acordo da v1.173. |
+| 1.177 | 2026-12-29 | FE | FEAT-51 `validado` (T-384, SPEC-FRONTEND v2.199). O frontend confirmou os quatro cenários na API real (health 1.176), sem MSW. Sem mudança de formato. |
