@@ -126,3 +126,14 @@ npm run build
 npm run validate:content -- <arquivo>
 node .claude/hooks/domain-guard.mjs --all     # já funciona
 ```
+
+## Comandos no terminal
+Vale para os comandos que o agente executa, não para os entregues ao autor (ver "Comandos para o autor" em Convenções).
+
+- Execute um comando simples por vez, sem encadear com `;` ou `&&`.
+- Não use variáveis, laços `for` nem `<(...)`. Exceção: o prefixo `CONTENT_DIR=test/fixtures/content` nos testes e2e.
+- Não faça `cd` para a raiz do projeto; você já está nela.
+- Não use redirecionamento de entrada (`<`).
+- Para comparar arquivos ignorando CRLF, use `diff --strip-trailing-cr arquivo1 arquivo2`.
+- Use caminhos literais, sem variáveis como `$U` ou `$f`.
+- Faça uma chamada separada para cada arquivo e cada verificação.
