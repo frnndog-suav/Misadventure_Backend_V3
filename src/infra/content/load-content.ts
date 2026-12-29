@@ -71,6 +71,7 @@ export type TLoadContentResult =
   | { ok: true; content: TLoadedContent }
   | { ok: false; problems: TContentProblem[] }
 
+export const ENEMY_CALIBRATION_FILE = 'enemy-calibration.json'
 const COLLECTION_FILE = 'collection.json'
 const CLASS_FILE = 'class.json'
 
@@ -125,6 +126,7 @@ export async function loadContent(
         entry.name !== ASSETS_FILE &&
         entry.name !== ABILITIES_FILE &&
         entry.name !== ABILITY_RENAMES_FILE &&
+        entry.name !== ENEMY_CALIBRATION_FILE &&
         entry.name !== ABILITY_MIGRATION_REPORT_FILE
       ) {
         // `avatars.json` é a galeria (REQ-201), lida por `loadAvatars`;

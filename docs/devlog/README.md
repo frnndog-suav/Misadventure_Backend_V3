@@ -335,3 +335,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 304 | T-255 | [Recuperar e dicas diretas](304-T-255-recuperar-e-dicas.md) | concluída |
 | 305 | T-255 | [Encerramento da FEAT-51](305-T-255-encerramento-feat-51.md) | concluída |
 | 306 | T-256 | [Técnica de classe](306-T-256-tecnica-de-classe.md) | concluída |
+| 307 | T-257 | [Comando de calibragem dos inimigos](307-T-257-calibragem.md) | concluída |
