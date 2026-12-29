@@ -1,6 +1,6 @@
 # 311 — AJUSTES-VOZ — Skill `/ajustes-voz`
 
-2026-12-29 · aguardando revisão · SPEC-BACKEND v1.145 (sem mudança) · CONTRATO v1.181 (sem mudança)
+2026-12-29 · concluída · SPEC-BACKEND v1.145 (sem mudança) · CONTRATO v1.181 (sem mudança)
 
 ## Objetivo
 

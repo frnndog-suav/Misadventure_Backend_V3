@@ -1,6 +1,6 @@
 # Misadventures
 
-> **Revisão do documento:** 2026-12-28, B.34 (Reforço de ataque com cartas da mão; Técnica de classe; Recuperar sem mexer nas cartas; dicas dos objetivos mais diretas; calibragem dos inimigos). Antes: 2026-12-28, B.33 (informações ocultas do inimigo e como revelá-las; limite de 40 ciclos de combate; dicas dos itens de conclusão). Antes: 2026-12-26, B.32 (tempo da partida, contado por dimensão e temporário). Antes: 2026-12-24, B.31 (um inimigo por bloco na carta, sem quantidade; inimigos diferentes nos efeitos). Antes: 2026-12-23, B.30 (c) (fases por vida e ataque anunciado dos inimigos). Antes: 2026-12-23, B.30 (b) (critérios extras de alvo e de habilidade dos inimigos). Antes: 2026-12-23, B.30 (a) (tolerância nas prioridades da IA de jogador). Antes: 2026-12-19, B.29 (lista global de habilidades; slot de habilidade no encantamento; restrição de habilidade a equipamentos; especializações nas restrições de classe). Antes: 2026-12-17, B.28 (Amplificar: custo opcional por unidades nas habilidades de jogador; efeitos que olham a mão); 2026-12-17, B.27 (serviço Realinhar no ferreiro; refino de principal negativo; vulnerabilidade a elemento no jogador). Antes: 2026-12-16, B.26 (todo nocaute encerra os buffs temporários; coisa boa e coisa ruim opcionais no evento de combate); 2026-12-07, B.25 (renascer em outra zona conta como sair da zona); 2026-12-06, B.24 (durações «até receber dano» e «até errar um ataque» terminam com o combate); 2026-12-03, B.23. O Apêndice B registra a atualização das cartas de atributo, incluindo pré-pronto e decks guardados. A revisão de 2026-11-30 adia o executável Tauri (B.22), e a pausa obrigatória antes do multiplayer online (III.4) entrega a versão no navegador.
+> **Revisão do documento:** 2026-12-29, B.36 (objetos 3D pontuais num jogo 2D, implementação futura). Antes: 2026-12-29, B.35 (assistir à vez dos outros pelo mapa, com avisos genéricos). Antes: 2026-12-28, B.34 (Reforço de ataque com cartas da mão; Técnica de classe; Recuperar sem mexer nas cartas; dicas dos objetivos mais diretas; calibragem dos inimigos). Antes: 2026-12-28, B.33 (informações ocultas do inimigo e como revelá-las; limite de 40 ciclos de combate; dicas dos itens de conclusão). Antes: 2026-12-26, B.32 (tempo da partida, contado por dimensão e temporário). Antes: 2026-12-24, B.31 (um inimigo por bloco na carta, sem quantidade; inimigos diferentes nos efeitos). Antes: 2026-12-23, B.30 (c) (fases por vida e ataque anunciado dos inimigos). Antes: 2026-12-23, B.30 (b) (critérios extras de alvo e de habilidade dos inimigos). Antes: 2026-12-23, B.30 (a) (tolerância nas prioridades da IA de jogador). Antes: 2026-12-19, B.29 (lista global de habilidades; slot de habilidade no encantamento; restrição de habilidade a equipamentos; especializações nas restrições de classe). Antes: 2026-12-17, B.28 (Amplificar: custo opcional por unidades nas habilidades de jogador; efeitos que olham a mão); 2026-12-17, B.27 (serviço Realinhar no ferreiro; refino de principal negativo; vulnerabilidade a elemento no jogador). Antes: 2026-12-16, B.26 (todo nocaute encerra os buffs temporários; coisa boa e coisa ruim opcionais no evento de combate); 2026-12-07, B.25 (renascer em outra zona conta como sair da zona); 2026-12-06, B.24 (durações «até receber dano» e «até errar um ataque» terminam com o combate); 2026-12-03, B.23. O Apêndice B registra a atualização das cartas de atributo, incluindo pré-pronto e decks guardados. A revisão de 2026-11-30 adia o executável Tauri (B.22), e a pausa obrigatória antes do multiplayer online (III.4) entrega a versão no navegador.
 
 > *Working title.* Jogo de cartas colecionáveis (TCG) para web, com frontend e backend, que mistura **TCG**, **RPG**, **jogo de tabuleiro**, **grind** e **interatividade em tempo real**.
 
@@ -85,7 +85,7 @@ No modo **Campanha** (o único modo do jogo por enquanto, veja [1.4](#14-modos-d
 
 ### 1.2 Como se joga, em resumo
 
-- O jogo é **jogado em vezes alternadas** (cada jogador na sua vez; veja o vocabulário de tempo em [2.1](#21-tempo)) e combina conceitos de TCG, mecânicas de jogo de tabuleiro e interatividade em tempo real: um jogador joga a sua vez de cada vez, e todos veem **ao vivo** o que acontece na vez dos outros.
+- O jogo é **jogado em vezes alternadas** (cada jogador na sua vez; veja o vocabulário de tempo em [2.1](#21-tempo)) e combina conceitos de TCG, mecânicas de jogo de tabuleiro e interatividade em tempo real: um jogador joga a sua vez de cada vez, e todos acompanham **ao vivo**, pelo mapa, a vez dos outros ([11.4](#114-agir-fora-da-vez)).
 - Cada jogador tem um **deck de atributos**, que usa para resolver desafios e pagar custos, e **recursos** (equipamentos e itens) que o fortalecem.
 - Os jogadores **percorrem o mapa** e resolvem **encontros** (eventos aleatórios) e **confrontos** (contra inimigos do próprio mundo, sozinhos ou junto com outros jogadores).
 - A partida termina quando a dimensão é **concluída** (veja [3.2](#32-conclusão-de-uma-dimensão) e [Campanha](#28-modo-de-jogo-campanha)).
@@ -1236,7 +1236,13 @@ flowchart LR
 
 ### 11.4 Agir fora da vez
 
-Todos veem o que acontece na vez dos outros **ao vivo** (movimento, eventos, combates). Um jogador fora da sua vez **nunca inicia** uma ação: ele só participa quando outro jogador, na vez dele, o convida.
+Todos acompanham **ao vivo** a vez dos outros, sempre pelo **mapa**, com a visão presa em quem joga:
+- **O que se vê:** o movimento de quem joga entre as zonas. As telas de evento e de combate dele não são mostradas a quem não participa.
+- **Avisos:** as outras interações chegam a quem assiste como avisos curtos e genéricos: que o jogador iniciou um evento aleatório e se o resolveu; que iniciou um combate e como terminou; que entrou no mercado ou no ferreiro; que recuperou vida; que negociou. Os avisos não trazem detalhes, como dano, penalidades, compras ou resultado de refino. Quem está jogando não recebe avisos das próprias interações.
+- **Consultar:** quem assiste pode consultar informações, como ampliar uma carta, mas não interfere na vez.
+- **Pular e acelerar:** só existem quando o grupo tem **1 único humano**, para as vezes dos ajudantes de IA.
+
+Um jogador fora da sua vez **nunca inicia** uma ação: ele só participa quando outro jogador, na vez dele, o convida.
 - **Negociação:** o jogador da vez pode convidar outro para negociar; o convidado negocia fora da sua vez. O jogador fora da vez não pode iniciar uma negociação.
 - **Combate:** quem é **convidado** (recrutado para um combate, [19.5](#195-combate-com-2-ou-mais-jogadores--1-ou-mais-inimigos)) participa fora da sua vez.
 - Efeitos com gatilho também disparam fora da vez (inclusive os de gatilho "na vez de outro jogador"), seguindo a regra de efeitos automáticos e opcionais de [13](#13-efeitos).
@@ -2562,7 +2568,7 @@ Valores padrão para teste ([7.2](#72-energia-pico-e-vigor)). Quando uma carta d
 ## II.1 Natureza do projeto
 
 - Este documento descreve o jogo como se fosse um jogo físico de verdade. O projeto, porém, é uma **versão digital**, onde muitas partes do gameplay podem ser **automatizadas** para facilitar a implementação e deixar o jogo mais fluido.
-- O jogo é **jogado em vezes alternadas, com interatividade em tempo real**: os jogadores veem as ações dos outros ao vivo e podem reagir quando a regra permite. Cada vez tem **60 s de decisão de ação de zona**, com o relógio **pausado nas telas internas** (eventos, combate, mercado, etc.), que têm seus próprios tempos (veja [11.3](#113-tempo-da-vez)).
+- O jogo é **jogado em vezes alternadas, com interatividade em tempo real**: os jogadores acompanham a vez dos outros ao vivo, pelo mapa e por avisos ([11.4](#114-agir-fora-da-vez)), e podem reagir quando a regra permite. Cada vez tem **60 s de decisão de ação de zona**, com o relógio **pausado nas telas internas** (eventos, combate, mercado, etc.), que têm seus próprios tempos (veja [11.3](#113-tempo-da-vez)).
 - **Backend autoritativo desde o início:** toda a lógica de regras (sorteios, cálculos, validação de ações, estado da partida) roda no **backend**, inclusive na etapa de um jogador. O frontend só exibe o estado e envia as intenções do jogador. Assim, a fase online não exige reescrever o motor do jogo.
 - **Só o modo Campanha** é implementado por enquanto ([28](#28-modo-de-jogo-campanha)); raides também ficam de fora ([22](#22-raides-fora-do-escopo-atual)). A arquitetura não deve impedir adicionar outros modos e as raides no futuro.
 - **Saves por grupo:** cada grupo de campanha é um save separado; nada é transferido entre saves (veja [28.1](#281-campanha)).
@@ -2573,7 +2579,7 @@ Valores padrão para teste ([7.2](#72-energia-pico-e-vigor)). Quando uma carta d
 
 - **Frontend:** TypeScript, Vite, React, TanStack Query (React Query) e React Router DOM, além de outras bibliotecas a decidir durante o desenvolvimento.
   - Primeiro roda localmente via web; depois será portado para executável de PC com **[Tauri](https://v2.tauri.app/start/)** (**adiado** por decisão do autor, [B.22](#b22-vigésima-segunda-revisão-30112026): não implementar nem preparar até o autor retomar). **Distribuição do executável (decidida):** **servidor remoto obrigatório**. O executável Tauri é só o cliente (frontend); o backend NestJS e o banco de dados rodam sempre num servidor remoto, o mesmo da versão web. Não há backend embutido nem banco local, e é preciso estar conectado para jogar, inclusive sozinho.
-  - **O jogo é inteiramente 2D.** Não há renderização 3D. O estilo PSX ([II.5](#ii5-estilo-gráfico-psx)) aparece nas **imagens, ícones, animações e transições**.
+  - **O jogo é 2D, com objetos 3D pontuais** ([B.36](#b36-trigésima-sexta-revisão-29122026), implementação futura). Nenhuma informação ou ação depende só do 3D: sempre há uma alternativa 2D. O estilo PSX ([II.5](#ii5-estilo-gráfico-psx)) aparece nas **imagens, ícones, animações, transições e modelos 3D**.
 - **Backend:** TypeScript, NestJS, ORM Drizzle, arquitetura hexagonal e Domain-Driven Design, além de WebSockets, Socket.IO, Aggregate Root, Domain Events & State Machine, Portas (interfaces) e Adaptadores (implementações), e outras tecnologias e arquiteturas que surgirem conforme a necessidade.
   - **Docker Compose** para o banco de dados e o backend, para implementar primeiro localmente antes do deploy (as plataformas de hospedagem são pagas).
 - **Não instalar bibliotecas de terceiros sem permissão.**
@@ -2593,7 +2599,7 @@ Valores padrão para teste ([7.2](#72-energia-pico-e-vigor)). Quando uma carta d
 
 ## II.5 Estilo gráfico PSX
 
-O jogo é **2D**. O estilo PSX vale para as **imagens, ícones, animações e transições** (as artes podem retratar cenas com aparência de 3D de PS1, mas a interface e o jogo não renderizam 3D).
+O jogo é **2D, com objetos 3D pontuais** ([B.36](#b36-trigésima-sexta-revisão-29122026)). O estilo PSX vale para as **imagens, ícones, animações e transições** e é obrigatório em **todos os modelos 3D** (as artes podem retratar cenas com aparência de 3D de PS1, mas a interface continua 2D).
 
 > Mantido em inglês de propósito: é o texto de referência para prompts de geração de arte.
 
@@ -3263,6 +3269,27 @@ Modificadores e habilidades **acumulam**. No comportamento e nas listas, vale a 
 | AH4 | Dicas dos itens de conclusão | **Substitui a AG4.** A dica diz em que tipo de zona, ou perto de quê, procurar (ex.: "Procure em uma zona florestal ou religiosa."). Não cita o nome da zona, do evento nem do inimigo. | [3.2](#32-conclusão-de-uma-dimensão) |
 | AH5 | Ajudantes de IA | Nesta versão, não usam o Reforço nem a Técnica de classe, como já não amplificam (AC3). | [19.3](#193-cartas-de-atributo-no-combate), [8.9](#89-técnica-de-classe) |
 | AH6 | Dificuldade | O jogo deve ser difícil e desafiador: ser nocauteado é normal. A força do inimigo que aparece é aleatória, e o jogador pode encontrar um muito forte logo no começo. Ainda assim, os inimigos precisam acertar com frequência relevante, e um ataque básico sem equipamento precisa conseguir ferir qualquer inimigo **comum** da primeira dimensão. | [18.1](#181-o-inimigo-na-carta-de-evento-de-combate), [28.1](#281-campanha) |
+
+### B.35 Trigésima quinta revisão (29/12/2026)
+
+> Mesma instrução de B.2: pontos **decididos pelo autor** e já aplicados no documento. **Não** sinalizar de novo como contradição, ambiguidade, ponto em aberto, bloqueio ou "estranho", e **não** propor alternativas, a menos que o autor peça.
+
+| # | Tema | Decisão | Onde |
+|---|---|---|---|
+| AI1 | Assistir à vez dos outros | Substitui "todos veem ao vivo movimento, eventos e combates". Quem não está na vez vê sempre o mapa, preso em quem joga. As telas de evento e combate do outro não aparecem para quem não participa. Vale para ajudantes de IA e para outros humanos. | [11.4](#114-agir-fora-da-vez) |
+| AI2 | Avisos de interação | São genéricos e só para quem assiste. Evento aleatório e combate geram um aviso no começo e outro com o resultado. Mercado, ferreiro e recuperação geram um aviso, sem dizer o que foi feito. | [11.4](#114-agir-fora-da-vez) |
+| AI3 | Agir fora da vez | Quem assiste só consulta. Aceitar ou recusar convites de negociação e de combate continua permitido. | [11.4](#114-agir-fora-da-vez) |
+| AI4 | Pular e acelerar | Só com 1 único humano no grupo, nas vezes dos ajudantes de IA. | [11.4](#114-agir-fora-da-vez) |
+
+### B.36 Trigésima sexta revisão (29/12/2026)
+
+> Mesma instrução de B.2: pontos **decididos pelo autor** e já aplicados no documento. **Não** sinalizar de novo como contradição, ambiguidade, ponto em aberto, bloqueio ou "estranho", e **não** propor alternativas, a menos que o autor peça.
+
+| # | Tema | Decisão | Onde |
+|---|---|---|---|
+| AJ1 | Objetos 3D pontuais | Substitui "o jogo é inteiramente 2D". O jogo continua 2D e pode ter objetos 3D selecionados. Nenhuma informação ou ação depende só do 3D. | [II.2](#ii2-stack) |
+| AJ2 | Estilo dos modelos | O visual PSX de II.5 vale à risca para todos os modelos 3D. | [II.5](#ii5-estilo-gráfico-psx) |
+| AJ3 | Quando | Implementação futura (FEAT-55). Nada é instalado nem preparado até o autor autorizar. | [II.2](#ii2-stack) |
 
 ### Melhorias para o futuro
 Essa sessão diz quais funcionalidades eu gostaria de ter no futuro. Elas não devem ser implementadas sem minha permissão. Você deve ignorar esta sessão na hora de implementar. Essa sessão é voltada apenas para o desenvolvedor.

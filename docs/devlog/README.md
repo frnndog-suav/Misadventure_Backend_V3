@@ -339,4 +339,5 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 308 | T-258 | [Aplicação da calibragem](308-T-258-calibragem.md) | concluída |
 | 309 | T-258 | [Encerramento da FEAT-54](309-T-258-encerramento-feat-54.md) | concluída |
 | 310 | FEAT-54 | [Revisão do Momento 2 e pausa](310-FEAT-54-pausa.md) | concluída |
-| 311 | AJUSTES-VOZ | [Skill `/ajustes-voz`](311-AJUSTES-VOZ-skill.md) | aguardando revisão |
+| 311 | AJUSTES-VOZ | [Skill `/ajustes-voz`](311-AJUSTES-VOZ-skill.md) | concluída |
+| 312 | FEAT-55 | [Modelos 3D pontuais registrados e adiados](312-FEAT-55-modelos-3d-adiada.md) | aguardando revisão |

@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.145 · **Data:** 2026-12-29
+> **Versão da spec:** 1.146 · **Data:** 2026-12-29
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -9,7 +9,7 @@
 - **Problema:** o Misadventures precisa de um motor de regras único e autoritativo, para que o jogo solo, os ajudantes de IA e o online usem o mesmo código (README II.1).
 - **O que o backend faz:** guarda o estado das partidas e saves, aplica todas as regras do README, valida as intenções do jogador, sorteia com RNG com semente, calcula os valores que o frontend exibe e devolve o novo estado e os `domainEvent` em ordem.
 - **Público:** o frontend do Misadventures (web e depois Tauri, sempre contra servidor remoto, README II.2).
-- **Fora do escopo agora:** modos além da Campanha e raides (README II.1, 22); autenticação até a FEAT-25 (não propor antes, README II.1); Socket.IO antes da FEAT-26.
+- **Fora do escopo agora:** modos além da Campanha e raides (README II.1, 22); autenticação até a FEAT-25 (não propor antes, README II.1); Socket.IO antes da FEAT-26; modelos 3D (FEAT-55, adiada pelo autor em 2026-12-29, README B.36): nada é instalado, criado nem preparado até a autorização dele.
 
 ## 2. Regras do domínio
 
@@ -1770,3 +1770,4 @@ Contrato necessário: já `acordado` (CONTRATO v1.169, com os esclarecimentos de
 | 1.143 | 2026-12-29 | FEAT-53: REQ-320 a REQ-323, D-240 e T-256 concluída no backend. |
 | 1.144 | 2026-12-29 | FEAT-54 planejada e aprovada pelo autor: REQ-324 a REQ-326, D-241 (com a simulação de elites e chefes), T-257 e T-258. |
 | 1.145 | 2026-12-29 | T-257 e T-258 marcadas como concluídas conforme os devlogs 307 a 309. FEAT-54 validada no CONTRATO v1.181. |
+| 1.146 | 2026-12-29 | FEAT-55 (modelos 3D pontuais) registrada como adiada no §1, conforme README B.36 e ROADMAP v1.153. Sem REQ, decisão ou tarefa. |

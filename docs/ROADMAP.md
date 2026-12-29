@@ -1,6 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
 
-> **Versão:** 1.152 · **Data:** 2026-12-29
+> **Versão:** 1.153 · **Data:** 2026-12-29
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -130,8 +130,11 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | FEAT | Título | README | FE | BE |
 |---|---|---|---|---|
 | FEAT-29 | Executável Tauri (cliente do servidor remoto) | II.2, B.22 | adiado | — |
+| FEAT-55 | Modelos 3D pontuais: importação, catálogo e prévia no editor (SPEC-FRONTEND D-198, [guia](GUIA-MODELOS-3D.md)) | II.2, II.5, B.36 | adiado | adiado |
 
 **FEAT-29 (decisão do autor, 2026-11-30):** fora do Momento 2 e da pausa obrigatória. Nenhum dos lados instala, configura ou prepara o Tauri até o autor decidir retomá-la. A decisão F28 (servidor remoto obrigatório) continua valendo para quando for retomada.
+
+**FEAT-55 (decisão do autor, 2026-12-29):** registrada para o futuro. Antes de começar, retomar os detalhes técnicos com o autor e fechar o contrato. A primeira entrega vai até o editor; objetos 3D na partida ficam para a primeira mecânica que usar um modelo.
 
 **FEAT-31 (decisão do autor, 2026-11-15):** vem logo depois da FEAT-05, para o autor criar conteúdo de teste desde a FEAT-06. Como o laboratório, o editor cresce junto: cada FEAT que trouxer conteúdo novo (FEAT-06 classes com deck pré-pronto, Carta de Dimensão e forma das setas das zonas; FEAT-11 efeitos estruturados, FEAT-15 missões, FEAT-16 boosters e estoque, FEAT-17 encantamentos, FEAT-18 montarias, FEAT-19 campos de conclusão da Carta de Dimensão) acrescenta os campos dela ao editor.
 
@@ -406,3 +409,4 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.150 | 2026-12-29 | FEAT-53 `validado` nos dois lados (T-384, CONTRATO v1.179). O frontend validou os seis cenários na API real. |
 | 1.151 | 2026-12-29 | FEAT-54 pronta no backend (T-258, CONTRATO v1.180). Pendente validação integrada. |
 | 1.152 | 2026-12-29 | FEAT-54 validada (CONTRATO v1.181, devlog 543). Três cenários aprovados. |
+| 1.153 | 2026-12-29 | FEAT-55 (modelos 3D pontuais) criada e adiada para o futuro por decisão do autor (README B.36, SPEC-FRONTEND v2.228). Contrato ainda não proposto. |
