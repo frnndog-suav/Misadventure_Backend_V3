@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.174 · **Data:** 2026-12-28
+> **Versão do contrato:** 1.175 · **Data:** 2026-12-29
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -6138,7 +6138,7 @@ interface RecoverAction {
 3. `option: "nap"` continua `400` `unknownOption`.
 4. Num grupo em O Reino em Obras, `objectives.current.steps[0].items[].hint` traz os três textos acima.
 
-### FEAT-52 — Reforço de ataque — `implementado (BE)`
+### FEAT-52 — Reforço de ataque — `validado`
 
 README 19.3 e B.34 (AH1 e AH5); SPEC-FRONTEND REQ-361. **Altera** a FEAT-13 (`CombatAction`, `CombatState`, `CombatUpdate`) e a FEAT-03 (`GameConfigValues`).
 
@@ -6667,3 +6667,4 @@ interface ActivatableEffect {
 | 1.172 | 2026-12-28 | FE | FEAT-51 (só recuperar e dicas diretas), FEAT-52 (Reforço de ataque) e FEAT-53 (Técnica de classe) `proposto (FE)` (README B.34, SPEC-FRONTEND v2.192). FEAT-54: calibragem dos inimigos no conteúdo, sem mudança de formato. |
 | 1.173 | 2026-12-28 | BE | FEAT-51 a FEAT-54 acordadas conforme B.34. A FEAT-54 exige simular elites e chefes antes da gravação, preservar o conteúdo anterior e impedir reaplicação. |
 | 1.174 | 2026-12-28 | BE | FEAT-52 `implementado (BE)`. Oito cenários aprovados no backend, sem alteração do acordo. Falta validar no frontend. |
+| 1.175 | 2026-12-29 | FE | FEAT-52 `validado` (T-384, SPEC-FRONTEND v2.197). O frontend confirmou os oito cenários na API real (health 1.174), sem MSW. Sem mudança de formato. |

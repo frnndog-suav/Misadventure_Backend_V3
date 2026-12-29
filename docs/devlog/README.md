@@ -330,4 +330,5 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 299 | T-253 | [Encerramento da FEAT-50](299-T-253-encerramento-feat-50.md) | concluída |
 | 300 | FEAT-51 a FEAT-54 | [Acordo do contrato](300-FEAT-51-acordo.md) | concluída |
 | 301 | T-254 | [Reforço de ataque](301-T-254-reforco.md) | concluída |
-| 302 | T-254 | [Grupos para validar a FEAT-52](302-T-254-grupos-feat-52.md) | aguardando frontend |
+| 302 | T-254 | [Grupos para validar a FEAT-52](302-T-254-grupos-feat-52.md) | concluída |
+| 303 | T-254 | [Encerramento da FEAT-52](303-T-254-encerramento-feat-52.md) | concluída |
