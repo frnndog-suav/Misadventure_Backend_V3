@@ -338,3 +338,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 307 | T-257 | [Comando de calibragem dos inimigos](307-T-257-calibragem.md) | concluída |
 | 308 | T-258 | [Aplicação da calibragem](308-T-258-calibragem.md) | concluída |
 | 309 | T-258 | [Encerramento da FEAT-54](309-T-258-encerramento-feat-54.md) | concluída |
+| 310 | FEAT-54 | [Revisão do Momento 2 e pausa](310-FEAT-54-pausa.md) | concluída |

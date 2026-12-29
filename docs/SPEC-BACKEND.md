@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.144 · **Data:** 2026-12-29
+> **Versão da spec:** 1.145 · **Data:** 2026-12-29
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -1514,8 +1514,8 @@ Contrato necessário: já `acordado` (CONTRATO v1.169, com os esclarecimentos de
 
 ### FEAT-54 — Calibragem dos inimigos
 
-- [ ] **T-257 — Comando de calibragem (REQ-324 a REQ-326, D-241).** TDD numa cópia temporária do conteúdo: uma linha por categoria, arredondamentos, limites da Defesa, chefe final, outras coleções intactas, segunda execução, conteúdo inválido e combate em andamento. Não altera `content/`. **Verificação:** unitários e execução na cópia.
-- [ ] **T-258 — Aplicar e entregar a FEAT-54.** Só depois da FEAT-53 `validado`, com o backend parado. Rodar o comando em `content/`, `npm run validate:content`, os três cenários do contrato e o `/contrato`. **Verificação:** diff do conteúdo só nos quatro campos.
+- [x] **T-257 — Comando de calibragem (REQ-324 a REQ-326, D-241).** TDD numa cópia temporária do conteúdo: uma linha por categoria, arredondamentos, limites da Defesa, chefe final, outras coleções intactas, segunda execução, conteúdo inválido e combate em andamento. Não altera `content/`. **Verificação:** unitários e execução na cópia.
+- [x] **T-258 — Aplicar e entregar a FEAT-54.** Só depois da FEAT-53 `validado`, com o backend parado. Rodar o comando em `content/`, `npm run validate:content`, os três cenários do contrato e o `/contrato`. **Verificação:** diff do conteúdo só nos quatro campos.
 
 ## 8. Histórico
 
@@ -1769,3 +1769,4 @@ Contrato necessário: já `acordado` (CONTRATO v1.169, com os esclarecimentos de
 | 1.142 | 2026-12-29 | FEAT-51 acordada, T-255, REQ-63, REQ-64 e REQ-312 conforme AH3 e AH4. |
 | 1.143 | 2026-12-29 | FEAT-53: REQ-320 a REQ-323, D-240 e T-256 concluída no backend. |
 | 1.144 | 2026-12-29 | FEAT-54 planejada e aprovada pelo autor: REQ-324 a REQ-326, D-241 (com a simulação de elites e chefes), T-257 e T-258. |
+| 1.145 | 2026-12-29 | T-257 e T-258 marcadas como concluídas conforme os devlogs 307 a 309. FEAT-54 validada no CONTRATO v1.181. |
