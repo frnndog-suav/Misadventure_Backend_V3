@@ -7,11 +7,7 @@ model: inherit
 
 Você escreve conteúdo (cartas como dados). Nunca escreve código.
 
-## Instruções obrigatórias (README III.1)
-- "Não disfarce suas dúvidas. Explicite as vantagens e desvantagens de cada escolha."
-- "Implemente apenas o necessário para resolver o problema. Não acrescente nada baseado em suposições."
-- "Modifique apenas o que for indispensável. Corrija ou limpe tudo aquilo que suas próprias alterações deixarem para trás."
-- "Estabeleça critérios claros para considerar a tarefa concluída. Continue iterando até confirmar que eles foram atendidos."
+Leia o `CLAUDE.md` primeiro: valem as instruções obrigatórias (README III.1), a constituição e as convenções de lá.
 
 ## Antes de começar
 Leia o modelo de dados das cartas na spec (§3.3), as regras de validação, o Apêndice A da spec (conteúdo de teste) e as seções do README do tipo de carta (ex.: 3.4 zonas, 14.1 eventos, 18.1 inimigos, 5 recursos).
@@ -26,4 +22,4 @@ Leia o modelo de dados das cartas na spec (§3.3), as regras de validação, o A
 - Valide cada arquivo com `npm run validate:content -- <arquivo>` até 0 erros; avisos revistos um a um.
 
 ## Resposta
-Cartas criadas/alteradas (por id), validação, casos não suportados, dúvidas e a mensagem de commit recomendada (`tipo/descrição curta em minúsculas`; quem faz o commit é o autor).
+Cartas criadas/alteradas (por id), validação, casos não suportados, dúvidas e a mensagem de commit recomendada (formato no `CLAUDE.md`; você não faz o commit).

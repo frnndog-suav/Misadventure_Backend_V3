@@ -14,7 +14,7 @@ Rode os itens 1 a 6 **em paralelo**, cada um na sua chamada e os demorados em se
 6. **/testar**: unitários afetados
 7. **/testar**: e2e afetados, sozinhos (com outra carga, falham por tempo)
 
-**Reaproveite:** resultado verde que nenhuma mudança posterior tocou não roda de novo; informe-o como reaproveitado. **Só documentação mudou** (`docs/**`, `*.md`, `.claude/**`): não rode testes nem build, salvo as exceções do mapa da `/testar`.
+**Reaproveite:** resultado verde que nenhuma mudança posterior tocou não roda de novo; informe-o como reaproveitado. **Só documentação mudou** (`docs/**`, `*.md`, `.claude/**`): não rode testes nem build, salvo as exceções do mapa da `/testar`. **Só testes mudaram** (`*.test.ts`, `*.e2e-spec.ts`, `test/**`): pule o build, que não os inclui.
 
 Testes em segundo plano ainda rodando → a definição de pronto está **pendente**, não verde.
 

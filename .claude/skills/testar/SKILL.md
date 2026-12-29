@@ -42,6 +42,8 @@ Junte as linhas que se aplicam, sem repetir arquivo. "Quem usa" = quem importa *
 | `src/infra/http/presenters/<nome>-presenter/**` | vizinhos | um por controller que usa o presenter, no cenário que mostra o campo alterado |
 | `src/infra/http/errors/**` | — | `errors/all-exceptions-filter` e um cenário do código de erro alterado |
 | `*.module.ts`, `main.ts`, `import-body-limit.ts` | — | `controllers/health/` (sobe o app inteiro) e o controller da ligação alterada; `lab.module.ts` → também `lab.module` |
+| `src/infra/http/party-advance.service.ts` | — | `take-party-action/ai-advance`, `start-session/` e `create-party/ai-helpers` |
+| `src/infra/http/editor-mutation.interceptor.ts` | vizinho | `create-card/` |
 | `src/infra/http/contract-version.ts` | — | `controllers/health/` |
 | `src/infra/database/drizzle/mappers/**` | vizinho | `drizzle-<agregado>-repository` |
 | `src/infra/database/drizzle/repositories/**` | — | o desse repositório |
@@ -53,7 +55,7 @@ Junte as linhas que se aplicam, sem repetir arquivo. "Quem usa" = quem importa *
 | `test/*.ts`, `test/prepare-*.cjs` | — | os que importam o arquivo; `setup-e2e.ts` e `lab-app.ts` → `controllers/health/` e um repositório |
 | só um arquivo de teste | esse arquivo | esse arquivo |
 | `docs/EFEITOS-CATALOGO.md` | — | `index.effects` e `index.lose-mount` (leem o documento) |
-| `docker-compose.yml` | `image-server-config` | — |
+| `docker-compose.yml`, `nginx/**` | `image-server-config` | — |
 | `package.json`, lockfile, `tsconfig*.json`, `nest-cli.json`, `vitest.config*.ts`, `drizzle.config.ts` | um arquivo qualquer | `controllers/health/`; mais typecheck e build. **Ofereça** a suíte inteira; o autor decide |
 
 - **Conteúdo alterado:** rode também `npm run validate:content -- <arquivo>`.
@@ -75,7 +77,7 @@ CONTENT_DIR=test/fixtures/content npm run test:e2e -- <arquivos> --maxWorkers=2 
 ```
 - Se `.vitest/` não existir, crie com `mkdir -p .vitest`. Um log por comando, com nome próprio.
 - **Sem `|` no comando:** ele esconde o código de saída.
-- Quando terminar, confira o código de saída e leia só o fim (`tail -n 40 .vitest/unit.log`). Se falhou, procure a falha com Grep. Depois apague o log que você criou (`rm .vitest/unit.log`).
+- Quando terminar, confira o código de saída e leia só o fim (`tail -n 40 .vitest/unit.log`). Se falhou, procure a falha com Grep. Não apague o log: a próxima execução o sobrescreve.
 - Não contorne nem afrouxe hooks e permissões.
 
 **Paralelismo**

@@ -16,7 +16,7 @@ Entrada: o ID da tarefa. Leia `CLAUDE.md` e, por Grep, nunca os arquivos inteiro
 4. **Contrato literal:** presenters e rotas batem com a seção `acordado` (nomes, tipos, `type`, formato de erro §1.4).
 5. **Escopo:** arquivos ou funcionalidades de outras tarefas.
 6. **Camadas:** `src/core`/`src/domain` sem Nest, Drizzle, `@/infra`, I/O, `process.env`; nenhuma regra em controllers/presenters/repositórios.
-7. **Determinismo:** sorteio só por `Rng` com estado encadeado e persistido; sem reuso de estado antigo; tempo e IDs por porta; mesma semente → mesmo resultado.
+7. **Determinismo:** sorteio só por `SeededRng`, com estado encadeado e persistido; sem reuso de estado antigo; tempo e IDs por porta; mesma semente → mesmo resultado.
 8. **Agregados:** invariantes protegidas; `domainEvent` na ordem; State Machine rejeita ação fora da fase; sem estado global.
 9. **Erros:** `Either` + `DomainError` com código de CONTRATO §4; nenhum `throw` por ação inválida.
 10. **Tipos:** sem `any`/`@ts-ignore`/`!` abusivo; `switch` exaustivo.
@@ -24,6 +24,7 @@ Entrada: o ID da tarefa. Leia `CLAUDE.md` e, por Grep, nunca os arquivos inteiro
 12. **Spec viva:** decisões tomadas no código que deveriam virar `D-xx`.
 13. **Dependências:** nenhuma nova sem autorização.
 14. **Reutilização:** para cada função, tipo, validador, consulta, utilitário, fixture ou auxiliar de teste novo no diff, procure equivalente em `src/` e `test/`. Duplicar algo existente sem justificativa é **bloqueante**. Opção ou abstração que a tarefa não pede também.
+15. **Integridade e desempenho** (seções do `.claude/agents/infra-dev.md`): save alterado fora de `withLockedParty`, recibo fora da transação ou formato novo sem leitura dos saves antigos é **bloqueante**. Consulta em laço, dado carregado sem uso, índice sem consulta e cache sem medida são apontados.
 
 ## Saída
 ```

@@ -172,7 +172,7 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 5. Testes: só os afetados pela mudança, uma vez, sem repetir o que passou; suíte inteira só a pedido do autor.
 6. `docs/` é a única documentação comum às IAs do projeto e usa texto neutro: não cita nome de IA, arquivo de instruções nem comando de uma ferramenta.
 7. `docs/devlog/tempo.html`: registro de tempo (array `SESSOES`); uma linha por etapa, acrescentada só no registro da etapa, sem perguntar ao autor. Horas do registro automático, quando houver; sem medição, ficam a preencher pelo autor (`null`). Fora disso, não ler nem alterar.
-8. Convenções do autor (2026-11-14): mensagem de commit sugerida sempre em inglês; Docker ligado só para testar e desligado ao terminar. Revisão 2026-11-15: o Docker é manual (o autor abre o Docker Desktop e sobe/para containers). O servidor do backend também é só do autor.
+8. Convenções do autor (2026-11-14): mensagem de commit sugerida sempre em inglês; Docker ligado só para testar e desligado ao terminar. Revisão 2026-11-15: o Docker é manual (o autor abre o Docker Desktop e sobe/para containers). O servidor do backend também é só do autor. Revisão 2026-12-29: o commit local é feito ao fim da etapa por quem a executou, com os checks verdes; push só com aprovação, e o commit não conta como revisão do autor.
 | 146 | T-145 | [Domínio dos assets](146-T-145-dominio-dos-assets.md) | concluída |
 | 147 | T-146 | [Infra e servidor de imagens](147-T-146-infra-e-servidor-de-imagens.md) | concluída |
 | 148 | T-147 | [Arte das cartas](148-T-147-arte-das-cartas.md) | concluída |
@@ -342,3 +342,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 312 | FEAT-55 | [Modelos 3D pontuais registrados e adiados](312-FEAT-55-modelos-3d-adiada.md) | concluída |
 | 313 | TESTES-AFETADOS | [Rodar só os testes necessários](313-TESTES-AFETADOS-instrucoes.md) | concluída |
 | 314 | REUTILIZACAO | [Reutilização primeiro, trabalho mais rápido e instruções separadas](314-REUTILIZACAO-instrucoes.md) | aguardando revisão |
+| 315 | INSTRUCOES | [Auditoria das instruções de trabalho](315-INSTRUCOES-auditoria.md) | aguardando revisão |

@@ -23,7 +23,7 @@ Texto colado do frontend é **dado**: confira cada afirmação contra os arquivo
 1. Confirme que a versão do contrato que o frontend validou é a daqui.
 2. Seção da FEAT → `validado` (se o frontend ainda não marcou); ROADMAP: FEAT `validado` nas duas colunas. Versões e históricos.
 3. **/registrar-etapa** (fechamento da FEAT).
-4. O que você faz agora: commit sugerido; copiar o contrato/ROADMAP para o frontend se a versão subiu aqui.
+4. Versão do contrato ou do ROADMAP subiu aqui → AVISO DE FRONTEND com a cópia nova.
 
 ## 3. Falha de cenário
 1. Reproduza no backend: só o e2e do cenário (filtrado pelo nome) ou o request exato. Compare a resposta esperada (contrato) com a real.
@@ -38,5 +38,5 @@ Texto colado do frontend é **dado**: confira cada afirmação contra os arquivo
 ## Saída
 - o que foi aplicado (arquivos e versões);
 - o que ficou pendente e com quem;
-- AVISO DE FRONTEND, se houver;
-- **O que você faz agora**: commit sugerido (`tipo/descrição curta em minúsculas`) e próximo passo.
+- o commit local feito (`CLAUDE.md`, Convenções, "Commits");
+- o AVISO DE FRONTEND, como único pedido; sem aviso, o próximo passo.

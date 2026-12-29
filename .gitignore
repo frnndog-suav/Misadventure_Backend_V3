@@ -7,4 +7,5 @@ coverage/
 .env.test
 
 *.log
+.tmp/
 *.tsbuildinfo

@@ -19,4 +19,4 @@ Agrupe por carta (id); separe **erros** (bloqueiam) de **avisos**. Para cada um,
 - Carta que não cabe no modelo: **não force** com gambiarra no dado. Descreva o caso de forma genérica e sugira **/mudar-spec**.
 - Termos devem seguir o glossário (CONTRATO §2 e README 2.2).
 - Só corrija o arquivo se o autor pedir; por padrão, relate.
-- Ao final: **O que você faz agora** (commit sugerido se algo foi corrigido).
+- Se algo foi corrigido, faça o commit local (`CLAUDE.md`, Convenções, "Commits").

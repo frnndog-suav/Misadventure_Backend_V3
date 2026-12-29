@@ -42,7 +42,7 @@ Toda mudança de comportamento começa na spec. Mudança de **regra do jogo** co
     3. **Mover** para um lugar compartilhado, quando o que serve está preso a um módulo. Respeite as camadas (princípio 2).
     4. **Criar**, só quando nada serve, com o motivo em uma frase.
 
-    Reutilizar não é forçar: se servir exigir várias exceções ou opções, criar outro sai mais barato. Não crie abstração para um uso futuro imaginado.
+    Reutilizar não é forçar: se servir exigir várias exceções ou opções, criar outro sai mais barato. Não crie abstração para um uso futuro imaginado. Duplicata encontrada fora da tarefa: relate, não conserte. Onde procurar: tabela em Convenções.
 12. **Regras do jogo: o README é a fonte.** Cite por seção (`README 19.2`), nunca copie. Leia o Apêndice B antes de apontar contradição (as decisões ali não se reabrem). Só sinalize o que **impede a implementação**; o resto segue a regra 4 do Apêndice B.
 13. **Idioma.** Identificadores, rotas e contrato em **inglês**; mensagens para o jogador em **pt-BR**. O glossário de CONTRATO §2 faz a ponte.
 14. **Dependências mínimas.** Toda biblioteca precisa de autorização do autor (README II.2). As autorizadas estão na spec §3.2.
@@ -77,7 +77,7 @@ Mostre o aviso quando:
 3. o README ou o ROADMAP mudarem (o frontend precisa da cópia nova);
 4. uma tarefa precisar de algo que o contrato ainda não tem (não contorne: pare e avise).
 
-Junto do aviso, diga ao autor, em lista, **o que ele faz agora**: commit (com a mensagem), reiniciar a sessão se `.claude/` mudou, e se deve ir ao frontend antes de continuar aqui.
+O aviso é o **único pedido** da resposta: sem outra lista de ações e sem pergunta sobre a próxima tarefa, que espera o retorno. O que o autor precisa fazer aqui (ex.: reiniciar a sessão se `.claude/` mudou) entra em "Enquanto isso, aqui".
 
 ## Fluxo de trabalho
 
@@ -122,11 +122,24 @@ TypeScript, NestJS, Drizzle ORM, PostgreSQL, Docker Compose, Vitest, Supertest; 
 ## Convenções
 
 - **Arquitetura e pastas:** spec §3.2 (árvore completa). Alias `@/*` → `src/*`. Uma pasta por unidade com `index.ts` (`use-cases/create-party/index.ts`).
+- **Regra nova do jogo:** função pura em `src/domain/<contexto>/enterprise/<tema>/`, com teste próprio; o agregado `Party` só confere a fase, chama a função, aplica o resultado e registra os eventos. O que já existe não se move sem tarefa própria. Padrão de projeto novo só para um problema real encontrado, com vantagens e desvantagens; os que já usamos estão na spec §3.2.
+- **Onde procurar antes de criar** (princípio 11):
+
+  | Preciso de… | Procure em |
+  |---|---|
+  | regra ou cálculo do jogo | `src/domain/<contexto>/enterprise/<tema>/` |
+  | validação de entrada | `src/domain/campaign/enterprise/party-action/`; `src/domain/catalog/enterprise/*-input/` e `*-validation/`; `src/infra/content/zod-*-input-parser.ts` |
+  | checagem de tipo (`isRecord`), slug, situação do conteúdo | `src/domain/catalog/enterprise/value-objects/content/` |
+  | erro | `src/domain/<contexto>/application/use-cases/_errors/`; status HTTP em `src/infra/http/errors/` |
+  | porta | `src/core/ports/`; `src/domain/<contexto>/application/repositories/` |
+  | consulta ou gravação | `src/infra/database/drizzle/repositories/` e `mappers/` |
+  | resposta HTTP | `src/infra/http/presenters/` |
+  | dado, fake ou app de teste | `test/factories/`, `test/fakes/`, `test/repositories/`, `test/fixtures/content/`, `test/*.ts` |
 - **Testes:** unitários ao lado (`index.ts` → `index.test.ts`), com repositórios em memória (`test/repositories/`), factories (`test/factories/make-<x>/`) e fakes determinísticos (`test/fakes/`: `fixedSeed`, `fixedClock`, `sequentialIds`). E2E de controller ao lado (`index.controller.e2e-spec.ts`), com Supertest e banco isolado por execução. O nome de cada teste cita o requisito: `it('REQ-12: …')`.
 - **Erros:** classes de `DomainError` em `application/use-cases/_errors/`, cada uma com `code` do CONTRATO §4.
 - **Estilo:** Prettier (sem ponto e vírgula, aspas simples, vírgula final es5). Rode `npm run format` antes de terminar.
 - **Verificação:** cada tarefa é verificada pelos testes, por comando (`curl`/`client.http`) e pelo roteiro de testes. Nenhum endpoint de depuração fora do laboratório.
-- **Commits:** o autor faz. O agente só sugere a mensagem, sempre **em inglês**, no formato `type/short description in lowercase` (ex.: `chore/backend foundation`).
+- **Commits (2026-12-29):** o agente principal faz o commit local ao fim da etapa, com os checks aplicáveis verdes, a entrada do devlog pronta e só os arquivos da etapa (`git add` com os caminhos, mais `.claude/tempo.jsonl`). Mensagem sempre **em inglês**, no formato `type/short description in lowercase` (ex.: `chore/backend foundation`). Push só com a aprovação do autor. O commit do agente **não** conta como revisão do autor. Subagentes não fazem commit, só sugerem a mensagem. Exceção: na `/ajustes-voz`, commit só se o autor pedir.
 - **Docker (manual, só o autor):** o agente **nunca** abre ou fecha o Docker Desktop nem roda/para containers (`docker compose up/down/start/stop/restart/build`, `docker run/stop`). Quando algo precisar do Docker (e2e, migração, roteiro de testes), **pare e peça ao autor**: abrir o Docker Desktop e qual comando rodar (ex.: `docker compose up -d postgres`); ao terminar, diga o que ele pode derrubar. Comandos só de leitura (`docker compose ps`, `docker compose logs`) são permitidos para conferir o estado.
 - **Servidor do backend (manual, só o autor; 2026-11-17):** o agente **nunca** sobe nem para o backend (`npm run start:dev`, `npm run start`, `node dist/...`) nem encerra processos dele. Quando precisar do servidor no ar (roteiro de testes, `curl`, validação do frontend), **pare e peça ao autor**, como no Docker: qual comando rodar (ex.: `npm run start:dev`), a URL e como conferir (`curl http://localhost:3333/health`); ao terminar, diga o que ele pode parar. Os testes afetados (unitários e e2e) continuam com o agente. Ler o estado é permitido (ex.: `netstat` na porta, `curl` no servidor que o autor subiu).
 - **Comandos para o autor (2026-11-23):** o autor usa o **Git Bash**. Todo comando que ele precisa rodar vem **exato e pronto para colar**, em blocos numerados por terminal, começando com `cd /d/Github/Misadventure_Backend_V3`. Proibido: sintaxe PowerShell (`$env:X='…'`) e placeholders para ele substituir (`<CONTENT>`); use `X=valor comando` ou `export X="$(comando)"`. Diga o que parar antes (ex.: Ctrl+C no backend) e o que deve aparecer na saída.
@@ -138,7 +151,7 @@ TypeScript, NestJS, Drizzle ORM, PostgreSQL, Docker Compose, Vitest, Supertest; 
 - Trabalhe **somente dentro desta pasta** (`D:\Github\Misadventure_Backend_V3`). O frontend e qualquer outra pasta ficam fora, para leitura e para escrita.
 - Única exceção (autorizada em 2026-12-29): as pastas do próprio Claude Code em `~/.claude`: anexos do chat (`uploads/`) e saídas longas deste projeto, só para leitura; a memória deste projeto, para leitura e escrita.
 - Se uma tarefa exigir algo fora dela, **pare e peça ao autor**. Não contorne um bloqueio por outra ferramenta, script ou subagente.
-- O hook `.claude/hooks/scope-guard.mjs` bloqueia caminhos fora do projeto, segredos e comandos destrutivos; as permissões ficam em `.claude/settings.json`. Arquivos temporários também ficam dentro do projeto.
+- O hook `.claude/hooks/scope-guard.mjs` bloqueia caminhos fora do projeto, segredos e comandos destrutivos; as permissões ficam em `.claude/settings.json`. Arquivos temporários ficam em `.tmp/` (ignorada pelo Git); apague no fim o que você criou.
 
 ## Guardas automáticas
 
@@ -148,7 +161,7 @@ TypeScript, NestJS, Drizzle ORM, PostgreSQL, Docker Compose, Vitest, Supertest; 
 ## Comandos
 
 ```
-docker compose up -d        # o autor roda (ver "Docker" acima)
+docker compose up -d postgres assets       # o autor roda (ver "Docker" acima); sem os nomes, o container `backend` ocupa a porta 3333
 npm run start:dev           # o autor roda (ver "Servidor do backend" acima)
 npx vitest run <arquivos>                  # unitários afetados (/testar)
 npm run test:e2e -- <arquivos>             # e2e afetados (/testar)

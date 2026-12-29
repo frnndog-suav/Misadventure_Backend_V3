@@ -14,7 +14,7 @@ const EXT = /\.ts$/
 
 // Uma regra por proibição. A mensagem cita o princípio do CLAUDE.md.
 const RULES = [
-  { re: /\bMath\.random\s*\(/, msg: 'Math.random() é proibido; use a porta Rng com semente (princípio 3).' },
+  { re: /\bMath\.random\s*\(/, msg: 'Math.random() é proibido; use SeededRng com semente (princípio 3).' },
   { re: /\bDate\.now\s*\(|\bnew Date\s*\(/, msg: 'Relógio do sistema quebra o determinismo; use a porta Clock (princípio 3).' },
   { re: /\brandomUUID\b|['"](node:)?crypto['"]/, msg: 'IDs/aleatório do crypto são proibidos; use IdGenerator/Rng (princípio 3).' },
   { re: /from\s+['"]@nestjs\//, msg: 'O domínio não importa NestJS; a ligação fica em src/infra (princípio 2).' },

@@ -30,4 +30,4 @@ Diff da spec + resumo de impacto (domínio, infra/banco, contrato, cartas, saves
 ## 4. Depois de aprovado
 - Contrato afetado → `/contrato FEAT-nn` (antes de qualquer código).
 - Tarefa nova → **/tarefa T-xx** (com autorização).
-- Termine com **O que você faz agora**: commit sugerido (`tipo/descrição curta em minúsculas`) e se precisa ir ao frontend.
+- Commit local da spec aprovada (`CLAUDE.md`, Convenções, "Commits"). Se precisa ir ao frontend, termine com o AVISO DE FRONTEND.
