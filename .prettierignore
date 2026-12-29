@@ -8,4 +8,6 @@ package-lock.json
 docs
 CLAUDE.md
 .claude
+AGENTS.md
+.codex/
 .vscode

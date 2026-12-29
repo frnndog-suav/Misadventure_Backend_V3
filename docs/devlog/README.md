@@ -3,7 +3,7 @@
 Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto** lendo as entradas em ordem.
 
 ## Formato de uma entrada (`NNN-<ID>-<slug>.md`)
-- **Cabeçalho:** ID (T-xx ou FEAT-nn), data (AAAA-MM-DD), status (`concluída` | `concluída`), versão da spec, versão do contrato. Registros da `/ajustes-voz` usam `implementação pendente`, que só vira `concluída` quando a tarefa estiver `[x]` na spec, mesmo que o registro já esteja em commit.
+- **Cabeçalho:** ID (T-xx ou FEAT-nn), data (AAAA-MM-DD), status (`aguardando revisão` | `concluída`), versão da spec, versão do contrato. Registros de ajustes passados por voz, ainda sem implementação, usam `implementação pendente`, que só vira `concluída` quando a tarefa estiver `[x]` na spec, mesmo que o registro já esteja em commit.
 - **Objetivo**
 - **Decisões** (e onde estão na spec: `D-xx`, `REQ-xx`)
 - **Passos e comandos** (comandos completos, instalações com versão)
@@ -165,15 +165,14 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 145 | T-144 | [Contrato da FEAT-35](145-T-144-contrato-feat-35.md) | concluída |
 
 ## Como replicar
-1. `CLAUDE.md` com a constituição (domínio puro, determinístico, hexagonal; contrato primeiro; AVISO DE FRONTEND; instruções do README III.1).
+1. Instruções de trabalho próprias de cada IA, separadas entre si, com os princípios do projeto (domínio puro, determinístico, hexagonal; contrato primeiro; reutilização antes de criar; aviso ao frontend; instruções do README III.1).
 2. `docs/SPEC-BACKEND.md` com a arquitetura e a árvore de pastas (§3.2).
-3. `.claude/hooks/domain-guard.mjs` + `.claude/settings.json` (PostToolUse em Edit/Write/MultiEdit).
-4. Skills em `.claude/skills/`: `tarefa`, `mudar-spec`, `checar`, `testar`, `registrar-etapa`, `contrato`, `retorno-frontend`, `validar-cartas`, `ajustes-voz` (dinâmica padrão para ajustes por voz; só registra). A `testar` é a fonte única das regras de teste: só os afetados, uma vez, em segundo plano; suíte inteira só a pedido do autor.
-5. Agentes em `.claude/agents/`: `test-writer`, `domain-dev`, `infra-dev`, `spec-reviewer`, `content-author`.
-6. Reiniciar a sessão do Claude Code para carregar agentes e skills.
-7. `docs/devlog/tempo.html`: registro de tempo (array `SESSOES`); só a `/registrar-etapa` (passo 7) o altera: uma linha por etapa, com as horas de `node .claude/hooks/tempo.mjs fechar <ID>`, sem perguntar ao autor. Fora disso, não ler nem alterar.
-8. Convenções do autor (2026-11-14): mensagem de commit sugerida sempre em inglês; Docker ligado só para testar e desligado ao terminar. Revisão 2026-11-15: o Docker é manual (o autor abre o Docker Desktop e sobe/para containers; o agente só pede e confere com `docker compose ps`).
-9. No Codex, siga a seção **Operação do ambiente local** de `AGENTS.md`. As horas ficam a preencher pelo autor.
+3. Guarda automática do domínio, que roda após cada edição e bloqueia imports, I/O, relógio e aleatoriedade proibidos em `src/core/` e `src/domain/`. As mesmas regras no `eslint.config.mjs`.
+4. Procedimentos para: implementar uma tarefa com testes primeiro, mudar a spec, conferir a definição de pronto, rodar testes, registrar a etapa, tratar o contrato, aplicar o retorno do frontend, validar cartas e registrar ajustes passados por voz (só registra).
+5. Testes: só os afetados pela mudança, uma vez, sem repetir o que passou; suíte inteira só a pedido do autor.
+6. `docs/` é a única documentação comum às IAs do projeto e usa texto neutro: não cita nome de IA, arquivo de instruções nem comando de uma ferramenta.
+7. `docs/devlog/tempo.html`: registro de tempo (array `SESSOES`); uma linha por etapa, acrescentada só no registro da etapa, sem perguntar ao autor. Horas do registro automático, quando houver; sem medição, ficam a preencher pelo autor (`null`). Fora disso, não ler nem alterar.
+8. Convenções do autor (2026-11-14): mensagem de commit sugerida sempre em inglês; Docker ligado só para testar e desligado ao terminar. Revisão 2026-11-15: o Docker é manual (o autor abre o Docker Desktop e sobe/para containers). O servidor do backend também é só do autor.
 | 146 | T-145 | [Domínio dos assets](146-T-145-dominio-dos-assets.md) | concluída |
 | 147 | T-146 | [Infra e servidor de imagens](147-T-146-infra-e-servidor-de-imagens.md) | concluída |
 | 148 | T-147 | [Arte das cartas](148-T-147-arte-das-cartas.md) | concluída |
@@ -341,4 +340,5 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 310 | FEAT-54 | [Revisão do Momento 2 e pausa](310-FEAT-54-pausa.md) | concluída |
 | 311 | AJUSTES-VOZ | [Skill `/ajustes-voz`](311-AJUSTES-VOZ-skill.md) | concluída |
 | 312 | FEAT-55 | [Modelos 3D pontuais registrados e adiados](312-FEAT-55-modelos-3d-adiada.md) | concluída |
-| 313 | TESTES-AFETADOS | [Rodar só os testes necessários](313-TESTES-AFETADOS-instrucoes.md) | aguardando revisão |
+| 313 | TESTES-AFETADOS | [Rodar só os testes necessários](313-TESTES-AFETADOS-instrucoes.md) | concluída |
+| 314 | REUTILIZACAO | [Reutilização primeiro, trabalho mais rápido e instruções separadas](314-REUTILIZACAO-instrucoes.md) | aguardando revisão |

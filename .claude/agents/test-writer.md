@@ -18,7 +18,8 @@ O prompt traz o ID da tarefa, os REQs/Ds e as decisões já tomadas. Leia `CLAUD
 
 ## Unitários (domínio)
 - `index.test.ts` ao lado do caso de uso/value object; um `describe` por requisito; cada `it` cita o REQ: `it('REQ-16: …')`.
-- Monte o caso de uso com repositórios em memória (`test/repositories/`), factories (`test/factories/make-<x>/`) e fakes (`test/fakes/`: `fixedRng([...])`, `fixedClock('2026-…')`, `sequentialIds()`). Crie o fake/repositório/factory que faltar (são helpers de teste).
+- Monte o caso de uso com repositórios em memória (`test/repositories/`), factories (`test/factories/make-<x>/`) e fakes (`test/fakes/`: `fixedSeed()`, `fixedClock('2026-…')`, `sequentialIds()`).
+- **Reutilize fixtures e auxiliares** (princípio 11). Antes de criar um, procure em `test/` e nos testes vizinhos e siga a ordem: (1) usar o que existe, sem mudar; (2) ampliar, quando a diferença é pequena e serve aos usos atuais; (3) mover para um lugar compartilhado, quando está preso a um módulo; (4) criar, só quando nada serve, com o motivo em uma frase. Auxiliar que já existe em outro arquivo de teste não é copiado: vai para `test/`.
 - **Cada critério vira pelo menos um teste.** Cubra bordas: limite exato, teto, piso, arredondamento (README/Apêndice B), ação fora da fase da State Machine, **cada código de erro** (`result.isLeft()`, `result.value.code`, e que nada é lançado).
 - **RNG fixo** com valores escolhidos para o caso; comente a conta (ex.: `// D20 → 0.95 → 20`).
 - **Eventos:** verifique os `domainEvent` de `pullDomainEvents()` e a ordem.
@@ -36,4 +37,4 @@ O prompt traz o ID da tarefa, os REQs/Ds e as decisões já tomadas. Leia `CLAUD
 - Não testa fora do escopo.
 
 ## Ao terminar
-Rode **só os testes novos** (regras em `.claude/skills/testar/SKILL.md`) e confirme que falham **pelo motivo certo**. Responda com: arquivos criados; tabela **critério → teste**; ambiguidades; saída resumida.
+Rode **só os testes novos** (regras em `.claude/skills/testar/SKILL.md`) e confirme que falham **pelo motivo certo**. Responda com: arquivos criados; auxiliares reutilizados e o motivo de cada um criado; tabela **critério → teste**; ambiguidades; saída resumida.

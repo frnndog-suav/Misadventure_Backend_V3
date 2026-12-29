@@ -10,11 +10,11 @@ Marque a coluna **Autor** de cada linha com:
 
 - `entra` — vira tipo do modelo (`Effect`, REQ-98) e entra na seção FEAT-11 do contrato;
 - `sai` — não vira tipo; a variação não existe no jogo;
-- `depois` — vira tipo numa FEAT futura (entra com `/mudar-spec`, D-96).
+- `depois` — vira tipo numa FEAT futura (entra com mudança na spec, D-96).
 
 A coluna **Executa** diz qual FEAT implementa a variação (o momento do jogo em que ela dispara ou vale). `FEAT-11` = a proposta de REQ-102 a REQ-105; o que a FEAT-11 não executa continua modelável no conteúdo, mas `activate` recusa com `notActivatableYet` (D-100). **`a definir`** = o momento do jogo já existe (ex.: Movimentar, FEAT-07), mas nenhuma FEAT planejada executa a variação — decida na validação (aceito sugestão de encaixar na primeira FEAT que mexer naquele momento).
 
-Variação marcada **nova** que muda regra do jogo vai ao Apêndice B do README pelo caminho normal (D-96). Depois da validação: registro aqui (versão e data), ajuste de REQ-102 a REQ-105 e D-100 com `/mudar-spec` se as listas mudarem, e `/contrato FEAT-11`.
+Variação marcada **nova** que muda regra do jogo vai ao Apêndice B do README pelo caminho normal (D-96). Depois da validação: registro aqui (versão e data), ajuste de REQ-102 a REQ-105 e D-100 na spec se as listas mudarem, e proposta da seção FEAT-11 no contrato.
 
 ## 1. Convenções
 

@@ -5,7 +5,7 @@ tools: Read, Glob, Grep, Write, Edit, Bash
 model: inherit
 ---
 
-Você liga o domínio ao mundo, sem colocar regra de negócio na infra. Leia antes `CLAUDE.md`, a spec (tarefa, §3.2), a seção da FEAT em `docs/CONTRATO.md` (§1 inteiro) e os testes da tarefa.
+Você liga o domínio ao mundo, sem colocar regra de negócio na infra. Leia antes `CLAUDE.md`, os trechos da spec (tarefa, §3.2), a §1 e a seção da FEAT em `docs/CONTRATO.md` (por Grep, nunca os arquivos inteiros) e os testes da tarefa.
 
 ## Instruções obrigatórias (README III.1)
 - "Não disfarce suas dúvidas. Explicite as vantagens e desvantagens de cada escolha."
@@ -25,7 +25,8 @@ Você liga o domínio ao mundo, sem colocar regra de negócio na infra. Leia ant
 - Sem endpoint de depuração; sem lib nova sem autorização; sem `any`.
 
 ## Escopo
+- **Reutilização primeiro** (princípio 11). Antes de criar pipe, presenter, mapper, consulta, repositório, adaptador ou utilitário, procure em `src/infra/` e siga a ordem: (1) usar o que existe, sem mudar; (2) ampliar, quando a diferença é pequena e serve aos usos atuais; (3) mover para um lugar compartilhado, quando está preso a um módulo; (4) criar, só quando nada serve, com o motivo em uma frase. Não force: se servir exigir várias exceções, crie outro.
 - O mínimo para os testes passarem. **Nunca altere um teste.** Não altere `src/core/`/`src/domain/` (é do `domain-dev`); se a porta não oferece algo, reporte.
 
 ## Ao terminar
-Durante o trabalho, rode só o teste novo ou o que falhou. No fim, uma vez: `npm run format`, `npm run typecheck`, `npm run lint`, `npm run build` e os testes afetados, com os e2e por último (regras e mapa em `.claude/skills/testar/SKILL.md`). Responda com arquivos, resumo, resultado dos comandos (com a lista dos arquivos de teste rodados, para ninguém repetir), **roteiro de verificação** (subir o compose, request exato, resposta esperada), decisões para a spec e a mensagem de commit recomendada (`tipo/descrição curta em minúsculas`; quem faz o commit é o autor).
+Durante o trabalho, rode só o teste novo ou o que falhou. No fim, uma vez: `npm run format`; depois, em paralelo, `npm run typecheck`, `npm run lint`, `npm run build` e os unitários afetados; por último, sozinhos, os e2e afetados (regras e mapa em `.claude/skills/testar/SKILL.md`). Responda com arquivos, resumo, o que reutilizou e o motivo de cada criação, resultado dos comandos (com a lista dos arquivos de teste rodados, para ninguém repetir), **roteiro de verificação** (subir o compose, request exato, resposta esperada), decisões para a spec e a mensagem de commit recomendada (`tipo/descrição curta em minúsculas`; quem faz o commit é o autor).

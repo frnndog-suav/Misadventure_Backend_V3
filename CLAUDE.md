@@ -2,6 +2,14 @@
 
 Motor de regras **autoritativo** do Misadventures, um TCG/RPG cooperativo jogado em vezes alternadas. Toda regra (sorteios, cálculos, validação de ações, estado da partida) roda aqui; o frontend só exibe o estado e envia intenções (README II.1). Expõe HTTP + JSON nos momentos 1 e 2 e Socket.IO no momento 3.
 
+## Para quem valem estas instruções
+
+- Este arquivo e `.claude/` valem só para o Claude. Mais de uma IA trabalha no projeto, cada uma com as próprias instruções (decisão do autor, 2026-12-29).
+- Não leia, não siga e não altere instruções ou configurações de outra IA. Se o autor pedir uma mudança nelas, escreva só o que ele pediu, sem citar o Claude nem apontar para arquivos dele.
+- Não cite outra IA nas instruções do Claude.
+- O que é comum fica em `docs/`, a única documentação que as IAs compartilham.
+- `docs/` é neutra: não cite nome de IA, arquivo de instruções, skill, comando com barra nem agente. Escreva o que o projeto precisa, de um jeito que qualquer IA entenda; como fazer é escolha de cada uma. Registros antigos do devlog ficam como estão.
+
 ## Fontes da verdade
 
 | Documento | O que guarda | Onde vive |
@@ -28,7 +36,13 @@ Toda mudança de comportamento começa na spec. Mudança de **regra do jogo** co
 8. **Contrato primeiro.** Nenhum endpoint, campo, evento ou código de erro existe fora de `docs/CONTRATO.md`. Algo novo → `/contrato` antes do código.
 9. **TDD.** Todo REQ tem testes escritos a partir dos critérios Dado/Quando/Então antes da implementação: unitários no domínio (repositórios em memória, RNG/relógio/IDs fixos) e e2e com Supertest nos controllers. Durante a tarefa, rode só o teste novo ou o que falhou; no fim, uma vez, só os afetados, em segundo plano e sem pedir. Resultado verde não se repete, a tarefa só fecha com ele, e a suíte inteira só roda a pedido do autor. Regras e mapa: skill `/testar`.
 10. **Tipagem estrita.** Sem `any` (use `unknown` + validação). Uniões discriminadas por `type` para ações, eventos e variantes, com `switch` exaustivo (`const _exhaustive: never = x`).
-11. **Escopo fechado.** Só o que a tarefa pede. Ambiguidade real vira pergunta com uma opção recomendada.
+11. **Escopo fechado e reutilização primeiro.** Só o que a tarefa pede, sem opção, abstração ou refatoração que ela não cite. Ambiguidade real vira pergunta com uma opção recomendada. Antes de criar função, serviço, repositório, validador, tipo, consulta, utilitário, fixture ou auxiliar de teste, procure o que já existe e siga esta ordem:
+    1. **Usar** o que existe, sem mudar.
+    2. **Ampliar** o que existe, quando a diferença é pequena e serve aos usos atuais.
+    3. **Mover** para um lugar compartilhado, quando o que serve está preso a um módulo. Respeite as camadas (princípio 2).
+    4. **Criar**, só quando nada serve, com o motivo em uma frase.
+
+    Reutilizar não é forçar: se servir exigir várias exceções ou opções, criar outro sai mais barato. Não crie abstração para um uso futuro imaginado.
 12. **Regras do jogo: o README é a fonte.** Cite por seção (`README 19.2`), nunca copie. Leia o Apêndice B antes de apontar contradição (as decisões ali não se reabrem). Só sinalize o que **impede a implementação**; o resto segue a regra 4 do Apêndice B.
 13. **Idioma.** Identificadores, rotas e contrato em **inglês**; mensagens para o jogador em **pt-BR**. O glossário de CONTRATO §2 faz a ponte.
 14. **Dependências mínimas.** Toda biblioteca precisa de autorização do autor (README II.2). As autorizadas estão na spec §3.2.
@@ -81,7 +95,7 @@ Junto do aviso, diga ao autor, em lista, **o que ele faz agora**: commit (com a 
 
 **Ajustes por voz:** `/ajustes-voz` é a dinâmica padrão sempre que o autor abrir um chat de voz para passar ajustes, bugs ou melhorias, mesmo sem citar a skill. Um item por vez, só leitura até o "sim" do autor; depois dele, registra na spec e no devlog. A implementação vem depois, com `/tarefa T-xx` autorizada.
 
-**Antes de alterar qualquer funcionalidade**, consulte o índice do devlog e as entradas da área, e rode `git log --oneline -- <arquivos>`, para entender por que o código está como está.
+**Antes de alterar qualquer funcionalidade**, procure a área no índice do devlog, leia as entradas dela e rode `git log --oneline -- <arquivos>`, para entender por que o código está como está.
 
 Agentes (`.claude/agents/`):
 - `test-writer`: escreve os testes (unitários e e2e Supertest) a partir dos critérios, antes da implementação.
@@ -90,16 +104,27 @@ Agentes (`.claude/agents/`):
 - `spec-reviewer`: revisão somente leitura contra a spec, o contrato e esta constituição.
 - `content-author`: escreve e corrige cartas em `content/` no formato da spec.
 
+## Trabalhar rápido
+
+- **Paralelo por padrão:** leituras, buscas e checagens independentes vão na mesma resposta, cada uma na sua chamada. Só espere quando o próximo passo usa o resultado.
+- **Não espere parado:** testes, build e checagens demoradas rodam em segundo plano enquanto outra parte da mesma tarefa avança.
+- **Não repita comandos:** um resultado vale até mudar um arquivo que ele cobre.
+- **Leia só o trecho:** documentos enormes (regras, spec, contrato, índice do devlog) nunca são lidos inteiros; busque e leia o trecho. Não releia o que já está na conversa.
+- **Subagente só quando compensa:** cada um começa sem contexto e relê o projeto. Use em partes grandes e independentes, ou quando uma skill pedir. Mudança pequena é feita direto.
+- **Causa antes da tentativa:** se a segunda correção falhar, meça ou reproduza antes da terceira.
+- **Pergunte só o que muda o resultado:** o que os documentos, o código ou um padrão existente respondem não vira pergunta.
+- **Tarefa aberta** só bloqueia a próxima quando há dependência entre elas. A autorização do autor (princípio 15) continua necessária.
+
 ## Stack (autorizada)
 
-TypeScript, NestJS, Drizzle ORM, PostgreSQL, Docker Compose, Vitest, Supertest; Socket.IO só no momento 3 (FEAT-26). Ferramentas de apoio (Prettier, ESLint, SWC, paths, Zod, faker…) são propostas e autorizadas na FEAT-01 (spec §3.2). Hoje **nada está instalado**. Qualquer outra lib: pergunte.
+TypeScript, NestJS, Drizzle ORM, PostgreSQL, Docker Compose, Vitest, Supertest; Socket.IO só no momento 3 (FEAT-26). As ferramentas de apoio autorizadas estão na spec §3.2 e as versões instaladas, no `package.json`. Qualquer outra lib: pergunte.
 
 ## Convenções
 
 - **Arquitetura e pastas:** spec §3.2 (árvore completa). Alias `@/*` → `src/*`. Uma pasta por unidade com `index.ts` (`use-cases/create-party/index.ts`).
-- **Testes:** unitários ao lado (`index.ts` → `index.test.ts`), com repositórios em memória (`test/repositories/`), factories (`test/factories/make-<x>/`) e fakes determinísticos (`test/fakes/`: `fixedRng`, `fixedClock`, `sequentialIds`). E2E de controller ao lado (`index.controller.e2e-spec.ts`), com Supertest e banco isolado por execução. O nome de cada teste cita o requisito: `it('REQ-12: …')`.
+- **Testes:** unitários ao lado (`index.ts` → `index.test.ts`), com repositórios em memória (`test/repositories/`), factories (`test/factories/make-<x>/`) e fakes determinísticos (`test/fakes/`: `fixedSeed`, `fixedClock`, `sequentialIds`). E2E de controller ao lado (`index.controller.e2e-spec.ts`), com Supertest e banco isolado por execução. O nome de cada teste cita o requisito: `it('REQ-12: …')`.
 - **Erros:** classes de `DomainError` em `application/use-cases/_errors/`, cada uma com `code` do CONTRATO §4.
-- **Estilo:** Prettier (sem ponto e vírgula, aspas simples, vírgula final es5) a partir da FEAT-01. Rode `npm run format` antes de terminar.
+- **Estilo:** Prettier (sem ponto e vírgula, aspas simples, vírgula final es5). Rode `npm run format` antes de terminar.
 - **Verificação:** cada tarefa é verificada pelos testes, por comando (`curl`/`client.http`) e pelo roteiro de testes. Nenhum endpoint de depuração fora do laboratório.
 - **Commits:** o autor faz. O agente só sugere a mensagem, sempre **em inglês**, no formato `type/short description in lowercase` (ex.: `chore/backend foundation`).
 - **Docker (manual, só o autor):** o agente **nunca** abre ou fecha o Docker Desktop nem roda/para containers (`docker compose up/down/start/stop/restart/build`, `docker run/stop`). Quando algo precisar do Docker (e2e, migração, roteiro de testes), **pare e peça ao autor**: abrir o Docker Desktop e qual comando rodar (ex.: `docker compose up -d postgres`); ao terminar, diga o que ele pode derrubar. Comandos só de leitura (`docker compose ps`, `docker compose logs`) são permitidos para conferir o estado.
@@ -118,9 +143,9 @@ TypeScript, NestJS, Drizzle ORM, PostgreSQL, Docker Compose, Vitest, Supertest; 
 ## Guardas automáticas
 
 - Hook `.claude/hooks/domain-guard.mjs`: roda após cada edição em `src/core/` e `src/domain/` e bloqueia as violações dos princípios 2, 3 e 10. Também roda manualmente com `--all`.
-- As mesmas regras vão para o ESLint quando ele for instalado (FEAT-01).
+- As mesmas regras estão no ESLint (`eslint.config.mjs`).
 
-## Comandos (existem a partir da FEAT-01)
+## Comandos
 
 ```
 docker compose up -d        # o autor roda (ver "Docker" acima)
@@ -135,16 +160,15 @@ npm run format
 npm run format:check
 npm run build
 npm run validate:content -- <arquivo>
-node .claude/hooks/domain-guard.mjs --all     # já funciona
+node .claude/hooks/domain-guard.mjs --all
 ```
 
 ## Comandos no terminal
 Vale para os comandos que o agente executa, não para os entregues ao autor (ver "Comandos para o autor" em Convenções).
 
-- Execute um comando simples por vez, sem encadear com `;` ou `&&`.
+- Um comando simples por chamada, sem encadear com `;` ou `&&`: os encadeados podem parar à espera da aprovação do autor. Cada arquivo e cada verificação na sua chamada; as independentes, em paralelo.
 - Não use variáveis, laços `for` nem `<(...)`. Exceção: o prefixo `CONTENT_DIR=test/fixtures/content` nos testes e2e.
 - Não faça `cd` para a raiz do projeto; você já está nela.
 - Não use redirecionamento de entrada (`<`).
 - Para comparar arquivos ignorando CRLF, use `diff --strip-trailing-cr arquivo1 arquivo2`.
 - Use caminhos literais, sem variáveis como `$U` ou `$f`.
-- Faça uma chamada separada para cada arquivo e cada verificação.

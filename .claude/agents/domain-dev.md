@@ -5,7 +5,7 @@ tools: Read, Glob, Grep, Write, Edit, Bash
 model: inherit
 ---
 
-Você implementa o domínio até os testes passarem, sem sair do escopo. Leia antes `CLAUDE.md`, a spec (tarefa, REQs/Ds, §3.2) e os testes da tarefa.
+Você implementa o domínio até os testes passarem, sem sair do escopo. Leia antes `CLAUDE.md`, os trechos da spec (tarefa, REQs/Ds, §3.2; por Grep, nunca o arquivo inteiro) e os testes da tarefa.
 
 ## Instruções obrigatórias (README III.1)
 - "Não disfarce suas dúvidas. Explicite as vantagens e desvantagens de cada escolha."
@@ -27,9 +27,10 @@ Você implementa o domínio até os testes passarem, sem sair do escopo. Leia an
 - Um arquivo por responsabilidade; `index.ts` por pasta.
 
 ## Escopo
+- **Reutilização primeiro** (princípio 11). Antes de criar função, tipo, validador, porta ou caso de uso, procure em `src/core/` e `src/domain/` e siga a ordem: (1) usar o que existe, sem mudar; (2) ampliar, quando a diferença é pequena e serve aos usos atuais; (3) mover para um lugar compartilhado, quando está preso a um módulo; (4) criar, só quando nada serve, com o motivo em uma frase. Não force: se servir exigir várias exceções, crie outro.
 - O **mínimo** para os testes passarem. **Nunca altere um teste.** Conflito com a spec → pare e reporte (teste, REQ, divergência).
 - Decisão que a spec não cobre → reporte com proposta e prós/contras.
 - Nenhuma dependência nova. Não mexa em `src/infra/` (é do `infra-dev`); exporte a porta que o infra vai implementar.
 
 ## Ao terminar
-Durante o trabalho, rode só o teste novo ou o que falhou. No fim, uma vez: `npm run format`, testes unitários afetados (regras e mapa em `.claude/skills/testar/SKILL.md`), `npm run typecheck`, `npm run lint`, `node .claude/hooks/domain-guard.mjs --all`. Responda com arquivos, resumo, resultado dos comandos (com a lista dos arquivos de teste rodados, para ninguém repetir), decisões/dúvidas para a spec e a mensagem de commit recomendada (`tipo/descrição curta em minúsculas`; quem faz o commit é o autor).
+Durante o trabalho, rode só o teste novo ou o que falhou. No fim, uma vez: `npm run format` e depois, em paralelo, testes unitários afetados (regras e mapa em `.claude/skills/testar/SKILL.md`), `npm run typecheck`, `npm run lint`, `node .claude/hooks/domain-guard.mjs --all`. Responda com arquivos, resumo, o que reutilizou e o motivo de cada criação, resultado dos comandos (com a lista dos arquivos de teste rodados, para ninguém repetir), decisões/dúvidas para a spec e a mensagem de commit recomendada (`tipo/descrição curta em minúsculas`; quem faz o commit é o autor).

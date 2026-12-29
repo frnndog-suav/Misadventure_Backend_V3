@@ -5,13 +5,14 @@ description: Roda a definição de pronto do backend - guarda do domínio, tipos
 
 # /checar — definição de pronto
 
-Rode nesta ordem e **não pare no primeiro erro** (colete tudo). Comando que ainda não existe (antes da FEAT-01) → "não configurado".
+Rode os itens 1 a 6 **em paralelo**, cada um na sua chamada e os demorados em segundo plano. O item 7 vem depois que todos terminarem. **Não pare no primeiro erro** (colete tudo).
 1. `node .claude/hooks/domain-guard.mjs --all`
 2. `npm run typecheck`
 3. `npm run lint`
 4. `npm run format:check`
-5. `npm run build` (apague `dist/` depois)
-6. **/testar** (só os afetados; os e2e por último, sem outra carga)
+5. `npm run build`
+6. **/testar**: unitários afetados
+7. **/testar**: e2e afetados, sozinhos (com outra carga, falham por tempo)
 
 **Reaproveite:** resultado verde que nenhuma mudança posterior tocou não roda de novo; informe-o como reaproveitado. **Só documentação mudou** (`docs/**`, `*.md`, `.claude/**`): não rode testes nem build, salvo as exceções do mapa da `/testar`.
 

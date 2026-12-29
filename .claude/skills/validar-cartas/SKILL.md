@@ -10,14 +10,10 @@ Arquivo: **$ARGUMENTS** (vazio → pergunte e sugira os arquivos de `content/`).
 
 ## 1. Rodar
 `npm run validate:content -- <arquivo>` (sai com código 1 só quando há erro).
-Se o validador ainda não existe (antes da FEAT-04), diga isso e pare: a regra é não validar "de olho".
+Nunca valide "de olho": se o comando não rodar, diga isso e pare.
 
 ## 2. Interpretar
-Agrupe por carta (id); separe **erros** (bloqueiam) de **avisos**. Para cada um, causa provável e correção:
-
-| Problema | Causa comum | Correção |
-|---|---|---|
-| *(preenchida com os códigos reais do validador na FEAT-04)* | | |
+Agrupe por carta (id); separe **erros** (bloqueiam) de **avisos**. Para cada um, dê a causa provável e a correção. Os textos do validador estão em `src/infra/content/content-messages.ts`.
 
 ## 3. Regras
 - Carta que não cabe no modelo: **não force** com gambiarra no dado. Descreva o caso de forma genérica e sugira **/mudar-spec**.

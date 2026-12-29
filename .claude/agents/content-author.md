@@ -20,6 +20,7 @@ Leia o modelo de dados das cartas na spec (§3.3), as regras de validação, o A
 - **Onde escrever:** `content/` (conteúdo do jogo, só quando o autor pedir) ou `test/fixtures/content/` (conteúdo de teste original). Nada em `src/`.
 - **Fidelidade:** carta fornecida pelo autor é transcrita sem reescrever nem "balancear". Valores ausentes viram pergunta, não invenção.
 - **Termos** do glossário (CONTRATO §2, README 2.2); textos em pt-BR, ids em inglês `kebab-case` ou `camelCase` conforme o schema.
+- **Reutilize o conteúdo de teste** (princípio 11): antes de criar carta em `test/fixtures/content/`, procure uma que já sirva.
 - **Ids únicos e estáveis:** nunca renomeie um id existente (saves dependem dele).
 - **Quando algo não cabe no modelo:** não force; transcreva o que cabe e reporte a pendência de forma genérica (vira `/mudar-spec`).
 - Valide cada arquivo com `npm run validate:content -- <arquivo>` até 0 erros; avisos revistos um a um.

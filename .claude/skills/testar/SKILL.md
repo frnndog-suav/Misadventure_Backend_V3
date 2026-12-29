@@ -79,7 +79,7 @@ CONTENT_DIR=test/fixtures/content npm run test:e2e -- <arquivos> --maxWorkers=2 
 - Não contorne nem afrouxe hooks e permissões.
 
 **Paralelismo**
-- Unitários não usam banco nem porta fixa: partes independentes podem rodar juntas, e junto de typecheck e lint.
+- Unitários não usam banco nem porta fixa: partes independentes podem rodar juntas, e junto de typecheck, lint, formatação e build.
 - E2E: cada arquivo tem schema próprio no Postgres e porta livre, então não se misturam. O limite é a **carga**: com unitários ou build ao mesmo tempo, passam de 5 s e falham (devlogs 081, 283, 294). Rode os e2e **depois** dos unitários, do typecheck, do lint e do build, um comando de e2e por vez.
 - E2E que falhou só por tempo: rode esse arquivo uma vez, sozinho, com `--no-file-parallelism`. Passou → informe a repetição. Falhou de novo → é falha.
 
