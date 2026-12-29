@@ -3,7 +3,7 @@
 Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto** lendo as entradas em ordem.
 
 ## Formato de uma entrada (`NNN-<ID>-<slug>.md`)
-- **Cabeçalho:** ID (T-xx ou FEAT-nn), data (AAAA-MM-DD), status (`concluída` | `concluída`), versão da spec, versão do contrato.
+- **Cabeçalho:** ID (T-xx ou FEAT-nn), data (AAAA-MM-DD), status (`concluída` | `concluída`), versão da spec, versão do contrato. Registros da `/ajustes-voz` usam `implementação pendente`, que só vira `concluída` quando a tarefa estiver `[x]` na spec, mesmo que o registro já esteja em commit.
 - **Objetivo**
 - **Decisões** (e onde estão na spec: `D-xx`, `REQ-xx`)
 - **Passos e comandos** (comandos completos, instalações com versão)
@@ -168,7 +168,7 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 1. `CLAUDE.md` com a constituição (domínio puro, determinístico, hexagonal; contrato primeiro; AVISO DE FRONTEND; instruções do README III.1).
 2. `docs/SPEC-BACKEND.md` com a arquitetura e a árvore de pastas (§3.2).
 3. `.claude/hooks/domain-guard.mjs` + `.claude/settings.json` (PostToolUse em Edit/Write/MultiEdit).
-4. Skills em `.claude/skills/`: `tarefa`, `mudar-spec`, `checar`, `testar`, `registrar-etapa`, `contrato`, `retorno-frontend`, `validar-cartas`.
+4. Skills em `.claude/skills/`: `tarefa`, `mudar-spec`, `checar`, `testar`, `registrar-etapa`, `contrato`, `retorno-frontend`, `validar-cartas`, `ajustes-voz` (dinâmica padrão para ajustes por voz; só registra).
 5. Agentes em `.claude/agents/`: `test-writer`, `domain-dev`, `infra-dev`, `spec-reviewer`, `content-author`.
 6. Reiniciar a sessão do Claude Code para carregar agentes e skills.
 7. `docs/devlog/tempo.html`: registro de tempo (array `SESSOES`); só a `/registrar-etapa` (passo 7) o altera: uma linha por etapa, com as horas de `node .claude/hooks/tempo.mjs fechar <ID>`, sem perguntar ao autor. Fora disso, não ler nem alterar.
@@ -339,3 +339,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 308 | T-258 | [Aplicação da calibragem](308-T-258-calibragem.md) | concluída |
 | 309 | T-258 | [Encerramento da FEAT-54](309-T-258-encerramento-feat-54.md) | concluída |
 | 310 | FEAT-54 | [Revisão do Momento 2 e pausa](310-FEAT-54-pausa.md) | concluída |
+| 311 | AJUSTES-VOZ | [Skill `/ajustes-voz`](311-AJUSTES-VOZ-skill.md) | aguardando revisão |

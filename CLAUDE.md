@@ -69,6 +69,7 @@ Junto do aviso, diga ao autor, em lista, **o que ele faz agora**: commit (com a 
 
 | Quero… | Use |
 |---|---|
+| Passar ajustes, bugs ou melhorias por voz (só registra) | `/ajustes-voz` |
 | Implementar uma tarefa | `/tarefa T-xx` |
 | Mudar um comportamento, ou planejar uma FEAT do roadmap em REQs e tarefas | `/mudar-spec <descrição>` |
 | Confirmar, pedir mudança ou propor o contrato de uma FEAT; marcar `implementado (BE)` | `/contrato <FEAT-nn ou resposta do frontend>` |
@@ -77,6 +78,8 @@ Junto do aviso, diga ao autor, em lista, **o que ele faz agora**: commit (com a 
 | Rodar os testes afetados (ou `tudo`) | `/testar` |
 | Registrar uma etapa no devlog | `/registrar-etapa` (a `/tarefa` já chama) |
 | Validar um arquivo de cartas | `/validar-cartas <arquivo>` |
+
+**Ajustes por voz:** `/ajustes-voz` é a dinâmica padrão sempre que o autor abrir um chat de voz para passar ajustes, bugs ou melhorias, mesmo sem citar a skill. Um item por vez, só leitura até o "sim" do autor; depois dele, registra na spec e no devlog. A implementação vem depois, com `/tarefa T-xx` autorizada.
 
 **Antes de alterar qualquer funcionalidade**, consulte o índice do devlog e as entradas da área, e rode `git log --oneline -- <arquivos>`, para entender por que o código está como está.
 
