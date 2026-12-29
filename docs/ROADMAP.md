@@ -1,6 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
 
-> **Versão:** 1.144 · **Data:** 2026-12-28
+> **Versão:** 1.145 · **Data:** 2026-12-29
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -105,7 +105,7 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | FEAT-50 | Combate por turnos visíveis, informações ocultas do inimigo, dicas dos objetivos, avatar dos ajudantes e limite de 40 ciclos (pedido do autor de 2026-12-28, B.33; [CONTRATO v1.171](CONTRATO.md#feat-50--combate-por-turnos-visíveis-informações-ocultas-e-dicas--validado)) | 13.3, 18.1, 19.1 | validado | validado |
 | FEAT-51 | Recuperar sem mexer nas cartas e dicas diretas dos objetivos (pedido do autor de 2026-12-28, B.34; CONTRATO v1.173) | 12.5, 3.2 | aguardando outro lado | a fazer |
 | FEAT-52 | Reforço de ataque com cartas da mão (B.34; CONTRATO v1.174) | 19.3 | aguardando outro lado | pronto |
-| FEAT-53 | Técnica de classe (B.34; CONTRATO v1.173) | 8.9 | a fazer | a fazer |
+| FEAT-53 | Técnica de classe (B.34; CONTRATO v1.173) | 8.9 | aguardando outro lado | a fazer |
 | FEAT-54 | Calibragem dos inimigos, só conteúdo (B.34; CONTRATO v1.173) | 18.1, 28.1 | não se aplica | a fazer |
 
 #### Pausa obrigatória para teste do autor
@@ -397,3 +397,5 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.142 | 2026-12-28 | FEAT-51 a FEAT-54 `acordado` (CONTRATO v1.173). FEAT-51 pronta no frontend com MSW (T-380), à espera do backend; FEAT-52 e FEAT-53 liberadas no frontend (T-381, T-382). |
 | 1.143 | 2026-12-28 | FEAT-52 pronta no frontend com MSW (T-381), à espera do backend. |
 | 1.144 | 2026-12-28 | FEAT-52 pronta no backend (T-254, CONTRATO v1.174). Pendente integração do frontend contra a API real. |
+| 1.144 | 2026-12-29 | FEAT-53 pronta no frontend com MSW (T-382), à espera do backend. |
+| 1.145 | 2026-12-29 | Junta as duas versões 1.144, escritas em paralelo. FEAT-52: BE `pronto` (`implementado (BE)`, T-254), falta validar na API real. FEAT-53: FE pronto com MSW (T-382), à espera do backend. |
