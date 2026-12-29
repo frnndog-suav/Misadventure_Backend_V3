@@ -343,3 +343,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 313 | TESTES-AFETADOS | [Rodar só os testes necessários](313-TESTES-AFETADOS-instrucoes.md) | concluída |
 | 314 | REUTILIZACAO | [Reutilização primeiro, trabalho mais rápido e instruções separadas](314-REUTILIZACAO-instrucoes.md) | aguardando revisão |
 | 315 | INSTRUCOES | [Auditoria das instruções de trabalho](315-INSTRUCOES-auditoria.md) | aguardando revisão |
+| 316 | FEAT-56 a FEAT-59 | [Revisão do contrato e diagnóstico do Reforço](316-FEAT-56-revisao-contrato.md) | aguardando revisão |

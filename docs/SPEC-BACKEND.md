@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.147 · **Data:** 2026-12-29
+> **Versão da spec:** 1.148 · **Data:** 2026-12-29
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -771,6 +771,7 @@ Contrato: CONTRATO v1.169, seção FEAT-50 (`acordado`), com os cenários 1 a 12
 - **REQ-317.** Dado o turno humano com ataque disponível, quando consultar o combate, então listar as cópias elegíveis em ordem da mão pelos essenciais e adicionais de todas as especializações das classes ativas. Principal prevalece. Sem ataque ou classe ativa, retornar lista vazia.
 - **REQ-318.** Dadas cópias distintas e elegíveis, quando pedir prévia, então devolver partes em português, teto e ataques sem consumir estado ou RNG. Aplicar os onze parâmetros do contrato (inteiros 0–1000), principais primeiro, um grupo por atributo e dupla mista pelos dois essenciais com uma carta cada. Maximizar o bônus das sinérgicas.
 - **REQ-319.** Dado ataque básico válido, quando reforçado, então descartar antes do acerto, emitir combatAttackBoosted imediatamente antes do dano mesmo no erro e preservar o descarte ao encerrar. Sem seleção, manter comportamento. Recusar duplicata (400), ausência na mão ou inelegibilidade (409) sem consumo em ambas as rotas.
+- **REQ-327 — Prévia em grupo (CONTRATO FEAT-52 e FEAT-22).** Dado um grupo com ajudantes de IA no turno de combate do humano (`pendingCombatDecision.type: "turn"`), quando pedir a prévia com cópias de `boostableCards` e o `combatId` e o `turnId` correntes, então `200` com a mesma conta do solo, sem mudar estado, `revision` ou RNG. `combatId` ou `turnId` antigo → `409` `combatDecisionExpired`, como no ataque. Com decisão de outro tipo (`roster`, `invite`, `order`, `reward`) → `409` `combatDecisionPending`.
 
 ### FEAT-53 — Técnica de classe (README 8.9, B.34, CONTRATO v1.177)
 
@@ -1074,6 +1075,8 @@ Contrato: CONTRATO v1.169, seção FEAT-50 (`acordado`), com os cenários 1 a 12
 
 - **D-241 — Calibragem (FEAT-54; aprovada pelo autor, 2026-12-29).** (a) Só `123-123-123`. O contrato diz "todas as coleções publicadas", mas também "só na primeira dimensão": `base` é da dimensão seguinte (`releaseOrder` 3) e as coleções `t192-*` e `mesa` são de teste, com valores 0 de propósito. O Reino em Obras não usa cartas de combate de outras coleções. Contra: `base` continua com Precisão 2. (b) Comando único, como `migrate:abilities`, com registro em `content/enemy-calibration.json`, que também serve de cópia dos valores anteriores. (c) Valores de Elite e Chefe do contrato mantidos após simulação com o motor real (12 classes, habilidades dos inimigos, Reforço com o melhor grupo da mão, equipamentos sorteados, sem habilidades, itens, efeitos de equipamento nem fuga). Vitórias do jogador, hoje → ajustado: Comum, Pico 10, sem equipamento 62% → 39% e só com arma comum 99% → 88%; Elite, Pico 35, arma + 2 peças comuns ou incomuns 99% → 88%; Chefe, Pico 60, arma + 2 peças incomuns ou raras 91% → 68%; chefe final, mesmo equipamento, 37% → 33%. Contra: sem equipamento, Elite e Chefe ficam praticamente invencíveis (1% e 0%).
 
+- **D-242 — Id do Ferreiro Arcano (aprovada pelo autor, 2026-12-29; substitui a D-139 a).** O id passa a ser `arcane-smith`, o do conteúdo publicado e do CONTEUDO-CLASSES. Pró: segue o kebab-case das outras 47 especializações e não mexe em conteúdo nem no contrato. Contra: saves de teste antigos com `arcaneSmith` deixam de ter o encantamento extra. Alternativa descartada: mudar o conteúdo para `arcaneSmith`, que quebraria o contrato já validado.
+
 ## 4. Tarefas
 
 A entrega do Momento 2 termina com a pausa obrigatória do ROADMAP §3. O autor testa a versão com um humano e ajudantes de IA antes de autorizar explicitamente o Momento 3. A FEAT-25 a FEAT-28 e seus trabalhos preparatórios ficam bloqueados até essa autorização.
@@ -1233,6 +1236,10 @@ Contrato necessário (seção FEAT-11, a propor pelo backend com `/contrato FEAT
 - [x] **T-71 — Oficina do Artífice (REQ-153, D-133, D-134).** Ação universal com Artífice ativo, 1 PA, desconto de 50%, teto +6, sem encantar, repetível; efeito `repairEquipment` com marca de reparo.
 - [x] **T-72 — Venda de equipamento modificado (REQ-154).** Valor de venda e projeção do mercado com refino, encantamentos ligados, marcas de reparo e quebra.
 - [x] **T-73 — Campanhas e validação integrada (REQ-145 a REQ-154).** Catálogo temporário e campanhas no padrão da T-66 (ferreiro com encantamentos de elemento e de efeito, equipamento em +6 para testar a quebra, receita, Artífice ativo e com Ferreiro Arcano). Depois das verificações do autor, `implementado (BE)`; `validado` após o retorno integrado. Preparador e campanhas no devlog 089 (FEAT-17 `implementado (BE)` no CONTRATO v0.86); Concluída no devlog 090 (FEAT-17 `validado`, CONTRATO v0.87).
+
+#### Correção do Ferreiro Arcano
+
+- [ ] **T-260 — Id do Ferreiro Arcano (D-242).** Trocar o id no domínio, nos testes e no preparador da FEAT-17. Antes, contar os saves com `arcaneSmith`. **Verificação:** unitários do ferreiro e um teste que confere o id contra o conteúdo de fábrica.
 
 ### FEAT-18 — Montarias e Estábulo
 
@@ -1502,6 +1509,7 @@ Contrato necessário: já `acordado` (CONTRATO v1.169, com os esclarecimentos de
 ### FEAT-52 — Reforço de ataque
 
 - [x] **T-254 — Reforço (REQ-317 a REQ-319, D-239).** Implementação e oito cenários HTTP no backend. Validada pelo frontend.
+- [ ] **T-259 — Corrigir a prévia do Reforço em grupo (REQ-327).** Primeiro um e2e que falha, com um ajudante no grupo; depois a correção só no caso de uso da prévia. **Verificação:** o e2e novo, os do Reforço e o pedido da prévia no grupo "Batatinha".
 
 ### FEAT-51 — Recuperar e dicas diretas
 
@@ -1771,3 +1779,4 @@ Contrato necessário: já `acordado` (CONTRATO v1.169, com os esclarecimentos de
 | 1.145 | 2026-12-29 | T-257 e T-258 marcadas como concluídas conforme os devlogs 307 a 309. FEAT-54 validada no CONTRATO v1.181. |
 | 1.146 | 2026-12-29 | FEAT-55 (modelos 3D pontuais) registrada como adiada no §1, conforme README B.36 e ROADMAP v1.153. Sem REQ, decisão ou tarefa. |
 | 1.147 | 2026-12-29 | Só redação: §3.2, a regra do catálogo de efeitos (FEAT-11) e D-01, D-06, D-101, D-220 e outras decisões passam a texto neutro, sem citar ferramentas de trabalho. Nenhum comportamento, requisito ou tarefa mudou. |
+| 1.148 | 2026-12-29 | Correções aprovadas pelo autor: REQ-327 e T-259 (prévia do Reforço em grupo com ajudantes), D-242 e T-260 (id do Ferreiro Arcano; substitui a D-139 a). |
