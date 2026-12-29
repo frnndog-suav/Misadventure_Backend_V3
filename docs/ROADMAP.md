@@ -1,6 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
 
-> **Versão:** 1.151 · **Data:** 2026-12-29
+> **Versão:** 1.152 · **Data:** 2026-12-29
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -106,7 +106,7 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | FEAT-51 | Recuperar sem mexer nas cartas e dicas diretas dos objetivos (pedido do autor de 2026-12-28, B.34; CONTRATO v1.177) | 12.5, 3.2 | validado | validado |
 | FEAT-52 | Reforço de ataque com cartas da mão (B.34; CONTRATO v1.175) | 19.3 | validado | validado |
 | FEAT-53 | Técnica de classe (B.34; CONTRATO v1.179) | 8.9 | validado | validado |
-| FEAT-54 | Calibragem dos inimigos, só conteúdo (B.34; CONTRATO v1.180) | 18.1, 28.1 | não se aplica | pronto |
+| FEAT-54 | Calibragem dos inimigos, só conteúdo (B.34; CONTRATO v1.181) | 18.1, 28.1 | não se aplica | validado |
 
 #### Pausa obrigatória para teste do autor
 
@@ -405,3 +405,4 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.149 | 2026-12-29 | FEAT-53 pronta no backend (T-256, CONTRATO v1.178). Pendente validação do frontend na API real. |
 | 1.150 | 2026-12-29 | FEAT-53 `validado` nos dois lados (T-384, CONTRATO v1.179). O frontend validou os seis cenários na API real. |
 | 1.151 | 2026-12-29 | FEAT-54 pronta no backend (T-258, CONTRATO v1.180). Pendente validação integrada. |
+| 1.152 | 2026-12-29 | FEAT-54 validada (CONTRATO v1.181, devlog 543). Três cenários aprovados. |

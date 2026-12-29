@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.180 · **Data:** 2026-12-29
+> **Versão do contrato:** 1.181 · **Data:** 2026-12-29
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -6270,7 +6270,7 @@ interface GameConfigValues {
 5. Em combate, sem Vigor, com menos de 2 cartas, com a trava não cumprida ou sem básica no deck → `available: false` com o motivo, e a ação é recusada com `techniqueUnavailable`.
 6. No começo da vez seguinte do jogador, volta a ficar disponível.
 
-### FEAT-54 — Calibragem dos inimigos (só conteúdo) — `implementado (BE)`
+### FEAT-54 — Calibragem dos inimigos (só conteúdo) — `validado`
 
 README 18.1, 28.1 e B.34 (AH6). **Sem mudança de formato, tela ou MSW.** A primeira dimensão usa apenas O Reino em Obras (`123-123-123`). A calibragem abrange os 128 inimigos das cartas de combate e o chefe final. A coleção da dimensão seguinte e as de teste permanecem intactas.
 
@@ -6674,3 +6674,4 @@ interface ActivatableEffect {
 | 1.178 | 2026-12-29 | BE | FEAT-53 `implementado (BE)` (T-256). Os seis cenários cobertos por e2e. Formato inalterado; esclarecidas a ordem das recusas, `notString` e `paymentRestricted`. Falta o frontend validar na API real (health 1.178). |
 | 1.179 | 2026-12-29 | FE | FEAT-53 `validado` (T-384, SPEC-FRONTEND v2.200). O frontend confirmou os seis cenários na API real (health 1.178), sem MSW. Sem mudança de formato. |
 | 1.180 | 2026-12-29 | BE | FEAT-54 `implementado (BE)` (T-258). Simulação de elites e chefes concluída antes da gravação (D-241). Três cenários aprovados no backend. Pendente validação integrada. |
+| 1.181 | 2026-12-29 | FE | FEAT-54 `validado` na API real (devlog 543). Combate novo e catálogo conferidos com as evidências da T-258. |

@@ -32,6 +32,8 @@ Após bloqueio do cache SWC no sandbox, passaram fora dele 43/43 testes e 1/1 E2
 
 ## Ponte com o frontend
 
-CONTRATO 1.180 e ROADMAP 1.151. Pendente conferir a API real e encaminhar os dois documentos completos. Validar sem MSW um combate novo e conferir os três cenários com as evidências do backend. Lobo sem Sombra passou de Precisão 1, Esquiva 0, Defesa 3 e Vida 24 para 17, 4, 2 e 19. Aguardar retorno antes de fechar a FEAT-54.
+Após o commit a1a0492, GET http://localhost:3333/health retornou HTTP 200 com `{"status":"ok","contractVersion":"1.180"}` na API real. Aviso preparado com CONTRATO 1.180 e ROADMAP 1.151 completos. Validar sem MSW um combate novo e conferir os três cenários com as evidências do backend. Lobo sem Sombra passou de Precisão 1, Esquiva 0, Defesa 3 e Vida 24 para 17, 4, 2 e 19. Aguardar retorno antes de fechar a FEAT-54.
+
+Retorno recebido sem divergências. FEAT-54 encerrada na [entrada 309](309-T-258-encerramento-feat-54.md).
 
 Commit sugerido `feat/calibrate first dimension enemies (feat-54 t-258)`
