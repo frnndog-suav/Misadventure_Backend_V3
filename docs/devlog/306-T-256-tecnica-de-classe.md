@@ -57,6 +57,8 @@ Para recriar os grupos: `node test/prepare-feat-53.cjs base.goblin-ambush`, com 
 
 ## Retomada
 
-Aguardar a validação do frontend. Só então marcar `validado` no contrato e no roadmap. Depois vem a FEAT-54, com autorização.
+Em 2026-12-29, o frontend confirmou os seis cenários na API real (1.178). Copiados `docs/CONTRATO.md` v1.179 e `docs/ROADMAP.md` v1.150 com a FEAT-53 validada nos dois lados. Atualizados `src/infra/http/contract-version.ts` e `src/infra/http/controllers/health/index.controller.e2e-spec.ts` (REQ-01, D-06).
+
+Os dois documentos conferem com as cópias do frontend. `npm run test:e2e -- src/infra/http/controllers/health/index.controller.e2e-spec.ts` passou com PostgreSQL (1/1) fora do sandbox após erro de cache nativo do SWC. Na API real, `GET http://localhost:3333/health` retornou HTTP 200 com `{"status":"ok","contractVersion":"1.179"}`. FEAT-53 encerrada. A FEAT-54 aguarda autorização.
 
 Commit sugerido: `feat/add class technique (feat-53 t-256)`

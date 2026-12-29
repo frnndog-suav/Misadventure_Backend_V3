@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.178 · **Data:** 2026-12-29
+> **Versão do contrato:** 1.179 · **Data:** 2026-12-29
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -6214,7 +6214,7 @@ interface GameConfigValues {
 7. Com a trava não cumprida → `boostableCards: []`.
 8. Ataque sem `boostCopyIds` → igual a hoje.
 
-### FEAT-53 — Técnica de classe — `implementado (BE)`
+### FEAT-53 — Técnica de classe — `validado`
 
 README 8.9 e B.34 (AH2 e AH5); SPEC-FRONTEND REQ-362. **Altera** a FEAT-04 (`ClassDefinition`), a FEAT-39 (`POST /parties`), a FEAT-11 (`PrepareAction`) e a FEAT-03.
 
@@ -6672,3 +6672,4 @@ interface ActivatableEffect {
 | 1.176 | 2026-12-29 | BE | FEAT-51 `implementado (BE)` (T-255). FEAT-09 e FEAT-50 alinhadas ao acordo da v1.173. |
 | 1.177 | 2026-12-29 | FE | FEAT-51 `validado` (T-384, SPEC-FRONTEND v2.199). O frontend confirmou os quatro cenários na API real (health 1.176), sem MSW. Sem mudança de formato. |
 | 1.178 | 2026-12-29 | BE | FEAT-53 `implementado (BE)` (T-256). Os seis cenários cobertos por e2e. Formato inalterado; esclarecidas a ordem das recusas, `notString` e `paymentRestricted`. Falta o frontend validar na API real (health 1.178). |
+| 1.179 | 2026-12-29 | FE | FEAT-53 `validado` (T-384, SPEC-FRONTEND v2.200). O frontend confirmou os seis cenários na API real (health 1.178), sem MSW. Sem mudança de formato. |
