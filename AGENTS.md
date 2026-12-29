@@ -94,3 +94,13 @@ Use o mapa para selecionar as consultas da tarefa e mantenha o conteúdo técnic
 > **COLE NO CHAT DO BACKEND — Prompt de retomada**
 >
 > Implemente a `T-xx`. Consulte os critérios de `REQ-xx` e a decisão `D-yy` aplicável. Retome de <entrada do devlog ou ponto atual>. Execute os testes afetados, registre a etapa e entregue o roteiro de verificação.
+
+## Comandos no terminal
+
+- Execute um comando simples por vez, sem encadear com `;` ou `&&`.
+- Não use variáveis, laços `for` nem `<(...)`. Exceção: variáveis de ambiente do projeto antes do comando (ex.: `PORT=3333 npm test` no Git Bash).
+- Não faça `cd` para a raiz do projeto; você já está nela.
+- Não use redirecionamento de entrada (`<`).
+- Para comparar arquivos ignorando CRLF, use `diff --strip-trailing-cr arquivo1 arquivo2` no Git Bash ou `& 'C:/Program Files/Git/usr/bin/diff.exe' --strip-trailing-cr arquivo1 arquivo2` no PowerShell.
+- Use caminhos literais, sem variáveis como `$U` ou `$f`.
+- Faça uma chamada separada para cada arquivo e cada verificação.
