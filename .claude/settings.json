@@ -3,14 +3,20 @@
     "UserPromptSubmit": [
       {
         "hooks": [
-          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/tempo.mjs\" evento prompt" }
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/tempo.mjs\" evento prompt"
+          }
         ]
       }
     ],
     "Stop": [
       {
         "hooks": [
-          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/tempo.mjs\" evento stop" }
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/tempo.mjs\" evento stop"
+          }
         ]
       }
     ],
@@ -24,9 +30,27 @@
           }
         ]
       }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Read|Edit|Write|MultiEdit|NotebookEdit|Glob|Grep|LSP|Bash|PowerShell|Monitor",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/scope-guard.mjs"
+            ],
+            "timeout": 15,
+            "onFailure": "block"
+          }
+        ]
+      }
     ]
   },
-   "permissions": {
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "disableBypassPermissionsMode": "disable",
     "allow": [
       "Bash(npm run *)",
       "Bash(npm pkg *)",
@@ -46,12 +70,133 @@
       "Bash(cp package.json *)",
       "Bash(cp package-lock.json *)",
       "PowerShell(Set-Location *)",
-"PowerShell(npx *)"
+      "PowerShell(npx *)",
+      "Read(/**)",
+      "Edit(/**)",
+      "PowerShell(npm run *)",
+      "Bash(npm test *)",
+      "PowerShell(npm test *)",
+      "Bash(git status *)",
+      "PowerShell(git status *)",
+      "Bash(git diff *)",
+      "PowerShell(git diff *)",
+      "Bash(git log *)",
+      "PowerShell(git log *)",
+      "PowerShell(git add *)",
+      "PowerShell(git commit *)",
+      "Bash(git branch *)",
+      "PowerShell(git branch *)",
+      "Bash(git switch *)",
+      "PowerShell(git switch *)",
+      "Bash(git checkout *)",
+      "PowerShell(git checkout *)"
+    ],
+    "ask": [
+      "Edit(/.claude/settings*.json)",
+      "Edit(/.claude/hooks/**)",
+      "Bash(git push *)",
+      "PowerShell(git push *)",
+      "Bash(git pull *)",
+      "PowerShell(git pull *)",
+      "Bash(git merge *)",
+      "PowerShell(git merge *)",
+      "Bash(git rebase *)",
+      "PowerShell(git rebase *)",
+      "Bash(gh pr create *)",
+      "PowerShell(gh pr create *)",
+      "Bash(gh pr merge *)",
+      "PowerShell(gh pr merge *)",
+      "Bash(npm install *)",
+      "PowerShell(npm install *)",
+      "Bash(npm i *)",
+      "PowerShell(npm i *)",
+      "Bash(npm add *)",
+      "PowerShell(npm add *)",
+      "Bash(npm ci *)",
+      "PowerShell(npm ci *)",
+      "Bash(npm uninstall *)",
+      "PowerShell(npm uninstall *)",
+      "Bash(npm remove *)",
+      "PowerShell(npm remove *)",
+      "Bash(npm update *)",
+      "PowerShell(npm update *)",
+      "Bash(npm audit fix *)",
+      "PowerShell(npm audit fix *)",
+      "Bash(npm pkg set *)",
+      "PowerShell(npm pkg set *)",
+      "Bash(npm pkg delete *)",
+      "PowerShell(npm pkg delete *)",
+      "Bash(npm publish *)",
+      "PowerShell(npm publish *)",
+      "Bash(docker push *)",
+      "PowerShell(docker push *)",
+      "Bash(npm run db:*)",
+      "PowerShell(npm run db:*)",
+      "Bash(npm run migrate:*)",
+      "PowerShell(npm run migrate:*)",
+      "Bash(npx drizzle-kit *)",
+      "PowerShell(npx drizzle-kit *)",
+      "Bash(docker exec *)",
+      "PowerShell(docker exec *)",
+      "Bash(docker compose exec *)",
+      "PowerShell(docker compose exec *)",
+      "Bash(docker compose down *)",
+      "PowerShell(docker compose down *)",
+      "Bash(docker volume *)",
+      "PowerShell(docker volume *)"
     ],
     "deny": [
       "Bash(git push --force*)",
       "Bash(sudo *)",
-      "Read(**/.env*)"
+      "Read(**/.env*)",
+      "Read(!.env.example)",
+      "Edit(**/.env*)",
+      "Edit(!.env.example)",
+      "Read(**/*.pem)",
+      "Edit(**/*.pem)",
+      "Read(**/*.key)",
+      "Edit(**/*.key)",
+      "Read(**/*.pfx)",
+      "Edit(**/*.pfx)",
+      "Read(**/*.p12)",
+      "Edit(**/*.p12)",
+      "Read(**/*.crt)",
+      "Edit(**/*.crt)",
+      "Read(**/*.cer)",
+      "Edit(**/*.cer)",
+      "Read(**/id_rsa*)",
+      "Edit(**/id_rsa*)",
+      "Read(**/id_ed25519*)",
+      "Edit(**/id_ed25519*)",
+      "Read(**/credentials.*)",
+      "Edit(**/credentials.*)",
+      "Read(**/secrets.*)",
+      "Edit(**/secrets.*)",
+      "Bash(rm -r*)",
+      "Bash(rm -R*)",
+      "Bash(rm -f*)",
+      "PowerShell(Remove-Item *-Recurse*)",
+      "PowerShell(Remove-Item *-Force*)",
+      "Bash(git push * --force*)",
+      "Bash(git push -f*)",
+      "PowerShell(git push --force*)",
+      "PowerShell(git push * --force*)",
+      "PowerShell(git push -f*)",
+      "Bash(git reset --hard*)",
+      "PowerShell(git reset --hard*)",
+      "Bash(git clean *)",
+      "PowerShell(git clean *)",
+      "Bash(npm install -g*)",
+      "PowerShell(npm install -g*)",
+      "Bash(npm i -g*)",
+      "PowerShell(npm i -g*)",
+      "Bash(reg *)",
+      "PowerShell(reg *)",
+      "Bash(runas *)",
+      "PowerShell(runas *)",
+      "Bash(winget *)",
+      "PowerShell(winget *)",
+      "PowerShell(npm run start*)"
     ]
   }
 }

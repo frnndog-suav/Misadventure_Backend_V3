@@ -105,6 +105,13 @@ TypeScript, NestJS, Drizzle ORM, PostgreSQL, Docker Compose, Vitest, Supertest; 
 - **Mensagem para o frontend (2026-11-24):** sempre que o autor precisar levar algo ao frontend, entregue o **comando completo** para a sessão de lá (ex.: `/retorno-backend …`) num único bloco pronto para colar, já com todos os dados reais (URL, versões, IDs das campanhas, saídas que ele colou aqui, resultados esperados). Nunca use placeholders nem peça que ele monte ou complete a mensagem. Se o dado ainda não existe (ex.: saída de um comando que ele vai rodar), peça a saída primeiro e depois entregue o comando pronto.
 - **Datas** absolutas (AAAA-MM-DD) em tudo o que é registrado.
 
+## Escopo: só esta pasta
+
+- Trabalhe **somente dentro desta pasta** (`D:\Github\Misadventure_Backend_V3`). O frontend e qualquer outra pasta ficam fora, para leitura e para escrita.
+- Única exceção (autorizada em 2026-12-29): as pastas do próprio Claude Code em `~/.claude`: anexos do chat (`uploads/`) e saídas longas deste projeto, só para leitura; a memória deste projeto, para leitura e escrita.
+- Se uma tarefa exigir algo fora dela, **pare e peça ao autor**. Não contorne um bloqueio por outra ferramenta, script ou subagente.
+- O hook `.claude/hooks/scope-guard.mjs` bloqueia caminhos fora do projeto, segredos e comandos destrutivos; as permissões ficam em `.claude/settings.json`. Arquivos temporários também ficam dentro do projeto.
+
 ## Guardas automáticas
 
 - Hook `.claude/hooks/domain-guard.mjs`: roda após cada edição em `src/core/` e `src/domain/` e bloqueia as violações dos princípios 2, 3 e 10. Também roda manualmente com `--all`.
