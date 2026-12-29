@@ -37,7 +37,7 @@ Mostre o diff ao autor e **espere aprovação** antes de gravar.
 Mesmo modelo da §3 do contrato (endpoints, tipos TypeScript, cenários). Códigos de erro em §4; termos novos em §2. Situação `proposto (BE)`. Mostre e espere aprovação.
 
 ## 4. Marcar `implementado (BE)`
-Pré-requisitos: todas as tarefas da FEAT `[x]` na spec; e2e de cada cenário de validação passando (cite os testes). Marque a seção `implementado (BE)`; coluna BE da FEAT no ROADMAP → `pronto` (ROADMAP também é compartilhado: versão e histórico).
+Pré-requisitos: todas as tarefas da FEAT `[x]` na spec; e2e de cada cenário de validação passando (cite os testes; reaproveite o resultado verde, regras em `/testar`). Marque a seção `implementado (BE)`; coluna BE da FEAT no ROADMAP → `pronto` (ROADMAP também é compartilhado: versão e histórico).
 
 ## 5. Gravar e avisar
 1. Incremente a versão do contrato; linha no histórico §5 com data, lado `BE` e resumo.

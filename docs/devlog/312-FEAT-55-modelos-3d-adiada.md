@@ -1,6 +1,6 @@
 # 312 — FEAT-55 — Modelos 3D pontuais registrados e adiados
 
-2026-12-29 · aguardando revisão · SPEC-BACKEND v1.146 · CONTRATO v1.181 (sem mudança)
+2026-12-29 · concluída · SPEC-BACKEND v1.146 · CONTRATO v1.181 (sem mudança)
 
 ## Objetivo
 

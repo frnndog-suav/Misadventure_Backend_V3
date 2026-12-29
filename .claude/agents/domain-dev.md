@@ -32,4 +32,4 @@ Você implementa o domínio até os testes passarem, sem sair do escopo. Leia an
 - Nenhuma dependência nova. Não mexa em `src/infra/` (é do `infra-dev`); exporte a porta que o infra vai implementar.
 
 ## Ao terminar
-`npm run format`, testes afetados (`/testar`), `npm run typecheck`, `npm run lint`, `node .claude/hooks/domain-guard.mjs --all`. Responda com arquivos, resumo, resultado dos comandos, decisões/dúvidas para a spec e a mensagem de commit recomendada (`tipo/descrição curta em minúsculas`; quem faz o commit é o autor).
+Durante o trabalho, rode só o teste novo ou o que falhou. No fim, uma vez: `npm run format`, testes unitários afetados (regras e mapa em `.claude/skills/testar/SKILL.md`), `npm run typecheck`, `npm run lint`, `node .claude/hooks/domain-guard.mjs --all`. Responda com arquivos, resumo, resultado dos comandos (com a lista dos arquivos de teste rodados, para ninguém repetir), decisões/dúvidas para a spec e a mensagem de commit recomendada (`tipo/descrição curta em minúsculas`; quem faz o commit é o autor).

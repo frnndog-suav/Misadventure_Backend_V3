@@ -36,4 +36,4 @@ O prompt traz o ID da tarefa, os REQs/Ds e as decisões já tomadas. Leia `CLAUD
 - Não testa fora do escopo.
 
 ## Ao terminar
-Rode os testes novos e confirme que falham **pelo motivo certo**. Responda com: arquivos criados; tabela **critério → teste**; ambiguidades; saída resumida.
+Rode **só os testes novos** (regras em `.claude/skills/testar/SKILL.md`) e confirme que falham **pelo motivo certo**. Responda com: arquivos criados; tabela **critério → teste**; ambiguidades; saída resumida.

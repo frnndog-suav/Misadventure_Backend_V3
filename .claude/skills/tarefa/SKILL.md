@@ -35,21 +35,23 @@ Procure lacunas: bordas, ordem de aplicação, arredondamentos, códigos de erro
 **Quem escreve:** você mesmo, por padrão. O agente **test-writer** só entra quando a tarefa muda o domínio e a infra ao mesmo tempo, ou tem muitos critérios. O prompt dele leva: ID, REQs, decisões do passo 2, seções da spec/contrato a ler, e a ordem de ler `.claude/agents/test-writer.md` primeiro.
 - Unitários do domínio com repositórios em memória e fakes (`fixedRng`, `fixedClock`, `sequentialIds`).
 - Se a tarefa toca um controller: e2e com Supertest (`*.e2e-spec.ts`) cobrindo os cenários de validação do contrato, incluindo os erros.
-Rode e confirme que **falham pelo motivo certo**.
+Rode **só os testes novos** e confirme que **falham pelo motivo certo**. Se o `test-writer` já confirmou, não repita.
 
 ## 4. Implementar (green)
 Siga `.claude/agents/domain-dev.md` (domínio) e `.claude/agents/infra-dev.md` (infra) nas partes tocadas. Se delegar, cada agente lê a própria definição primeiro.
 - O mínimo para os testes passarem. **Nunca altere um teste para fazê-lo passar.** Teste contradiz a spec → pare e pergunte.
+- Enquanto implementa, rode só o teste novo ou o que falhou, filtrando pelo nome. Os afetados rodam uma vez, no passo 6 (regras: `/testar`).
 
 ## 5. Verificação
 Sem endpoints de depuração. Diga o comando ou request (`curl`/`client.http`) que mostra o resultado.
 
 ## 6. Definição de pronto
-`npm run format` e **/checar**. Tudo verde.
+`npm run format` e **/checar**. Os testes afetados rodam aqui, uma vez, em segundo plano; se um agente já os rodou e nada mudou depois, reaproveite. Enquanto rodam, adiante a revisão (passo 7) e o devlog. **Só passe ao passo 8 com o resultado verde.**
 
 ## 7. Revisão
 - Tarefa que muda REQ ou domínio → agente **spec-reviewer** com o ID.
 - Só infra/docs → revise o `git diff` você mesmo contra a spec e o contrato.
+- Informe ao revisor o resultado dos testes; ele não os roda de novo. Correção depois da revisão → só os testes que falharam e os do que a correção tocou.
 
 ## 8. Fechar e PARAR
 1. Marque `[x]` na spec; decisões → `D-xx`/critério, versão, histórico.

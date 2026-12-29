@@ -26,7 +26,7 @@ Toda mudança de comportamento começa na spec. Mudança de **regra do jogo** co
 6. **Cartas são dados.** O conteúdo fica em `content/` (JSON validado por schema) e entra pela porta `CardCatalog`. O domínio não conhece nenhuma carta específica: regra que surge de uma carta é generalizada.
 7. **Valores ajustáveis vêm de configuração.** Os valores do Apêndice A do README entram por uma configuração injetada (base do laboratório, FEAT-03), nunca como número fixo espalhado no código.
 8. **Contrato primeiro.** Nenhum endpoint, campo, evento ou código de erro existe fora de `docs/CONTRATO.md`. Algo novo → `/contrato` antes do código.
-9. **TDD.** Todo REQ tem testes escritos a partir dos critérios Dado/Quando/Então antes da implementação: unitários no domínio (repositórios em memória, RNG/relógio/IDs fixos) e e2e com Supertest nos controllers. Ao fim de uma tarefa, rodam só os testes afetados.
+9. **TDD.** Todo REQ tem testes escritos a partir dos critérios Dado/Quando/Então antes da implementação: unitários no domínio (repositórios em memória, RNG/relógio/IDs fixos) e e2e com Supertest nos controllers. Durante a tarefa, rode só o teste novo ou o que falhou; no fim, uma vez, só os afetados, em segundo plano e sem pedir. Resultado verde não se repete, a tarefa só fecha com ele, e a suíte inteira só roda a pedido do autor. Regras e mapa: skill `/testar`.
 10. **Tipagem estrita.** Sem `any` (use `unknown` + validação). Uniões discriminadas por `type` para ações, eventos e variantes, com `switch` exaustivo (`const _exhaustive: never = x`).
 11. **Escopo fechado.** Só o que a tarefa pede. Ambiguidade real vira pergunta com uma opção recomendada.
 12. **Regras do jogo: o README é a fonte.** Cite por seção (`README 19.2`), nunca copie. Leia o Apêndice B antes de apontar contradição (as decisões ali não se reabrem). Só sinalize o que **impede a implementação**; o resto segue a regra 4 do Apêndice B.
@@ -75,7 +75,7 @@ Junto do aviso, diga ao autor, em lista, **o que ele faz agora**: commit (com a 
 | Confirmar, pedir mudança ou propor o contrato de uma FEAT; marcar `implementado (BE)` | `/contrato <FEAT-nn ou resposta do frontend>` |
 | Aplicar o que veio do frontend (resultado de validação, README/ROADMAP novos) | `/retorno-frontend <conteúdo colado>` |
 | Conferir a definição de pronto | `/checar` |
-| Rodar os testes afetados (ou `tudo`) | `/testar` |
+| Rodar os testes afetados (`tudo` só a pedido do autor) | `/testar` |
 | Registrar uma etapa no devlog | `/registrar-etapa` (a `/tarefa` já chama) |
 | Validar um arquivo de cartas | `/validar-cartas <arquivo>` |
 
@@ -103,7 +103,7 @@ TypeScript, NestJS, Drizzle ORM, PostgreSQL, Docker Compose, Vitest, Supertest; 
 - **Verificação:** cada tarefa é verificada pelos testes, por comando (`curl`/`client.http`) e pelo roteiro de testes. Nenhum endpoint de depuração fora do laboratório.
 - **Commits:** o autor faz. O agente só sugere a mensagem, sempre **em inglês**, no formato `type/short description in lowercase` (ex.: `chore/backend foundation`).
 - **Docker (manual, só o autor):** o agente **nunca** abre ou fecha o Docker Desktop nem roda/para containers (`docker compose up/down/start/stop/restart/build`, `docker run/stop`). Quando algo precisar do Docker (e2e, migração, roteiro de testes), **pare e peça ao autor**: abrir o Docker Desktop e qual comando rodar (ex.: `docker compose up -d postgres`); ao terminar, diga o que ele pode derrubar. Comandos só de leitura (`docker compose ps`, `docker compose logs`) são permitidos para conferir o estado.
-- **Servidor do backend (manual, só o autor; 2026-11-17):** o agente **nunca** sobe nem para o backend (`npm run start:dev`, `npm run start`, `node dist/...`) nem encerra processos dele. Quando precisar do servidor no ar (roteiro de testes, `curl`, validação do frontend), **pare e peça ao autor**, como no Docker: qual comando rodar (ex.: `npm run start:dev`), a URL e como conferir (`curl http://localhost:3333/health`); ao terminar, diga o que ele pode parar. Testes (`npm test`, `npm run test:e2e`) continuam com o agente. Ler o estado é permitido (ex.: `netstat` na porta, `curl` no servidor que o autor subiu).
+- **Servidor do backend (manual, só o autor; 2026-11-17):** o agente **nunca** sobe nem para o backend (`npm run start:dev`, `npm run start`, `node dist/...`) nem encerra processos dele. Quando precisar do servidor no ar (roteiro de testes, `curl`, validação do frontend), **pare e peça ao autor**, como no Docker: qual comando rodar (ex.: `npm run start:dev`), a URL e como conferir (`curl http://localhost:3333/health`); ao terminar, diga o que ele pode parar. Os testes afetados (unitários e e2e) continuam com o agente. Ler o estado é permitido (ex.: `netstat` na porta, `curl` no servidor que o autor subiu).
 - **Comandos para o autor (2026-11-23):** o autor usa o **Git Bash**. Todo comando que ele precisa rodar vem **exato e pronto para colar**, em blocos numerados por terminal, começando com `cd /d/Github/Misadventure_Backend_V3`. Proibido: sintaxe PowerShell (`$env:X='…'`) e placeholders para ele substituir (`<CONTENT>`); use `X=valor comando` ou `export X="$(comando)"`. Diga o que parar antes (ex.: Ctrl+C no backend) e o que deve aparecer na saída.
 - **Mensagem para o frontend (2026-11-24):** sempre que o autor precisar levar algo ao frontend, entregue o **comando completo** para a sessão de lá (ex.: `/retorno-backend …`) num único bloco pronto para colar, já com todos os dados reais (URL, versões, IDs das campanhas, saídas que ele colou aqui, resultados esperados). Nunca use placeholders nem peça que ele monte ou complete a mensagem. Se o dado ainda não existe (ex.: saída de um comando que ele vai rodar), peça a saída primeiro e depois entregue o comando pronto.
 - **Datas** absolutas (AAAA-MM-DD) em tudo o que é registrado.
@@ -125,9 +125,10 @@ TypeScript, NestJS, Drizzle ORM, PostgreSQL, Docker Compose, Vitest, Supertest; 
 ```
 docker compose up -d        # o autor roda (ver "Docker" acima)
 npm run start:dev           # o autor roda (ver "Servidor do backend" acima)
-npm test
-npx vitest related --run <arquivos>
-npm run test:e2e
+npx vitest run <arquivos>                  # unitários afetados (/testar)
+npm run test:e2e -- <arquivos>             # e2e afetados (/testar)
+npm test                                   # unitários inteiros: só a pedido do autor
+npm run test:e2e                           # e2e inteiros: só a pedido do autor
 npm run typecheck
 npm run lint
 npm run format

@@ -168,7 +168,7 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 1. `CLAUDE.md` com a constituição (domínio puro, determinístico, hexagonal; contrato primeiro; AVISO DE FRONTEND; instruções do README III.1).
 2. `docs/SPEC-BACKEND.md` com a arquitetura e a árvore de pastas (§3.2).
 3. `.claude/hooks/domain-guard.mjs` + `.claude/settings.json` (PostToolUse em Edit/Write/MultiEdit).
-4. Skills em `.claude/skills/`: `tarefa`, `mudar-spec`, `checar`, `testar`, `registrar-etapa`, `contrato`, `retorno-frontend`, `validar-cartas`, `ajustes-voz` (dinâmica padrão para ajustes por voz; só registra).
+4. Skills em `.claude/skills/`: `tarefa`, `mudar-spec`, `checar`, `testar`, `registrar-etapa`, `contrato`, `retorno-frontend`, `validar-cartas`, `ajustes-voz` (dinâmica padrão para ajustes por voz; só registra). A `testar` é a fonte única das regras de teste: só os afetados, uma vez, em segundo plano; suíte inteira só a pedido do autor.
 5. Agentes em `.claude/agents/`: `test-writer`, `domain-dev`, `infra-dev`, `spec-reviewer`, `content-author`.
 6. Reiniciar a sessão do Claude Code para carregar agentes e skills.
 7. `docs/devlog/tempo.html`: registro de tempo (array `SESSOES`); só a `/registrar-etapa` (passo 7) o altera: uma linha por etapa, com as horas de `node .claude/hooks/tempo.mjs fechar <ID>`, sem perguntar ao autor. Fora disso, não ler nem alterar.
@@ -340,4 +340,5 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 309 | T-258 | [Encerramento da FEAT-54](309-T-258-encerramento-feat-54.md) | concluída |
 | 310 | FEAT-54 | [Revisão do Momento 2 e pausa](310-FEAT-54-pausa.md) | concluída |
 | 311 | AJUSTES-VOZ | [Skill `/ajustes-voz`](311-AJUSTES-VOZ-skill.md) | concluída |
-| 312 | FEAT-55 | [Modelos 3D pontuais registrados e adiados](312-FEAT-55-modelos-3d-adiada.md) | aguardando revisão |
+| 312 | FEAT-55 | [Modelos 3D pontuais registrados e adiados](312-FEAT-55-modelos-3d-adiada.md) | concluída |
+| 313 | TESTES-AFETADOS | [Rodar só os testes necessários](313-TESTES-AFETADOS-instrucoes.md) | aguardando revisão |

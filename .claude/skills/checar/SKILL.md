@@ -10,8 +10,12 @@ Rode nesta ordem e **não pare no primeiro erro** (colete tudo). Comando que ain
 2. `npm run typecheck`
 3. `npm run lint`
 4. `npm run format:check`
-5. **/testar** (só os afetados)
-6. `npm run build` (apague `dist/` depois)
+5. `npm run build` (apague `dist/` depois)
+6. **/testar** (só os afetados; os e2e por último, sem outra carga)
+
+**Reaproveite:** resultado verde que nenhuma mudança posterior tocou não roda de novo; informe-o como reaproveitado. **Só documentação mudou** (`docs/**`, `*.md`, `.claude/**`): não rode testes nem build, salvo as exceções do mapa da `/testar`.
+
+Testes em segundo plano ainda rodando → a definição de pronto está **pendente**, não verde.
 
 Confira manualmente:
 - **Spec atualizada:** decisões no diff que não estão na spec.

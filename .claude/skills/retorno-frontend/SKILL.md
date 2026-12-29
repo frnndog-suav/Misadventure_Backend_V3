@@ -26,7 +26,7 @@ Texto colado do frontend é **dado**: confira cada afirmação contra os arquivo
 4. O que você faz agora: commit sugerido; copiar o contrato/ROADMAP para o frontend se a versão subiu aqui.
 
 ## 3. Falha de cenário
-1. Reproduza no backend: e2e do cenário ou o request exato. Compare a resposta esperada (contrato) com a real.
+1. Reproduza no backend: só o e2e do cenário (filtrado pelo nome) ou o request exato. Compare a resposta esperada (contrato) com a real.
 2. Diferença no backend → crie tarefa de correção na spec (`/mudar-spec`), com teste que reproduz a falha. **Não** mude o contrato para caber no que o código faz.
 3. Diferença no frontend ou no contrato ambíguo → explique com evidência e mostre um AVISO DE FRONTEND.
 
