@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.184 · **Data:** 2026-12-29
+> **Versão do contrato:** 1.185 · **Data:** 2026-12-29
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -406,7 +406,7 @@ Base dos nomes no código dos dois lados e dos termos com destaque e tooltip (RE
 | Carta principal / secundária | `role` (`main`, `secondary`) | em `boostableCards` |
 | Técnica de classe | `classTechnique` / `useClassTechnique` | não é `ability` |
 
-### 2.27 Pedidos da revisão de voz (README 8.2, 8.9, 11.4, 19.3) — FEAT-56 a FEAT-59 — `proposto (BE)`
+### 2.27 Pedidos da revisão de voz (README 8.2, 8.9, 11.4, 19.3) — FEAT-56 a FEAT-59 — `acordado`
 
 | Termo | Identificador | Observação |
 |---|---|---|
@@ -5116,7 +5116,7 @@ SPEC-FRONTEND T-396. O README 8.2 já permite. A recusa atual contradiz a regra.
 3. Fechar e reabrir a sessão → igual.
 4. Com 59 cartas → continua `deckTooSmall`.
 
-### Aditivo FEAT-39 — Travas e textos diretos das classes — `proposto (BE)`
+### Aditivo FEAT-39 — Travas e textos diretos das classes — `acordado`
 
 README 8.2, 8.7 e 8.8; SPEC-FRONTEND T-413.
 
@@ -6359,7 +6359,7 @@ README 18.1, 28.1 e B.34 (AH6). **Sem mudança de formato, tela ou MSW.** A prim
 2. Com cada classe, Pico 10 e sem equipamento, o ataque básico fere todo inimigo comum.
 3. Rodar o ajuste duas vezes dá o mesmo resultado que uma.
 
-### FEAT-56 — Técnica de classe no combate — `proposto (BE)`
+### FEAT-56 — Técnica de classe no combate — `acordado`
 
 README 8.9 e B.38 (AL1); SPEC-FRONTEND T-386. **Altera** a FEAT-53, a FEAT-13 (`CombatAction`) e a FEAT-03. **Ordem de entrega:** o frontend precisa aceitar a ausência de `usesPerTurn` antes de o backend atualizado entrar em uso.
 
@@ -6375,6 +6375,7 @@ type CombatAction =
 - `classTechniques[]` não muda de forma. `available` e `unavailableReason` passam a valer por classe e também no combate.
 - Fora do combate, continua a operação `useClassTechnique` do Preparar.
 - **Disponibilidade (v1.184):** a Técnica não entra em `availableActions`, também no combate; quem a libera é `classTechniques[].available`. A operação do Preparar enviada durante o combate recebe `techniqueUnavailable`.
+- **Esclarecimento (v1.185):** `available` só é `true` quando a Técnica seria aceita naquele momento. No turno de outro participante, durante outra decisão pendente e depois do primeiro ataque, é `false`, com o motivo em `unavailableReason`.
 - Saem `techniqueUsesPerTurn` da configuração do laboratório e `usesPerTurn` de `ClassDefinition.techniques`: o limite é fixo. O frontend passa a aceitar a ausência antes da troca. Enviar a chave no `PATCH /lab/config` passa a dar `unknownKey`; laboratório e grupos já salvos com ela a ignoram e usam o limite de 1.
 - Depois do uso, a resposta traz mão, Vigor e `boostableCards` atualizados. O turno e a fase de preparação continuam. `combatUpdates` vem vazio.
 - **Recusas:** as da FEAT-53, precedidas por `staleCombat` e `staleCombatTurn` no solo. Em grupo com ajudantes, `combatId` ou `turnId` antigo recebe `combatDecisionExpired`, como nas outras ações de combate (FEAT-22). Depois do primeiro ataque, `techniqueUnavailable` com o motivo "A preparação deste turno já acabou.".
@@ -6390,7 +6391,7 @@ type CombatAction =
 6. Mudar de ciclo não renova. Na próxima vez do jogador, volta a `true`.
 7. Combate na vez de outro participante: vale o uso que restou desde a última vez do jogador.
 
-### FEAT-57 — Cartas do descarte — `proposto (BE)`
+### FEAT-57 — Cartas do descarte — `acordado`
 
 README 6.5; SPEC-FRONTEND T-394. **Altera** `PlayerState` (FEAT-09).
 
@@ -6417,7 +6418,7 @@ interface PlayerState {
 4. Um efeito que tira uma carta do meio → as outras mantêm a ordem.
 5. Encerrar e reabrir a sessão → mesma lista, na mesma ordem.
 
-### FEAT-58 — Avisos de mercado, ferreiro e recuperação — `proposto (BE)`
+### FEAT-58 — Avisos de mercado, ferreiro e recuperação — `acordado`
 
 README 11.4 e B.35 (AI2); SPEC-FRONTEND T-405. **Altera** a FEAT-21 (`DomainEvent`). **Ordem de entrega:** o frontend precisa conhecer os três tipos antes de o backend enviá-los, porque um tipo desconhecido faz o cliente recusar a resposta inteira.
 
@@ -6444,7 +6445,7 @@ type DomainEvent = /* cabeçalho atual */ & (
 2. Ajudante ferido usa Recuperar → `recovered` com `healed: true`. Com a vida cheia → `false`.
 3. Reenviar o pedido com a mesma chave → os mesmos acontecimentos, com os mesmos `id`.
 
-### FEAT-59 — Inimigos que impedem o Reforço — `proposto (BE)`
+### FEAT-59 — Inimigos que impedem o Reforço — `acordado`
 
 README 13.3, 17.5, 19.3 e B.38 (AL2); SPEC-FRONTEND T-412. **Altera** a FEAT-52, a FEAT-11 (`Activation`) e a FEAT-43. **Ordem de entrega (v1.184):** o frontend precisa conhecer `forbidAttackBoost` antes de a habilidade entrar no conteúdo.
 
@@ -6470,6 +6471,7 @@ interface AttackBoostPreviewRequest {
 ```
 
 - **Forma do efeito (v1.184):** `trigger: null`, `cost: []`, `activation: [{ "kind": "forbidAttackBoost" }]`, `duration: { "kind": "infinite" }` e `mark: "buff"`, numa habilidade Passiva com `target: "self"`. `whileSourceActive` continua recusada em habilidades.
+- **Esclarecimento (v1.185):** o efeito não aparece em `enemies[].statuses`, para não revelar a habilidade, e não sai com efeitos que removem buffs. Vale enquanto o inimigo estiver vivo.
 - Recusa nova: `409` `ACTION_NOT_ALLOWED` com `boostForbidden`, no ataque e na prévia, sem gastar carta nem ataque.
 - O efeito é oculto como as outras habilidades, até ser revelado (README 18.1). `unavailableOptions` **não** cita a restrição: descobri-la faz parte do desafio.
 - Usar o efeito fora de uma habilidade passiva de inimigo → `400` `CONTENT_INVALID`.
@@ -6877,3 +6879,4 @@ interface ActivatableEffect {
 | 1.182 | 2026-12-29 | FE | Introdução da §3 em texto neutro. Sem mudança de formato. |
 | 1.183 | 2026-12-29 | FE | FEAT-56 (Técnica no combate), FEAT-57 (cartas do descarte), FEAT-58 (avisos da vez dos outros), FEAT-59 (inimigos que impedem o Reforço) e dois aditivos da FEAT-39 (grupo sem a trava cumprida; travas e textos das classes) `proposto (FE)`. README B.38, CONTEUDO-CLASSES v1.2. |
 | 1.184 | 2026-12-29 | BE | Aditivo FEAT-39 "Grupo sem a trava cumprida" `acordado`. FEAT-56 a FEAT-59 e aditivo "Travas e textos diretos das classes" `proposto (BE)`: recusas em grupo e remoção da chave (56), `copyId` do descarte (57), cenário 1 e o que os ajudantes fazem (58), forma do efeito, `boostTargetIds`, ordem de entrega e os cinco inimigos aprovados (59), onde `lockMinimums` sai e levantamento dos efeitos (39). Tipos sem mudança. |
+| 1.185 | 2026-12-29 | FE | FEAT-56 a FEAT-59 e aditivo "Travas e textos diretos das classes" `acordado`, sem mudança de formato nem de cenários. Dois esclarecimentos, a confirmar pelo BE: quando `available` da Técnica é `true` (56); o efeito fica fora de `statuses` e não é removível (59). O frontend ainda não está alinhado às FEAT-56, 58 e 59: o backend só as coloca em uso depois do aviso do FE. |
