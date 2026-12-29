@@ -1,0 +1,10 @@
+approval_policy = "never"
+default_permissions = "misadventure"
+
+[permissions.misadventure.filesystem]
+":minimal" = "read"
+'D:\Github\Misadventure_Backend_V3' = "write"
+'D:\Github\Misadventure_Frontend_V3' = "write"
+
+[permissions.misadventure.network]
+enabled = false
