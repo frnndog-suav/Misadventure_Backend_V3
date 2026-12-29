@@ -30,6 +30,7 @@ import {
 import { checkDimensionComposition } from '@/domain/catalog/enterprise/dimension-composition'
 import { questReferenceIds } from '@/domain/catalog/enterprise/catalog-integrity'
 import type {
+  TAttribute,
   TAttributeCard,
   TCard,
   TClassDefinition,
@@ -125,6 +126,12 @@ import {
   modifierBreakdown,
   type TEffectiveModifiersInput,
 } from '../../effective-modifiers'
+import {
+  applyClassTechnique,
+  classTechniquesOf,
+  type TClassTechnique,
+  type TClassTechniqueRefusal,
+} from '../../class-technique'
 import { applyActivations } from '../../effect-activation'
 import type { TPartyEvent } from '../../events/party-events'
 import {
@@ -298,6 +305,7 @@ export type TPartyIssue =
       reason: 'required' | 'notString' | 'blank' | 'tooLong'
     }
   | { field: 'playerClass'; reason: 'required' | 'notString' | 'unknownClass' }
+  | { field: 'techniqueAttribute'; reason: 'notString' | 'notEssential' }
   | { field: 'avatarId'; reason: 'notString' | 'unknownAvatar' }
   /** FEAT-39: `build` ou `build.N.campo` (a forma, de `parseBuild`) e `build` (as regras). */
   | {
@@ -687,6 +695,8 @@ export interface TCreatePartyInput {
   classDefinition: TClassDefinition | null
   /** Cartas de atributo do `starterDeck` da classe. */
   attributeCards: readonly TAttributeCard[]
+  /** Ainda não validado; ausente = o primeiro essencial (REQ-320). */
+  techniqueAttribute?: unknown
   /** Ainda não validada; ausente = o `starterDeck` da classe (REQ-232). */
   build?: unknown
   /** Todo o conteúdo publicado, para conferir `build` (REQ-232). */
@@ -2266,6 +2276,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
             duration.kind !== 'whileInThisZone'
         ),
         abilityUsage: undefined,
+        classTechniqueUses: undefined,
         nextTurnActionPointDebt: 0,
         skipNextTurn: false,
       })
@@ -7861,7 +7872,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
   /**
    * Grupo de 1 com o host, já preparado (README 10.1; REQ-16, REQ-17, REQ-31
    * a REQ-36). Primeiro os dados do pedido (problemas na ordem `name`,
-   * `characterName`, `playerClass`, `avatarId`, `build`, `members`), depois a dimensão. Os ids só
+   * `characterName`, `playerClass`, `techniqueAttribute`, `avatarId`, `build`, `members`), depois a dimensão. Os ids só
    * são gerados quando tudo é válido. Sorteios na ordem: mapa, deck de cada
    * membro, ordem dos jogadores e, por último, os decks de recompensas
    * (REQ-89, D-87: não mudam os anteriores).
@@ -7879,6 +7890,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       issues
     )
     const classDefinition = checkPlayerClass(input, issues)
+    const techniqueAttribute = checkTechnique(input, classDefinition, issues)
     let avatarId: string | null = null
     if (input.avatarId !== undefined) {
       if (typeof input.avatarId !== 'string') {
@@ -7915,7 +7927,13 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     return Party.assemble(
       input,
       name,
-      { characterName, classDefinition, avatarId, starterBuild },
+      {
+        characterName,
+        classDefinition,
+        techniqueAttribute,
+        avatarId,
+        starterBuild,
+      },
       helperCount,
       input.helperClasses?.length
         ? input.helperClasses
@@ -7972,6 +7990,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     human: {
       characterName: string
       classDefinition: TClassDefinition
+      techniqueAttribute: TAttribute | undefined
       avatarId: string | null
       /** A build escolhida e validada (REQ-232); `null` = o `starterDeck`. */
       starterBuild: {
@@ -8016,15 +8035,22 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
           characterName: human.characterName,
           kind: 'human',
           avatarId: human.avatarId,
-          player: createStartingPlayer({
-            config: input.config,
-            classDefinition: human.classDefinition,
-            attributeCards:
-              human.starterBuild?.attributeCards ?? input.attributeCards ?? [],
-            starterDeck: human.starterBuild?.entries,
-            startingCityZoneId,
-            rng,
-          }),
+          player: {
+            ...createStartingPlayer({
+              config: input.config,
+              classDefinition: human.classDefinition,
+              attributeCards:
+                human.starterBuild?.attributeCards ??
+                input.attributeCards ??
+                [],
+              starterDeck: human.starterBuild?.entries,
+              startingCityZoneId,
+              rng,
+            }),
+            ...(human.techniqueAttribute && {
+              techniqueAttribute: human.techniqueAttribute,
+            }),
+          },
         },
         ids.next()
       )
@@ -8505,6 +8531,78 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     })
   }
 
+  /** Motivo do estado do grupo que impede a Técnica do membro (REQ-321). */
+  private techniqueStateBlock(member: PartyMember): string | null {
+    if (member.kind === 'aiHelper') return 'Ajudantes não usam a Técnica.'
+    if (this.status === 'frozen') return 'A dimensão já foi concluída.'
+    if (!member.id.equals(this.turn.memberId)) return 'Só na sua vez.'
+    if (this.tradeCombatInProgress()) return 'Indisponível em combate.'
+    if (
+      this.pendingTrade ||
+      this.triggeredEffectChoice ||
+      this.pendingRewards.length ||
+      this.eventEncounter?.outcome ||
+      this.questRewardDelivery
+    )
+      return 'Resolva antes a escolha pendente.'
+    return null
+  }
+
+  /** As Técnicas das classes do membro (README 8.9; REQ-321). */
+  classTechniques(
+    member: PartyMember,
+    cards: ReadonlyMap<string, TCard>,
+    classes: readonly TClassDefinition[]
+  ): TClassTechnique[] {
+    return classTechniquesOf(
+      member.player,
+      this.techniqueStateBlock(member),
+      this.config,
+      cards,
+      classes
+    )
+  }
+
+  /**
+   * Usar a Técnica do host (README 8.9; REQ-322, REQ-323). Não gasta ponto nem
+   * altera o encontro em andamento.
+   */
+  useClassTechnique(
+    operation: Extract<TPrepareOperation, { operation: 'useClassTechnique' }>,
+    cards: ReadonlyMap<string, TCard>,
+    classes: readonly TClassDefinition[],
+    at: Date
+  ): Either<TClassTechniqueRefusal, void> {
+    if (this.status !== 'inSession') return left('sessionNotActive')
+    const index = this.members.findIndex((entry) => this.isHost(entry))
+    const member = this.members[index]
+    if (!member || this.techniqueStateBlock(member) !== null)
+      return left('techniqueUnavailable')
+    const applied = applyClassTechnique(
+      member.player,
+      operation.playerClass,
+      operation.discardCopyIds,
+      this.config,
+      cards,
+      classes,
+      this.props.rngState
+    )
+    if (applied.isLeft()) return left(applied.value)
+    const { player, rngState, ...used } = applied.value
+    this.replaceActor(index, player)
+    this.props.rngState = rngState
+    this.props.savedAt = at
+    this.addDomainEvent({
+      type: 'ClassTechniqueUsed',
+      memberId: member.id,
+      playerClass: operation.playerClass,
+      ...used,
+      occurredAt: at,
+      aggregateId: this.id,
+    })
+    return right(undefined)
+  }
+
   /**
    * Encerrar a vez (README 11.1, 2.1; REQ-57). Passa ao membro seguinte de
    * `turnOrder` com os pontos cheios; do último para o primeiro a rodada sobe.
@@ -8565,6 +8663,11 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         ...this.props.members[nextIndex].player,
         nextTurnActionPointDebt: 0,
         ...(skip && { skipNextTurn: false }),
+      })
+    if (nextPlayer.classTechniqueUses)
+      this.replaceActor(nextIndex, {
+        ...this.props.members[nextIndex].player,
+        classTechniqueUses: undefined,
       })
 
     this.props.turn = {
@@ -9391,7 +9494,10 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
    * nada muda. O RNG não é usado.
    */
   prepare(
-    operation: Exclude<TPrepareOperation, { operation: 'useAbility' }>,
+    operation: Exclude<
+      TPrepareOperation,
+      { operation: 'useAbility' | 'useClassTechnique' }
+    >,
     catalog: { cards: readonly TCard[] },
     at: Date,
     ids: IdGenerator
@@ -9406,7 +9512,10 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     ids?: IdGenerator
   ): Either<TPrepareRefusal, void>
   prepare(
-    operation: Exclude<TPrepareOperation, { operation: 'useAbility' }>,
+    operation: Exclude<
+      TPrepareOperation,
+      { operation: 'useAbility' | 'useClassTechnique' }
+    >,
     catalog: { cards: readonly TCard[] },
     at: Date,
     ids?: IdGenerator
@@ -10116,6 +10225,26 @@ function checkPlayerClass(
     return null
   }
   return classDefinition
+}
+
+/** REQ-320: ausente = o primeiro essencial da classe. */
+function checkTechnique(
+  { techniqueAttribute }: TCreatePartyInput,
+  classDefinition: TClassDefinition | null,
+  issues: TPartyIssue[]
+): TAttribute | undefined {
+  if (techniqueAttribute === undefined)
+    return classDefinition?.essentialAttributes[0]
+  if (typeof techniqueAttribute !== 'string') {
+    issues.push({ field: 'techniqueAttribute', reason: 'notString' })
+    return undefined
+  }
+  const chosen = classDefinition?.essentialAttributes.find(
+    (attribute) => attribute === techniqueAttribute
+  )
+  if (classDefinition && !chosen)
+    issues.push({ field: 'techniqueAttribute', reason: 'notEssential' })
+  return chosen
 }
 
 function checkName(

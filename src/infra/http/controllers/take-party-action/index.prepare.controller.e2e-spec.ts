@@ -402,6 +402,7 @@ describe('Preparar — equip e unequip (e2e)', () => {
     delete config.vaultGoldCapacity
     const members = state.members.map((m) => {
       const player: Record<string, unknown> = { ...m.player, gold: 450 }
+      delete player.techniqueAttribute
       delete player.inventory
       delete player.equipment
       delete player.statuses

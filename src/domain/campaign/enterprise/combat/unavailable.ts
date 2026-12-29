@@ -29,7 +29,7 @@ export const peakReason = (required: number) =>
 export const cooldownReason = (cycles: number) =>
   `Em recarga: ${cycles} ${cycles === 1 ? 'ciclo' : 'ciclos'}.`
 
-const missing = (amount: number, resource: string) =>
+export const missingReason = (amount: number, resource: string) =>
   `${amount === 1 ? 'Falta' : 'Faltam'} ${amount} de ${resource}.`
 
 /** `player` já vem descontado dos custos anteriores. */
@@ -47,7 +47,9 @@ function shortageReason(
     const amount = quantityOf(quantity, player, cards, enemyCount, true)
     if (amount === null) return BELOW_MINIMUM
     // Só o Vigor recusa um custo 0 (com Vigor 0).
-    return amount === 0 ? 'Sem Vigor.' : missing(amount - player[field], name)
+    return amount === 0
+      ? 'Sem Vigor.'
+      : missingReason(amount - player[field], name)
   }
   switch (cost.kind) {
     case 'spendVigor':

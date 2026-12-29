@@ -84,6 +84,16 @@ export interface PlayerRecoveredEvent extends DomainEvent {
   readonly cardsDrawn: number
 }
 
+/** Técnica de classe usada (README 8.9; REQ-322). */
+export interface ClassTechniqueUsedEvent extends DomainEvent {
+  readonly type: 'ClassTechniqueUsed'
+  readonly memberId: UniqueEntityID
+  readonly playerClass: TPlayerClass
+  readonly discardedCardIds: readonly string[]
+  readonly foundCardId: string
+  readonly vigorSpent: number
+}
+
 /** Ajustar deck (README 4.4; REQ-65): `handSize` é a mão comprada de novo. */
 export interface DeckAdjustedEvent extends DomainEvent {
   readonly type: 'DeckAdjusted'
@@ -213,6 +223,7 @@ export type TPartyEvent =
   | TurnStartedEvent
   | TurnEndedEvent
   | PlayerRecoveredEvent
+  | ClassTechniqueUsedEvent
   | DeckAdjustedEvent
   | DeckLockChangedEvent
   | EquipmentUnequippedEvent

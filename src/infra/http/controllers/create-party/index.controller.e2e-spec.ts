@@ -122,6 +122,18 @@ describe('POST /parties (e2e)', () => {
               { cardId: 'fixture.endurance-basic', copies: 30 },
               { cardId: 'fixture.strength-basic', copies: 30 },
             ],
+            classTechniques: [
+              {
+                playerClass: 'warrior',
+                attribute: 'strength',
+                name: 'Técnica de Força',
+                text: 'Descarte 2 cartas da mão e pague 10% do Pico em Vigor: busque 1 carta básica de Força no deck e embaralhe-o.',
+                discardCount: 2,
+                vigorCost: 1,
+                available: true,
+                unavailableReason: null,
+              },
+            ],
             buildSize: 60,
             buildAvailability: {
               adjustDeck: [

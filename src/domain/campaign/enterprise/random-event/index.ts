@@ -138,7 +138,13 @@ export function reconcileHand(
   )
     return changed
   const available = [...handCopiesOf(previous)]
-  let sequence = previous.handCopySequence ?? previous.hand.length
+  // D-240 f: parte do maior número em uso, para nunca repetir um `copyId`.
+  let sequence = Math.max(
+    previous.handCopySequence ?? previous.hand.length,
+    ...available.map(({ copyId }) =>
+      Number(/^hand-(\d+)$/.exec(copyId)?.[1] ?? 0)
+    )
+  )
   const handCopies = changed.hand.map((cardId) => {
     const index = available.findIndex((copy) => copy.cardId === cardId)
     if (index >= 0) return available.splice(index, 1)[0]

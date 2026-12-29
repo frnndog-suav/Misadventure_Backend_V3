@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.142 · **Data:** 2026-12-29
+> **Versão da spec:** 1.143 · **Data:** 2026-12-29
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -772,6 +772,14 @@ Contrato: CONTRATO v1.169, seção FEAT-50 (`acordado`), com os cenários 1 a 12
 - **REQ-317.** Dado o turno humano com ataque disponível, quando consultar o combate, então listar as cópias elegíveis em ordem da mão pelos essenciais e adicionais de todas as especializações das classes ativas. Principal prevalece. Sem ataque ou classe ativa, retornar lista vazia.
 - **REQ-318.** Dadas cópias distintas e elegíveis, quando pedir prévia, então devolver partes em português, teto e ataques sem consumir estado ou RNG. Aplicar os onze parâmetros do contrato (inteiros 0–1000), principais primeiro, um grupo por atributo e dupla mista pelos dois essenciais com uma carta cada. Maximizar o bônus das sinérgicas.
 - **REQ-319.** Dado ataque básico válido, quando reforçado, então descartar antes do acerto, emitir combatAttackBoosted imediatamente antes do dano mesmo no erro e preservar o descarte ao encerrar. Sem seleção, manter comportamento. Recusar duplicata (400), ausência na mão ou inelegibilidade (409) sem consumo em ambas as rotas.
+
+### FEAT-53 — Técnica de classe (README 8.9, B.34, CONTRATO v1.177)
+
+- **REQ-320 — Catálogo e escolha.** Dado `GET /catalog/classes`, então cada classe traz `techniques`, uma por atributo essencial e na ordem dele, com nome, texto e os valores da configuração do laboratório. Dado `POST /parties` com Guerreiro e `techniqueAttribute: "endurance"`, então a Técnica da classe inicial é a de Resistência, em definitivo; sem o campo, a do primeiro essencial (`strength`); com `"luck"` → `400 PARTY_INVALID`, campo `techniqueAttribute`, motivo `notEssential`; valor que não é texto → `notString`. Classe do mentor e save antigo usam o primeiro essencial.
+- **REQ-321 — Projeção.** Dado qualquer grupo, então `classTechniques` traz uma entrada por classe primária, na ordem em que foram obtidas, com `vigorCost = max(1, ⌊Pico × techniqueVigorPercent ÷ 100⌋)`. `unavailableReason` é o primeiro motivo que se aplica: ajudante de IA; dimensão concluída; fora da própria vez; em combate; escolha pendente; nocauteado; limite de usos na vez; classe inativa; sem básica do atributo no deck; menos cartas na mão que o custo; Vigor insuficiente; pagamento restrito. Sem motivo → `available: true` e `null`.
+- **REQ-322 — Uso.** Dado Pico 10, Vigor 10 e mão de 7, quando `useClassTechnique` com 2 cópias distintas da mão, então as 2 vão ao descarte, a primeira carta básica do atributo a partir do topo do deck vai para a mão (nunca sinérgica nem aprimorada), o deck é embaralhado com o RNG do grupo e o Vigor vai a 9: mão 6, descarte +2, deck −1, os mesmos pontos de ação. O limite `techniqueUsesPerTurn` é do jogador, somando todas as classes, e zera no começo da vez dele. Vale durante o encontro de evento aleatório, mesmo com pagamentos feitos, sem alterá-lo; as cartas descartadas não entram na reposição de 14.4.
+- **REQ-323 — Recusas.** Sem efeito e nesta ordem: forma do corpo (`400`; cópia repetida → `duplicateCard` em `discardCopyIds.N`); fora de sessão; Técnica indisponível, inclusive em combate, na vez de outro ou com classe que o jogador não tem → `409 techniqueUnavailable`; quantidade diferente de `techniqueDiscardCount` → `400`, campo `discardCopyIds`, `wrongCardCount`; cópia fora da mão → `409 notInHand`; só uma restrição impede → `409 paymentRestricted` (complemento "Restrições de pagamento" do contrato).
+
 ## Decisões
 
 - **D-111 — Persistência da FEAT-15.** Salvar quadro, deck de origem, missões e etapas, vínculo de tentativa, concessões e entrega pendente pelas portas existentes. Usar IDs e RNG pelas portas, com transições atômicas e ordem estável. Recusas preservam save, decks e RNG. GET e reabertura não reaplicam progresso e preservam a retomada do nocaute da FEAT-14.
@@ -1056,6 +1064,8 @@ Contrato: CONTRATO v1.169, seção FEAT-50 (`acordado`), com os cenários 1 a 12
 - **D-238 — Fim do combate e autoria (FEAT-50, T-249; (a) decidida pelo autor em 2026-12-28).** (a) O desfecho da Carta de Combate e o renascimento de quem foi nocauteado mudam a vida antes de `combatEnded`, mas não geram `combatHealthChanged`: são consequência do combate já resolvido, e a vida final vem no estado. Pró: igual ao desfecho que espera uma escolha, que já roda depois de `combatEnded`; o renascimento não aparece como cura. Contra: exceção à frase literal do contrato. (b) Efeito de zona ou de dimensão com gatilho sai com `actorId: null`, porque ninguém o usou, e continua sem `combatEffectActivated`, como antes. (c) O gatilho do próprio inimigo tem o inimigo como autor. (d) Pico pago como custo tem como autor quem pagou.
 
 - **D-239 — Reforço (FEAT-52).** Compartilhar cálculo entre prévia e ataque. Somar percentuais antes do piso, garantindo ganho mínimo de um por cópia apenas neste ataque. IA e habilidades ficam fora.
+
+- **D-240 — Técnica (FEAT-53).** (a) Um cálculo só decide a disponibilidade na projeção e na ação. Pró: não divergem. Contra: em combate ou com escolha pendente a recusa é `techniqueUnavailable`, não `combatInProgress` nem `choicePending`. (b) `availableActions` não muda: o contrato da FEAT-53 não amplia as condições de `prepare`, e quem libera a Técnica é `classTechniques[].available`. (c) `techniques` sai só em `GET /catalog/classes`; as respostas do editor e a exportação ficam como estão, porque o campo é calculado e não faz parte do `ClassInput`. (d) O save guarda o atributo escolhido e os usos na vez em campos opcionais do jogador, sem nova versão nem migração. (e) Com `techniqueVigorPercent` 0 o custo continua 1, pelo mínimo de README 8.9. (f) A numeração das cópias da mão passa a partir do maior número em uso: descartar e depois comprar podia repetir um `copyId`.
 
 ## 4. Tarefas
 
@@ -1484,11 +1494,15 @@ Contrato necessário: já `acordado` (CONTRATO v1.169, com os esclarecimentos de
 
 ### FEAT-52 — Reforço de ataque
 
-- [x] **T-254 — Reforço (REQ-317 a REQ-319, D-239).** Implementação e oito cenários HTTP no backend. Validação do frontend pendente.
+- [x] **T-254 — Reforço (REQ-317 a REQ-319, D-239).** Implementação e oito cenários HTTP no backend. Validada pelo frontend.
 
 ### FEAT-51 — Recuperar e dicas diretas
 
-- [x] **T-255 — Recuperar sem alterar cartas e atualizar as três dicas (REQ-63, REQ-64 e REQ-312, B.34).** Backend implementado. Validação do frontend pendente.
+- [x] **T-255 — Recuperar sem alterar cartas e atualizar as três dicas (REQ-63, REQ-64 e REQ-312, B.34).** Backend implementado. Validada pelo frontend.
+
+### FEAT-53 — Técnica de classe
+
+- [x] **T-256 — Técnica de classe (REQ-320 a REQ-323, D-240).** Configuração, catálogo, criação do grupo, projeção, ação e save, com os seis cenários do contrato em e2e. Sem migração do Drizzle. Validação do frontend pendente.
 
 ## 8. Histórico
 
@@ -1740,3 +1754,4 @@ Contrato necessário: já `acordado` (CONTRATO v1.169, com os esclarecimentos de
 | 1.140 | 2026-12-28 | FEAT-50 validada na T-365. Registro de conclusão das T-250 a T-253 (devlogs 295 a 299), sem mudança de requisitos. |
 | 1.141 | 2026-12-28 | FEAT-52 autorizada, REQ-317 a REQ-319, D-239 e T-254. |
 | 1.142 | 2026-12-29 | FEAT-51 acordada, T-255, REQ-63, REQ-64 e REQ-312 conforme AH3 e AH4. |
+| 1.143 | 2026-12-29 | FEAT-53: REQ-320 a REQ-323, D-240 e T-256 concluída no backend. |

@@ -21,6 +21,8 @@ import { ListCatalogDimensionsUseCase } from '@/domain/catalog/application/use-c
 import { ListClassesUseCase } from '@/domain/catalog/application/use-cases/list-classes'
 import { ListCollectionCardsUseCase } from '@/domain/catalog/application/use-cases/list-collection-cards'
 import { ListCollectionsUseCase } from '@/domain/catalog/application/use-cases/list-collections'
+import { GameConfigRepository } from '@/domain/lab/application/repositories/game-config-repository'
+import { GetGameConfigUseCase } from '@/domain/lab/application/use-cases/get-game-config'
 import { SystemClock } from '../clock/system-clock'
 import { UuidIdGenerator } from '../ids/uuid-id-generator'
 import { CreateMapBackgroundController } from './controllers/create-map-background/index.controller'
@@ -80,6 +82,13 @@ import { AllExceptionsFilter } from './errors/all-exceptions-filter'
       provide: ListClassesUseCase,
       inject: [CardCatalog],
       useFactory: (catalog: CardCatalog) => new ListClassesUseCase(catalog),
+    },
+    {
+      // As Técnicas do catálogo usam a config (FEAT-53).
+      provide: GetGameConfigUseCase,
+      inject: [GameConfigRepository],
+      useFactory: (repo: GameConfigRepository) =>
+        new GetGameConfigUseCase(repo),
     },
     {
       provide: GetPlayerPreferencesUseCase,

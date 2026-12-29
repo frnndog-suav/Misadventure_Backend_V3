@@ -254,7 +254,10 @@ describe('Party', () => {
 
     if (map.isLeft()) throw new Error('esperava mapa')
     expect(result.value.dimension.map).toEqual(map.value.map)
-    expect(result.value.members[0].player).toEqual(player)
+    expect(result.value.members[0].player).toEqual({
+      ...player,
+      techniqueAttribute: 'strength',
+    })
     expect(result.value.rngState).toEqual(rng.state())
   })
 

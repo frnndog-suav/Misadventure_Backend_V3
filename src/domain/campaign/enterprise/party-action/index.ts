@@ -1,7 +1,9 @@
 import { type Either, left, right } from '@/core/error/either'
 import {
   EQUIPMENT_SLOTS,
+  PLAYER_CLASSES,
   type TEquipmentSlot,
+  type TPlayerClass,
 } from '@/domain/catalog/enterprise/value-objects/card'
 import { MARKET_EXPANSIONS, type TMarketExpansion } from '../markets'
 import type { TReceiveSpace } from '../mount'
@@ -30,6 +32,12 @@ export type TPrepareOperation =
   | { operation: 'openBooster'; cardId: string }
   | TTransferMountOperation
   | TActivateOperation
+  /** Técnica de classe (README 8.9; REQ-322). */
+  | {
+      operation: 'useClassTechnique'
+      playerClass: TPlayerClass
+      discardCopyIds: string[]
+    }
   | ({
       operation: 'useAbility'
       amplify?: TAbilityAmplifyRequest
@@ -239,6 +247,7 @@ export type TActionIssue =
         | 'unknownOperation'
         | 'unknownOption'
         | 'invalidLength'
+        | 'wrongCardCount'
     }
 
 /**
@@ -490,7 +499,7 @@ function parseCombatAction(
   }
   const boostCopyIds =
     type === 'combatAttack' && body.boostCopyIds !== undefined
-      ? readBoostIds(body.boostCopyIds, issues)
+      ? readCopyIds('boostCopyIds', body.boostCopyIds, issues)
       : undefined
   issues.push(
     ...extraKeys(body, [
@@ -914,6 +923,37 @@ function parsePrepare(
             ...intent,
             ...(amplify ? { amplify } : {}),
           })
+        : left(issues)
+    }
+    case 'useClassTechnique': {
+      const playerClass = PLAYER_CLASSES.find(
+        (entry) => entry === body.playerClass
+      )
+      if (!playerClass)
+        issues.push({
+          field: 'playerClass',
+          reason:
+            body.playerClass === undefined
+              ? 'required'
+              : typeof body.playerClass === 'string'
+                ? 'unknownOption'
+                : 'notString',
+        })
+      const discardCopyIds = readCopyIds(
+        'discardCopyIds',
+        body.discardCopyIds,
+        issues
+      )
+      issues.push(
+        ...extraKeys(body, [
+          'type',
+          'operation',
+          'playerClass',
+          'discardCopyIds',
+        ])
+      )
+      return playerClass && !issues.length
+        ? right({ type: 'prepare', operation, playerClass, discardCopyIds })
         : left(issues)
     }
     case 'equip':
@@ -1806,16 +1846,17 @@ function parseTransferMount(
   })
 }
 
-function readBoostIds(value: unknown, issues: TActionIssue[]) {
+/** Lista de cópias distintas da mão, em `name`. */
+function readCopyIds(name: string, value: unknown, issues: TActionIssue[]) {
   const seen = new Set<string>()
   if (!Array.isArray(value))
     issues.push({
-      field: 'boostCopyIds',
+      field: name,
       reason: value === undefined ? 'required' : 'notArray',
     })
   else
     value.forEach((id, i) => {
-      const field = 'boostCopyIds.' + i
+      const field = `${name}.${i}`
       if (typeof id !== 'string') issues.push({ field, reason: 'notString' })
       else if (seen.has(id)) issues.push({ field, reason: 'duplicateCard' })
       else seen.add(id)
@@ -1839,7 +1880,7 @@ export function parseBoostPreview(
         field,
         reason: input[field] === undefined ? 'required' : 'notString',
       })
-  const boostCopyIds = readBoostIds(input.boostCopyIds, issues)
+  const boostCopyIds = readCopyIds('boostCopyIds', input.boostCopyIds, issues)
   if (!issues.length && !boostCopyIds.length)
     issues.push({ field: 'boostCopyIds', reason: 'invalidLength' })
   return issues.length

@@ -588,6 +588,7 @@ describe('Cofre e Vasculhar (e2e)', () => {
     delete config.vaultGoldCapacity
     const members = state.members.map((m) => {
       const playerState = { ...m.player }
+      delete playerState.techniqueAttribute
       delete playerState.statuses
       delete playerState.vault
       delete playerState.lastScavenge

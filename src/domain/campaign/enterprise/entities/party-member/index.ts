@@ -2,6 +2,7 @@ import { Entity } from '@/core/entities/entity'
 import type { UniqueEntityID } from '@/core/entities/unique-entity-id'
 import {
   EQUIPMENT_SLOTS,
+  type TAttribute,
   type TEquipmentSlot,
   type TModifier,
   type TPlayerClass,
@@ -48,6 +49,10 @@ export type TPlayerState = Readonly<{
   questOrder?: readonly string[]
   /** Especializações concedidas, na ordem de concessão (REQ-133). */
   specializations?: readonly TGrantedSpecialization[]
+  /** Técnica escolhida para a classe inicial (README 8.9; REQ-320); ausente = o primeiro essencial. */
+  techniqueAttribute?: TAttribute
+  /** Usos da Técnica na vez atual, somando as classes (REQ-322). */
+  classTechniqueUses?: number
   completedZoneQuests?: readonly {
     dimensionCardId: string
     questCardId: string

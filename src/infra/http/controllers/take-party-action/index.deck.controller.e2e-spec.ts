@@ -655,6 +655,7 @@ describe('Deck de atributos — recover e adjustDeck (e2e)', () => {
     delete config.vaultGoldCapacity
     const members = state.members.map((m) => {
       const player = { ...m.player }
+      delete player.techniqueAttribute
       delete player.tcgFolder
       delete player.inventory
       delete player.equipment

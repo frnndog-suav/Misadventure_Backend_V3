@@ -402,6 +402,7 @@ describe('POST /parties/:partyId/actions (e2e)', () => {
     const members = (rest.members as { player: Record<string, unknown> }[]).map(
       (m) => {
         const player = { ...m.player }
+        delete player.techniqueAttribute
         delete player.tcgFolder
         delete player.inventory
         delete player.equipment

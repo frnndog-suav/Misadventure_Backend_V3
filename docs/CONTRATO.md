@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.177 · **Data:** 2026-12-29
+> **Versão do contrato:** 1.178 · **Data:** 2026-12-29
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -6214,7 +6214,7 @@ interface GameConfigValues {
 7. Com a trava não cumprida → `boostableCards: []`.
 8. Ataque sem `boostCopyIds` → igual a hoje.
 
-### FEAT-53 — Técnica de classe — `acordado`
+### FEAT-53 — Técnica de classe — `implementado (BE)`
 
 README 8.9 e B.34 (AH2 e AH5); SPEC-FRONTEND REQ-362. **Altera** a FEAT-04 (`ClassDefinition`), a FEAT-39 (`POST /parties`), a FEAT-11 (`PrepareAction`) e a FEAT-03.
 
@@ -6259,6 +6259,7 @@ interface GameConfigValues {
 - **Nomes:** "Técnica de {atributo}" (ex.: "Técnica de Força"). `text`: "Descarte 2 cartas da mão e pague 10% do Pico em Vigor: busque 1 carta básica de Força no deck e embaralhe-o.", com os valores da configuração.
 - **Saves antigos** usam o primeiro atributo essencial.
 - **Recusas:** `400` `ACTION_INVALID` (`duplicateCard`, `wrongCardCount`); `409` `ACTION_NOT_ALLOWED` com `techniqueUnavailable` ou `notInHand`; `POST /parties` com atributo que não é essencial → `400`, campo `techniqueAttribute`, motivo `notEssential`.
+- **Esclarecimentos (v1.178):** `techniqueAttribute` que não é texto → motivo `notString`. `paymentRestricted` (complemento "Restrições de pagamento") quando só uma restrição impede o custo. Ordem: forma do corpo, sessão, `techniqueUnavailable`, `wrongCardCount`, `notInHand`, `paymentRestricted`. Em combate ou na vez de outro, a recusa também é `techniqueUnavailable`. A Técnica não muda `availableActions`: quem a libera é `classTechniques[].available`. O laboratório e a exportação de classes não trazem `techniques`.
 
 #### Cenários de validação
 
@@ -6670,3 +6671,4 @@ interface ActivatableEffect {
 | 1.175 | 2026-12-29 | FE | FEAT-52 `validado` (T-384, SPEC-FRONTEND v2.197). O frontend confirmou os oito cenários na API real (health 1.174), sem MSW. Sem mudança de formato. |
 | 1.176 | 2026-12-29 | BE | FEAT-51 `implementado (BE)` (T-255). FEAT-09 e FEAT-50 alinhadas ao acordo da v1.173. |
 | 1.177 | 2026-12-29 | FE | FEAT-51 `validado` (T-384, SPEC-FRONTEND v2.199). O frontend confirmou os quatro cenários na API real (health 1.176), sem MSW. Sem mudança de formato. |
+| 1.178 | 2026-12-29 | BE | FEAT-53 `implementado (BE)` (T-256). Os seis cenários cobertos por e2e. Formato inalterado; esclarecidas a ordem das recusas, `notString` e `paymentRestricted`. Falta o frontend validar na API real (health 1.178). |

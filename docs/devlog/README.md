@@ -334,3 +334,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 303 | T-254 | [Encerramento da FEAT-52](303-T-254-encerramento-feat-52.md) | concluída |
 | 304 | T-255 | [Recuperar e dicas diretas](304-T-255-recuperar-e-dicas.md) | concluída |
 | 305 | T-255 | [Encerramento da FEAT-51](305-T-255-encerramento-feat-51.md) | concluída |
+| 306 | T-256 | [Técnica de classe](306-T-256-tecnica-de-classe.md) | concluída |

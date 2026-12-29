@@ -157,6 +157,9 @@ export class TakePartyActionUseCase {
   ): Promise<TTakePartyActionUseCaseResponse> {
     if (party.status !== 'inSession')
       return left(new PartySessionNotActiveError())
+    // REQ-323: a Técnica tem as próprias recusas, antes das de combate e de vez.
+    if (action.type === 'prepare' && action.operation === 'useClassTechnique')
+      return this.applyClassTechnique(party, action)
     if (
       action.type === 'negotiate' ||
       action.type === 'respondToTrade' ||
@@ -211,6 +214,43 @@ export class TakePartyActionUseCase {
     }
 
     return this.applyHumanAction(party, action)
+  }
+
+  private async applyClassTechnique(
+    party: Party,
+    operation: Extract<TPrepareOperation, { operation: 'useClassTechnique' }>
+  ): Promise<TTakePartyActionUseCaseResponse> {
+    const player = party.members.find((member) => party.isHost(member))?.player
+    const cards = new Map<string, TCard>()
+    for (const card of await Promise.all(
+      [
+        ...new Set(player && [player.zoneId, ...player.hand, ...player.deck]),
+      ].map((id) => this.cardCatalog.findCard(id))
+    )) {
+      if (card) cards.set(card.id, card)
+    }
+    const used = party.useClassTechnique(
+      operation,
+      cards,
+      await this.cardCatalog.listClasses(),
+      this.clock.now()
+    )
+    if (used.isRight()) {
+      party.clearCombatUpdates()
+      return right({ party })
+    }
+    switch (used.value) {
+      case 'sessionNotActive':
+        return left(new PartySessionNotActiveError())
+      case 'wrongCardCount':
+        return left(
+          new ActionInvalidError([
+            { field: 'discardCopyIds', reason: 'wrongCardCount' },
+          ])
+        )
+      default:
+        return left(new ActionNotAllowedError(used.value))
+    }
   }
 
   private tradeError(refusal: TTradeRefusal) {
@@ -798,6 +838,8 @@ export class TakePartyActionUseCase {
         break
       }
       case 'prepare': {
+        if (action.operation === 'useClassTechnique')
+          return this.applyClassTechnique(party, action)
         if (action.operation === 'useAbility') {
           const { zone, dimension, cards } = await this.findEventCatalog(party)
           const result = party.useAdventureAbility(
@@ -1290,7 +1332,10 @@ export class TakePartyActionUseCase {
    */
   private async findPrepareCatalog(
     party: Party,
-    operation: Exclude<TPrepareOperation, { operation: 'useAbility' }>
+    operation: Exclude<
+      TPrepareOperation,
+      { operation: 'useAbility' | 'useClassTechnique' }
+    >
   ): Promise<TCard[]> {
     const actor = party.members.find((member) =>
       member.id.equals(party.turn.memberId)

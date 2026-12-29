@@ -44,6 +44,7 @@ import {
   type TPlayerState,
 } from '@/domain/campaign/enterprise/entities/party-member'
 import {
+  ATTRIBUTES,
   ENEMY_ABILITY_PRIORITIES,
   ENEMY_TARGET_PRIORITIES,
   ENEMY_BEHAVIORS,
@@ -638,6 +639,8 @@ const playerSchema = v7PlayerSchema.extend({
     .optional(),
   handCopies: z.array(handCopy).optional(),
   handCopySequence: count.optional(),
+  techniqueAttribute: z.enum(ATTRIBUTES).optional(),
+  classTechniqueUses: count.optional(),
   nextTurnActionPointDebt: count.optional(),
   automaticEventEscape: z.boolean().optional(),
   lastRandomEvent: eventResult.nullable().optional(),
@@ -1705,6 +1708,12 @@ export class DrizzlePartyMapper {
             ...(m.player.handCopySequence !== undefined && {
               handCopySequence: m.player.handCopySequence,
             }),
+            ...(m.player.techniqueAttribute !== undefined && {
+              techniqueAttribute: m.player.techniqueAttribute,
+            }),
+            ...(m.player.classTechniqueUses !== undefined && {
+              classTechniqueUses: m.player.classTechniqueUses,
+            }),
             ...(m.player.nextTurnActionPointDebt !== undefined && {
               nextTurnActionPointDebt: m.player.nextTurnActionPointDebt,
             }),
@@ -1894,6 +1903,8 @@ type TStoredPlayer = Omit<z.infer<typeof legacyPlayerSchema>, 'mount'> & {
       | 'statuses'
       | 'handCopies'
       | 'handCopySequence'
+      | 'techniqueAttribute'
+      | 'classTechniqueUses'
       | 'nextTurnActionPointDebt'
       | 'automaticEventEscape'
       | 'lastRandomEvent'

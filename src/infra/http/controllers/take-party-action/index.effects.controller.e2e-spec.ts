@@ -791,7 +791,9 @@ describe('FEAT-11 — efeitos e status (e2e)', () => {
     const state = row.state as {
       schemaVersion: number
       config: { escapeVigorPercent?: number; reserveDeck?: unknown }
-      members: { player: { statuses?: unknown } }[]
+      members: {
+        player: { statuses?: unknown; techniqueAttribute?: unknown }
+      }[]
     }
     expect(state.schemaVersion).toBe(14)
     expect(state.members[0].player.statuses).toEqual(activeStatuses)
@@ -801,6 +803,7 @@ describe('FEAT-11 — efeitos e status (e2e)', () => {
     delete state.config.escapeVigorPercent
     delete state.config.reserveDeck
     delete state.members[0].player.statuses
+    delete state.members[0].player.techniqueAttribute
     await db
       .update(parties)
       .set({ state: withoutMarkets(state) })

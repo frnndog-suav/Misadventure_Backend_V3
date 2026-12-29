@@ -222,6 +222,7 @@ describe('Eventos aleatórios (HTTP e save)', () => {
     delete player.handCopies
     delete player.handCopySequence
     delete player.nextTurnActionPointDebt
+    delete player.techniqueAttribute
     delete player.lastRandomEvent
     delete player.lastRewardSearch
     delete player.lastRewardDelivery

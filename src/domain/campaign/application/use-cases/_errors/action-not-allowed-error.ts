@@ -78,6 +78,8 @@ export type TActionNotAllowedReason =
   | TMarketRefusalReason
   | TBlacksmithRefusalReason
   | 'artificerInactive'
+  | 'techniqueUnavailable'
+  | 'notInHand'
 
 export class ActionNotAllowedError extends DomainError {
   readonly code = 'ACTION_NOT_ALLOWED'

@@ -732,3 +732,24 @@ Content-Type: application/json
 Idempotency-Key: {{$guid}}
 
 {"type":"combatAttack","combatId":"{{combat52}}","turnId":"{{turn52}}","targetId":"{{target52}}","boostCopyIds":["{{copy52}}"]}
+
+### FEAT-53 — Técnica de classe (IDs das cópias em handCopies)
+@party53 = preencher
+@copyA53 = preencher
+@copyB53 = preencher
+
+### Catálogo com techniques
+GET {{baseUrl}}/catalog/classes
+
+### Grupo com a Técnica de Resistência
+POST {{baseUrl}}/parties
+Content-Type: application/json
+
+{"name":"FEAT-53","characterName":"Lia","playerClass":"warrior","techniqueAttribute":"endurance"}
+
+### Usar a Técnica
+POST {{baseUrl}}/parties/{{party53}}/actions
+Content-Type: application/json
+Idempotency-Key: {{$guid}}
+
+{"type":"prepare","operation":"useClassTechnique","playerClass":"warrior","discardCopyIds":["{{copyA53}}","{{copyB53}}"]}

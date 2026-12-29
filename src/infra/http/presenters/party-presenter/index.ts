@@ -139,6 +139,8 @@ export interface TPlayerStateHttp {
   lastKnockout: TKnockoutResult | null
   usableAbilities: ReturnType<Party['adventureAbilityOptions']>
   playerClasses: { playerClass: TPlayerClass; deckLockMet: boolean }[]
+  /** CONTRATO FEAT-53. */
+  classTechniques: ReturnType<Party['classTechniques']>
   questBoard: ReturnType<Party['questState']>['questBoard']
   openQuests: ReturnType<Party['questState']>['openQuests']
   questChoices: ReturnType<Party['questState']>['questChoices']
@@ -542,6 +544,7 @@ function playerToHTTP(
       playerClass,
       deckLockMet,
     })),
+    classTechniques: party.classTechniques(member, cards, classes),
     gold: player.gold,
     baseHealth: player.baseHealth,
     maxHealth: member.maxHealth,

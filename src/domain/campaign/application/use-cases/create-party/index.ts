@@ -82,6 +82,7 @@ export class CreatePartyUseCase {
         name: body.name,
         characterName: body.characterName,
         playerClass: body.playerClass,
+        techniqueAttribute: body.techniqueAttribute,
         avatarId: body.avatarId,
         build: body.build,
         buildCards:

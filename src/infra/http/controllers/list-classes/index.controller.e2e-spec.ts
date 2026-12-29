@@ -58,6 +58,11 @@ describe('GET /catalog/classes (e2e)', () => {
         { cardId: 'fixture.endurance-basic', copies: 30 },
         { cardId: 'fixture.strength-basic', copies: 30 },
       ],
+      // REQ-320: os valores têm teste próprio em take-party-action (FEAT-53).
+      techniques: [
+        expect.objectContaining({ attribute: 'strength' }),
+        expect.objectContaining({ attribute: 'endurance' }),
+      ],
     })
   })
   it('REQ-271: classe sem os campos gravados (rogue) traz `[]` nos dois', async () => {
