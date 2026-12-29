@@ -8672,6 +8672,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     let { deck, hand, discard } = player
     let cardsDrawn = 0
     switch (option) {
+      case 'none':
+        break
       case 'drawToHand': {
         cardsDrawn = Math.min(
           Math.max(0, config.recoverHandSize - hand.length),

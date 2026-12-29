@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.175 · **Data:** 2026-12-29
+> **Versão do contrato:** 1.176 · **Data:** 2026-12-29
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -254,7 +254,7 @@ Base dos nomes no código dos dois lados e dos termos com destaque e tooltip (RE
 | Tamanho da build (cartas em jogo) | `buildSize` |
 | Pasta de TCG / capacidade | `tcgFolder` / `tcgFolderCapacity` |
 | Recuperar | `recover` |
-| Opções do Recuperar: (a) comprar até N na mão / (b) mão no deck / (c) descarte no deck | `drawToHand` / `shuffleHand` / `shuffleDiscard` |
+| Opções do Recuperar: (a) comprar até N na mão / (b) mão no deck / (c) descarte no deck / (d) só vida e Vigor | `drawToHand` / `shuffleHand` / `shuffleDiscard` / `none` |
 | Ajustar deck | `adjustDeck` |
 | Cópias máx. de sinérgicas/aprimoradas no deck | `maxCopiesPerCard` |
 | Build irregular (abaixo do mínimo) | `buildBelowMinimum` |
@@ -1438,7 +1438,7 @@ type PartyAction = MoveAction | EndTurnAction | RecoverAction | AdjustDeckAction
 /** Recuperar (README 12.2, 12.5). 1 ponto de ação. */
 interface RecoverAction {
   type: 'recover'
-  option: 'drawToHand' | 'shuffleHand' | 'shuffleDiscard'
+  option: 'drawToHand' | 'shuffleHand' | 'shuffleDiscard' | 'none'
 }
 
 /** Ajustar deck (README 4.4, 6.3). 1 ponto de ação. Envia a build nova INTEIRA. */
@@ -1474,7 +1474,7 @@ interface ActionNotAllowedDetails {
 }
 ```
 
-**Recuperar:** gasta 1 ponto; vida sobe `max(1, ⌊maxHealth × recoverHealthPercent ÷ 100⌋)` e Vigor `max(1, ⌊peak × recoverVigorPercent ÷ 100⌋)`, sem passar de `maxHealth` e `peak`. `drawToHand`: compra do topo até a mão ter `recoverHandSize` cartas ou o deck acabar (mão já cheia não compra). `shuffleHand`: a mão inteira vai para o deck, que é embaralhado; a mão fica vazia. `shuffleDiscard`: a pilha de descarte vai para o deck, que é embaralhado. Aceito mesmo sem efeito.
+**Recuperar:** gasta 1 ponto; vida sobe `max(1, ⌊maxHealth × recoverHealthPercent ÷ 100⌋)` e Vigor `max(1, ⌊peak × recoverVigorPercent ÷ 100⌋)`, sem passar de `maxHealth` e `peak`. `drawToHand`: compra do topo até a mão ter `recoverHandSize` cartas ou o deck acabar (mão já cheia não compra). `shuffleHand`: a mão inteira vai para o deck, que é embaralhado; a mão fica vazia. `shuffleDiscard`: a pilha de descarte vai para o deck, que é embaralhado. `none` mantém as cartas em ordem e não consome RNG. Aceito mesmo sem efeito.
 
 **Ajustar deck:** o conjunto disponível é build + pasta. A build enviada vira a build salva; o que sobra vai para a pasta. Mão e descarte voltam ao deck, o deck é embaralhado e o jogador compra a **mesma quantidade** de cartas que tinha na mão. `playerClasses[].deckLockMet` e `modifiers` são recalculados. Enviar a build atual (sem mudar nada) é válido e gasta 1 ponto.
 
@@ -6072,7 +6072,7 @@ hint: string | null
 - **`combatDamageResolved.targetHealth` (v1.169).** É a vida logo após o golpe. Se o dano ativar um gatilho do inimigo que mude a vida dele, essa mudança vem depois, no próprio `combatHealthChanged`.
 - **`combatEnemyInfoRevealed` (v1.169).** `info` é a lista da ativação, inclusive o que já estava revelado: revelar de novo emite a transição sem mudar o estado. `allEnemies` gera uma só, com todos os vivos em `targetIds`. `revealedInfo` segue a ordem de `EnemyInfo`.
 - **`targetIds`.** Quem é alvo, na ordem de resolução; `[]` quando não há alvo. **Esclarecido na v1.169:** é informado antes de saber quem foi acertado, então inclui quem o golpe errar. Em si mesmo, traz o próprio ator; em efeito sem escolha que revela todos, os inimigos vivos; em anúncio executado, os anunciados ainda de pé; em carga de Canalizada que ainda não libera, `[]`. Recibos gravados antes desta versão podem omitir os campos novos.
-- **Dica.** Escrita pelo autor ou pela IA de conteúdo: vaga, sem citar o nome da zona, do evento ou do inimigo que entrega o item. O backend preenche as dicas da coleção em uso.
+- **Dica.** Escrita pelo autor ou pela IA de conteúdo conforme FEAT-51, indicando o tipo de zona ou um ponto de referência, sem citar o nome da zona, do evento ou do inimigo que entrega o item. O backend preenche as dicas da coleção em uso.
 - **Avatar do ajudante.** Na criação do grupo, `avatarId` do ajudante é o avatar da galeria padrão que corresponde à classe sorteada, por uma tabela fixa do backend de `PlayerClass` para o id do avatar: `alchemist` → `alquimista`, `artificer` → `artifice`, `bard` → `bardo`, `cleric` → `clerigo`, `druid` → `druida`, `mage` → `mago`, `monk` → `monge`, `ranger` → `patrulheiro`, `rogue` → `ladino`, `sorcerer` → `feiticeira`, `warlock` → `bruxo`, `warrior` → `guerreiro`. Se esse id não existir na galeria, `null` (v1.167). Saves existentes não mudam.
 - **Limite de ciclos.** O padrão de `maxCombatCycles` passa a 40 (faixa 1–100 mantida). Vale em `GET`, no reset e em grupos novos.
 
@@ -6110,7 +6110,7 @@ Criar em rascunho, para revisão do autor, pelo menos uma carta para cada inform
 11. `GET /lab/config` sem alteração salva → `maxCombatCycles: 40`; grupo criado depois tem `combat.maxCycles: 40`; um grupo anterior mantém 20.
 12. Cada linha da tabela de recusas → `400 CONTENT_INVALID` com o `path` e a mensagem; a carta não muda.
 
-### FEAT-51 — Recuperar sem mexer nas cartas e dicas diretas — `acordado`
+### FEAT-51 — Recuperar sem mexer nas cartas e dicas diretas — `implementado (BE)`
 
 README 12.2, 12.5, 3.2 e B.34 (AH3 e AH4); SPEC-FRONTEND REQ-360. **Altera** a FEAT-09 (`RecoverAction`). O formato de `hint` (FEAT-50) não muda, só a regra de escrita.
 
@@ -6668,3 +6668,4 @@ interface ActivatableEffect {
 | 1.173 | 2026-12-28 | BE | FEAT-51 a FEAT-54 acordadas conforme B.34. A FEAT-54 exige simular elites e chefes antes da gravação, preservar o conteúdo anterior e impedir reaplicação. |
 | 1.174 | 2026-12-28 | BE | FEAT-52 `implementado (BE)`. Oito cenários aprovados no backend, sem alteração do acordo. Falta validar no frontend. |
 | 1.175 | 2026-12-29 | FE | FEAT-52 `validado` (T-384, SPEC-FRONTEND v2.197). O frontend confirmou os oito cenários na API real (health 1.174), sem MSW. Sem mudança de formato. |
+| 1.176 | 2026-12-29 | BE | FEAT-51 `implementado (BE)` (T-255). FEAT-09 e FEAT-50 alinhadas ao acordo da v1.173. |

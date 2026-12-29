@@ -14,11 +14,12 @@ import {
 } from '../trade'
 import type { TQuestAction, TZoneQuestAction } from '../zone-quests'
 
-/** Os três modos do Recuperar (README 12.5; REQ-63). */
+/** Os quatro modos do Recuperar (README 12.5; REQ-63). */
 export const RECOVER_OPTIONS = [
   'drawToHand',
   'shuffleHand',
   'shuffleDiscard',
+  'none',
 ] as const
 export type TRecoverOption = (typeof RECOVER_OPTIONS)[number]
 

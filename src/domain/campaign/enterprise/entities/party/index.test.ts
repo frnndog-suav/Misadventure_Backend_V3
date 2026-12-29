@@ -901,6 +901,27 @@ describe('Party', () => {
       expect(playerOf(party).vigor).toBe(5)
     })
 
+    it.each([
+      [7, 9, 10],
+      [22, 10, 22],
+    ])('REQ-63 (d): none com vida %i e Vigor %i preserva cartas e RNG', (health, vigor, expected) => {
+      const cards = { hand: ['a', 'b', 'c'], deck: ['d', 'e'], discard: ['f', 'g'] }
+      const party = partyOf({ health, vigor, ...structuredClone(cards) })
+      const rng = [...party.rngState]
+
+      expect(party.recover('none', LATER).isRight()).toBe(true)
+      expect(playerOf(party)).toMatchObject({ ...cards, health: expected, vigor: 10 })
+      expect(party.turn.actionPoints).toBe(2)
+      expect(party.rngState).toEqual(rng)
+      expect(party.pullDomainEvents()[0]).toMatchObject({
+        type: 'PlayerRecovered',
+        option: 'none',
+        cardsDrawn: 0,
+        healthRestored: expected - health,
+        vigorRestored: 10 - vigor,
+      })
+    })
+
     it('REQ-63 (a): compra do topo até a mão ter recoverHandSize; o RNG fica intacto', () => {
       const deck = ['d1', 'd2', 'd3', 'd4', 'd5']
       const party = partyOf({ hand: ['h1', 'h2', 'h3'], deck })

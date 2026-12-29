@@ -139,7 +139,7 @@ describe('parsePartyAction', () => {
   })
 
   describe('recover (REQ-64)', () => {
-    it.each(['drawToHand', 'shuffleHand', 'shuffleDiscard'])(
+    it.each(['drawToHand', 'shuffleHand', 'shuffleDiscard', 'none'])(
       'REQ-64: option %s → a ação',
       (option) => {
         const result = parsePartyAction({ type: 'recover', option })
@@ -167,7 +167,7 @@ describe('parsePartyAction', () => {
       ])
     })
 
-    it('REQ-64: option fora das três → unknownOption', () => {
+    it('REQ-64: option desconhecida → unknownOption', () => {
       const result = parsePartyAction({ type: 'recover', option: 'nap' })
 
       expect(result.isLeft() && result.value).toEqual([

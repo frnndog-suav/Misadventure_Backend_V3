@@ -358,6 +358,27 @@ describe('Deck de atributos — recover e adjustDeck (e2e)', () => {
     }
   })
 
+  it('REQ-63: none restaura vida e Vigor sem mover cartas', async () => {
+    const party = await startedParty()
+    await act(party.id, { type: 'recover', option: 'drawToHand' }).expect(200)
+    await mount(party.id, (player) => {
+      player.health = 7
+      player.vigor = 9
+      player.discard = player.hand.splice(3)
+    })
+    const before = (await get(party.id)).members[0].player
+    expect(before.hand).toHaveLength(3)
+    const { body } = await act(party.id, { type: 'recover', option: 'none' }).expect(200)
+    expect(body.turn.actionPoints).toBe(1)
+    expect(body.members[0].player).toMatchObject({
+      health: 10,
+      vigor: 10,
+      hand: before.hand,
+      attributeDeckCount: before.attributeDeckCount,
+      attributeDiscardPileCount: before.attributeDiscardPileCount,
+    })
+  })
+
   it('REQ-63: recupera vida e Vigor (mínimo 1) e shuffleDiscard devolve a pilha ao deck', async () => {
     const party = await startedParty()
     await mount(party.id, (player) => {
@@ -424,6 +445,7 @@ describe('Deck de atributos — recover e adjustDeck (e2e)', () => {
 
     for (const body of [
       { type: 'recover', option: 'drawToHand' },
+      { type: 'recover', option: 'none' },
       { type: 'adjustDeck', build: WARRIOR_BUILD },
     ]) {
       const response = await act(party.id, body)

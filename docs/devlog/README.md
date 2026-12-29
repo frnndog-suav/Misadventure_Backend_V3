@@ -332,3 +332,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 301 | T-254 | [Reforço de ataque](301-T-254-reforco.md) | concluída |
 | 302 | T-254 | [Grupos para validar a FEAT-52](302-T-254-grupos-feat-52.md) | concluída |
 | 303 | T-254 | [Encerramento da FEAT-52](303-T-254-encerramento-feat-52.md) | concluída |
+| 304 | T-255 | [Recuperar e dicas diretas](304-T-255-recuperar-e-dicas.md) | concluída |
