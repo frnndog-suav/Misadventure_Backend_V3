@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.143 · **Data:** 2026-12-29
+> **Versão da spec:** 1.144 · **Data:** 2026-12-29
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -780,6 +780,12 @@ Contrato: CONTRATO v1.169, seção FEAT-50 (`acordado`), com os cenários 1 a 12
 - **REQ-322 — Uso.** Dado Pico 10, Vigor 10 e mão de 7, quando `useClassTechnique` com 2 cópias distintas da mão, então as 2 vão ao descarte, a primeira carta básica do atributo a partir do topo do deck vai para a mão (nunca sinérgica nem aprimorada), o deck é embaralhado com o RNG do grupo e o Vigor vai a 9: mão 6, descarte +2, deck −1, os mesmos pontos de ação. O limite `techniqueUsesPerTurn` é do jogador, somando todas as classes, e zera no começo da vez dele. Vale durante o encontro de evento aleatório, mesmo com pagamentos feitos, sem alterá-lo; as cartas descartadas não entram na reposição de 14.4.
 - **REQ-323 — Recusas.** Sem efeito e nesta ordem: forma do corpo (`400`; cópia repetida → `duplicateCard` em `discardCopyIds.N`); fora de sessão; Técnica indisponível, inclusive em combate, na vez de outro ou com classe que o jogador não tem → `409 techniqueUnavailable`; quantidade diferente de `techniqueDiscardCount` → `400`, campo `discardCopyIds`, `wrongCardCount`; cópia fora da mão → `409 notInHand`; só uma restrição impede → `409 paymentRestricted` (complemento "Restrições de pagamento" do contrato).
 
+#### FEAT-54 — Calibragem dos inimigos (aprovada pelo autor, 2026-12-29)
+
+- **REQ-324 — Valores (README 18.1, AH6).** Dado o conteúdo de O Reino em Obras (`123-123-123`), quando o ajuste roda, então cada inimigo de carta de combate e do chefe final recebe, a partir do valor impresso: Comum → Precisão `12 + 5 × atual`, Esquiva `4 + 3 × atual`, Defesa 60% da atual, de 1 a 3, e Vida 80% da atual; Elite → Precisão `17 + 5 × atual` e Esquiva `6 + 3 × atual`; Chefe e chefe final → Precisão `35 + 5 × atual` e Esquiva `8 + 3 × atual`. Percentuais arredondam para o inteiro mais próximo (Vida 24 → 19; Defesa 2 → 1; Defesa 7 → 3). Nenhum outro campo ou coleção muda. Com Pico 10 e sem equipamento, o ataque básico de cada classe fere todo inimigo comum.
+- **REQ-325 — Uma vez só.** Dado o ajuste já aplicado, quando roda de novo, então nenhum arquivo muda e a saída informa a data da aplicação. O registro guarda os valores anteriores e os novos de cada inimigo. Se alguma carta ficar inválida, nada é gravado.
+- **REQ-326 — Saves.** Dado um combate em andamento, quando o conteúdo é ajustado, então ele termina com os valores com que começou; combates novos usam os ajustados.
+
 ## Decisões
 
 - **D-111 — Persistência da FEAT-15.** Salvar quadro, deck de origem, missões e etapas, vínculo de tentativa, concessões e entrega pendente pelas portas existentes. Usar IDs e RNG pelas portas, com transições atômicas e ordem estável. Recusas preservam save, decks e RNG. GET e reabertura não reaplicam progresso e preservam a retomada do nocaute da FEAT-14.
@@ -1066,6 +1072,8 @@ Contrato: CONTRATO v1.169, seção FEAT-50 (`acordado`), com os cenários 1 a 12
 - **D-239 — Reforço (FEAT-52).** Compartilhar cálculo entre prévia e ataque. Somar percentuais antes do piso, garantindo ganho mínimo de um por cópia apenas neste ataque. IA e habilidades ficam fora.
 
 - **D-240 — Técnica (FEAT-53).** (a) Um cálculo só decide a disponibilidade na projeção e na ação. Pró: não divergem. Contra: em combate ou com escolha pendente a recusa é `techniqueUnavailable`, não `combatInProgress` nem `choicePending`. (b) `availableActions` não muda: o contrato da FEAT-53 não amplia as condições de `prepare`, e quem libera a Técnica é `classTechniques[].available`. (c) `techniques` sai só em `GET /catalog/classes`; as respostas do editor e a exportação ficam como estão, porque o campo é calculado e não faz parte do `ClassInput`. (d) O save guarda o atributo escolhido e os usos na vez em campos opcionais do jogador, sem nova versão nem migração. (e) Com `techniqueVigorPercent` 0 o custo continua 1, pelo mínimo de README 8.9. (f) A numeração das cópias da mão passa a partir do maior número em uso: descartar e depois comprar podia repetir um `copyId`.
+
+- **D-241 — Calibragem (FEAT-54; aprovada pelo autor, 2026-12-29).** (a) Só `123-123-123`. O contrato diz "todas as coleções publicadas", mas também "só na primeira dimensão": `base` é da dimensão seguinte (`releaseOrder` 3) e as coleções `t192-*` e `mesa` são de teste, com valores 0 de propósito. O Reino em Obras não usa cartas de combate de outras coleções. Contra: `base` continua com Precisão 2. (b) Comando único, como `migrate:abilities`, com registro em `content/enemy-calibration.json`, que também serve de cópia dos valores anteriores. (c) Valores de Elite e Chefe do contrato mantidos após simulação com o motor real (12 classes, habilidades dos inimigos, Reforço com o melhor grupo da mão, equipamentos sorteados, sem habilidades, itens, efeitos de equipamento nem fuga). Vitórias do jogador, hoje → ajustado: Comum, Pico 10, sem equipamento 62% → 39% e só com arma comum 99% → 88%; Elite, Pico 35, arma + 2 peças comuns ou incomuns 99% → 88%; Chefe, Pico 60, arma + 2 peças incomuns ou raras 91% → 68%; chefe final, mesmo equipamento, 37% → 33%. Contra: sem equipamento, Elite e Chefe ficam praticamente invencíveis (1% e 0%).
 
 ## 4. Tarefas
 
@@ -1504,6 +1512,11 @@ Contrato necessário: já `acordado` (CONTRATO v1.169, com os esclarecimentos de
 
 - [x] **T-256 — Técnica de classe (REQ-320 a REQ-323, D-240).** Configuração, catálogo, criação do grupo, projeção, ação e save, com os seis cenários do contrato em e2e. Sem migração do Drizzle. Validação do frontend pendente.
 
+### FEAT-54 — Calibragem dos inimigos
+
+- [ ] **T-257 — Comando de calibragem (REQ-324 a REQ-326, D-241).** TDD numa cópia temporária do conteúdo: uma linha por categoria, arredondamentos, limites da Defesa, chefe final, outras coleções intactas, segunda execução, conteúdo inválido e combate em andamento. Não altera `content/`. **Verificação:** unitários e execução na cópia.
+- [ ] **T-258 — Aplicar e entregar a FEAT-54.** Só depois da FEAT-53 `validado`, com o backend parado. Rodar o comando em `content/`, `npm run validate:content`, os três cenários do contrato e o `/contrato`. **Verificação:** diff do conteúdo só nos quatro campos.
+
 ## 8. Histórico
 
 | Versão | Data | Mudança |
@@ -1755,3 +1768,4 @@ Contrato necessário: já `acordado` (CONTRATO v1.169, com os esclarecimentos de
 | 1.141 | 2026-12-28 | FEAT-52 autorizada, REQ-317 a REQ-319, D-239 e T-254. |
 | 1.142 | 2026-12-29 | FEAT-51 acordada, T-255, REQ-63, REQ-64 e REQ-312 conforme AH3 e AH4. |
 | 1.143 | 2026-12-29 | FEAT-53: REQ-320 a REQ-323, D-240 e T-256 concluída no backend. |
+| 1.144 | 2026-12-29 | FEAT-54 planejada e aprovada pelo autor: REQ-324 a REQ-326, D-241 (com a simulação de elites e chefes), T-257 e T-258. |
