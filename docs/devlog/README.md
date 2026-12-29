@@ -328,3 +328,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 297 | T-252 | [Cartas de revelação e dicas](297-T-252-cartas-e-dicas.md) | aguardando revisão |
 | 298 | T-253 | [Entrega da FEAT-50](298-T-253-entrega-feat-50.md) | concluída |
 | 299 | T-253 | [Encerramento da FEAT-50](299-T-253-encerramento-feat-50.md) | concluída |
+| 300 | FEAT-51 a FEAT-54 | [Acordo do contrato](300-FEAT-51-acordo.md) | concluída |

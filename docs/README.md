@@ -1,6 +1,6 @@
 # Misadventures
 
-> **Revisão do documento:** 2026-12-28, B.33 (informações ocultas do inimigo e como revelá-las; limite de 40 ciclos de combate; dicas dos itens de conclusão). Antes: 2026-12-26, B.32 (tempo da partida, contado por dimensão e temporário). Antes: 2026-12-24, B.31 (um inimigo por bloco na carta, sem quantidade; inimigos diferentes nos efeitos). Antes: 2026-12-23, B.30 (c) (fases por vida e ataque anunciado dos inimigos). Antes: 2026-12-23, B.30 (b) (critérios extras de alvo e de habilidade dos inimigos). Antes: 2026-12-23, B.30 (a) (tolerância nas prioridades da IA de jogador). Antes: 2026-12-19, B.29 (lista global de habilidades; slot de habilidade no encantamento; restrição de habilidade a equipamentos; especializações nas restrições de classe). Antes: 2026-12-17, B.28 (Amplificar: custo opcional por unidades nas habilidades de jogador; efeitos que olham a mão); 2026-12-17, B.27 (serviço Realinhar no ferreiro; refino de principal negativo; vulnerabilidade a elemento no jogador). Antes: 2026-12-16, B.26 (todo nocaute encerra os buffs temporários; coisa boa e coisa ruim opcionais no evento de combate); 2026-12-07, B.25 (renascer em outra zona conta como sair da zona); 2026-12-06, B.24 (durações «até receber dano» e «até errar um ataque» terminam com o combate); 2026-12-03, B.23. O Apêndice B registra a atualização das cartas de atributo, incluindo pré-pronto e decks guardados. A revisão de 2026-11-30 adia o executável Tauri (B.22), e a pausa obrigatória antes do multiplayer online (III.4) entrega a versão no navegador.
+> **Revisão do documento:** 2026-12-28, B.34 (Reforço de ataque com cartas da mão; Técnica de classe; Recuperar sem mexer nas cartas; dicas dos objetivos mais diretas; calibragem dos inimigos). Antes: 2026-12-28, B.33 (informações ocultas do inimigo e como revelá-las; limite de 40 ciclos de combate; dicas dos itens de conclusão). Antes: 2026-12-26, B.32 (tempo da partida, contado por dimensão e temporário). Antes: 2026-12-24, B.31 (um inimigo por bloco na carta, sem quantidade; inimigos diferentes nos efeitos). Antes: 2026-12-23, B.30 (c) (fases por vida e ataque anunciado dos inimigos). Antes: 2026-12-23, B.30 (b) (critérios extras de alvo e de habilidade dos inimigos). Antes: 2026-12-23, B.30 (a) (tolerância nas prioridades da IA de jogador). Antes: 2026-12-19, B.29 (lista global de habilidades; slot de habilidade no encantamento; restrição de habilidade a equipamentos; especializações nas restrições de classe). Antes: 2026-12-17, B.28 (Amplificar: custo opcional por unidades nas habilidades de jogador; efeitos que olham a mão); 2026-12-17, B.27 (serviço Realinhar no ferreiro; refino de principal negativo; vulnerabilidade a elemento no jogador). Antes: 2026-12-16, B.26 (todo nocaute encerra os buffs temporários; coisa boa e coisa ruim opcionais no evento de combate); 2026-12-07, B.25 (renascer em outra zona conta como sair da zona); 2026-12-06, B.24 (durações «até receber dano» e «até errar um ataque» terminam com o combate); 2026-12-03, B.23. O Apêndice B registra a atualização das cartas de atributo, incluindo pré-pronto e decks guardados. A revisão de 2026-11-30 adia o executável Tauri (B.22), e a pausa obrigatória antes do multiplayer online (III.4) entrega a versão no navegador.
 
 > *Working title.* Jogo de cartas colecionáveis (TCG) para web, com frontend e backend, que mistura **TCG**, **RPG**, **jogo de tabuleiro**, **grind** e **interatividade em tempo real**.
 
@@ -1141,6 +1141,17 @@ Nos conceitos abaixo, palavras como espada, armadura, manopla, garra, poção, e
 | Feiticeiro | Trevoso | Mais dano com habilidades Obscuras quando está com pouca vida |
 - O reparo, o refino e a criação fora do ferreiro são conceito da **classe Artífice** ([25.5](#255-oficina-do-artífice)). Outras classes e especializações também podem ter efeitos de reparo (veja [25.1](#251-consertar)).
 
+### 8.9 Técnica de classe
+
+Toda classe primária tem uma **Técnica de classe**: descartar cartas da mão para buscar no deck uma carta do atributo essencial da classe. Ela **não é uma habilidade** ([17](#17-habilidades)): não tem forma, Poder nem recarga, e efeitos que falam de "habilidades" não a afetam.
+
+1. **Efeito:** o jogador procura no próprio deck de atributos **1 carta básica** ([4.3](#43-tipos-de-carta-de-atributo)) do atributo da Técnica, coloca-a na mão e **embaralha** o deck. Cartas sinérgicas e aprimoradas não podem ser buscadas. Se houver básicas com artes diferentes, o sistema pega a primeira a partir do topo.
+2. **Custo:** descartar **2 cartas** quaisquer da mão e pagar em **Vigor** o equivalente a **10% do Pico** (arredondado para baixo, mínimo 1). Não gasta ponto de ação.
+3. **Quando:** na própria vez, fora de combate, **uma vez por vez**. Pode ser usada durante o encontro de um evento aleatório. As cartas descartadas são custo, então não são repostas ([14.4](#144-reposição-de-cartas)).
+4. **Requisitos:** a classe precisa estar **ativa** ([8.2](#82-a-trava-do-deck)) e o deck precisa ter uma básica do atributo. Sem isso, a Técnica fica indisponível e nada é gasto.
+5. **Escolha do atributo:** na classe com 2 atributos essenciais, o jogador escolhe, ao criar a partida, qual deles a Técnica busca. A escolha é definitiva. Uma classe ganha com o mentor usa o primeiro atributo essencial da tabela de [8.6](#86-lista-de-classes). O limite de uma vez por vez é do jogador, não de cada classe.
+6. **Ajudantes de IA** não usam a Técnica por enquanto.
+
 ---
 
 ## 9. O jogador
@@ -1247,7 +1258,7 @@ Todos veem o que acontece na vez dos outros **ao vivo** (movimento, eventos, com
 | Ação | Grupo | Custo | Descrição |
 |---|---|---|---|
 | **Movimentar** | Universal | 1 ponto de ação | O jogador se move para uma zona **conectada** à zona atual. Pode ser usada **mais de uma vez** na mesma vez. |
-| **Recuperar** | Universal | 1 ponto de ação | O jogador recupera **15% da vida máxima** (arredondado para baixo, mínimo 1, sem passar da vida máxima) e restaura em **Vigor** o equivalente a **5% do Pico** por padrão, e escolhe uma opção: (a) comprar cartas até ter 7 na mão; (b) reembaralhar a mão no deck de atributos; (c) reembaralhar a pilha de descarte de atributos no deck de atributos. Pode ser usada **mais de uma vez** na mesma vez, sem limite (veja [12.5](#125-recuperar)). |
+| **Recuperar** | Universal | 1 ponto de ação | O jogador recupera **15% da vida máxima** (arredondado para baixo, mínimo 1, sem passar da vida máxima) e restaura em **Vigor** o equivalente a **5% do Pico** por padrão, e escolhe uma opção: (a) comprar cartas até ter 7 na mão; (b) reembaralhar a mão no deck de atributos; (c) reembaralhar a pilha de descarte de atributos no deck de atributos; (d) não mexer nas cartas. Pode ser usada **mais de uma vez** na mesma vez, sem limite (veja [12.5](#125-recuperar)). |
 | **Preparar** | Universal | **Gratuita** | Pode ser usada **mais de uma vez** na mesma vez. Faz tudo isto na mesma ação: (a) **trocar equipamentos** em uso por outros do inventário (arma que bloqueia escudo: veja [5.1](#51-equipamentos)); (b) **usar recursos** do inventário e **ativar efeitos e habilidades dos equipamentos em uso**; (c) **abrir boosters** (veja [24.3](#243-boosters)). |
 | **Ajustar deck** | Universal | 1 ponto de ação | Mexe na build do deck usando as cartas da **pasta de TCG** (e da pasta extra da montaria): trocar, colocar ou tirar cartas. Recolhe a mão e a pilha de descarte no deck, salva a build (travas checadas), embaralha e compra a mesma quantidade de cartas que havia na mão (veja [4.4](#44-o-deck-de-atributos)). |
 | **Negociar** | Universal | **Gratuita** | Troca de itens entre jogadores na mesma zona (veja [Negociação](#23-negociação)). Não gasta ponto de ação de nenhum envolvido. |
@@ -1286,6 +1297,7 @@ Abandonar missão     Ajustar deck    Concluir dimensão
 - Recuperar pode ser usada quantas vezes o jogador quiser, porque a opção (a) só compra **até ter 7 cartas na mão** (usar 3 vezes não compra 21 cartas). Cada uso restaura em Vigor **5% do Pico** e recupera **15% da vida máxima** (mínimo 1), sem passar da vida máxima ([9.1](#91-valores-iniciais)).
 - **Opção (b):** a mão vai inteira para o deck e o jogador fica **sem cartas na mão**. É intencional: há builds que se beneficiam de ter a mão vazia.
 - **Opção (c):** a pilha de descarte de atributos volta inteira para o deck. Como as cartas em jogo são sempre as mesmas da build ([4.4](#44-o-deck-de-atributos)), o deck nunca cresce além da build.
+- **Opção (d):** só recupera a vida e o Vigor. Mão, deck e pilha de descarte ficam como estão.
 
 ### 12.6 Vasculhar
 
@@ -1696,7 +1708,7 @@ A habilidade **não tem requisito de Pico próprio**: ela usa o **Requisito de P
 7. **Início do combate:** ao começar um combate, as recargas também **zeram**; a contagem de recarga começa do zero dentro daquele combate. Uma recarga contada em vezes (fora do combate) **não** entra no combate.
 8. **Amplificar:** uma habilidade de **jogador** (equipamento ou montaria) pode ter **Amplificar**: um custo **opcional**, pago no mesmo uso, além do custo normal. Ele é pago em **unidades**, de 0 até o máximo impresso; cada unidade tem o mesmo custo (descartar cartas de atributo da mão, doar vida ou pagar ouro) e dá o mesmo ganho (Poder somado e/ou efeitos adicionais). Pagar 0 unidades é usar a habilidade normalmente. Habilidades de **inimigos** e habilidades **Passivas** nunca têm Amplificar. As cartas descartadas seguem [6.5](#65-pilhas-de-descarte-e-limbo). Cada unidade aplica seus efeitos uma vez, com o acúmulo normal de [13](#13-efeitos). Reduções e aumentos de custo valem só para o custo normal, não para o Amplificar. Na **Canalizada**, o Amplificar só é pago no uso que completa as cargas; na **Contínua**, na ativação. Ajudantes de IA não amplificam (por enquanto).
 
-Classes **não têm habilidades**: só equipamentos (e inimigos) têm. Classes e especializações têm **efeitos**, que podem alterar habilidades (ex.: "suas habilidades de Fogo causam +10% de dano"). Nem todo equipamento com restrição de classe precisa ter habilidades que causam dano; só os que fazem sentido para aquelas classes.
+Classes **não têm habilidades**: só equipamentos (e inimigos) têm. A Técnica de classe ([8.9](#89-técnica-de-classe)) não é uma habilidade. Classes e especializações têm **efeitos**, que podem alterar habilidades (ex.: "suas habilidades de Fogo causam +10% de dano"). Nem todo equipamento com restrição de classe precisa ter habilidades que causam dano; só os que fazem sentido para aquelas classes.
 ### 17.3 Restrições de classe
 
 As formas abaixo podem existir, conforme a carta:
@@ -1865,10 +1877,27 @@ Fórmulas em teste; podem mudar no laboratório.
 
 ### 19.3 Cartas de atributo no combate
 
-No combate, as cartas de atributo da mão servem **só para pagar custos** de habilidades, efeitos e recursos que exigem cartas de atributo (e gatilhos que olham a mão).
+No combate, as cartas de atributo da mão servem para **pagar custos** de habilidades, efeitos e recursos que exigem cartas de atributo (e gatilhos que olham a mão) e para o **Reforço** do ataque.
 
-- **Não existe reforço:** o jogador **não** descarta cartas da mão para aumentar Ataque, Defesa ou qualquer outro modificador. Os modificadores só mudam por Pico, equipamentos, refino, efeitos e habilidades.
-- **Sem reposição no combate:** como as cartas usadas no combate são sempre pagamento de custo, elas **não** são repostas ao fim do combate (veja [14.4](#144-reposição-de-cartas)).
+**Reforço:** ao fazer um **ataque básico**, o jogador pode descartar cartas da mão para aumentar o Ataque **daquele ataque**. É opcional, e ele descarta quantas cartas válidas quiser.
+
+- **Cartas válidas:** só as que têm conexão com uma classe **ativa** ([8.2](#82-a-trava-do-deck)) do jogador. Carta **principal** é a de um atributo **essencial** da classe. Carta **secundária** é a de um atributo **adicional** de qualquer especialização da classe ([8.6](#86-lista-de-classes)), mesmo que o jogador não tenha a especialização. Cartas sem conexão **não podem** ser descartadas no Reforço.
+- **Bônus:** soma das três partes abaixo, com teto de **+300%**.
+
+| Parte | Bônus no Ataque |
+|---|---|
+| Cada carta, até a 5ª | Principal +20%, secundária +10% |
+| Cada carta, da 6ª em diante | Principal +10%, secundária +5% |
+| Quantidade: cada carta além da 1ª, até a 5ª | +5% (máximo +20%) |
+| Grupo de 2 / 3 / 4 / 5 ou mais cartas do mesmo atributo | +15% / +40% / +60% / +75% |
+| Dupla mista: exatamente 1 carta de cada atributo essencial da mesma classe | +15% |
+
+- **Contagem:** as cartas principais contam primeiro. Cada atributo forma **um** grupo, com todas as cartas dele, e grupos de atributos diferentes se somam. Uma carta sinérgica conta como **1 carta** de **um** dos seus atributos válidos, o que der o maior bônus.
+- **Exemplos** com cartas do mesmo atributo essencial: 1 carta +20%; 2, +60%; 3, +110%; 4, +155%; 5, +195%; 7, +215%; 10, +245%.
+- **Cálculo:** o bônus entra na etapa dos percentuais do pipeline ([7.4](#74-escala-fórmulas-e-valores-iniciais)), somado aos outros. O Reforço sempre soma pelo menos **+1 de Ataque por carta** descartada.
+- **Um ataque só:** com ataques múltiplos, cada ataque tem o seu Reforço. As cartas são gastas mesmo se o ataque errar. Habilidades não recebem Reforço; para elas existe o Amplificar ([17.2](#172-regras-de-uso)).
+- **Ajudantes de IA** não usam o Reforço por enquanto. Inimigos não têm Reforço.
+- **Sem reposição no combate:** as cartas usadas no combate, em custos ou no Reforço, **não** são repostas ao fim dele (veja [14.4](#144-reposição-de-cartas)).
 
 ### 19.4 Combate 1 jogador × 2 ou mais inimigos
 
@@ -2492,6 +2521,10 @@ Todos os valores abaixo são **pontos de partida** e podem ser alterados no [Lab
 | Missões | Cartas viradas no quadro de missões | 3 | [21.2](#212-tipos-de-missão) |
 | Missões | Missões em aberto por jogador (todos os tipos) | 3 | [21.1](#211-regras-gerais) |
 | Mercado | Munição por compra / lote mínimo de venda | 10 / 10 | [24.1](#241-compra-no-estoque) |
+| Combate | Reforço: por carta principal / secundária, até a 5ª e da 6ª em diante | +20% / +10%; +10% / +5% | [19.3](#193-cartas-de-atributo-no-combate) |
+| Combate | Reforço: quantidade por carta além da 1ª / dupla mista / teto | +5% (até a 5ª) / +15% / +300% | [19.3](#193-cartas-de-atributo-no-combate) |
+| Combate | Reforço: grupo de 2 / 3 / 4 / 5+ cartas iguais | +15% / +40% / +60% / +75% | [19.3](#193-cartas-de-atributo-no-combate) |
+| Classes | Técnica de classe: cartas descartadas / Vigor / usos por vez | 2 / 10% do Pico / 1 | [8.9](#89-técnica-de-classe) |
 | Combate | Limite de ciclos de combate (todo combate) | 40 | [19.1](#191-combate-1-jogador--1-inimigo-regra-base) |
 | Mercado | Cartas no pool de singles | 20 | [24.4](#244-singles) |
 | Mapa | Tentativas máximas do gerador de mapa | 1.000 | [3.5](#35-montagem-do-mapa) |
@@ -3215,8 +3248,21 @@ Modificadores e habilidades **acumulam**. No comportamento e nas listas, vale a 
 | AG1 | Limite de ciclos | O padrão passa de 20 para **40** ciclos de combate. Continua ajustável no laboratório. Grupos já criados mantêm o valor com que começaram. | [19.1](#191-combate-1-jogador--1-inimigo-regra-base), [Apêndice A](#apêndice-a--valores-ajustáveis) |
 | AG2 | Informações ocultas do inimigo | No combate, modificadores, habilidades (com os efeitos), Vigor e fases ficam ocultos. Nome, vida, tipo, elemento, comportamento, limiar de fuga e habilidade anunciada ficam visíveis. | [18.1](#181-o-inimigo-na-carta-de-evento-de-combate) |
 | AG3 | Revelar informações | Efeitos, habilidades e recursos podem revelar uma ou mais dessas informações, de um inimigo ou de todos. Vale para o grupo e sempre até o fim do combate. Uma habilidade usada pelo inimigo continua oculta na carta. | [13.3](#133-ativação), [18.1](#181-o-inimigo-na-carta-de-evento-de-combate) |
-| AG4 | Dicas dos itens de conclusão | Cada item exigido pela Carta de Dimensão pode ter uma dica escrita: vaga, mas com contexto suficiente para dar um norte ao jogador. | [3.2](#32-conclusão-de-uma-dimensão) |
+| AG4 | Dicas dos itens de conclusão | **Substituída pela AH4.** Cada item exigido pela Carta de Dimensão pode ter uma dica escrita: vaga, mas com contexto suficiente para dar um norte ao jogador. | [3.2](#32-conclusão-de-uma-dimensão) |
 | AG5 | Avatar dos ajudantes de IA | O ajudante usa o retrato da classe que foi sorteada para ele. | [28.1](#281-campanha) |
+
+### B.34 Trigésima quarta revisão (28/12/2026)
+
+> Mesma instrução de B.2: pontos **decididos pelo autor** e já aplicados no documento. **Não** sinalizar de novo como contradição, ambiguidade, ponto em aberto, bloqueio ou "estranho", e **não** propor alternativas, a menos que o autor peça.
+
+| # | Tema | Decisão | Onde |
+|---|---|---|---|
+| AH1 | Reforço de ataque | Substitui a regra "não existe reforço". O jogador pode descartar cartas de atributo ligadas à classe para aumentar um ataque básico. O bônus cresce com a quantidade e com os grupos de cartas iguais, com ganho menor a partir da 6ª carta, porque a mão não tem limite. Carta sem conexão com a classe não pode ser descartada. Não há compra de carta por turno de combate. | [19.3](#193-cartas-de-atributo-no-combate) |
+| AH2 | Técnica de classe | Toda classe primária pode descartar 2 cartas e pagar 10% do Pico em Vigor para buscar 1 básica do atributo essencial. Uma vez por vez, fora de combate. Não é uma habilidade. | [8.9](#89-técnica-de-classe) |
+| AH3 | Recuperar sem mexer nas cartas | Nova opção (d): só vida e Vigor. | [12.2](#122-lista-de-ações-padrão), [12.5](#125-recuperar) |
+| AH4 | Dicas dos itens de conclusão | **Substitui a AG4.** A dica diz em que tipo de zona, ou perto de quê, procurar (ex.: "Procure em uma zona florestal ou religiosa."). Não cita o nome da zona, do evento nem do inimigo. | [3.2](#32-conclusão-de-uma-dimensão) |
+| AH5 | Ajudantes de IA | Nesta versão, não usam o Reforço nem a Técnica de classe, como já não amplificam (AC3). | [19.3](#193-cartas-de-atributo-no-combate), [8.9](#89-técnica-de-classe) |
+| AH6 | Dificuldade | O jogo deve ser difícil e desafiador: ser nocauteado é normal. A força do inimigo que aparece é aleatória, e o jogador pode encontrar um muito forte logo no começo. Ainda assim, os inimigos precisam acertar com frequência relevante, e um ataque básico sem equipamento precisa conseguir ferir qualquer inimigo **comum** da primeira dimensão. | [18.1](#181-o-inimigo-na-carta-de-evento-de-combate), [28.1](#281-campanha) |
 
 ### Melhorias para o futuro
 Essa sessão diz quais funcionalidades eu gostaria de ter no futuro. Elas não devem ser implementadas sem minha permissão. Você deve ignorar esta sessão na hora de implementar. Essa sessão é voltada apenas para o desenvolvedor.

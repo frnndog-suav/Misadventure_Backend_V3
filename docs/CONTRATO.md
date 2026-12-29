@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.171 · **Data:** 2026-12-28
+> **Versão do contrato:** 1.173 · **Data:** 2026-12-28
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -397,6 +397,14 @@ Base dos nomes no código dos dois lados e dos termos com destaque e tooltip (RE
 | Revelar informação do inimigo | `revealEnemyInfo` | ativação de efeito |
 | Opção indisponível no combate | `unavailableOptions` / `reasonText` | motivo pronto do backend |
 | Dica do item de conclusão | `hint` | na Carta de Dimensão e em `objectives` |
+
+### 2.26 Reforço e Técnica de classe (README 8.9, 19.3) — FEAT-52 e FEAT-53
+
+| Termo | Identificador | Observação |
+|---|---|---|
+| Reforço (de ataque) | `attackBoost` / `boostCopyIds` | só no ataque básico |
+| Carta principal / secundária | `role` (`main`, `secondary`) | em `boostableCards` |
+| Técnica de classe | `classTechnique` / `useClassTechnique` | não é `ability` |
 
 ## 3. Features
 
@@ -6102,6 +6110,191 @@ Criar em rascunho, para revisão do autor, pelo menos uma carta para cada inform
 11. `GET /lab/config` sem alteração salva → `maxCombatCycles: 40`; grupo criado depois tem `combat.maxCycles: 40`; um grupo anterior mantém 20.
 12. Cada linha da tabela de recusas → `400 CONTENT_INVALID` com o `path` e a mensagem; a carta não muda.
 
+### FEAT-51 — Recuperar sem mexer nas cartas e dicas diretas — `acordado`
+
+README 12.2, 12.5, 3.2 e B.34 (AH3 e AH4); SPEC-FRONTEND REQ-360. **Altera** a FEAT-09 (`RecoverAction`). O formato de `hint` (FEAT-50) não muda, só a regra de escrita.
+
+```ts
+interface RecoverAction {
+  type: 'recover'
+  option: 'drawToHand' | 'shuffleHand' | 'shuffleDiscard' | 'none' // FEAT-51: 'none'
+}
+```
+
+- **`none`:** gasta 1 ponto e restaura vida e Vigor como as outras opções. Mão, deck (inclusive a ordem) e descarte não mudam, e nenhum sorteio é feito. Aceito mesmo com vida e Vigor cheios.
+- **Dica:** diz o tipo de zona ou perto de quê procurar, sem citar o nome da zona, do evento nem do inimigo. Substitui a regra "vaga" da FEAT-50.
+- **Conteúdo a gravar** na Carta de Dimensão `123-123-123.o-reino-em-obras`, conferido com os decks de eventos e as missões que entregam cada item:
+
+| Item | `hint` |
+|---|---|
+| `123-123-123.anel-da-arvore-mae` | "Procure em uma zona florestal, entre as árvores mais antigas." |
+| `123-123-123.selo-real-amassado` | "Procure em uma zona fortificada, perto de muralhas e portões." |
+| `123-123-123.placa-de-comando-original` | "Procure em uma zona subterrânea, perto de trilhos e minério." |
+
+#### Cenários de validação
+
+1. Com vida 7/22, Vigor 9/10, 3 cartas na mão e 2 pontos, `{ "type": "recover", "option": "none" }` → `200` com vida 10, Vigor 10, 1 ponto e `hand`, `attributeDeckCount` e `attributeDiscardPileCount` iguais aos de antes.
+2. Com 0 pontos → `409` `noActionPoints`.
+3. `option: "nap"` continua `400` `unknownOption`.
+4. Num grupo em O Reino em Obras, `objectives.current.steps[0].items[].hint` traz os três textos acima.
+
+### FEAT-52 — Reforço de ataque — `acordado`
+
+README 19.3 e B.34 (AH1 e AH5); SPEC-FRONTEND REQ-361. **Altera** a FEAT-13 (`CombatAction`, `CombatState`, `CombatUpdate`) e a FEAT-03 (`GameConfigValues`).
+
+#### Endpoints
+
+| Método | Rota | Corpo | Sucesso | Erros |
+|---|---|---|---|---|
+| POST | `/parties/:partyId/actions` | `combatAttack` com `boostCopyIds` | `200` | os da FEAT-13 e os abaixo |
+| POST | `/parties/:partyId/combat/attack-boost-preview` | `AttackBoostPreviewRequest` | `200` `AttackBoostPreview` | os mesmos do ataque |
+
+A prévia não muda estado, não faz sorteio e não usa chave de idempotência.
+
+#### Tipos
+
+```ts
+type CombatAction =
+  | { type: 'combatAttack'; combatId: string; turnId: string; targetId: string
+      boostCopyIds?: string[] } // FEAT-52: cópias da mão, sem repetir. Ausente ou [] = sem Reforço
+  // … demais sem mudança
+
+interface CombatState {
+  // … campos atuais …
+  /** Cartas que o ator humano do turno pode descartar no Reforço, na ordem da mão. `[]` = nenhuma, ou não pode atacar. */
+  boostableCards: { copyId: string; role: 'main' | 'secondary' }[]
+}
+
+interface AttackBoostPreviewRequest {
+  combatId: string
+  turnId: string
+  boostCopyIds: string[] // 1 ou mais
+}
+
+interface AttackBoostPreview {
+  bonusPercent: number // já com o teto
+  capped: boolean
+  /** Ataque efetivo sem e com o Reforço, prontos para exibir. */
+  attack: number
+  boostedAttack: number
+  /** Partes do bônus, em ordem e com texto pt-BR pronto. */
+  parts: { percent: number; text: string }[] // ex.: { percent: 40, text: "Trinca de Força" }
+}
+
+// CombatUpdate ganha, logo antes do combatDamageResolved do ataque:
+  | { type: 'combatAttackBoosted'; /* campos comuns */ actorId: string; targetId: string
+      cards: { copyId: string; cardId: string }[]; bonusPercent: number }
+
+interface GameConfigValues {
+  // … FEAT-52, inteiros, 0–1000 cada
+  boostMainPercent: number               // 20
+  boostSecondaryPercent: number          // 10
+  boostExtraMainPercent: number          // 10 (da 6ª carta em diante)
+  boostExtraSecondaryPercent: number     // 5
+  boostQuantityPercent: number           // 5
+  boostPairPercent: number               // 15
+  boostTriplePercent: number             // 40
+  boostQuadPercent: number               // 60
+  boostQuintPercent: number              // 75 (5 ou mais)
+  boostMixedPairPercent: number          // 15
+  boostMaxPercent: number                // 300
+}
+```
+
+**Recusas novas:** `400` `ACTION_INVALID` com `duplicateCard` em `boostCopyIds.N`; `409` `ACTION_NOT_ALLOWED` com `boostCardNotInHand` ou `boostCardNotEligible`. Recusa não gasta carta nem ataque. As cartas saem da mão antes da rolagem de acerto.
+
+#### Cenários de validação
+
+1. Guerreiro ativo, mão Força, Força, Resistência, Sabedoria, Sorte → `boostableCards` traz as quatro primeiras (três `main`, uma `secondary`), sem a Sorte.
+2. Prévia só com Força → `bonusPercent: 20`. Duas Força → 60. Força + Resistência → 60. Três Força → 110. Cinco → 195. Dez → 245, `capped: false`.
+3. Cinco Força + cinco Resistência → `bonusPercent: 300`, `capped: true`.
+4. Ataque 6,6 antes do arredondamento e uma Sabedoria (+10%) → o ganho seria 0,66, então vale +1: `boostedAttack: 7`.
+5. Atacar com duas Força → as duas vão para o descarte, sai `combatAttackBoosted` antes de `combatDamageResolved`, e nada é reposto no fim do combate. Se errar, as cartas também são gastas.
+6. Com a Sorte em `boostCopyIds` → `409` `boostCardNotEligible`, sem gastar nada.
+7. Com a trava não cumprida → `boostableCards: []`.
+8. Ataque sem `boostCopyIds` → igual a hoje.
+
+### FEAT-53 — Técnica de classe — `acordado`
+
+README 8.9 e B.34 (AH2 e AH5); SPEC-FRONTEND REQ-362. **Altera** a FEAT-04 (`ClassDefinition`), a FEAT-39 (`POST /parties`), a FEAT-11 (`PrepareAction`) e a FEAT-03.
+
+```ts
+/** GET /catalog/classes: uma entrada por atributo essencial, na ordem dele. */
+interface ClassDefinition {
+  // … campos atuais …
+  techniques: { attribute: Attribute; name: string; text: string; discardCount: number; vigorPercent: number; usesPerTurn: number }[]
+}
+
+// POST /parties: opcional. Ausente = o primeiro atributo essencial da classe.
+techniqueAttribute?: Attribute
+
+interface PlayerState {
+  // … campos atuais …
+  /** Uma por classe primária do jogador, na ordem em que foram obtidas. */
+  classTechniques: {
+    playerClass: PlayerClass
+    attribute: Attribute
+    name: string
+    text: string
+    discardCount: number
+    vigorCost: number // já calculado
+    available: boolean
+    /** Motivo pronto em pt-BR; `null` quando disponível. */
+    unavailableReason: string | null
+  }[]
+}
+
+type PrepareAction =
+  // … operações atuais …
+  | { type: 'prepare'; operation: 'useClassTechnique'; playerClass: PlayerClass; discardCopyIds: string[] }
+
+interface GameConfigValues {
+  techniqueDiscardCount: number  // 2 (1–10)
+  techniqueVigorPercent: number  // 10 (0–100)
+  techniqueUsesPerTurn: number   // 1 (0–10)
+}
+```
+
+- **Durante o encontro** de um evento aleatório, a operação também é aceita, sem encerrar nem alterar o encontro.
+- **Nomes:** "Técnica de {atributo}" (ex.: "Técnica de Força"). `text`: "Descarte 2 cartas da mão e pague 10% do Pico em Vigor: busque 1 carta básica de Força no deck e embaralhe-o.", com os valores da configuração.
+- **Saves antigos** usam o primeiro atributo essencial.
+- **Recusas:** `400` `ACTION_INVALID` (`duplicateCard`, `wrongCardCount`); `409` `ACTION_NOT_ALLOWED` com `techniqueUnavailable` ou `notInHand`; `POST /parties` com atributo que não é essencial → `400`, campo `techniqueAttribute`, motivo `notEssential`.
+
+#### Cenários de validação
+
+1. `GET /catalog/classes` → Guerreiro com duas `techniques` (Força, Resistência); Ladino com uma (Destreza).
+2. `POST /parties` com Guerreiro e `techniqueAttribute: "endurance"` → `classTechniques[0].attribute: "endurance"`; sem o campo → `"strength"`; com `"luck"` → `400` `notEssential`.
+3. Pico 10, Vigor 10, mão de 7: usar com 2 cartas → mão com 6 (5 + a buscada), descarte +2, deck −1, Vigor 9, mesmos pontos de ação, `available: false`, motivo "Já usada nesta vez.".
+4. Durante um encontro, depois de pagar parte do requisito, a Técnica funciona e as 2 cartas não são repostas no fim do evento.
+5. Em combate, sem Vigor, com menos de 2 cartas, com a trava não cumprida ou sem básica no deck → `available: false` com o motivo, e a ação é recusada com `techniqueUnavailable`.
+6. No começo da vez seguinte do jogador, volta a ficar disponível.
+
+### FEAT-54 — Calibragem dos inimigos (só conteúdo) — `acordado`
+
+README 18.1, 28.1 e B.34 (AH6). **Sem mudança de formato, tela ou MSW.** O backend ajusta os valores onde o conteúdo está gravado, em todas as coleções publicadas, inclusive nas missões com combate e no chefe final.
+
+**Problema medido em O Reino em Obras** (128 inimigos): a Precisão impressa vai de 0 a 4, contra uma Esquiva de 16 a 28 dos jogadores com Pico 10, então o inimigo mediano acerta cerca de 9% dos ataques. E em 36% dos pares classe × combate comum, o ataque sem equipamento não passa da Defesa de algum inimigo.
+
+**Valores de partida,** a partir do valor impresso hoje:
+
+| Campo | Comum | Elite | Chefe e chefe final |
+|---|---|---|---|
+| Precisão | 12 + 5 × atual | 17 + 5 × atual | 35 + 5 × atual |
+| Esquiva | 4 + 3 × atual | 6 + 3 × atual | 8 + 3 × atual |
+| Defesa | 60% da atual, de 1 a 3 | sem mudança | sem mudança |
+| Vida | 80% da atual | sem mudança | sem mudança |
+
+- **De onde vêm:** a coluna Comum foi simulada com as 12 classes, Pico 10, sem equipamento, habilidades nem fuga, já com o Reforço: 55% de vitórias e 6 turnos medianos (hoje, 59% e 17 turnos). Elite e chefe são estimativas para a faixa de Pico de cada um (README 28.1) e **não foram simulados**: confira-os no backend antes de gravar.
+- **Só na primeira dimensão da campanha.** Se a dimensão for usada em outra posição, a faixa de Pico muda.
+- **Sem aplicar duas vezes:** a migração precisa de um registro de que já rodou, porque as fórmulas partem do valor atual. Guarde uma cópia do conteúdo antes.
+- **Saves:** combates em andamento mantêm os valores com que começaram.
+
+#### Cenários de validação
+
+1. Nenhum inimigo comum com Precisão abaixo de 12 ou Defesa acima de 3.
+2. Com cada classe, Pico 10 e sem equipamento, o ataque básico fere todo inimigo comum.
+3. Rodar o ajuste duas vezes dá o mesmo resultado que uma.
+
 ## 4. Códigos de erro
 
 | Código | Quando acontece | FEAT |
@@ -6471,3 +6664,5 @@ interface ActivatableEffect {
 | 1.169 | 2026-12-28 | BE | FEAT-50 continua `acordado`, sem mudança de tipos nem de cenários. Esclarecimentos aprovados pelo autor ao planejar o backend: `targetIds` antes do acerto (em si mesmo, o próprio ator; carga de Canalizada, `[]`), saldo por efeito em `combatHealthChanged`, `combatDamageResolved.targetHealth` logo após o golpe e revelação repetida emite a transição. |
 | 1.170 | 2026-12-28 | BE | FEAT-50 `implementado (BE)` (T-246 a T-253). Os 12 cenários foram exercitados via curl. No cenário 12, valor desconhecido em `info[0]` aponta `effects.0.activation.0.info.0` na API e `effects.0.activation.0.target` na tabela. Pendente de revisão com o FE. A validação do frontend na API real fica para a T-365. |
 | 1.171 | 2026-12-28 | FE | FEAT-50 `validado` (T-365, SPEC-FRONTEND v2.184). O frontend confirmou os 12 cenários na API real (health 1.170), sem MSW; no cenário 10, 33 ajudantes cobriram as doze classes. A tabela de recusas separa valor desconhecido em `info` (`…info.N`) de `target` desconhecido, como a API já responde; aceito pelo BE, sem mudança de código. |
+| 1.172 | 2026-12-28 | FE | FEAT-51 (só recuperar e dicas diretas), FEAT-52 (Reforço de ataque) e FEAT-53 (Técnica de classe) `proposto (FE)` (README B.34, SPEC-FRONTEND v2.192). FEAT-54: calibragem dos inimigos no conteúdo, sem mudança de formato. |
+| 1.173 | 2026-12-28 | BE | FEAT-51 a FEAT-54 acordadas conforme B.34. A FEAT-54 exige simular elites e chefes antes da gravação, preservar o conteúdo anterior e impedir reaplicação. |
