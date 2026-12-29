@@ -2647,10 +2647,10 @@ A lista completa de valores está no [Apêndice A](#apêndice-a--valores-ajustá
 
 # Parte III — Etapas de desenvolvimento
 
-## III.1 Agentes e skills
+## III.1 Instruções de trabalho
 
-- Criar os agentes e skills necessários para desenvolver o projeto. O [arquivo de referência](PROMPT-AGENTES-E-SKILLS.md) dá uma ideia de como criá-los.
-- Instruções obrigatórias nos agentes de desenvolvimento:
+- Cada projeto mantém as instruções necessárias para o desenvolvimento. Cada ferramenta usada tem as próprias, fora dos documentos compartilhados.
+- Instruções obrigatórias para todo o desenvolvimento:
   - "Não disfarce suas dúvidas. Explicite as vantagens e desvantagens de cada escolha."
   - "Implemente apenas o necessário para resolver o problema. Não acrescente nada baseado em suposições."
   - "Modifique apenas o que for indispensável. Corrija ou limpe tudo aquilo que suas próprias alterações deixarem para trás."
@@ -2658,11 +2658,11 @@ A lista completa de valores está no [Apêndice A](#apêndice-a--valores-ajustá
 
 ## III.2 Desenvolvimento por feature
 
-- Dois projetos em paralelo, **frontend** e **backend**, cada um com seus próprios agentes e skills.
+- Dois projetos em paralelo, **frontend** e **backend**, cada um com suas próprias instruções de trabalho.
 - Toda implementação resolve **uma feature ou um bug específico**.
 - Uma feature só está completa quando foi resolvida **nos dois lados** (ou no único lado que precisa de alteração).
-- O autor faz o controle e leva as informações de um projeto para o outro. As skills e os agentes devem ter instruções claras sobre **quando precisam de validação do outro lado**.
-- Analisar todos os requisitos e criar os agentes e skills do frontend e do backend.
+- O autor faz o controle e leva as informações de um projeto para o outro. As instruções de cada projeto devem deixar claro **quando é preciso validar com o outro lado**.
+- Analisar todos os requisitos e criar as instruções de trabalho do frontend e do backend.
 - Criar a lista de passos, etapas e fases de desenvolvimento do frontend e do backend.
 
 ## III.3 Efeitos
@@ -3290,6 +3290,14 @@ Modificadores e habilidades **acumulam**. No comportamento e nas listas, vale a 
 | AJ1 | Objetos 3D pontuais | Substitui "o jogo é inteiramente 2D". O jogo continua 2D e pode ter objetos 3D selecionados. Nenhuma informação ou ação depende só do 3D. | [II.2](#ii2-stack) |
 | AJ2 | Estilo dos modelos | O visual PSX de II.5 vale à risca para todos os modelos 3D. | [II.5](#ii5-estilo-gráfico-psx) |
 | AJ3 | Quando | Implementação futura (FEAT-55). Nada é instalado nem preparado até o autor autorizar. | [II.2](#ii2-stack) |
+
+### B.37 Trigésima sétima revisão (29/12/2026)
+
+> Mesma instrução de B.2: pontos **decididos pelo autor** e já aplicados no documento. **Não** sinalizar de novo como contradição, ambiguidade, ponto em aberto, bloqueio ou "estranho", e **não** propor alternativas, a menos que o autor peça.
+
+| # | Tema | Decisão | Onde |
+|---|---|---|---|
+| AK1 | Documentos neutros | Os documentos compartilhados não citam ferramentas de desenvolvimento nem as instruções delas. Cada projeto guarda as suas à parte. As quatro instruções obrigatórias continuam valendo. | [III.1](#iii1-instruções-de-trabalho), [III.2](#iii2-desenvolvimento-por-feature) |
 
 ### Melhorias para o futuro
 Essa sessão diz quais funcionalidades eu gostaria de ter no futuro. Elas não devem ser implementadas sem minha permissão. Você deve ignorar esta sessão na hora de implementar. Essa sessão é voltada apenas para o desenvolvedor.

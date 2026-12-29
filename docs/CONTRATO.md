@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.181 · **Data:** 2026-12-29
+> **Versão do contrato:** 1.182 · **Data:** 2026-12-29
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -408,7 +408,7 @@ Base dos nomes no código dos dois lados e dos termos com destaque e tooltip (RE
 
 ## 3. Features
 
-Uma seção por FEAT do roadmap, criada com `/contrato` (no frontend) ou pelo equivalente no backend. Modelo:
+Uma seção por FEAT do roadmap, criada pelo lado que propõe a mudança e confirmada pelo outro. Modelo:
 
 ```
 ### FEAT-nn — <título> — `proposto (FE)`
@@ -6675,3 +6675,4 @@ interface ActivatableEffect {
 | 1.179 | 2026-12-29 | FE | FEAT-53 `validado` (T-384, SPEC-FRONTEND v2.200). O frontend confirmou os seis cenários na API real (health 1.178), sem MSW. Sem mudança de formato. |
 | 1.180 | 2026-12-29 | BE | FEAT-54 `implementado (BE)` (T-258). Simulação de elites e chefes concluída antes da gravação (D-241). Três cenários aprovados no backend. Pendente validação integrada. |
 | 1.181 | 2026-12-29 | FE | FEAT-54 `validado` na API real (devlog 543). Combate novo e catálogo conferidos com as evidências da T-258. |
+| 1.182 | 2026-12-29 | FE | Introdução da §3 em texto neutro. Sem mudança de formato. |
