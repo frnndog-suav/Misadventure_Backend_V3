@@ -36,6 +36,8 @@ import {
 
 export type TCombatRefusal =
   | Extract<TPaymentRefusal, { reason: 'paymentRestricted' }>
+  | 'boostCardNotInHand'
+  | 'boostCardNotEligible'
   | 'combatInProgress'
   | 'combatDecisionPending'
   | 'choicePending'
@@ -423,6 +425,13 @@ export type TCombatUpdate = { combatId: string } & (
       reason: 'silenced' | 'turnSkipped' | 'noTarget' | 'unavailable'
     }
   | {
+      type: 'combatAttackBoosted'
+      actorId: string
+      targetId: string
+      cards: { copyId: string; cardId: string }[]
+      bonusPercent: number
+    }
+  | {
       type: 'combatDamageResolved'
       actorId: string | null
       targetId: string
@@ -458,6 +467,7 @@ export type CombatPlayer = {
   elementBonuses?: Readonly<Partial<Record<TElement, number>>>
   equippedSlots?: readonly TEquipmentSlot[]
   snapshot?: TPlayerState
+  boostedAttack?: number
   update?: (update: TCombatUpdate) => void
   withSnapshot?: (player: TPlayerState) => CombatPlayer
   /** Recebe o que vai ao limbo ao perder a montaria (REQ-163). */
@@ -2452,6 +2462,7 @@ export function resolveCombatTurn(
         kind: 'attack',
         form: 'basic',
         ...player.modifiers,
+        attack: player.boostedAttack ?? player.modifiers.attack,
         element: null,
         config,
         roll,

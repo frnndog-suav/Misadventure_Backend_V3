@@ -64,7 +64,7 @@ function handOptions(
   return matchingHands(cost, ids, catalog)
 }
 
-function discardHand(
+export function discardHand(
   player: TPlayerState,
   ids: readonly string[]
 ): TPlayerState {

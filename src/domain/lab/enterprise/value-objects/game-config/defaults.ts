@@ -12,6 +12,17 @@ import type {
 } from '@/domain/catalog/enterprise/value-objects/card'
 
 const COMBAT_NUMERIC_DEFAULTS = {
+  boostMainPercent: 20,
+  boostSecondaryPercent: 10,
+  boostExtraMainPercent: 10,
+  boostExtraSecondaryPercent: 5,
+  boostQuantityPercent: 5,
+  boostPairPercent: 15,
+  boostTriplePercent: 40,
+  boostQuadPercent: 60,
+  boostQuintPercent: 75,
+  boostMixedPairPercent: 15,
+  boostMaxPercent: 300,
   maxCombatCycles: 40,
   combatEscapeThreshold: 10,
   combatEscapePeakLoss: 2,
@@ -25,6 +36,17 @@ const COMBAT_NUMERIC_DEFAULTS = {
 }
 
 export const COMBAT_NUMERIC_LIMITS = {
+  boostMainPercent: { min: 0, max: 1000 },
+  boostSecondaryPercent: { min: 0, max: 1000 },
+  boostExtraMainPercent: { min: 0, max: 1000 },
+  boostExtraSecondaryPercent: { min: 0, max: 1000 },
+  boostQuantityPercent: { min: 0, max: 1000 },
+  boostPairPercent: { min: 0, max: 1000 },
+  boostTriplePercent: { min: 0, max: 1000 },
+  boostQuadPercent: { min: 0, max: 1000 },
+  boostQuintPercent: { min: 0, max: 1000 },
+  boostMixedPairPercent: { min: 0, max: 1000 },
+  boostMaxPercent: { min: 0, max: 1000 },
   maxCombatCycles: { min: 1, max: 100 },
   combatEscapeThreshold: { min: 0, max: 20 },
   combatEscapePeakLoss: { min: 0, max: 1000 },

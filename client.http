@@ -712,3 +712,23 @@ Idempotency-Key: {{$guid}}
 
 ### 11 — values.maxCombatCycles = 40
 GET {{baseUrl}}/lab/config
+
+### FEAT-52 — use os IDs atuais de combat e uma cópia de boostableCards
+@party52 = preencher
+@combat52 = preencher
+@turn52 = preencher
+@target52 = preencher
+@copy52 = preencher
+
+### Prévia sem mutação
+POST {{baseUrl}}/parties/{{party52}}/combat/attack-boost-preview
+Content-Type: application/json
+
+{"combatId":"{{combat52}}","turnId":"{{turn52}}","boostCopyIds":["{{copy52}}"]}
+
+### Ataque com a mesma seleção
+POST {{baseUrl}}/parties/{{party52}}/actions
+Content-Type: application/json
+Idempotency-Key: {{$guid}}
+
+{"type":"combatAttack","combatId":"{{combat52}}","turnId":"{{turn52}}","targetId":"{{target52}}","boostCopyIds":["{{copy52}}"]}

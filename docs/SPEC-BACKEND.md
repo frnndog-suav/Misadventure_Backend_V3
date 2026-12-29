@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.140 · **Data:** 2026-12-28
+> **Versão da spec:** 1.141 · **Data:** 2026-12-28
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -766,6 +766,11 @@ Contrato: CONTRATO v1.169, seção FEAT-50 (`acordado`), com os cenários 1 a 12
 - **REQ-315 — Conteúdo de `revealEnemyInfo` (README 13.3, AG3).** Dada uma carta ou habilidade com `{ kind: 'revealEnemyInfo', info, target }`, quando salvar, publicar ou importar, então valem as recusas do contrato, com o `path` e a mensagem exatos. `target: 'enemy'` só é aceito em efeito sem gatilho e com custo de item, equipamento ou montaria, e em habilidade `opponent` ou `allOpponents`, inclusive nos gatilhos e no Amplificar dela; no resto, só `allEnemies`. A duração é sempre `immediate`. Habilidade com `holder` `enemy` ou `both` → `holder`.
 - **REQ-316 — Revelar no combate (README 18.1, AG2 e AG3).** Dado um combate novo, então todo inimigo começa com `revealedInfo: []`. Quando `J` ativar `{ info: ['modifiers'], target: 'enemy' }` em `E1`, então só `E1` ganha `modifiers`, e `combatEnemyInfoRevealed` vem depois de `combatEffectActivated`. `allEnemies` revela todos os vivos com uma única transição e, sozinho, não pede alvo. Em habilidade contra oponente, `enemy` revela cada inimigo acertado e `allEnemies` exige acertar ao menos um. Derrotado não é revelado. `revealedInfo` acumula sem repetir, na ordem de `EnemyInfo`; revelar de novo emite a transição e não muda o estado. Vale para o grupo, dura até o fim do combate e sobrevive ao GET e à retomada. Uso de habilidade pelo inimigo não revela. Fora de combate, a ativação não faz nada. Save com combate em andamento lê `[]`.
 
+### FEAT-52 — Reforço de ataque (README 19.3, B.34, CONTRATO v1.173)
+
+- **REQ-317.** Dado o turno humano com ataque disponível, quando consultar o combate, então listar as cópias elegíveis em ordem da mão pelos essenciais e adicionais de todas as especializações das classes ativas. Principal prevalece. Sem ataque ou classe ativa, retornar lista vazia.
+- **REQ-318.** Dadas cópias distintas e elegíveis, quando pedir prévia, então devolver partes em português, teto e ataques sem consumir estado ou RNG. Aplicar os onze parâmetros do contrato (inteiros 0–1000), principais primeiro, um grupo por atributo e dupla mista pelos dois essenciais com uma carta cada. Maximizar o bônus das sinérgicas.
+- **REQ-319.** Dado ataque básico válido, quando reforçado, então descartar antes do acerto, emitir combatAttackBoosted imediatamente antes do dano mesmo no erro e preservar o descarte ao encerrar. Sem seleção, manter comportamento. Recusar duplicata (400), ausência na mão ou inelegibilidade (409) sem consumo em ambas as rotas.
 ## Decisões
 
 - **D-111 — Persistência da FEAT-15.** Salvar quadro, deck de origem, missões e etapas, vínculo de tentativa, concessões e entrega pendente pelas portas existentes. Usar IDs e RNG pelas portas, com transições atômicas e ordem estável. Recusas preservam save, decks e RNG. GET e reabertura não reaplicam progresso e preservam a retomada do nocaute da FEAT-14.
@@ -1048,6 +1053,8 @@ Contrato: CONTRATO v1.169, seção FEAT-50 (`acordado`), com os cenários 1 a 12
 - **D-236 — Avatar do ajudante (FEAT-50).** A tabela classe → id é uma constante do domínio, e `CreatePartyUseCase` informa os ids da galeria padrão. Consequência: o avatar usado por um ajudante passa a contar como em uso, e excluí-lo ou renomeá-lo no Editor responde `CONTENT_IN_USE`. As campanhas simuladas do laboratório ficam sem avatar.
 - **D-237 — Texto da dica (FEAT-50, T-248).** (a) A dica com texto é guardada como veio, e os espaços das pontas contam nos 200 caracteres. Pró: a leitura devolve o que o autor salvou. Contra: difere dos textos de classe (REQ-272), que contam sem os espaços das pontas. (b) Só com espaços vira `null` antes da conferência de tamanho. (c) O limite fica na integridade, com o motivo interno `hintTooLong`: `textTooLong` tem a mensagem de 160 caracteres, e o relatório do boot não recebe o caminho.
 - **D-238 — Fim do combate e autoria (FEAT-50, T-249; (a) decidida pelo autor em 2026-12-28).** (a) O desfecho da Carta de Combate e o renascimento de quem foi nocauteado mudam a vida antes de `combatEnded`, mas não geram `combatHealthChanged`: são consequência do combate já resolvido, e a vida final vem no estado. Pró: igual ao desfecho que espera uma escolha, que já roda depois de `combatEnded`; o renascimento não aparece como cura. Contra: exceção à frase literal do contrato. (b) Efeito de zona ou de dimensão com gatilho sai com `actorId: null`, porque ninguém o usou, e continua sem `combatEffectActivated`, como antes. (c) O gatilho do próprio inimigo tem o inimigo como autor. (d) Pico pago como custo tem como autor quem pagou.
+
+- **D-239 — Reforço (FEAT-52).** Compartilhar cálculo entre prévia e ataque. Somar percentuais antes do piso, garantindo ganho mínimo de um por cópia apenas neste ataque. IA e habilidades ficam fora.
 
 ## 4. Tarefas
 
@@ -1474,6 +1481,10 @@ Contrato necessário: já `acordado` (CONTRATO v1.169, com os esclarecimentos de
 - [x] **T-252 — Cartas e dicas (contrato, "Conteúdo pedido ao backend").** Depois da T-364 do frontend. `content-author` cria em rascunho uma carta por informação e uma que revele mais de uma, variando entre item, efeito de equipamento e habilidade, e escreve as dicas dos itens de conclusão da coleção em uso, sem citar zona, evento ou inimigo. Atualizar `docs/PROMPT-GERACAO-DE-CARTAS.md` com a ativação e a dica. **Verificação:** `npm run validate:content` e revisão do autor.
 - [x] **T-253 — Entrega da FEAT-50.** Depois da T-364 do frontend. Preparador `test/prepare-feat-50.cjs` com `J`, `E1` e `E2` dos cenários, `curl` dos doze, `client.http`, `contract-version.ts`; `/contrato` marca `implementado (BE)`. `validado` com o retorno do frontend.
 
+### FEAT-52 — Reforço de ataque
+
+- [x] **T-254 — Reforço (REQ-317 a REQ-319, D-239).** Implementação e oito cenários HTTP no backend. Validação do frontend pendente.
+
 ## 8. Histórico
 
 | Versão | Data | Mudança |
@@ -1722,3 +1733,4 @@ Contrato necessário: já `acordado` (CONTRATO v1.169, com os esclarecimentos de
 | 1.138 | 2026-12-28 | T-248 concluída: `hint` nos itens de conclusão da Carta de Dimensão e em `objectives` (REQ-312). D-237 fixa o tratamento dos espaços e o motivo do limite. |
 | 1.139 | 2026-12-28 | T-249 concluída: `targetIds`, `text` e `cardId` nas transições e `combatHealthChanged` (REQ-313, REQ-314); `combatDamageResolved.targetHealth` passa a ser a vida logo após o golpe. D-238 fixa o fim do combate e a autoria. |
 | 1.140 | 2026-12-28 | FEAT-50 validada na T-365. Registro de conclusão das T-250 a T-253 (devlogs 295 a 299), sem mudança de requisitos. |
+| 1.141 | 2026-12-28 | FEAT-52 autorizada, REQ-317 a REQ-319, D-239 e T-254. |

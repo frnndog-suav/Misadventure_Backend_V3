@@ -297,7 +297,8 @@ function compose(
  * acumulado e piso zero, com arredondamento para baixo só no fim.
  */
 export function effectiveModifiers(
-  input: TEffectiveModifiersInput
+  input: TEffectiveModifiersInput,
+  boost?: { bonusPercent: number; count: number }
 ): Record<TModifier, number> {
   const { fixed, percent } = compose(input)
   const result = {} as Record<TModifier, number>
@@ -309,6 +310,16 @@ export function effectiveModifiers(
       (100 + input.peak) *
       Math.max(0, 100 + percent[modifier])
     result[modifier] = Math.floor(Math.max(0, numerator) / 1_000_000)
+    if (modifier === 'attack' && boost) {
+      const boosted =
+        (input.modifiers.attack * 100 + fixed.attack) *
+        (100 + input.peak) *
+        Math.max(0, 100 + percent.attack + boost.bonusPercent)
+      result.attack = Math.max(
+        result.attack + boost.count,
+        Math.floor(boosted / 1_000_000)
+      )
+    }
   }
   return result
 }

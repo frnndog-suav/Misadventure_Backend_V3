@@ -36,6 +36,30 @@ describe('Combate solo (HTTP e save)', () => {
 
   beforeAll(async () => {
     ctx = await createContentApp(async (root) => {
+      const attributesPath = join(root, 'fixture', 'attribute.json')
+      const attributes = JSON.parse(await readFile(attributesPath, 'utf8'))
+      for (const attribute of ['wisdom', 'luck'])
+        attributes.push({
+          ...attributes[0],
+          id: 'fixture.' + attribute + '-basic',
+          name: attribute,
+          attributes: [attribute],
+        })
+      await writeFile(attributesPath, JSON.stringify(attributes))
+      const classesPath = join(root, 'fixture', 'class.json')
+      const classes = JSON.parse(await readFile(classesPath, 'utf8'))
+      classes.find(
+        (entry: { playerClass: string }) => entry.playerClass === 'warrior'
+      ).specializations = ['wisdom', 'dexterity', 'spirit', 'sanity'].map(
+        (attr) => ({
+          id: attr,
+          name: attr,
+          additionalAttributes: [attr],
+          reinforcedAttributes: ['strength'],
+          effects: [],
+        })
+      )
+      await writeFile(classesPath, JSON.stringify(classes))
       const path = join(root, 'fixture', 'combatEvent.json')
       const [card] = JSON.parse(await readFile(path, 'utf8'))
       const [enemy] = card.enemies
@@ -136,6 +160,211 @@ describe('Combate solo (HTTP e save)', () => {
       .where(eq(parties.id, id))
     return id
   }
+
+  async function boostSetup(active = true, accuracy = 100, extended = false) {
+    const id = await setup()
+    const started = await act(id, { type: 'startEvent' }).expect(200)
+    await act(id, {
+      type: 'revealEvent',
+      encounterId: started.body.randomEventEncounter.id,
+    }).expect(200)
+    const state = DrizzlePartyMapper.toDrizzle(
+      DrizzlePartyMapper.toDomain(await stored(id))
+    ).state
+    const hand = [
+      'strength',
+      'strength',
+      'endurance',
+      'wisdom',
+      'luck',
+      ...Array<string>(8).fill('strength'),
+      ...Array<string>(4).fill('endurance'),
+    ]
+      .slice(0, extended ? undefined : 5)
+      .map((attr) => 'fixture.' + attr + '-basic')
+    const handCopies = hand.map((cardId, i) => ({ cardId, copyId: 'c' + i }))
+    await db()
+      .update(parties)
+      .set({
+        state: {
+          ...state,
+          members: state.members.map((m) => ({
+            ...m,
+            player: {
+              ...m.player,
+              hand,
+              handCopies,
+              peak: 10,
+              modifiers: { ...m.player.modifiers, accuracy, attack: 6 },
+              playerClasses: [
+                { playerClass: 'warrior' as const, deckLockMet: active },
+              ],
+            },
+          })),
+        },
+      })
+      .where(eq(parties.id, id))
+    const { combat } = (await get(id).expect(200)).body
+    const ids = { combatId: combat.id, turnId: combat.turn.id }
+    const preview = (boostCopyIds: string[]) =>
+      request(server())
+        .post('/parties/' + id + '/combat/attack-boost-preview')
+        .send({ ...ids, boostCopyIds })
+    const attack = (boostCopyIds?: string[]) =>
+      act(id, {
+        ...ids,
+        type: 'combatAttack',
+        targetId: combat.enemies[0].id,
+        boostCopyIds,
+      })
+    return { id, combat, preview, attack, handCopies }
+  }
+
+  it('REQ-317 — FEAT-52 1, ordem', async () => {
+    const { combat, handCopies } = await boostSetup()
+    expect(combat.boostableCards).toEqual(
+      handCopies
+        .filter((x) => x.copyId !== 'c4')
+        .map(({ copyId }) => ({
+          copyId,
+          role: copyId === 'c3' ? 'secondary' : 'main',
+        }))
+    )
+  })
+  it('REQ-318 — FEAT-52 2–4, grupos, teto, piso e prévia pura', async () => {
+    const { id, preview } = await boostSetup(true, 100, true)
+    const before = await stored(id)
+    const strength = [
+      'c0',
+      'c1',
+      'c5',
+      'c6',
+      'c7',
+      'c8',
+      'c9',
+      'c10',
+      'c11',
+      'c12',
+    ]
+    for (const [n, bonusPercent] of [
+      [1, 20],
+      [2, 60],
+      [3, 110],
+      [5, 195],
+      [10, 245],
+    ]) {
+      const { body } = await preview(strength.slice(0, n)).expect(200)
+      expect(body).toMatchObject({ bonusPercent, capped: false })
+      if (n === 3)
+        expect(body.parts).toContainEqual({
+          percent: 40,
+          text: 'Trinca de Força',
+        })
+    }
+    expect((await preview(['c0', 'c2']).expect(200)).body.bonusPercent).toBe(60)
+    expect(
+      (
+        await preview([
+          ...strength.slice(0, 5),
+          'c2',
+          'c13',
+          'c14',
+          'c15',
+          'c16',
+        ]).expect(200)
+      ).body
+    ).toMatchObject({ bonusPercent: 300, capped: true })
+    expect((await preview(['c3']).expect(200)).body).toMatchObject({
+      attack: 6,
+      boostedAttack: 7,
+      bonusPercent: 10,
+    })
+    await preview([]).expect(400)
+    expect(await stored(id)).toEqual(before)
+  })
+
+  it.each([0, 100])(
+    'REQ-319 — FEAT-52 5, descarte com precisão %i',
+    async (accuracy) => {
+      const { id, attack, handCopies } = await boostSetup(true, accuracy)
+      const { body } = await attack(['c0', 'c1']).expect(200)
+      expect(body.combatUpdates[0]).toMatchObject({
+        type: 'combatAttackBoosted',
+        cards: handCopies.slice(0, 2),
+        bonusPercent: 60,
+      })
+      expect(body.combatUpdates[1]).toMatchObject({
+        type: 'combatDamageResolved',
+        hit: accuracy > 0,
+        damage: accuracy ? 10 : 0,
+      })
+      if (accuracy) {
+        const combat = body.combat
+        await act(id, {
+          type: 'combatAttack',
+          combatId: combat.id,
+          turnId: combat.turn.id,
+          targetId: combat.enemies[1].id,
+        }).expect(200)
+        expect((await get(id)).body.combat).toBeNull()
+      }
+      const player = DrizzlePartyMapper.toDomain(await stored(id)).members[0]
+        .player
+      expect(player.hand).toEqual(handCopies.slice(2).map((x) => x.cardId))
+      expect(player.discard.slice(-2)).toEqual(
+        handCopies.slice(0, 2).map((x) => x.cardId)
+      )
+    }
+  )
+
+  it('REQ-319 — FEAT-52 6, recusas atômicas', async () => {
+    const { id, preview, attack } = await boostSetup()
+    const before = await stored(id)
+    for (const send of [preview, attack]) {
+      expect((await send(['c4']).expect(409)).body.error.details.reason).toBe(
+        'boostCardNotEligible'
+      )
+      expect(
+        (await send(['unknown']).expect(409)).body.error.details.reason
+      ).toBe('boostCardNotInHand')
+      expect(
+        (await send(['c1', 'c1']).expect(400)).body.error.details.fields
+      ).toContainEqual({ field: 'boostCopyIds.1', reason: 'duplicateCard' })
+    }
+    expect(await stored(id)).toEqual(before)
+  })
+  it('REQ-317 — FEAT-52 7, trava', async () => {
+    expect((await boostSetup(false)).combat.boostableCards).toEqual([])
+  })
+
+  it.each([false, true])(
+    'REQ-319 — FEAT-52 8, ataque comum com lista vazia explícita %s',
+    async (explicit) => {
+      const { attack } = await boostSetup()
+      const { body } = await attack(explicit ? [] : undefined).expect(200)
+      expect(body.combatUpdates[0]).toMatchObject({
+        type: 'combatDamageResolved',
+        damage: 6,
+      })
+    }
+  )
+  it('REQ-318 — configuração de Reforço', async () => {
+    for (const boostMainPercent of [-1, 1.5, 1001])
+      await request(server())
+        .patch('/lab/config')
+        .send({ boostMainPercent })
+        .expect(400)
+    await request(server())
+      .patch('/lab/config')
+      .send({ boostMainPercent: 1000, boostMaxPercent: 0 })
+      .expect(200)
+    const { preview } = await boostSetup()
+    expect((await preview(['c0']).expect(200)).body).toMatchObject({
+      bonusPercent: 0,
+      capped: true,
+      boostedAttack: 7,
+    })
+  })
 
   async function helperTurn(id: string, healingPotion = false) {
     const row = DrizzlePartyMapper.toDrizzle(

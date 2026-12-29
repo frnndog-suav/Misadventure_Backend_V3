@@ -926,7 +926,7 @@ export class PartyPresenter {
       tradeOptions: options,
       pendingRewards: party.pendingRewards,
       pendingCombatDecision: party.pendingCombatDecision,
-      combat: party.describeCombat(cards),
+      combat: party.describeCombat(cards, classes),
       lastCombatResult: party.lastCombatResult,
       objectives: partyObjectives(party, cards),
       lastDimensionCompletion: completionToHTTP(party.lastDimensionCompletion),

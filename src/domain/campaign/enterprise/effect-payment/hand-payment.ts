@@ -5,7 +5,7 @@
 import type { THandRequirement } from '@/domain/catalog/enterprise/value-objects/effect'
 import { ATTRIBUTES } from '@/domain/catalog/enterprise/value-objects/card'
 
-const ATTRIBUTE_NAMES: Record<TAttribute, string> = {
+export const ATTRIBUTE_NAMES: Record<TAttribute, string> = {
   strength: 'Força',
   dexterity: 'Destreza',
   endurance: 'Resistência',

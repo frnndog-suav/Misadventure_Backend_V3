@@ -1,3 +1,5 @@
+import type { TAttackBoostPreview } from '@/domain/campaign/enterprise/combat/boost'
+import { parseBoostPreview } from '@/domain/campaign/enterprise/party-action'
 import { UniqueEntityID } from '@/core/entities/unique-entity-id'
 import { type Either, left, right } from '@/core/error/either'
 import type { Clock } from '@/core/ports/clock'
@@ -95,6 +97,29 @@ export class TakePartyActionUseCase {
     return this.partiesRepository.withLockedParty(partyId, (party, save) =>
       this.takeAction(party, body, save)
     )
+  }
+
+  async previewAttackBoost(
+    partyId: string,
+    body: unknown
+  ): Promise<Either<TPartyActionError, TAttackBoostPreview>> {
+    const party = await this.partiesRepository.findById(partyId)
+    if (!party) return left(new PartyNotFoundError())
+    const parsed = parseBoostPreview(body)
+    if (parsed.isLeft()) return left(new ActionInvalidError(parsed.value))
+    if (party.status !== 'inSession')
+      return left(new PartySessionNotActiveError())
+    if (party.pendingCombatDecision)
+      return left(new ActionNotAllowedError('combatDecisionPending'))
+    const { cards } = await this.findEventCatalog(party)
+    const result = party.previewAttackBoost(
+      parsed.value,
+      cards,
+      await this.cardCatalog.listClasses()
+    )
+    return result.isLeft()
+      ? left(new ActionNotAllowedError(result.value))
+      : right(result.value.preview)
   }
 
   private async takeAction(
@@ -591,7 +616,14 @@ export class TakePartyActionUseCase {
       case 'activateCombatEffect':
       case 'endCombatTurn': {
         const { cards } = await this.findEventCatalog(party)
-        const result = party.takeCombatAction(action, cards, this.clock.now())
+        const result = party.takeCombatAction(
+          action,
+          cards,
+          this.clock.now(),
+          action.type === 'combatAttack' && action.boostCopyIds?.length
+            ? await this.cardCatalog.listClasses()
+            : []
+        )
         if (result.isLeft())
           return left(new ActionNotAllowedError(result.value))
         party.completeKnockout(this.ids)
@@ -1192,7 +1224,10 @@ export class TakePartyActionUseCase {
     ])
       addRewardSteps(outcome?.steps)
     // Direto no conjunto, sem listas intermediárias: é o trecho mais quente da simulação (D-165).
-    for (const member of revealingCombat || party.combatOutcomeCard || quest
+    for (const member of revealingCombat ||
+    party.combatActor ||
+    party.combatOutcomeCard ||
+    quest
       ? party.members.map(({ player }) => player)
       : player
         ? [player]

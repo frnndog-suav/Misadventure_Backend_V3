@@ -102,7 +102,7 @@ export type TCombatDecisionAction = { combatId: string; decisionId: string } & (
 )
 
 export type TCombatAction = { combatId: string; turnId: string } & (
-  | { type: 'combatAttack'; targetId: string }
+  | { type: 'combatAttack'; targetId: string; boostCopyIds?: string[] }
   | { type: 'endCombatTurn' | 'escapeCombat' }
   | ({
       type: 'useAbility'
@@ -487,7 +487,17 @@ function parseCombatAction(
       ...(payment ? { payment } : {}),
     })
   }
-  issues.push(...extraKeys(body, ['type', ...fields]))
+  const boostCopyIds =
+    type === 'combatAttack' && body.boostCopyIds !== undefined
+      ? readBoostIds(body.boostCopyIds, issues)
+      : undefined
+  issues.push(
+    ...extraKeys(body, [
+      'type',
+      ...fields,
+      ...(type === 'combatAttack' ? ['boostCopyIds'] : []),
+    ])
+  )
   if (issues.length) return left(issues)
   const ids = {
     combatId: body.combatId as string,
@@ -495,7 +505,12 @@ function parseCombatAction(
   }
   return right(
     type === 'combatAttack'
-      ? { type, ...ids, targetId: body.targetId as string }
+      ? {
+          type,
+          ...ids,
+          targetId: body.targetId as string,
+          ...(boostCopyIds && { boostCopyIds }),
+        }
       : { type, ...ids }
   )
 }
@@ -1788,4 +1803,49 @@ function parseTransferMount(
     quantity,
     ...(typeof inventorySlotIndex === 'number' && { inventorySlotIndex }),
   })
+}
+
+function readBoostIds(value: unknown, issues: TActionIssue[]) {
+  const seen = new Set<string>()
+  if (!Array.isArray(value))
+    issues.push({
+      field: 'boostCopyIds',
+      reason: value === undefined ? 'required' : 'notArray',
+    })
+  else
+    value.forEach((id, i) => {
+      const field = 'boostCopyIds.' + i
+      if (typeof id !== 'string') issues.push({ field, reason: 'notString' })
+      else if (seen.has(id)) issues.push({ field, reason: 'duplicateCard' })
+      else seen.add(id)
+    })
+  return [...seen]
+}
+
+export function parseBoostPreview(
+  body: unknown
+): Either<
+  TActionIssue[],
+  { combatId: string; turnId: string; boostCopyIds: string[] }
+> {
+  if (!body || typeof body !== 'object' || Array.isArray(body))
+    return left([{ field: null, reason: 'invalidBody' }])
+  const input = body as Record<string, unknown>
+  const issues = extraKeys(input, ['combatId', 'turnId', 'boostCopyIds'])
+  for (const field of ['combatId', 'turnId'])
+    if (typeof input[field] !== 'string')
+      issues.push({
+        field,
+        reason: input[field] === undefined ? 'required' : 'notString',
+      })
+  const boostCopyIds = readBoostIds(input.boostCopyIds, issues)
+  if (!issues.length && !boostCopyIds.length)
+    issues.push({ field: 'boostCopyIds', reason: 'invalidLength' })
+  return issues.length
+    ? left(issues)
+    : right({
+        combatId: input.combatId as string,
+        turnId: input.turnId as string,
+        boostCopyIds,
+      })
 }

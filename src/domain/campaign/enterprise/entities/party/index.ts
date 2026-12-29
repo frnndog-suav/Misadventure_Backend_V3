@@ -1,3 +1,8 @@
+import {
+  boostOptions,
+  boostBonus,
+  type TAttackBoostPreview,
+} from '../../combat/boost'
 import type { TAutomaticTurnEvent } from '../../ai-turn/public-events'
 import type { UniqueEntityID } from '@/core/entities/unique-entity-id'
 import { type Either, left, right } from '@/core/error/either'
@@ -109,6 +114,7 @@ import {
   describeAmplify,
   payAbility,
   payAbilityAmplified,
+  discardHand,
 } from '../../combat/payment'
 import {
   abilityMatchesOwner,
@@ -1319,7 +1325,10 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     }
   }
 
-  describeCombat(cards: ReadonlyMap<string, TCard>) {
+  describeCombat(
+    cards: ReadonlyMap<string, TCard>,
+    classes: readonly TClassDefinition[] = []
+  ) {
     const battle = this.props.combat
     if (!battle) return null
     const index = this.combatActorIndex(battle)
@@ -1370,6 +1379,13 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       })),
       escape: this.combatEscape(state, player, cards),
       attackTargetIds: combatAttackTargets(state, player.health),
+      boostableCards:
+        this.props.members[index].kind === 'human' &&
+        !this.triggeredEffectChoice &&
+        combatAttackTargets(state, player.health).length &&
+        classes.length
+          ? this.boostableCards(player, cards, classes)
+          : [],
       abilities: this.abilityOptions(player, cards, state),
       unavailableOptions: this.combatUnavailableOptions(
         state,
@@ -3365,10 +3381,97 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     )
   }
 
+  private boostableCards(
+    player: TPlayerState,
+    cards: ReadonlyMap<string, TCard>,
+    classes: readonly TClassDefinition[]
+  ) {
+    const { attributes, main } = boostOptions(player, classes, cards)
+    return handCopiesOf(player).flatMap(({ copyId, cardId }) => {
+      const attrs = attributes(cardId)
+      return attrs.length
+        ? [
+            {
+              copyId,
+              role: attrs.some((a) => main.has(a))
+                ? ('main' as const)
+                : ('secondary' as const),
+            },
+          ]
+        : []
+    })
+  }
+
+  previewAttackBoost(
+    action: { combatId: string; turnId: string; boostCopyIds: string[] },
+    cards: ReadonlyMap<string, TCard>,
+    classes: readonly TClassDefinition[]
+  ): Either<
+    TCombatRefusal,
+    {
+      preview: TAttackBoostPreview
+      selection: { copyId: string; cardId: string }[]
+      paid: TPlayerState
+    }
+  > {
+    const battle = this.props.combat
+    if (!battle || battle.id !== action.combatId)
+      return left('staleCombat' as const)
+    if (battle.turn.id !== action.turnId)
+      return left('staleCombatTurn' as const)
+    if (this.triggeredEffectChoice) return left('choicePending' as const)
+    const index = this.combatActorIndex(battle)
+    const state = this.focusCombat(battle, index)
+    const { player, kind } = this.props.members[index]
+    if (!player.health) return left('playerDown' as const)
+    if (kind !== 'human' || !this.combatActions().includes('combatAttack'))
+      return left('wrongCombatPhase' as const)
+    if (!action.boostCopyIds.length) return left('boostCardNotInHand')
+    const options = boostOptions(player, classes, cards)
+    const hand = new Map(
+      handCopiesOf(player).map((copy) => [copy.copyId, copy])
+    )
+    const selection: { copyId: string; cardId: string }[] = []
+    for (const id of action.boostCopyIds) {
+      const copy = hand.get(id)
+      if (!copy) return left('boostCardNotInHand' as const)
+      if (!options.attributes(copy.cardId).length)
+        return left('boostCardNotEligible' as const)
+      selection.push(copy)
+      hand.delete(id)
+    }
+    const bonus = boostBonus(options, selection, this.config)
+    const paid = discardHand(player, action.boostCopyIds)
+    const input = this.combatModifierInput(
+      paid,
+      cards,
+      this.combatEquipment(paid, cards),
+      this.conditionalCombatStatuses(
+        paid,
+        cards,
+        state,
+        this.abilityTriggerSources(paid, cards, state)
+      ),
+      undefined,
+      false
+    )
+    const attack = effectiveModifiers(input).attack
+    const boostedAttack = effectiveModifiers(input, {
+      bonusPercent: bonus.bonusPercent,
+      count: selection.length,
+    }).attack
+    return right({
+      preview: { ...bonus, attack, boostedAttack },
+      selection,
+      paid,
+    })
+  }
+
   takeCombatAction(
     action: TCombatAction,
     cards: ReadonlyMap<string, TCard>,
-    at: Date
+    at: Date,
+    classes: readonly TClassDefinition[] = []
   ): Either<TCombatRefusal, void> {
     const battle = this.props.combat
     if (!battle || battle.id !== action.combatId) return left('staleCombat')
@@ -3438,8 +3541,39 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     )
       return left('combatTargetUnavailable')
 
+    let attacker = player
+    let boostedAttack: number | undefined
+    if (action.type === 'combatAttack' && action.boostCopyIds?.length) {
+      const result = this.previewAttackBoost(
+        { ...action, boostCopyIds: action.boostCopyIds },
+        cards,
+        classes
+      )
+      if (result.isLeft()) return left(result.value)
+      const { selection, paid, preview } = result.value
+      attacker = paid
+      boostedAttack = preview.boostedAttack
+      this.recordCombatUpdates({
+        type: 'combatAttackBoosted',
+        combatId: state.id,
+        actorId: state.memberId,
+        targetId: action.targetId,
+        cards: selection,
+        bonusPercent: preview.bonusPercent,
+      })
+    }
     this.props.savedAt = at
-    this.finishCombatTurn(state, index, player, cards, targetId)
+    this.finishCombatTurn(
+      state,
+      index,
+      attacker,
+      cards,
+      targetId,
+      false,
+      false,
+      true,
+      boostedAttack
+    )
     return right(undefined)
   }
 
@@ -3451,11 +3585,15 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     targetId?: string,
     resume = false,
     failedEscape = false,
-    advanceEnemies = true
+    advanceEnemies = true,
+    boostedAttack?: number
   ) {
     const resolved = resolveCombatTurn(
       state,
-      this.combatPlayer(player, cards, undefined, false, state),
+      {
+        ...this.combatPlayer(player, cards, undefined, false, state),
+        boostedAttack,
+      },
       this.config,
       SeededRng.fromState(this.rngState),
       targetId,
