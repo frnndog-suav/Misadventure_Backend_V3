@@ -233,6 +233,11 @@ export type TTrigger =
       firstOfTurn: boolean
     }>
   | Readonly<{ kind: 'onCombatCycleEnd' }>
+  /** Só nos ataques contra um alvo com algum desses tipos (REQ-354). */
+  | Readonly<{
+      kind: 'whileTargetEnemyType'
+      enemyTypes: readonly TEnemyType[]
+    }>
   /** Vida atual × 100 comparada com vida máxima × percent (REQ-349). */
   | Readonly<{ kind: 'whileHealthPercent'; percent: number; op: TComparison }>
   /** Um equipamento em uso, funcionando, no slot e com a etiqueta (REQ-350). */

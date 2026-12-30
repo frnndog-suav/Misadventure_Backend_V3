@@ -4,6 +4,8 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { UniqueEntityID } from '@/core/entities/unique-entity-id'
 import type { TCombatUpdate } from '@/domain/campaign/enterprise/combat'
+import { combatEstimate } from '@/domain/campaign/enterprise/ai-turn/risk'
+import { handCopiesOf } from '@/domain/campaign/enterprise/random-event'
 import {
   PartyMember,
   type TPlayerState,
@@ -15,7 +17,9 @@ import {
 import type {
   TCard,
   TEnemy,
+  TEnemyType,
   TEquipmentCard,
+  TExecutableAbility,
   TSpecializationDefinition,
 } from '@/domain/catalog/enterprise/value-objects/card'
 import type { TEffect } from '@/domain/catalog/enterprise/value-objects/effect'
@@ -85,6 +89,8 @@ type TSetup = {
   weapon?: Partial<TEquipmentCard>
   enemy?: Partial<TEnemy>
   enemies?: number
+  /** Um bloco por item, sobre `enemy`; troca `enemies`. */
+  blocks?: Partial<TEnemy>[]
   /** No combate em grupo, a vez da campanha é do aliado, que já agiu no ciclo. */
   allyTurn?: boolean
 }
@@ -96,6 +102,7 @@ function setup({
   weapon,
   enemy = {},
   enemies = 1,
+  blocks = Array.from({ length: enemies }, () => ({})),
   allyTurn = false,
 }: TSetup) {
   const harbor = makeUrbanZoneCard({ zoneActions: ['startEvent'] })
@@ -111,8 +118,9 @@ function setup({
   const combatCard = makeCombatEventCard({
     goodOutcome: noOutcome,
     badOutcome: noOutcome,
-    enemies: Array.from({ length: enemies }, () => ({
+    enemies: blocks.map((override) => ({
       ...block,
+      ...override,
       modifiers: {
         attack: 0,
         defense: 0,
@@ -122,6 +130,7 @@ function setup({
         piercing: 0,
         reflection: 0,
         ...enemy.modifiers,
+        ...override.modifiers,
       },
     })),
   })
@@ -277,6 +286,39 @@ function setup({
         encounterId: party.randomEventEncounter!.id,
       })
     },
+    enemies: () => party.combatSnapshot().combat!.enemies,
+    useAbility: (abilityId: string, target?: number) =>
+      accept({
+        type: 'useAbility',
+        ...turn(),
+        abilityId,
+        equipmentSlot: 'weapon',
+        ...(target !== undefined && {
+          targetId: party.combatSnapshot().combat!.enemies[target].id,
+        }),
+      }),
+    boostPreview: (target?: number) => {
+      const result = party.previewAttackBoost(
+        {
+          ...turn(),
+          boostCopyIds: [handCopiesOf(party.members[0].player)[0].copyId],
+          ...(target !== undefined && {
+            targetId: party.combatSnapshot().combat!.enemies[target].id,
+          }),
+        },
+        cardMap,
+        catalog.classes
+      )
+      if (result.isLeft()) throw new Error(String(result.value))
+      return result.value.preview
+    },
+    forecast: () => party.combatForecast(cardMap)!,
+    attackAt: (target: number) =>
+      accept({
+        type: 'combatAttack',
+        ...turn(),
+        targetId: party.combatSnapshot().combat!.enemies[target].id,
+      }),
     attack: () =>
       accept({
         type: 'combatAttack',
@@ -902,6 +944,221 @@ describe('REQ-351: Gladiador', () => {
       turn: { actorId: me, phase: 'prepare' },
     })
     expect(game.modifiers().attack).toBe(10)
+  })
+})
+
+const against = (amount: number, ...enemyTypes: TEnemyType[]) =>
+  passive([flat('attack', amount)], {
+    trigger: { kind: 'whileTargetEnemyType', enemyTypes },
+  })
+const ability = (
+  override: Partial<TExecutableAbility> = {}
+): TExecutableAbility => ({
+  id: 'strike',
+  name: 'Golpe',
+  text: 'Golpe.',
+  form: 'targeted',
+  element: null,
+  cost: [],
+  power: 0,
+  effects: [],
+  cooldown: 0,
+  timing: 'combat',
+  classRestriction: [],
+  specializationRestriction: [],
+  usesPerTurn: 1,
+  target: 'opponent',
+  duration: null,
+  channel: null,
+  amplify: null,
+  telegraphed: false,
+  ...override,
+})
+/** Ataque 5 (4 × 1,3) e acerto certo contra Esquiva 0. */
+const caster = (override: Partial<TPlayerState['modifiers']> = {}) => ({
+  modifiers: { ...makePlayerState().modifiers, attack: 4, ...override },
+})
+const damages = (updates: readonly TCombatUpdate[]) =>
+  updates.flatMap((update) =>
+    update.type === 'combatDamageResolved' && update.actorId === me
+      ? [update.damage]
+      : []
+  )
+const undead: Partial<TEnemy> = { enemyTypes: ['undead'] }
+const beast: Partial<TEnemy> = { enemyTypes: ['beast'] }
+
+describe('REQ-354 a REQ-356: bônus contra um tipo de inimigo', () => {
+  const necromancer = spec('necromancer', 'Necromante', [against(3, 'undead')])
+  const exorcist = spec('exorcist', 'Exorcista', [
+    against(4, 'spirit', 'demon', 'undead'),
+  ])
+
+  it('REQ-355: 9 no Morto-vivo e 5 na Fera do mesmo combate', async () => {
+    const game = setup({
+      specializations: [necromancer],
+      player: caster(),
+      blocks: [undead, beast],
+    })
+    await game.start()
+
+    expect(damages(await game.attackAt(0))).toEqual([9])
+    expect(damages(await game.attackAt(1))).toEqual([5])
+  })
+
+  it.each<[TEnemyType[], number]>([
+    [['spirit'], 10],
+    [['demon'], 10],
+    [['undead'], 10],
+    [['undead', 'demon'], 10],
+    [['beast'], 5],
+  ])('REQ-356: contra %j causa %i', async (enemyTypes, damage) => {
+    const game = setup({
+      specializations: [exorcist],
+      player: caster(),
+      blocks: [{ enemyTypes }],
+    })
+    await game.start()
+
+    expect(damages(await game.attack())).toEqual([damage])
+  })
+
+  it('REQ-354: fica fora dos modificadores, da composição e dos status', async () => {
+    const game = setup({
+      specializations: [necromancer],
+      player: caster(),
+      blocks: [undead],
+    })
+    await game.start()
+
+    const { effectiveModifiers, modifierBreakdown, statuses } = game.view()
+    expect(effectiveModifiers.attack).toBe(5)
+    expect(
+      modifierBreakdown.attack.some(({ label }) => label === 'Necromante')
+    ).toBe(false)
+    expect(statuses).toEqual([])
+  })
+
+  it('REQ-354: sem a trava, nada vale', async () => {
+    const game = setup({
+      specializations: [necromancer],
+      deckLockMet: false,
+      player: caster(),
+      blocks: [undead],
+    })
+    await game.start()
+
+    expect(damages(await game.attack())).toEqual([5])
+  })
+
+  it('REQ-354: na Área, cada alvo usa o próprio valor, com o Poder', async () => {
+    const game = setup({
+      specializations: [necromancer],
+      player: caster(),
+      weapon: {
+        abilities: [
+          ability({ form: 'area', target: 'allOpponents', power: 10 }),
+        ],
+      },
+      blocks: [undead, beast],
+    })
+    await game.start()
+
+    // (4 + 3 + 10) × 1,3 = 22,1 e (4 + 10) × 1,3 = 18,2; metade em Área.
+    expect(damages(await game.useAbility('strike'))).toEqual([11, 9])
+  })
+
+  it('REQ-354: o dano de efeito não muda', async () => {
+    const game = setup({
+      specializations: [necromancer],
+      player: caster(),
+      weapon: {
+        abilities: [
+          ability({
+            power: null,
+            effects: [
+              makeEffect({
+                cost: [],
+                activation: [{ kind: 'effectDamage', amount: 7 }],
+              }),
+            ],
+          }),
+        ],
+      },
+      blocks: [undead],
+    })
+    await game.start()
+
+    expect(damages(await game.useAbility('strike', 0))).toEqual([7])
+  })
+
+  it('REQ-354: vale num equipamento, em Precisão e Perfuração', async () => {
+    const game = setup({
+      specializations: [],
+      player: caster({ accuracy: 0 }),
+      weapon: {
+        effects: [
+          passive(
+            [
+              {
+                kind: 'modifierFlat',
+                changes: [
+                  { modifier: 'accuracy', amount: 10 },
+                  { modifier: 'piercing', amount: 2 },
+                ],
+              },
+            ],
+            {
+              trigger: { kind: 'whileTargetEnemyType', enemyTypes: ['undead'] },
+            }
+          ),
+        ],
+      },
+      enemy: {
+        modifiers: { ...makeEnemy().modifiers, evasion: 0, defense: 2 },
+      },
+      blocks: [undead, beast],
+    })
+    await game.start()
+
+    // Perfuração 2 × 1,3 = 2 anula a Defesa; contra a Fera, Precisão 0 erra.
+    expect(damages(await game.attackAt(0))).toEqual([5])
+    expect(damages(await game.attackAt(1))).toEqual([0])
+  })
+
+  it('REQ-354: a prévia do Reforço inclui o bônus só com o alvo do tipo', async () => {
+    const game = setup({
+      specializations: [necromancer],
+      player: caster(),
+      blocks: [undead, beast],
+    })
+    await game.start()
+
+    expect(game.boostPreview(0).attack).toBe(9)
+    expect(game.boostPreview(1).attack).toBe(5)
+    expect(game.boostPreview().attack).toBe(5)
+    // (4 + 3) × 1,3 × 1,2 = 10,92
+    expect(game.boostPreview(0).boostedAttack).toBe(10)
+  })
+
+  it('REQ-354: vale para o ajudante que entrou, e a simulação usa o mesmo valor', async () => {
+    const game = setup({
+      specializations: [necromancer],
+      player: { ...caster(), specializations: [] },
+      blocks: [undead, beast],
+    })
+    await game.start()
+    game.joinAllies({ ...caster(), specializations: [granted('necromancer')] })
+
+    const { state, fighters } = game.forecast()
+    const dealt = (memberId: string, target: number) =>
+      combatEstimate(
+        { ...state, memberId },
+        fighters,
+        GAME_CONFIG_DEFAULTS
+      )({ targetId: state.enemies[target].id, outgoingOnly: true }).dealt
+    expect([dealt(me, 0), dealt('ally-1', 0), dealt('ally-1', 1)]).toEqual([
+      5, 9, 5,
+    ])
   })
 })
 

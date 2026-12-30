@@ -4,6 +4,7 @@ import type {
   TCombatEventCard,
   TElement,
   TEnemy,
+  TEnemyType,
   TEnemyBehavior,
   TEnemyTargetPriority,
   TEquipmentSlot,
@@ -510,6 +511,10 @@ export type TCombatUpdate = { combatId: string } & (
 export type CombatPlayer = {
   health: number
   modifiers: Readonly<Record<TModifier, number>>
+  /** Só com um bônus por tipo do alvo: os modificadores no ataque contra ele (REQ-354). */
+  modifiersAgainst?: (
+    enemyTypes: readonly TEnemyType[]
+  ) => Readonly<Record<TModifier, number>>
   shield?: boolean
   passiveDefenses?: TEffect['activation']
   projectileAccuracyIncluded?: boolean
@@ -536,6 +541,14 @@ export type CombatPlayer = {
     statuses: readonly TPlayerStatus[],
     broken: readonly TEquipmentSlot[]
   ) => CombatPlayer
+}
+
+/** Modificadores do ataque contra este inimigo (REQ-354). */
+export function modifiersAgainst(
+  attacker: Pick<CombatPlayer, 'modifiers' | 'modifiersAgainst'>,
+  { enemyTypes }: Pick<TEnemy, 'enemyTypes'>
+): CombatPlayer['modifiers'] {
+  return attacker.modifiersAgainst?.(enemyTypes) ?? attacker.modifiers
 }
 
 export type HealthReport = (
@@ -1297,7 +1310,7 @@ export function resolvePlayerAbility(
         kind: 'attack',
         form,
         projectileAccuracyIncluded: player.projectileAccuracyIncluded,
-        ...player.modifiers,
+        ...modifiersAgainst(player, state.card.enemies[enemy.blockIndex]),
         element: ability.element,
         config,
         roll,
@@ -2551,11 +2564,15 @@ export function resolveCombatTurn(
     if (target) {
       const before = current
       const modifiers = target.effectiveModifiers
+      const own = modifiersAgainst(
+        player,
+        current.card.enemies[target.blockIndex]
+      )
       const [result] = resolveCombatDamage({
         kind: 'attack',
         form: 'basic',
-        ...player.modifiers,
-        attack: player.boostedAttack ?? player.modifiers.attack,
+        ...own,
+        attack: player.boostedAttack ?? own.attack,
         element: null,
         config,
         roll,
@@ -2680,7 +2697,7 @@ export function resolveCombatTurn(
 
 export type EnemyTargetCandidate = Pick<
   CombatPlayer,
-  'health' | 'modifiers'
+  'health' | 'modifiers' | 'modifiersAgainst'
 > & {
   memberId: string
   /** Tem cura ou buff em aliado pronto para usar (REQ-287). */
@@ -2699,7 +2716,14 @@ export function enemyTarget<T extends EnemyTargetCandidate>(
   for (const criterion of block.combatRules?.targetPriority ??
     config.enemyTargetPriorities[block.behavior]) {
     if (best.length < 2) break
-    const kept = bestTargets(criterion, enemy, best, config, lastAttacker)
+    const kept = bestTargets(
+      criterion,
+      block,
+      enemy,
+      best,
+      config,
+      lastAttacker
+    )
     if (kept.length) best = kept
   }
   return best[0]
@@ -2707,6 +2731,7 @@ export function enemyTarget<T extends EnemyTargetCandidate>(
 
 function bestTargets<T extends EnemyTargetCandidate>(
   criterion: TEnemyTargetPriority,
+  block: TEnemy,
   enemy: CombatEnemy,
   candidates: readonly T[],
   config: TGameConfigValues,
@@ -2726,9 +2751,9 @@ function bestTargets<T extends EnemyTargetCandidate>(
       return candidates.filter(({ memberId }) => memberId === lastAttacker)
     case 'highestThreat':
       return lowest(
-        ({ modifiers }) =>
+        (candidate) =>
           -meanBasicDamage(
-            modifiers,
+            modifiersAgainst(candidate, block),
             { health: enemy.health, modifiers: enemy.effectiveModifiers },
             config
           )

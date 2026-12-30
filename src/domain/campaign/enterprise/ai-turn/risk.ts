@@ -8,6 +8,7 @@ import {
   elementalDefense,
   elementalRules,
   enemyTarget,
+  modifiersAgainst,
   currentEnemyBlock,
   estimateEnemyStrike,
   planEnemyAbility,
@@ -20,6 +21,7 @@ export type Fighter = Pick<
   CombatPlayer,
   | 'health'
   | 'modifiers'
+  | 'modifiersAgainst'
   | 'shield'
   | 'statuses'
   | 'passiveDefenses'
@@ -31,8 +33,7 @@ type Action = {
   outgoingOnly?: boolean
   strike?: {
     form: 'targeted' | 'area' | 'projectile'
-    modifiers: Fighter['modifiers']
-  }
+  } & Pick<Fighter, 'modifiers' | 'modifiersAgainst'>
   amounts?: number[]
   element?: TElement | null
   healing?: number
@@ -88,7 +89,10 @@ export function combatEstimate(
                   form: action.strike?.form ?? 'basic',
                   projectileAccuracyIncluded:
                     action.strike?.form === 'projectile',
-                  ...(action.strike?.modifiers ?? actor.modifiers),
+                  ...modifiersAgainst(
+                    action.strike ?? actor,
+                    state.card.enemies[victim.blockIndex]
+                  ),
                   targets,
                   element,
                   elemental: elementalRules(

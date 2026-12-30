@@ -1,5 +1,6 @@
 import type {
   TCard,
+  TEnemyType,
   TEquipmentCard,
   TEquipmentSlot,
   TModifier,
@@ -17,6 +18,8 @@ export type TPassiveContext = Readonly<{
   maxHealth?: number
   /** Só os equipamentos em uso que funcionam. */
   equipment: readonly Pick<TEquipmentCard, 'slot' | 'tags'>[]
+  /** Tipos do alvo do ataque; ausente fora dele (REQ-354). */
+  targetEnemyTypes?: readonly TEnemyType[]
 }>
 
 function compares(left: number, op: TComparison, right: number): boolean {
@@ -56,7 +59,7 @@ export function wearsMatching(
 /** A condição do passivo, reavaliada a cada consulta (D-251 a); sem gatilho, vale sempre. */
 function conditionHolds(
   trigger: TEffect['trigger'],
-  { health, maxHealth, equipment }: TPassiveContext
+  { health, maxHealth, equipment, targetEnemyTypes }: TPassiveContext
 ): boolean {
   if (trigger === null) return true
   if (trigger.kind === 'whileHealthPercent')
@@ -66,6 +69,8 @@ function conditionHolds(
       maxHealth !== undefined &&
       compares(health * 100, trigger.op, maxHealth * trigger.percent)
     )
+  if (trigger.kind === 'whileTargetEnemyType')
+    return trigger.enemyTypes.some((type) => targetEnemyTypes?.includes(type))
   return (
     trigger.kind === 'whileEquipped' &&
     wearsMatching(equipment, trigger.slots, trigger.tags)

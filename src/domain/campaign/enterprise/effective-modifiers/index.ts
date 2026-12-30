@@ -2,6 +2,7 @@ import {
   EQUIPMENT_SLOTS,
   MODIFIERS,
   type TCard,
+  type TEnemyType,
   type TEquipmentCard,
   type TEquipmentSlot,
   type TExecutableAbility,
@@ -43,6 +44,8 @@ export type TEffectiveModifiersInput = Readonly<{
   equipmentStates?: TWornStates
   /** `refineBonusPercent` do laboratório (README 25.2). */
   refineBonusPercent?: number
+  /** Só ao atacar: os tipos do alvo (REQ-354). */
+  targetEnemyTypes?: readonly TEnemyType[]
   abilityOwner?: Pick<
     TPlayerState,
     'playerClasses' | 'specializations' | 'brokenEquipment'
@@ -205,6 +208,7 @@ function compose(
     specializations,
     auras = [],
     statuses = [],
+    targetEnemyTypes,
     abilityOwner,
     combat,
   }: TEffectiveModifiersInput,
@@ -251,6 +255,7 @@ function compose(
     maxHealth:
       baseHealth === undefined ? undefined : maxHealthOf({ baseHealth, peak }),
     equipment: working,
+    targetEnemyTypes,
   }
   const bySlot = sources
     ? [...working].sort(

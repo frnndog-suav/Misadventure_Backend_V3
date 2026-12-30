@@ -117,6 +117,7 @@ const TRIGGER_CASES: Record<string, Record<string, unknown>> = {
   onAttackedByEnemyBehavior: { behavior: 'aggressive' },
   onBasicAttack: { tags: ['espada'], firstOfTurn: true },
   onCombatCycleEnd: {},
+  whileTargetEnemyType: { enemyTypes: ['undead'] },
   whileHealthPercent: { percent: 50, op: 'lte' },
   whileEquipped: { slots: ['weapon'], tags: ['espada'] },
 }
@@ -284,7 +285,7 @@ const UNIONS = [
 ] as const
 
 describe('REQ-98: espelho das uniões do domínio', () => {
-  it('as quatro uniões cobrem as 183 variações do catálogo (50/11/63/59)', () => {
+  it('as quatro uniões cobrem as 184 variações do catálogo (51/11/63/59)', () => {
     for (const [name, schema, cases] of UNIONS) {
       const domainKinds = [...EFFECT_KINDS[name]]
       expect(Object.keys(cases).sort(), name).toEqual(domainKinds.sort())

@@ -169,11 +169,7 @@ export function combatCandidates(
       (form === 'projectile' || form === 'area' || form === 'targeted')
         ? {
             form,
-            modifiers: forecastPlayer(
-              after,
-              ability.power,
-              form === 'projectile'
-            ).modifiers,
+            ...forecastPlayer(after, ability.power, form === 'projectile'),
           }
         : undefined
     const amounts = effects.flatMap((e) =>

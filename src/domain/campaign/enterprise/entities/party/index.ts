@@ -3283,6 +3283,15 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     const conditional = battle
       ? this.conditionalCombatStatuses(player, cards, battle, sources)
       : []
+    const modifierInput = this.combatModifierInput(
+      player,
+      cards,
+      battle,
+      equipment,
+      conditional,
+      power,
+      projectile
+    )
     const passiveDefenses = sources.flatMap(
       ({ origin, effects, passiveAbility }) => {
         if (
@@ -3363,17 +3372,13 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
           card.slot === 'shield' &&
           (card.peakRequirement === null || player.peak >= card.peakRequirement)
       ),
-      modifiers: effectiveModifiers(
-        this.combatModifierInput(
-          player,
-          cards,
-          battle,
-          equipment,
-          conditional,
-          power,
-          projectile
-        )
-      ),
+      modifiers: effectiveModifiers(modifierInput),
+      ...(sources.some(({ effects }) =>
+        effects.some(({ trigger }) => trigger?.kind === 'whileTargetEnemyType')
+      ) && {
+        modifiersAgainst: (targetEnemyTypes) =>
+          effectiveModifiers({ ...modifierInput, targetEnemyTypes }),
+      }),
     }
   }
 
@@ -3601,20 +3606,25 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     }
     const bonus = boostBonus(options, selection, this.config)
     const paid = discardHand(player, action.boostCopyIds)
-    const input = this.combatModifierInput(
-      paid,
-      cards,
-      state,
-      this.combatEquipment(paid, cards),
-      this.conditionalCombatStatuses(
+    const target = state.enemies.find(({ id }) => id === targetId)
+    const input = {
+      ...this.combatModifierInput(
         paid,
         cards,
         state,
-        this.abilityTriggerSources(paid, cards, state)
+        this.combatEquipment(paid, cards),
+        this.conditionalCombatStatuses(
+          paid,
+          cards,
+          state,
+          this.abilityTriggerSources(paid, cards, state)
+        ),
+        undefined,
+        false
       ),
-      undefined,
-      false
-    )
+      targetEnemyTypes:
+        target && state.card.enemies[target.blockIndex].enemyTypes,
+    }
     const attack = effectiveModifiers(input).attack
     const boostedAttack = effectiveModifiers(input, {
       bonusPercent: bonus.bonusPercent,
@@ -6405,6 +6415,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       const {
         health,
         modifiers,
+        modifiersAgainst,
         statuses,
         shield,
         passiveDefenses,
@@ -6421,6 +6432,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         index,
         health,
         modifiers,
+        modifiersAgainst,
         statuses,
         shield,
         passiveDefenses,
@@ -6466,14 +6478,15 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         projectile = false,
         index?: number
       ) => {
-        const { modifiers, statuses, health } = this.combatPlayer(
-          player,
-          cards,
-          power,
-          projectile,
-          index === undefined ? state : this.focusCombat(state, index)
-        )
-        return { modifiers, statuses, health }
+        const { modifiers, modifiersAgainst, statuses, health } =
+          this.combatPlayer(
+            player,
+            cards,
+            power,
+            projectile,
+            index === undefined ? state : this.focusCombat(state, index)
+          )
+        return { modifiers, modifiersAgainst, statuses, health }
       },
     }
   }
