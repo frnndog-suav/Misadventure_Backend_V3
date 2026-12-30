@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.212 · **Data:** 2026-12-30
+> **Versão do contrato:** 1.213 · **Data:** 2026-12-30
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -7393,3 +7393,8 @@ interface ActivatableEffect {
 | 1.210 | 2026-12-30 | BE | Aditivo FEAT-60, lote 5, `implementado (BE)`, sem mudança de formato nem de cenários e **sem validação do frontend**. Os efeitos e textos ainda não estão no conteúdo: até a gravação, no fim dos lotes, `GET /catalog/classes` segue com `effects: []` e `description: null` nessas especializações. |
 | 1.211 | 2026-12-30 | BE | Aditivo FEAT-60, lote 6, `proposto (BE)` (README B.39, AM18 a AM20): Sacerdote, Farmacêutico, Bombardeiro, Naturalista, Construtor, Inventor, Engenhoqueiro e Ladrão. Um gatilho, nove ativações e o limite `turn` novos; `activate` ganha `targetMemberId`; `activatableEffects`, `lastScavenge` e `market` ganham campos. **Sem validação do frontend.** |
 | 1.212 | 2026-12-30 | BE | Aditivo FEAT-60, lote 6, `implementado (BE)`, sem mudança de formato nem de cenários e **sem validação do frontend**. Os efeitos e textos ainda não estão no conteúdo: até a gravação, no fim dos lotes, `GET /catalog/classes` segue com `effects: []` e `description: null` nessas especializações. |
+| 1.213 | 2026-12-30 | BE | FEAT-60, lote 7 planejado (T-307 a T-313), sem validação do frontend. |
+
+## Aditivo FEAT-60 — Lote 7
+
+Na antecipação, exibir a carta de evento e as ações Manter e Mandar para o fundo. No deck pessoal, exibir as três cartas em ordem com controles para mover e confirmar. Para o Trapaceiro, mostrar os dois dados como opções distintas mesmo no empate. Usar effectChoice e enviar resolveEffectChoice com os optionIds na ordem escolhida. No combate, destacar o alvo do Inquisidor e o veneno com duração restante.

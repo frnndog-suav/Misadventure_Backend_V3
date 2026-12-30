@@ -1102,12 +1102,12 @@ Nos conceitos abaixo, palavras como espada, armadura, manopla, garra, poção, e
 | Mago | Elementalista | A vantagem elemental dá +50% de dano em vez de +25% |
 | Ladino | Ladrão | Compra 15% mais barato no mercado. Ao vencer um combate, rola um D20: 15 ou mais dá 10 de ouro |
 | Ladino | Assassino | No primeiro ataque dele no combate, +8 de Ataque se o alvo ainda não agiu. Errar também gasta o bônus |
-| Ladino | Espião | Na antecipação, olha a carta do topo do deck de eventos e decide se a manda para o fundo |
-| Ladino | Trapaceiro | Rola o D20 duas vezes e escolhe o resultado (uso limitado) |
+| Ladino | Espião | Uma vez por vez, na antecipação, veja a próxima carta de evento e decida se a manda para o fundo. |
+| Ladino | Trapaceiro | Uma vez por vez, em fuga, evento ou ferreiro, role dois D20 e escolha um. |
 | Clérigo | Sacerdote | Curas 30% mais fortes. Recuperar não conta |
 | Clérigo | Exorcista | Contra Espíritos, Demônios e Mortos-vivos, +4 de Ataque |
-| Clérigo | Inquisidor | Anula efeitos e buffs de inimigos |
-| Clérigo | Oráculo | Olha e reordena as cartas do topo do próprio deck de atributos |
+| Clérigo | Inquisidor | Uma vez por combate, remova os bônus de um inimigo e impeça suas habilidades por 1 ciclo. |
+| Clérigo | Oráculo | Uma vez por vez, veja as 3 cartas do topo do seu deck de atributos e reordene-as. |
 | Patrulheiro | Caçador | Contra Feras, +3 de Ataque. Contra inimigos com metade da vida ou menos, +2 de Ataque. Os dois se somam |
 | Patrulheiro | Arqueiro | Habilidades de Projétil: +4 de Ataque e 15% menos custo de Vigor |
 | Patrulheiro | Explorador | Ignora efeitos negativos de entrar em uma zona |
@@ -1125,7 +1125,7 @@ Nos conceitos abaixo, palavras como espada, armadura, manopla, garra, poção, e
 | Bardo | Diplomata | Descontos no mercado e vantagens na negociação; paga alguns requisitos de evento com Carisma |
 | Bardo | Artista | Rola um D20 para receber um bônus aleatório forte |
 | Alquimista | Transmutador | Converte materiais em outros materiais |
-| Alquimista | Toxicologista | Venenos: dano contínuo nos inimigos |
+| Alquimista | Toxicologista | Ao causar dano com ataque, envenene o alvo. Ele perde 3 de vida no início de cada um dos próximos 3 turnos. Novo veneno renova a duração sem acumular. |
 | Alquimista | Bombardeiro | Consumíveis de dano: 50% mais fortes e atingem todos os inimigos |
 | Alquimista | Farmacêutico | Poção, Elixir, Unguento, Infusão e Antídoto: 50% mais fortes e podem ser usados em um aliado na mesma zona |
 | Artífice | Engenhoqueiro | 1 vez por vez, Vasculhar não gasta ponto de ação |
@@ -1135,7 +1135,7 @@ Nos conceitos abaixo, palavras como espada, armadura, manopla, garra, poção, e
 | Bruxo | Demonologista | Em combate, ao pagar um custo com vida, +2 de Ataque até o fim do combate, até +6 |
 | Bruxo | Ocultista | Os efeitos negativos que aplica em inimigos reduzem 2 a mais e duram 1 ciclo a mais |
 | Bruxo | Pactário | Bônus grande agora, com um custo cobrado depois (vida ou Pico) |
-| Bruxo | Abissalista | Usa cartas de Sanidade no lugar de qualquer atributo em custos; bônus em habilidades Cósmicas |
+| Bruxo | Abissalista | Cartas de Sanidade valem qualquer atributo em custos, exceto requisitos de evento. Habilidades Cósmicas gastam 20% menos Vigor. |
 | Feiticeiro | Dracônico | +4 de vida base (só com a trava cumprida, F18). Habilidades Dracônicas: +5 de Ataque e 20% menos custo de Vigor |
 | Feiticeiro | Elemental | Uma vez por combate, escolhe o elemento da próxima habilidade, entre todos |
 | Feiticeiro | Celestial | Ao causar dano com uma habilidade Celestial, cura 3 de vida, uma vez por uso |

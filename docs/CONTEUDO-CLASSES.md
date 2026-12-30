@@ -1,6 +1,6 @@
 # Misadventures — Textos padrão das classes e especializações
 
-> **Versão:** 1.8 · **Data:** 2026-12-30 · **Arquivo compartilhado** (frontend e backend), como o CONTRATO.
+> **Versão:** 1.9 · **Data:** 2026-12-30 · **Arquivo compartilhado** (frontend e backend), como o CONTRATO.
 >
 > Conteúdo de fábrica da coleção `base` (CONTRATO, Aditivo FEAT-39 "Conteúdo padrão das classes", v1.125). Atributos adicionais e reforçados vêm do README 8.6. Os textos partem dos conceitos do README 8.7 e 8.8. São **apresentação**: não criam regra. São curtos e diretos, sem exemplos. A `description` da classe não tem números, porque os modificadores são configuráveis. A da especialização com efeito em funcionamento traz os números dele, que ficam no próprio efeito (README B.39). Textos aprovados pelo autor em 2026-12-29 (D-191) e, os do Guerreiro e os dos lotes 2 a 6 da FEAT-60, com números, em 2026-12-30. O autor continua podendo editá-los no Editor.
 >
@@ -53,8 +53,8 @@
 
 - **thief:** Pague 15% menos no mercado. Ao vencer um combate, role um D20: com 15 ou mais, ganhe 10 de ouro.
 - **assassin:** No seu primeiro ataque do combate, se o alvo ainda não agiu, ganhe +8 de Ataque.
-- **spy:** Vê a próxima carta de evento e pode mandá-la para o fundo do deck.
-- **trickster:** Algumas vezes, rola o D20 duas vezes e escolhe o resultado.
+- **spy:** Uma vez por vez, na antecipação, veja a próxima carta de evento e decida se a manda para o fundo.
+- **trickster:** Uma vez por vez, em fuga, evento ou ferreiro, role dois D20 e escolha um.
 
 ## Clérigo (`cleric`)
 
@@ -69,8 +69,8 @@
 
 - **priest:** Suas curas são 30% mais fortes. Recuperar não conta.
 - **exorcist:** Contra Espíritos, Demônios e Mortos-vivos, ganhe +4 de Ataque.
-- **inquisitor:** Anula efeitos e buffs dos inimigos.
-- **oracle:** Vê e reordena as próximas cartas do próprio deck.
+- **inquisitor:** Uma vez por combate, remova os bônus de um inimigo e impeça suas habilidades por 1 ciclo.
+- **oracle:** Uma vez por vez, veja as 3 cartas do topo do seu deck de atributos e reordene-as.
 
 ## Patrulheiro (`ranger`)
 
@@ -148,7 +148,7 @@
 | `pharmacist` | Farmacêutico | wisdom | intelligence |
 
 - **transmuter:** Transforma materiais em outros materiais.
-- **toxicologist:** Envenena inimigos, que perdem vida ao longo do combate.
+- **toxicologist:** Ao causar dano com ataque, envenene o alvo. Ele perde 3 de vida no início de cada um dos próximos 3 turnos. Novo veneno renova a duração sem acumular.
 - **bomber:** Seus consumíveis de dano são 50% mais fortes e atingem todos os inimigos.
 - **pharmacist:** Suas Poções, Elixires, Unguentos, Infusões e Antídotos são 50% mais fortes e podem ser usados em um aliado na mesma zona.
 
@@ -182,7 +182,7 @@
 - **demonologist:** Em combate, ao pagar um custo com vida, ganhe +2 de Ataque até o fim do combate, até +6.
 - **occultist:** Os efeitos negativos que você aplica em inimigos reduzem 2 a mais e duram 1 ciclo a mais.
 - **pact-bearer:** Recebe um bônus grande agora e paga depois com vida ou Pico.
-- **abyssalist:** Usa Sanidade no lugar de qualquer atributo em custos e fortalece habilidades Cósmicas.
+- **abyssalist:** Cartas de Sanidade valem qualquer atributo em custos, exceto requisitos de evento. Habilidades Cósmicas gastam 20% menos Vigor.
 
 ## Feiticeiro (`sorcerer`)
 
@@ -199,3 +199,5 @@
 - **elemental:** Uma vez por combate, escolha o elemento da sua próxima habilidade.
 - **celestial:** Ao causar dano com uma habilidade Celestial, cure 3 de vida.
 - **fiendish:** Com metade da vida ou menos, suas habilidades Obscuras ganham +6 de Ataque.
+
+Revisão 1.9 · 2026-12-30 | FEAT-60, lote 7 planejado (T-307 a T-313), sem validação do frontend.

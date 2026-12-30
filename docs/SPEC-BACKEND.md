@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.178 · **Data:** 2026-12-30
+> **Versão da spec:** 1.179 · **Data:** 2026-12-30
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -2103,3 +2103,16 @@ Proposta na v1.211, sem esperar a resposta do frontend (D-259).
 | 1.176 | 2026-12-30 | FEAT-60, lote 5 entregue (T-296 a T-300, CONTRATO v1.210, devlog 342), sem validação do frontend. Os efeitos esperam em `test/fixtures/feat-60-pending.json` (D-259). |
 | 1.177 | 2026-12-30 | FEAT-60, lote 6 planejado: REQ-387 a REQ-396, D-266 a D-268, T-301 a T-306 (README B.39, CONTRATO v1.211, devlog 343). Textos e números aprovados pelo autor. Sem código. |
 | 1.178 | 2026-12-30 | FEAT-60, lote 6 entregue (T-301 a T-306, CONTRATO v1.212, devlog 343), sem validação do frontend. Os efeitos esperam em `test/fixtures/feat-60-pending.json` (D-259). |
+| 1.179 | 2026-12-30 | FEAT-60, lote 7 planejado (T-307 a T-313), sem validação do frontend. |
+
+## FEAT-60 — Lote 7
+
+D-269 — Reusar EffectChoice (D-262). IA escolhe o maior dado e o primeiro inimigo com bônus. Ignora as duas consultas de deck.
+
+- [ ] T-307 · REQ-397 — Dada a trava de Abissalista cumprida, quando a regra se aplica, então vale o texto aprovado. Cartas de Sanidade valem qualquer atributo em custos, exceto requisitos de evento. Habilidades Cósmicas gastam 20% menos Vigor. Sem trava, nenhum benefício.
+- [ ] T-308 · REQ-398 — Dada a trava de Espião cumprida, quando a regra se aplica, então vale o texto aprovado. Uma vez por vez, na antecipação, veja a próxima carta de evento e decida se a manda para o fundo. Sem trava, nenhum benefício.
+- [ ] T-309 · REQ-399 — Dada a trava de Oráculo cumprida, quando a regra se aplica, então vale o texto aprovado. Uma vez por vez, veja as 3 cartas do topo do seu deck de atributos e reordene-as. Sem trava, nenhum benefício.
+- [ ] T-310 · REQ-400 — Dada a trava de Trapaceiro cumprida, quando a regra se aplica, então vale o texto aprovado. Uma vez por vez, em fuga, evento ou ferreiro, role dois D20 e escolha um. Sem trava, nenhum benefício.
+- [ ] T-311 · REQ-401 — Dada a trava de Inquisidor cumprida, quando a regra se aplica, então vale o texto aprovado. Uma vez por combate, remova os bônus de um inimigo e impeça suas habilidades por 1 ciclo. Sem trava, nenhum benefício.
+- [ ] T-312 · REQ-402 — Dada a trava de Toxicologista cumprida, quando a regra se aplica, então vale o texto aprovado. Ao causar dano com ataque, envenene o alvo. Ele perde 3 de vida no início de cada um dos próximos 3 turnos. Novo veneno renova a duração sem acumular. Sem trava, nenhum benefício.
+- [ ] T-313 · REQ-403 — Catálogo, campanhas, referências de tela e E2E.

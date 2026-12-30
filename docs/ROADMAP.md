@@ -1,6 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
 
-> **Versão:** 1.183 · **Data:** 2026-12-30
+> **Versão:** 1.184 · **Data:** 2026-12-30
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -446,3 +446,8 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.181 | 2026-12-30 | FEAT-60, lote 5: backend entregue (CONTRATO v1.210, `implementado (BE)`), sem validação do frontend. Os efeitos entram no conteúdo no fim dos lotes. |
 | 1.182 | 2026-12-30 | FEAT-60, lote 6 (Sacerdote, Farmacêutico, Bombardeiro, Naturalista, Construtor, Inventor, Engenhoqueiro e Ladrão) `proposto (BE)` no CONTRATO v1.211. O BE segue sem esperar a resposta, por decisão do autor. |
 | 1.183 | 2026-12-30 | FEAT-60, lote 6: backend entregue (CONTRATO v1.212, `implementado (BE)`), sem validação do frontend. Os efeitos entram no conteúdo no fim dos lotes. |
+| 1.184 | 2026-12-30 | FEAT-60, lote 7 planejado (T-307 a T-313), sem validação do frontend. |
+
+## FEAT-60 — Lote 7
+
+Travas, escolhas e efeitos de combate (REQ-397 a REQ-403).
