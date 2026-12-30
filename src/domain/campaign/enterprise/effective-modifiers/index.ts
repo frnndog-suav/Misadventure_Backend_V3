@@ -15,6 +15,7 @@ import {
   type TAttackTarget,
   type TCombatAura,
   type TPassiveContext,
+  type TPassiveZone,
   type TUsedAbility,
 } from '@/domain/campaign/enterprise/passive-effects'
 import { activeSpecializations } from '@/domain/campaign/enterprise/specializations'
@@ -38,6 +39,9 @@ export type TEffectiveModifiersInput = Readonly<{
   equipment: readonly TEquipmentCard[]
   /** Para a condição de slot vazio (REQ-366): inclui o equipamento quebrado. */
   slots?: TPlayerState['equipment']
+  /** Para a condição de zona (REQ-380): sem ela, a carta de `zoneId` em `cards`. */
+  zone?: TPassiveZone
+  zoneId?: string
   /** Carta da montaria em uso (REQ-157): vale como equipamento em uso, sem requisito de Pico. */
   mountCard?: TMountCard | null
   /** Com a trava cumprida, valem como equipamento em uso (REQ-344). */
@@ -213,6 +217,8 @@ function compose(
     baseHealth,
     equipment,
     slots,
+    zone,
+    zoneId,
     mountCard = null,
     equipmentStates,
     refineBonusPercent = 0,
@@ -260,6 +266,7 @@ function compose(
   const working = standing.map((card) =>
     applyEquipmentState(card, equipmentStates?.[card.slot], refineBonusPercent)
   )
+  const zoneCard = zoneId === undefined ? undefined : cards?.get(zoneId)
   const context: TPassiveContext = {
     hand,
     handCount: hand?.length,
@@ -272,6 +279,7 @@ function compose(
         : maxHealthOf({ baseHealth, peak, specializations }),
     equipment: working,
     slots,
+    zone: zone ?? (zoneCard?.type === 'zone' ? zoneCard : undefined),
     target,
     ability,
   }

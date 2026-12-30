@@ -30,6 +30,7 @@ export function passiveSourcesOf(
       : []
   })
   const mount = mountCardOf(owner, cards)
+  const zone = cards.get(owner.zoneId)
   return {
     sources: [
       ...activeSpecializations(owner.specializations),
@@ -43,6 +44,7 @@ export function passiveSourcesOf(
       maxHealth: maxHealthOf(owner),
       equipment,
       slots: owner.equipment,
+      zone: zone?.type === 'zone' ? zone : undefined,
     },
   }
 }
@@ -54,7 +56,7 @@ export function passiveActivationsOf(
   ability?: TUsedAbility
 ): TActivation[] {
   const { sources, context } = passiveSourcesOf(owner, cards)
-  // A mão e o inventário só condicionam modificadores e auras (REQ-369).
+  // A mão, o inventário e a zona só condicionam modificadores e auras (REQ-369).
   const { health, maxHealth, equipment, slots } = context
   return sources.flatMap(({ effects }) =>
     effects.flatMap((effect) =>

@@ -18,6 +18,7 @@ import {
   TModifier,
   TRandomEventCard,
   TSpecializationDefinition,
+  TZoneCard,
 } from '@/domain/catalog/enterprise/value-objects/card'
 import type { TEffect } from '@/domain/catalog/enterprise/value-objects/effect'
 import { GAME_CONFIG_DEFAULTS } from '@/domain/lab/enterprise/value-objects/game-config/defaults'
@@ -31,6 +32,7 @@ import {
   makeEnemy,
   makeEquipmentCard,
   makeUrbanZoneCard,
+  makeZoneCard,
 } from './make-card'
 import { makeParty, makePlayerState } from './make-party'
 import { fixedClock } from '../fakes/fixed-clock'
@@ -93,7 +95,15 @@ export type TSetup = {
   seed?: number
   /** No combate em grupo, a vez da campanha é do aliado, que já agiu no ciclo. */
   allyTurn?: boolean
+  /** Muda a zona em que a partida começa. */
+  zone?: Partial<TZoneCard>
+  /** Muda a zona vizinha (`neighbor`). */
+  nextZone?: Partial<TZoneCard>
+  /** Ajudantes no grupo desde o começo, fora de combate. */
+  helpers?: Partial<TPlayerState>[]
 }
+
+export const neighbor = 'fixture.old-mine'
 
 export function setup({
   specializations,
@@ -109,8 +119,16 @@ export function setup({
   escapeThreshold,
   noEscape = false,
   seed,
+  zone = {},
+  nextZone = {},
+  helpers = [],
 }: TSetup) {
-  const harbor = makeUrbanZoneCard({ zoneActions: ['startEvent'] })
+  const harbor = makeUrbanZoneCard({ zoneActions: ['startEvent'], ...zone })
+  const mine = makeZoneCard({
+    id: neighbor,
+    zoneActions: ['startEvent'],
+    ...nextZone,
+  })
   const sword = makeEquipmentCard({
     id: 'fixture.sword',
     abilities: [],
@@ -143,12 +161,12 @@ export function setup({
   })
   const dimension = makeDimensionCard({
     id: 'fixture.test-dimension',
-    eventDecks: [
-      {
-        zoneType: 'urban',
+    eventDecks: [...new Set([harbor.zoneType, mine.zoneType])].map(
+      (zoneType) => ({
+        zoneType,
         cards: [{ cardId: (event ?? combatCard).id, copies: 1 }],
-      },
-    ],
+      })
+    ),
   })
   const memberId = new UniqueEntityID(me)
   const base = makePlayerState()
@@ -177,11 +195,32 @@ export function setup({
         },
         memberId
       ),
+      ...helpers.map((helper, index) =>
+        PartyMember.create(
+          {
+            characterName: `Ajudante ${index + 1}`,
+            kind: 'aiHelper',
+            player: makePlayerState({
+              peak: 30,
+              vigor: 30,
+              health: 26,
+              ...helper,
+            }),
+          },
+          new UniqueEntityID(`helper-${index + 1}`)
+        )
+      ),
+    ],
+    turnOrder: [
+      memberId,
+      ...helpers.map((_, index) => new UniqueEntityID(`helper-${index + 1}`)),
     ],
     hostMemberId: memberId,
     turn: { round: 1, memberId, actionPoints: 3 },
     config: GAME_CONFIG_DEFAULTS,
-    rewardDecks: [{ zoneType: 'urban', cards: [] }],
+    rewardDecks: [...new Set([harbor.zoneType, mine.zoneType])].map(
+      (zoneType) => ({ zoneType, cards: [] })
+    ),
     ...(seed !== undefined && { rngState: SeededRng.fromSeed(seed).state() }),
   })
   const repository = new InMemoryPartiesRepository()
@@ -194,6 +233,7 @@ export function setup({
     combatCard,
     dimension,
     harbor,
+    mine,
     strength,
     sword,
     ...(event ? [event] : []),
@@ -259,8 +299,8 @@ export function setup({
           actionPoints: 2,
         },
         config: GAME_CONFIG_DEFAULTS,
-        rewardDecks: [{ zoneType: 'urban', cards: [] }],
-        combatZone: 'urban',
+        rewardDecks: [{ zoneType: harbor.zoneType, cards: [] }],
+        combatZone: harbor.zoneType,
         combat: {
           ...combat,
           order: [
@@ -314,6 +354,7 @@ export function setup({
       )
       if (result.isLeft()) throw new Error(JSON.stringify(result.value))
     },
+    move: (zoneId = neighbor) => accept({ type: 'move', zoneId }),
     async start() {
       await accept({ type: 'startEvent' })
       await accept({

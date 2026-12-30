@@ -455,6 +455,9 @@ function playerToHTTP(
   const equipmentCards = Object.values(player.equipment)
     .map((cardId) => (cardId === null ? undefined : cards.get(cardId)))
     .filter((card): card is TEquipmentCard => card?.type === 'equipment')
+  // Zona e Carta de Dimensão lidas no catálogo (D-81, D-92, D-93).
+  const zoneCard = cards.get(player.zoneId)
+  const zone = zoneCard?.type === 'zone' ? zoneCard : null
   const modifierInput = {
     modifiers: player.modifiers,
     hand: player.hand,
@@ -464,6 +467,7 @@ function playerToHTTP(
     baseHealth: player.baseHealth,
     equipment: equipmentCards,
     slots: player.equipment,
+    zone: zone ?? undefined,
     equipmentStates: player.equipmentStates,
     refineBonusPercent: party.config.refineBonusPercent,
     specializations: player.specializations,
@@ -487,9 +491,6 @@ function playerToHTTP(
       .map(({ cardId }) => cardId)
       .filter((cardId) => isBooster(cards.get(cardId)))
   )
-  // Zona e Carta de Dimensão lidas no catálogo (D-81, D-92, D-93).
-  const zoneCard = cards.get(player.zoneId)
-  const zone = zoneCard?.type === 'zone' ? zoneCard : null
   const paymentRestrictions = paymentRestrictionsOf(player, cards)
   const actionPointsAllowed =
     !paymentRestrictions.costKinds.includes('actionPoints')

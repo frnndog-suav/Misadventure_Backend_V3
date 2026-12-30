@@ -8,10 +8,12 @@ import type {
   TEquipmentCard,
   TEquipmentSlot,
   TModifier,
+  TZoneCard,
 } from '@/domain/catalog/enterprise/value-objects/card'
 import type {
   TComparison,
   TEffect,
+  TTrigger,
 } from '@/domain/catalog/enterprise/value-objects/effect'
 
 /** O alvo de um ataque, visto pelas condições do passivo (REQ-354, 363, 364). */
@@ -34,6 +36,9 @@ export type TUsedAbility = Readonly<{
   tags: readonly string[]
 }>
 
+/** A zona em que o dono está (REQ-380). */
+export type TPassiveZone = Pick<TZoneCard, 'zoneType' | 'location'>
+
 /** O que as condições de um passivo olham; o que falta não satisfaz nenhuma. */
 export type TPassiveContext = Readonly<{
   hand?: readonly string[]
@@ -48,6 +53,7 @@ export type TPassiveContext = Readonly<{
   equipment: readonly Pick<TEquipmentCard, 'slot' | 'tags'>[]
   /** O que está em cada slot, funcionando ou não (REQ-366). */
   slots?: TPlayerState['equipment']
+  zone?: TPassiveZone
   /** Ausente fora de um ataque. */
   target?: TAttackTarget
   /** Ausente fora do uso de uma habilidade. */
@@ -93,6 +99,26 @@ function sharesTag(owned: readonly string[], asked: readonly string[]) {
   )
 }
 
+/** O filtro de zona: lista vazia = qualquer (REQ-380). */
+export function zoneMatches(
+  {
+    zoneTypes,
+    excludeZoneTypes,
+    locations,
+    excludeLocations,
+  }: Extract<TTrigger, { kind: 'onEnterZoneFilter' }>,
+  { zoneType, location }: TPassiveZone
+): boolean {
+  const names = (list: readonly string[]) =>
+    list.some((name) => name.toLowerCase() === location.toLowerCase())
+  return (
+    (!zoneTypes.length || zoneTypes.includes(zoneType)) &&
+    !excludeZoneTypes.includes(zoneType) &&
+    (!locations.length || names(locations)) &&
+    !names(excludeLocations)
+  )
+}
+
 /** A condição do passivo, reavaliada a cada consulta (D-251 a); sem gatilho, vale sempre. */
 function conditionHolds(
   trigger: TEffect['trigger'],
@@ -103,11 +129,14 @@ function conditionHolds(
     maxHealth,
     equipment,
     slots,
+    zone,
     target,
     ability,
   }: TPassiveContext
 ): boolean {
   if (trigger === null) return true
+  if (trigger.kind === 'onEnterZoneFilter')
+    return zone !== undefined && zoneMatches(trigger, zone)
   if (trigger.kind === 'whileHandCount')
     return (
       handCount !== undefined && compares(handCount, trigger.op, trigger.count)
@@ -183,6 +212,9 @@ export function passiveApplies(
   context: TPassiveContext
 ): boolean {
   if (cost.length > 0 || !conditionHolds(trigger, context)) return false
+  // Com outra duração, entrar na zona é um momento, não uma condição (REQ-381).
+  if (trigger?.kind === 'onEnterZoneFilter')
+    return duration.kind === 'whileInThisZone'
   if (duration.kind === 'whileSourceActive') return true
   if (duration.kind !== 'whileAttributeInHand') return false
   const { hand, cards } = context
