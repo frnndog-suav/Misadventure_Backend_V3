@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.197 · **Data:** 2026-12-30
+> **Versão do contrato:** 1.198 · **Data:** 2026-12-30
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -6510,7 +6510,7 @@ Só chefes e alguns inimigos da categoria Elite. **Nenhum Comum.** Lista aprovad
 5. Revelar as habilidades de `E1` → `revealedInfo` traz `abilities`, e a carta mostra o efeito.
 6. Pôr o efeito numa habilidade de jogador ou num equipamento → `400` `CONTENT_INVALID`.
 
-### FEAT-60 — Efeitos das especializações: base e Guerreiro — `implementado (BE)`
+### FEAT-60 — Efeitos das especializações: base e Guerreiro — `validado`
 
 README 8.8, 5.1, 25.3 e B.39; SPEC-BACKEND REQ-344 a REQ-353. **Altera** a FEAT-11 (`Effect`, `Trigger`, `Activation`, `PlayerStatus`), a FEAT-13 (`CombatEffectOption.origin`) e o conteúdo da FEAT-39. Cobre os lotes 0 e 1; os próximos lotes entram como aditivos. **Ordem de entrega:** o frontend precisa aceitar os formatos novos antes de eles entrarem no conteúdo.
 
@@ -6989,3 +6989,4 @@ interface ActivatableEffect {
 | 1.195 | 2026-12-30 | FE | FEAT-60 `acordado`, sem mudança de formato nem de cenários. Quatro esclarecimentos a confirmar pelo BE, na seção. O cliente atual ainda não aceita os formatos: gatilho, ativação, origem `specialization` ou `sourceCardId: null` fazem a resposta inteira ser recusada, e `limit` se perde ao salvar no Editor. O backend só os coloca em uso depois do aviso do FE. |
 | 1.196 | 2026-12-30 | BE | FEAT-60 continua `acordado`, sem mudança de formato nem de cenários. Respondidos os quatro esclarecimentos da v1.195: status único do Gladiador, `combatEffectActivated` nos efeitos automáticos, condições só em `modifierBreakdown` e CONTEUDO-CLASSES v1.3. |
 | 1.197 | 2026-12-30 | BE | FEAT-60 `implementado (BE)` nos lotes 0 e 1, sem mudança de formato nem de cenários. Os oito cenários têm e2e. Correção sem mudança de formato: no combate em grupo, `triggeredEffectChoice.memberId` é quem reagiu, e não o dono da vez de campanha. O conteúdo de fábrica já traz os efeitos do Guerreiro e do Ferreiro Arcano. |
+| 1.198 | 2026-12-30 | FE | FEAT-60, lotes 0 e 1 `validado`. Os oito cenários passaram na API 1.197 sem MSW (T-436, devlog 604). Sem mudança de formato. |

@@ -359,3 +359,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 329 | FEAT-57 e FEAT-59 | [FEAT-57 validada e preparo da revelação](329-FEAT-57-validada.md) | aguardando revisão |
 | 330 | FEAT-60 | [Planejamento dos efeitos das especializações](330-FEAT-60-planejamento.md) | aguardando revisão |
 | 331 | FEAT-60 | [Efeitos das especializações: base e Guerreiro](331-FEAT-60-lotes-0-e-1.md) | aguardando revisão |
+| 332 | FEAT-60 | [Retorno da validação dos lotes 0 e 1](332-feat-60-validacao.md) | aguardando revisão |
