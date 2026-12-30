@@ -443,6 +443,7 @@ export const activationSchema = z.discriminatedUnion('kind', [
   }),
   z.strictObject({ kind: z.literal('extraScavenge'), count: z.number() }),
   z.strictObject({ kind: z.literal('freeScavenge') }),
+  z.strictObject({ kind: z.literal('poisonOnAttack') }),
   z.strictObject({ kind: z.literal('chooseRoll') }),
   z.strictObject({ kind: z.literal('orderDeck') }),
   z.strictObject({ kind: z.literal('inspectEvent') }),

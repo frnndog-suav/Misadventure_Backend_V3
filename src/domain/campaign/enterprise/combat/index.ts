@@ -1,3 +1,4 @@
+import { activeSpecializations } from '../specializations'
 import type { RngState, SeededRng } from '@/core/rng/seeded-rng'
 import { MODIFIERS } from '@/domain/catalog/enterprise/value-objects/card'
 import type {
@@ -1259,6 +1260,58 @@ function refreshEnemyCountModifiers(
   }
 }
 
+function attackDamage(
+  state: TCombatState,
+  id: string,
+  amount: number,
+  config: TGameConfigValues,
+  player: CombatPlayer
+) {
+  const damaged = damageEnemy(state, id, amount, config)
+  if (amount <= 0) return damaged
+  for (const { source, effects } of activeSpecializations(
+    player.snapshot?.specializations
+  )) {
+    const index = effects.findIndex((e) =>
+      e.activation.some((a) => a.kind === 'poisonOnAttack')
+    )
+    if (index < 0) continue
+    const status = abilityEffectStatus(
+      {
+        ...effects[index],
+        mark: 'debuff',
+        duration: { kind: 'forOwnCombatTurns', turns: 3 },
+      },
+      source,
+      state.id + ':poison:' + id,
+      index
+    )!
+    return {
+      ...damaged,
+      enemies: damaged.enemies.map((enemy) =>
+        enemy.id === id && enemy.health > 0
+          ? {
+              ...enemy,
+              statuses: [
+                ...enemy.statuses.filter((s) => s.statusId !== status.statusId),
+                status,
+              ],
+            }
+          : enemy
+      ),
+    }
+  }
+  return damaged
+}
+export function tickPoison(state: TCombatState, config: TGameConfigValues) {
+  const target = state.enemies.find((e) => e.id === state.turn.actorId)
+  return target?.statuses.some((s) =>
+    s.activation.some((a) => a.kind === 'poisonOnAttack')
+  )
+    ? damageEnemy(state, target.id, 3, config)
+    : state
+}
+
 export function damageEnemy(
   state: TCombatState,
   id: string,
@@ -1468,7 +1521,7 @@ export function resolvePlayerAbility(
       damaged ||= result.damage > 0
       reflected += result.reflectedDamage
       const beforeHit = current
-      current = damageEnemy(current, enemy.id, result.damage, config)
+      current = attackDamage(current, enemy.id, result.damage, config, player)
       health = Math.max(0, health - result.reflectedDamage)
       reportDamage(player, current, state.memberId, 'ability', result, health)
       current = reactToElementDamage(
@@ -2608,8 +2661,10 @@ export function resolveCombatTurn(
     if (
       current.turn.id !== participants.turn.id &&
       current.cycle <= current.maxCycles
-    )
+    ) {
       player.update?.(combatTurnStarted(current))
+      current = tickPoison(current, config)
+    }
     current = withEnemyAura(current, player.enemyAura ?? [], config)
     const remaining = combatActiveStatuses(current, current.memberId, statuses)
     if (remaining.length !== statuses.length) {
@@ -2737,7 +2792,7 @@ export function resolveCombatTurn(
       })
       current = {
         ...withStruck(
-          damageEnemy(current, target.id, result.damage, config),
+          attackDamage(current, target.id, result.damage, config, player),
           current.memberId
         ),
         turn: {

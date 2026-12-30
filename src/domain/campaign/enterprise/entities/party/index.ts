@@ -118,6 +118,7 @@ import {
   releasesCharges,
   effectLimitReached,
   registerEffectUse,
+  tickPoison,
   applyEnemyEffect,
   resolvePlayerAbility,
   resolveCombatTurn,
@@ -6925,7 +6926,10 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       this.props.combat = active
       if (this.finishGroupIfTerminal(active, cards)) return
       if (state.group!.cycleEnding) {
-        const next = nextCombatTurn(active, this.groupInitiative(active, cards))
+        const next = tickPoison(
+          nextCombatTurn(active, this.groupInitiative(active, cards)),
+          this.config
+        )
         this.props.combat = next
         this.recordCombatUpdates(combatTurnStarted(next))
       }
@@ -7126,7 +7130,10 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     if (this.triggeredEffectChoice || state.group?.areaReactions) return
     if (this.finishGroupIfTerminal(state, cards)) return
     if (!turnCompleted) return
-    const next = this.advanceGroupTurn(state, cards)
+    const advanced = this.advanceGroupTurn(state, cards)
+    const next = advanced.group?.cycleEnding
+      ? advanced
+      : tickPoison(advanced, this.config)
     this.props.combat = next
     if (next.group?.cycleEnding) return
     if (!this.finishGroupIfTerminal(next, cards))

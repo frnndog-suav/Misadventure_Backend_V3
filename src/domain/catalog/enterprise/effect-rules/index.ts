@@ -257,6 +257,7 @@ const ACTIVATIONS: Record<TActivationKind, Rule> = {
   craftMaterialDiscount: AMOUNT,
   extraScavenge: { ints: { count: [1, 1] } },
   freeScavenge: NONE,
+  poisonOnAttack: NONE,
   chooseRoll: NONE,
   orderDeck: NONE,
   inspectEvent: NONE,
@@ -935,6 +936,7 @@ const TURN_ACTIVATIONS = new Set([
 const SPECIALIZATION_PASSIVES = new Set([
   'craftMaterialDiscount',
   'marketPriceModifier',
+  'poisonOnAttack',
   'sanityWildcard',
   ...TURN_ACTIVATIONS,
 ])

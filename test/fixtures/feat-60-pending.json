@@ -1128,5 +1128,24 @@
         }
       }
     ]
+  },
+  "toxicologist": {
+    "description": "Ao causar dano com ataque, envenene o alvo. Ele perde 3 de vida no início de cada um dos próximos 3 turnos. Novo veneno renova a duração sem acumular.",
+    "effects": [
+      {
+        "text": "Ao causar dano com ataque, envenene o alvo. Ele perde 3 de vida no início de cada um dos próximos 3 turnos. Novo veneno renova a duração sem acumular.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "poisonOnAttack"
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ]
   }
 }

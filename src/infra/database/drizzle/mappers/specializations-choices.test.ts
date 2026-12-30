@@ -106,3 +106,20 @@ it('REQ-401: Inquisidor silencia o alvo por um ciclo e gasta o uso', async () =>
   ])
   expect(game.combat().effects).toHaveLength(0)
 })
+
+it('REQ-402: ataque com dano renova o veneno, que tira 3 em cada um de três turnos', async () => {
+  const poison = spec('toxicologist', 'Toxicologista', [
+    passive([{ kind: 'poisonOnAttack' }]),
+  ])
+  const game = setup({ specializations: [poison] })
+  const plain = setup({ specializations: [] })
+  await game.start()
+  await plain.start()
+  for (const expected of [3, 6, 9, 12, 12]) {
+    for (const g of [game, plain]) {
+      if (expected <= 6) await g.attack()
+      else await g.endTurn()
+    }
+    expect(plain.enemies()[0].health - game.enemies()[0].health).toBe(expected)
+  }
+})

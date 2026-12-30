@@ -102,9 +102,9 @@ describe('REQ-337: impedir o Reforço fora de habilidade', () => {
 const unknown = <T>(value: unknown) => value as T
 
 describe('REQ-98: catálogo de variações (D-96, D-97)', () => {
-  it('REQ-98: as quatro uniões cobrem as 212 variações do catálogo validado', () => {
+  it('REQ-98: as quatro uniões cobrem as 213 variações do catálogo validado', () => {
     expect(Object.values(EFFECT_KINDS).map((kinds) => kinds.length)).toEqual([
-      58, 11, 83, 60,
+      58, 11, 84, 60,
     ])
   })
 
