@@ -27,6 +27,8 @@ import {
 import type { TPlayerState } from '../entities/party-member'
 import { mountCardOf, type TMountLimboSink } from '../mount'
 import type { TAbilitySource } from '../party-action'
+import type { TUsedAbility } from '../passive-effects'
+import { passiveActivationsOf } from '../passive-effects/sources'
 
 import {
   applyEquipmentState,
@@ -198,10 +200,24 @@ export function adventureAbilityKey(
   return JSON.stringify([slot, cardId, abilityId])
 }
 
+/** Como as condições dos passivos veem esta habilidade (REQ-371). */
+export function usedAbilityOf(
+  { form, channel, element }: TExecutableAbility,
+  tags: readonly string[]
+): TUsedAbility {
+  return {
+    forms: channel ? [form, channel.releaseForm] : [form],
+    element,
+    tags,
+  }
+}
+
+/** A habilidade como o jogador a usa agora; `tags` são as da carta dela. */
 export function abilityWithModifiers(
   ability: TExecutableAbility,
   player: TPlayerState,
   cards: ReadonlyMap<string, TCard>,
+  tags: readonly string[],
   enemyCount = 0
 ): TExecutableAbility {
   const active = player.statuses.flatMap(({ activation }) => activation)
@@ -213,13 +229,26 @@ export function abilityWithModifiers(
   )
   const element =
     changed?.element ?? ability.element ?? granted?.element ?? null
-  const percent = active.reduce(
-    (total, entry) =>
-      entry.kind === 'elementVigorCostModifier' && entry.element === element
-        ? total + entry.percent
-        : total,
-    0
+  const passives = passiveActivationsOf(
+    player,
+    cards,
+    usedAbilityOf({ ...ability, element }, tags)
   )
+  const percent =
+    active.reduce(
+      (total, entry) =>
+        entry.kind === 'elementVigorCostModifier' && entry.element === element
+          ? total + entry.percent
+          : total,
+      0
+    ) +
+    passives.reduce(
+      (total, entry) =>
+        entry.kind === 'abilityVigorCostModifier'
+          ? total + entry.percent
+          : total,
+      0
+    )
   const cost =
     percent === 0
       ? ability.cost
@@ -239,7 +268,18 @@ export function abilityWithModifiers(
                 amount: Math.floor((amount * Math.max(0, 100 + percent)) / 100),
               }
         })
-  return { ...ability, cost, element }
+  const channel = ability.channel && {
+    ...ability.channel,
+    chargesRequired: Math.max(
+      1,
+      passives.reduce(
+        (total, entry) =>
+          entry.kind === 'channelChargeModifier' ? total + entry.amount : total,
+        ability.channel.chargesRequired
+      )
+    ),
+  }
+  return { ...ability, cost, element, channel }
 }
 
 /**

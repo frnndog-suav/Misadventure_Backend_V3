@@ -1,4 +1,5 @@
 import type {
+  TAbilityForm,
   TAttribute,
   TElement,
   TEnemyBehavior,
@@ -254,6 +255,14 @@ export type TTrigger =
   | Readonly<{ kind: 'whileHealthPercent'; percent: number; op: TComparison }>
   /** Nenhum equipamento nos slots; o quebrado ainda ocupa o dele (REQ-366). */
   | Readonly<{ kind: 'whileSlotEmpty'; slots: readonly TEquipmentSlot[] }>
+  /** Só na habilidade usada que passa em todos os filtros; lista vazia = qualquer (REQ-371). */
+  | Readonly<{
+      kind: 'whileUsingAbility'
+      forms: readonly TAbilityForm[]
+      elements: readonly TElement[]
+      sourceTags: readonly string[]
+      maxHealthPercent: number | null
+    }>
   /** Um equipamento em uso, funcionando, no slot e com a etiqueta (REQ-350). */
   | Readonly<{
       kind: 'whileEquipped'
@@ -414,6 +423,10 @@ export type TActivation =
       element: TElement
       percent: number
     }>
+  /** Só com `whileUsingAbility` (REQ-372). */
+  | Readonly<{ kind: 'abilityVigorCostModifier'; percent: number }>
+  /** Cargas que as Canalizadas do dono pedem; mínimo 1 (REQ-375). */
+  | Readonly<{ kind: 'channelChargeModifier'; amount: number }>
   | Readonly<{ kind: 'defeatEnemy' }>
   | Readonly<{ kind: 'extraAttack'; count: number }>
   | Readonly<{ kind: 'skipEnemyTurn'; count: number }>

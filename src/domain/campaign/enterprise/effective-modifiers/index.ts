@@ -15,6 +15,7 @@ import {
   type TAttackTarget,
   type TCombatAura,
   type TPassiveContext,
+  type TUsedAbility,
 } from '@/domain/campaign/enterprise/passive-effects'
 import { activeSpecializations } from '@/domain/campaign/enterprise/specializations'
 
@@ -50,6 +51,8 @@ export type TEffectiveModifiersInput = Readonly<{
   refineBonusPercent?: number
   /** Só ao atacar (REQ-354). */
   target?: TAttackTarget
+  /** Só ao usar uma habilidade (REQ-371). */
+  ability?: TUsedAbility
   abilityOwner?: Pick<
     TPlayerState,
     'playerClasses' | 'specializations' | 'brokenEquipment'
@@ -173,7 +176,9 @@ function isPassiveModifierEffect(effect: TEffect, context: TPassiveContext) {
       ({ kind }) =>
         kind === 'modifierFlat' ||
         kind === 'modifierPercent' ||
-        kind === 'combatAuraFlat'
+        kind === 'combatAuraFlat' ||
+        kind === 'abilityVigorCostModifier' ||
+        kind === 'channelChargeModifier'
     )
   )
 }
@@ -215,6 +220,7 @@ function compose(
     auras = [],
     statuses = [],
     target,
+    ability,
     abilityOwner,
     combat,
   }: TEffectiveModifiersInput,
@@ -265,6 +271,7 @@ function compose(
     equipment: working,
     slots,
     target,
+    ability,
   }
   const bySlot = sources
     ? [...working].sort(

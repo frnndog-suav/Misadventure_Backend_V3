@@ -1,4 +1,6 @@
 import {
+  ABILITY_FORMS,
+  ELEMENTS,
   ITEM_CATEGORIES,
   type TExecutableAbility,
   type TAttributeCard,
@@ -177,6 +179,15 @@ const TRIGGERS: Record<TTriggerKind, Rule> = {
   whileFirstStrike: NONE,
   whileSlotEmpty: { lists: { slots: [1, EQUIPMENT_SLOTS.length] } },
   onLifeCostPaid: NONE,
+  whileUsingAbility: {
+    lists: {
+      forms: [0, ABILITY_FORMS.length],
+      elements: [0, ELEMENTS.length],
+      sourceTags: GE0,
+    },
+    nullInts: { maxHealthPercent: [1, 100] },
+    tagLists: ['sourceTags'],
+  },
   whileHealthPercent: { ints: { percent: [1, 100] } },
   whileEquipped: {
     lists: { slots: SLOTS, tags: GE0 },
@@ -274,6 +285,8 @@ const ACTIVATIONS: Record<TActivationKind, Rule> = {
   elementImmunity: NONE,
   elementVulnerability: NONE,
   elementVigorCostModifier: { ints: { percent: ANY_INT } },
+  abilityVigorCostModifier: { ints: { percent: ANY_INT } },
+  channelChargeModifier: { ints: { amount: ANY_INT } },
   defeatEnemy: NONE,
   extraAttack: countOf(GE1),
   skipEnemyTurn: countOf(GE1),
@@ -840,6 +853,7 @@ const PASSIVE_CONDITIONS = new Set([
   'whileHealthPercent',
   'whileEquipped',
   'whileSlotEmpty',
+  'whileUsingAbility',
   ...TARGET_CONDITIONS,
 ])
 /** Já existiam no conteúdo: fora destas combinações, seguem aceitas e sem ação (REQ-369). */
@@ -866,6 +880,11 @@ const LIMITED_TRIGGERS = new Set([
   'onAttackedByEnemyBehavior',
 ])
 const TARGET_MODIFIERS = new Set(['attack', 'accuracy', 'piercing'])
+/** O que muda na própria habilidade usada (REQ-371). */
+const ABILITY_ACTIVATIONS = new Set([
+  'abilityVigorCostModifier',
+  'channelChargeModifier',
+])
 const PASSIVE_ACTIVATIONS = new Set([
   'modifierFlat',
   'modifierPercent',
@@ -915,8 +934,10 @@ function checkSourcedEffect(
   else if (condition) {
     if (!free) refuse(`${path}.cost`)
     if (duration !== 'whileSourceActive') refuse(`${path}.duration`)
-    if (TARGET_CONDITIONS.has(trigger)) {
+    const usingAbility = trigger === 'whileUsingAbility'
+    if (usingAbility || TARGET_CONDITIONS.has(trigger)) {
       activation.forEach((entry, index) => {
+        if (usingAbility && ABILITY_ACTIVATIONS.has(kindOf(entry) ?? '')) return
         if (
           !isRec(entry) ||
           entry.kind !== 'modifierFlat' ||
@@ -951,6 +972,11 @@ function checkSourcedEffect(
         !passive &&
         !(lasting && HOLDING_CONDITIONS.has(trigger)) &&
         !moment
+      )
+        refuse(`${path}.activation[${index}]`)
+      if (
+        kind === 'abilityVigorCostModifier' ||
+        (kind === 'channelChargeModifier' && !passive)
       )
         refuse(`${path}.activation[${index}]`)
       if (kind === 'enemyAuraFlat' && !passive && !moment)
@@ -995,7 +1021,8 @@ export function checkAbilitySourcedEffects(
         if (
           kind === 'combatAuraFlat' ||
           kind === 'enemyAuraFlat' ||
-          kind === 'extraEnchantment'
+          kind === 'extraEnchantment' ||
+          ABILITY_ACTIVATIONS.has(kind)
         )
           report(`${field}.activation[${entry}]`, 'unknownEffectKind')
       })

@@ -1,7 +1,9 @@
 import type { TPlayerState } from '@/domain/campaign/enterprise/entities/party-member'
 import type { TInventorySlot } from '@/domain/campaign/enterprise/inventory'
 import type {
+  TAbilityForm,
   TCard,
+  TElement,
   TEnemyType,
   TEquipmentCard,
   TEquipmentSlot,
@@ -22,6 +24,16 @@ export type TAttackTarget = Readonly<{
   firstStrike: boolean
 }>
 
+/** A habilidade em uso, vista pelas condições do passivo (REQ-371). */
+export type TUsedAbility = Readonly<{
+  /** A forma e, na Canalizada, também a de liberação. */
+  forms: readonly TAbilityForm[]
+  /** O que ela tem ao resolver. */
+  element: TElement | null
+  /** Do equipamento dela; a montaria não tem. */
+  tags: readonly string[]
+}>
+
 /** O que as condições de um passivo olham; o que falta não satisfaz nenhuma. */
 export type TPassiveContext = Readonly<{
   hand?: readonly string[]
@@ -38,6 +50,8 @@ export type TPassiveContext = Readonly<{
   slots?: TPlayerState['equipment']
   /** Ausente fora de um ataque. */
   target?: TAttackTarget
+  /** Ausente fora do uso de uma habilidade. */
+  ability?: TUsedAbility
 }>
 
 function compares(left: number, op: TComparison, right: number): boolean {
@@ -65,12 +79,17 @@ export function wearsMatching(
   slots: readonly TEquipmentSlot[],
   tags: readonly string[]
 ): boolean {
-  const wanted = tags.map((tag) => tag.toLowerCase())
   return equipment.some(
     (card) =>
-      (!slots.length || slots.includes(card.slot)) &&
-      (!wanted.length ||
-        card.tags.some((tag) => wanted.includes(tag.toLowerCase())))
+      (!slots.length || slots.includes(card.slot)) && sharesTag(card.tags, tags)
+  )
+}
+
+/** Sem etiqueta pedida, qualquer uma serve. */
+function sharesTag(owned: readonly string[], asked: readonly string[]) {
+  const wanted = asked.map((tag) => tag.toLowerCase())
+  return (
+    !wanted.length || owned.some((tag) => wanted.includes(tag.toLowerCase()))
   )
 }
 
@@ -85,6 +104,7 @@ function conditionHolds(
     equipment,
     slots,
     target,
+    ability,
   }: TPassiveContext
 ): boolean {
   if (trigger === null) return true
@@ -126,6 +146,20 @@ function conditionHolds(
       )
     )
   if (trigger.kind === 'whileFirstStrike') return target?.firstStrike ?? false
+  if (trigger.kind === 'whileUsingAbility') {
+    const { forms, elements, sourceTags, maxHealthPercent } = trigger
+    return (
+      ability !== undefined &&
+      (!forms.length || ability.forms.some((form) => forms.includes(form))) &&
+      (!elements.length ||
+        (ability.element !== null && elements.includes(ability.element))) &&
+      sharesTag(ability.tags, sourceTags) &&
+      (maxHealthPercent === null ||
+        (health !== undefined &&
+          maxHealth !== undefined &&
+          health * 100 <= maxHealth * maxHealthPercent))
+    )
+  }
   return (
     trigger.kind === 'whileEquipped' &&
     wearsMatching(equipment, trigger.slots, trigger.tags)

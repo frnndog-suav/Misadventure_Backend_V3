@@ -123,6 +123,12 @@ const TRIGGER_CASES: Record<string, Record<string, unknown>> = {
   whileFirstStrike: {},
   whileSlotEmpty: { slots: ['weapon'] },
   onLifeCostPaid: {},
+  whileUsingAbility: {
+    forms: ['projectile', 'channeled'],
+    elements: ['fire'],
+    sourceTags: ['manopla'],
+    maxHealthPercent: 50,
+  },
   whileHealthPercent: { percent: 50, op: 'lte' },
   whileEquipped: { slots: ['weapon'], tags: ['espada'] },
 }
@@ -205,6 +211,8 @@ const ACTIVATION_CASES: Record<string, Record<string, unknown>> = {
   combatAuraFlat: { changes: [{ modifier: 'defense', amount: 2 }] },
   enemyAuraFlat: { changes: [{ modifier: 'accuracy', amount: -4 }] },
   extraEnchantment: { count: 1 },
+  abilityVigorCostModifier: { percent: -15 },
+  channelChargeModifier: { amount: -1 },
   revealEnemyInfo: {
     info: ['modifiers', 'abilities', 'vigor', 'phases'],
     target: 'enemy',

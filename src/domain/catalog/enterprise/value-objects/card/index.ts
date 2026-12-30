@@ -217,6 +217,7 @@ export const ABILITY_FORMS = [
   'channeled',
   'passive',
 ] as const
+export type TAbilityForm = (typeof ABILITY_FORMS)[number]
 export const ABILITY_RELEASE_FORMS = ['targeted', 'projectile', 'area'] as const
 export const ENEMY_ABILITY_PRIORITIES = [
   'selfBuff',

@@ -11,6 +11,7 @@ import {
 import {
   equippedAbility,
   abilityWithModifiers,
+  usedAbilityOf,
   abilityEffectDuration,
   applyAbilityEffect,
 } from '../combat/abilities'
@@ -83,6 +84,7 @@ export function combatCandidates(
         source.ability,
         player,
         cards,
+        source.card.tags,
         living.length
       )
       const usage = combatAbilityUsage(state, state.memberId, slot, ability.id)
@@ -103,7 +105,8 @@ export function combatCandidates(
         option.targetIds,
         ability.effects.map((e) => abilityEffectDuration(ability, e)),
         ability,
-        released
+        released,
+        source.card.tags
       )
     }
   }
@@ -148,7 +151,8 @@ export function combatCandidates(
     targets: readonly string[],
     effects: readonly TEffect[],
     ability?: TExecutableAbility,
-    released = true
+    released = true,
+    tags: readonly string[] = []
   ) {
     const selection: TEventPayment = {}
     const paid = payAbility(
@@ -169,7 +173,13 @@ export function combatCandidates(
       (form === 'projectile' || form === 'area' || form === 'targeted')
         ? {
             form,
-            ...forecastPlayer(after, ability.power, form === 'projectile'),
+            ...forecastPlayer(
+              after,
+              ability.power,
+              form === 'projectile',
+              undefined,
+              usedAbilityOf(ability, tags)
+            ),
           }
         : undefined
     const amounts = effects.flatMap((e) =>

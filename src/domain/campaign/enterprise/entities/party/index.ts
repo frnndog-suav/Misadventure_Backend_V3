@@ -62,10 +62,14 @@ import {
   combatAurasOf,
   strongestAuras,
   dependsOnTarget,
-  passiveApplies,
   type TCombatAura,
   wearsMatching,
+  type TUsedAbility,
 } from '@/domain/campaign/enterprise/passive-effects'
+import {
+  passiveActivationsOf,
+  passiveSourcesOf,
+} from '@/domain/campaign/enterprise/passive-effects/sources'
 import {
   activeSpecializations,
   type TSpecializationSource,
@@ -116,6 +120,7 @@ import {
   abilitySlotOf,
   adventureAbilityKey,
   abilityWithModifiers,
+  usedAbilityOf,
   amplifiedAbility,
   abilityEffectDuration,
   abilityEffectStatus,
@@ -312,6 +317,10 @@ import {
 
 /** Slots de onde saem habilidades: os de equipamento e a montaria (REQ-157). */
 const ABILITY_SLOTS: readonly TAbilitySlot[] = [...EQUIPMENT_SLOTS, 'mount']
+
+/** A montaria não tem etiquetas (D-150 b). */
+const tagsOf = (card: TEquipmentCard | TMountCard) =>
+  card.type === 'equipment' ? card.tags : []
 
 /** Limites de CONTRATO FEAT-05 (`CreatePartyRequest`, D-30). */
 export const PARTY_NAME_MAX_LENGTH = 40
@@ -1524,7 +1533,12 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
                         state,
                         state.memberId,
                         slot,
-                        ability,
+                        abilityWithModifiers(
+                          ability,
+                          player,
+                          cards,
+                          tagsOf(card)
+                        ),
                         ability.form === 'passive' &&
                           equippedAbility(
                             player,
@@ -1584,6 +1598,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
           ? 0
           : Math.max(0, ability.usesPerTurn - (usage?.uses ?? 0)),
       charges: ability.form === 'channeled' ? (usage?.charges ?? 0) : null,
+      chargesRequired: ability.channel?.chargesRequired ?? null,
       active: passive || (usage?.activeUntilCycle ?? 0) > state.cycle,
     }
   }
@@ -1739,12 +1754,14 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
               ? UNAVAILABLE_REASONS.noKnockedOutAlly
               : UNAVAILABLE_REASONS.noAlly
           )
-        const { cost } = abilityWithModifiers(
+        const modified = abilityWithModifiers(
           ability,
           player,
           cards,
+          tagsOf(card),
           enemies.length
         )
+        const { cost } = modified
         const payment = describeAbilityPayment(
           player,
           card.id,
@@ -1767,7 +1784,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         const option = {
           ...payment,
           amplify:
-            ability.amplify && releasesCharges(ability, combatUsage?.charges)
+            ability.amplify && releasesCharges(modified, combatUsage?.charges)
               ? describeAmplify(
                   player,
                   card.id,
@@ -3297,7 +3314,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     cards: ReadonlyMap<string, TCard>,
     power?: number,
     projectile = false,
-    battle: TCombatState | null | undefined = this.props.combat
+    battle: TCombatState | null | undefined = this.props.combat,
+    used?: TUsedAbility
   ): Parameters<typeof resolveCombatTurn>[1] {
     const equipment = this.combatEquipment(player, cards)
     const sources = this.abilityTriggerSources(
@@ -3308,16 +3326,19 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     const conditional = battle
       ? this.conditionalCombatStatuses(player, cards, battle, sources)
       : []
-    const modifierInput = this.combatModifierInput(
-      player,
-      cards,
-      battle,
-      equipment,
-      conditional,
-      power,
-      projectile
-    )
-    const passives = this.passiveActivations(player, cards)
+    const modifierInput = {
+      ...this.combatModifierInput(
+        player,
+        cards,
+        battle,
+        equipment,
+        conditional,
+        power,
+        projectile
+      ),
+      ability: used,
+    }
+    const passives = passiveActivationsOf(player, cards)
     const passiveDefenses = sources.flatMap(
       ({ origin, effects, passiveAbility }) => {
         if (
@@ -3349,7 +3370,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       update: (update) => this.recordCombatUpdates(update),
       limbo: this.limboSink,
       withSnapshot: (state) =>
-        this.combatPlayer(state, cards, power, projectile, battle),
+        this.combatPlayer(state, cards, power, projectile, battle, used),
       statuses: player.statuses,
       passiveDefenses: [
         ...passiveDefenses,
@@ -3384,7 +3405,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
             cards,
             power,
             projectile,
-            triggered.battle ?? state
+            triggered.battle ?? state,
+            used
           ),
           rng: SeededRng.fromState(triggered.rngState),
           state: triggered.battle,
@@ -3396,7 +3418,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
           cards,
           power,
           projectile,
-          battle
+          battle,
+          used
         ),
       shield: equipment.some(
         (card) =>
@@ -3424,57 +3447,6 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
   }
 
   /**
-   * Fontes de passivos do jogador (REQ-344): especializações ativas,
-   * equipamentos em uso que funcionam e a montaria.
-   */
-  private passiveSources(
-    owner: TPlayerState,
-    cards: ReadonlyMap<string, TCard>
-  ) {
-    const equipment = EQUIPMENT_SLOTS.flatMap((slot) => {
-      const card = this.equippedCard(owner, slot, cards)
-      return card &&
-        !owner.brokenEquipment?.includes(slot) &&
-        equipmentWorks(card, owner.peak)
-        ? [card]
-        : []
-    })
-    const mount = mountCardOf(owner, cards)
-    return {
-      sources: [
-        ...activeSpecializations(owner.specializations),
-        ...equipment,
-        ...(mount ? [mount] : []),
-      ],
-      context: {
-        handCount: owner.hand.length,
-        inventory: owner.inventory,
-        health: owner.health,
-        maxHealth: maxHealthOf(owner),
-        equipment,
-        slots: owner.equipment,
-      },
-    }
-  }
-
-  /** O que os passivos dessas fontes fazem agora (D-255). */
-  private passiveActivations(
-    owner: TPlayerState,
-    cards: ReadonlyMap<string, TCard>
-  ) {
-    const { sources, context } = this.passiveSources(owner, cards)
-    // A mão e o inventário só condicionam modificadores e auras (REQ-369).
-    const { health, maxHealth, equipment, slots } = context
-    return sources.flatMap(({ effects }) =>
-      effects.flatMap((effect) =>
-        passiveApplies(effect, { health, maxHealth, equipment, slots })
-          ? effect.activation
-          : []
-      )
-    )
-  }
-
-  /**
    * Auras que valem para o jogador no combate (REQ-348): as dele e as dos
    * participantes de pé. `state` ausente = o combate ainda não começou.
    */
@@ -3484,7 +3456,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     state: TCombatState | null | undefined
   ): TCombatAura[] {
     const from = (owner: TPlayerState) => {
-      const { sources, context } = this.passiveSources(owner, cards)
+      const { sources, context } = passiveSourcesOf(owner, cards)
       return combatAurasOf(sources, context)
     }
     const allies = state?.group
@@ -3501,7 +3473,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     cards: ReadonlyMap<string, TCard>
   ) {
     const auras = owners.flatMap((owner) => {
-      const { sources, context } = this.passiveSources(owner, cards)
+      const { sources, context } = passiveSourcesOf(owner, cards)
       return combatAurasOf(sources, context, 'enemyAuraFlat')
     })
     return [...strongestAuras(auras, -1)].map(([modifier, { amount }]) => ({
@@ -4099,6 +4071,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       source.ability,
       player,
       cards,
+      card.tags,
       living.length
     )
     const usage = combatAbilityUsage(state, state.memberId, slot, modified.id)
@@ -4263,7 +4236,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
             cards,
             ability.power ?? undefined,
             (ability.channel?.releaseForm ?? ability.form) === 'projectile',
-            combat
+            combat,
+            usedAbilityOf(ability, card.tags)
           ),
           { ...ability, effects },
           targets,
@@ -4557,7 +4531,12 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     if (!source || source.ability.form === 'passive')
       return left('combatAbilityUnavailable')
     const { card } = source
-    const modified = abilityWithModifiers(source.ability, player, cards)
+    const modified = abilityWithModifiers(
+      source.ability,
+      player,
+      cards,
+      card.tags
+    )
     const units = operation.amplify?.units ?? 0
     const ability = amplifiedAbility(modified, units)
     const key = adventureAbilityKey(slot, card.id, ability.id)
@@ -6596,7 +6575,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         player: TPlayerState,
         power?: number,
         projectile = false,
-        index?: number
+        index?: number,
+        used?: TUsedAbility
       ) => {
         const { modifiers, modifiersAgainst, statuses, health } =
           this.combatPlayer(
@@ -6604,7 +6584,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
             cards,
             power,
             projectile,
-            index === undefined ? state : this.focusCombat(state, index)
+            index === undefined ? state : this.focusCombat(state, index),
+            used
           )
         return { modifiers, modifiersAgainst, statuses, health }
       },
@@ -7238,7 +7219,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         )
     // Os passivos entram antes: um valor fixo ativo os troca (REQ-358).
     const threshold = [
-      ...this.passiveActivations(player, cards).filter(
+      ...passiveActivationsOf(player, cards).filter(
         ({ kind }) => kind === 'fleeTargetModifier'
       ),
       ...player.statuses.flatMap(({ activation }) => activation),

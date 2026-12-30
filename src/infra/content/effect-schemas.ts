@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { ENEMY_INFO } from '@/domain/catalog/enterprise/value-objects/effect'
 
 import {
+  ABILITY_FORMS,
   ATTRIBUTES,
   ELEMENTS,
   ENEMY_BEHAVIORS,
@@ -313,6 +314,13 @@ export const triggerSchema = z.discriminatedUnion('kind', [
     op: comparison,
   }),
   z.strictObject({
+    kind: z.literal('whileUsingAbility'),
+    forms: z.array(z.enum(ABILITY_FORMS)),
+    elements: z.array(element),
+    sourceTags: z.array(z.string()),
+    maxHealthPercent: z.number().nullable(),
+  }),
+  z.strictObject({
     kind: z.literal('whileEquipped'),
     slots: z.array(equipmentSlot),
     tags: z.array(z.string()),
@@ -516,6 +524,14 @@ export const activationSchema = z.discriminatedUnion('kind', [
     kind: z.literal('elementVigorCostModifier'),
     element,
     percent: z.number(),
+  }),
+  z.strictObject({
+    kind: z.literal('abilityVigorCostModifier'),
+    percent: z.number(),
+  }),
+  z.strictObject({
+    kind: z.literal('channelChargeModifier'),
+    amount: z.number(),
   }),
   z.strictObject({ kind: z.literal('defeatEnemy') }),
   z.strictObject({ kind: z.literal('extraAttack'), count: z.number() }),
