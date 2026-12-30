@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.208 · **Data:** 2026-12-30
+> **Versão do contrato:** 1.209 · **Data:** 2026-12-30
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -429,6 +429,9 @@ Base dos nomes no código dos dois lados e dos termos com destaque e tooltip (RE
 | Custo em Vigor / cargas da habilidade | `abilityVigorCostModifier` / `channelChargeModifier` | FEAT-60, lote 4 |
 | Efeitos negativos mais fortes em inimigos | `enemyDebuffBoost` | FEAT-60, lote 4 |
 | Janela de escolha de um efeito | `effectChoice` / `resolveEffectChoice` | FEAT-60, lote 4 |
+| Até o fim do próximo combate ou da vez | `untilCombatOrTurnEnd` | FEAT-60, lote 5 |
+| Vigor para o dono e os aliados na zona | `restoreVigorInZone` | FEAT-60, lote 5 |
+| Ignora efeitos negativos de entrar em uma zona | `ignoreZoneEntryHarm` | FEAT-60, lote 5 |
 | Trava da classe e da especialização | `lockMinimums` | aditivo FEAT-39 |
 
 ## 3. Features
@@ -6824,6 +6827,63 @@ Pico 30, trava cumprida e nenhum outro modificador.
 10. Trava não cumprida em qualquer das sete → valores sem o efeito.
 11. Salvar no Editor um item com qualquer formato novo → `400 CONTENT_INVALID`.
 
+### Aditivo FEAT-60 — Lote 5: Rastreador, Metamorfo, Xamã, Guardião, Trovador e Explorador — `proposto (BE)`
+
+README 8.8 e B.39 (AM16 e AM17); SPEC-BACKEND REQ-380 a REQ-386. **Altera** `Activation` e `Duration` (FEAT-11) e o conteúdo da FEAT-39. Três gatilhos que já existiam no formato passam a executar. Sem rota, campo de resposta nem código de erro novo. **Sem validação do frontend.** **Ordem de entrega:** o frontend precisa aceitar os três formatos novos antes de eles entrarem no conteúdo.
+
+#### Formato
+
+```ts
+// Activation ganha:
+  | { kind: 'restoreVigorInZone'; amount: number } // ≥ 1; para o dono e os jogadores na mesma zona
+  | { kind: 'ignoreZoneEntryHarm' }
+
+// Duration ganha:
+  /** Acaba no fim do próximo combate do dono ou da vez dele, o que vier antes. */
+  | { kind: 'untilCombatOrTurnEnd' }
+```
+
+- **`onEnterZoneFilter` com `whileInThisZone` e `cost: []`**, em especialização, equipamento em uso e montaria: vale enquanto o dono está numa zona que passa no filtro, reavaliado a cada consulta. Não depende de ter entrado com a fonte ativa. Ativações: `modifierFlat`, `modifierPercent` e `combatAuraFlat`. Aparece em `effectiveModifiers` e `modifierBreakdown`, e não em `statuses`. Os 16 equipamentos da `123-123-123` com esse formato passam a valer como está escrito neles.
+- **`onEnterZoneFilter` com outra duração** e `cost: []`, nas mesmas fontes: resolve quando o dono termina um `move` numa zona que passa no filtro.
+- **`onZoneActionUsed`** com `times: 1` e `cost: []`, nas mesmas fontes: resolve depois de um `move` ou `recover` aceito. Outras ações, `times` maior e `consecutive` continuam aceitos no conteúdo e sem ação.
+- **`onEnterThisZone`** com `cost: []` em efeito de zona: resolve quando um jogador termina um `move` nela. `polarity: 'negative'` vira `mark: 'debuff'`.
+- **Status repetido:** o mesmo efeito da mesma fonte renova o status, sem somar.
+- **`restoreVigorInZone`** só com `onZoneActionUsed` ou `onEnterZoneFilter`. Nunca passa do Pico de cada um.
+- **`ignoreZoneEntryHarm`** só passivo (`trigger: null`, `whileSourceActive`), nas mesmas três fontes. Ignora os efeitos `onEnterThisZone` com `polarity: 'negative'`.
+- **Sem aviso próprio:** a resposta da ação já traz Vigor, vida, ouro e `statuses` depois dos efeitos.
+- **Onde não é aceito** → `400 CONTENT_INVALID`, como nos outros lotes.
+
+#### Conteúdo
+
+Textos em CONTEUDO-CLASSES v1.7. A gravação fica para o fim dos lotes.
+
+| Especialização | `description` |
+|---|---|
+| `tracker` | Depois de se mover, ganhe +10 de Precisão e +4 de Celeridade no primeiro combate da mesma vez. |
+| `shapeshifter` | Ganhe um bônus conforme a zona: Florestal, Campestre ou Rural, +10 de Esquiva; Montanhosa, Subterrânea ou Fortificada, +3 de Defesa; Vulcânica, Desértica ou Industrial, +3 de Ataque; Costeira, Lacustre, Fluvial ou Pantanosa, +5 de Celeridade; Urbana, Habitada ou Religiosa, +20 de Precisão. |
+| `shaman` | Ao entrar em zona Religiosa, Florestal ou Pantanosa, recupere 5 de Vigor. Suas habilidades Espirituais custam 20% menos Vigor. |
+| `guardian` | Em combate fora de zona Urbana, Fortificada ou Industrial, você e seus aliados ganham +3 de Defesa. |
+| `troubadour` | Ao Recuperar, você e os aliados na mesma zona restauram mais 4 de Vigor. |
+| `explorer` | Ignore os efeitos negativos de entrar em uma zona. |
+
+#### Telas a conferir no frontend
+
+Ficha e composição dos modificadores ao mudar de zona, status do Rastreador com a duração nova, Vigor dos aliados depois de Recuperar e formulário de efeitos do Editor (duas ativações e uma duração novas).
+
+#### Cenários de validação
+
+Pico 30, trava cumprida e nenhum outro modificador.
+
+1. `GET /catalog/classes` → as seis com `description` igual à tabela e `effects` não vazio.
+2. Rastreador move → status com +10 de Precisão e +4 de Celeridade. Mover de novo → um status só. Fim do combate ou da vez → o status some.
+3. Metamorfo em zona Urbana → +20 de Precisão antes do Pico; ao mover para uma Florestal, a Precisão volta e a Esquiva ganha +10. Vale dentro e fora de combate, com parcela em `modifierBreakdown`.
+4. Xamã com 10 de Vigor entra em zona Florestal → 15. Zona Urbana → sem mudança. Habilidade Espiritual de 20 de Vigor → 16.
+5. Guardião em combate numa zona Florestal → +3 de Defesa para ele e os aliados. Zona Urbana, ou fora de combate → sem mudança.
+6. Trovador usa Recuperar → 4 de Vigor a mais para ele e para cada aliado na mesma zona, até o Pico. Aliado em outra zona → sem mudança.
+7. Zona com efeito negativo de entrada: um jogador comum sofre o efeito; o Explorador, não. Efeito positivo vale para os dois.
+8. Trava não cumprida em qualquer das seis → valores sem o efeito.
+9. Salvar no Editor um item com um dos três formatos novos → `400 CONTENT_INVALID`.
+
 ## 4. Códigos de erro
 
 | Código | Quando acontece | FEAT |
@@ -7230,3 +7290,4 @@ interface ActivatableEffect {
 | 1.206 | 2026-12-30 | BE | Aditivo FEAT-60, lote 3, `implementado (BE)`, sem mudança de formato nem de cenários e **sem validação do frontend**. O motor, o Editor e a importação já aceitam os formatos. Os efeitos e textos das sete ainda não estão no conteúdo: até a gravação, no fim dos lotes, `GET /catalog/classes` segue com `effects: []` e `description: null` nelas. |
 | 1.207 | 2026-12-30 | BE | Aditivo FEAT-60, lote 4, `proposto (BE)` (README B.39, AM13 a AM15): Arqueiro, Punho Elemental, Dracônico, Trevoso, Invocador, Ocultista e Elemental. Formatos novos `whileUsingAbility`, `abilityVigorCostModifier`, `channelChargeModifier`, `enemyDebuffBoost` e `chooseNextAbilityElement`; janela única `effectChoice` com a ação `resolveEffectChoice`; `abilityStates[].chargesRequired`. CONTEUDO-CLASSES v1.6. Motivos novos `staleEffectChoice` e `effectChoiceInvalid`. |
 | 1.208 | 2026-12-30 | BE | Aditivo FEAT-60, lote 4, `implementado (BE)`, sem mudança de formato nem de cenários e **sem validação do frontend**. Os efeitos e textos ainda não estão no conteúdo: até a gravação, no fim dos lotes, `GET /catalog/classes` segue com `effects: []` e `description: null` nessas especializações. |
+| 1.209 | 2026-12-30 | BE | Aditivo FEAT-60, lote 5, `proposto (BE)` (README B.39, AM16 a AM17): Rastreador, Metamorfo, Xamã, Guardião, Trovador e Explorador. Formatos novos `untilCombatOrTurnEnd`, `restoreVigorInZone` e `ignoreZoneEntryHarm`. `onEnterZoneFilter`, `onZoneActionUsed` e `onEnterThisZone` passam a executar. **Sem validação do frontend.** |

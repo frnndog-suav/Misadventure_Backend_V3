@@ -369,3 +369,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 339 | FEAT-60 | [Lote 3 no motor e no Editor](339-FEAT-60-lote-3-motor.md) | aguardando revisão |
 | 340 | AMBIENTE-TESTE | [Ambiente de teste compartilhado](340-AMBIENTE-TESTE.md) | aguardando revisão |
 | 341 | FEAT-60 | [Lote 4: planejamento e entrega](341-FEAT-60-lote-4.md) | aguardando revisão |
+| 342 | FEAT-60 | [Lote 5: planejamento e entrega](342-FEAT-60-lote-5.md) | aguardando revisão |

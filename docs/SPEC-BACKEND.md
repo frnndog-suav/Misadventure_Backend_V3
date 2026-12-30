@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.174 · **Data:** 2026-12-30
+> **Versão da spec:** 1.175 · **Data:** 2026-12-30
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -835,9 +835,9 @@ README 6.5, 12.2 e 13.3, CONTRATO 1.191 (aditivo da FEAT-57), FEAT-11 e FEAT-57.
 
 ### FEAT-60 — Efeitos das especializações (README 8.2, 8.8, 13, B.39)
 
-Planejamento de 2026-12-30, aprovado pelo autor. Contrato: lotes 0 e 1 `validado` (v1.198); lote 2 `validado` (v1.203); lote 3 `implementado (BE)` (v1.206) e lote 4 `implementado (BE)` (v1.208), os dois sem validação do frontend. Decisões: D-249 a D-259, D-261 a D-263. Altera REQ-275 e REQ-330: cada especialização ganha `effects` e `description` quando o efeito dela funciona.
+Planejamento de 2026-12-30, aprovado pelo autor. Contrato: lotes 0 e 1 `validado` (v1.198); lote 2 `validado` (v1.203); lote 3 `implementado (BE)` (v1.206), lote 4 `implementado (BE)` (v1.208) e lote 5 `proposto (BE)` (v1.209), todos sem validação do frontend. Decisões: D-249 a D-259, D-261 a D-263, D-264 a D-265. Altera REQ-275 e REQ-330: cada especialização ganha `effects` e `description` quando o efeito dela funciona.
 
-**Lotes.** Só os lotes 0 a 4 têm requisitos. Os outros são detalhados antes de começar, com textos, números e variantes aprovados pelo autor.
+**Lotes.** Só os lotes 0 a 5 têm requisitos. Os outros são detalhados antes de começar, com textos, números e variantes aprovados pelo autor.
 
 | Lote | Conteúdo |
 |---|---|
@@ -899,6 +899,16 @@ Exemplos abaixo: Guerreiro com Pico 30, vida máxima 26 e nenhum outro modificad
 - **REQ-377 — Janela de escolha única.** Dado um efeito que pede escolha, então o agregado guarda uma janela com origem, texto, opções, mínimo, máximo, ordem e se dá para recusar. Enquanto ela existe, qualquer outra ação é recusada com `choicePending`. Escolha antiga → `staleEffectChoice`; escolha fora das regras → `effectChoiceInvalid`, sem mudar nada. Resiste a fechar e reabrir a sessão.
 - **REQ-378 — Elemental.** Dado o Elemental na preparação do turno, quando ativa o efeito, então abre a janela com os 17 elementos. Escolher cria o status `changeNextAbilityElement` até a próxima habilidade ou o fim do combate e gasta o uso do combate; recusar não gasta. Com o uso gasto, ou fora da preparação, o efeito aparece como indisponível, com o motivo. Gera `combatEffectActivated` com `cardId: null` só ao escolher.
 - **REQ-379 — Variantes e ajudantes do lote 4.** `whileUsingAbility`, `abilityVigorCostModifier`, `channelChargeModifier` e `enemyDebuffBoost` valem em especialização, equipamento e montaria; `chooseNextAbilityElement` e o `gainBaseHealth` passivo, só em especialização. Outra fonte ou combinação → `400 CONTENT_INVALID`. O ajudante Elemental escolhe um elemento com vantagem contra um inimigo de pé, só quando tem habilidade de dano pronta para usar, e nunca deixa a janela aberta; sem vantagem possível, não usa.
+
+**Lote 5.** Pico 30, trava cumprida e nenhum outro modificador.
+
+- **REQ-380 — Condição de zona.** Dado um passivo com `onEnterZoneFilter`, `whileInThisZone` e sem custo, em especialização, equipamento em uso ou montaria, então ele vale enquanto a zona do dono passa no filtro: algum `zoneTypes` (vazio = qualquer), nenhum `excludeZoneTypes`, algum `locations` (vazio = qualquer) e nenhum `excludeLocations`. É reavaliado a cada consulta, dentro e fora de combate, sem status, com parcela em `modifierBreakdown`.
+- **REQ-381 — Momentos de zona.** Dado um efeito sem custo com `onZoneActionUsed` de `times: 1` para `move` ou `recover`, ou com `onEnterZoneFilter` e duração diferente de `whileInThisZone`, então ele resolve depois da ação aceita, no estado que ela deixou. Ação recusada não resolve nada. O status do mesmo efeito e da mesma fonte é renovado, não somado.
+- **REQ-382 — Rastreador.** Depois de um Movimentar, ganha um status de +10 de Precisão e +4 de Celeridade. Ele acaba no fim do próximo combate do dono ou da vez dele, o que vier antes.
+- **REQ-383 — Metamorfo e Guardião.** O Metamorfo tem um bônus por grupo de zonas, cobrindo os 16 tipos sem repetição. O Guardião dá a aura de +3 de Defesa em qualquer zona que não seja Urbana, Fortificada ou Industrial, com as regras de aura do REQ-348.
+- **REQ-384 — Xamã e Trovador.** O Xamã recupera 5 de Vigor ao entrar em zona Religiosa, Florestal ou Pantanosa, e as habilidades Espirituais seguem o REQ-372 com −20%. O Trovador, ao Recuperar, dá mais 4 de Vigor a si e a cada jogador de pé na mesma zona, até o Pico de cada um.
+- **REQ-385 — Efeitos ao entrar numa zona (Explorador).** Dada uma zona com efeito `onEnterThisZone` sem custo, quando um jogador termina um Movimentar nela, então o efeito resolve nele: `negative` como debuff, `positive` como buff. Quem tem `ignoreZoneEntryHarm` ignora os negativos. Vida em 0 segue o nocaute fora de combate. Passar pela zona no caminho, renascer e começar a dimensão não contam.
+- **REQ-386 — Variantes e ajudantes do lote 5.** Os três formatos novos valem em especialização, equipamento e montaria; em outra fonte ou combinação → `400 CONTENT_INVALID`. Conteúdo já gravado com os gatilhos antigos continua aceito, e os 16 equipamentos da `123-123-123` com condição de zona passam a valer. O ajudante de IA recebe os seis efeitos sem parar, e a simulação de combate usa os mesmos cálculos.
 
 ## Decisões
 
@@ -1230,6 +1240,10 @@ Exemplos abaixo: Guerreiro com Pico 30, vida máxima 26 e nenhum outro modificad
 - **D-262 — Janela de escolha única (autor, 2026-12-30).** Uma janela guardada no agregado serve a todos os efeitos que pedem escolha, em combate e fora dele. É separada de `triggeredEffectChoice`, que escolhe a ordem de efeitos simultâneos e o pagamento deles. Pró: uma tela só para os lotes 4, 7 e 8. Contra: duas janelas parecidas no contrato. O campo é opcional no `jsonb`, sem migração.
 
 - **D-263 — Efeito ativável de especialização.** Sem gatilho e sem custo, com `limit` e duração própria. Em combate entra na lista de efeitos que já existe. Só em especialização: equipamento e item continuam pedindo custo para ativar (README 13). Pró: nenhuma ação nova para ativar. Contra: a lista passa a ter opções sem custo.
+
+- **D-264 — Condição de zona no formato que já existe.** `onEnterZoneFilter` com `whileInThisZone` já era como a coleção escrevia "em zona Costeira, +5 de Esquiva", sem execução. Vira a condição de zona, avaliada como as outras (D-251 a). Recusado: um gatilho novo só para as especializações, que deixaria os 16 equipamentos sem ação. Contra: o nome fala em "entrar", mas quem ganha a fonte já dentro da zona também recebe.
+
+- **D-265 — Entrar na zona é terminar um Movimentar.** Os efeitos de entrada resolvem na ação `move`, depois da saída da zona de origem. Primeiro os da zona, depois os do jogador. Recusado: resolver também ao renascer, porque somaria um castigo ao nocaute.
 
 - **D-260 — Ambiente de teste compartilhado (autor, 2026-12-30).** Existe um único ambiente de teste descartável, no Docker, com o script no repositório do frontend (lá, decisão D-211 e tarefa T-441). Este repositório pode ligar, atualizar e desligar o mesmo ambiente. Não há cópia do script nem segundo ambiente.
   - **Uso:** só a pedido do autor, e o pedido já é a autorização. Nunca para validar uma tarefa. Só no PC do autor, sem publicar.
@@ -1763,6 +1777,16 @@ Proposta na v1.207, sem esperar a resposta do frontend (D-259).
 - [x] **T-294 — Editor, conteúdo e textos (REQ-346, REQ-379).** Regras por fonte, importação, conteúdo pendente, EFEITOS-CATALOGO e PROMPT-GERACAO-DE-CARTAS.
 - [x] **T-295 — Entrega do lote 4.** Testes do lote uma vez, campanhas de teste, `client.http`, `contract-version.ts` e situação `implementado (BE)`.
 
+**Lote 5 — Zonas e ações**
+
+Proposta na v1.209, sem esperar a resposta do frontend (D-259).
+
+- [ ] **T-296 — Condição de zona (REQ-380, REQ-383, D-264).** TDD: 16 tipos, exclusão, local, equipamento, montaria, combate solo e em grupo, ficha do aliado e simulação da IA.
+- [ ] **T-297 — Momentos de zona (REQ-381, REQ-382, REQ-384).** TDD: mover, mover duas vezes, combate, fim da vez, ação recusada, Pico cheio, aliado em outra zona e reabertura.
+- [ ] **T-298 — Efeitos ao entrar na zona (REQ-385, D-265).** TDD: negativo, positivo, status, nocaute, zona de passagem e Explorador.
+- [ ] **T-299 — Editor, conteúdo e textos (REQ-346, REQ-386).** Regras por fonte, importação, conteúdo pendente, EFEITOS-CATALOGO e PROMPT-GERACAO-DE-CARTAS.
+- [ ] **T-300 — Entrega do lote 5.** Testes do lote uma vez, campanhas de teste, `client.http`, `contract-version.ts` e situação `implementado (BE)`.
+
 ## 8. Histórico
 
 | Versão | Data | Mudança |
@@ -2045,3 +2069,4 @@ Proposta na v1.207, sem esperar a resposta do frontend (D-259).
 | 1.172 | 2026-12-30 | D-260: ambiente de teste compartilhado com o frontend e o que ele espera deste repositório (devlog 340). Sem código. |
 | 1.173 | 2026-12-30 | FEAT-60, lote 4 planejado: REQ-371 a REQ-379, D-261 a D-263, T-290 a T-295 (README B.39, CONTRATO v1.207, devlog 341). Textos e números aprovados pelo autor. Sem código. |
 | 1.174 | 2026-12-30 | FEAT-60, lote 4 entregue (T-290 a T-295, CONTRATO v1.208, devlog 341), sem validação do frontend. Os efeitos esperam em `test/fixtures/feat-60-pending.json` (D-259). |
+| 1.175 | 2026-12-30 | FEAT-60, lote 5 planejado: REQ-380 a REQ-386, D-264 a D-265, T-296 a T-300 (README B.39, CONTRATO v1.209, devlog 342). Textos e números aprovados pelo autor. Sem código. |

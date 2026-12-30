@@ -1,8 +1,8 @@
 # Misadventures — Textos padrão das classes e especializações
 
-> **Versão:** 1.6 · **Data:** 2026-12-30 · **Arquivo compartilhado** (frontend e backend), como o CONTRATO.
+> **Versão:** 1.7 · **Data:** 2026-12-30 · **Arquivo compartilhado** (frontend e backend), como o CONTRATO.
 >
-> Conteúdo de fábrica da coleção `base` (CONTRATO, Aditivo FEAT-39 "Conteúdo padrão das classes", v1.125). Atributos adicionais e reforçados vêm do README 8.6. Os textos partem dos conceitos do README 8.7 e 8.8. São **apresentação**: não criam regra. São curtos e diretos, sem exemplos. A `description` da classe não tem números, porque os modificadores são configuráveis. A da especialização com efeito em funcionamento traz os números dele, que ficam no próprio efeito (README B.39). Textos aprovados pelo autor em 2026-12-29 (D-191) e, os do Guerreiro e os dos lotes 2 a 4 da FEAT-60, com números, em 2026-12-30. O autor continua podendo editá-los no Editor.
+> Conteúdo de fábrica da coleção `base` (CONTRATO, Aditivo FEAT-39 "Conteúdo padrão das classes", v1.125). Atributos adicionais e reforçados vêm do README 8.6. Os textos partem dos conceitos do README 8.7 e 8.8. São **apresentação**: não criam regra. São curtos e diretos, sem exemplos. A `description` da classe não tem números, porque os modificadores são configuráveis. A da especialização com efeito em funcionamento traz os números dele, que ficam no próprio efeito (README B.39). Textos aprovados pelo autor em 2026-12-29 (D-191) e, os do Guerreiro e os dos lotes 2 a 5 da FEAT-60, com números, em 2026-12-30. O autor continua podendo editá-los no Editor.
 >
 > **Especializações:** o texto só entra no jogo quando o efeito dela funcionar. Até lá, a `description` publicada é `null` (CONTRATO, Aditivo FEAT-39 "Travas e textos diretos das classes", v1.183). Os textos sem números das demais são provisórios: cada lote da FEAT-60 traz os definitivos.
 >
@@ -85,8 +85,8 @@
 
 - **hunter:** Contra Feras, ganhe +3 de Ataque. Contra inimigos com metade da vida ou menos, ganhe +2 de Ataque.
 - **archer:** Suas habilidades de Projétil ganham +4 de Ataque e custam 15% menos Vigor.
-- **explorer:** Ignora efeitos negativos ao entrar numa zona.
-- **tracker:** Ganha Precisão e Celeridade no primeiro combate depois de se mover.
+- **explorer:** Ignore os efeitos negativos de entrar em uma zona.
+- **tracker:** Depois de se mover, ganhe +10 de Precisão e +4 de Celeridade no primeiro combate da mesma vez.
 
 ## Druida (`druid`)
 
@@ -99,9 +99,9 @@
 | `shaman` | Xamã | sanity | wisdom |
 | `naturalist` | Naturalista | intelligence | wisdom |
 
-- **shapeshifter:** Ganha um bônus diferente conforme o tipo de zona.
-- **guardian:** Dá Defesa extra a você e aos aliados fora de zonas Urbanas, Fortificadas e Industriais.
-- **shaman:** Restaura Vigor ao entrar em certas zonas, como as Religiosas, e fortalece habilidades Espirituais.
+- **shapeshifter:** Ganhe um bônus conforme a zona: Florestal, Campestre ou Rural, +10 de Esquiva; Montanhosa, Subterrânea ou Fortificada, +3 de Defesa; Vulcânica, Desértica ou Industrial, +3 de Ataque; Costeira, Lacustre, Fluvial ou Pantanosa, +5 de Celeridade; Urbana, Habitada ou Religiosa, +20 de Precisão.
+- **guardian:** Em combate fora de zona Urbana, Fortificada ou Industrial, você e seus aliados ganham +3 de Defesa.
+- **shaman:** Ao entrar em zona Religiosa, Florestal ou Pantanosa, recupere 5 de Vigor. Suas habilidades Espirituais custam 20% menos Vigor.
 - **naturalist:** Vasculha melhor e fortalece consumíveis de ervas.
 
 ## Monge (`monk`)
@@ -132,7 +132,7 @@
 | `artist` | Artista | luck | charisma |
 
 - **minstrel:** Em combate, você e seus aliados ganham +1 de Ataque e +3 de Celeridade.
-- **troubadour:** Quando usa Recuperar, os aliados na mesma zona também restauram Vigor.
+- **troubadour:** Ao Recuperar, você e os aliados na mesma zona restauram mais 4 de Vigor.
 - **diplomat:** Paga menos no mercado, negocia melhor e usa Carisma em alguns requisitos de evento.
 - **artist:** Rola um D20 para receber um bônus forte e aleatório.
 
