@@ -23,6 +23,7 @@ export class ResumeLegacyKnockout {
       if (card) cards.set(id, card)
     }
 
+    party.loadSpecializations(await this.catalog.listClasses())
     return party.resumeLegacyKnockout(at, cards, this.ids)
   }
 }

@@ -39,6 +39,7 @@ import { fixedClock } from '../../../../../test/fakes/fixed-clock'
 import { InMemoryCardCatalog } from '../../../../../test/fakes/in-memory-card-catalog'
 import { sequentialIds } from '../../../../../test/fakes/sequential-ids'
 import { InMemoryPartiesRepository } from '../../../../../test/repositories/in-memory-parties-repository'
+import { ResumeLegacyKnockout } from '@/domain/campaign/application/use-cases/resume-legacy-knockout'
 import { TakePartyActionUseCase } from '@/domain/campaign/application/use-cases/take-party-action'
 import { PartyPresenter } from '@/infra/http/presenters/party-presenter'
 import { DrizzlePartyMapper } from './drizzle-party-mapper'
@@ -84,6 +85,8 @@ type TSetup = {
   weapon?: Partial<TEquipmentCard>
   enemy?: Partial<TEnemy>
   enemies?: number
+  /** No combate em grupo, a vez da campanha é do aliado, que já agiu no ciclo. */
+  allyTurn?: boolean
 }
 
 function setup({
@@ -93,6 +96,7 @@ function setup({
   weapon,
   enemy = {},
   enemies = 1,
+  allyTurn = false,
 }: TSetup) {
   const harbor = makeUrbanZoneCard({ zoneActions: ['startEvent'] })
   const sword = makeEquipmentCard({
@@ -221,13 +225,20 @@ function setup({
         members,
         hostMemberId: memberId,
         turnOrder: members.map(({ id }) => id),
-        turn: { round: 1, memberId, actionPoints: 2 },
+        turn: {
+          round: 1,
+          memberId: allyTurn ? members[1].id : memberId,
+          actionPoints: 2,
+        },
         config: GAME_CONFIG_DEFAULTS,
         rewardDecks: [{ zoneType: 'urban', cards: [] }],
         combatZone: 'urban',
         combat: {
           ...combat,
-          order: [...ids, ...combat.enemies.map(({ id }) => id)],
+          order: [
+            ...(allyTurn ? ids.toReversed() : ids),
+            ...combat.enemies.map(({ id }) => id),
+          ],
           group: {
             priority: ids,
             participants: ids.map((id) => ({
@@ -834,6 +845,42 @@ describe('REQ-351: Gladiador', () => {
     )
   })
 
+  const twice = spec('twice', 'Dupla', [cycleAttack, cycleAttack])
+
+  it('REQ-353: em grupo, o ajudante resolve sozinho os dois efeitos dele', async () => {
+    const game = setup({
+      specializations: [twice],
+      player: { specializations: [] },
+    })
+    await game.start()
+    game.joinAllies({ specializations: [granted('twice')] })
+
+    const updates = await game.endTurn()
+
+    expect(activated(updates)).toHaveLength(2)
+    expect(game.party().triggeredEffectChoice).toBeNull()
+    expect(game.party().combatSnapshot().combat!.cycle).toBe(2)
+  })
+
+  it('REQ-353: na vez de campanha do ajudante, a escolha é do jogador que reagiu', async () => {
+    const game = setup({ specializations: [twice], allyTurn: true })
+    await game.start()
+    game.joinAllies({ specializations: [] })
+    await game.endTurn()
+
+    const choice = game.party().triggeredEffectChoice!
+    expect(choice.memberId).toBe(me)
+    await game.accept({
+      type: 'resolveTriggeredEffect',
+      choiceId: choice.choiceId,
+      effectId: choice.effects[0].effectId,
+      decision: 'resolve',
+    })
+    expect(game.party().triggeredEffectChoice).toBeNull()
+    expect(game.party().combatSnapshot().combat!.cycle).toBe(2)
+    expect(game.player().statuses).toHaveLength(2)
+  })
+
   it('REQ-344: duas resoluções no mesmo fim de ciclo abrem escolha e o ciclo segue', async () => {
     const game = setup({
       specializations: [spec('twice', 'Dupla', [cycleAttack, cycleAttack])],
@@ -856,6 +903,48 @@ describe('REQ-351: Gladiador', () => {
     })
     expect(game.modifiers().attack).toBe(10)
   })
+})
+
+it('REQ-344: o nocaute retomado de um save antigo lê os efeitos da especialização', async () => {
+  const steady = spec('steady', 'Firme', [
+    passive([{ kind: 'keepPeakOnKnockout' }]),
+  ])
+  const memberId = new UniqueEntityID(me)
+  const party = makeParty({
+    members: [
+      PartyMember.create(
+        {
+          characterName: 'Lia',
+          kind: 'human',
+          player: makePlayerState({
+            peak: 30,
+            health: 0,
+            down: true,
+            specializations: [granted('steady')],
+          }),
+        },
+        memberId
+      ),
+    ],
+    hostMemberId: memberId,
+    turn: { round: 1, memberId, actionPoints: 1 },
+    config: GAME_CONFIG_DEFAULTS,
+    lastCombatResult: {
+      combatId: 'combat-1',
+      memberId: me,
+      playerDown: true,
+    } as never,
+  })
+  const catalog = new InMemoryCardCatalog()
+  catalog.classes = [makeClassDefinition({ specializations: [steady] })]
+
+  const resumed = await new ResumeLegacyKnockout(
+    catalog,
+    sequentialIds()
+  ).execute(party, new Date('2026-12-30T12:00:00Z'))
+
+  expect(resumed).toBe(true)
+  expect(party.members[0].player.peak).toBe(30)
 })
 
 it('REQ-346: o conteúdo de fábrica traz os mesmos efeitos testados aqui', async () => {

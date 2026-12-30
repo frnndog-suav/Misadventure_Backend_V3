@@ -791,3 +791,17 @@ Content-Type: application/json
 
 ### FEAT-57 - lista local em ordem, null para ajudantes
 GET {{baseUrl}}/parties/{{inactiveParty.response.body.$.id}}
+
+### FEAT-60 - efeitos das especializações (campanhas: node test/prepare-feat-60.cjs)
+GET {{baseUrl}}/catalog/classes
+
+### FEAT-60 - campanha criada pelo preparador (preencher party60)
+@party60 = preencher
+GET {{baseUrl}}/parties/{{party60}}
+
+### FEAT-60 - Ferreiro Arcano: encantamento extra (campanha arcane-smith; sem a trava, 409)
+POST {{baseUrl}}/parties/{{party60}}/actions
+Content-Type: application/json
+Idempotency-Key: {{$guid}}
+
+{"type":"visitBlacksmith","operations":[{"operation":"enchant","target":{"location":"equipment","slot":"weapon"},"enchantmentId":"crown-flame","extra":true}]}

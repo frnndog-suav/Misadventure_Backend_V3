@@ -4860,7 +4860,10 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       continuation,
       choice: {
         choiceId: `${this.id.toString()}:triggered-effect:${sequence}`,
-        memberId: this.turn.memberId.toString(),
+        // Em grupo, decide quem reagiu, mesmo fora da vez de campanha (REQ-353).
+        memberId: battle?.group
+          ? battle.memberId
+          : this.turn.memberId.toString(),
         decisionDeadlineAt: null,
         effects: options,
       },
