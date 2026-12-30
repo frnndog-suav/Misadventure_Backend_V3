@@ -753,3 +753,28 @@ Content-Type: application/json
 Idempotency-Key: {{$guid}}
 
 {"type":"prepare","operation":"useClassTechnique","playerClass":"warrior","discardCopyIds":["{{copyA53}}","{{copyB53}}"]}
+
+### FEAT-39 - requisitos de classe e especializacao (lockMinimums)
+GET {{baseUrl}}/catalog/classes
+
+### Classe inativa, sem erro de build (deckLockMet false, issues vazio)
+POST {{baseUrl}}/catalog/classes/warrior/build-check
+Content-Type: application/json
+
+{"build":[{"cardId":"base.dexterity-basic","copies":60}]}
+
+### Abaixo do minimo padrao (deckTooSmall)
+POST {{baseUrl}}/catalog/classes/warrior/build-check
+Content-Type: application/json
+
+{"build":[{"cardId":"base.dexterity-basic","copies":59}]}
+
+### Grupo com classe inativa (201)
+# @name inactiveParty
+POST {{baseUrl}}/parties
+Content-Type: application/json
+
+{"name":"Teste de trava","characterName":"Lia","playerClass":"warrior","build":[{"cardId":"base.dexterity-basic","copies":60}]}
+
+### FEAT-57 - lista local em ordem, null para ajudantes
+GET {{baseUrl}}/parties/{{inactiveParty.response.body.$.id}}

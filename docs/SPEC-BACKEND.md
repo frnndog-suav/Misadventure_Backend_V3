@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.153 · **Data:** 2026-12-29
+> **Versão da spec:** 1.154 · **Data:** 2026-12-29
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -1585,7 +1585,7 @@ Contrato necessário: já `acordado` (CONTRATO v1.169, com os esclarecimentos de
 Contrato necessário: já `acordado` (CONTRATO v1.185). Não depende do alinhamento do frontend.
 
 - [x] **T-263 — `attributeDiscardPile` (REQ-335, D-245).** TDD: cinco cenários do contrato, ajudante com `null` e ordem de cartas pagas juntas. **Verificação:** unitários do presenter e e2e do deck.
-- [ ] **T-264 — Entrega dos aditivos da FEAT-39 e da FEAT-57.** Depois das T-261 a T-263. `client.http`, `contract-version.ts`, `curl` dos cenários com o servidor do autor; `/contrato` marca `implementado (BE)`. `validado` com o retorno do frontend.
+- [x] **T-264 — Entrega dos aditivos da FEAT-39 e da FEAT-57.** Depois das T-261 a T-263. `client.http`, `contract-version.ts`, `curl` dos cenários com o servidor do autor; `/contrato` marca `implementado (BE)`. `validado` com o retorno do frontend.
 
 ### FEAT-56, FEAT-58 e FEAT-59 — Técnica no combate, avisos e Presença Opressora
 
@@ -1858,3 +1858,4 @@ Contrato necessário: já `acordado` (CONTRATO v1.185). Sem migração do Drizzl
 | 1.151 | 2026-12-29 | T-261 concluída. Grupo com classe inativa (devlog 319). |
 | 1.152 | 2026-12-29 | T-262 concluída. Travas e textos das classes (devlog 320). |
 | 1.153 | 2026-12-29 | T-263 concluída. Consulta ao descarte (devlog 321). |
+| 1.154 | 2026-12-29 | T-264 (devlog 322). Aditivos da FEAT-39 e FEAT-57 implementados no backend. Validação pelo frontend pendente. FEAT-56, 58 e 59 continuam aguardando alinhamento. |

@@ -383,6 +383,23 @@ describe('Deck de atributos — recover e adjustDeck (e2e)', () => {
     })
   })
 
+  it('REQ-335: preserva a ordem ao retirar a carta do meio', async () => {
+    const party = await startedParty()
+    const dex = 'fixture.dexterity-basic'
+    await mount(party.id, (player) => {
+      player.discard = [S, E, dex]
+    })
+    const ids = async () =>
+      (await get(party.id)).members[0].player.attributeDiscardPile?.map(
+        ({ cardId }) => cardId
+      )
+    expect(await ids()).toEqual([S, E, dex])
+    await mount(party.id, (player) => {
+      player.discard.splice(1, 1)
+    })
+    expect(await ids()).toEqual([S, dex])
+  })
+
   it('REQ-63: recupera vida e Vigor (mínimo 1) e shuffleDiscard devolve a pilha ao deck', async () => {
     const party = await startedParty()
     await mount(party.id, (player) => {

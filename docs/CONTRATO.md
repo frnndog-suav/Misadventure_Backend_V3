@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.185 · **Data:** 2026-12-29
+> **Versão do contrato:** 1.186 · **Data:** 2026-12-29
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -5101,7 +5101,7 @@ Regras (do backend):
 - `rogue.specializations` com id `assassin` traz `additionalAttributes: ["intelligence", "luck"]`.
 - Num banco em que o autor gravou `description` no Editor para `mage`, depois de subir a versão nova, a `description` de `mage` continua a do autor.
 
-### Aditivo FEAT-39 — Grupo sem a trava cumprida — `acordado`
+### Aditivo FEAT-39 — Grupo sem a trava cumprida — `implementado (BE)`
 
 SPEC-FRONTEND T-396. O README 8.2 já permite. A recusa atual contradiz a regra.
 
@@ -5116,7 +5116,7 @@ SPEC-FRONTEND T-396. O README 8.2 já permite. A recusa atual contradiz a regra.
 3. Fechar e reabrir a sessão → igual.
 4. Com 59 cartas → continua `deckTooSmall`.
 
-### Aditivo FEAT-39 — Travas e textos diretos das classes — `acordado`
+### Aditivo FEAT-39 — Travas e textos diretos das classes — `implementado (BE)`
 
 README 8.2, 8.7 e 8.8; SPEC-FRONTEND T-413.
 
@@ -6391,7 +6391,7 @@ type CombatAction =
 6. Mudar de ciclo não renova. Na próxima vez do jogador, volta a `true`.
 7. Combate na vez de outro participante: vale o uso que restou desde a última vez do jogador.
 
-### FEAT-57 — Cartas do descarte — `acordado`
+### FEAT-57 — Cartas do descarte — `implementado (BE)`
 
 README 6.5; SPEC-FRONTEND T-394. **Altera** `PlayerState` (FEAT-09).
 
@@ -6880,3 +6880,4 @@ interface ActivatableEffect {
 | 1.183 | 2026-12-29 | FE | FEAT-56 (Técnica no combate), FEAT-57 (cartas do descarte), FEAT-58 (avisos da vez dos outros), FEAT-59 (inimigos que impedem o Reforço) e dois aditivos da FEAT-39 (grupo sem a trava cumprida; travas e textos das classes) `proposto (FE)`. README B.38, CONTEUDO-CLASSES v1.2. |
 | 1.184 | 2026-12-29 | BE | Aditivo FEAT-39 "Grupo sem a trava cumprida" `acordado`. FEAT-56 a FEAT-59 e aditivo "Travas e textos diretos das classes" `proposto (BE)`: recusas em grupo e remoção da chave (56), `copyId` do descarte (57), cenário 1 e o que os ajudantes fazem (58), forma do efeito, `boostTargetIds`, ordem de entrega e os cinco inimigos aprovados (59), onde `lockMinimums` sai e levantamento dos efeitos (39). Tipos sem mudança. |
 | 1.185 | 2026-12-29 | FE | FEAT-56 a FEAT-59 e aditivo "Travas e textos diretos das classes" `acordado`, sem mudança de formato nem de cenários. Dois esclarecimentos, a confirmar pelo BE: quando `available` da Técnica é `true` (56); o efeito fica fora de `statuses` e não é removível (59). O frontend ainda não está alinhado às FEAT-56, 58 e 59: o backend só as coloca em uso depois do aviso do FE. |
+| 1.186 | 2026-12-29 | BE | Aditivos da FEAT-39 e FEAT-57 implementados no backend. Validação pelo frontend pendente. FEAT-56, 58 e 59 continuam aguardando alinhamento. |

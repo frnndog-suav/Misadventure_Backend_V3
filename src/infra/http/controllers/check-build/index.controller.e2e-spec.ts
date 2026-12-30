@@ -154,4 +154,18 @@ describe('POST /catalog/classes/:playerClass/build-check (e2e)', () => {
       fields: [{ field: null, reason: 'invalidBody' }],
     })
   })
+
+  it('REQ-329: o catalogo acompanha o laboratorio sem alterar o Editor', async () => {
+    const api = request(ctx.app.getHttpServer())
+    await api.patch('/lab/config').send({ lockTwoEssentials: 12 }).expect(200)
+    const catalog = await api.get('/catalog/classes').expect(200)
+    expect(catalog.body).toContainEqual(
+      expect.objectContaining({
+        playerClass: 'warrior',
+        lockMinimums: { strength: 12, endurance: 12 },
+      })
+    )
+    const editor = await api.get('/lab/content/classes/warrior').expect(200)
+    expect(editor.body).not.toHaveProperty('lockMinimums')
+  })
 })
