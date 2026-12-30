@@ -1417,6 +1417,141 @@ describe('REQ-352: variantes da FEAT-60', () => {
     }
   )
 
+  // Lote 6: recursos e serviços.
+  const won = {
+    cost: [],
+    trigger: { kind: 'onCombatWon' },
+    activation: [{ kind: 'rollGold', minimum: 15, amount: 10 }],
+    duration: { kind: 'immediate' },
+    mark: null,
+  } as const
+  const resources: TActivation[] = [
+    { kind: 'healingBonus', percent: 30 },
+    {
+      kind: 'consumableBonus',
+      tags: ['Poção'],
+      percent: 50,
+      modifiers: true,
+      allies: true,
+    },
+    { kind: 'damageConsumableBonus', percent: 50, allEnemies: true },
+    {
+      kind: 'refinedEquipmentBonus',
+      modifier: 'defense',
+      amount: 1,
+      slots: ['torso'],
+      max: 5,
+    },
+  ]
+  const services: TActivation[] = [
+    { kind: 'craftMaterialDiscount', amount: 1 },
+    { kind: 'marketPriceModifier', buyPercent: -15, sellPercent: 0 },
+  ]
+  const limited: TActivation[] = [
+    { kind: 'extraScavenge', count: 1 },
+    { kind: 'freeScavenge' },
+  ]
+  const perTurn = { uses: 1, per: 'turn' } as const
+
+  it('REQ-396: bônus e vitória valem nas três fontes', () => {
+    for (const effect of [
+      won,
+      ...resources.map((entry) => ({ ...whole, activation: [entry] })),
+    ]) {
+      expect(sourced('specialization', effect)).toEqual([])
+      expect(problems(gear(effect))).toEqual([])
+      expect(
+        problems(makeMountCard({ effects: [makeEffect(effect)] }))
+      ).toEqual([])
+    }
+  })
+
+  it('REQ-396: serviços e limite por vez, só em especialização', () => {
+    for (const effect of [
+      ...services.map((entry) => ({ ...whole, activation: [entry] })),
+      ...limited.map((entry) => ({
+        ...whole,
+        activation: [entry],
+        limit: perTurn,
+      })),
+    ]) {
+      expect(sourced('specialization', effect)).toEqual([])
+      expect(problems(gear(effect))).toContainEqual([
+        'effects[0].activation[0]',
+        'unknownEffectKind',
+      ])
+    }
+  })
+
+  it('REQ-396: item recusa os formatos do lote 6', () => {
+    for (const entry of [
+      ...resources,
+      ...services,
+      ...limited,
+      ...won.activation,
+    ])
+      expect(
+        problems(
+          potion({ cost: [{ kind: 'consumeSelf' }], activation: [entry] })
+        )
+      ).toContainEqual(['effects[0].activation[0]', 'unknownEffectKind'])
+  })
+
+  it.each([
+    [
+      'rolagem fora da vitória',
+      { ...whole, activation: won.activation },
+      'effects[0].activation[0]',
+    ],
+    [
+      'vitória com outra ativação',
+      { ...won, activation: [flat] },
+      'effects[0].activation[0]',
+    ],
+    [
+      'vitória com duração',
+      { ...won, duration: { kind: 'whileSourceActive' } },
+      'effects[0].duration',
+    ],
+    [
+      'Vasculhar sem limite',
+      { ...whole, activation: [limited[1]] },
+      'effects[0].activation[0]',
+    ],
+    [
+      'Vasculhar com limite de combate',
+      {
+        ...whole,
+        activation: [limited[1]],
+        limit: { uses: 1, per: 'combat' },
+      },
+      'effects[0].limit',
+    ],
+    [
+      'limite por vez em outro efeito',
+      { ...growth, limit: perTurn },
+      'effects[0].limit',
+    ],
+  ] as [string, Partial<TEffect>, string][])(
+    'REQ-396: %s é recusado',
+    (_, effect, path) => {
+      expect(sourced('specialization', effect)).toContainEqual([
+        path,
+        'unknownEffectKind',
+      ])
+    }
+  )
+
+  it('REQ-396: a carta extra é uma por uso', () => {
+    expect(
+      sourced('specialization', {
+        ...whole,
+        activation: [{ kind: 'extraScavenge', count: 2 }],
+        limit: perTurn,
+      })
+    ).toEqual([['effects[0].activation[0].count', 'outOfRange']])
+  })
+
   it('REQ-352: habilidade recusa os formatos novos', () => {
     const ability = (effect: Partial<TEffect>) =>
       makeEquipmentCard({
@@ -1456,6 +1591,10 @@ describe('REQ-352: variantes da FEAT-60', () => {
       ...choose.activation,
       sharedVigor,
       unharmed,
+      ...resources,
+      ...services,
+      ...limited,
+      ...won.activation,
     ])
       expect(
         problems(

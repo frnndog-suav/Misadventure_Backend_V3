@@ -505,6 +505,7 @@ Entregue JSON **só quando pedirem**. Fichas e JSON com o mesmo conteúdo; JSON 
 - Lote 3 da FEAT-60 (CONTRATO v1.205), em equipamento e montaria. `whileTargetHealthPercent` (`percent` de 1 a 100 e `op`) e `whileFirstStrike` seguem as combinações de `whileTargetEnemyType`. `whileSlotEmpty`, com 1 a 8 `slots`, usa `cost: []`, `whileSourceActive` e modificadores, aura ou `extraAttack`. `onLifeCostPaid` segue as combinações de `onBasicAttack`, inclusive `limit`. `enemyAuraFlat` é passiva, com `trigger: null`, `cost: []`, `whileSourceActive` e `amount` de −1 para baixo. Como passivos: `whileHandCount` e `whileInventoryResourceCount` só agem com modificadores ou aura; `extraAttack` aceita `trigger: null`, `whileEquipped`, `whileSlotEmpty` ou `whileHealthPercent`.
 - Lote 4 da FEAT-60 (CONTRATO v1.208), em equipamento e montaria. `whileUsingAbility` vale só na habilidade usada que passa em todos os filtros (`forms`, `elements`, `sourceTags` e `maxHealthPercent`; lista vazia ou `null` = qualquer), com `cost: []`, `whileSourceActive` e `modifierFlat` de `attack`, `accuracy` ou `piercing`, `abilityVigorCostModifier` ou `channelChargeModifier`. `channelChargeModifier` também aceita `trigger: null`. `enemyDebuffBoost` é passiva, com `trigger: null`. `chooseNextAbilityElement` e `gainBaseHealth` com `whileSourceActive` são só de especialização: não use em carta.
 - Lote 5 da FEAT-60 (CONTRATO v1.210), em equipamento e montaria, com `cost: []`. "Enquanto equipado, em zona X": `onEnterZoneFilter` com `whileInThisZone` e só modificadores ou aura. "Ao entrar em zona X": `onEnterZoneFilter` com outra duração. "Depois de mover / recuperar": `onZoneActionUsed` com `action` `move` ou `recover` e `times: 1`. `restoreVigorInZone` e a duração `untilCombatOrTurnEnd` só com esses dois gatilhos. `ignoreZoneEntryHarm` é passiva, com `trigger: null` e `whileSourceActive`. Em carta de zona, `onEnterThisZone` com `cost: []` resolve quando um jogador termina um Movimentar nela; use `polarity: "negative"` para o que prejudica.
+- Lote 6 da FEAT-60 (CONTRATO v1.212), em equipamento e montaria, com `cost: []`. Passivos com `trigger: null` e `whileSourceActive`: `healingBonus`, `consumableBonus` (as `tags` são as etiquetas do consumível), `damageConsumableBonus` e `refinedEquipmentBonus`. "Ao vencer um combate, role um D20 por ouro": `onCombatWon` com `rollGold` e `immediate`. `craftMaterialDiscount`, `extraScavenge`, `freeScavenge`, `marketPriceModifier` e `limit.per: "turn"` são só de especialização: não use em carta.
 - `status: "draft"` por padrão; `"published"` só se pedirem e se as dependências estiverem publicadas.
 - Imagem já cadastrada: `artAssetId`. Sem imagem: `artAssetId: null` e `imageUrl: null`.
 
@@ -971,6 +972,7 @@ type Trigger =
       excludeLocations: Array<string>
     }
   | { kind: 'onZoneActionUsed'; action: ZoneAction; times: number; consecutive: boolean }
+  | { kind: 'onCombatWon' }
   | { kind: 'onZoneActionSkipped'; action: ZoneAction; zones: number }
   | { kind: 'whileZoneActionCountBelow'; action: ZoneAction; max: number }
   | { kind: 'onQuestCompleted' }
@@ -1141,6 +1143,11 @@ type Activation =
   | { kind: 'restoreVigor'; amount: number }
   | { kind: 'restoreVigorInZone'; amount: number } // só com onZoneActionUsed ou onEnterZoneFilter
   | { kind: 'ignoreZoneEntryHarm' }
+  | { kind: 'healingBonus'; percent: number }
+  | { kind: 'consumableBonus'; tags: string[]; percent: number; modifiers: boolean; allies: boolean }
+  | { kind: 'damageConsumableBonus'; percent: number; allEnemies: boolean }
+  | { kind: 'refinedEquipmentBonus'; modifier: Modifier; amount: number; slots: EquipmentSlot[]; max: number }
+  | { kind: 'rollGold'; minimum: number; amount: number } // só com onCombatWon
   | { kind: 'modifierFlat'; changes: Array<{ modifier: Modifier; amount: number }> }
   | { kind: 'modifierPercent'; changes: Array<{ modifier: Modifier; percent: number }> }
   | { kind: 'zeroModifiers'; modifiers: Array<Modifier> }

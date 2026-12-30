@@ -778,5 +778,216 @@
         "mark": "buff"
       }
     ]
+  },
+  "priest": {
+    "description": "Suas curas são 30% mais fortes. Recuperar não conta.",
+    "effects": [
+      {
+        "text": "Suas curas são 30% mais fortes. Recuperar não conta.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "healingBonus",
+            "percent": 30
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ]
+  },
+  "pharmacist": {
+    "description": "Suas Poções, Elixires, Unguentos, Infusões e Antídotos são 50% mais fortes e podem ser usados em um aliado na mesma zona.",
+    "effects": [
+      {
+        "text": "Suas Poções, Elixires, Unguentos, Infusões e Antídotos são 50% mais fortes e podem ser usados em um aliado na mesma zona.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "consumableBonus",
+            "tags": ["Poção", "Elixir", "Unguento", "Infusão", "Antídoto"],
+            "percent": 50,
+            "modifiers": true,
+            "allies": true
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ]
+  },
+  "bomber": {
+    "description": "Seus consumíveis de dano são 50% mais fortes e atingem todos os inimigos.",
+    "effects": [
+      {
+        "text": "Seus consumíveis de dano são 50% mais fortes e atingem todos os inimigos.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "damageConsumableBonus",
+            "percent": 50,
+            "allEnemies": true
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ]
+  },
+  "naturalist": {
+    "description": "Uma vez por vez, Vasculhar dá mais 1 carta. Seus consumíveis de Erva ou Planta curam e restauram 50% mais.",
+    "effects": [
+      {
+        "text": "Uma vez por vez, Vasculhar dá mais 1 carta.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "extraScavenge",
+            "count": 1
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff",
+        "limit": {
+          "uses": 1,
+          "per": "turn"
+        }
+      },
+      {
+        "text": "Seus consumíveis de Erva ou Planta curam e restauram 50% mais.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "consumableBonus",
+            "tags": ["Erva", "Planta"],
+            "percent": 50,
+            "modifiers": false,
+            "allies": false
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ]
+  },
+  "builder": {
+    "description": "Ganhe +1 de Defesa por armadura ou escudo refinado em uso, até +5.",
+    "effects": [
+      {
+        "text": "Ganhe +1 de Defesa por armadura ou escudo refinado em uso, até +5.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "refinedEquipmentBonus",
+            "modifier": "defense",
+            "amount": 1,
+            "slots": ["head", "torso", "legs", "feet", "shield"],
+            "max": 5
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ]
+  },
+  "inventor": {
+    "description": "Criar gasta 1 a menos de cada material, com mínimo de 1.",
+    "effects": [
+      {
+        "text": "Criar gasta 1 a menos de cada material, com mínimo de 1.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "craftMaterialDiscount",
+            "amount": 1
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ]
+  },
+  "gadgeteer": {
+    "description": "Uma vez por vez, use Vasculhar sem gastar ponto de ação.",
+    "effects": [
+      {
+        "text": "Uma vez por vez, use Vasculhar sem gastar ponto de ação.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "freeScavenge"
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff",
+        "limit": {
+          "uses": 1,
+          "per": "turn"
+        }
+      }
+    ]
+  },
+  "thief": {
+    "description": "Pague 15% menos no mercado. Ao vencer um combate, role um D20: com 15 ou mais, ganhe 10 de ouro.",
+    "effects": [
+      {
+        "text": "Pague 15% menos no mercado.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "marketPriceModifier",
+            "buyPercent": -15,
+            "sellPercent": 0
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      },
+      {
+        "text": "Ao vencer um combate, role um D20: com 15 ou mais, ganhe 10 de ouro.",
+        "trigger": {
+          "kind": "onCombatWon"
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "rollGold",
+            "minimum": 15,
+            "amount": 10
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
+        "mark": null
+      }
+    ]
   }
 }

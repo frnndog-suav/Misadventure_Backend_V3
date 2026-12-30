@@ -1,6 +1,6 @@
 # Catálogo de variações de efeitos
 
-> **Versão:** 1.7 · **Data:** 2026-12-30 · **Situação:** **validado pelo autor de forma provisória** (todas as variações `entra`; pode ser revisto em qualquer nova validação)
+> **Versão:** 1.8 · **Data:** 2026-12-30 · **Situação:** **validado pelo autor de forma provisória** (todas as variações `entra`; pode ser revisto em qualquer nova validação)
 >
 > Uma linha por variação de **gatilho**, **custo**, **ativação** e **duração**, generalizada a partir dos exemplos de README 13.1 a 13.4 (e 13.6) em um `kind` (inglês `camelCase`) com parâmetros tipados. É o catálogo de III.3: o autor decide o que entra e o que sai. Só existe no backend; o contrato carrega os tipos que o frontend precisa (D-96).
 
@@ -43,6 +43,7 @@ A FEAT-11 não executa gatilhos (D-95). Todos os `entra` são tipos do modelo; a
 | `kind` | Parâmetros | Exemplo (pt-BR) | Origem | Executa | Autor |
 |---|---|---|---|---|---|
 | `onZoneActionUsed` | `action: ZoneAction`; `times: int ≥1`; `consecutive: bool` | "Ao usar Recuperar três vezes seguidas (`times: 3, consecutive: true`)." | 13.1 | FEAT-60, sem custo e com `times: 1`, em `move` e `recover`; só especialização, equipamento e montaria | entra |
+| `onCombatWon` | — . Dono de pé na vitória; sem custo, com `rollGold` e `immediate` | "Ao vencer um combate." | 8.8, B.39 | FEAT-60, só especialização, equipamento e montaria | entra |
 | `onZoneActionSkipped` | `action: ZoneAction`; `zones: int ≥1` (zonas seguidas percorridas sem usar a ação) | "Ao passar por mais de duas zonas diferentes sem usar Iniciar evento (`zones: 3`)." | 13.1 | a definir | entra |
 | `whileZoneActionCountBelow` | `action: ZoneAction`; `max: int ≥0` | "Enquanto não usar Recuperar mais de 1 vez (`max: 1`)." | 13.1 | a definir | entra |
 | `onQuestCompleted` | — | "Ao finalizar uma missão." | 13.1 | a definir (o motor ainda não executa) | entra |
@@ -202,6 +203,15 @@ Use em efeito de zona sem gatilho ou custo, com duração `whileInThisZone` ou `
 | `restoreVigor` | `amount: int ≥1` | "Restaure 15 de Vigor (nunca acima do Pico)." | 13.3 | FEAT-11 | entra |
 | `restoreVigorInZone` | `amount: int ≥1`, só com `onZoneActionUsed` ou `onEnterZoneFilter` | "Ao Recuperar, você e os aliados na mesma zona restauram mais 4 de Vigor." | 8.8, B.39 | FEAT-60, só especialização, equipamento e montaria | entra |
 | `ignoreZoneEntryHarm` | — , passivo sem condição | "Ignore os efeitos negativos de entrar em uma zona." | 8.8, B.39 | FEAT-60, só especialização, equipamento e montaria | entra |
+| `healingBonus` | `percent: int ≥1`, passivo sem condição | "Suas curas são 30% mais fortes." | 8.8, B.39 | FEAT-60, só especialização, equipamento e montaria | entra |
+| `consumableBonus` | `tags: string[≥1]`; `percent: int ≥1`; `modifiers: bool` (aumenta também os modificadores); `allies: bool` (pode ir para um aliado). Passivo sem condição | "Suas Poções são 50% mais fortes e podem ser usadas em um aliado." | 8.8, B.39 | FEAT-60, só especialização, equipamento e montaria | entra |
+| `damageConsumableBonus` | `percent: int ≥1`; `allEnemies: bool`. Passivo sem condição | "Seus consumíveis de dano são 50% mais fortes e atingem todos os inimigos." | 8.8, B.39 | FEAT-60, só especialização, equipamento e montaria | entra |
+| `refinedEquipmentBonus` | `modifier: Modifier`; `amount: int ≥1`; `slots: EquipmentSlot[≥1]`; `max: int ≥1`. Passivo sem condição | "+1 de Defesa por armadura ou escudo refinado em uso, até +5." | 8.8, B.39 | FEAT-60, só especialização, equipamento e montaria | entra |
+| `craftMaterialDiscount` | `amount: int ≥1`, passivo sem condição | "Criar gasta 1 a menos de cada material, com mínimo de 1." | 8.8, B.39 | FEAT-60, só especialização | entra |
+| `extraScavenge` | `count: 1`, com `limit.per: turn` | "Uma vez por vez, Vasculhar dá mais 1 carta." | 8.8, B.39 | FEAT-60, só especialização | entra |
+| `freeScavenge` | — , com `limit.per: turn` | "Uma vez por vez, use Vasculhar sem gastar ponto de ação." | 8.8, B.39 | FEAT-60, só especialização | entra |
+| `marketPriceModifier` | `buyPercent: int ≥-99`; `sellPercent: int ≥-99`. Passivo sem condição | "Pague 15% menos no mercado." | 8.8, B.39 | FEAT-60, só especialização | entra |
+| `rollGold` | `minimum: int 1–20`; `amount: int ≥1`. Só com `onCombatWon` | "Role um D20: com 15 ou mais, ganhe 10 de ouro." | 8.8, B.39 | FEAT-60, só especialização, equipamento e montaria | entra |
 | `modifierFlat` | `changes: { modifier: Modifier, amount: int }[] [1..7]` (negativo reduz) | "Aumente Ataque e Esquiva em 3." / "Reduza Defesa, Perfuração e Reflexão em 5." | 13.3 | FEAT-11 (só com duração, REQ-104) | entra |
 | `modifierPercent` | `changes: { modifier: Modifier, percent: int }[] [1..7]` (negativo reduz; fator somado com mínimo ×0, 7.4) | "+20% de Defesa." / "−10% de Celeridade." | 13 (passivo), 7.4 | FEAT-11 (só com duração, REQ-104) | entra |
 | `combatAuraFlat` | `changes: { modifier: Modifier, amount: int }[] [1..7]`, passivo com `whileSourceActive` | "Em combate, você e seus aliados ganham +2 de Defesa." Entre auras, vale a maior. | 8.8, B.39 | FEAT-60, só especialização, equipamento e montaria | entra |
@@ -390,3 +400,4 @@ Use em efeito de zona sem gatilho ou custo, com duração `whileInThisZone` ou `
 | 1.5 | 2026-12-30 | FEAT-60, lote 3. Novas: `whileTargetHealthPercent`, `whileFirstStrike`, `whileSlotEmpty`, `onLifeCostPaid` e `enemyAuraFlat`. Passam a executar como passivo: `whileHandCount`, `whileInventoryResourceCount` e `extraAttack`. |
 | 1.6 | 2026-12-30 | FEAT-60, lote 4. Novas: `whileUsingAbility`, `abilityVigorCostModifier`, `channelChargeModifier`, `enemyDebuffBoost` e `chooseNextAbilityElement`. `gainBaseHealth` passa a executar como passivo, só na especialização. |
 | 1.7 | 2026-12-30 | FEAT-60, lote 5. Novas: `restoreVigorInZone`, `ignoreZoneEntryHarm` e `untilCombatOrTurnEnd`. Passam a executar: `onEnterThisZone`, `onEnterZoneFilter` e `onZoneActionUsed` (mover e recuperar, `times: 1`). |
+| 1.8 | 2026-12-30 | FEAT-60, lote 6. Novas: `onCombatWon`, `healingBonus`, `consumableBonus`, `damageConsumableBonus`, `refinedEquipmentBonus`, `craftMaterialDiscount`, `extraScavenge`, `freeScavenge`, `marketPriceModifier` e `rollGold`. `limit.per` ganha `turn`, só com os dois do Vasculhar. |

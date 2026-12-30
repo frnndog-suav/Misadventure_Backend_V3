@@ -522,8 +522,6 @@ describe('REQ-395: Ladrão na vitória', () => {
 describe('REQ-393: Vasculhar', () => {
   const perTurn = (activation: TActivation) =>
     passive([activation], {
-      duration: { kind: 'immediate' },
-      mark: null,
       limit: { uses: 1, per: 'turn' },
     })
   const forager = spec('forager', 'Naturalista', [

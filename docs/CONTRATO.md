@@ -6908,7 +6908,7 @@ README 8.8 e B.39 (AM18 a AM20); SPEC-BACKEND REQ-387 a REQ-396. **Altera** `Act
   | { kind: 'damageConsumableBonus'; percent: number; allEnemies: boolean }
   | { kind: 'refinedEquipmentBonus'; modifier: Modifier; amount: number; slots: EquipmentSlot[]; max: number }
   | { kind: 'craftMaterialDiscount'; amount: number }             // só especialização
-  | { kind: 'extraScavenge'; count: number }                      // só especialização, com limit
+  | { kind: 'extraScavenge'; count: 1 }                           // só especialização, com limit
   | { kind: 'freeScavenge' }                                      // só especialização, com limit
   | { kind: 'marketPriceModifier'; buyPercent: number; sellPercent: number } // só especialização
   | { kind: 'rollGold'; minimum: number; amount: number }         // só com onCombatWon
