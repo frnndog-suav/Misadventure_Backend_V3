@@ -206,6 +206,50 @@ describe('Preparar: ativar', () => {
     })
   })
 
+  it('REQ-341: busca no descarte emite os eventos em ordem, com um só envio ao limbo e sem sorteio', () => {
+    const crumb = makeItemCard({
+      id: 'fixture.crumb',
+      itemCategory: 'consumable',
+      effects: [
+        effect({
+          cost: [{ kind: 'consumeSelf' }],
+          activation: [
+            {
+              kind: 'searchAttribute',
+              attribute: 'endurance',
+              source: 'discardPile',
+              count: 1,
+              shuffle: false,
+            },
+          ],
+        }),
+      ],
+    })
+    const party = setup({
+      inventory: [inventory(crumb.id)],
+      discard: [STRENGTH.id, ENDURANCE.id, STRENGTH.id],
+    })
+    const rngState = party.rngState
+
+    expect(
+      activate(party, crumb.id, 0, undefined, [...CARDS, crumb]).isRight()
+    ).toBe(true)
+
+    expect(playerOf(party).discard).toEqual([STRENGTH.id, STRENGTH.id])
+    expect(party.rngState).toEqual(rngState)
+    const events = party.pullDomainEvents()
+    expect(events.map(({ type }) => type)).toEqual([
+      'EffectActivated',
+      'EffectCostPaid',
+      'EffectActivationApplied',
+      'SentToLimbo',
+    ])
+    expect(events[2]).toMatchObject({
+      activation: 'searchAttribute',
+      cardIds: [ENDURANCE.id],
+    })
+  })
+
   it('REQ-104: descarta a carta selecionada e compra do topo do deck', () => {
     const party = setup({
       equipment: amuletEquipped,

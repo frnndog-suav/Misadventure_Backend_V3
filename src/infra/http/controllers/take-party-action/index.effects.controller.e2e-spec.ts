@@ -820,4 +820,71 @@ describe('FEAT-11 — efeitos e status (e2e)', () => {
       members: [{ player: { statuses: [] } }],
     })
   })
+
+  it('REQ-341/343: recupera a carta central com zero PA e preserva as copias', async () => {
+    const id = await publishConsumable('busca-descarte', [
+      {
+        ...healingEffect,
+        activation: [
+          {
+            kind: 'searchAttribute',
+            attribute: 'dexterity',
+            source: 'discardPile',
+            count: 1,
+            shuffle: false,
+          },
+        ],
+      },
+    ])
+    const party = await give(await startedParty(), id, 2)
+    const db = ctx.app.get<Database>(DRIZZLE)
+    const mine = eq(parties.id, party.id)
+    const [row] = await db.select().from(parties).where(mine)
+    const state = row.state as {
+      turn: { actionPoints: number }
+      members: { player: { discard: string[] } }[]
+    }
+    const dex = 'fixture.dexterity-basic'
+    state.turn.actionPoints = 0
+    state.members[0].player.discard = [STRENGTH, dex, ENDURANCE]
+    await db
+      .update(parties)
+      .set({ state: state as never })
+      .where(mine)
+    const before = player(await get(party))
+    expect(before.activatableEffects).toContainEqual(
+      expect.objectContaining({ cardId: id })
+    )
+    const result = await applied(party, id)
+    const after = player(result)
+    expect(result.turn.actionPoints).toBe(0)
+    expect(after.attributeDeckCount).toBe(before.attributeDeckCount)
+    expect(after.hand).toEqual([...before.hand, dex])
+    expect(after.handCopies.slice(0, -1)).toEqual(before.handCopies)
+    expect(new Set(after.handCopies.map((c) => c.copyId)).size).toBe(
+      after.hand.length
+    )
+    expect(after.attributeDiscardPile?.map((c) => c.cardId)).toEqual([
+      STRENGTH,
+      ENDURANCE,
+    ])
+    expect(after.attributeDiscardPileCount).toBe(2)
+    expect(after.inventory).toContainEqual(
+      expect.objectContaining({ cardId: id, quantity: 1 })
+    )
+    expect(after.activatableEffects).not.toContainEqual(
+      expect.objectContaining({ cardId: id })
+    )
+    await expectRefusal(party, activate(id), 'attributeNotInDiscard')
+    await request(server())
+      .post('/parties/' + party.id + '/session/end')
+      .expect(200)
+    const reopened = await request(server())
+      .post('/parties/' + party.id + '/session')
+      .expect(200)
+    expect(player(reopened.body).attributeDiscardPile).toEqual(
+      after.attributeDiscardPile
+    )
+    expect(player(reopened.body).hand).toEqual(after.hand)
+  })
 })

@@ -111,7 +111,37 @@ async function main() {
     })
     return id
   }
+  const prepareDiscard = async () => {
+    const crumb = COLLECTION + '.migalha-de-sorte'
+    await api('/catalog/cards/' + crumb)
+    const pile = await create('Migalha de Sorte')
+    await api('/parties/' + pile + '/session', {})
+    await change(pile, (state) => {
+      const p = state.members[0].player
+      // A mao inicial tambem pode conter todas as copias de um atributo.
+      p.deck.push(...p.hand)
+      const entries = ['strength', 'luck', 'dexterity'].map((attr) => {
+        const id = 'base.' + attr + '-basic'
+        const index = p.deck.indexOf(id)
+        if (index < 0) throw new Error('Carta ausente: ' + id)
+        return p.deck.splice(index, 1)[0]
+      })
+      p.inventory = [{ cardId: crumb, quantity: 2 }]
+      p.discard = entries
+      p.hand = p.deck.splice(0, 7)
+      p.handCopies = p.hand.map((cardId, i) => ({
+        cardId,
+        copyId: 'c' + (i + 1),
+      }))
+    })
+
+    return pile
+  }
   try {
+    if (process.argv.includes('--discard')) {
+      console.log(JSON.stringify({ pile: await prepareDiscard() }))
+      return
+    }
     if (extra) {
       if (
         !pair ||
@@ -140,27 +170,7 @@ async function main() {
         combat.enemies[0].revealedInfo = ['abilities']
         combat.turn.attacksRemaining = 2
       })
-      const pile = await create('descarte sem a carta central')
-      await api('/parties/' + pile + '/session', {})
-      await change(pile, (state) => {
-        const p = state.members[0].player
-        // A mao inicial tambem pode conter todas as copias de um atributo.
-        p.deck.push(...p.hand)
-        // Simula o estado posterior sem introduzir uma nova regra de carta.
-        const entries = ['strength', 'endurance', 'dexterity'].map((attr) => {
-          const id = 'base.' + attr + '-basic'
-          const index = p.deck.indexOf(id)
-          if (index < 0) throw new Error('Carta ausente: ' + id)
-          return p.deck.splice(index, 1)[0]
-        })
-        p.deck.push(...entries.splice(1, 1))
-        p.discard = entries
-        p.hand = p.deck.splice(0, 7)
-        p.handCopies = p.hand.map((cardId, i) => ({
-          cardId,
-          copyId: 'c' + (i + 1),
-        }))
-      })
+      const pile = await prepareDiscard()
       const full = await helperScenario('Recuperar sem cura', (p) => {
         p.vigor = 0
         p.deck.push(...p.hand)

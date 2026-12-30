@@ -1363,6 +1363,7 @@ export class TakePartyActionUseCase {
       cardIds.add(actor.player.zoneId)
       actor.player.inventory.forEach(({ cardId }) => cardIds.add(cardId))
       actor.player.hand.forEach((cardId) => cardIds.add(cardId))
+      actor.player.discard.forEach((cardId) => cardIds.add(cardId))
     }
     const cards: TCard[] = []
     for (const cardId of cardIds) {

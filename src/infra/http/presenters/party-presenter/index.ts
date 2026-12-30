@@ -714,6 +714,7 @@ export async function findPartyCards(
     }
     if (party.turn.memberId.equals(id) || party.combatActor?.id.equals(id)) {
       for (const cardId of player.hand) cardIds.add(cardId)
+      for (const cardId of player.discard) cardIds.add(cardId)
     }
     for (const cardId of tradeCardIds(player)) cardIds.add(cardId)
     if (player.mount) {

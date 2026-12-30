@@ -1,4 +1,5 @@
-﻿import { describe, expect, it } from 'vitest'
+﻿import { applyActivations } from '../effect-activation'
+import { describe, expect, it } from 'vitest'
 
 import type {
   TCost,
@@ -13,7 +14,7 @@ import {
 } from '../../../../../test/factories/make-card'
 import { makePlayerState } from '../../../../../test/factories/make-party'
 
-import { activatableEffects, handPayment } from '.'
+import { activatableEffects, handPayment, prepareEffect } from '.'
 
 const cost = (
   requirements: THandRequirement['requirements'],
@@ -356,5 +357,99 @@ describe('Efeitos ativáveis da mão (REQ-276)', () => {
     expect(
       activatableEffects(withHand([hand.id], { vigor: 4 }), cards)
     ).toEqual([])
+  })
+})
+
+describe('REQ-341 a REQ-343: busca no descarte', () => {
+  const search = {
+    kind: 'searchAttribute',
+    attribute: 'luck',
+    source: 'discardPile',
+    count: 1,
+    shuffle: false,
+  } as const
+  const a = makeAttributeCard({
+    id: 'a',
+    attributeKind: 'synergy',
+    attributes: ['luck', 'strength'],
+  })
+  const b = makeAttributeCard({ id: 'b', attributes: ['luck'] })
+  const item = makeItemCard({
+    id: 'crumb',
+    itemCategory: 'consumable',
+    effects: [{ ...effect([{ kind: 'consumeSelf' }]), activation: [search] }],
+  })
+  const cards = [a, b, item]
+  const owner = makePlayerState({
+    hand: Array<string>(7).fill('b'),
+    discard: ['a', 'b'],
+    inventory: [{ cardId: item.id, quantity: 1 }],
+  })
+  const op = { operation: 'activate', cardId: item.id, effectIndex: 0 } as const
+  it('recupera a primeira sinergia sem embaralhar nem duplicar o consumo', () => {
+    const prepared = prepareEffect(owner, op, cards, [1, 2, 3, 4])
+    if (prepared.isLeft()) throw Error(prepared.value.reason)
+    const { player, effect: resolved } = prepared.value
+    const result = applyActivations(player, resolved.activation, 100)
+    expect(result.player.hand).toEqual([...owner.hand, 'a'])
+    expect(result.player.discard).toEqual(['b'])
+    expect(result.player.deck).toEqual(owner.deck)
+    expect(result.player.inventory).toEqual([])
+    expect(owner.discard).toEqual(['a', 'b'])
+  })
+  it('sem alvo, nao oferece nem consome', () => {
+    const empty = { ...owner, discard: [] }
+    expect(activatableEffects(empty, cards)).toEqual([])
+    expect(prepareEffect(empty, op, cards, [1, 2, 3, 4]).value).toEqual({
+      reason: 'attributeNotInDiscard',
+    })
+    expect(empty.inventory).toHaveLength(1)
+  })
+  it('com limite explicito, devolve a carta ao fim', () => {
+    const limited = {
+      ...owner,
+      statuses: [
+        {
+          statusId: 'limit',
+          sourceCardId: 'x',
+          effectIndex: 0,
+          text: 'Limite',
+          mark: 'debuff' as const,
+          activation: [{ kind: 'handLimit' as const, max: 7 }],
+          duration: { kind: 'infinite' as const },
+          remaining: null,
+        },
+      ],
+    }
+    const result = prepareEffect(limited, op, cards, [1, 2, 3, 4])
+    if (result.isLeft()) throw Error(result.value.reason)
+    const { player } = applyActivations(
+      result.value.player,
+      result.value.effect.activation,
+      100
+    )
+    expect(player.hand).toEqual(owner.hand)
+    expect(player.discard).toEqual(['b', 'a'])
+  })
+  it('REQ-342: nao libera a busca durante um evento', () => {
+    expect(activatableEffects(owner, cards, 'encounter')).toEqual([])
+    expect(
+      prepareEffect(owner, op, cards, [1, 2, 3, 4], 'encounter').value
+    ).toEqual({ reason: 'notActivatableYet' })
+  })
+  it('nao libera outra quantidade nem busca no deck', () => {
+    for (const variant of [
+      { ...search, count: 2 },
+      { ...search, source: 'deck' as const },
+      { ...search, shuffle: true },
+    ]) {
+      const other = {
+        ...item,
+        effects: [{ ...item.effects[0], activation: [variant] }],
+      }
+      expect(
+        prepareEffect(owner, op, [a, b, other], [1, 2, 3, 4]).value
+      ).toEqual({ reason: 'notActivatableYet' })
+    }
   })
 })

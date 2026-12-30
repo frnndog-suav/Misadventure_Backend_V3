@@ -107,9 +107,17 @@ type TExecutableCost = Extract<
   TCost,
   { kind: (typeof EXECUTABLE_COSTS)[number] }
 >
+// Somente a busca imediata no inventario recebe um indice resolvido.
+// Nao ampliar isExecutableActivation: combate e passivas tambem o usam.
+export type TResolvedActivation =
+  | TExecutableActivation
+  | (Extract<TActivation, { kind: 'searchAttribute' }> & {
+      discardIndex: number
+    })
+
 type TExecutableEffect = Omit<TEffect, 'cost' | 'activation' | 'duration'> & {
   cost: readonly TExecutableCost[]
-  activation: readonly TExecutableActivation[]
+  activation: readonly TResolvedActivation[]
   duration: TPlayerStatus['duration'] | { kind: 'immediate' }
 }
 
@@ -129,6 +137,7 @@ export type TActivateRefusal =
         | 'effectNotFound'
         | 'notActivatable'
         | 'notActivatableYet'
+        | 'attributeNotInDiscard'
       cardId?: string
     }
 export type TActivatableEffect = {
@@ -176,6 +185,7 @@ function resolveEffect(
   player: TPlayerState,
   { card, source }: TSource,
   effectIndex: number,
+  catalog: ReadonlyMap<string, TCard>,
   phase?: TEventPhase
 ): Either<TActivateRefusal, TExecutableEffect> {
   if (
@@ -197,6 +207,37 @@ function resolveEffect(
     return left({ reason: 'notActivatable' })
   }
   const { cost, activation, duration } = effect
+  const [search] = activation
+  const [payment] = cost
+  if (
+    phase === undefined &&
+    source === 'inventory' &&
+    card.type === 'item' &&
+    card.itemCategory === 'consumable' &&
+    duration.kind === 'immediate' &&
+    cost.length === 1 &&
+    payment.kind === 'consumeSelf' &&
+    activation.length === 1 &&
+    search.kind === 'searchAttribute' &&
+    search.source === 'discardPile' &&
+    search.count === 1 &&
+    !search.shuffle
+  ) {
+    const discardIndex = player.discard.findIndex((id) => {
+      const candidate = catalog.get(id)
+      return (
+        candidate?.type === 'attribute' &&
+        candidate.attributes.includes(search.attribute)
+      )
+    })
+    if (discardIndex < 0) return left({ reason: 'attributeNotInDiscard' })
+    return right({
+      ...effect,
+      cost: [payment],
+      duration,
+      activation: [{ ...search, discardIndex }],
+    })
+  }
   if (
     !cost.every((entry): entry is TExecutableCost =>
       hasKind(EXECUTABLE_COSTS, entry.kind)
@@ -280,7 +321,7 @@ export function activatableEffects(
     const { source } = found
     const owner = source === 'hand' ? withoutHandCopy(player, cardId) : player
     for (const [effectIndex] of found.card.effects.entries()) {
-      const effect = resolveEffect(player, found, effectIndex, phase)
+      const effect = resolveEffect(player, found, effectIndex, catalog, phase)
       if (
         effect.isLeft() ||
         payEffectCosts(owner, cardId, effect.value.cost, catalog).isLeft()
@@ -334,7 +375,7 @@ export function prepareEffect(
             : null
   const source = card && kind ? sourceOf(card, kind) : null
   if (!source) return left({ reason: 'notOwned', cardId })
-  const effect = resolveEffect(player, source, effectIndex, phase)
+  const effect = resolveEffect(player, source, effectIndex, catalog, phase)
   if (effect.isLeft()) return left(effect.value)
   const payer =
     source.source === 'hand' ? withoutHandCopy(player, cardId) : player

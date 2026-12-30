@@ -70,6 +70,7 @@ export type TActionNotAllowedReason =
   | 'notEnoughPeak'
   | 'paymentInvalid'
   | 'minimumNotMet'
+  | 'attributeNotInDiscard'
   | 'notAmplifiable'
   | 'amplifyUnitsExceeded'
   | 'notEnoughAmplifyCost'

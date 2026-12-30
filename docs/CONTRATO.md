@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.189 · **Data:** 2026-12-29
+> **Versão do contrato:** 1.191 · **Data:** 2026-12-30
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -2030,7 +2030,8 @@ type Cost =
   | { kind: 'reducePeak'; amount: number | null; percent: number | null }
 
 /** README 13.3 e 13.6. Executadas na FEAT-11: gainGold, loseGold, heal, loseLife, gainPeak, restoreVigor,
- *  modifierFlat e modifierPercent (só com duração ≠ immediate), drawCards, removeDebuffs e removeBuffs (só `self`). */
+ *  modifierFlat e modifierPercent (só com duração ≠ immediate), drawCards, removeDebuffs e removeBuffs (só `self`).
+ *  searchAttribute: só no formato do aditivo da FEAT-57. */
 type Activation =
   // matemática
   | { kind: 'gainGold'; amount: number }
@@ -2255,6 +2256,7 @@ interface ActionNotAllowedDetails {
     | 'notEnoughLife'     // FEAT-11: doar mais vida do que tem
     | 'notEnoughPeak'     // FEAT-11
     | 'paymentInvalid'    // FEAT-11: `handCards` ausente quando há escolha, presente sem escolha, carta que não está na mão, quantidade ou atributo diferentes do pedido
+    | 'attributeNotInDiscard' // Busca sem carta compatível no descarte
     | 'minimumNotMet'     // FEAT-11: "mín. N" não alcançado (README 13.2)
   cardId?: string // `notOwned` e, quando houver, `paymentInvalid`
 }
@@ -6418,6 +6420,12 @@ interface PlayerState {
 4. Um efeito que tira uma carta do meio → as outras mantêm a ordem.
 5. Encerrar e reabrir a sessão → mesma lista, na mesma ordem.
 
+### Aditivo FEAT-57 — Busca de atributo no descarte — `implementado (BE)`
+
+Em aventura, Preparar com operação activate (FEAT-11) aceita consumível do inventário sem gatilho, custo único consumeSelf, duração imediata e ativação única searchAttribute com source discardPile, count 1 e shuffle false. A primeira carta compatível na ordem da pilha vai ao fim da mão. Não há escolha de cópia. Preservar a ordem restante e os IDs da mão. Sem correspondência, omitir a oferta e devolver 409 ACTION_NOT_ALLOWED com details.reason igual a attributeNotInDiscard, sem consumir o item.
+
+Com [Força, Sorte, Destreza] e Migalha de Sorte, conferir [Força, Destreza] no carrossel e Sorte na mão. Uma segunda tentativa com outro exemplar e sem Sorte mantém o grupo intacto. Sete cartas não são limite. Se um efeito ativo limitar a mão e ela já estiver cheia, a carta volta ao fim do descarte e o item é gasto.
+
 ### FEAT-58 — Avisos de mercado, ferreiro e recuperação — `validado`
 
 README 11.4 e B.35 (AI2); SPEC-FRONTEND T-405. **Altera** a FEAT-21 (`DomainEvent`). **Ordem de entrega:** o frontend precisa conhecer os três tipos antes de o backend enviá-los, porque um tipo desconhecido faz o cliente recusar a resposta inteira.
@@ -6884,3 +6892,5 @@ interface ActivatableEffect {
 | 1.187 | 2026-12-29 | BE | FEAT-56 e FEAT-58 `implementado (BE)` (T-265 e T-266), sem mudança de formato nem de cenários. Confirmados os dois esclarecimentos da v1.185. FEAT-59 continua `acordado`: a mecânica está pronta (T-267), e falta gravar a habilidade nos inimigos. |
 | 1.188 | 2026-12-29 | BE | FEAT-59 `implementado (BE)` (T-267 e T-268), com a habilidade nos cinco inimigos aprovados. Formato e cenários sem mudança. |
 | 1.189 | 2026-12-29 | FE | Dois aditivos da FEAT-39, FEAT-56 e FEAT-58 validados com a API v1.188. FEAT-57 (cenário 4) e FEAT-59 (cenário 5) seguem em validação. Sem alteração da API. |
+| 1.190 | 2026-12-29 | BE e FE | Aditivo FEAT-57, busca unitária no descarte em aventura e recusa attributeNotInDiscard. |
+| 1.191 | 2026-12-30 | BE | Aditivo FEAT-57 (busca no descarte) `implementado (BE)` (T-270), sem mudança de formato. Esclarecido o caso de mão com limite ativo. |

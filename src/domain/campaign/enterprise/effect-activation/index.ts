@@ -1,9 +1,9 @@
-﻿import type { TExecutableActivation } from '../activatable-effects'
+﻿import type { TResolvedActivation } from '../activatable-effects'
 import { maxHealthOf, type TPlayerState } from '../entities/party-member'
 import { mountLimbo, type TMountLimboEntry } from '../mount'
 
 export type TActivationApplied = {
-  activation: TExecutableActivation['kind']
+  activation: TResolvedActivation['kind']
   amount?: number
   cardIds?: readonly string[]
   statusIds?: readonly string[]
@@ -12,7 +12,7 @@ export type TActivationApplied = {
 /** Aplica ativações em ordem sobre o estado resultante do pagamento. */
 export function applyActivations(
   initial: TPlayerState,
-  activations: readonly TExecutableActivation[],
+  activations: readonly TResolvedActivation[],
   purseCapacity: number
 ): {
   player: TPlayerState
@@ -75,6 +75,22 @@ export function applyActivations(
           { amount: activation.amount }
         )
         break
+      case 'searchAttribute': {
+        const discard = [...player.discard]
+        const [cardId] = discard.splice(activation.discardIndex, 1)
+        const full = player.statuses.some((status) =>
+          status.activation.some(
+            (entry) =>
+              entry.kind === 'handLimit' && player.hand.length >= entry.max
+          )
+        )
+        if (full) discard.push(cardId)
+        record(
+          { discard, hand: full ? player.hand : [...player.hand, cardId] },
+          { cardIds: [cardId] }
+        )
+        break
+      }
       case 'drawCards': {
         const cardIds = player.deck.slice(0, activation.count)
         record(
