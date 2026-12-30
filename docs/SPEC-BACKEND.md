@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.167 · **Data:** 2026-12-30
+> **Versão da spec:** 1.168 · **Data:** 2026-12-30
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -835,9 +835,9 @@ README 6.5, 12.2 e 13.3, CONTRATO 1.191 (aditivo da FEAT-57), FEAT-11 e FEAT-57.
 
 ### FEAT-60 — Efeitos das especializações (README 8.2, 8.8, 13, B.39)
 
-Planejamento de 2026-12-30, aprovado pelo autor. Contrato: lotes 0 e 1 `validado` (v1.198); lote 2 `validado` (v1.203). Decisões: D-249 a D-255. Altera REQ-275 e REQ-330: cada especialização ganha `effects` e `description` quando o efeito dela funciona.
+Planejamento de 2026-12-30, aprovado pelo autor. Contrato: lotes 0 e 1 `validado` (v1.198); lote 2 `validado` (v1.203); lote 3 `proposto (BE)` (v1.204). Decisões: D-249 a D-258. Altera REQ-275 e REQ-330: cada especialização ganha `effects` e `description` quando o efeito dela funciona.
 
-**Lotes.** Só os lotes 0 a 2 têm requisitos. Os outros são detalhados antes de começar, com textos, números e variantes aprovados pelo autor.
+**Lotes.** Só os lotes 0 a 3 têm requisitos. Os outros são detalhados antes de começar, com textos, números e variantes aprovados pelo autor.
 
 | Lote | Conteúdo |
 |---|---|
@@ -875,6 +875,18 @@ Exemplos abaixo: Guerreiro com Pico 30, vida máxima 26 e nenhum outro modificad
 - **REQ-359 — Celestial.** Dada uma habilidade Celestial, quando ela tira vida de ao menos um inimigo, pelo ataque ou pelo dano de efeito aplicado no uso, então cura 3, uma vez por uso, até a vida máxima. Erro, dano 0, habilidade sem dano, uso fora de combate e dano contínuo dos turnos seguintes não curam. O elemento é o que a habilidade tem ao resolver, já com `changeNextAbilityElement` ou `grantElementToAbility`.
 - **REQ-360 — Variantes do lote 2.** `whileTargetEnemyType` e `onElementAbilityDamage` são aceitos em especialização, equipamento e montaria; em outra fonte, ou em combinação que o motor não executa → `400 CONTENT_INVALID`. `whileTargetEnemyType` só com `modifierFlat` de Ataque, Precisão e Perfuração. `fleeTargetModifier` e `elementalAdvantageOverride` passivos passam a valer nas mesmas três fontes. Três equipamentos da `123-123-123` já têm `fleeTargetModifier` passivo e passam a valer como está escrito neles: o valor de fuga aumenta (+3, +3 e +2).
 - **REQ-361 — Avisos e ajudantes.** O Vigor do Necromante e a cura do Celestial geram `combatEffectActivated` com `cardId: null`. Os outros efeitos do lote, não. O ajudante de IA recebe os cinco sem parar à espera de escolha.
+
+**Lote 3.** Pico 30, trava cumprida e nenhum outro modificador.
+
+- **REQ-362 — Menestrel.** Dado o Menestrel ativo em combate, então ele e os jogadores do mesmo combate têm +1 de Ataque e +3 de Celeridade antes do Pico (5 → 6 e 14 → 18), com as regras de aura do REQ-348. A aura já vale na ordem do primeiro ciclo. Se ela acabar no meio do ciclo, a ordem só muda no ciclo seguinte (README 19.1).
+- **REQ-363 — Bônus pela vida do alvo (Caçador).** Dado um passivo com `whileTargetHealthPercent`, quando o dono ataca, então vale só contra o alvo cuja vida, antes do golpe, cumpre `vida × 100 op vida máxima × percent`, sem arredondar. Em Área, cada alvo usa a própria vida. No mais, segue o REQ-354. Caçador contra Defesa 0: 6; 10 contra Fera; 9 contra alvo com metade da vida ou menos; 13 com as duas condições.
+- **REQ-364 — Primeiro ataque (Assassino).** Dado um passivo com `whileFirstStrike`, quando o dono faz o primeiro ataque dele no combate (básico ou habilidade com Poder), então vale contra cada alvo que ainda não agiu: 16 em vez de 6. Errar gasta. Habilidade sem Poder não gasta. Agir é atacar, inclusive no ataque livre, ou usar habilidade; perder o turno não é. O registro de quem já atacou ou agiu resiste a fechar e reabrir a sessão e zera no combate seguinte. Combate salvo antes desta versão conta como primeiro ataque já feito.
+- **REQ-365 — Asceta.** Mão vazia: Defesa 6 em vez de 2. Até 2 cartas no inventário, somando as cópias: Esquiva 41 em vez de 33. Vale dentro e fora de combate, reavaliado a cada consulta, com parcela em `modifierBreakdown`. Equipamentos em uso, pasta e inventário da montaria não contam.
+- **REQ-366 — Ataque a mais (Mestre Marcial).** Dado um passivo com `extraAttack`, quando começa um turno de combate do dono, inclusive o primeiro, então `attacksRemaining` é 1 mais a soma dos `count` cujas condições valem naquele momento. Cada ataque aceita Reforço. Fuga que falha continua tirando todos os ataques. `whileSlotEmpty` olha o slot, não se o equipamento funciona.
+- **REQ-367 — Custo pago com vida (Demonologista).** Dado o dono em combate, quando ele paga `donateLife` maior que 0 numa habilidade, no Amplificar ou num efeito, então ganha +2 de Ataque uma vez por uso, até 3 vezes por combate: 6, 9, 11 e 14. O bônus é um status único que cresce (D-251 d) e resolve depois do uso. Dano recebido, `loseLife` e custo pago fora de combate não contam. Se o custo o derrubar, nada resolve.
+- **REQ-368 — Ilusionista.** Dado um passivo com `enemyAuraFlat`, então todo inimigo do combate perde o valor na soma fixa, com mínimo 0 no resultado: Precisão 12 → 8 e 3 → 0. Entre auras, vale a maior redução por modificador; outros debuffs continuam somando. Nocaute ou fuga do dono encerra a redução que vem dele. Não é status e não pode ser removida. O `threshold` da fuga segue o REQ-358 (7).
+- **REQ-369 — Variantes do lote 3.** Os cinco formatos novos, e os passivos com `whileHandCount`, `whileInventoryResourceCount` e `extraAttack`, funcionam em especialização, equipamento e montaria. Formato novo em outra fonte, ou em combinação que o motor não executa → `400 CONTENT_INVALID`. Conteúdo já gravado com as condições antigas continua aceito: na `123-123-123`, três equipamentos passam a valer como está escrito neles, e a Espada de Papelão do Herói Imaginário (`zeroModifiers`) segue sem ação.
+- **REQ-370 — Avisos e ajudantes.** Só o Demonologista gera `combatEffectActivated`, com `cardId: null`. O ajudante de IA recebe os sete sem parar à espera de escolha, faz o ataque a mais, e a simulação de combate usa os mesmos cálculos.
 
 ## Decisões
 
@@ -1192,6 +1204,12 @@ Exemplos abaixo: Guerreiro com Pico 30, vida máxima 26 e nenhum outro modificad
 - **D-254 — Bônus por alvo fora da ficha.** O valor depende do alvo, então não aparece nos modificadores gerais. Pró: a ficha não mostra um número que só vale às vezes. Contra: o jogador só o vê no texto da especialização e no dano.
 
 - **D-255 — Fuga e vantagem elemental como passivos.** São lidas da fonte ativa a cada consulta, sem gravar status, como os outros passivos. Pró: sem migração, e some junto com a trava. Contra: equipamentos já publicados com esses passivos, hoje sem ação, passam a valer.
+
+- **D-256 — Condições do lote 3 no motor atual (autor, 2026-12-30).** Vida do alvo e primeiro ataque são avaliadas contra cada alvo, como `whileTargetEnemyType` (D-253, D-254). A mão e o inventário reaproveitam as condições do catálogo. Pró: três formatos deixam de ser inertes sem criar outros. Contra: três equipamentos publicados mudam de força ao entrar em vigor.
+
+- **D-257 — Registro do primeiro ataque.** O combate guarda quem já atacou e quem já agiu, em campo opcional do `jsonb`, sem migração. Recusado: deduzir pelo ciclo e pela ordem, que erra com turno perdido, ataque livre e mudança de Celeridade. Contra: um combate em andamento na atualização não dá o bônus.
+
+- **D-258 — Bônus do Demonologista depois do uso.** O gatilho resolve quando a habilidade termina. Pró: a prévia e o custo da habilidade não mudam no meio do uso, e o ataque básico do mesmo turno já recebe o bônus. Contra: a habilidade que pagou a vida não fica mais forte.
 
 ## 4. Tarefas
 
@@ -1668,7 +1686,7 @@ Contrato necessário: já `acordado` (CONTRATO v1.185). Sem migração do Drizzl
 
 ### FEAT-60 — Efeitos das especializações
 
-Contrato: FEAT-60, lotes 0 e 1 `validado` (v1.198); lote 2 `validado` (v1.203). Execução pela D-249. O frontend avisou em 2026-12-30 que aceita os formatos; a mesma trava vale para os tipos novos dos próximos lotes.
+Contrato: FEAT-60, lotes 0 e 1 `validado` (v1.198); lote 2 `validado` (v1.203); lote 3 `proposto (BE)` (v1.204). Execução pela D-249. O frontend avisou em 2026-12-30 que aceita os formatos; a mesma trava vale para os tipos novos dos próximos lotes.
 
 **Lote 0 — Base**
 
@@ -1693,6 +1711,17 @@ Acordo confirmado na v1.201. O frontend aceitou os dois gatilhos na T-437 antes 
 - [x] **T-281 — Vigor por derrota e cura por dano (REQ-355 b, REQ-359, REQ-361).** TDD: Área com três derrotas, golpe final, derrota por aliado, teto do Pico e da vida, erro, dano 0, uso fora de combate, elemento trocado e aviso.
 - [x] **T-282 — Editor, conteúdo e textos (REQ-346, REQ-360).** Regras por fonte, importação, `content/base/class.json`, EFEITOS-CATALOGO e PROMPT-GERACAO-DE-CARTAS.
 - [x] **T-283 — Entrega do lote 2.** Testes do lote uma vez, campanhas de teste, `client.http`, `contract-version.ts` e situação `implementado (BE)`.
+
+**Lote 3 — Condições de combate**
+
+O código espera o `acordado` da v1.204; a gravação do conteúdo (T-288) espera o frontend aceitar os cinco formatos.
+
+- [ ] **T-284 — Mão, inventário e aura do Menestrel (REQ-362, REQ-365, D-256).** TDD: limites 0, 1, 2 e 3, cópias empilhadas, montaria, solo, grupo, dois Menestréis e ordem do primeiro ciclo.
+- [ ] **T-285 — Vida do alvo e primeiro ataque (REQ-363, REQ-364, D-256, D-257).** TDD: metade exata, Área, duas condições, erro, habilidade com e sem Poder, alvo que agiu, turno perdido, ataque livre, reabertura, save antigo, prévia do Reforço e simulação da IA.
+- [ ] **T-286 — Ataque a mais e custo pago com vida (REQ-366, REQ-367, D-258).** TDD: primeiro turno, arma quebrada, Reforço nos dois ataques, encerrar antes do segundo, fuga que falha, Amplificar, limite, queda pelo custo, fora de combate e ajudante de IA.
+- [ ] **T-287 — Redução nos inimigos (REQ-368).** TDD: mínimo 0, dois Ilusionistas, outro debuff, fases do inimigo, nocaute, fuga, evento e simulação da IA.
+- [ ] **T-288 — Editor, conteúdo e textos (REQ-346, REQ-369, REQ-370).** Regras por fonte, importação, `content/base/class.json`, EFEITOS-CATALOGO e PROMPT-GERACAO-DE-CARTAS.
+- [ ] **T-289 — Entrega do lote 3.** Testes do lote uma vez, campanhas de teste, `client.http`, `contract-version.ts` e situação `implementado (BE)`.
 
 ## 8. Histórico
 
@@ -1969,3 +1998,4 @@ Acordo confirmado na v1.201. O frontend aceitou os dois gatilhos na T-437 antes 
 | 1.165 | 2026-12-30 | FEAT-60, T-282. Regras por fonte e cinco especializações do lote 2 disponíveis no conteúdo (devlog 335). |
 | 1.166 | 2026-12-30 | FEAT-60, T-283. Lote 2 entregue: cenários em E2E, 17 campanhas e CONTRATO v1.202 `implementado (BE)` (devlog 336). |
 | 1.167 | 2026-12-30 | FEAT-60, lote 2 `validado` pelo frontend (T-438, CONTRATO v1.203, devlog 337). Sem código. |
+| 1.168 | 2026-12-30 | FEAT-60, lote 3 planejado: REQ-362 a REQ-370, D-256 a D-258, T-284 a T-289 (README B.39, CONTRATO v1.204, devlog 338). Sem código. |

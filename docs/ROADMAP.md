@@ -1,6 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
 
-> **Versão:** 1.174 · **Data:** 2026-12-30
+> **Versão:** 1.175 · **Data:** 2026-12-30
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -111,7 +111,7 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | FEAT-57 | Consultar as cartas do próprio descarte, em ordem, e buscar um atributo nele (CONTRATO v1.192) | 6.5 | validado | validado |
 | FEAT-58 | Avisos de mercado, ferreiro e recuperação na vez dos outros (B.35; CONTRATO v1.187) | 11.4 | validado | validado |
 | FEAT-59 | Inimigos que impedem o Reforço (B.38; CONTRATO v1.193) | 13.3, 17.5, 19.3 | validado | validado |
-| FEAT-60 | Efeitos das 48 especializações, em lotes, e revisão da coleção `123-123-123` (B.39; lotes 0 e 1 validados no CONTRATO v1.198; lote 2 validado na v1.203) | 5.1, 8.8, 13, 25.3 | em andamento | em andamento |
+| FEAT-60 | Efeitos das 48 especializações, em lotes, e revisão da coleção `123-123-123` (B.39; lotes 0 e 1 validados no CONTRATO v1.198; lote 2 validado na v1.203; lote 3 proposto na v1.204) | 5.1, 8.8, 13, 25.3 | em andamento | em andamento |
 
 #### Pausa obrigatória para teste do autor
 
@@ -437,3 +437,4 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.172 | 2026-12-30 | FEAT-60, lote 2 `acordado` (CONTRATO v1.200). O backend pode implementar, mas só grava os dois gatilhos no conteúdo depois do aviso de alinhamento do FE. |
 | 1.173 | 2026-12-30 | FEAT-60, lote 2. Frontend pronto com mocks (T-437) e backend entregue (T-282 e T-283, CONTRATO v1.202). Aguardando T-438. A FEAT segue em andamento pelos próximos lotes. |
 | 1.174 | 2026-12-30 | FEAT-60, lote 2 validado nos dois lados (T-438, CONTRATO v1.203). A FEAT segue em andamento pelos lotes 3 a 9. |
+| 1.175 | 2026-12-30 | FEAT-60, lote 3 (Menestrel, Caçador, Assassino, Asceta, Mestre Marcial, Demonologista e Ilusionista) `proposto (BE)` no CONTRATO v1.204. Aguarda a resposta do FE. |

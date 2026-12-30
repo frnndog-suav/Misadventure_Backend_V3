@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.203 · **Data:** 2026-12-30
+> **Versão do contrato:** 1.204 · **Data:** 2026-12-30
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -420,6 +420,11 @@ Base dos nomes no código dos dois lados e dos termos com destaque e tooltip (RE
 | Encantamento extra (Ferreiro Arcano) | `extraEnchantment` | FEAT-60 |
 | Contra um alvo de certo tipo | `whileTargetEnemyType` | FEAT-60, lote 2 |
 | Ao causar dano com habilidade do elemento | `onElementAbilityDamage` | FEAT-60, lote 2 |
+| Contra um alvo com certa vida | `whileTargetHealthPercent` | FEAT-60, lote 3 |
+| Primeiro ataque, antes de o alvo agir | `whileFirstStrike` | FEAT-60, lote 3 |
+| Sem equipamento no slot | `whileSlotEmpty` | FEAT-60, lote 3 |
+| Ao pagar um custo com vida | `onLifeCostPaid` | FEAT-60, lote 3 |
+| Redução para todos os inimigos no combate | `enemyAuraFlat` | FEAT-60, lote 3 |
 | Trava da classe e da especialização | `lockMinimums` | aditivo FEAT-39 |
 
 ## 3. Features
@@ -6648,6 +6653,72 @@ Pico 30, vida máxima 26, trava cumprida e nenhum outro modificador.
 8. Trava não cumprida em qualquer das cinco → valores sem o efeito.
 9. Salvar no Editor um item com `whileTargetEnemyType` ou `onElementAbilityDamage` → `400` `CONTENT_INVALID`.
 
+### Aditivo FEAT-60 — Lote 3: Menestrel, Caçador, Assassino, Asceta, Mestre Marcial, Demonologista e Ilusionista — `proposto (BE)`
+
+README 8.8 e B.39 (AM10 a AM12); SPEC-BACKEND REQ-362 a REQ-370. **Altera** `Trigger` e `Activation` (FEAT-11) e o conteúdo da FEAT-39. Sem rota, campo de resposta nem código de erro novo. **Ordem de entrega:** o frontend precisa aceitar os cinco formatos novos antes de eles entrarem no conteúdo.
+
+#### Formato
+
+```ts
+// Trigger ganha:
+  /** Vale só nos ataques contra um alvo com essa vida, medida antes do golpe. */
+  | { kind: 'whileTargetHealthPercent'; percent: number; op: Comparison } // 1..100
+  /** Vale só no primeiro ataque do dono no combate, contra um alvo que ainda não agiu. */
+  | { kind: 'whileFirstStrike' }
+  /** Nenhum equipamento nos slots listados. */
+  | { kind: 'whileSlotEmpty'; slots: EquipmentSlot[] } // 1..8
+  /** Uma vez por uso de habilidade ou efeito em combate cujo custo tirou vida do dono. */
+  | { kind: 'onLifeCostPaid' }
+
+// Activation ganha:
+  /** Vale para todos os inimigos do combate. Entre auras iguais, vale a maior redução por modificador. */
+  | { kind: 'enemyAuraFlat'; changes: { modifier: Modifier; amount: number }[] } // amount ≤ -1
+```
+
+- **Onde é aceito:** especialização, equipamento e montaria. Em outra fonte, ou em combinação que o motor não executa → `400` `CONTENT_INVALID`.
+- **`whileTargetHealthPercent` e `whileFirstStrike`:** mesmas combinações de `whileTargetEnemyType` (só `modifierFlat` de `attack`, `accuracy` e `piercing`, `whileSourceActive`, sem custo). Como nele, o bônus não aparece em `effectiveModifiers`, `modifierBreakdown` nem `statuses`; o dano enviado e a prévia do Reforço com `targetId` já o incluem.
+- **Primeiro ataque:** ataque básico ou habilidade com Poder, acertando ou não. **Agir** é atacar, inclusive no ataque livre da fuga, ou usar uma habilidade. Perder o turno não é agir.
+- **`whileSlotEmpty`:** equipamento quebrado ou sem o Pico exigido ainda ocupa o slot.
+- **`onLifeCostPaid`:** segue as combinações de `onBasicAttack` e aceita `limit`. O custo é `donateLife`, inclusive o do Amplificar. Resolve depois do uso: a própria habilidade não recebe o bônus, e o ataque seguinte recebe.
+- **`enemyAuraFlat`:** só passivo (`trigger: null`, `whileSourceActive`, sem custo). O modificador do inimigo não fica abaixo de 0. Vale enquanto o dono estiver de pé no combate. `enemies[].effectiveModifiers` já vem com a redução, e nada aparece em `enemies[].statuses`.
+- **Já existentes, agora também como passivos** nas mesmas três fontes: `whileHandCount` e `whileInventoryResourceCount`, com `modifierFlat`, `modifierPercent` e `combatAuraFlat`; e `extraAttack`, com `trigger: null`, `whileEquipped`, `whileSlotEmpty` ou `whileHealthPercent`. `distinct: false` conta todas as cópias do `inventory`; o inventário da montaria não conta. O conteúdo já gravado com essas condições em outras combinações continua aceito e sem ação.
+- **`extraAttack` passivo:** o turno de combate já começa com `turn.attacksRemaining` maior. Depois do primeiro ataque, a preparação acaba, como hoje. O segundo ataque é opcional e aceita Reforço.
+- **Demonologista:** um status só, que cresce, como no Gladiador, com `combatEffectActivated` a cada resolução.
+- **Asceta e Menestrel:** parcelas em `modifierBreakdown`, uma por modificador, com o nome da especialização.
+
+#### Conteúdo
+
+`GET /catalog/classes` passa a trazer `effects` e `description` nestas sete. CONTEUDO-CLASSES v1.5 traz os mesmos textos. Três equipamentos já publicados com `whileHandCount` passam a funcionar como o texto deles diz: `calcas-de-lastro-variavel`, `capa-de-fila-preferencial` e `capuz-do-ultimo-eco`, da coleção `123-123-123`.
+
+| Especialização | `description` |
+|---|---|
+| `minstrel` | Em combate, você e seus aliados ganham +1 de Ataque e +3 de Celeridade. |
+| `hunter` | Contra Feras, ganhe +3 de Ataque. Contra inimigos com metade da vida ou menos, ganhe +2 de Ataque. |
+| `assassin` | No seu primeiro ataque do combate, se o alvo ainda não agiu, ganhe +8 de Ataque. |
+| `ascetic` | Com a mão vazia, ganhe +3 de Defesa. Com até 2 cartas no inventário, ganhe +6 de Esquiva. |
+| `martial-master` | Sem arma em uso, faça 1 ataque básico a mais por turno. |
+| `demonologist` | Em combate, ao pagar um custo com vida, ganhe +2 de Ataque até o fim do combate, até +6. |
+| `illusionist` | Em combate, os inimigos perdem 4 de Precisão. O valor para fugir diminui em 3. |
+
+#### Telas a conferir no frontend
+
+Formulário de efeitos do Editor (quatro gatilhos e uma ativação novos), escolha da classe e da provação, ficha do jogador, `attacksRemaining` maior que 1 desde o início do turno, Reforço no segundo ataque, valor de fuga e aviso de efeito ativado.
+
+#### Cenários de validação
+
+Pico 30, trava cumprida e nenhum outro modificador.
+
+1. `GET /catalog/classes` → as sete com `description` igual à tabela e `effects` não vazio.
+2. Menestrel: fora de combate, Ataque 5 e Celeridade 14; em combate, 6 e 18, com a parcela dele nos dois. Em grupo, o aliado no mesmo combate recebe as parcelas. Dois Menestréis → uma só de cada.
+3. Caçador contra alvos de Defesa 0: Fera acima da metade da vida, 10 de dano; outro tipo com metade ou menos, 9; Fera com metade ou menos, 13; outro tipo acima da metade, 6.
+4. Assassino age antes do alvo, de Defesa 0: o primeiro ataque causa 16 e o seguinte, 6. Se o alvo agiu antes, 6. Se o primeiro errar, o seguinte causa 6.
+5. Asceta: mão vazia, Defesa 6; com 1 carta, 2. Inventário com 2 cartas, Esquiva 41; com 3 cópias da mesma carta, 33.
+6. Mestre Marcial sem arma: o turno começa com `attacksRemaining: 2`. Depois do primeiro ataque, 1, e `boostableCards` continua disponível. Encerrar o turno sem o segundo ataque é aceito. Com uma arma no slot, mesmo quebrada, começa com 1.
+7. Demonologista: Ataque 6. Depois de cada uso pago com vida, 9, 11 e 14; o quarto não muda. Pagar com vida fora de combate não conta. O combate seguinte começa em 6.
+8. Ilusionista: inimigo com Precisão 12 → 8 em `effectiveModifiers`; com 3 → 0. `escape.threshold` 7 na fuga padrão, em combate e em evento. Dois Ilusionistas → 8, não 4.
+9. Trava não cumprida em qualquer das sete → valores sem o efeito.
+10. Salvar no Editor um item com qualquer um dos cinco formatos novos → `400` `CONTENT_INVALID`.
+
 ## 4. Códigos de erro
 
 | Código | Quando acontece | FEAT |
@@ -7049,3 +7120,4 @@ interface ActivatableEffect {
 | 1.201 | 2026-12-30 | BE | Aditivo FEAT-60, lote 2, continua `acordado`, sem mudança de formato nem de cenários. Respondido o esclarecimento da v1.200: a prévia do Reforço com `targetId` já inclui o bônus por tipo do alvo. |
 | 1.202 | 2026-12-30 | BE | Aditivo FEAT-60, lote 2 `implementado (BE)`. Cinco especializações no conteúdo e validação das fontes no Editor e na importação. Mesmos formatos e nove cenários da v1.201. |
 | 1.203 | 2026-12-30 | FE | Aditivo FEAT-60, lote 2 `validado`. Os nove cenários passaram na API 1.202 sem MSW (T-438, devlog 607). Sem mudança de formato. |
+| 1.204 | 2026-12-30 | BE | Aditivo FEAT-60, lote 3, `proposto (BE)` (README B.39, AM10 a AM12): Menestrel, Caçador, Assassino, Asceta, Mestre Marcial, Demonologista e Ilusionista. Formatos novos `whileTargetHealthPercent`, `whileFirstStrike`, `whileSlotEmpty`, `onLifeCostPaid` e `enemyAuraFlat`; `whileHandCount`, `whileInventoryResourceCount` e `extraAttack` valem também como passivos. CONTEUDO-CLASSES v1.5. Sem rota nem código de erro novo. |

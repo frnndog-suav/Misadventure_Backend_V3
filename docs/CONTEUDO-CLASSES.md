@@ -1,8 +1,8 @@
 # Misadventures — Textos padrão das classes e especializações
 
-> **Versão:** 1.4 · **Data:** 2026-12-30 · **Arquivo compartilhado** (frontend e backend), como o CONTRATO.
+> **Versão:** 1.5 · **Data:** 2026-12-30 · **Arquivo compartilhado** (frontend e backend), como o CONTRATO.
 >
-> Conteúdo de fábrica da coleção `base` (CONTRATO, Aditivo FEAT-39 "Conteúdo padrão das classes", v1.125). Atributos adicionais e reforçados vêm do README 8.6. Os textos partem dos conceitos do README 8.7 e 8.8. São **apresentação**: não criam regra. São curtos e diretos, sem exemplos. A `description` da classe não tem números, porque os modificadores são configuráveis. A da especialização com efeito em funcionamento traz os números dele, que ficam no próprio efeito (README B.39). Textos aprovados pelo autor em 2026-12-29 (D-191) e, os do Guerreiro e os do lote 2 da FEAT-60, com números, em 2026-12-30. O autor continua podendo editá-los no Editor.
+> Conteúdo de fábrica da coleção `base` (CONTRATO, Aditivo FEAT-39 "Conteúdo padrão das classes", v1.125). Atributos adicionais e reforçados vêm do README 8.6. Os textos partem dos conceitos do README 8.7 e 8.8. São **apresentação**: não criam regra. São curtos e diretos, sem exemplos. A `description` da classe não tem números, porque os modificadores são configuráveis. A da especialização com efeito em funcionamento traz os números dele, que ficam no próprio efeito (README B.39). Textos aprovados pelo autor em 2026-12-29 (D-191) e, os do Guerreiro e os dos lotes 2 e 3 da FEAT-60, com números, em 2026-12-30. O autor continua podendo editá-los no Editor.
 >
 > **Especializações:** o texto só entra no jogo quando o efeito dela funcionar. Até lá, a `description` publicada é `null` (CONTRATO, Aditivo FEAT-39 "Travas e textos diretos das classes", v1.183). Os textos sem números das demais são provisórios: cada lote da FEAT-60 traz os definitivos.
 >
@@ -36,7 +36,7 @@
 | `elementalist` | Elementalista | wisdom | intelligence, spirit |
 
 - **necromancer:** Ao derrotar inimigos, restaure 5 de Vigor. Contra Mortos-vivos, ganhe +3 de Ataque.
-- **illusionist:** Reduz a Precisão dos inimigos e facilita a fuga.
+- **illusionist:** Em combate, os inimigos perdem 4 de Precisão. O valor para fugir diminui em 3.
 - **summoner:** Habilidades Canalizadas precisam de uma carga a menos.
 - **elementalist:** Sua vantagem elemental dá +50% de dano em vez de +25%.
 
@@ -52,7 +52,7 @@
 | `trickster` | Trapaceiro | charisma, luck | dexterity |
 
 - **thief:** Paga menos no mercado e pode ganhar uma recompensa extra ao vencer combates.
-- **assassin:** Causa dano extra no primeiro ataque do combate, se agir antes do alvo.
+- **assassin:** No seu primeiro ataque do combate, se o alvo ainda não agiu, ganhe +8 de Ataque.
 - **spy:** Vê a próxima carta de evento e pode mandá-la para o fundo do deck.
 - **trickster:** Algumas vezes, rola o D20 duas vezes e escolhe o resultado.
 
@@ -83,7 +83,7 @@
 | `explorer` | Explorador | endurance | wisdom |
 | `tracker` | Rastreador | intelligence | wisdom, dexterity |
 
-- **hunter:** É mais forte contra Feras e inimigos com pouca vida.
+- **hunter:** Contra Feras, ganhe +3 de Ataque. Contra inimigos com metade da vida ou menos, ganhe +2 de Ataque.
 - **archer:** Habilidades de Projétil são mais fortes e gastam menos munição.
 - **explorer:** Ignora efeitos negativos ao entrar numa zona.
 - **tracker:** Ganha Precisão e Celeridade no primeiro combate depois de se mover.
@@ -115,8 +115,8 @@
 | `shadow-master` | Mestre das Sombras | luck | dexterity |
 | `elemental-fist` | Punho Elemental | wisdom | spirit, dexterity |
 
-- **martial-master:** Ganha Ataque ao lutar sem arma.
-- **ascetic:** Ganha um bônus com a mão vazia ou o inventário quase vazio.
+- **martial-master:** Sem arma em uso, faça 1 ataque básico a mais por turno.
+- **ascetic:** Com a mão vazia, ganhe +3 de Defesa. Com até 2 cartas no inventário, ganhe +6 de Esquiva.
 - **shadow-master:** Ganhe +8 de Esquiva. O valor para fugir diminui em 3.
 - **elemental-fist:** Habilidades elementais de manoplas e garras custam menos e causam mais dano.
 
@@ -131,7 +131,7 @@
 | `diplomat` | Diplomata | intelligence | charisma |
 | `artist` | Artista | luck | charisma |
 
-- **minstrel:** Aumenta o Ataque e a Celeridade dos aliados no combate.
+- **minstrel:** Em combate, você e seus aliados ganham +1 de Ataque e +3 de Celeridade.
 - **troubadour:** Quando usa Recuperar, os aliados na mesma zona também restauram Vigor.
 - **diplomat:** Paga menos no mercado, negocia melhor e usa Carisma em alguns requisitos de evento.
 - **artist:** Rola um D20 para receber um bônus forte e aleatório.
@@ -179,7 +179,7 @@
 | `pact-bearer` | Pactário | charisma | spirit |
 | `abyssalist` | Abissalista | wisdom | spirit, sanity |
 
-- **demonologist:** Ganha Ataque ao pagar custos com vida.
+- **demonologist:** Em combate, ao pagar um custo com vida, ganhe +2 de Ataque até o fim do combate, até +6.
 - **occultist:** Maldições nos inimigos são mais fortes e duram mais.
 - **pact-bearer:** Recebe um bônus grande agora e paga depois com vida ou Pico.
 - **abyssalist:** Usa Sanidade no lugar de qualquer atributo em custos e fortalece habilidades Cósmicas.
