@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.198 · **Data:** 2026-12-30
+> **Versão do contrato:** 1.199 · **Data:** 2026-12-30
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -418,6 +418,8 @@ Base dos nomes no código dos dois lados e dos termos com destaque e tooltip (RE
 | Vida em % / equipamento em uso | `whileHealthPercent` / `whileEquipped` | FEAT-60 |
 | Ao fazer um ataque básico / ao fim do ciclo | `onBasicAttack` / `onCombatCycleEnd` | FEAT-60 |
 | Encantamento extra (Ferreiro Arcano) | `extraEnchantment` | FEAT-60 |
+| Contra um alvo de certo tipo | `whileTargetEnemyType` | FEAT-60, lote 2 |
+| Ao causar dano com habilidade do elemento | `onElementAbilityDamage` | FEAT-60, lote 2 |
 | Trava da classe e da especialização | `lockMinimums` | aditivo FEAT-39 |
 
 ## 3. Features
@@ -6594,6 +6596,57 @@ Guerreiro com Pico 30, vida máxima 26, trava cumprida e nenhum outro modificado
 7. Ferreiro Arcano: mesmos resultados dos cenários do extra na FEAT-17.
 8. Salvar no Editor um equipamento com `extraEnchantment`, ou um item com `combatAuraFlat` → `400` `CONTENT_INVALID`.
 
+### Aditivo FEAT-60 — Lote 2: Necromante, Elementalista, Exorcista, Mestre das Sombras e Celestial — `proposto (BE)`
+
+README 8.8 e B.39 (AM8, AM9); SPEC-BACKEND REQ-354 a REQ-361. **Altera** `Trigger` (FEAT-11) e o conteúdo da FEAT-39. Sem rota, campo de resposta nem código de erro novo. **Ordem de entrega:** o frontend precisa aceitar os dois gatilhos novos antes de eles entrarem no conteúdo.
+
+#### Formato
+
+```ts
+// Trigger ganha:
+  /** Vale só nos ataques contra um alvo com algum desses tipos. */
+  | { kind: 'whileTargetEnemyType'; enemyTypes: EnemyType[] } // 1..11
+  /** Uma vez por uso, quando a habilidade do elemento tira vida de ao menos um inimigo. */
+  | { kind: 'onElementAbilityDamage'; element: Element }
+```
+
+- **Onde é aceito:** especialização, equipamento e montaria. `whileTargetEnemyType` só com `modifierFlat` de `attack`, `accuracy` e `piercing`, duração `whileSourceActive` e sem custo. `onElementAbilityDamage` segue as combinações de `onBasicAttack` e aceita `limit`. Fora disso → `400` `CONTENT_INVALID`.
+- **Já existentes, agora também como passivos** (`trigger: null`, `whileSourceActive`) nas mesmas três fontes: `fleeTargetModifier` e `elementalAdvantageOverride`.
+- **Bônus por tipo do alvo:** não aparece em `effectiveModifiers`, `modifierBreakdown` nem `statuses`. O dano enviado já o inclui; a tela não soma nada.
+- **Fuga:** `escape.threshold` já vem com o desconto, em combate e em evento.
+- **Mestre das Sombras (Esquiva):** parcela em `modifierBreakdown`, como no Cavaleiro.
+- **Necromante (Vigor) e Celestial (cura):** cada resolução gera `combatEffectActivated` com `cardId: null`.
+
+#### Conteúdo
+
+`GET /catalog/classes` passa a trazer `effects` e `description` nestas cinco. CONTEUDO-CLASSES v1.4 traz os mesmos textos.
+
+| Especialização | `description` |
+|---|---|
+| `necromancer` | Ao derrotar inimigos, restaure 5 de Vigor. Contra Mortos-vivos, ganhe +3 de Ataque. |
+| `exorcist` | Contra Espíritos, Demônios e Mortos-vivos, ganhe +4 de Ataque. |
+| `elementalist` | Sua vantagem elemental dá +50% de dano em vez de +25%. |
+| `shadow-master` | Ganhe +8 de Esquiva. O valor para fugir diminui em 3. |
+| `celestial` | Ao causar dano com uma habilidade Celestial, cure 3 de vida. |
+
+#### Telas a conferir no frontend
+
+Formulário de efeitos do Editor (dois gatilhos novos), escolha da classe e da provação, ficha do jogador, valor de fuga no combate e no evento, e aviso de efeito ativado.
+
+#### Cenários de validação
+
+Pico 30, vida máxima 26, trava cumprida e nenhum outro modificador.
+
+1. `GET /catalog/classes` → as cinco com `description` igual à tabela e `effects` não vazio.
+2. Necromante contra um Morto-vivo e uma Fera, os dois com Defesa 0, no mesmo combate: ataque básico que acerta causa 9 no Morto-vivo e 5 na Fera. O `attack` da ficha fica em 5.
+3. Necromante com Vigor 20 derrota um inimigo → 25. Com 28 → 30. Uma Área que derrota três restaura 5.
+4. Exorcista contra Espírito, Demônio ou Morto-vivo de Defesa 0: 10 de dano; contra outro tipo, 5.
+5. Elementalista, com 20 de dano antes do elemento: 30 com vantagem, 20 neutro e 15 com desvantagem.
+6. Mestre das Sombras: Esquiva 44, com a parcela dele, e `escape.threshold` 7 na fuga padrão, em combate e em evento.
+7. Celestial com 20 de vida causa dano com habilidade Celestial → 23, mesmo com vários alvos. Se errar, ou com habilidade de outro elemento → 20.
+8. Trava não cumprida em qualquer das cinco → valores sem o efeito.
+9. Salvar no Editor um item com `whileTargetEnemyType` ou `onElementAbilityDamage` → `400` `CONTENT_INVALID`.
+
 ## 4. Códigos de erro
 
 | Código | Quando acontece | FEAT |
@@ -6990,3 +7043,4 @@ interface ActivatableEffect {
 | 1.196 | 2026-12-30 | BE | FEAT-60 continua `acordado`, sem mudança de formato nem de cenários. Respondidos os quatro esclarecimentos da v1.195: status único do Gladiador, `combatEffectActivated` nos efeitos automáticos, condições só em `modifierBreakdown` e CONTEUDO-CLASSES v1.3. |
 | 1.197 | 2026-12-30 | BE | FEAT-60 `implementado (BE)` nos lotes 0 e 1, sem mudança de formato nem de cenários. Os oito cenários têm e2e. Correção sem mudança de formato: no combate em grupo, `triggeredEffectChoice.memberId` é quem reagiu, e não o dono da vez de campanha. O conteúdo de fábrica já traz os efeitos do Guerreiro e do Ferreiro Arcano. |
 | 1.198 | 2026-12-30 | FE | FEAT-60, lotes 0 e 1 `validado`. Os oito cenários passaram na API 1.197 sem MSW (T-436, devlog 604). Sem mudança de formato. |
+| 1.199 | 2026-12-30 | BE | Aditivo FEAT-60, lote 2, `proposto (BE)` (README B.39, AM8 e AM9): Necromante, Elementalista, Exorcista, Mestre das Sombras e Celestial. Gatilhos novos `whileTargetEnemyType` e `onElementAbilityDamage`; `fleeTargetModifier` e `elementalAdvantageOverride` valem também como passivos. CONTEUDO-CLASSES v1.4. Sem rota nem código de erro novo. |

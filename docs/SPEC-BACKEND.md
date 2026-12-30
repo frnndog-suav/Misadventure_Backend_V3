@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.161 · **Data:** 2026-12-30
+> **Versão da spec:** 1.162 · **Data:** 2026-12-30
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -835,15 +835,15 @@ README 6.5, 12.2 e 13.3, CONTRATO 1.191 (aditivo da FEAT-57), FEAT-11 e FEAT-57.
 
 ### FEAT-60 — Efeitos das especializações (README 8.2, 8.8, 13, B.39)
 
-Planejamento de 2026-12-30, aprovado pelo autor. Contrato: v1.197, lotes 0 e 1 `implementado (BE)`. Decisões: D-249 a D-252. Altera REQ-275 e REQ-330: cada especialização ganha `effects` e `description` quando o efeito dela funciona.
+Planejamento de 2026-12-30, aprovado pelo autor. Contrato: lotes 0 e 1 `validado` (v1.198); lote 2 `proposto (BE)` (v1.199). Decisões: D-249 a D-255. Altera REQ-275 e REQ-330: cada especialização ganha `effects` e `description` quando o efeito dela funciona.
 
-**Lotes.** Só os lotes 0 e 1 têm requisitos. Os outros são detalhados antes de começar, com textos, números e variantes aprovados pelo autor.
+**Lotes.** Só os lotes 0 a 2 têm requisitos. Os outros são detalhados antes de começar, com textos, números e variantes aprovados pelo autor.
 
 | Lote | Conteúdo |
 |---|---|
 | 0. Base | Especialização como fonte de efeitos; Ferreiro Arcano como dado |
 | 1. Guerreiro | Cavaleiro, Bárbaro, Espadachim, Gladiador |
-| 2. Só ligar | Necromante, Elementalista, Exorcista, Mestre das Sombras, Celestial |
+| 2. Alvo, elemento e fuga | Necromante, Elementalista, Exorcista, Mestre das Sombras, Celestial |
 | 3. Condições de combate | Menestrel, Caçador, Assassino, Asceta, Mestre Marcial, Demonologista, Ilusionista |
 | 4. Habilidades | Arqueiro, Punho Elemental, Dracônico, Trevoso, Invocador, Ocultista, Elemental. O contrato define o formato único da janela de escolha |
 | 5. Zonas e ações | Rastreador, Metamorfo, Xamã, Guardião, Trovador, Explorador |
@@ -864,6 +864,17 @@ Exemplos abaixo: Guerreiro com Pico 30, vida máxima 26 e nenhum outro modificad
 - **REQ-351 — Gladiador.** Dado o Gladiador ativo e de pé no combate, quando o ciclo termina, então ganha +1 de Ataque até o fim do combate, no máximo 4 vezes: 7, 9, 10, 11 e 13 nos ciclos 1 a 5, e 13 no 6. O bônus é um status só, com o mesmo `statusId`, cujo valor cresce de 1 a 4. É um buff e pode ser removido por inteiro; os ciclos seguintes recomeçam em +1, só com os usos que restam. Cada resolução gera `combatEffectActivated` com `cardId: null`; com o limite esgotado, nada. O combate seguinte começa em 7.
 - **REQ-352 — Variantes.** Dado um equipamento ou uma montaria com `combatAuraFlat`, `whileHealthPercent`, `whileEquipped`, `onBasicAttack`, `onCombatCycleEnd` ou `limit`, então funciona como na especialização. Nas outras fontes, e em combinações que o motor não executa → `400 CONTENT_INVALID` no caminho do problema, ao salvar, publicar e importar. `extraEnchantment` só em especialização. Nenhuma carta publicada usa as variantes neste lote.
 - **REQ-353 — Ajudantes de IA.** Dado um ajudante com uma dessas especializações ativa, então recebe os mesmos efeitos automáticos, e a vez dele não para à espera de escolha. Quando dois efeitos resolvem juntos no combate em grupo, a escolha é de quem reagiu, mesmo fora da vez de campanha dele: o ajudante resolve sozinho, e o jogador decide.
+
+**Lote 2.** Pico 30, vida máxima 26, trava cumprida e nenhum outro modificador.
+
+- **REQ-354 — Bônus contra um tipo de inimigo.** Dado um passivo com `whileTargetEnemyType`, quando o dono ataca (ataque básico, ataque extra ou habilidade com Poder), então os modificadores do efeito entram na soma fixa, antes do Pico, só contra o alvo cujo bloco tem algum dos `enemyTypes`. Alvo com dois tipos da lista → conta uma vez. Em Área, cada alvo usa o próprio valor. Vale para quem iniciou e para quem entrou no combate. Dano de efeito não muda (README 19.2). O bônus não entra em `effectiveModifiers`, em `modifierBreakdown` nem em `statuses`. A IA que simula o combate usa o mesmo cálculo.
+- **REQ-355 — Necromante.** (a) Ataque 9 contra Morto-vivo e 5 contra os demais, inclusive no mesmo combate. (b) Dado Vigor 20, quando o golpe dele derrota inimigos, então o Vigor vai a 25, uma vez por golpe mesmo que uma Área derrote três, e nunca passa do Pico (28 → 30). Vale também no golpe que encerra o combate. Inimigo derrotado por um aliado não restaura.
+- **REQ-356 — Exorcista.** Ataque 10 contra `spirit`, `demon` ou `undead`, e 5 contra os demais.
+- **REQ-357 — Elementalista.** Dado dano 20 antes do elemento, então a vantagem dá 30 em vez de 25. Neutro (20) e desvantagem (15) não mudam. O bônus de elemento do equipamento continua somando: +10% → 32. Vale no dano de efeito com elemento. Entre passivos e status com `elementalAdvantageOverride`, vale o maior.
+- **REQ-358 — Mestre das Sombras.** Esquiva 44 em vez de 33, dentro e fora de combate, com parcela em `modifierBreakdown`. O `threshold` da fuga padrão é 7 em vez de 10, em combate e em evento: total 7 falha e 8 foge. O custo em Vigor não muda. "Sem fuga" continua valendo. Um `fleeTargetOverride` ativo troca o valor depois do passivo.
+- **REQ-359 — Celestial.** Dada uma habilidade Celestial, quando ela tira vida de ao menos um inimigo, pelo ataque ou pelo dano de efeito aplicado no uso, então cura 3, uma vez por uso, até a vida máxima. Erro, dano 0, habilidade sem dano, uso fora de combate e dano contínuo dos turnos seguintes não curam. O elemento é o que a habilidade tem ao resolver, já com `changeNextAbilityElement` ou `grantElementToAbility`.
+- **REQ-360 — Variantes do lote 2.** `whileTargetEnemyType` e `onElementAbilityDamage` são aceitos em especialização, equipamento e montaria; em outra fonte, ou em combinação que o motor não executa → `400 CONTENT_INVALID`. `whileTargetEnemyType` só com `modifierFlat` de Ataque, Precisão e Perfuração. `fleeTargetModifier` e `elementalAdvantageOverride` passivos passam a valer nas mesmas três fontes. Três equipamentos da `123-123-123` já têm `fleeTargetModifier` passivo e passam a valer como está escrito neles: o valor de fuga aumenta (+3, +3 e +2).
+- **REQ-361 — Avisos e ajudantes.** O Vigor do Necromante e a cura do Celestial geram `combatEffectActivated` com `cardId: null`. Os outros efeitos do lote, não. O ajudante de IA recebe os cinco sem parar à espera de escolha.
 
 ## Decisões
 
@@ -1175,6 +1186,12 @@ Exemplos abaixo: Guerreiro com Pico 30, vida máxima 26 e nenhum outro modificad
 - **D-251 — Forma dos efeitos do Guerreiro.** (a) A vida em % e o equipamento em uso são condições (`while…`) em `trigger`, aceitas com `whileSourceActive` e reavaliadas a cada consulta, sem gravar status. (b) O Bárbaro são dois efeitos, +3 até 50% e +2 até 25%. (c) A aura é uma ativação própria: entre auras vale o maior valor por modificador; as demais parcelas somam. (d) O Gladiador usa `limit` de 4 e um status único que cresce: um efeito com `limit` que resolve de novo soma o modificador fixo no status da mesma fonte e do mesmo efeito, se ele ainda existir. Pró: uma linha na tela e o mesmo valor final. Contra: exige somar em vez de só acrescentar. Trocada em 2026-12-30 a pedido do frontend; antes era um status por ciclo. (e) Etiquetas são comparadas sem diferenciar maiúsculas, porque o conteúdo tem "Espada" e "espada"; vale só para `whileEquipped` e `onBasicAttack`.
 
 - **D-252 — Migração do Ferreiro Arcano.** O extra passa a vir do efeito, e a constante com o id sai do domínio (substitui a D-242 como forma de reconhecer a especialização; o id do conteúdo não muda). Pró: cartas são dados. Contra: uma `class.json` em que o autor tenha gravado outros efeitos nessa especialização precisa do efeito acrescentado à mão; em 2026-12-30 as 48 estão vazias.
+
+- **D-253 — Lote 2 amplia o motor (autor, 2026-12-30).** O bônus por tipo é uma condição avaliada contra cada alvo, e a cura usa um gatilho de dano causado. Recusado: usar `onEngageEnemyType` e `onElementAbilityUsed`, que já existem. O primeiro só age para quem inicia o combate, vale contra todos os inimigos e vira um buff removível; o segundo dispara mesmo sem dano. Contra: dois formatos novos, que o frontend precisa aceitar antes de entrarem no conteúdo.
+
+- **D-254 — Bônus por alvo fora da ficha.** O valor depende do alvo, então não aparece nos modificadores gerais. Pró: a ficha não mostra um número que só vale às vezes. Contra: o jogador só o vê no texto da especialização e no dano.
+
+- **D-255 — Fuga e vantagem elemental como passivos.** São lidas da fonte ativa a cada consulta, sem gravar status, como os outros passivos. Pró: sem migração, e some junto com a trava. Contra: equipamentos já publicados com esses passivos, hoje sem ação, passam a valer.
 
 ## 4. Tarefas
 
@@ -1651,7 +1668,7 @@ Contrato necessário: já `acordado` (CONTRATO v1.185). Sem migração do Drizzl
 
 ### FEAT-60 — Efeitos das especializações
 
-Contrato: FEAT-60 (v1.197), lotes 0 e 1 `implementado (BE)`. Execução pela D-249. O frontend avisou em 2026-12-30 que aceita os formatos; a mesma trava vale para os tipos novos dos próximos lotes.
+Contrato: FEAT-60, lotes 0 e 1 `validado` (v1.198); lote 2 `proposto (BE)` (v1.199). Execução pela D-249. O frontend avisou em 2026-12-30 que aceita os formatos; a mesma trava vale para os tipos novos dos próximos lotes.
 
 **Lote 0 — Base**
 
@@ -1666,6 +1683,16 @@ Contrato: FEAT-60 (v1.197), lotes 0 e 1 `implementado (BE)`. Execução pela D-2
 - [x] **T-276 — Limite de uso, ataque básico e fim de ciclo (REQ-347, REQ-350, REQ-351, D-251 d).** TDD: erro do ataque, ataque extra, habilidade, limite, status único que cresce, reabertura, remoção de buff no meio do combate e `combatEffectActivated`.
 - [x] **T-277 — Editor, conteúdo e textos (REQ-346, REQ-352).** Regras por fonte, importação, `content/base/class.json`, CONTEUDO-CLASSES com os textos aprovados, EFEITOS-CATALOGO e PROMPT-GERACAO-DE-CARTAS.
 - [x] **T-278 — Entrega dos lotes 0 e 1.** Testes do lote uma vez, campanhas de teste, `client.http`, `contract-version.ts` e situação `implementado (BE)`.
+
+**Lote 2 — Alvo, elemento e fuga**
+
+O código espera o contrato `acordado`. A gravação em `content/base/class.json` (T-282) espera também o aviso de que o frontend aceita os dois formatos novos.
+
+- [ ] **T-279 — Bônus contra um tipo de inimigo (REQ-354, REQ-355 a, REQ-356, D-253, D-254).** TDD: combate misto, Área, dois tipos no mesmo alvo, quem entrou no combate, dano de efeito e simulação da IA.
+- [ ] **T-280 — Fuga e vantagem elemental como passivos (REQ-357, REQ-358, D-255).** TDD: combate e evento, limites 7 e 8, `fleeTargetOverride`, "Sem fuga", vantagem, neutro, desvantagem, bônus de equipamento, maior valor e trava não cumprida.
+- [ ] **T-281 — Vigor por derrota e cura por dano (REQ-355 b, REQ-359, REQ-361).** TDD: Área com três derrotas, golpe final, derrota por aliado, teto do Pico e da vida, erro, dano 0, uso fora de combate, elemento trocado e aviso.
+- [ ] **T-282 — Editor, conteúdo e textos (REQ-346, REQ-360).** Regras por fonte, importação, `content/base/class.json`, EFEITOS-CATALOGO e PROMPT-GERACAO-DE-CARTAS.
+- [ ] **T-283 — Entrega do lote 2.** Testes do lote uma vez, campanhas de teste, `client.http`, `contract-version.ts` e situação `implementado (BE)`.
 
 ## 8. Histórico
 
@@ -1936,3 +1963,4 @@ Contrato: FEAT-60 (v1.197), lotes 0 e 1 `implementado (BE)`. Execução pela D-2
 | 1.159 | 2026-12-30 | Planejamento da FEAT-60 (efeitos das especializações): lotes 0 a 9, REQ-344 a REQ-353, D-249 a D-252, T-271 a T-278 (README B.39, CONTRATO v1.194, devlog 330). Sem código. |
 | 1.160 | 2026-12-30 | FEAT-60 `acordado` pelo frontend (CONTRATO v1.196): Gladiador com status único que cresce (REQ-351, D-251 d) e aviso de efeito ativado. CONTEUDO-CLASSES v1.3. Sem código. |
 | 1.161 | 2026-12-30 | FEAT-60, lotes 0 e 1 concluídos: T-271 a T-278 (CONTRATO v1.197, devlog 331). Nome e efeitos da especialização vêm do catálogo a cada uso; o save guarda só a concessão e a trava. REQ-353 diz de quem é a escolha no combate em grupo. |
+| 1.162 | 2026-12-30 | FEAT-60, lote 2 planejado: REQ-354 a REQ-361, D-253 a D-255, T-279 a T-283 (README B.39, CONTRATO v1.199, devlog 333). Sem código. |

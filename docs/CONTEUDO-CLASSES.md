@@ -1,8 +1,8 @@
 # Misadventures — Textos padrão das classes e especializações
 
-> **Versão:** 1.3 · **Data:** 2026-12-30 · **Arquivo compartilhado** (frontend e backend), como o CONTRATO.
+> **Versão:** 1.4 · **Data:** 2026-12-30 · **Arquivo compartilhado** (frontend e backend), como o CONTRATO.
 >
-> Conteúdo de fábrica da coleção `base` (CONTRATO, Aditivo FEAT-39 "Conteúdo padrão das classes", v1.125). Atributos adicionais e reforçados vêm do README 8.6. Os textos partem dos conceitos do README 8.7 e 8.8. São **apresentação**: não criam regra. São curtos e diretos, sem exemplos. A `description` da classe não tem números, porque os modificadores são configuráveis. A da especialização com efeito em funcionamento traz os números dele, que ficam no próprio efeito (README B.39). Textos aprovados pelo autor em 2026-12-29 (D-191) e, os do Guerreiro com números, em 2026-12-30. O autor continua podendo editá-los no Editor.
+> Conteúdo de fábrica da coleção `base` (CONTRATO, Aditivo FEAT-39 "Conteúdo padrão das classes", v1.125). Atributos adicionais e reforçados vêm do README 8.6. Os textos partem dos conceitos do README 8.7 e 8.8. São **apresentação**: não criam regra. São curtos e diretos, sem exemplos. A `description` da classe não tem números, porque os modificadores são configuráveis. A da especialização com efeito em funcionamento traz os números dele, que ficam no próprio efeito (README B.39). Textos aprovados pelo autor em 2026-12-29 (D-191) e, os do Guerreiro e os do lote 2 da FEAT-60, com números, em 2026-12-30. O autor continua podendo editá-los no Editor.
 >
 > **Especializações:** o texto só entra no jogo quando o efeito dela funcionar. Até lá, a `description` publicada é `null` (CONTRATO, Aditivo FEAT-39 "Travas e textos diretos das classes", v1.183). Os textos sem números das demais são provisórios: cada lote da FEAT-60 traz os definitivos.
 >
@@ -35,10 +35,10 @@
 | `summoner` | Invocador | charisma | intelligence, spirit |
 | `elementalist` | Elementalista | wisdom | intelligence, spirit |
 
-- **necromancer:** Restaura Vigor ao derrotar inimigos e é mais forte contra Mortos-vivos.
+- **necromancer:** Ao derrotar inimigos, restaure 5 de Vigor. Contra Mortos-vivos, ganhe +3 de Ataque.
 - **illusionist:** Reduz a Precisão dos inimigos e facilita a fuga.
 - **summoner:** Habilidades Canalizadas precisam de uma carga a menos.
-- **elementalist:** Ganha um bônus maior ao explorar a fraqueza elemental do inimigo.
+- **elementalist:** Sua vantagem elemental dá +50% de dano em vez de +25%.
 
 ## Ladino (`rogue`)
 
@@ -68,7 +68,7 @@
 | `oracle` | Oráculo | sanity | wisdom, spirit |
 
 - **priest:** Cura mais, tanto a si quanto os aliados na mesma zona.
-- **exorcist:** Causa dano extra a Espíritos, Demônios e Mortos-vivos.
+- **exorcist:** Contra Espíritos, Demônios e Mortos-vivos, ganhe +4 de Ataque.
 - **inquisitor:** Anula efeitos e buffs dos inimigos.
 - **oracle:** Vê e reordena as próximas cartas do próprio deck.
 
@@ -117,7 +117,7 @@
 
 - **martial-master:** Ganha Ataque ao lutar sem arma.
 - **ascetic:** Ganha um bônus com a mão vazia ou o inventário quase vazio.
-- **shadow-master:** Desvia mais e foge com mais facilidade.
+- **shadow-master:** Ganhe +8 de Esquiva. O valor para fugir diminui em 3.
 - **elemental-fist:** Habilidades elementais de manoplas e garras custam menos e causam mais dano.
 
 ## Bardo (`bard`)
@@ -197,5 +197,5 @@
 
 - **draconic:** Tem mais vida e fortalece habilidades Dracônicas.
 - **elemental:** Uma vez por combate, troca o elemento de uma habilidade.
-- **celestial:** Habilidades Celestiais também curam você ao causar dano.
+- **celestial:** Ao causar dano com uma habilidade Celestial, cure 3 de vida.
 - **fiendish:** Com pouca vida, causa mais dano com habilidades Obscuras.

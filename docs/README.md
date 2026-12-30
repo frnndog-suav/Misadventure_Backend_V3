@@ -1,6 +1,6 @@
 # Misadventures
 
-> **Revisão do documento:** 2026-12-30, B.39 (efeitos das especializações do Guerreiro e teto de efeitos por raridade). Antes: 2026-12-29, B.38 (Técnica de classe no combate e por classe; inimigos que impedem o Reforço). Antes: 2026-12-29, B.37 (documentos compartilhados em texto neutro). Antes: 2026-12-29, B.36 (objetos 3D pontuais num jogo 2D, implementação futura). Antes: 2026-12-29, B.35 (assistir à vez dos outros pelo mapa, com avisos genéricos). Antes: 2026-12-28, B.34 (Reforço de ataque com cartas da mão; Técnica de classe; Recuperar sem mexer nas cartas; dicas dos objetivos mais diretas; calibragem dos inimigos). Antes: 2026-12-28, B.33 (informações ocultas do inimigo e como revelá-las; limite de 40 ciclos de combate; dicas dos itens de conclusão). Antes: 2026-12-26, B.32 (tempo da partida, contado por dimensão e temporário). Antes: 2026-12-24, B.31 (um inimigo por bloco na carta, sem quantidade; inimigos diferentes nos efeitos). Antes: 2026-12-23, B.30 (c) (fases por vida e ataque anunciado dos inimigos). Antes: 2026-12-23, B.30 (b) (critérios extras de alvo e de habilidade dos inimigos). Antes: 2026-12-23, B.30 (a) (tolerância nas prioridades da IA de jogador). Antes: 2026-12-19, B.29 (lista global de habilidades; slot de habilidade no encantamento; restrição de habilidade a equipamentos; especializações nas restrições de classe). Antes: 2026-12-17, B.28 (Amplificar: custo opcional por unidades nas habilidades de jogador; efeitos que olham a mão); 2026-12-17, B.27 (serviço Realinhar no ferreiro; refino de principal negativo; vulnerabilidade a elemento no jogador). Antes: 2026-12-16, B.26 (todo nocaute encerra os buffs temporários; coisa boa e coisa ruim opcionais no evento de combate); 2026-12-07, B.25 (renascer em outra zona conta como sair da zona); 2026-12-06, B.24 (durações «até receber dano» e «até errar um ataque» terminam com o combate); 2026-12-03, B.23. O Apêndice B registra a atualização das cartas de atributo, incluindo pré-pronto e decks guardados. A revisão de 2026-11-30 adia o executável Tauri (B.22), e a pausa obrigatória antes do multiplayer online (III.4) entrega a versão no navegador.
+> **Revisão do documento:** 2026-12-30, B.39 (efeitos das especializações do Guerreiro e do lote 2; teto de efeitos por raridade). Antes: 2026-12-29, B.38 (Técnica de classe no combate e por classe; inimigos que impedem o Reforço). Antes: 2026-12-29, B.37 (documentos compartilhados em texto neutro). Antes: 2026-12-29, B.36 (objetos 3D pontuais num jogo 2D, implementação futura). Antes: 2026-12-29, B.35 (assistir à vez dos outros pelo mapa, com avisos genéricos). Antes: 2026-12-28, B.34 (Reforço de ataque com cartas da mão; Técnica de classe; Recuperar sem mexer nas cartas; dicas dos objetivos mais diretas; calibragem dos inimigos). Antes: 2026-12-28, B.33 (informações ocultas do inimigo e como revelá-las; limite de 40 ciclos de combate; dicas dos itens de conclusão). Antes: 2026-12-26, B.32 (tempo da partida, contado por dimensão e temporário). Antes: 2026-12-24, B.31 (um inimigo por bloco na carta, sem quantidade; inimigos diferentes nos efeitos). Antes: 2026-12-23, B.30 (c) (fases por vida e ataque anunciado dos inimigos). Antes: 2026-12-23, B.30 (b) (critérios extras de alvo e de habilidade dos inimigos). Antes: 2026-12-23, B.30 (a) (tolerância nas prioridades da IA de jogador). Antes: 2026-12-19, B.29 (lista global de habilidades; slot de habilidade no encantamento; restrição de habilidade a equipamentos; especializações nas restrições de classe). Antes: 2026-12-17, B.28 (Amplificar: custo opcional por unidades nas habilidades de jogador; efeitos que olham a mão); 2026-12-17, B.27 (serviço Realinhar no ferreiro; refino de principal negativo; vulnerabilidade a elemento no jogador). Antes: 2026-12-16, B.26 (todo nocaute encerra os buffs temporários; coisa boa e coisa ruim opcionais no evento de combate); 2026-12-07, B.25 (renascer em outra zona conta como sair da zona); 2026-12-06, B.24 (durações «até receber dano» e «até errar um ataque» terminam com o combate); 2026-12-03, B.23. O Apêndice B registra a atualização das cartas de atributo, incluindo pré-pronto e decks guardados. A revisão de 2026-11-30 adia o executável Tauri (B.22), e a pausa obrigatória antes do multiplayer online (III.4) entrega a versão no navegador.
 
 > *Working title.* Jogo de cartas colecionáveis (TCG) para web, com frontend e backend, que mistura **TCG**, **RPG**, **jogo de tabuleiro**, **grind** e **interatividade em tempo real**.
 
@@ -1096,16 +1096,16 @@ Nos conceitos abaixo, palavras como espada, armadura, manopla, garra, poção, e
 | Guerreiro | Bárbaro | Com metade da vida ou menos, +3 de Ataque. Com um quarto ou menos, o bônus passa a ser +5 |
 | Guerreiro | Espadachim | Com uma espada em uso, +10 de Precisão. No primeiro ataque de cada turno de combate, compra 1 carta de atributo, até 2 por combate |
 | Guerreiro | Gladiador | Em combate, +1 de Ataque ao fim de cada ciclo, até +4 |
-| Mago | Necromante | Restaura Vigor ao derrotar inimigos; bônus contra Mortos-vivos |
+| Mago | Necromante | Ao derrotar inimigos, restaura 5 de Vigor, uma vez por golpe. Contra Mortos-vivos, +3 de Ataque |
 | Mago | Ilusionista | Reduz a Precisão dos inimigos e facilita a fuga |
 | Mago | Invocador | Habilidades Canalizadas precisam de 1 carga a menos |
-| Mago | Elementalista | A vantagem elemental dá um bônus maior |
+| Mago | Elementalista | A vantagem elemental dá +50% de dano em vez de +25% |
 | Ladino | Ladrão | Descontos no mercado e chance de recompensa extra ao vencer combates |
 | Ladino | Assassino | Dano extra no primeiro ataque do combate, se agir antes do alvo |
 | Ladino | Espião | Na antecipação, olha a carta do topo do deck de eventos e decide se a manda para o fundo |
 | Ladino | Trapaceiro | Rola o D20 duas vezes e escolhe o resultado (uso limitado) |
 | Clérigo | Sacerdote | Curas mais fortes, em si e em aliados na mesma zona |
-| Clérigo | Exorcista | Dano extra contra Espíritos, Demônios e Mortos-vivos |
+| Clérigo | Exorcista | Contra Espíritos, Demônios e Mortos-vivos, +4 de Ataque |
 | Clérigo | Inquisidor | Anula efeitos e buffs de inimigos |
 | Clérigo | Oráculo | Olha e reordena as cartas do topo do próprio deck de atributos |
 | Patrulheiro | Caçador | Bônus contra Feras e contra inimigos com pouca vida |
@@ -1118,7 +1118,7 @@ Nos conceitos abaixo, palavras como espada, armadura, manopla, garra, poção, e
 | Druida | Naturalista | Vasculhar mais eficiente e consumíveis de ervas mais fortes |
 | Monge | Mestre Marcial | Ataque extra quando luta sem arma |
 | Monge | Asceta | Bônus quando está com a mão vazia ou o inventário quase vazio |
-| Monge | Mestre das Sombras | Esquiva extra e fuga mais fácil |
+| Monge | Mestre das Sombras | +8 de Esquiva. O valor para fugir diminui em 3, em combate e em evento aleatório |
 | Monge | Punho Elemental | Habilidades elementais de manoplas e garras custam menos e causam mais dano |
 | Bardo | Menestrel | Buffs de Ataque e Celeridade para aliados no combate |
 | Bardo | Trovador | Aliados na mesma zona restauram Vigor quando ele usa Recuperar |
@@ -1138,7 +1138,7 @@ Nos conceitos abaixo, palavras como espada, armadura, manopla, garra, poção, e
 | Bruxo | Abissalista | Usa cartas de Sanidade no lugar de qualquer atributo em custos; bônus em habilidades Cósmicas |
 | Feiticeiro | Dracônico | Bônus de vida base (só com a trava cumprida, F18) e habilidades Dracônicas mais fortes |
 | Feiticeiro | Elemental | Muda o elemento de uma habilidade uma vez por combate |
-| Feiticeiro | Celestial | Habilidades Celestiais curam um pouco ao causar dano |
+| Feiticeiro | Celestial | Ao causar dano com uma habilidade Celestial, cura 3 de vida, uma vez por uso |
 | Feiticeiro | Trevoso | Mais dano com habilidades Obscuras quando está com pouca vida |
 
 - **Efeitos para aliados:** valem sempre também para o próprio jogador, no solo e em grupo. Efeitos iguais de jogadores diferentes não se somam: vale o maior.
@@ -3326,6 +3326,8 @@ Modificadores e habilidades **acumulam**. No comportamento e nas listas, vale a 
 | AM5 | Teto por raridade | Efeitos + habilidades impressos + slots de efeito e de habilidade ≤ nível da raridade. O elemento não conta. O Ferreiro Arcano pode pôr 1 a mais. As cartas acima do teto são ajustadas na revisão da coleção. | [5.1](#51-equipamentos), [25.3](#253-encantar) |
 | AM6 | Ajudantes de IA | Recebem os efeitos automáticos das especializações e usam regras simples nos que pedem escolha. | [8.8](#88-conceitos-das-especializações) |
 | AM7 | Efeitos próprios das classes | Ficam para depois das especializações. | [8.7](#87-perfil-das-classes) |
+| AM8 | Lote 2 das especializações | Efeitos do Necromante, do Elementalista, do Exorcista, do Mestre das Sombras e do Celestial. São automáticos, sem custo, e só valem com a trava cumprida. | [8.8](#88-conceitos-das-especializações) |
+| AM9 | Bônus contra um tipo de inimigo | Vale só nos ataques contra um alvo daquele tipo, e não contra os outros inimigos do mesmo combate. Entra na soma fixa, antes do Pico. | [8.8](#88-conceitos-das-especializações), [19.2](#192-cálculo-do-dano) |
 
 ### Melhorias para o futuro
 Essa sessão diz quais funcionalidades eu gostaria de ter no futuro. Elas não devem ser implementadas sem minha permissão. Você deve ignorar esta sessão na hora de implementar. Essa sessão é voltada apenas para o desenvolvedor.
