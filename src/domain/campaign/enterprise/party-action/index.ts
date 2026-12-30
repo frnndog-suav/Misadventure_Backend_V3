@@ -217,6 +217,7 @@ export type TPartyAction =
   | TCombatDecisionAction
   | TResolveRewardAction
   | { type: 'move'; zoneId: string; viaZoneId?: string }
+  | { type: 'inspectDeck' }
   | { type: 'endTurn' }
   | { type: 'completeDimension' }
   | { type: 'saveRespawnPoint' }
@@ -324,6 +325,10 @@ export function parsePartyAction(
       return parseMove(body)
     case 'endTurn':
       return parseEndTurn(body)
+    case 'inspectDeck': {
+      const issues = extraKeys(body, ['type'])
+      return issues.length ? left(issues) : right({ type: 'inspectDeck' })
+    }
     case 'completeDimension': {
       const issues = extraKeys(body, ['type'])
       return issues.length ? left(issues) : right({ type: 'completeDimension' })

@@ -2218,6 +2218,17 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     this.props.effectChoice = null
     this.props.savedAt = at
     const [option] = chosen
+    if (option?.type === 'attributeCard') {
+      const index = this.actorIndex()
+      const player = this.props.members[index].player
+      const top = chosen.flatMap((entry) =>
+        entry.type === 'attributeCard' ? [entry.cardId] : []
+      )
+      this.replaceActor(index, {
+        ...player,
+        deck: [...top, ...player.deck.slice(top.length)],
+      })
+    }
     if (option?.type === 'eventCard') {
       const deck = this.eventDecks.find(
         (entry) => entry.zoneType === this.eventEncounter?.zoneType
@@ -6065,7 +6076,32 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     }
   }
 
-  private turnChoiceSource(kind: 'inspectEvent') {
+  canInspectDeck() {
+    return (
+      !!this.turnChoiceSource('orderDeck') &&
+      this.props.members[this.actorIndex()].player.deck.length >= 3
+    )
+  }
+  inspectDeck(at: Date) {
+    const source = this.turnChoiceSource('orderDeck')
+    if (!source || !this.canInspectDeck()) return false
+    const options = this.props.members[this.actorIndex()].player.deck
+      .slice(0, 3)
+      .map((cardId, index) => ({
+        type: 'attributeCard' as const,
+        cardId,
+        optionId: String(index),
+      }))
+    this.openEffectChoice(
+      { ...source, options, min: 3, max: 3, ordered: true, canDecline: false },
+      at
+    )
+    this.registerTurnUse(
+      specializationKey(source.origin, source.origin.effectIndex)
+    )
+    return true
+  }
+  private turnChoiceSource(kind: 'inspectEvent' | 'orderDeck') {
     const actor = this.props.members[this.actorIndex()]
     if (actor.kind !== 'human') return
     const specs = actor.player.specializations

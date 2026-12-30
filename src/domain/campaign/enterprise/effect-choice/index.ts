@@ -7,6 +7,7 @@ export type TEffectChoiceOption = Readonly<{ optionId: string }> &
   (
     | Readonly<{ type: 'element'; element: TElement }>
     | Readonly<{ type: 'eventCard'; cardId: string }>
+    | Readonly<{ type: 'attributeCard'; cardId: string }>
   )
 
 /** A janela de escolha única dos efeitos (REQ-377, D-262; CONTRATO `EffectChoice`). */

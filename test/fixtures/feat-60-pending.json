@@ -1052,5 +1052,28 @@
         }
       }
     ]
+  },
+  "oracle": {
+    "description": "Uma vez por vez, veja as 3 cartas do topo do seu deck de atributos e reordene-as.",
+    "effects": [
+      {
+        "text": "Uma vez por vez, veja as 3 cartas do topo do seu deck de atributos e reordene-as.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "orderDeck"
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff",
+        "limit": {
+          "uses": 1,
+          "per": "turn"
+        }
+      }
+    ]
   }
 }

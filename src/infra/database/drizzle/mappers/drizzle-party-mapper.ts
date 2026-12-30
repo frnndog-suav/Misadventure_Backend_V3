@@ -917,7 +917,7 @@ const effectChoice = z.strictObject({
       }),
       z.strictObject({
         optionId: id,
-        type: z.literal('eventCard'),
+        type: z.enum(['eventCard', 'attributeCard']),
         cardId: id,
       }),
     ])

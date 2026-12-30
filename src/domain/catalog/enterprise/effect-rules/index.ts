@@ -257,6 +257,7 @@ const ACTIVATIONS: Record<TActivationKind, Rule> = {
   craftMaterialDiscount: AMOUNT,
   extraScavenge: { ints: { count: [1, 1] } },
   freeScavenge: NONE,
+  orderDeck: NONE,
   inspectEvent: NONE,
   sanityWildcard: NONE,
   marketPriceModifier: {
@@ -923,6 +924,7 @@ const SOURCED_PASSIVES = new Set([
 ])
 /** Uma quantidade de usos por vez do jogador (REQ-393). */
 const TURN_ACTIVATIONS = new Set([
+  'orderDeck',
   'inspectEvent',
   'extraScavenge',
   'freeScavenge',

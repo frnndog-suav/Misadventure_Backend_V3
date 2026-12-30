@@ -113,6 +113,7 @@ export function availableActions(
   ) {
     actions.push('move')
   }
+  if (party.canInspectDeck()) actions.push('inspectDeck')
   if (canSpendPoint) actions.push('recover')
   if (canNegotiate) actions.push('negotiate')
   // Gratuita (K2, D-77): entra com qualquer quantidade de pontos.
