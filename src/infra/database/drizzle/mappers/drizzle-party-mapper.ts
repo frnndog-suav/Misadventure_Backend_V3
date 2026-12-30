@@ -765,7 +765,7 @@ const combatRecruitment = z.discriminatedUnion('phase', [
 ])
 const consumedCombatRecruitment = z.strictObject({ id, combatId: id })
 
-const combat = z.strictObject({
+const combatSchema = z.strictObject({
   group: z
     .strictObject({
       priority: z.array(id),
@@ -898,40 +898,49 @@ const combatResult = z.strictObject({
   playerDown: z.boolean(),
   peakDelta: z.number().int(),
 })
-const effectChoice = z.strictObject({
-  choiceId: id,
-  memberId: id,
-  origin: z.strictObject({
-    type: z.literal('specialization'),
-    classId: z.enum(PLAYER_CLASSES),
-    specializationId: id,
-    effectIndex: count,
-  }),
-  text: z.string(),
-  options: z.array(
-    z.union([
-      z.strictObject({
-        optionId: id,
-        type: z.literal('die'),
-        roll: z.number().int().min(1).max(20),
-      }),
-      z.strictObject({
-        optionId: id,
-        type: z.literal('element'),
-        element: z.enum(ELEMENTS),
-      }),
-      z.strictObject({
-        optionId: id,
-        type: z.enum(['eventCard', 'attributeCard']),
-        cardId: id,
-      }),
-    ])
-  ),
-  min: count,
-  max: count,
-  ordered: z.boolean(),
-  canDecline: z.boolean(),
-})
+// Mantém o tipo do save dentro do limite de serialização de declarações do TypeScript.
+const combat: z.ZodType<z.infer<typeof combatSchema>> = combatSchema
+const effectChoice: z.ZodType<NonNullable<Party['effectChoice']>> =
+  z.strictObject({
+    choiceId: id,
+    memberId: id,
+    origin: z.strictObject({
+      type: z.literal('specialization'),
+      classId: z.enum(PLAYER_CLASSES),
+      specializationId: id,
+      effectIndex: count,
+    }),
+    text: z.string(),
+    options: z.array(
+      z.union([
+        z.strictObject({
+          type: z.literal('material'),
+          optionId: id,
+          cardId: id,
+          inputs: z.array(id).length(2),
+        }),
+        z.strictObject({
+          optionId: id,
+          type: z.literal('die'),
+          roll: z.number().int().min(1).max(20),
+        }),
+        z.strictObject({
+          optionId: id,
+          type: z.literal('element'),
+          element: z.enum(ELEMENTS),
+        }),
+        z.strictObject({
+          optionId: id,
+          type: z.enum(['eventCard', 'attributeCard']),
+          cardId: id,
+        }),
+      ])
+    ),
+    min: count,
+    max: count,
+    ordered: z.boolean(),
+    canDecline: z.boolean(),
+  })
 const triggeredEffects = z.strictObject({
   effects: z.array(
     z.strictObject({

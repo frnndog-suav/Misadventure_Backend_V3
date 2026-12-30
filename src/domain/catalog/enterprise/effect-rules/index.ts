@@ -257,6 +257,7 @@ const ACTIVATIONS: Record<TActivationKind, Rule> = {
   craftMaterialDiscount: AMOUNT,
   extraScavenge: { ints: { count: [1, 1] } },
   freeScavenge: NONE,
+  transmuteMaterials: NONE,
   charismaWildcard: NONE,
   combatPact: NONE,
   rollCombatBonus: NONE,
@@ -930,6 +931,7 @@ const SOURCED_PASSIVES = new Set([
 ])
 /** Uma quantidade de usos por vez do jogador (REQ-393). */
 const TURN_ACTIVATIONS = new Set([
+  'transmuteMaterials',
   'chooseRoll',
   'orderDeck',
   'inspectEvent',

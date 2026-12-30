@@ -38,7 +38,8 @@ export function availableActions(
   boosterCardIds: ReadonlySet<string> = new Set(),
   canCompleteDimension = false,
   canNegotiate = false,
-  actionPointsAllowed = true
+  actionPointsAllowed = true,
+  canTransmute = false
 ): TPartyActionType[] {
   const { turn } = party
   const canSpendPoint = actionPointsAllowed && turn.actionPoints >= 1
@@ -115,6 +116,7 @@ export function availableActions(
   ) {
     actions.push('move')
   }
+  if (canTransmute) actions.push('transmute')
   if (party.canInspectDeck()) actions.push('inspectDeck')
   if (canSpendPoint) actions.push('recover')
   if (canNegotiate) actions.push('negotiate')

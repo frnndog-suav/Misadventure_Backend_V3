@@ -637,8 +637,36 @@ export class TakePartyActionUseCase {
         if (!party.inspectDeck(this.clock.now()))
           return left(new ActionNotAllowedError('zoneActionUnavailable'))
         break
+      case 'transmute': {
+        const inputs = await Promise.all(
+          action.cardIds.map((id) => this.cardCatalog.findCard(id))
+        )
+        const collections = new Set(
+          inputs.flatMap((card) => (card ? [card.collectionId] : []))
+        )
+        const materials = (
+          await Promise.all(
+            [...collections].map((id) => this.cardCatalog.listCards(id))
+          )
+        ).flat()
+        if (!party.transmute(action.cardIds, materials, this.clock.now()))
+          return left(new ActionNotAllowedError('zoneActionUnavailable'))
+        break
+      }
       case 'resolveEffectChoice': {
         const { cards } = await this.findEventCatalog(party)
+        if (
+          party.effectChoice?.options[0]?.type === 'material' &&
+          action.decision === 'choose'
+        ) {
+          const item = party.effectChoice.options.find(
+            (o) => o.optionId === action.optionIds[0]
+          )
+          if (item?.type === 'material') {
+            const card = await this.cardCatalog.findCard(item.cardId)
+            if (card) cards.set(item.cardId, card)
+          }
+        }
         const result = party.resolveEffectChoice(
           action,
           cards,

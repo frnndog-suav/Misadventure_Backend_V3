@@ -1211,5 +1211,28 @@
         "mark": "buff"
       }
     ]
+  },
+  "transmuter": {
+    "description": "Uma vez por vez, fora de combate, troque 2 materiais da mesma raridade por 1 à escolha dessa raridade.",
+    "effects": [
+      {
+        "text": "Uma vez por vez, fora de combate, troque 2 materiais da mesma raridade por 1 à escolha dessa raridade.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "transmuteMaterials"
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff",
+        "limit": {
+          "uses": 1,
+          "per": "turn"
+        }
+      }
+    ]
   }
 }

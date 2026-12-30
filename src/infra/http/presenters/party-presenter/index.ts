@@ -613,7 +613,8 @@ function playerToHTTP(
           boosterCardIds,
           party.canCompleteDimension(zone, dimension),
           canNegotiate,
-          actionPointsAllowed
+          actionPointsAllowed,
+          party.canTransmute(cards)
         )
       : [],
     build: copiesToHTTP(player.build),

@@ -1,3 +1,4 @@
+import { addToInventory } from '../../inventory'
 import {
   boostOptions,
   boostBonus,
@@ -2226,9 +2227,21 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       return left('staleEffectChoice')
     const chosen = chosenOptions(choice, action)
     if (!chosen) return left('effectChoiceInvalid')
+    const [option] = chosen
+    if (option?.type === 'material') {
+      const inventory = this.exchange(option.inputs, cards.get(option.cardId))
+      if (!inventory) return left('effectChoiceInvalid')
+      const index = this.actorIndex()
+      this.replaceActor(index, {
+        ...this.props.members[index].player,
+        inventory,
+      })
+      this.registerTurnUse(
+        specializationKey(choice.origin, choice.origin.effectIndex)
+      )
+    }
     this.props.effectChoice = null
     this.props.savedAt = at
-    const [option] = chosen
     if (option?.type === 'attributeCard') {
       const index = this.actorIndex()
       const player = this.props.members[index].player
@@ -6168,6 +6181,65 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     }
   }
 
+  canTransmute(cards: ReadonlyMap<string, TCard>) {
+    if (!this.turnChoiceSource('transmuteMaterials')) return false
+    const counts = new Map<string, number>()
+    for (const slot of this.props.members[this.actorIndex()].player.inventory) {
+      const item = cards.get(slot.cardId)
+      if (item?.type !== 'item' || item.itemCategory !== 'material') continue
+      const n = (counts.get(item.rarity) ?? 0) + slot.quantity
+      if (n >= 2) return true
+      counts.set(item.rarity, n)
+    }
+    return false
+  }
+  private exchange(inputs: readonly string[], card: TCard | undefined) {
+    if (
+      card?.type !== 'item' ||
+      card.itemCategory !== 'material' ||
+      inputs.length !== 2
+    )
+      return null
+    const inventory = this.props.members[this.actorIndex()].player.inventory
+    const first = removeFromInventory(inventory, inputs[0], 1)
+    const second = first && removeFromInventory(first, inputs[1], 1)
+    return (
+      second && addToInventory(second, card, 1, this.config.inventoryCapacity)
+    )
+  }
+  transmute(inputs: string[], cards: readonly TCard[], at: Date) {
+    const source = this.turnChoiceSource('transmuteMaterials')
+    if (!source) return false
+    const options = cards.flatMap((card) =>
+      card.type === 'item' &&
+      card.itemCategory === 'material' &&
+      inputs.every((id) =>
+        cards.some(
+          (c) =>
+            c.id === id &&
+            c.type === 'item' &&
+            c.itemCategory === 'material' &&
+            c.rarity === card.rarity
+        )
+      ) &&
+      this.exchange(inputs, card)
+        ? [
+            {
+              type: 'material' as const,
+              cardId: card.id,
+              optionId: card.id,
+              inputs,
+            },
+          ]
+        : []
+    )
+    if (!options.length) return false
+    this.openEffectChoice(
+      { ...source, options, min: 1, max: 1, ordered: false, canDecline: true },
+      at
+    )
+    return true
+  }
   canInspectDeck() {
     return (
       !!this.turnChoiceSource('orderDeck') &&
@@ -6245,7 +6317,9 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       },
     }
   }
-  private turnChoiceSource(kind: 'inspectEvent' | 'orderDeck' | 'chooseRoll') {
+  private turnChoiceSource(
+    kind: 'inspectEvent' | 'orderDeck' | 'chooseRoll' | 'transmuteMaterials'
+  ) {
     const actor = this.props.members[this.actorIndex()]
     if (actor.kind !== 'human') return
     const specs = actor.player.specializations

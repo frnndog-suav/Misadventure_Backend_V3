@@ -6,6 +6,7 @@ import type { TSpecializationSource } from '../specializations'
 export type TEffectChoiceOption = Readonly<{ optionId: string }> &
   (
     | Readonly<{ type: 'element'; element: TElement }>
+    | Readonly<{ type: 'material'; cardId: string; inputs: readonly string[] }>
     | Readonly<{ type: 'eventCard'; cardId: string }>
     | Readonly<{ type: 'die'; roll: number }>
     | Readonly<{ type: 'attributeCard'; cardId: string }>

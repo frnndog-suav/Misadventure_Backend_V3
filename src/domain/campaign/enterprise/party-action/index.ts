@@ -218,6 +218,7 @@ export type TPartyAction =
   | TResolveRewardAction
   | { type: 'move'; zoneId: string; viaZoneId?: string }
   | { type: 'rollTwice' }
+  | { type: 'transmute'; cardIds: string[] }
   | { type: 'inspectDeck' }
   | { type: 'endTurn' }
   | { type: 'completeDimension' }
@@ -329,6 +330,19 @@ export function parsePartyAction(
     case 'rollTwice': {
       const issues = extraKeys(body, ['type'])
       return issues.length ? left(issues) : right({ type: 'rollTwice' })
+    }
+    case 'transmute': {
+      const issues = extraKeys(body, ['type', 'cardIds'])
+      const ids = body.cardIds
+      if (
+        !Array.isArray(ids) ||
+        ids.length !== 2 ||
+        !ids.every((id) => typeof id === 'string')
+      )
+        return left([{ field: 'cardIds', reason: 'invalidItem' }])
+      return issues.length
+        ? left(issues)
+        : right({ type: 'transmute', cardIds: ids })
     }
     case 'inspectDeck': {
       const issues = extraKeys(body, ['type'])

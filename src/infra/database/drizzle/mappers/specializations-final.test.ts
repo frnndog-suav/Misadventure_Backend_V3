@@ -99,3 +99,40 @@ it('REQ-406: duas cartas de Carisma por evento mesmo entre requisitos', async ()
   await pay('a')
   await expect(pay('c')).rejects.toThrow()
 })
+import { makeItemCard } from '../../../../../test/factories/make-card'
+it('REQ-407: troca duas cópias por um material da mesma raridade uma vez', async () => {
+  const cards = ['a', 'b', 'c'].map((s, i) =>
+    makeItemCard({
+      id: 'fixture.' + s,
+      itemCategory: 'material',
+      rarity: i === 2 ? 'rare' : 'common',
+    })
+  )
+  const game = setup({
+    cards,
+    specializations: [
+      spec('transmuter', 'Transmutador', [
+        passive([{ kind: 'transmuteMaterials' }], {
+          limit: { per: 'turn', uses: 1 },
+        }),
+      ]),
+    ],
+    player: { inventory: [{ cardId: cards[0].id, quantity: 4 }] },
+  })
+  const action = { type: 'transmute', cardIds: [cards[0].id, cards[0].id] }
+  await game.accept(action)
+  game.reopen()
+  const choice = game.party().effectChoice!
+  expect(choice.options.map((o) => o.optionId)).not.toContain(cards[2].id)
+  await game.accept({
+    type: 'resolveEffectChoice',
+    choiceId: choice.choiceId,
+    decision: 'choose',
+    optionIds: [cards[1].id],
+  })
+  expect(game.player().inventory).toEqual([
+    { cardId: cards[0].id, quantity: 2 },
+    { cardId: cards[1].id, quantity: 1 },
+  ])
+  await expect(game.accept(action)).rejects.toThrow()
+})
