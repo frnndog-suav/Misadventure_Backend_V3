@@ -10,7 +10,7 @@ import {
 } from '@/domain/catalog/enterprise/value-objects/card'
 
 export type TBuildIssueReason =
-  'unknownCard' | 'notStandardBasic' | 'deckTooSmall' | 'deckLockNotMet'
+  'unknownCard' | 'notStandardBasic' | 'deckTooSmall'
 
 export type TBuildIssue = Readonly<{
   reason: TBuildIssueReason
@@ -44,8 +44,8 @@ export type TCheckStartingBuildInput = Readonly<{
 /**
  * Conferência da build escolhida no Novo jogo (REQ-231, D-185 a; README 4.4,
  * 8.2). Função pura usada pelo `build-check` e pelo `CreatePartyUseCase`.
- * Ordem das `issues`: `unknownCard`, `notStandardBasic`, `deckTooSmall`,
- * `deckLockNotMet`. Entradas com `copies: 0` são ignoradas.
+ * Ordem das `issues`: `unknownCard`, `notStandardBasic`, `deckTooSmall`.
+ * Entradas com `copies: 0` são ignoradas.
  */
 export function checkStartingBuild({
   build,
@@ -100,12 +100,6 @@ export function checkStartingBuild({
     issues.push({
       reason: 'deckTooSmall',
       message: `A build tem ${buildSize} cartas; o mínimo é ${config.minDeckSize}.`,
-    })
-  }
-  if (!deckLockMet) {
-    issues.push({
-      reason: 'deckLockNotMet',
-      message: 'A build não cumpre a trava da classe.',
     })
   }
 

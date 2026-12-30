@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.150 · **Data:** 2026-12-29
+> **Versão da spec:** 1.151 · **Data:** 2026-12-29
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -1478,7 +1478,7 @@ Pré-requisito cumprido: aditivo `acordado` no CONTRATO v1.126 (conteúdo em `do
 
 Contrato necessário: já `acordado` (CONTRATO v1.185). Não dependem do alinhamento do frontend.
 
-- [ ] **T-261 — Grupo sem a trava cumprida (REQ-328).** TDD: `checkStartingBuild` e `CreatePartyUseCase` sem `deckLockNotMet`; ajustar os testes de REQ-231 e REQ-232; e2e dos quatro cenários do contrato, inclusive em combate. **Verificação:** unitários e e2e de `check-build` e `create-party`.
+- [x] **T-261 — Grupo sem a trava cumprida (REQ-328).** TDD: `checkStartingBuild` e `CreatePartyUseCase` sem `deckLockNotMet`; ajustar os testes de REQ-231 e REQ-232; e2e dos quatro cenários do contrato, inclusive em combate. **Verificação:** unitários e e2e de `check-build` e `create-party`.
 - [ ] **T-262 — Travas no catálogo e textos das classes (REQ-329, REQ-330, D-243).** TDD: função única dos mínimos, com regressão de classe e especialização; e2e dos quatro cenários e do Editor e da exportação sem o campo; teste do conteúdo real (REQ-275). Script único, provado numa cópia com `mage` editada. **Verificação:** `validate:content`, testes afetados e diff só em `description`.
 
 ### Galeria padrão de avatares (FEAT-35 / FEAT-39)
@@ -1855,3 +1855,4 @@ Contrato necessário: já `acordado` (CONTRATO v1.185). Sem migração do Drizzl
 | 1.148 | 2026-12-29 | Correções aprovadas pelo autor: REQ-327 e T-259 (prévia do Reforço em grupo com ajudantes), D-242 e T-260 (id do Ferreiro Arcano; substitui a D-139 a). |
 | 1.149 | 2026-12-29 | T-259 e T-260 concluídas (devlog 317). CONTRATO v1.185 recebido: FEAT-56 a FEAT-59 e o aditivo de travas e textos da FEAT-39 `acordado`, ainda sem requisitos nem tarefas aqui. |
 | 1.150 | 2026-12-29 | Planejamento das FEAT-56 a FEAT-59 e dos dois aditivos da FEAT-39 (CONTRATO v1.185): REQ-328 a REQ-340, D-243 a D-247, T-261 a T-269. REQ-231, REQ-232, REQ-275 e REQ-320 a REQ-323 ajustados. Sem migração do Drizzle nem versão de save. |
+| 1.151 | 2026-12-29 | T-261 concluída. Grupo com classe inativa (devlog 319). |

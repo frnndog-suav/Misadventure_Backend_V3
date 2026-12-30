@@ -39,6 +39,18 @@ describe('POST /catalog/classes/:playerClass/build-check (e2e)', () => {
       .post(path)
       .send(body as object)
 
+  it('REQ-328: classe inativa sem erros', async () => {
+    const response = await post(BUILD_CHECK_URL, {
+      build: [{ cardId: 'fixture.dexterity-basic', copies: 60 }],
+    })
+    expect(response.status).toBe(200)
+    expect(response.body).toMatchObject({
+      issues: [],
+      deckLockMet: false,
+      lockMinimums: { strength: 10, endurance: 10 },
+    })
+  })
+
   it('REQ-231: 30 + 30 → 200 com buildSize 60, deckLockMet true, issues vazio e standardBasics', async () => {
     const response = await post(BUILD_CHECK_URL, {
       build: [
@@ -93,10 +105,6 @@ describe('POST /catalog/classes/:playerClass/build-check (e2e)', () => {
         reason: 'notStandardBasic',
         message: 'A carta fixture.strength-exclusive não é uma básica padrão.',
         cardId: 'fixture.strength-exclusive',
-      },
-      {
-        reason: 'deckLockNotMet',
-        message: 'A build não cumpre a trava da classe.',
       },
     ])
   })

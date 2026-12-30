@@ -334,7 +334,12 @@ describe('Combate solo (HTTP e save)', () => {
     expect(await stored(id)).toEqual(before)
   })
   it('REQ-317 — FEAT-52 7, trava', async () => {
-    expect((await boostSetup(false)).combat.boostableCards).toEqual([])
+    const { id, combat } = await boostSetup(false)
+    expect(combat.boostableCards).toEqual([])
+    const { body } = await get(id).expect(200)
+    expect(body.members[0].player.classTechniques[0]).toMatchObject({
+      available: false,
+    })
   })
 
   it.each([false, true])(

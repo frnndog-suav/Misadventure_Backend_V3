@@ -621,6 +621,39 @@ describe('POST /parties (e2e)', () => {
     const S = 'fixture.strength-basic'
     const E = 'fixture.endurance-basic'
 
+    it('REQ-328: cria grupo com classe inativa', async () => {
+      const response = await request(app.getHttpServer())
+        .post('/parties')
+        .send({
+          ...WARRIOR,
+          build: [{ cardId: 'fixture.dexterity-basic', copies: 60 }],
+        })
+      expect(response.status).toBe(201)
+      const api = request(app.getHttpServer())
+      const path = '/parties/' + response.body.id + '/session'
+      await api.post(path).expect(200)
+      await api.post(path + '/end').expect(200)
+      const reopened = await api.post(path).expect(200)
+      for (const state of [response.body, reopened.body]) {
+        expect(state.members[0].player.playerClasses).toEqual([
+          { playerClass: 'warrior', deckLockMet: false },
+        ])
+      }
+    })
+
+    it('REQ-328: 59 cartas continuam insuficientes', async () => {
+      const response = await request(app.getHttpServer())
+        .post('/parties')
+        .send({
+          ...WARRIOR,
+          build: [{ cardId: 'fixture.dexterity-basic', copies: 59 }],
+        })
+      expect(response.status).toBe(400)
+      expect(response.body).toEqual(
+        invalid([{ field: 'build', reason: 'deckTooSmall' }])
+      )
+    })
+
     it('REQ-232: build de 60 → 201 e deck + mão = 60', async () => {
       const response = await request(app.getHttpServer())
         .post('/parties')

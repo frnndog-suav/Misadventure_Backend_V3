@@ -83,19 +83,14 @@ describe('checkStartingBuild', () => {
     ])
   })
 
-  it('REQ-231: build sem cumprir a trava → deckLockNotMet', () => {
+  it('REQ-328: build sem cumprir a trava → sem erro', () => {
     const result = check([
       { cardId: 'fixture.strength-basic', copies: 55 },
       { cardId: 'fixture.endurance-basic', copies: 5 },
     ])
 
     expect(result.deckLockMet).toBe(false)
-    expect(result.issues).toEqual([
-      {
-        reason: 'deckLockNotMet',
-        message: 'A build não cumpre a trava da classe.',
-      },
-    ])
+    expect(result.issues).toEqual([])
   })
 
   it('REQ-231: carta exclusiva e carta que não é de atributo → notStandardBasic com cardId', () => {
@@ -116,14 +111,10 @@ describe('checkStartingBuild', () => {
         message: `A carta ${makeZoneCard().id} não é uma básica padrão.`,
         cardId: makeZoneCard().id,
       },
-      {
-        reason: 'deckLockNotMet',
-        message: 'A build não cumpre a trava da classe.',
-      },
     ])
   })
 
-  it('REQ-231: ordem das issues unknownCard, notStandardBasic, deckTooSmall, deckLockNotMet', () => {
+  it('REQ-231: ordem das issues unknownCard, notStandardBasic, deckTooSmall', () => {
     const result = check([
       { cardId: 'fixture.strength-exclusive', copies: 1 },
       { cardId: 'fixture.nope', copies: 1 },
@@ -133,7 +124,6 @@ describe('checkStartingBuild', () => {
       'unknownCard',
       'notStandardBasic',
       'deckTooSmall',
-      'deckLockNotMet',
     ])
     expect(result.issues[0]).toEqual({
       reason: 'unknownCard',

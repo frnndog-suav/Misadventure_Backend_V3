@@ -719,7 +719,7 @@ describe('CreatePartyUseCase — build escolhida (REQ-232)', () => {
     expect(parties.items).toHaveLength(0)
   })
 
-  it('REQ-232: um item por motivo, na ordem unknownCard, notStandardBasic, deckTooSmall, deckLockNotMet', async () => {
+  it('REQ-232: um item por motivo, na ordem unknownCard, notStandardBasic, deckTooSmall', async () => {
     const result = await run([
       { cardId: 'nope', copies: 1 },
       { cardId: 'fixture.gray-harbor', copies: 1 },
@@ -732,7 +732,6 @@ describe('CreatePartyUseCase — build escolhida (REQ-232)', () => {
       { field: 'build', reason: 'unknownCard' },
       { field: 'build', reason: 'notStandardBasic' },
       { field: 'build', reason: 'deckTooSmall' },
-      { field: 'build', reason: 'deckLockNotMet' },
     ])
   })
 
