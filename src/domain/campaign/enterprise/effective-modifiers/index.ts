@@ -35,6 +35,8 @@ export type TEffectiveModifiersInput = Readonly<{
   baseHealth?: number
   /** Cartas dos equipamentos em uso (o agregado não conhece o catálogo, D-76). */
   equipment: readonly TEquipmentCard[]
+  /** Para a condição de slot vazio (REQ-366): inclui o equipamento quebrado. */
+  slots?: TPlayerState['equipment']
   /** Carta da montaria em uso (REQ-157): vale como equipamento em uso, sem requisito de Pico. */
   mountCard?: TMountCard | null
   /** Com a trava cumprida, valem como equipamento em uso (REQ-344). */
@@ -205,6 +207,7 @@ function compose(
     health,
     baseHealth,
     equipment,
+    slots,
     mountCard = null,
     equipmentStates,
     refineBonusPercent = 0,
@@ -260,6 +263,7 @@ function compose(
     maxHealth:
       baseHealth === undefined ? undefined : maxHealthOf({ baseHealth, peak }),
     equipment: working,
+    slots,
     target,
   }
   const bySlot = sources

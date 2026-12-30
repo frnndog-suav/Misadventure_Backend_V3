@@ -1,3 +1,4 @@
+import type { TPlayerState } from '@/domain/campaign/enterprise/entities/party-member'
 import type { TInventorySlot } from '@/domain/campaign/enterprise/inventory'
 import type {
   TCard,
@@ -33,6 +34,8 @@ export type TPassiveContext = Readonly<{
   maxHealth?: number
   /** Só os equipamentos em uso que funcionam. */
   equipment: readonly Pick<TEquipmentCard, 'slot' | 'tags'>[]
+  /** O que está em cada slot, funcionando ou não (REQ-366). */
+  slots?: TPlayerState['equipment']
   /** Ausente fora de um ataque. */
   target?: TAttackTarget
 }>
@@ -80,6 +83,7 @@ function conditionHolds(
     health,
     maxHealth,
     equipment,
+    slots,
     target,
   }: TPassiveContext
 ): boolean {
@@ -105,6 +109,10 @@ function conditionHolds(
       health !== undefined &&
       maxHealth !== undefined &&
       compares(health * 100, trigger.op, maxHealth * trigger.percent)
+    )
+  if (trigger.kind === 'whileSlotEmpty')
+    return (
+      slots !== undefined && trigger.slots.every((slot) => slots[slot] === null)
     )
   if (trigger.kind === 'whileTargetEnemyType')
     return trigger.enemyTypes.some((type) => target?.enemyTypes.includes(type))

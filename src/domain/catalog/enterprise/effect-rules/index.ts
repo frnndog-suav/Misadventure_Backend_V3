@@ -175,6 +175,8 @@ const TRIGGERS: Record<TTriggerKind, Rule> = {
   whileTargetEnemyType: { lists: { enemyTypes: [1, 11] } },
   whileTargetHealthPercent: { ints: { percent: [1, 100] } },
   whileFirstStrike: NONE,
+  whileSlotEmpty: { lists: { slots: [1, EQUIPMENT_SLOTS.length] } },
+  onLifeCostPaid: NONE,
   whileHealthPercent: { ints: { percent: [1, 100] } },
   whileEquipped: {
     lists: { slots: SLOTS, tags: GE0 },

@@ -82,6 +82,7 @@ import {
 import { moveRoutes } from '../../connected-zones'
 import {
   attackTarget,
+  attacksPerTurn,
   combatAttackTargets,
   combatBoostTargets,
   combatActiveStatuses,
@@ -587,6 +588,25 @@ type PendingTriggeredEffects = {
   choice: TriggeredEffectChoice
   continuation?: TriggerContinuation
   defeats?: CombatNotice[]
+}
+
+function extraAttacksOf(activations: TEffect['activation']) {
+  return activations.reduce(
+    (count, entry) =>
+      entry.kind === 'extraAttack' ? count + entry.count : count,
+    0
+  )
+}
+
+/** Um dos custos era doar vida, e a vida caiu de fato (REQ-367). */
+function lifeCostNotices(
+  costs: TEffect['cost'],
+  before: number,
+  after: number
+): CombatNotice[] {
+  return after < before && costs.some(({ kind }) => kind === 'donateLife')
+    ? [{ type: 'lifeCostPaid' }]
+    : []
 }
 
 function triggeredEffectEnemyCount(
@@ -3295,6 +3315,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       power,
       projectile
     )
+    const passives = this.passiveActivations(player, cards)
     const passiveDefenses = sources.flatMap(
       ({ origin, effects, passiveAbility }) => {
         if (
@@ -3338,10 +3359,10 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         equipment.filter((card) => equipmentWorks(card, player.peak)),
         player.equipmentStates
       ),
-      elementalAdvantages: this.passiveActivations(player, cards).flatMap(
-        (entry) =>
-          entry.kind === 'elementalAdvantageOverride' ? [entry.percent] : []
+      elementalAdvantages: passives.flatMap((entry) =>
+        entry.kind === 'elementalAdvantageOverride' ? [entry.percent] : []
       ),
+      extraAttacks: extraAttacksOf(passives),
       equippedSlots: EQUIPMENT_SLOTS.filter(
         (slot) => player.equipment[slot] !== null
       ),
@@ -3428,6 +3449,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         health: owner.health,
         maxHealth: maxHealthOf(owner),
         equipment,
+        slots: owner.equipment,
       },
     }
   }
@@ -3439,10 +3461,10 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
   ) {
     const { sources, context } = this.passiveSources(owner, cards)
     // A mão e o inventário só condicionam modificadores e auras (REQ-369).
-    const { health, maxHealth, equipment } = context
+    const { health, maxHealth, equipment, slots } = context
     return sources.flatMap(({ effects }) =>
       effects.flatMap((effect) =>
-        passiveApplies(effect, { health, maxHealth, equipment })
+        passiveApplies(effect, { health, maxHealth, equipment, slots })
           ? effect.activation
           : []
       )
@@ -3502,6 +3524,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       ...player,
       auras: this.combatAuras(player, cards, state),
       equipment,
+      slots: player.equipment,
       cards,
       mountCard: mountCardOf(player, cards),
       refineBonusPercent: this.config.refineBonusPercent,
@@ -4141,6 +4164,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     }
     let combat: TCombatState = registered.state
     const notices: CombatNotice[] = []
+    const costs = [...ability.cost, ...(units ? (amplify?.unitCost ?? []) : [])]
     const usedAbility: UsedTriggerAbility = {
       slot: slot,
       abilityId: ability.id,
@@ -4159,6 +4183,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       changed = active.player
       rng = SeededRng.fromState(active.rngState)
       const effects = active.effects
+      costs.push(...effects.flatMap(({ cost }) => cost))
+      notices.push(...lifeCostNotices(costs, player.health, changed.health))
       if (allyTarget) {
         const memberId = action.targetId!
         const allyIndex = this.combatMemberIndex(memberId)
@@ -4241,6 +4267,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         effects,
         usedAbility.hitTargets
       )
+    } else {
+      notices.push(...lifeCostNotices(costs, player.health, changed.health))
     }
     let reactions = this.resolveCombatReactions(
       changed,
@@ -4329,13 +4357,9 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     hitTargets?: readonly string[]
   ) {
     const state = this.revealEnemyInfo(battle, effects, hitTargets)
-    const extraAttacks = effects
-      .flatMap(({ activation }) => activation)
-      .reduce(
-        (count, effect) =>
-          effect.kind === 'extraAttack' ? count + effect.count : count,
-        0
-      )
+    const extraAttacks = extraAttacksOf(
+      effects.flatMap(({ activation }) => activation)
+    )
     return extraAttacks > 0
       ? {
           ...state,
@@ -4452,7 +4476,10 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       cards,
       rng.state(),
       combat,
-      enemyDefeatNotices(state, resolved.state)
+      [
+        ...lifeCostNotices(effect.cost, player.health, changed.health),
+        ...enemyDefeatNotices(state, resolved.state),
+      ]
     )
     const finalCombat = this.recordGroupAttacker(
       reactions.battle ?? combat,
@@ -5043,6 +5070,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       player = paid.value.player
       rngState = paid.value.rngState
     }
+    const healthPaid = player.health
     if (action.decision !== 'decline') {
       const applied = this.applySelectedTriggeredEffect(
         selected,
@@ -5066,6 +5094,9 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     )
     const defeats = [
       ...(pending.defeats ?? []),
+      ...(before && action.decision === 'pay'
+        ? lifeCostNotices(selected.effect.cost, healthBeforeCost, healthPaid)
+        : []),
       ...(before && changed.battle
         ? enemyDefeatNotices(before, changed.battle)
         : []),
@@ -5365,6 +5396,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
             )
           case 'onCombatCycleEnd':
             return notices.some(({ type }) => type === 'combatCycleEnded')
+          case 'onLifeCostPaid':
+            return notices.some(({ type }) => type === 'lifeCostPaid')
           case 'onEnemyDefeated':
             return trigger.count === 1
               ? defeats.length > 0
@@ -6323,21 +6356,23 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       ...priority.map((id) => {
         const index = this.combatMemberIndex(id)
         const player = this.props.members[index].player
+        const { modifiers, extraAttacks } = this.combatPlayer(
+          player,
+          cards,
+          undefined,
+          false,
+          this.focusCombat(state, index)
+        )
         return {
           id,
           side: 'player' as const,
+          extraAttacks,
           health:
             participants.find(({ memberId }) => memberId === id)?.condition ===
             'standing'
               ? player.health
               : 0,
-          celerity: this.combatPlayer(
-            player,
-            cards,
-            undefined,
-            false,
-            this.focusCombat(state, index)
-          ).modifiers.celerity,
+          celerity: modifiers.celerity,
         }
       }),
       ...state.enemies.map((enemy) => ({
@@ -6355,11 +6390,16 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     cards: ReadonlyMap<string, TCard>
   ) {
     const state = this.createGroupCombat(entry, priority, cards)
-    const order = cycleOrder(this.groupInitiative(state, cards))
+    const initiative = this.groupInitiative(state, cards)
+    const order = cycleOrder(initiative)
     const active = {
       ...state,
       order,
-      turn: { ...state.turn, actorId: order[0] },
+      turn: {
+        ...state.turn,
+        actorId: order[0],
+        attacksRemaining: attacksPerTurn(initiative, order[0]),
+      },
     }
     this.props.combatRecruitment = undefined
     this.props.combat = active
@@ -6467,6 +6507,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         passiveDefenses,
         elementBonuses,
         elementalAdvantages,
+        extraAttacks,
       } = this.combatPlayer(
         player,
         cards,
@@ -6485,6 +6526,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         passiveDefenses,
         elementBonuses,
         elementalAdvantages,
+        extraAttacks,
         healer: () => this.supportsAllies(state, memberId, player, cards),
       }
     })

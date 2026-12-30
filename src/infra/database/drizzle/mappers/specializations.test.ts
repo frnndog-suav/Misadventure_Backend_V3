@@ -323,6 +323,8 @@ function setup({
           targetId: party.combatSnapshot().combat!.enemies[target].id,
         }),
       }),
+    boostable: () =>
+      party.describeCombat(cardMap, catalog.classes)!.boostableCards,
     boostPreview: (target?: number) => {
       const result = party.previewAttackBoost(
         {
@@ -2057,6 +2059,310 @@ describe('REQ-364: primeiro ataque', () => {
       weapon: { effects: assassin.effects },
     })
     expect(await hit(game)).toEqual([16])
+  })
+})
+
+const martialMaster = spec('martial-master', 'Mestre Marcial', [
+  passive([{ kind: 'extraAttack', count: 1 }], {
+    trigger: { kind: 'whileSlotEmpty', slots: ['weapon'] },
+  }),
+])
+
+describe('REQ-366: ataque a mais', () => {
+  const start = async (options: Partial<TSetup> = {}) => {
+    const game = setup({
+      specializations: [martialMaster],
+      player: caster(),
+      ...options,
+    })
+    await game.start()
+    return game
+  }
+  type Game = Awaited<ReturnType<typeof start>>
+  const left = (game: Game) =>
+    game.party().combatSnapshot().combat!.turn.attacksRemaining
+
+  it('REQ-366: o turno começa com 2, e o 1º ataque deixa 1 no mesmo turno', async () => {
+    const game = await start()
+    expect(left(game)).toBe(2)
+
+    const { turnId } = game.turn()
+    await game.attack()
+    game.reopen()
+    expect(game.turn().turnId).toBe(turnId)
+    expect(left(game)).toBe(1)
+
+    await game.attack()
+    expect(game.turn().turnId).not.toBe(turnId)
+    expect(left(game)).toBe(2)
+  })
+
+  it('REQ-366: também quando o inimigo começa', async () => {
+    const game = await start({
+      enemy: { modifiers: { ...makeEnemy().modifiers, celerity: 50 } },
+    })
+    expect(left(game)).toBe(2)
+  })
+
+  it('REQ-366: a arma ocupa o slot mesmo quebrada ou sem o Pico', async () => {
+    expect(left(await start({ weapon: {} }))).toBe(1)
+    expect(
+      left(await start({ weapon: {}, player: { brokenEquipment: ['weapon'] } }))
+    ).toBe(1)
+    expect(left(await start({ weapon: { peakRequirement: 31 } }))).toBe(1)
+    expect(left(await start({ deckLockMet: false }))).toBe(1)
+  })
+
+  it('REQ-366: os dois ataques aceitam Reforço', async () => {
+    const game = await start()
+    const boosted = async () =>
+      (
+        await game.accept({
+          type: 'combatAttack',
+          ...game.turn(),
+          targetId: game.enemies()[0].id,
+          boostCopyIds: [game.boostable()[0].copyId],
+        })
+      ).filter(({ type }) => type === 'combatAttackBoosted')
+
+    expect(await boosted()).toHaveLength(1)
+    expect(await boosted()).toHaveLength(1)
+  })
+
+  it('REQ-366: encerrar antes do 2º ataque é aceito, e a fuga que falha tira os dois', async () => {
+    const ended = await start()
+    await ended.attack()
+    expect(damages(await ended.endTurn())).toEqual([])
+    expect(left(ended)).toBe(2)
+
+    const fled = await start({ escapeThreshold: 20 })
+    const { turnId } = fled.turn()
+    await fled.escape()
+    expect(fled.turn().turnId).not.toBe(turnId)
+  })
+
+  it('REQ-366: a condição é a do começo do turno, e os ataques somam', async () => {
+    const fury = spec('fury', 'Fúria', [
+      passive([{ kind: 'extraAttack', count: 2 }], {
+        trigger: { kind: 'whileHealthPercent', percent: 50, op: 'lte' },
+      }),
+    ])
+    const game = await start({
+      specializations: [martialMaster, fury],
+      player: { ...caster(), health: 13 },
+    })
+    expect(left(game)).toBe(4)
+  })
+
+  it('REQ-366 e REQ-370: o ajudante faz os dois ataques, e a simulação conta os dois', async () => {
+    const game = await start({ player: { ...caster(), specializations: [] } })
+    game.joinAllies({
+      ...caster(),
+      specializations: [granted('martial-master')],
+    })
+    const { state, fighters } = game.forecast()
+    const dealt = (memberId: string) =>
+      combatEstimate(
+        { ...state, memberId },
+        fighters,
+        GAME_CONFIG_DEFAULTS
+      )({ targetId: state.enemies[0].id, outgoingOnly: true }).dealt
+    expect([dealt(me), dealt('ally-1')]).toEqual([5, 10])
+
+    const updates = await game.attack()
+    expect(
+      updates.filter(
+        (update) =>
+          update.type === 'combatDamageResolved' && update.actorId === 'ally-1'
+      )
+    ).toHaveLength(2)
+  })
+
+  it('REQ-369: o slot vazio também condiciona um modificador, na ficha e no combate', async () => {
+    const bare = spec('bare', 'Mãos Nuas', [
+      passive([flat('defense', 2)], {
+        trigger: { kind: 'whileSlotEmpty', slots: ['weapon', 'shield'] },
+      }),
+    ])
+    const free = setup({ specializations: [bare] })
+    expect(free.view().effectiveModifiers.defense).toBe(9)
+    await free.start()
+    expect(free.modifiers().defense).toBe(9)
+
+    const armed = setup({
+      specializations: [bare],
+      weapon: {},
+      player: { brokenEquipment: ['weapon'] },
+    })
+    expect(armed.view().effectiveModifiers.defense).toBe(6)
+  })
+})
+
+const bloodPrice = makeEffect({
+  text: '+2 de Ataque.',
+  cost: [],
+  trigger: { kind: 'onLifeCostPaid' },
+  activation: [flat('attack', 2)],
+  duration: { kind: 'untilNextCombatEnd' },
+  mark: 'buff',
+  limit: { uses: 3, per: 'combat' },
+})
+
+describe('REQ-367: custo pago com vida', () => {
+  const demonologist = spec('demonologist', 'Demonologista', [bloodPrice])
+  const life = (amount: number) => ({ kind: 'donateLife', amount }) as const
+  const rite = (override: Partial<TExecutableAbility> = {}) =>
+    ability({
+      id: 'rite',
+      target: 'self',
+      power: null,
+      cost: [life(1)],
+      usesPerTurn: 9,
+      ...override,
+    })
+  const start = async (
+    abilities: TExecutableAbility[],
+    options: Partial<TSetup> = {}
+  ) => {
+    const game = setup({
+      specializations: [demonologist],
+      player: striker,
+      ...options,
+      weapon: { abilities, ...options.weapon },
+    })
+    await game.start()
+    return game
+  }
+
+  it('REQ-367: 6, 9, 11, 14 e 14, num status só, com um aviso por uso', async () => {
+    const game = await start([rite()])
+    const attacks = [game.modifiers().attack]
+    const notices: number[] = []
+    for (let use = 0; use < 4; use++) {
+      notices.push(specialized(await game.useAbility('rite')).length)
+      attacks.push(game.modifiers().attack)
+      game.reopen()
+    }
+
+    expect(attacks).toEqual([6, 9, 11, 14, 14])
+    expect(notices).toEqual([1, 1, 1, 0])
+    expect(game.player().statuses).toHaveLength(1)
+  })
+
+  it('REQ-367: a habilidade que pagou não recebe; o ataque seguinte, sim', async () => {
+    const game = await start([ability({ cost: [life(2)], power: 10 })])
+
+    // (5 + 10) × 1,3 = 19,5
+    expect(damages(await game.useAbility('strike', 0))).toEqual([19])
+    expect(damages(await game.attack())).toEqual([9])
+  })
+
+  it('REQ-367: o custo de uma ativação e o do Amplificar contam, uma vez por uso', async () => {
+    const amplified = rite({
+      amplify: {
+        unitCost: [life(1)],
+        maxUnits: 3,
+        powerPerUnit: 0,
+        effectsPerUnit: [],
+        text: 'Doe 1 de vida.',
+      },
+      cost: [],
+    })
+    const game = await start([amplified])
+    await game.useAbility('rite')
+    expect(game.modifiers().attack).toBe(6)
+    await game.accept({
+      type: 'useAbility',
+      ...game.turn(),
+      abilityId: 'rite',
+      equipmentSlot: 'weapon',
+      amplify: { units: 3 },
+    })
+    expect(game.modifiers().attack).toBe(9)
+
+    const inner = await start([
+      rite({
+        cost: [life(1)],
+        effects: [
+          makeEffect({
+            cost: [life(1)],
+            activation: [{ kind: 'gainGold', amount: 1 }],
+          }),
+        ],
+      }),
+    ])
+    await inner.useAbility('rite')
+    expect(inner.modifiers().attack).toBe(9)
+  })
+
+  it('REQ-367: conta o efeito ativado e o efeito com gatilho pagos com vida', async () => {
+    const pay = (trigger: TEffect['trigger']) =>
+      makeEffect({
+        trigger,
+        cost: [life(1)],
+        activation: [{ kind: 'gainGold', amount: 1 }],
+      })
+    const active = await start([], { weapon: { effects: [pay(null)] } })
+    await active.accept({
+      type: 'activateCombatEffect',
+      ...active.turn(),
+      effectId: active.effectId(),
+    })
+    expect(active.modifiers().attack).toBe(9)
+
+    const triggered = await start([], {
+      weapon: {
+        effects: [pay({ kind: 'onBasicAttack', tags: [], firstOfTurn: false })],
+      },
+    })
+    await triggered.attack()
+    const choice = triggered.party().triggeredEffectChoice!
+    await triggered.accept({
+      type: 'resolveTriggeredEffect',
+      choiceId: choice.choiceId,
+      effectId: choice.effects[0].effectId,
+      decision: 'pay',
+    })
+    expect(triggered.modifiers().attack).toBe(9)
+  })
+
+  it('REQ-367: outro custo, perder vida e dano recebido não contam', async () => {
+    const game = await start([
+      rite({ id: 'vigor', cost: [{ kind: 'spendVigor', amount: 1 }] }),
+      rite({ id: 'nothing', cost: [life(0)] }),
+      rite({
+        id: 'loss',
+        cost: [],
+        effects: [
+          makeEffect({
+            cost: [],
+            activation: [{ kind: 'loseLife', amount: 2 }],
+          }),
+        ],
+      }),
+    ])
+    for (const id of ['vigor', 'nothing', 'loss']) await game.useAbility(id)
+    expect(game.player().health).toBe(24)
+    expect(game.modifiers().attack).toBe(6)
+  })
+
+  it('REQ-367: o combate seguinte começa sem o bônus e com os 3 usos', async () => {
+    const game = await start([rite()], { enemy: { health: 1 } })
+    await game.useAbility('rite')
+    await game.attack()
+    expect(game.player().statuses).toEqual([])
+
+    await game.start()
+    for (let use = 0; use < 3; use++) await game.useAbility('rite')
+    // (5 + 6) × 1,31
+    expect(game.modifiers().attack).toBe(14)
+  })
+
+  it('REQ-367: se o custo derrubar o jogador, nada resolve', async () => {
+    const game = await start([rite({ cost: [life(1)] })], {
+      player: { ...striker, health: 1 },
+    })
+    expect(specialized(await game.useAbility('rite'))).toEqual([])
   })
 })
 

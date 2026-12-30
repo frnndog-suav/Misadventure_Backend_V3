@@ -1006,6 +1006,7 @@ const triggeredEffects = z.strictObject({
         }),
         z.strictObject({ type: z.literal('elementDamage'), element }),
         z.strictObject({ type: z.literal('elementalAdvantage') }),
+        z.strictObject({ type: z.literal('lifeCostPaid') }),
       ])
     )
     .optional(),

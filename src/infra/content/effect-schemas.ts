@@ -303,6 +303,11 @@ export const triggerSchema = z.discriminatedUnion('kind', [
   }),
   z.strictObject({ kind: z.literal('whileFirstStrike') }),
   z.strictObject({
+    kind: z.literal('whileSlotEmpty'),
+    slots: z.array(equipmentSlot),
+  }),
+  z.strictObject({ kind: z.literal('onLifeCostPaid') }),
+  z.strictObject({
     kind: z.literal('whileHealthPercent'),
     percent: z.number(),
     op: comparison,

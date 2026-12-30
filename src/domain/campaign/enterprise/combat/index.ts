@@ -61,6 +61,16 @@ type Participant = {
   side: 'player' | 'enemy'
   celerity: number
   health: number
+  /** Ataques a mais em cada turno (REQ-366). */
+  extraAttacks?: number
+}
+
+/** Ataques com que o turno deste participante começa (REQ-366). */
+export function attacksPerTurn(
+  participants: readonly Participant[],
+  actorId: string
+): number {
+  return 1 + (participants.find(({ id }) => id === actorId)?.extraAttacks ?? 0)
 }
 
 export function cycleOrder(participants: readonly Participant[]): string[] {
@@ -550,6 +560,8 @@ export type CombatPlayer = {
   elementBonuses?: Readonly<Partial<Record<TElement, number>>>
   /** `elementalAdvantageOverride` passivos das fontes em uso (REQ-357). */
   elementalAdvantages?: readonly number[]
+  /** `extraAttack` passivos: ataques a mais no turno que começar agora (REQ-366). */
+  extraAttacks?: number
   equippedSlots?: readonly TEquipmentSlot[]
   snapshot?: TPlayerState
   boostedAttack?: number
@@ -601,7 +613,7 @@ export function attackTarget(
   }
 }
 
-function withStruck(state: TCombatState, id: string): TCombatState {
+export function withStruck(state: TCombatState, id: string): TCombatState {
   return state.struck && !state.struck.includes(id)
     ? { ...state, struck: [...state.struck, id] }
     : state
@@ -694,6 +706,7 @@ export type CombatNotice =
   | { type: 'elementAbilityDamage'; element: TElement }
   | { type: 'basicAttack'; firstOfTurn: boolean }
   | { type: 'combatCycleEnded' }
+  | { type: 'lifeCostPaid' }
 
 export function enemyDefeatNotices(
   before: TCombatState,
@@ -842,6 +855,7 @@ function participantsOf(
       side: 'player',
       health: player.health,
       celerity: player.modifiers.celerity,
+      extraAttacks: player.extraAttacks,
     },
     ...state.enemies.map((enemy): Participant => ({
       id: enemy.id,
@@ -875,7 +889,8 @@ export function createCombat(
   const enemies = printedEnemies.map((enemy) =>
     enemyWithModifiers({ card, enemies: printedEnemies }, enemy, config)
   )
-  const order = cycleOrder(participantsOf({ memberId, enemies }, player))
+  const participants = participantsOf({ memberId, enemies }, player)
+  const order = cycleOrder(participants)
   return {
     id,
     card,
@@ -889,7 +904,7 @@ export function createCombat(
       id: `${id}:turn:1:0`,
       actorId: order[0] ?? memberId,
       phase: 'prepare',
-      attacksRemaining: 1,
+      attacksRemaining: attacksPerTurn(participants, order[0] ?? memberId),
     },
   }
 }
@@ -967,7 +982,7 @@ export function nextCombatTurn(
       id: `${state.id}:turn:${next.cycle}:${next.order.indexOf(next.actorId)}`,
       actorId: next.actorId,
       phase: 'prepare',
-      attacksRemaining: 1,
+      attacksRemaining: attacksPerTurn(participants, next.actorId),
     },
   }
 }

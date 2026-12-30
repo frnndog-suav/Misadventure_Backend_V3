@@ -233,6 +233,8 @@ export type TTrigger =
       firstOfTurn: boolean
     }>
   | Readonly<{ kind: 'onCombatCycleEnd' }>
+  /** Uma vez por uso em combate cujo custo tirou vida do dono (REQ-367). */
+  | Readonly<{ kind: 'onLifeCostPaid' }>
   /** Uma vez por uso, quando a habilidade tira vida de um inimigo (REQ-359). */
   | Readonly<{ kind: 'onElementAbilityDamage'; element: TElement }>
   /** Só nos ataques contra um alvo com algum desses tipos (REQ-354). */
@@ -250,6 +252,8 @@ export type TTrigger =
   | Readonly<{ kind: 'whileFirstStrike' }>
   /** Vida atual × 100 comparada com vida máxima × percent (REQ-349). */
   | Readonly<{ kind: 'whileHealthPercent'; percent: number; op: TComparison }>
+  /** Nenhum equipamento nos slots; o quebrado ainda ocupa o dele (REQ-366). */
+  | Readonly<{ kind: 'whileSlotEmpty'; slots: readonly TEquipmentSlot[] }>
   /** Um equipamento em uso, funcionando, no slot e com a etiqueta (REQ-350). */
   | Readonly<{
       kind: 'whileEquipped'

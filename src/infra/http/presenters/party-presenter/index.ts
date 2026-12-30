@@ -462,6 +462,7 @@ function playerToHTTP(
     health: player.health,
     baseHealth: player.baseHealth,
     equipment: equipmentCards,
+    slots: player.equipment,
     equipmentStates: player.equipmentStates,
     refineBonusPercent: party.config.refineBonusPercent,
     specializations: player.specializations,

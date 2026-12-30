@@ -14,6 +14,7 @@ Fazer o motor executar os sete efeitos do lote 3 (REQ-362 a REQ-370).
 |---|---|---|
 | T-284 | Condições de mão e de inventário nos passivos; Menestrel pela aura que já existia | `feat/add hand and inventory conditions to passives (t-284 feat-60)` |
 | T-285 | Condições `whileTargetHealthPercent` e `whileFirstStrike`; registro de quem já atacou e já agiu | `feat/add target health and first strike conditions (t-285 feat-60)` |
+| T-286 | `extraAttack` passivo, condição `whileSlotEmpty` e gatilho `onLifeCostPaid`; a IA simula todos os golpes | `feat/add passive extra attack and life cost trigger (t-286 feat-60)` |
 
 ## Decisões
 
@@ -22,3 +23,7 @@ Fazer o motor executar os sete efeitos do lote 3 (REQ-362 a REQ-370).
 - **Primeiro ataque:** o combate guarda uma lista só (`struck`), com os jogadores que já atacaram e os inimigos que já agiram. É opcional no `jsonb`; sem ela, o combate conta como primeiro ataque já feito (D-257).
 - **Área é um ataque só:** todos os alvos que ainda não agiram recebem o bônus do Assassino.
 - **"Maior ameaça"** (README B.30 b) conta a vida do inimigo, mas não o primeiro ataque: ele escolhe o alvo quando age.
+- **Slot vazio** olha o que está equipado, não o que funciona: arma quebrada ou sem o Pico ainda ocupa o slot.
+- **Ataques do turno** são fixados quando o turno começa. Mudança de condição no meio do turno vale a partir do próximo.
+- **Custo com vida** gera um aviso por uso, mesmo que a habilidade, o efeito dela e o Amplificar cobrem vida juntos.
+- **Simulação da IA** conta os ataques básicos que faltam no turno, ou os do próximo turno.

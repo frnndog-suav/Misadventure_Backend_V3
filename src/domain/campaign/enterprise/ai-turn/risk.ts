@@ -4,6 +4,7 @@ import {
   type CombatPlayer,
   type TCombatState,
   attackTarget,
+  withStruck,
   damageEnemy,
   estimateCombatDamage,
   elementalDefense,
@@ -28,6 +29,7 @@ export type Fighter = Pick<
   | 'passiveDefenses'
   | 'elementBonuses'
   | 'elementalAdvantages'
+  | 'extraAttacks'
 > & { memberId: string; healer?: () => boolean }
 type Action = {
   targetId?: string
@@ -56,6 +58,12 @@ export function combatEstimate(
   config: TGameConfigValues
 ) {
   const actor = fighters.find((f) => f.memberId === state.memberId)!
+  /** Os golpes básicos que faltam no turno, ou os do próximo (REQ-366). */
+  const basicAttacks = Array<undefined>(
+    state.turn.actorId === actor.memberId
+      ? Math.max(1, state.turn.attacksRemaining)
+      : 1 + (actor.extraAttacks ?? 0)
+  ).fill(undefined)
   return (action: Action) => {
     let dealt = 0
     if (action.escape) return { risk: 0, dealt, received: 0, wins: false }
@@ -70,7 +78,7 @@ export function combatEstimate(
         let probability = 1
         const amounts = action.strike
           ? [undefined, ...(action.amounts ?? [])]
-          : (action.amounts ?? [undefined])
+          : (action.amounts ?? basicAttacks)
         for (const amount of amounts) {
           const victim = current.enemies.find((e) => e.id === target.id)!
           if (!victim.health) break
@@ -93,7 +101,8 @@ export function combatEstimate(
                     action.strike?.form === 'projectile',
                   ...modifiersAgainst(
                     action.strike ?? actor,
-                    attackTarget(state, victim)
+                    // A Área é um golpe só; o 2º ataque básico já não é o primeiro.
+                    attackTarget(action.strike ? state : current, victim)
                   ),
                   targets,
                   element,
@@ -109,11 +118,15 @@ export function combatEstimate(
                   elemental: playerElementalRules(actor, element),
                 }
           )
-          const expected = probability * result.damage
+          // O acerto do golpe só pesa nos efeitos que vêm com ele.
+          const hit = amount === undefined ? 1 : probability
+          const expected = hit * result.damage
           dealt += Math.min(victim.health, expected)
-          total += probability * result.reflectedDamage
+          total += hit * result.reflectedDamage
           if (amount === undefined) probability = result.probability
           current = damageEnemy(current, target.id, expected, config, element)
+          if (amount === undefined && !action.strike)
+            current = withStruck(current, actor.memberId)
         }
       }
     }
