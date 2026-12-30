@@ -652,6 +652,20 @@ const playerSchema = v7PlayerSchema.extend({
         'left',
         'none',
       ]),
+      extra: z
+        .strictObject({
+          cardId: id,
+          delivery: z.enum([
+            'inventory',
+            'mountInventory',
+            'pending',
+            'left',
+            'none',
+            'returned',
+          ]),
+        })
+        .nullable()
+        .optional(),
     })
     .nullable()
     .optional(),
@@ -1154,6 +1168,9 @@ const turnSchema = z.strictObject({
   round: z.number().int().min(1),
   memberId: id,
   actionPoints: z.number().int().min(0),
+  effectUsage: z
+    .array(z.strictObject({ key: z.string().min(1), uses: count }))
+    .optional(),
 })
 
 const stateFields = <TConfig extends z.ZodType, TPlayer extends z.ZodType>(
@@ -1666,6 +1683,9 @@ export class DrizzlePartyMapper {
                 round: state.turn.round,
                 memberId: new UniqueEntityID(state.turn.memberId),
                 actionPoints: state.turn.actionPoints,
+                ...(state.turn.effectUsage && {
+                  effectUsage: state.turn.effectUsage,
+                }),
               },
         createdAt: row.createdAt,
         savedAt: row.savedAt,
@@ -1935,6 +1955,9 @@ export class DrizzlePartyMapper {
           round: party.turn.round,
           memberId: party.turn.memberId.toString(),
           actionPoints: party.turn.actionPoints,
+          ...(party.turn.effectUsage && {
+            effectUsage: party.turn.effectUsage.map((entry) => ({ ...entry })),
+          }),
         },
       },
     }

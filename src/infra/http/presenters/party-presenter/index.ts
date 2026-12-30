@@ -7,7 +7,9 @@ import type {
   TKnockoutResult,
   TPartyMemberKind,
   TPlayerState,
+  TScavengeExtra,
 } from '@/domain/campaign/enterprise/entities/party-member'
+import { turnEffectKey } from '@/domain/campaign/enterprise/specializations'
 import {
   handCopiesOf,
   type THandCopy,
@@ -229,8 +231,11 @@ export interface TPlayerStateHttp {
         delivery: NonNullable<
           NonNullable<TPlayerState['lastScavenge']>['delivery']
         >
+        extra: TScavengeExtra | null
       })
     | null
+  /** O próximo Vasculhar desta vez não gasta ponto de ação (REQ-393). */
+  freeScavenge: boolean
 }
 
 const copiesToHTTP = (
@@ -516,8 +521,15 @@ function playerToHTTP(
         encounter.payments.length === 0))
       ? activatableEffects(player, catalogCards, encounter?.phase)
       : []
+  const freeScavenge =
+    party.turn.memberId.equals(member.id) &&
+    turnEffectKey(
+      player.specializations,
+      party.turn.effectUsage,
+      'freeScavenge'
+    ) !== null
   const targets =
-    isHuman && actionPointsAllowed
+    isHuman && (actionPointsAllowed || freeScavenge)
       ? scavengeTargets({
           player,
           zone,
@@ -679,6 +691,7 @@ function playerToHTTP(
         : null,
     lastBlacksmithVisit: blacksmithVisitToHTTP(player.lastBlacksmithVisit),
     lastBoosterOpening: player.lastBoosterOpening ?? null,
+    freeScavenge,
     lastScavenge:
       player.lastScavenge === null
         ? null
@@ -688,6 +701,7 @@ function playerToHTTP(
             delivery:
               player.lastScavenge.delivery ??
               (player.lastScavenge.found ? 'inventory' : 'none'),
+            extra: player.lastScavenge.extra ?? null,
           },
   }
 }

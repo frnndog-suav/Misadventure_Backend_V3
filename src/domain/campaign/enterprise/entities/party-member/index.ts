@@ -42,6 +42,12 @@ export type TKnockoutResult = Readonly<{
 }>
 
 /** Estado do jogador na partida (D-42). `maxHealth` é derivado (README 7.4). */
+export type TScavengeExtra = Readonly<{
+  cardId: string
+  delivery:
+    'inventory' | 'mountInventory' | 'pending' | 'left' | 'none' | 'returned'
+}>
+
 export type TPlayerState = Readonly<{
   openZoneQuests?: readonly TOpenZoneQuest[]
   /** Provação e mentor abertas (README 8.3 e 8.4; REQ-133). */
@@ -89,6 +95,8 @@ export type TPlayerState = Readonly<{
     cardId: string
     found: boolean
     delivery?: 'inventory' | 'mountInventory' | 'pending' | 'left' | 'none'
+    /** A carta extra do deck da zona (REQ-393). */
+    extra?: TScavengeExtra | null
   }> | null
   lastRewardSearch?: import('../../rewards').TRewardSearch | null
   lastRewardDelivery?: import('../../rewards').TRewardDelivery | null

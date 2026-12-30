@@ -1462,6 +1462,10 @@ export class TakePartyActionUseCase {
       (deck) => deck.zoneType === zone?.zoneType
     )
     entry?.cards.forEach(({ cardId }) => cardIds.add(cardId))
+    // A carta extra sai do deck da partida, que pode ter cartas a mais (REQ-393).
+    party.rewardDecks
+      .find((deck) => deck.zoneType === zone?.zoneType)
+      ?.cards.forEach((cardId) => cardIds.add(cardId))
     const cards: TCard[] = []
     for (const cardId of cardIds) {
       const card = await this.cardCatalog.findCard(cardId)

@@ -255,7 +255,7 @@ const ACTIVATIONS: Record<TActivationKind, Rule> = {
     lists: { slots: [1, EQUIPMENT_SLOTS.length] },
   },
   craftMaterialDiscount: AMOUNT,
-  extraScavenge: countOf(GE1),
+  extraScavenge: { ints: { count: [1, 1] } },
   freeScavenge: NONE,
   marketPriceModifier: {
     ints: { buyPercent: [-99], sellPercent: [-99] },

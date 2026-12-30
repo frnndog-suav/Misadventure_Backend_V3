@@ -77,3 +77,39 @@ export const specializationPassives = (
         duration.kind === 'whileSourceActive'
     )
     .flatMap(({ activation }) => activation)
+
+/** A mesma chave dos gatilhos da especialização no combate. */
+export const specializationKey = (
+  { classId, specializationId }: TSpecializationSource,
+  effectIndex: number
+) => `specialization:${classId}:${specializationId}:${effectIndex}`
+
+type TTurnUsage = readonly Readonly<{ key: string; uses: number }>[]
+
+/** O primeiro efeito desse tipo, com limite por vez, que ainda tem uso (REQ-393). */
+export function turnEffectKey(
+  specializations: readonly TGrantedSpecialization[] | undefined,
+  usage: TTurnUsage = [],
+  kind: TActivation['kind']
+): string | null {
+  for (const { source, effects } of activeSpecializations(specializations))
+    for (const [index, { limit, activation }] of effects.entries()) {
+      if (limit?.per !== 'turn') continue
+      if (!activation.some((entry) => entry.kind === kind)) continue
+      const key = specializationKey(source, index)
+      const uses = usage.find((entry) => entry.key === key)?.uses ?? 0
+      if (uses < limit.uses) return key
+    }
+  return null
+}
+
+export function registerTurnUse(
+  usage: TTurnUsage = [],
+  key: string
+): TTurnUsage {
+  const uses = usage.find((entry) => entry.key === key)?.uses ?? 0
+  return [
+    ...usage.filter((entry) => entry.key !== key),
+    { key, uses: uses + 1 },
+  ]
+}

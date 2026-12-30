@@ -79,8 +79,11 @@ import {
 } from '@/domain/campaign/enterprise/passive-effects/sources'
 import {
   activeSpecializations,
+  registerTurnUse,
+  specializationKey,
   type TSpecializationSource,
   type TStatusSource,
+  turnEffectKey,
   withSpecializationContent,
 } from '@/domain/campaign/enterprise/specializations'
 import type { TGameConfigValues } from '@/domain/lab/enterprise/value-objects/game-config/defaults'
@@ -325,7 +328,12 @@ import {
   isBooster,
   placeBoosterInPrepare,
 } from '../../booster'
-import { maxHealthOf, PartyMember, type TPlayerState } from '../party-member'
+import {
+  maxHealthOf,
+  PartyMember,
+  type TPlayerState,
+  type TScavengeExtra,
+} from '../party-member'
 import {
   paymentRestrictionsOf,
   restrictedDebit,
@@ -502,17 +510,6 @@ const limitKey = ({
   effectIndex,
 }: Pick<PendingTriggeredEffect, 'sourceKey' | 'effectIndex'>) =>
   `${sourceKey}:${effectIndex}`
-
-/** A mesma chave dos gatilhos da especialização (`abilityTriggerSources`). */
-const specializationKey = ({
-  classId,
-  specializationId,
-  effectIndex,
-}: TSpecializationSource & { effectIndex: number }) =>
-  limitKey({
-    sourceKey: `specialization:${classId}:${specializationId}`,
-    effectIndex,
-  })
 
 type UsedTriggerAbility = {
   slot: TAbilitySlot
@@ -2155,7 +2152,13 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
             })
             if (state.turn.phase !== 'prepare')
               return blocked(UNAVAILABLE_REASONS.preparationOver)
-            if (effectLimitReached(state, specializationKey(origin), limit))
+            if (
+              effectLimitReached(
+                state,
+                specializationKey(origin, origin.effectIndex),
+                limit
+              )
+            )
               return blocked(
                 limit.per === 'combat'
                   ? UNAVAILABLE_REASONS.effectUsedInCombat
@@ -2249,7 +2252,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     this.eventCatalog = cards
     this.settleCombat(
       index,
-      registerEffectUse(state, specializationKey(origin)),
+      registerEffectUse(state, specializationKey(origin, origin.effectIndex)),
       applyAbilityEffect(
         player,
         {
@@ -8278,18 +8281,24 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
             : pending
         )
     } else if (source.type === 'scavenge') {
+      const last = player.lastScavenge
+      const delivery =
+        keptSpace === 'mountInventory'
+          ? 'mountInventory'
+          : action.choice === 'keep'
+            ? 'inventory'
+            : 'left'
       this.replaceActor(index, {
         ...player,
-        lastScavenge: {
-          cardId,
-          found: true,
-          delivery:
-            keptSpace === 'mountInventory'
-              ? 'mountInventory'
-              : action.choice === 'keep'
-                ? 'inventory'
-                : 'left',
-        },
+        lastScavenge:
+          last?.extra?.delivery === 'pending'
+            ? { ...last, extra: { cardId, delivery } }
+            : {
+                cardId,
+                found: true,
+                delivery,
+                ...(last?.extra && { extra: last.extra }),
+              },
       })
     } else if (source.type === 'booster') {
       this.replaceActor(index, player)
@@ -10078,7 +10087,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
    * recusas: fora de sessão, sem pontos, zona sem `scavenge`,
    * `notScavengeable`, `inventoryFull` (C abriria slot novo). Recusado, nada
    * muda. Aceito: a cópia de C mais perto do topo vai ao inventário (REQ-70);
-   * com ou sem achado, o deck do tipo da zona é embaralhado pelo RNG.
+   * com ou sem achado, o deck do tipo da zona é embaralhado pelo RNG. As
+   * especializações podem poupar o ponto e dar a carta do topo (REQ-393).
    */
   scavenge(
     cardId: string,
@@ -10103,7 +10113,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       }
     }
 
-    if (this.props.turn.actionPoints < 1) {
+    const freeKey = this.turnEffectKey('freeScavenge')
+    if (this.props.turn.actionPoints < 1 && freeKey === null) {
       return left('noActionPoints')
     }
     const { zone } = catalog
@@ -10125,21 +10136,32 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     // REQ-159: inventário e, cheio, o inventário extra.
     const withCard = this.addReward(player, card)
     if (!rewardsEnabled && withCard === null) return left('inventoryFull')
-    const restricted = restrictedDebit(
-      player,
-      new Map([[zone.id, zone]]),
-      'actionPoints'
-    )
+    const restricted =
+      freeKey === null &&
+      restrictedDebit(player, new Map([[zone.id, zone]]), 'actionPoints')
     if (restricted) return left(restricted)
     const found = this.searchReward(zone.zoneType, cardId)
     const origin = { type: 'rewardDeck', zoneType: zone.zoneType } as const
-    if (found && withCard === null)
-      this.openReward(player, card, origin, { type: 'scavenge' }, ids)
-
-    this.spendActionPoint()
     const kept = found && withCard ? withCard : null
+    const extraKey = rewardsEnabled ? this.turnEffectKey('extraScavenge') : null
+    if (freeKey === null) this.spendActionPoint()
+    else this.registerTurnUse(freeKey)
+    if (extraKey !== null) this.registerTurnUse(extraKey)
+    const pending = found && withCard === null
+    const { player: after, extra } =
+      extraKey === null
+        ? { player: kept?.player ?? player, extra: null }
+        : this.deliverExtraScavenge(
+            kept?.player ?? player,
+            zone.zoneType,
+            catalog.cards,
+            ids,
+            !pending
+          )
+    if (pending) this.openReward(after, card, origin, { type: 'scavenge' }, ids)
+
     this.replaceActor(index, {
-      ...(kept ? kept.player : player),
+      ...after,
       ...(rewardsEnabled && kept
         ? {
             lastRewardDelivery: {
@@ -10164,6 +10186,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
                     : 'none'
                 : 'pending'
               : 'none',
+            ...(extra && { extra }),
           }
         : { cardId, found },
     })
@@ -10178,6 +10201,71 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       aggregateId: this.id,
     })
     return right(undefined)
+  }
+
+  private turnEffectKey(kind: 'freeScavenge' | 'extraScavenge') {
+    return turnEffectKey(
+      this.props.members[this.actorIndex()].player.specializations,
+      this.props.turn.effectUsage,
+      kind
+    )
+  }
+
+  private registerTurnUse(key: string): void {
+    this.props.turn = {
+      ...this.props.turn,
+      effectUsage: registerTurnUse(this.props.turn.effectUsage, key),
+    }
+  }
+
+  /**
+   * A carta do topo do deck da zona (REQ-393). Sem espaço, abre a escolha; se
+   * a carta procurada já vai abrir uma, volta ao fundo.
+   */
+  private deliverExtraScavenge(
+    player: TPlayerState,
+    zoneType: TPartyRewardDeck['zoneType'],
+    cards: readonly TCard[],
+    ids: IdGenerator | undefined,
+    canOpen: boolean
+  ): { player: TPlayerState; extra: TScavengeExtra | null } {
+    const [cardId, ...rest] =
+      this.rewardDecks.find((deck) => deck.zoneType === zoneType)?.cards ?? []
+    if (cardId === undefined) return { player, extra: null }
+    this.updateRewardDeck(zoneType, rest)
+    const origin = { type: 'rewardDeck', zoneType } as const
+    const card = cards.find(({ id }) => id === cardId)
+    if (card?.type === 'mount') {
+      const next = this.deliverMountReward(player, { cardId, origin }, ids)
+      return {
+        player: next,
+        extra: { cardId, delivery: player.mount ? 'returned' : 'none' },
+      }
+    }
+    if (
+      card?.type === 'attribute' ||
+      card?.type === 'item' ||
+      card?.type === 'equipment'
+    ) {
+      const added = this.addReward(player, card)
+      if (added)
+        return {
+          player: added.player,
+          extra: {
+            cardId,
+            delivery:
+              added.space === 'inventory' || added.space === 'mountInventory'
+                ? added.space
+                : 'none',
+          },
+        }
+      if (canOpen) {
+        this.openReward(player, card, origin, { type: 'scavenge' }, ids)
+        return { player, extra: { cardId, delivery: 'pending' } }
+      }
+    }
+    this.updateRewardDeck(zoneType, [...rest, cardId])
+    return { player, extra: { cardId, delivery: 'returned' } }
   }
 
   /** `DeckAdjusted` e, para cada classe cuja trava mudou, `DeckLockChanged` (REQ-65, REQ-87). */
@@ -10732,7 +10820,6 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     return right(undefined)
   }
 
-  /** Posição do membro da vez (D-63). */
   /** Os outros membros que podem receber este efeito fora de combate (REQ-389). */
   effectAllies(
     member: PartyMember,
@@ -10767,6 +10854,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       .map(({ id }) => id.toString())
   }
 
+  /** Posição do membro da vez (D-63). */
   private actorIndex(): number {
     return this.props.members.findIndex((member) =>
       member.id.equals(this.props.turn.memberId)

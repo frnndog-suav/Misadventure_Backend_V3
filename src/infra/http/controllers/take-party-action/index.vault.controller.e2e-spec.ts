@@ -50,6 +50,7 @@ type TPlayer = {
     cardId: string
     found: boolean
     delivery: 'inventory' | 'pending' | 'left' | 'none'
+    extra: { cardId: string; delivery: string } | null
   } | null
   availableActions: string[]
 }
@@ -205,6 +206,7 @@ describe('Cofre e Vasculhar (e2e)', () => {
       cardId: S,
       found: true,
       delivery: 'inventory',
+      extra: null,
     })
     expect(first.body.turn.actionPoints).toBe(2)
 
@@ -219,6 +221,7 @@ describe('Cofre e Vasculhar (e2e)', () => {
       cardId: S,
       found: false,
       delivery: 'none',
+      extra: null,
     })
 
     const saved = player(await get(party.id))
@@ -226,6 +229,7 @@ describe('Cofre e Vasculhar (e2e)', () => {
       cardId: S,
       found: false,
       delivery: 'none',
+      extra: null,
     })
     const decks = (await rawState(party.id)).rewardDecks as {
       cards: string[]
@@ -293,6 +297,7 @@ describe('Cofre e Vasculhar (e2e)', () => {
       cardId: S,
       found: true,
       delivery: 'left',
+      extra: null,
     })
     const decks = (await rawState(party.id)).rewardDecks as {
       cards: string[]
@@ -610,6 +615,7 @@ describe('Cofre e Vasculhar (e2e)', () => {
       cardId: S,
       found: false,
       delivery: 'none',
+      extra: null,
     })
     const rewritten = await rawState(party.id)
     expect(rewritten.schemaVersion).toBe(14)

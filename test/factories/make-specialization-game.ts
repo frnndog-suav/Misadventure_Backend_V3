@@ -101,6 +101,9 @@ export type TSetup = {
   nextZone?: Partial<TZoneCard>
   /** Ajudantes no grupo desde o começo, fora de combate. */
   helpers?: Partial<TPlayerState>[]
+  /** Deck de recompensas da zona em que a partida começa. */
+  reward?: string[]
+  actionPoints?: number
 }
 
 export const neighbor = 'fixture.old-mine'
@@ -122,6 +125,8 @@ export function setup({
   zone = {},
   nextZone = {},
   helpers = [],
+  reward = [],
+  actionPoints = 3,
 }: TSetup) {
   const harbor = makeUrbanZoneCard({ zoneActions: ['startEvent'], ...zone })
   const mine = makeZoneCard({
@@ -167,6 +172,14 @@ export function setup({
         cards: [{ cardId: (event ?? combatCard).id, copies: 1 }],
       })
     ),
+    ...(reward.length && {
+      rewardDecks: [
+        {
+          zoneType: harbor.zoneType,
+          cards: [...new Set(reward)].map((cardId) => ({ cardId, copies: 1 })),
+        },
+      ],
+    }),
   })
   const memberId = new UniqueEntityID(me)
   const base = makePlayerState()
@@ -216,10 +229,13 @@ export function setup({
       ...helpers.map((_, index) => new UniqueEntityID(`helper-${index + 1}`)),
     ],
     hostMemberId: memberId,
-    turn: { round: 1, memberId, actionPoints: 3 },
+    turn: { round: 1, memberId, actionPoints },
     config: GAME_CONFIG_DEFAULTS,
     rewardDecks: [...new Set([harbor.zoneType, mine.zoneType])].map(
-      (zoneType) => ({ zoneType, cards: [] })
+      (zoneType) => ({
+        zoneType,
+        cards: zoneType === harbor.zoneType ? reward : [],
+      })
     ),
     ...(seed !== undefined && { rngState: SeededRng.fromSeed(seed).state() }),
   })

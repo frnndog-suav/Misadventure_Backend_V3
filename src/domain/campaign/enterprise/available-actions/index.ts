@@ -6,6 +6,7 @@ import { artificerActive } from '../blacksmith'
 import { connectedZones } from '../connected-zones'
 import type { Party } from '../entities/party'
 import type { TPartyActionType } from '../party-action'
+import { turnEffectKey } from '../specializations'
 import type { TZoneQuestChoice } from '../zone-quests'
 
 /**
@@ -135,7 +136,15 @@ export function availableActions(
     actions.push('artificerWorkshop')
   const startEvent = canSpendPoint && canStartEvent
   if (startEvent && questChoices.length) actions.push('startEvent')
-  if (canSpendPoint && scavengeTargets.length > 0) {
+  // O Vasculhar grátis da vez entra mesmo sem pontos (REQ-393).
+  const freeScavenge =
+    member &&
+    turnEffectKey(
+      member.player.specializations,
+      turn.effectUsage,
+      'freeScavenge'
+    ) !== null
+  if ((canSpendPoint || freeScavenge) && scavengeTargets.length > 0) {
     actions.push('scavenge')
   }
   if (canSpendPoint && zoneActions.includes('useVault')) {

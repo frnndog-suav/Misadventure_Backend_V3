@@ -518,3 +518,191 @@ describe('REQ-395: Ladrão na vitória', () => {
     expect(rolls.sort()).toEqual(['ally-1', 'member-1'])
   })
 })
+
+describe('REQ-393: Vasculhar', () => {
+  const perTurn = (activation: TActivation) =>
+    passive([activation], {
+      duration: { kind: 'immediate' },
+      mark: null,
+      limit: { uses: 1, per: 'turn' },
+    })
+  const forager = spec('forager', 'Naturalista', [
+    perTurn({ kind: 'extraScavenge', count: 1 }),
+  ])
+  const gadgeteer = spec('gadgeteer', 'Engenhoqueiro', [
+    perTurn({ kind: 'freeScavenge' }),
+  ])
+  const rod = makeItemCard({
+    id: 'fixture.rod',
+    itemCategory: 'tool',
+    toolKind: 'fishing-rod',
+    scavengeZoneTypes: ['urban'],
+  })
+  const fish = makeItemCard({
+    id: 'fixture.fish',
+    itemCategory: 'material',
+    scavengeTool: 'fishing-rod',
+  })
+  const shell = makeItemCard({ id: 'fixture.shell', itemCategory: 'material' })
+  const filler = Array.from(
+    { length: GAME_CONFIG_DEFAULTS.inventoryCapacity },
+    (_, index) =>
+      makeItemCard({ id: `fixture.filler-${index}`, itemCategory: 'material' })
+  )
+  const full = (free: number) => [
+    { cardId: rod.id, quantity: 1 },
+    ...filler
+      .slice(0, GAME_CONFIG_DEFAULTS.inventoryCapacity - 1 - free)
+      .map(({ id }) => ({ cardId: id, quantity: 1 })),
+  ]
+  const scavenger = (
+    specializations: TSetup['specializations'],
+    { player, ...over }: Partial<TSetup> = {}
+  ) =>
+    setup({
+      specializations,
+      cards: [rod, fish, shell, ...filler],
+      zone: { zoneActions: ['scavenge'] },
+      reward: [fish.id, shell.id],
+      ...over,
+      player: { inventory: [{ cardId: rod.id, quantity: 1 }], ...player },
+    })
+  const scavenge = (game: TGame) =>
+    game.accept({ type: 'scavenge', cardId: fish.id })
+  const points = (game: TGame) => game.party().turn.actionPoints
+  const deckOf = (game: TGame) => game.party().rewardDecks[0].cards
+
+  it('REQ-393: o Engenhoqueiro poupa o ponto uma vez por vez', async () => {
+    const game = scavenger([gadgeteer])
+    const start = points(game)
+    expect(game.view().freeScavenge).toBe(true)
+    await scavenge(game)
+    expect(points(game)).toBe(start)
+    expect(game.view().freeScavenge).toBe(false)
+    game.reopen()
+    expect(game.view().freeScavenge).toBe(false)
+    await scavenge(game)
+    expect(points(game)).toBe(start - 1)
+  })
+
+  it('REQ-393: grátis mesmo com 0 pontos; sem o uso, a ação sai da lista', async () => {
+    const game = scavenger([gadgeteer], { actionPoints: 0 })
+    expect(game.view().availableActions).toContain('scavenge')
+    await scavenge(game)
+    expect(points(game)).toBe(0)
+    expect(game.view().availableActions).not.toContain('scavenge')
+    await expect(scavenge(game)).rejects.toThrow('noActionPoints')
+  })
+
+  it('REQ-393: a vez seguinte devolve os usos', async () => {
+    const game = scavenger([gadgeteer, forager])
+    await scavenge(game)
+    expect(game.party().turn.effectUsage).toHaveLength(2)
+    await game.accept({ type: 'endTurn' })
+    expect(game.party().turn.effectUsage).toBeUndefined()
+    expect(game.view().freeScavenge).toBe(true)
+  })
+
+  it('REQ-393: recusado, nenhum uso é gasto; trava não cumprida não ajuda', async () => {
+    const game = scavenger([gadgeteer, forager])
+    await expect(
+      game.accept({ type: 'scavenge', cardId: shell.id })
+    ).rejects.toThrow('notScavengeable')
+    expect(game.party().turn.effectUsage).toBeUndefined()
+    const locked = scavenger([gadgeteer, forager], { deckLockMet: false })
+    const start = points(locked)
+    expect(locked.view().freeScavenge).toBe(false)
+    await scavenge(locked)
+    expect(points(locked)).toBe(start - 1)
+    expect(locked.view().lastScavenge!.extra).toBeNull()
+  })
+
+  it('REQ-393: o Naturalista leva a carta do topo, uma vez por vez', async () => {
+    const game = scavenger([forager], {
+      reward: [fish.id, shell.id, shell.id],
+    })
+    await scavenge(game)
+    expect(game.view().lastScavenge).toEqual({
+      cardId: fish.id,
+      found: true,
+      delivery: 'inventory',
+      extra: { cardId: shell.id, delivery: 'inventory' },
+    })
+    expect(game.player().inventory).toHaveLength(3)
+    expect(deckOf(game)).toEqual([shell.id])
+    await scavenge(game)
+    expect(game.view().lastScavenge).toMatchObject({
+      found: false,
+      extra: null,
+    })
+    expect(deckOf(game)).toEqual([shell.id])
+  })
+
+  it('REQ-393: sem a carta procurada, a extra ainda vem; deck vazio não dá nada', async () => {
+    const game = scavenger([forager], { reward: [fish.id] })
+    await scavenge(game)
+    expect(game.view().lastScavenge).toMatchObject({ found: true, extra: null })
+    await game.accept({ type: 'endTurn' })
+
+    const other = scavenger([forager])
+    Object.assign(other.party().rewardDecks[0], { cards: [shell.id] })
+    await scavenge(other)
+    expect(other.view().lastScavenge).toMatchObject({
+      found: false,
+      delivery: 'none',
+      extra: { cardId: shell.id, delivery: 'inventory' },
+    })
+  })
+
+  it('REQ-393: sem espaço só para a extra, abre a escolha', async () => {
+    for (const choice of ['leave', 'keep'] as const) {
+      const game = scavenger([forager], { player: { inventory: full(1) } })
+      await scavenge(game)
+      const [reward] = game.party().pendingRewards
+      expect(reward.cardId).toBe(shell.id)
+      expect(game.view().lastScavenge).toMatchObject({
+        delivery: 'inventory',
+        extra: { cardId: shell.id, delivery: 'pending' },
+      })
+      game.reopen()
+      await game.accept({
+        type: 'resolveReward',
+        rewardId: reward.id,
+        choice,
+        ...(choice === 'keep' && {
+          discard: [{ cardId: filler[0].id, space: 'inventory', copies: 1 }],
+        }),
+      })
+      expect(game.view().lastScavenge).toEqual({
+        cardId: fish.id,
+        found: true,
+        delivery: 'inventory',
+        extra: {
+          cardId: shell.id,
+          delivery: choice === 'keep' ? 'inventory' : 'left',
+        },
+      })
+      expect(deckOf(game)).toEqual(choice === 'keep' ? [] : [shell.id])
+    }
+  })
+
+  it('REQ-393: sem espaço para as duas, a extra volta ao fundo', async () => {
+    const game = scavenger([forager], { player: { inventory: full(0) } })
+    await scavenge(game)
+    const [reward, ...others] = game.party().pendingRewards
+    expect(others).toEqual([])
+    expect(reward.cardId).toBe(fish.id)
+    expect(deckOf(game)).toEqual([shell.id])
+    await game.accept({
+      type: 'resolveReward',
+      rewardId: reward.id,
+      choice: 'leave',
+    })
+    expect(game.view().lastScavenge).toEqual({
+      cardId: fish.id,
+      found: true,
+      delivery: 'left',
+      extra: { cardId: shell.id, delivery: 'returned' },
+    })
+  })
+})
