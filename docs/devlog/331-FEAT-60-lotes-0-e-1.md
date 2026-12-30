@@ -33,7 +33,7 @@ Fazer a especialização valer na partida: a base que lê os efeitos (lote 0) e 
 - A revisão achou um travamento no combate em grupo: com dois efeitos juntos em quem não era o dono da vez de campanha, a escolha saía no nome errado e ninguém conseguia resolver. A falha já existia para equipamentos. Agora a escolha é de quem reagiu, com testes para o ajudante e para o jogador.
 - O nocaute retomado de um save antigo não lia os efeitos da especialização. Agora lê.
 - Fica registrado, sem mudança: um custo igual ao maior ou menor modificador não conta a aura recebida em combate. Nenhuma carta usa esse custo hoje.
-- O ferreiro só oferece o extra na lista quando nenhum slot do tipo serve, nem depois de refinar. É a regra da FEAT-17 e não mudou. Na espada de `content/base`, o extra é aceito pela ação, mas não aparece na lista.
+- O ferreiro só oferece o extra na lista quando nenhum slot do tipo serve, nem depois de refinar. É a regra da FEAT-17 e não mudou. Na Espada Longa do Escudeiro, o extra aparece para encantamentos de efeito; para os de elemento, a lista mostra o caminho pelo refino.
 
 ## Como verificar
 

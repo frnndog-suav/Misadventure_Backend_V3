@@ -1,6 +1,6 @@
 // T-278. Campanhas da FEAT-60 (lotes 0 e 1): usadas no E2E e, pela linha de
 // comando, para criar os grupos de validação na API que o autor já subiu.
-// Uso: node test/prepare-feat-60.cjs   (FEAT60_API_URL muda o endereço da API)
+// Uso: node test/prepare-feat-60.cjs [chaves]   (FEAT60_API_URL muda a API)
 /* global require, module, process, console, fetch, structuredClone, AbortSignal, URL */
 /* eslint-disable @typescript-eslint/no-require-imports */
 const assert = require('node:assert/strict')
@@ -9,7 +9,7 @@ const BASE = {
   combat: 'base.goblin-raiders',
   sword: 'base.squire-longsword',
   potion: 'base.red-potion',
-  enchantmentMaterial: 'base.moonpetal',
+  enchantmentMaterial: '123-123-123.lingote-de-ferro',
 }
 
 /** `expected`: modificadores do primeiro jogador logo depois de preparar. */
@@ -168,7 +168,7 @@ function preparePlayer(
       },
     }
     player.gold = 300
-    player.inventory = [{ cardId: ids.enchantmentMaterial, quantity: 2 }]
+    player.inventory = [{ cardId: ids.enchantmentMaterial, quantity: 6 }]
   }
 }
 
@@ -309,7 +309,9 @@ async function main() {
     ])
   }
   try {
+    const keys = process.argv.slice(2)
     for (const scenario of SCENARIOS) {
+      if (keys.length && !keys.includes(scenario.key)) continue
       const { id } = await createCampaign({ api, change }, scenario)
       console.log(
         JSON.stringify({ key: scenario.key, id, ...scenario.expected })

@@ -804,4 +804,4 @@ POST {{baseUrl}}/parties/{{party60}}/actions
 Content-Type: application/json
 Idempotency-Key: {{$guid}}
 
-{"type":"visitBlacksmith","operations":[{"operation":"enchant","target":{"location":"equipment","slot":"weapon"},"enchantmentId":"crown-flame","extra":true}]}
+{"type":"visitBlacksmith","operations":[{"operation":"enchant","target":{"location":"equipment","slot":"weapon"},"enchantmentId":"fio-de-fiscal","extra":true}]}
