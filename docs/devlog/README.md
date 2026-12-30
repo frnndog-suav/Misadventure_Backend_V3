@@ -347,3 +347,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 317 | T-259 e T-260 | [Prévia do Reforço em grupo e id do Ferreiro Arcano](317-T-259-T-260-correcoes.md) | aguardando revisão |
 | 318 | CHORE | [Planejamento e verificação por escopo](318-chore-fluxo.md) | aguardando revisão |
 | 319 | T-261 | [Grupo com classe inativa](319-T-261.md) | aguardando revisão |
+| 320 | T-262 | [Travas e textos das classes](320-T-262.md) | aguardando revisão |

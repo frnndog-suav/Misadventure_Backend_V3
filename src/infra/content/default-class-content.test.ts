@@ -36,8 +36,11 @@ it('REQ-275: as 12 classes da base têm texto e 4 especializações cada', async
     for (const option of definition.specializations) {
       expect(option.effects).toEqual([])
       expect(option.flavorText ?? null).toBeNull()
-      expect(option.description?.length).toBeGreaterThan(0)
-      expect(option.description?.length).toBeLessThanOrEqual(600)
+      expect(option.description).toBe(
+        option.id === 'arcane-smith'
+          ? 'Pode pôr um encantamento além do limite nos próprios equipamentos.'
+          : null
+      )
     }
   }
 })

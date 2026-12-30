@@ -42,6 +42,7 @@ describe('GET /catalog/classes (e2e)', () => {
       artAssetId: null,
       imageUrl: null,
       thumbnailUrl: null,
+      lockMinimums: { strength: 10, endurance: 10 },
       specializations: [],
       strengths: ['Aguenta a linha de frente.', 'Dano alto corpo a corpo.'],
       weaknesses: ['Pouca defesa contra magia.'],

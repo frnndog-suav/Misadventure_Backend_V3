@@ -5,7 +5,7 @@ import {
   makeEffect,
 } from '../../../../../test/factories/make-card'
 
-import { isClassActive, isSpecializationActive } from '.'
+import { isClassActive, isSpecializationActive, lockMinimumsOf } from '.'
 
 const locks = { lockOneEssential: 18, lockTwoEssentials: 10 }
 
@@ -209,5 +209,27 @@ describe('isSpecializationActive', () => {
     expect(
       isSpecializationActive({ ...knight, build, essentialAttributes: [] })
     ).toBe(false)
+  })
+})
+
+it('REQ-329: reforco e adicional acompanham o laboratorio', () => {
+  const config = {
+    essentialAttributes: ['strength', 'endurance'],
+    reinforcedAttributes: ['strength', 'endurance'],
+    additionalAttributes: ['spirit'],
+    lockOneEssential: 18,
+    lockTwoEssentials: 10,
+    lockSpecializationAdditional: 6,
+    lockSpecializationReinforcement: 4,
+  } as const
+  expect(lockMinimumsOf(config)).toEqual({
+    strength: 14,
+    endurance: 14,
+    spirit: 6,
+  })
+  expect(lockMinimumsOf({ ...config, lockTwoEssentials: 12 })).toEqual({
+    strength: 16,
+    endurance: 16,
+    spirit: 6,
   })
 })

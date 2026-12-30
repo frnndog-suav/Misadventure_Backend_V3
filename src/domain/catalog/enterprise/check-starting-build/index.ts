@@ -1,4 +1,7 @@
-import { isClassActive } from '@/domain/catalog/enterprise/class-lock'
+import {
+  isClassActive,
+  lockMinimumsOf,
+} from '@/domain/catalog/enterprise/class-lock'
 import type { TBuildEntry } from '@/domain/catalog/enterprise/build-input'
 import {
   ATTRIBUTES,
@@ -81,13 +84,7 @@ export function checkStartingBuild({
   }
 
   const { essentialAttributes } = classDefinition
-  const required =
-    essentialAttributes.length === 1
-      ? config.lockOneEssential
-      : config.lockTwoEssentials
-  const lockMinimums = Object.fromEntries(
-    essentialAttributes.map((attribute) => [attribute, required])
-  ) as Partial<Record<TAttribute, number>>
+  const lockMinimums = lockMinimumsOf({ essentialAttributes, ...config })
   const deckLockMet = isClassActive({
     build: lockBuild,
     essentialAttributes,
