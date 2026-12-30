@@ -503,6 +503,7 @@ Entregue JSON **só quando pedirem**. Fichas e JSON com o mesmo conteúdo; JSON 
 - Efeitos da FEAT-60 (CONTRATO v1.201), só em `effects` de equipamento e montaria; nunca em item, atributo, zona, dimensão ou habilidade. Condições: `whileHealthPercent` e `whileEquipped` (pelo menos um filtro) usam `cost: []`, `duration: { "kind": "whileSourceActive" }` e só modificadores ou aura. Aura: `combatAuraFlat`, passiva, vale em combate para o dono e os aliados, e entre auras vale a maior. Momentos: `onBasicAttack` e `onCombatCycleEnd` pedem outra duração (`immediate` ou de combate). `limit: { "uses": 2, "per": "combat" }` (ou `"combatTurn"`) só em efeito com gatilho de combate. `extraEnchantment` é só de especialização.
 - Lote 2 da FEAT-60, em equipamento e montaria. Use `whileTargetEnemyType` com 1 a 11 tipos em `enemyTypes`, sem custo, com `whileSourceActive` e somente `modifierFlat` de `attack`, `accuracy` ou `piercing`. O bônus vale uma vez por alvo compatível. Para reagir ao dano de uma habilidade, use `onElementAbilityDamage` com `element`, nas mesmas combinações de `onBasicAttack`, inclusive `limit`. Dispara uma vez por uso que tira vida de ao menos um inimigo. Para fuga e vantagem elemental, `fleeTargetModifier` e `elementalAdvantageOverride` também aceitam `trigger: null`, `cost: []` e `whileSourceActive`.
 - Lote 3 da FEAT-60 (CONTRATO v1.205), em equipamento e montaria. `whileTargetHealthPercent` (`percent` de 1 a 100 e `op`) e `whileFirstStrike` seguem as combinações de `whileTargetEnemyType`. `whileSlotEmpty`, com 1 a 8 `slots`, usa `cost: []`, `whileSourceActive` e modificadores, aura ou `extraAttack`. `onLifeCostPaid` segue as combinações de `onBasicAttack`, inclusive `limit`. `enemyAuraFlat` é passiva, com `trigger: null`, `cost: []`, `whileSourceActive` e `amount` de −1 para baixo. Como passivos: `whileHandCount` e `whileInventoryResourceCount` só agem com modificadores ou aura; `extraAttack` aceita `trigger: null`, `whileEquipped`, `whileSlotEmpty` ou `whileHealthPercent`.
+- Lote 4 da FEAT-60 (CONTRATO v1.208), em equipamento e montaria. `whileUsingAbility` vale só na habilidade usada que passa em todos os filtros (`forms`, `elements`, `sourceTags` e `maxHealthPercent`; lista vazia ou `null` = qualquer), com `cost: []`, `whileSourceActive` e `modifierFlat` de `attack`, `accuracy` ou `piercing`, `abilityVigorCostModifier` ou `channelChargeModifier`. `channelChargeModifier` também aceita `trigger: null`. `enemyDebuffBoost` é passiva, com `trigger: null`. `chooseNextAbilityElement` e `gainBaseHealth` com `whileSourceActive` são só de especialização: não use em carta.
 - `status: "draft"` por padrão; `"published"` só se pedirem e se as dependências estiverem publicadas.
 - Imagem já cadastrada: `artAssetId`. Sem imagem: `artAssetId: null` e `imageUrl: null`.
 
@@ -1050,6 +1051,7 @@ type Trigger =
   | { kind: 'onLifeCostPaid' }
   | { kind: 'whileTargetHealthPercent'; percent: number; op: Comparison }
   | { kind: 'whileFirstStrike' }
+  | { kind: 'whileUsingAbility'; forms: Array<'targeted' | 'projectile' | 'area' | 'continuous' | 'channeled' | 'passive'>; elements: Array<Element>; sourceTags: Array<string>; maxHealthPercent: number | null }
   | { kind: 'whileSlotEmpty'; slots: Array<EquipmentSlot> }
   | { kind: 'whileHealthPercent'; percent: number; op: Comparison }
   | { kind: 'whileEquipped'; slots: Array<EquipmentSlot>; tags: Array<string> }
@@ -1210,6 +1212,9 @@ type Activation =
   | { kind: 'forbidAttackBoost' }
   | { kind: 'combatAuraFlat'; changes: Array<{ modifier: Modifier; amount: number }> }
   | { kind: 'enemyAuraFlat'; changes: Array<{ modifier: Modifier; amount: number }> } // amount ≤ -1
+  | { kind: 'abilityVigorCostModifier'; percent: number } // só com whileUsingAbility
+  | { kind: 'channelChargeModifier'; amount: number }
+  | { kind: 'enemyDebuffBoost'; amount: number; cycles: number }
   | { kind: 'extraAttack'; count: number }
   | { kind: 'skipEnemyTurn'; count: number }
   | { kind: 'swapCombatOrder' }

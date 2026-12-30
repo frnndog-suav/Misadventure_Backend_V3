@@ -108,7 +108,11 @@ it('REQ-346: os efeitos pendentes são de especializações vazias e válidos', 
   }))
   const root = await mkdtemp(join(tmpdir(), 'feat-60-'))
   try {
-    await cp('content', root, { recursive: true })
+    // Sem as imagens, que o teste não lê.
+    await cp('content', root, {
+      recursive: true,
+      filter: (path) => !/^content[\\/]assets($|[\\/])/.test(path),
+    })
     await writeFile(join(root, 'base', 'class.json'), JSON.stringify(merged))
     expect(await loadContent(root)).toMatchObject({ ok: true })
   } finally {

@@ -254,5 +254,238 @@
         "mark": "buff"
       }
     ]
+  },
+  "archer": {
+    "description": "Suas habilidades de Projétil ganham +4 de Ataque e custam 15% menos Vigor.",
+    "effects": [
+      {
+        "text": "Suas habilidades de Projétil ganham +4 de Ataque e custam 15% menos Vigor.",
+        "trigger": {
+          "kind": "whileUsingAbility",
+          "forms": ["projectile"],
+          "elements": [],
+          "sourceTags": [],
+          "maxHealthPercent": null
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "attack",
+                "amount": 4
+              }
+            ]
+          },
+          {
+            "kind": "abilityVigorCostModifier",
+            "percent": -15
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ]
+  },
+  "elemental-fist": {
+    "description": "Suas habilidades elementais de manoplas e garras ganham +5 de Ataque e custam 20% menos Vigor.",
+    "effects": [
+      {
+        "text": "Suas habilidades elementais de manoplas e garras ganham +5 de Ataque e custam 20% menos Vigor.",
+        "trigger": {
+          "kind": "whileUsingAbility",
+          "forms": [],
+          "elements": [
+            "earth",
+            "water",
+            "fire",
+            "air",
+            "frost",
+            "electric",
+            "organic",
+            "toxic",
+            "arcane",
+            "dark",
+            "celestial",
+            "draconic",
+            "cosmic",
+            "sonic",
+            "psychic",
+            "blood",
+            "spiritual"
+          ],
+          "sourceTags": ["Manopla", "Garra"],
+          "maxHealthPercent": null
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "attack",
+                "amount": 5
+              }
+            ]
+          },
+          {
+            "kind": "abilityVigorCostModifier",
+            "percent": -20
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ]
+  },
+  "draconic": {
+    "description": "Ganhe +4 de vida base. Suas habilidades Dracônicas ganham +5 de Ataque e custam 20% menos Vigor.",
+    "effects": [
+      {
+        "text": "Ganhe +4 de vida base.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "gainBaseHealth",
+            "amount": 4
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      },
+      {
+        "text": "Suas habilidades Dracônicas ganham +5 de Ataque e custam 20% menos Vigor.",
+        "trigger": {
+          "kind": "whileUsingAbility",
+          "forms": [],
+          "elements": ["draconic"],
+          "sourceTags": [],
+          "maxHealthPercent": null
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "attack",
+                "amount": 5
+              }
+            ]
+          },
+          {
+            "kind": "abilityVigorCostModifier",
+            "percent": -20
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ]
+  },
+  "fiendish": {
+    "description": "Com metade da vida ou menos, suas habilidades Obscuras ganham +6 de Ataque.",
+    "effects": [
+      {
+        "text": "Com metade da vida ou menos, suas habilidades Obscuras ganham +6 de Ataque.",
+        "trigger": {
+          "kind": "whileUsingAbility",
+          "forms": [],
+          "elements": ["dark"],
+          "sourceTags": [],
+          "maxHealthPercent": 50
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "attack",
+                "amount": 6
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ]
+  },
+  "summoner": {
+    "description": "Suas habilidades Canalizadas pedem 1 carga a menos, no mínimo 1.",
+    "effects": [
+      {
+        "text": "Suas habilidades Canalizadas pedem 1 carga a menos, no mínimo 1.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "channelChargeModifier",
+            "amount": -1
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ]
+  },
+  "occultist": {
+    "description": "Os efeitos negativos que você aplica em inimigos reduzem 2 a mais e duram 1 ciclo a mais.",
+    "effects": [
+      {
+        "text": "Os efeitos negativos que você aplica em inimigos reduzem 2 a mais e duram 1 ciclo a mais.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "enemyDebuffBoost",
+            "amount": 2,
+            "cycles": 1
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ]
+  },
+  "elemental": {
+    "description": "Uma vez por combate, escolha o elemento da sua próxima habilidade.",
+    "effects": [
+      {
+        "text": "Uma vez por combate, escolha o elemento da sua próxima habilidade.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "chooseNextAbilityElement"
+          }
+        ],
+        "duration": {
+          "kind": "untilNextCombatEnd"
+        },
+        "mark": "buff",
+        "limit": {
+          "uses": 1,
+          "per": "combat"
+        }
+      }
+    ]
   }
 }

@@ -56,7 +56,10 @@ export type TEffectCard =
 
 type TEffectSource =
   | TEffectCard
-  | ({ type: 'specialization' } & Pick<TSpecializationDefinition, 'effects'>)
+  | ({ type: 'specialization' | 'enchantment' } & Pick<
+      TSpecializationDefinition,
+      'effects'
+    >)
 
 /** Inteiro de `min` a `max` (sem `max` = sem teto). */
 type Range = readonly [min: number, max?: number]
@@ -823,7 +826,9 @@ export function checkEffects(card: TEffectSource, report: TEffectReport): void {
     checkSourcedEffect(
       draft,
       path,
-      ['specialization', 'equipment', 'mount'].includes(card.type),
+      ['specialization', 'enchantment', 'equipment', 'mount'].includes(
+        card.type
+      ),
       card.type === 'specialization',
       report
     )

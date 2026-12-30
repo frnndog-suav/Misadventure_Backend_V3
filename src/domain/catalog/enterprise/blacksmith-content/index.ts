@@ -163,7 +163,7 @@ export function checkBlacksmith(
       report(`${path}.effects`, 'empty')
     }
     checkEffects(
-      { type: 'specialization', effects: enchantment.effects },
+      { type: 'enchantment', effects: enchantment.effects },
       (field, reason) => report(`${path}.${field}`, reason)
     )
     enchantment.effects.forEach((effect, effectIndex) => {

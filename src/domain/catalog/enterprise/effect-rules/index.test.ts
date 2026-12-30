@@ -23,7 +23,7 @@ import {
 } from '../../../../../test/factories/make-card'
 
 import { makeLibraryAbility } from '../../../../../test/factories/make-library-ability'
-import { checkEventOutcomeEffect, EFFECT_KINDS } from '.'
+import { checkEffects, checkEventOutcomeEffect, EFFECT_KINDS } from '.'
 
 /** Problemas de uma carta sozinha, como `[campo, motivo]`. */
 function problems(card: TCard): [string, string][] {
@@ -1209,6 +1209,131 @@ describe('REQ-352: variantes da FEAT-60', () => {
     ).toEqual(['effects[0].trigger.slots'])
   })
 
+  // Lote 4: habilidade usada, cargas, debuffs, vida base e janela de escolha.
+  const using = {
+    kind: 'whileUsingAbility',
+    forms: ['projectile'],
+    elements: [],
+    sourceTags: [],
+    maxHealthPercent: null,
+  } as const
+  const cheaper: TActivation = {
+    kind: 'abilityVigorCostModifier',
+    percent: -15,
+  }
+  const charges: TActivation = { kind: 'channelChargeModifier', amount: -1 }
+  const curse: TActivation = { kind: 'enemyDebuffBoost', amount: 2, cycles: 1 }
+  const vitality: TActivation = { kind: 'gainBaseHealth', amount: 4 }
+  const choose = {
+    cost: [],
+    activation: [{ kind: 'chooseNextAbilityElement' }],
+    duration: { kind: 'untilNextCombatEnd' },
+    mark: 'buff',
+    limit: { uses: 1, per: 'combat' },
+  } as const
+  const sourced = (
+    type: 'specialization' | 'enchantment',
+    effect: Partial<TEffect>
+  ) => {
+    const found: [string, string][] = []
+    checkEffects({ type, effects: [makeEffect(effect)] }, (path, reason) =>
+      found.push([path, reason])
+    )
+    return found
+  }
+  const byAbility = [
+    { ...whole, trigger: using, activation: [flat, cheaper, charges] },
+    { ...whole, activation: [charges] },
+    { ...whole, activation: [curse] },
+  ]
+
+  it('REQ-379: aceita os formatos do lote 4 em especialização, equipamento e montaria', () => {
+    for (const effect of byAbility) {
+      expect(sourced('specialization', effect)).toEqual([])
+      expect(problems(gear(effect))).toEqual([])
+      expect(
+        problems(makeMountCard({ effects: [makeEffect(effect)] }))
+      ).toEqual([])
+    }
+  })
+
+  it('REQ-379: vida base passiva e janela de escolha só na especialização', () => {
+    for (const effect of [{ ...whole, activation: [vitality] }, choose]) {
+      const refusal = ['effects[0].activation[0]', 'unknownEffectKind']
+      expect(sourced('specialization', effect)).toEqual([])
+      expect(sourced('enchantment', effect)).toContainEqual(refusal)
+      expect(problems(gear(effect))).toContainEqual(refusal)
+    }
+  })
+
+  it('REQ-379: item e atributo recusam os formatos do lote 4', () => {
+    for (const [effect, path] of [
+      [byAbility[0], 'effects[0].trigger'],
+      [byAbility[1], 'effects[0].activation[0]'],
+      [byAbility[2], 'effects[0].activation[0]'],
+      [choose, 'effects[0].activation[0]'],
+    ] as [Partial<TEffect>, string][]) {
+      const refusal = [path, 'unknownEffectKind']
+      expect(
+        problems(potion({ ...effect, cost: [{ kind: 'consumeSelf' }] }))
+      ).toContainEqual(refusal)
+      expect(
+        problems(
+          makeAttributeCard({
+            attributeKind: 'enhanced',
+            effects: [makeEffect(effect)],
+          })
+        )
+      ).toContainEqual(refusal)
+    }
+  })
+
+  it.each([
+    [
+      'desconto sem a condição',
+      { ...whole, activation: [cheaper] },
+      'effects[0].activation[0]',
+    ],
+    [
+      'Defesa pela habilidade',
+      { ...whole, trigger: using, activation: [aura] },
+      'effects[0].activation[0]',
+    ],
+    [
+      'debuff mais forte com condição',
+      { ...whole, trigger: wounded, activation: [curse] },
+      'effects[0].activation[0]',
+    ],
+    [
+      'cargas com outra duração',
+      { ...whole, activation: [charges], duration: { kind: 'infinite' } },
+      'effects[0].activation[0]',
+    ],
+    [
+      'escolha sem limite',
+      { ...choose, limit: undefined },
+      'effects[0].activation[0]',
+    ],
+    [
+      'escolha com custo',
+      { ...choose, cost: [{ kind: 'spendVigor', amount: 5 }] },
+      'effects[0].activation[0]',
+    ],
+    [
+      'escolha com outra duração',
+      { ...choose, duration: { kind: 'immediate' } },
+      'effects[0].activation[0]',
+    ],
+  ] as [string, Partial<TEffect>, string][])(
+    'REQ-379: %s é recusado na especialização',
+    (_, effect, path) => {
+      expect(sourced('specialization', effect)).toContainEqual([
+        path,
+        'unknownEffectKind',
+      ])
+    }
+  )
+
   it('REQ-352: habilidade recusa os formatos novos', () => {
     const ability = (effect: Partial<TEffect>) =>
       makeEquipmentCard({
@@ -1222,7 +1347,14 @@ describe('REQ-352: variantes da FEAT-60', () => {
           }),
         ],
       })
-    for (const trigger of [target, damage, ...onTarget, slotEmpty, lifePaid])
+    for (const trigger of [
+      target,
+      damage,
+      ...onTarget,
+      slotEmpty,
+      lifePaid,
+      using,
+    ])
       expect(
         problems(ability({ ...draw, trigger, limit: undefined }))
       ).toContainEqual(['abilities[0].effects[0].trigger', 'unknownEffectKind'])
@@ -1232,7 +1364,14 @@ describe('REQ-352: variantes da FEAT-60', () => {
         ['abilities[0].effects[0].limit', 'unknownEffectKind'],
       ])
     )
-    for (const activation of [aura, enemyAura(-4)])
+    for (const activation of [
+      aura,
+      enemyAura(-4),
+      cheaper,
+      charges,
+      curse,
+      ...choose.activation,
+    ])
       expect(
         problems(
           ability({ ...growth, limit: undefined, activation: [activation] })

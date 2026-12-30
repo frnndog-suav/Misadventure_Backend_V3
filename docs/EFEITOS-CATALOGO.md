@@ -1,6 +1,6 @@
 # Catálogo de variações de efeitos
 
-> **Versão:** 1.5 · **Data:** 2026-12-30 · **Situação:** **validado pelo autor de forma provisória** (todas as variações `entra`; pode ser revisto em qualquer nova validação)
+> **Versão:** 1.6 · **Data:** 2026-12-30 · **Situação:** **validado pelo autor de forma provisória** (todas as variações `entra`; pode ser revisto em qualquer nova validação)
 >
 > Uma linha por variação de **gatilho**, **custo**, **ativação** e **duração**, generalizada a partir dos exemplos de README 13.1 a 13.4 (e 13.6) em um `kind` (inglês `camelCase`) com parâmetros tipados. É o catálogo de III.3: o autor decide o que entra e o que sai. Só existe no backend; o contrato carrega os tipos que o frontend precisa (D-96).
 
@@ -129,6 +129,7 @@ A FEAT-11 não executa gatilhos (D-95). Todos os `entra` são tipos do modelo; a
 | `whileTargetHealthPercent` | `percent: int [1..100]` (da vida máxima do alvo, antes do golpe); `op`. Mesmas combinações de `whileTargetEnemyType`. | "Contra inimigos com metade da vida ou menos, ganhe +2 de Ataque." | 13.1, 8.8 | FEAT-60, só especialização, equipamento e montaria | entra |
 | `whileFirstStrike` | — . Primeiro ataque do dono no combate, contra um alvo que ainda não agiu. Mesmas combinações de `whileTargetEnemyType`. | "No seu primeiro ataque do combate, se o alvo ainda não agiu, ganhe +8 de Ataque." | 13.1, 8.8 | FEAT-60, só especialização, equipamento e montaria | entra |
 | `whileSlotEmpty` | `slots: EquipmentSlot[] [1..8]`. Equipamento quebrado ou sem o Pico ainda ocupa o slot. | "Sem arma em uso, faça 1 ataque básico a mais por turno." | 13.1, 8.8 | FEAT-60, só no passivo de especialização, equipamento e montaria | entra |
+| `whileUsingAbility` | `forms: AbilityForm[]`; `elements: Element[]`; `sourceTags: string[]` (lista vazia = qualquer); `maxHealthPercent: int [1..100] \| null`. Vale só na habilidade usada que passa em todos os filtros. Sem custo, `whileSourceActive`; `modifierFlat` de `attack`, `accuracy` ou `piercing`, `abilityVigorCostModifier` e `channelChargeModifier`. | "Suas habilidades de Projétil ganham +4 de Ataque." | 13.1, 8.8 | FEAT-60, só especialização, equipamento e montaria | entra |
 | `whileEquipped` | `slots: EquipmentSlot[] (opc.)`; `tags: texto[] (opc.)` — pelo menos 1 filtro | "Com uma espada em uso (`slots: [weapon], tags: [espada]`)." | 13.1, 8.8 | FEAT-60, só no passivo de especialização, equipamento e montaria | entra |
 | `whileGold` | `value: int ≥0`; `op` | "Se tiver 30 ou mais moedas de ouro." | 13.1 | a definir | entra |
 
@@ -203,11 +204,15 @@ Use em efeito de zona sem gatilho ou custo, com duração `whileInThisZone` ou `
 | `modifierPercent` | `changes: { modifier: Modifier, percent: int }[] [1..7]` (negativo reduz; fator somado com mínimo ×0, 7.4) | "+20% de Defesa." / "−10% de Celeridade." | 13 (passivo), 7.4 | FEAT-11 (só com duração, REQ-104) | entra |
 | `combatAuraFlat` | `changes: { modifier: Modifier, amount: int }[] [1..7]`, passivo com `whileSourceActive` | "Em combate, você e seus aliados ganham +2 de Defesa." Entre auras, vale a maior. | 8.8, B.39 | FEAT-60, só especialização, equipamento e montaria | entra |
 | `enemyAuraFlat` | `changes: { modifier: Modifier, amount: int ≤−1 }[] [1..7]`, passivo sem condição, com `whileSourceActive` | "Em combate, os inimigos perdem 4 de Precisão." Entre auras, vale a maior redução; mínimo 0. | 8.8, B.39 | FEAT-60, só especialização, equipamento e montaria | entra |
+| `abilityVigorCostModifier` | `percent: int` (negativo desconta), só com `whileUsingAbility` | "Suas habilidades de Projétil custam 15% menos Vigor." | 8.8, B.39 | FEAT-60, só especialização, equipamento e montaria | entra |
+| `channelChargeModifier` | `amount: int` (negativo reduz; mínimo 1 carga), passivo ou com `whileUsingAbility` | "Suas habilidades Canalizadas pedem 1 carga a menos." | 8.8, B.39 | FEAT-60, só especialização, equipamento e montaria | entra |
+| `enemyDebuffBoost` | `amount: int ≥0`; `cycles: int ≥0`, passivo sem condição | "Os efeitos negativos que você aplica em inimigos reduzem 2 a mais e duram 1 ciclo a mais." | 8.8, B.39 | FEAT-60, só especialização, equipamento e montaria | entra |
+| `chooseNextAbilityElement` | — . Efeito ativado, sem gatilho nem custo, com `limit` e `untilNextCombatEnd`. Abre a janela de escolha com os 17 elementos. | "Uma vez por combate, escolha o elemento da sua próxima habilidade." | 8.8, B.39 | FEAT-60, só especialização | entra |
 | `zeroModifiers` | `modifiers: Modifier[] [1..7]` | "Zere Celeridade e Defesa." | 13.3 | a definir | entra |
 | `attributeValueMultiplier` | `attribute: Attribute`; `factor: int ≥2` | "Uma carta do atributo X vale 2." | 13.3 | a definir (o motor ainda não executa) | entra |
 | `effectDamage` | `amount: int ≥1` | "Cause 10 de dano no oponente (dano de efeito, 19.2)." | 13.3 | FEAT-13 | entra |
 | `enemyModifierFlat` | `changes: { modifier: Modifier, amount: int }[] [1..7]` | "Reduza o ataque do oponente em 5." | 13.3 | FEAT-13 | entra |
-| `gainBaseHealth` | `amount: int ≥1` (bônus permanente de vida base, 9.1) | "Aumente sua vida base em 2." | nova (9.1) | a definir | entra |
+| `gainBaseHealth` | `amount: int ≥1` (bônus permanente de vida base, 9.1) | "Aumente sua vida base em 2." | nova (9.1) | FEAT-60, só no passivo de especialização | entra |
 
 ### Interação de cartas (só entre deck, mão e pilha de descarte, 13.3)
 
@@ -380,3 +385,4 @@ Use em efeito de zona sem gatilho ou custo, com duração `whileInThisZone` ou `
 | 1.3 | 2026-12-30 | Coluna Executa conferida no código (T-273): as variações sem execução voltam a `a definir`, e os custos já executados ganham a FEAT. Novas da FEAT-60: `extraEnchantment`, `combatAuraFlat`, `onBasicAttack`, `onCombatCycleEnd`, `whileHealthPercent`, `whileEquipped` e o campo opcional `limit` (`uses: int ≥1`; `per: combatTurn | combat`), que limita quantas vezes um efeito com gatilho de combate resolve. |
 | 1.4 | 2026-12-30 | FEAT-60, lote 2. Bônus por tipo do alvo, dano por habilidade elemental e passivos de fuga e vantagem elemental. |
 | 1.5 | 2026-12-30 | FEAT-60, lote 3. Novas: `whileTargetHealthPercent`, `whileFirstStrike`, `whileSlotEmpty`, `onLifeCostPaid` e `enemyAuraFlat`. Passam a executar como passivo: `whileHandCount`, `whileInventoryResourceCount` e `extraAttack`. |
+| 1.6 | 2026-12-30 | FEAT-60, lote 4. Novas: `whileUsingAbility`, `abilityVigorCostModifier`, `channelChargeModifier`, `enemyDebuffBoost` e `chooseNextAbilityElement`. `gainBaseHealth` passa a executar como passivo, só na especialização. |
