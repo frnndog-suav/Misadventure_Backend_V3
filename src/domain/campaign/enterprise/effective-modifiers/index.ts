@@ -11,6 +11,8 @@ import {
 import type { TEffect } from '@/domain/catalog/enterprise/value-objects/effect'
 import {
   passiveApplies,
+  strongestAuras,
+  type TCombatAura,
   type TPassiveContext,
 } from '@/domain/campaign/enterprise/passive-effects'
 import { activeSpecializations } from '@/domain/campaign/enterprise/specializations'
@@ -34,6 +36,8 @@ export type TEffectiveModifiersInput = Readonly<{
   mountCard?: TMountCard | null
   /** Com a trava cumprida, valem como equipamento em uso (REQ-344). */
   specializations?: TPlayerState['specializations']
+  /** Auras dos participantes do combate, a do próprio jogador primeiro (REQ-348). */
+  auras?: readonly TCombatAura[]
   statuses?: readonly TPlayerStatus[]
   /** Estado dos equipamentos em uso (REQ-148); o que falta é o estado padrão. */
   equipmentStates?: TWornStates
@@ -159,7 +163,10 @@ function isPassiveModifierEffect(effect: TEffect, context: TPassiveContext) {
   return (
     passiveApplies(effect, context) &&
     effect.activation.every(
-      ({ kind }) => kind === 'modifierFlat' || kind === 'modifierPercent'
+      ({ kind }) =>
+        kind === 'modifierFlat' ||
+        kind === 'modifierPercent' ||
+        kind === 'combatAuraFlat'
     )
   )
 }
@@ -196,6 +203,7 @@ function compose(
     equipmentStates,
     refineBonusPercent = 0,
     specializations,
+    auras = [],
     statuses = [],
     abilityOwner,
     combat,
@@ -298,6 +306,11 @@ function compose(
     for (const effect of effects)
       if (isPassiveModifierEffect(effect, context))
         addActivations(effect.activation)
+  }
+
+  for (const [modifier, { name, amount }] of strongestAuras(auras)) {
+    open(() => name)
+    addFixed(modifier, amount * 100)
   }
 
   const disabledIds = new Set(

@@ -282,6 +282,11 @@ export type TActivation =
   | Readonly<{ kind: 'forbidTrade' }>
   /** README 13.3 e 17.5: só na Passiva de um inimigo (REQ-337). */
   | Readonly<{ kind: 'forbidAttackBoost' }>
+  /** Para o dono e os jogadores do mesmo combate; entre auras, a maior (REQ-348). */
+  | Readonly<{
+      kind: 'combatAuraFlat'
+      changes: readonly TModifierChange<'amount'>[]
+    }>
   /** README 25.3: encantamentos além do limite; só em especialização (REQ-345). */
   | Readonly<{ kind: 'extraEnchantment'; count: number }>
   | Readonly<{

@@ -38,6 +38,7 @@ import { InMemoryCardCatalog } from '../../../../../test/fakes/in-memory-card-ca
 import { sequentialIds } from '../../../../../test/fakes/sequential-ids'
 import { InMemoryPartiesRepository } from '../../../../../test/repositories/in-memory-parties-repository'
 import { TakePartyActionUseCase } from '@/domain/campaign/application/use-cases/take-party-action'
+import { PartyPresenter } from '@/infra/http/presenters/party-presenter'
 import { DrizzlePartyMapper } from './drizzle-party-mapper'
 
 // FEAT-60: efeitos das especializações (REQ-344 a REQ-353).
@@ -191,6 +192,59 @@ function setup({
     modifiers: () => party.combatPlayerModifiers(cardMap)!,
     breakdown: () =>
       party.combatPlayerModifierBreakdown(cardMap, () => undefined)!,
+    /** O combate já começado vira um combate em grupo com estes aliados de IA. */
+    joinAllies(...allies: Partial<TPlayerState>[]) {
+      const combat = party.combatSnapshot().combat!
+      const members = [
+        party.members[0],
+        ...allies.map((ally, index) =>
+          PartyMember.create(
+            {
+              characterName: `Aliado ${index + 1}`,
+              kind: 'aiHelper',
+              player: makePlayerState({
+                peak: 30,
+                vigor: 30,
+                health: 26,
+                ...ally,
+              }),
+            },
+            new UniqueEntityID(`ally-${index + 1}`)
+          )
+        ),
+      ]
+      const ids = members.map(({ id }) => id.toString())
+      party = makeParty({
+        status: 'inSession',
+        members,
+        hostMemberId: memberId,
+        turnOrder: members.map(({ id }) => id),
+        turn: { round: 1, memberId, actionPoints: 2 },
+        config: GAME_CONFIG_DEFAULTS,
+        rewardDecks: [{ zoneType: 'urban', cards: [] }],
+        combatZone: 'urban',
+        combat: {
+          ...combat,
+          order: [...ids, ...combat.enemies.map(({ id }) => id)],
+          group: {
+            priority: ids,
+            participants: ids.map((id) => ({
+              memberId: id,
+              condition: 'standing' as const,
+              knockedOut: false,
+              revived: false,
+              peakDelta: 0,
+              vigorDelta: 0,
+            })),
+            lastAttacker: {},
+          },
+        },
+      })
+      party.loadSpecializations(catalog.classes)
+    },
+    view: (index = 0) =>
+      PartyPresenter.toHTTP(party, cardMap, catalog.classes).members[index]
+        .player,
     /** Grava e lê pelo mapper, como fechar e reabrir a partida. */
     reopen() {
       party = DrizzlePartyMapper.toDomain({
@@ -463,4 +517,108 @@ it('REQ-352: a mesma condição vale num equipamento', async () => {
   await game.start()
 
   expect(game.modifiers().attack).toBe(11)
+})
+
+const aura = (amount: number) =>
+  passive([
+    { kind: 'combatAuraFlat', changes: [{ modifier: 'defense', amount }] },
+  ])
+const knight = spec('knight', 'Cavaleiro', [aura(2)])
+const granted = (specializationId: string) => ({
+  playerClass: 'warrior' as const,
+  specializationId,
+  deckLockMet: true,
+})
+
+describe('REQ-348: Cavaleiro', () => {
+  it('REQ-348: no solo, só vale em combate', async () => {
+    const game = setup({ specializations: [knight] })
+    expect(game.view().effectiveModifiers.defense).toBe(6)
+
+    await game.start()
+
+    expect(game.modifiers().defense).toBe(9)
+    expect(game.view().modifierBreakdown.defense).toContainEqual({
+      label: 'Cavaleiro',
+      operation: 'add',
+      amount: 2,
+    })
+  })
+
+  it('REQ-348: um golpe de 15 causa 6 em vez de 9', async () => {
+    const hit = async (specializations: TSpecializationDefinition[]) => {
+      const game = setup({
+        specializations,
+        enemy: {
+          modifiers: {
+            ...makeEnemy().modifiers,
+            attack: 15,
+            accuracy: 1000,
+            celerity: 0,
+          },
+        },
+        player: {
+          modifiers: { ...makePlayerState().modifiers, evasion: 0 },
+        },
+      })
+      await game.start()
+      await game.endTurn()
+      return 26 - game.player().health
+    }
+    expect(await hit([knight])).toBe(6)
+    expect(await hit([])).toBe(9)
+  })
+
+  it('REQ-348: o aliado do mesmo combate recebe a parcela, e dois Cavaleiros não somam', async () => {
+    const game = setup({ specializations: [knight] })
+    await game.start()
+    game.joinAllies({ specializations: [granted('knight')] }, {})
+
+    expect(game.modifiers().defense).toBe(9)
+    for (const ally of [1, 2]) {
+      const view = game.view(ally)
+      expect(view.effectiveModifiers.defense).toBe(9)
+      expect(
+        view.modifierBreakdown.defense.filter(
+          ({ label }) => label === 'Cavaleiro'
+        )
+      ).toEqual([{ label: 'Cavaleiro', operation: 'add', amount: 2 }])
+    }
+  })
+
+  it('REQ-348: quem não participa não recebe, e o nocaute encerra a aura', async () => {
+    const game = setup({ specializations: [] })
+    await game.start()
+    game.joinAllies({ specializations: [granted('knight')] }, {})
+    // O catálogo do teste não tem o Cavaleiro; o efeito já veio carregado.
+    const { group } = game.party().combatSnapshot().combat!
+    const [, knightEntry, other] = group!.participants
+    const withKnight = () => {
+      const [, ally] = game.party().members
+      Object.assign(ally.player, {
+        specializations: [
+          { ...granted('knight'), name: 'Cavaleiro', effects: knight.effects },
+        ],
+      })
+    }
+    withKnight()
+    expect(game.modifiers().defense).toBe(9)
+
+    Object.assign(other, { condition: 'escaped' })
+    expect(game.view(2).effectiveModifiers.defense).toBe(6)
+
+    Object.assign(knightEntry, { condition: 'knockedOut' })
+    expect(game.modifiers().defense).toBe(6)
+  })
+
+  it('REQ-348: entre auras vale a maior, e um bônus comum continua somando', async () => {
+    const game = setup({
+      specializations: [knight],
+      weapon: { effects: [aura(1), passive([flat('defense', 1)])] },
+    })
+    await game.start()
+
+    // (5 + 2 + 1) × 1,3 = 10,4
+    expect(game.modifiers().defense).toBe(10)
+  })
 })

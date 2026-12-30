@@ -2,6 +2,7 @@ import type {
   TCard,
   TEquipmentCard,
   TEquipmentSlot,
+  TModifier,
 } from '@/domain/catalog/enterprise/value-objects/card'
 import type {
   TComparison,
@@ -88,4 +89,42 @@ export function passiveApplies(
     )
   })
   return held.length >= duration.count
+}
+
+/** Bônus de combate que uma fonte dá ao dono e aos aliados (REQ-348). */
+export type TCombatAura = Readonly<{
+  name: string
+  changes: Extract<
+    TEffect['activation'][number],
+    { kind: 'combatAuraFlat' }
+  >['changes']
+}>
+
+export function combatAurasOf(
+  sources: readonly Readonly<{ name: string; effects: readonly TEffect[] }>[],
+  context: TPassiveContext
+): TCombatAura[] {
+  return sources.flatMap(({ name, effects }) =>
+    effects.flatMap((effect) =>
+      passiveApplies(effect, context)
+        ? effect.activation.flatMap((entry) =>
+            entry.kind === 'combatAuraFlat'
+              ? [{ name, changes: entry.changes }]
+              : []
+          )
+        : []
+    )
+  )
+}
+
+/** Entre auras vale o maior valor por modificador (D-251 c); no empate, a primeira. */
+export function strongestAuras(auras: readonly TCombatAura[]) {
+  const best = new Map<TModifier, { name: string; amount: number }>()
+  for (const { name, changes } of auras)
+    for (const { modifier, amount } of changes) {
+      const current = best.get(modifier)
+      if (!current || amount > current.amount)
+        best.set(modifier, { name, amount })
+    }
+  return best
 }

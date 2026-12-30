@@ -463,6 +463,7 @@ function playerToHTTP(
     equipmentStates: player.equipmentStates,
     refineBonusPercent: party.config.refineBonusPercent,
     specializations: player.specializations,
+    auras: party.memberCombatAuras(member, cards),
     statuses: player.statuses,
     abilityOwner: player,
     mountCard: mountCardOf(player, cards),

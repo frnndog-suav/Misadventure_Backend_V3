@@ -59,6 +59,10 @@ import type {
   TZoneEffect,
 } from '@/domain/catalog/enterprise/value-objects/effect'
 import {
+  combatAurasOf,
+  type TCombatAura,
+} from '@/domain/campaign/enterprise/passive-effects'
+import {
   activeSpecializations,
   type TSpecializationSource,
   type TStatusSource,
@@ -1586,16 +1590,14 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     if (!state) return null
     const index = this.combatActorIndex(state)
     const player = this.props.members[index].player
+    const focused = this.focusCombat(state, index)
     return modifierBreakdown({
       ...this.combatModifierInput(
         player,
         cards,
+        focused,
         this.combatEquipment(player, cards),
-        this.conditionalCombatStatuses(
-          player,
-          cards,
-          this.focusCombat(state, index)
-        ),
+        this.conditionalCombatStatuses(player, cards, focused),
         undefined,
         false
       ),
@@ -3355,6 +3357,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         this.combatModifierInput(
           player,
           cards,
+          battle,
           equipment,
           conditional,
           power,
@@ -3376,9 +3379,69 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     })
   }
 
+  /**
+   * Auras que valem para o jogador no combate (REQ-348): as dele e as dos
+   * participantes de pé. `state` ausente = o combate ainda não começou.
+   */
+  private combatAuras(
+    player: TPlayerState,
+    cards: ReadonlyMap<string, TCard>,
+    state: TCombatState | null | undefined
+  ): TCombatAura[] {
+    const from = (owner: TPlayerState) => {
+      const equipment = EQUIPMENT_SLOTS.flatMap((slot) => {
+        const card = this.equippedCard(owner, slot, cards)
+        return card &&
+          !owner.brokenEquipment?.includes(slot) &&
+          equipmentWorks(card, owner.peak)
+          ? [card]
+          : []
+      })
+      const mount = mountCardOf(owner, cards)
+      return combatAurasOf(
+        [
+          ...activeSpecializations(owner.specializations),
+          ...equipment,
+          ...(mount ? [mount] : []),
+        ],
+        {
+          health: owner.health,
+          maxHealth: maxHealthOf(owner),
+          equipment,
+        }
+      )
+    }
+    const allies = state?.group
+      ? this.standingCombatMembers(state).filter(
+          ({ memberId }) => memberId !== state.memberId
+        )
+      : []
+    return [...from(player), ...allies.flatMap((ally) => from(ally.player))]
+  }
+
+  /** As auras de um participante, para a composição fora do turno dele. */
+  memberCombatAuras(
+    member: PartyMember,
+    cards: ReadonlyMap<string, TCard>
+  ): TCombatAura[] {
+    const state = this.props.combat
+    const id = member.id.toString()
+    if (
+      !state ||
+      (state.group
+        ? !this.standingCombatMembers(state).some(
+            ({ memberId }) => memberId === id
+          )
+        : state.memberId !== id)
+    )
+      return []
+    return this.combatAuras(member.player, cards, { ...state, memberId: id })
+  }
+
   private combatModifierInput(
     player: TPlayerState,
     cards: ReadonlyMap<string, TCard>,
+    state: TCombatState | null | undefined,
     equipment: TEquipmentCard[],
     conditional: readonly TPlayerStatus[],
     power: number | undefined,
@@ -3386,6 +3449,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
   ): TEffectiveModifiersInput {
     return {
       ...player,
+      auras: this.combatAuras(player, cards, state),
       equipment,
       cards,
       mountCard: mountCardOf(player, cards),
@@ -3530,6 +3594,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     const input = this.combatModifierInput(
       paid,
       cards,
+      state,
       this.combatEquipment(paid, cards),
       this.conditionalCombatStatuses(
         paid,
@@ -4276,7 +4341,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     const resolved = target
       ? resolvePlayerAbility(
           state,
-          this.combatPlayer(changed, cards),
+          this.combatPlayer(changed, cards, undefined, false, state),
           {
             id: option.effectId,
             form: 'targeted',

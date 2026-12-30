@@ -205,6 +205,7 @@ const AMOUNT: Rule = { ints: { amount: GE1 } }
 const ACTIVATIONS: Record<TActivationKind, Rule> = {
   forbidTrade: NONE,
   forbidAttackBoost: NONE,
+  combatAuraFlat: { changes: 'amount' },
   extraEnchantment: countOf(GE1),
   restrictPayment: {
     lists: { costKinds: [0], attributes: [0] },
