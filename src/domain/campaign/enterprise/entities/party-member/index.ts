@@ -17,6 +17,7 @@ import type { TMarketVisitResult } from '../../market-trade'
 import type { TExpansions } from '../../markets'
 import type { TMountState } from '../../mount'
 import type { TPlayerStatus } from '../../player-status'
+import { activeSpecializations } from '../../specializations'
 import type { TEventResult, THandCopy } from '../../random-event'
 import type { TVault } from '../../vault'
 import type {
@@ -136,12 +137,30 @@ export function emptyEquipment(): Record<TEquipmentSlot, string | null> {
   ) as Record<TEquipmentSlot, string | null>
 }
 
-/** ⌊baseHealth × (100 + peak) ÷ 100⌋ (README 7.4; REQ-34). */
+/**
+ * ⌊baseHealth × (100 + peak) ÷ 100⌋ (README 7.4; REQ-34). A vida base das
+ * especializações ativas entra antes do Pico (REQ-374).
+ */
 export function maxHealthOf({
   baseHealth,
   peak,
-}: Pick<TPlayerState, 'baseHealth' | 'peak'>): number {
-  return Math.floor((baseHealth * (100 + peak)) / 100)
+  specializations,
+}: Pick<TPlayerState, 'baseHealth' | 'peak' | 'specializations'>): number {
+  const base = activeSpecializations(specializations)
+    .flatMap(({ effects }) => effects)
+    .filter(
+      ({ trigger, cost, duration }) =>
+        trigger === null &&
+        !cost.length &&
+        duration.kind === 'whileSourceActive'
+    )
+    .flatMap(({ activation }) => activation)
+    .reduce(
+      (total, entry) =>
+        entry.kind === 'gainBaseHealth' ? total + entry.amount : total,
+      baseHealth
+    )
+  return Math.floor((base * (100 + peak)) / 100)
 }
 
 /** Membro do grupo (D-27). Só nasce dentro de `Party.create` (README 28.1). */

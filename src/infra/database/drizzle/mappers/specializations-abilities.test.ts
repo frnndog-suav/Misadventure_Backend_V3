@@ -436,3 +436,90 @@ describe('REQ-375: Invocador', () => {
     expect(game.combat().abilities[0].amplify).not.toBeNull()
   })
 })
+
+const draconic = spec('draconic', 'Dracônico', [
+  passive([{ kind: 'gainBaseHealth', amount: 4 }]),
+])
+
+describe('REQ-374: vida base da especialização', () => {
+  const maxHealth = (options: Partial<Parameters<typeof setup>[0]>) =>
+    setup({ specializations: [draconic], ...options }).view().maxHealth
+
+  it('REQ-374: soma antes do Pico, sem mudar a vida nem a base', () => {
+    const { baseHealth, health, maxHealth } = setup({
+      specializations: [draconic],
+    }).view()
+    // (20 + 4) × 1,3 = 31,2.
+    expect({ baseHealth, health, maxHealth }).toEqual({
+      baseHealth: 20,
+      health: 26,
+      maxHealth: 31,
+    })
+  })
+
+  it('REQ-374: com Pico 0 são 4, e sem a trava nada muda', () => {
+    expect(maxHealth({ player: { peak: 0, health: 20 } })).toBe(24)
+    expect(maxHealth({ deckLockMet: false })).toBe(26)
+  })
+
+  it('REQ-374: num equipamento não vale', () => {
+    expect(
+      maxHealth({ specializations: [], weapon: { effects: draconic.effects } })
+    ).toBe(26)
+  })
+
+  it('REQ-374: a cura usa o teto novo', async () => {
+    const game = setup({
+      specializations: [draconic],
+      weapon: {
+        abilities: [
+          ability({
+            target: 'self',
+            power: null,
+            effects: [
+              makeEffect({
+                cost: [],
+                activation: [{ kind: 'heal', amount: 50 }],
+              }),
+            ],
+          }),
+        ],
+      },
+    })
+    await game.start()
+    await game.useAbility('strike')
+    expect(game.player().health).toBe(31)
+  })
+
+  it('REQ-374: a condição de vida usa o teto novo', async () => {
+    const wounded = spec('wounded', 'Ferido', [
+      passive([flat('attack', 3)], {
+        trigger: { kind: 'whileHealthPercent', percent: 50, op: 'lte' },
+      }),
+    ])
+    // 15 de 31 é metade; de 26, não.
+    for (const [specializations, attack] of [
+      [[wounded, draconic], 9],
+      [[wounded], 5],
+    ] as const) {
+      const game = setup({
+        specializations: [...specializations],
+        player: { ...sure, health: 15 },
+      })
+      await game.start()
+      expect(game.modifiers().attack).toBe(attack)
+    }
+  })
+
+  it('REQ-374: perder a trava limita a vida; recuperá-la não cura', () => {
+    const game = setup({
+      specializations: [draconic],
+      player: { health: 31, build: [] },
+    })
+    game.view()
+    game.adjustDeck('charisma')
+    expect(game.view()).toMatchObject({ health: 26, maxHealth: 26 })
+    game.adjustDeck('strength')
+    expect(game.view()).toMatchObject({ health: 26, maxHealth: 31 })
+  })
+})

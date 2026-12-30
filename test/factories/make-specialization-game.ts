@@ -8,7 +8,9 @@ import {
   PartyMember,
   type TPlayerState,
 } from '@/domain/campaign/enterprise/entities/party-member'
-import type {
+import {
+  ATTRIBUTES,
+  type TAttribute,
   TCard,
   TEnemy,
   TEquipmentCard,
@@ -295,6 +297,22 @@ export function setup({
         createdAt: party.createdAt,
         savedAt: party.savedAt,
       } as never)
+    },
+    /** Troca o deck inteiro por cartas básicas deste atributo. */
+    adjustDeck(attribute: TAttribute) {
+      // Todas, para o deck antigo não virar carta de coleção.
+      const cards = ATTRIBUTES.map((entry) =>
+        makeAttributeCard({
+          id: `fixture.basic-${entry}`,
+          attributes: [entry],
+        })
+      )
+      const result = party.adjustDeck(
+        [{ cardId: `fixture.basic-${attribute}`, copies: 60 }],
+        { cards, classes: catalog.classes },
+        fixedClock('2026-12-30T12:00:00Z').now()
+      )
+      if (result.isLeft()) throw new Error(JSON.stringify(result.value))
     },
     async start() {
       await accept({ type: 'startEvent' })

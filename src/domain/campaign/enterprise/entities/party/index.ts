@@ -10452,6 +10452,7 @@ function rebuildPlayerDeck(
   rng: SeededRng
 ): Pick<
   TPlayerState,
+  | 'health'
   | 'playerClasses'
   | 'specializations'
   | 'deck'
@@ -10528,6 +10529,11 @@ function rebuildPlayerDeck(
       ? defaultModifiers(config)
       : player.modifiers
   return {
+    // Sem a trava, a vida base da especialização sai do teto (REQ-374).
+    health: Math.min(
+      player.health,
+      maxHealthOf({ ...player, specializations })
+    ),
     playerClasses,
     ...(specializations && { specializations }),
     deck,

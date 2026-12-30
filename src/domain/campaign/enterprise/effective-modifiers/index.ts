@@ -267,7 +267,9 @@ function compose(
     cards,
     health,
     maxHealth:
-      baseHealth === undefined ? undefined : maxHealthOf({ baseHealth, peak }),
+      baseHealth === undefined
+        ? undefined
+        : maxHealthOf({ baseHealth, peak, specializations }),
     equipment: working,
     slots,
     target,
