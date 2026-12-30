@@ -37,3 +37,13 @@ A campanha desse teste foi apagada. A do frontend é `c03dc71d-1c71-48d3-9d18-53
 **Atenção:** `validate:content` recompila `dist`, usado pelo servidor. A API continuou respondendo depois disso.
 
 **Commit:** `content/publish blank report for ability reveal (feat-59)`
+
+## Revisão 2026-12-30 — FEAT-59 validada
+
+CONTRATO 1.193 · ROADMAP 1.165. O frontend validou o cenário 5 na tela (health 1.191, sem MSW, devlog 595 de lá) e conferiu os cenários 3 e 6 por HTTP. A FEAT-59 está `validado` nos dois lados. Os dois documentos ficaram iguais às cópias recebidas, sem mudança de formato nem de código.
+
+O cenário 2 (atacar o inimigo protegido sem Reforço) não foi testado na tela. Ele é coberto por `take-party-action/index.combat.controller.e2e-spec.ts`, que espera 200 e o dano no alvo. O teste foi lido, não executado de novo nesta etapa.
+
+Com isso, não há tarefa aberta na spec, e nenhuma FEAT do Momento 2 espera o outro lado. O próximo passo do ROADMAP §3 é o teste da campanha com IA pelo autor.
+
+**Commit:** `docs/record oppressive presence validation (feat-59)`

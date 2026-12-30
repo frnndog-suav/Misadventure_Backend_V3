@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.192 · **Data:** 2026-12-30
+> **Versão do contrato:** 1.193 · **Data:** 2026-12-30
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -6453,7 +6453,7 @@ type DomainEvent = /* cabeçalho atual */ & (
 2. Ajudante ferido usa Recuperar → `recovered` com `healed: true`. Com a vida cheia → `false`.
 3. Reenviar o pedido com a mesma chave → os mesmos acontecimentos, com os mesmos `id`.
 
-### FEAT-59 — Inimigos que impedem o Reforço — `implementado (BE)`
+### FEAT-59 — Inimigos que impedem o Reforço — `validado`
 
 README 13.3, 17.5, 19.3 e B.38 (AL2); SPEC-FRONTEND T-412. **Altera** a FEAT-52, a FEAT-11 (`Activation`) e a FEAT-43. **Ordem de entrega (v1.184):** o frontend precisa conhecer `forbidAttackBoost` antes de a habilidade entrar no conteúdo.
 
@@ -6895,3 +6895,4 @@ interface ActivatableEffect {
 | 1.190 | 2026-12-29 | BE e FE | Aditivo FEAT-57, busca unitária no descarte em aventura e recusa attributeNotInDiscard. |
 | 1.191 | 2026-12-30 | BE | Aditivo FEAT-57 (busca no descarte) `implementado (BE)` (T-270), sem mudança de formato. Esclarecido o caso de mão com limite ativo. |
 | 1.192 | 2026-12-30 | FE | FEAT-57 e aditivo `validado`: cenário 4 e recusa `attributeNotInDiscard` contra a API real (health 1.191), sem MSW (devlog 593). O caso de mão com limite ativo fica com os testes do backend. FEAT-59 (cenário 5) segue em validação. Sem mudança de formato. |
+| 1.193 | 2026-12-30 | FE | FEAT-59 `validado`: cenário 5 na tela, com Laudo em Branco contra o Rei das Catacumbas, e cenários 3 e 6 por HTTP (health 1.191), sem MSW (devlog 595). O cenário 2 fica com os testes do backend. Sem mudança de formato. |
