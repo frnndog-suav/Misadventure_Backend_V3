@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.162 · **Data:** 2026-12-30
+> **Versão da spec:** 1.163 · **Data:** 2026-12-30
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -835,7 +835,7 @@ README 6.5, 12.2 e 13.3, CONTRATO 1.191 (aditivo da FEAT-57), FEAT-11 e FEAT-57.
 
 ### FEAT-60 — Efeitos das especializações (README 8.2, 8.8, 13, B.39)
 
-Planejamento de 2026-12-30, aprovado pelo autor. Contrato: lotes 0 e 1 `validado` (v1.198); lote 2 `proposto (BE)` (v1.199). Decisões: D-249 a D-255. Altera REQ-275 e REQ-330: cada especialização ganha `effects` e `description` quando o efeito dela funciona.
+Planejamento de 2026-12-30, aprovado pelo autor. Contrato: lotes 0 e 1 `validado` (v1.198); lote 2 `acordado` (v1.201). Decisões: D-249 a D-255. Altera REQ-275 e REQ-330: cada especialização ganha `effects` e `description` quando o efeito dela funciona.
 
 **Lotes.** Só os lotes 0 a 2 têm requisitos. Os outros são detalhados antes de começar, com textos, números e variantes aprovados pelo autor.
 
@@ -867,7 +867,7 @@ Exemplos abaixo: Guerreiro com Pico 30, vida máxima 26 e nenhum outro modificad
 
 **Lote 2.** Pico 30, vida máxima 26, trava cumprida e nenhum outro modificador.
 
-- **REQ-354 — Bônus contra um tipo de inimigo.** Dado um passivo com `whileTargetEnemyType`, quando o dono ataca (ataque básico, ataque extra ou habilidade com Poder), então os modificadores do efeito entram na soma fixa, antes do Pico, só contra o alvo cujo bloco tem algum dos `enemyTypes`. Alvo com dois tipos da lista → conta uma vez. Em Área, cada alvo usa o próprio valor. Vale para quem iniciou e para quem entrou no combate. Dano de efeito não muda (README 19.2). O bônus não entra em `effectiveModifiers`, em `modifierBreakdown` nem em `statuses`. A IA que simula o combate usa o mesmo cálculo.
+- **REQ-354 — Bônus contra um tipo de inimigo.** Dado um passivo com `whileTargetEnemyType`, quando o dono ataca (ataque básico, ataque extra ou habilidade com Poder), então os modificadores do efeito entram na soma fixa, antes do Pico, só contra o alvo cujo bloco tem algum dos `enemyTypes`. Alvo com dois tipos da lista → conta uma vez. Em Área, cada alvo usa o próprio valor. Vale para quem iniciou e para quem entrou no combate. Dano de efeito não muda (README 19.2). O bônus não entra em `effectiveModifiers`, em `modifierBreakdown` nem em `statuses`. A prévia do Reforço com `targetId` já o inclui; sem `targetId`, não. A IA que simula o combate usa o mesmo cálculo.
 - **REQ-355 — Necromante.** (a) Ataque 9 contra Morto-vivo e 5 contra os demais, inclusive no mesmo combate. (b) Dado Vigor 20, quando o golpe dele derrota inimigos, então o Vigor vai a 25, uma vez por golpe mesmo que uma Área derrote três, e nunca passa do Pico (28 → 30). Vale também no golpe que encerra o combate. Inimigo derrotado por um aliado não restaura.
 - **REQ-356 — Exorcista.** Ataque 10 contra `spirit`, `demon` ou `undead`, e 5 contra os demais.
 - **REQ-357 — Elementalista.** Dado dano 20 antes do elemento, então a vantagem dá 30 em vez de 25. Neutro (20) e desvantagem (15) não mudam. O bônus de elemento do equipamento continua somando: +10% → 32. Vale no dano de efeito com elemento. Entre passivos e status com `elementalAdvantageOverride`, vale o maior.
@@ -1668,7 +1668,7 @@ Contrato necessário: já `acordado` (CONTRATO v1.185). Sem migração do Drizzl
 
 ### FEAT-60 — Efeitos das especializações
 
-Contrato: FEAT-60, lotes 0 e 1 `validado` (v1.198); lote 2 `proposto (BE)` (v1.199). Execução pela D-249. O frontend avisou em 2026-12-30 que aceita os formatos; a mesma trava vale para os tipos novos dos próximos lotes.
+Contrato: FEAT-60, lotes 0 e 1 `validado` (v1.198); lote 2 `acordado` (v1.201). Execução pela D-249. O frontend avisou em 2026-12-30 que aceita os formatos; a mesma trava vale para os tipos novos dos próximos lotes.
 
 **Lote 0 — Base**
 
@@ -1964,3 +1964,4 @@ O código espera o contrato `acordado`. A gravação em `content/base/class.json
 | 1.160 | 2026-12-30 | FEAT-60 `acordado` pelo frontend (CONTRATO v1.196): Gladiador com status único que cresce (REQ-351, D-251 d) e aviso de efeito ativado. CONTEUDO-CLASSES v1.3. Sem código. |
 | 1.161 | 2026-12-30 | FEAT-60, lotes 0 e 1 concluídos: T-271 a T-278 (CONTRATO v1.197, devlog 331). Nome e efeitos da especialização vêm do catálogo a cada uso; o save guarda só a concessão e a trava. REQ-353 diz de quem é a escolha no combate em grupo. |
 | 1.162 | 2026-12-30 | FEAT-60, lote 2 planejado: REQ-354 a REQ-361, D-253 a D-255, T-279 a T-283 (README B.39, CONTRATO v1.199, devlog 333). Sem código. |
+| 1.163 | 2026-12-30 | FEAT-60, lote 2: contrato `acordado` (v1.201). REQ-354 inclui a prévia do Reforço com `targetId`. |
