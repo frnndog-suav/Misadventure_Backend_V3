@@ -867,6 +867,29 @@ describe('REQ-316: informações do inimigo', () => {
     ])
     expect(infos(await started(setup))).toEqual([[], []])
   })
+  it('REQ-338 — FEAT-59 5: revelar as habilidades de quem impede o Reforço', async () => {
+    const presence = ability({
+      id: 'presence',
+      form: 'passive',
+      effects: [
+        {
+          ...effect([{ kind: 'forbidAttackBoost' }]),
+          duration: { kind: 'infinite' },
+          mark: 'buff',
+        },
+      ],
+    })
+    const game = await started({
+      item: effect([{ ...single, info: ['abilities'] }]),
+      enemy: { abilities: [presence] },
+    })
+    expect(game.view().boostTargetIds).toEqual([])
+    await game.activate(game.enemyId())
+    expect(infos(game)[0]).toEqual(['abilities'])
+    expect(game.view().card.enemies[0].abilities.map(({ id }) => id)).toContain(
+      'presence'
+    )
+  })
   it('todos sem escolha, exceto derrotados', async () => {
     const game = await started({ item: effect([all]) })
     game.battle().enemies[1].health = 0

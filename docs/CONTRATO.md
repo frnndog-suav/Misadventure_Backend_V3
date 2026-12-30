@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.186 · **Data:** 2026-12-29
+> **Versão do contrato:** 1.187 · **Data:** 2026-12-29
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -6359,7 +6359,7 @@ README 18.1, 28.1 e B.34 (AH6). **Sem mudança de formato, tela ou MSW.** A prim
 2. Com cada classe, Pico 10 e sem equipamento, o ataque básico fere todo inimigo comum.
 3. Rodar o ajuste duas vezes dá o mesmo resultado que uma.
 
-### FEAT-56 — Técnica de classe no combate — `acordado`
+### FEAT-56 — Técnica de classe no combate — `implementado (BE)`
 
 README 8.9 e B.38 (AL1); SPEC-FRONTEND T-386. **Altera** a FEAT-53, a FEAT-13 (`CombatAction`) e a FEAT-03. **Ordem de entrega:** o frontend precisa aceitar a ausência de `usesPerTurn` antes de o backend atualizado entrar em uso.
 
@@ -6418,7 +6418,7 @@ interface PlayerState {
 4. Um efeito que tira uma carta do meio → as outras mantêm a ordem.
 5. Encerrar e reabrir a sessão → mesma lista, na mesma ordem.
 
-### FEAT-58 — Avisos de mercado, ferreiro e recuperação — `acordado`
+### FEAT-58 — Avisos de mercado, ferreiro e recuperação — `implementado (BE)`
 
 README 11.4 e B.35 (AI2); SPEC-FRONTEND T-405. **Altera** a FEAT-21 (`DomainEvent`). **Ordem de entrega:** o frontend precisa conhecer os três tipos antes de o backend enviá-los, porque um tipo desconhecido faz o cliente recusar a resposta inteira.
 
@@ -6881,3 +6881,4 @@ interface ActivatableEffect {
 | 1.184 | 2026-12-29 | BE | Aditivo FEAT-39 "Grupo sem a trava cumprida" `acordado`. FEAT-56 a FEAT-59 e aditivo "Travas e textos diretos das classes" `proposto (BE)`: recusas em grupo e remoção da chave (56), `copyId` do descarte (57), cenário 1 e o que os ajudantes fazem (58), forma do efeito, `boostTargetIds`, ordem de entrega e os cinco inimigos aprovados (59), onde `lockMinimums` sai e levantamento dos efeitos (39). Tipos sem mudança. |
 | 1.185 | 2026-12-29 | FE | FEAT-56 a FEAT-59 e aditivo "Travas e textos diretos das classes" `acordado`, sem mudança de formato nem de cenários. Dois esclarecimentos, a confirmar pelo BE: quando `available` da Técnica é `true` (56); o efeito fica fora de `statuses` e não é removível (59). O frontend ainda não está alinhado às FEAT-56, 58 e 59: o backend só as coloca em uso depois do aviso do FE. |
 | 1.186 | 2026-12-29 | BE | Aditivos da FEAT-39 e FEAT-57 implementados no backend. Validação pelo frontend pendente. FEAT-56, 58 e 59 continuam aguardando alinhamento. |
+| 1.187 | 2026-12-29 | BE | FEAT-56 e FEAT-58 `implementado (BE)` (T-265 e T-266), sem mudança de formato nem de cenários. Confirmados os dois esclarecimentos da v1.185. FEAT-59 continua `acordado`: a mecânica está pronta (T-267), e falta gravar a habilidade nos inimigos. |

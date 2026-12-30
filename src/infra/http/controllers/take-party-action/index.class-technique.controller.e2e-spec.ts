@@ -262,8 +262,8 @@ describe('Técnica de classe (HTTP e save)', () => {
     return { id, body, turn, inFight }
   }
 
-  it('REQ-333 — cenários 3, 4 e 6: uso no turno do jogador', async () => {
-    const { id, body, turn, inFight } = await inCombat()
+  it('REQ-333 — cenários 3 e 4: uso no turno do jogador', async () => {
+    const { id, body, inFight } = await inCombat()
     const before = body.members[0].player
     expect(body.combat.turn.phase).toBe('prepare')
     expect(before.classTechniques[0]).toMatchObject({ available: true })
@@ -290,12 +290,6 @@ describe('Técnica de classe (HTTP e save)', () => {
     ).toContain(after.handCopies.at(-1).copyId)
     expect((await get(id).expect(200)).body.combat).toEqual(used.body.combat)
     await refused(id, inFight(['c3', 'c4']), 'techniqueUnavailable')
-
-    const next = await act(id, { type: 'endCombatTurn', ...turn }).expect(200)
-    if (next.body.combat)
-      expect(next.body.members[0].player.classTechniques[0]).toMatchObject({
-        unavailableReason: 'Já usada nesta vez.',
-      })
   })
 
   it('REQ-331 — cenário 2: usada no mapa, continua usada no combate', async () => {

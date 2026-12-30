@@ -165,6 +165,112 @@ describe('REQ-331 a REQ-333 — Técnica no combate da vez do ajudante', () => {
     party.takeCombatAction({ type: 'endCombatTurn', ...ids }, cards, now)
     expect(party.combat!.turn.actorId).toBe('ai')
     expect(technique().unavailableReason).toBe('Só no seu turno.')
+    // Cenário 6: o ciclo seguinte não renova.
+    const { cycle } = party.combat!
+    party.takeCombatAction(
+      { type: 'endCombatTurn', combatId, turnId: party.combat!.turn.id },
+      cards,
+      now
+    )
+    expect(party.combat!.cycle).toBeGreaterThan(cycle)
+    expect(party.combat!.turn.actorId).toBe('human')
+    expect(technique().unavailableReason).toBe('Já usada nesta vez.')
+  })
+
+  it('REQ-332: combate decidido, ordem e recompensa pendentes', () => {
+    const { party } = setup(true, {
+      modifiers: { ...makePlayerState().modifiers, celerity: 500 },
+    })
+    const snapshot = party.combatSnapshot()
+    const reasonWith = (props: Parameters<typeof makeParty>[0]) => {
+      const other = makeParty({
+        status: 'inSession',
+        members: [...party.members],
+        hostMemberId: party.hostMemberId,
+        turnOrder: [...party.turnOrder],
+        turn: party.turn,
+        ...props,
+      })
+      return other.classTechniques(other.members[0], catalog, classes)[0]
+        .unavailableReason
+    }
+    const combat = snapshot.combat!
+    expect(
+      reasonWith({
+        combat: {
+          ...combat,
+          enemies: combat.enemies.map((enemy) => ({ ...enemy, health: 0 })),
+        },
+      })
+    ).toBe('O combate já acabou.')
+    expect(
+      reasonWith({
+        combatRecruitment: {
+          combatId: combat.id,
+          card,
+          initiatorMemberId: 'human',
+          phase: 'confirmed',
+          participantMemberIds: ['human', 'ai'],
+          decision: {
+            type: 'order',
+            id: 'order',
+            combatId: combat.id,
+            memberId: 'human',
+            defaultMemberIds: ['ai', 'human'],
+            alternativeMemberOrders: [['human', 'ai']],
+          },
+        },
+      })
+    ).toBe('Resolva antes a escolha pendente.')
+    expect(
+      reasonWith({
+        pendingReward: {
+          id: 'reward',
+          memberId: 'human',
+          cardId: 'fixture.strength-basic',
+          origin: { type: 'fixed' },
+          source: { type: 'combatEvent', combatId: combat.id },
+          destination: 'tcgFolder',
+          discardOptions: [],
+          decisionDeadlineAt: null,
+        },
+      })
+    ).toBe('Resolva antes a escolha pendente.')
+  })
+
+  it('REQ-336: Recuperar vem antes dos acontecimentos do combate seguinte', () => {
+    const ai = member('ai', 'aiHelper', { health: 1 })
+    const party = makeParty({
+      status: 'inSession',
+      members: [ai],
+      hostMemberId: ai.id,
+      turnOrder: [ai.id],
+      turn: { memberId: ai.id, round: 1, actionPoints: 2 },
+      eventDecks: [{ zoneType: zone.zoneType, cards: [card.id], discard: [] }],
+    })
+    const events: Parameters<typeof party.recordAutomaticTurn>[0] = []
+    party.recordAutomaticTurn(events)
+    party.recover('none', now)
+    party.takeEventAction(
+      { type: 'startEvent' },
+      zone,
+      null,
+      cards,
+      now,
+      undefined
+    )
+    party.takeEventAction(
+      { type: 'revealEvent', encounterId: party.eventEncounter!.id },
+      zone,
+      null,
+      cards,
+      now,
+      undefined
+    )
+    const types = events.map(({ type }) => type)
+    expect(types[0]).toBe('recovered')
+    expect(types.filter((type) => type === 'recovered')).toHaveLength(1)
+    expect(types).toContain('combatUpdated')
   })
 })
 

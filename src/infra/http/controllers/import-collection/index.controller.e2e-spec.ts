@@ -87,6 +87,31 @@ describe('POST /lab/content/import (e2e)', () => {
     ).toEqual(exported)
   })
 
+  it('REQ-337: importação recusa impedir o Reforço fora de Passiva de inimigo', async () => {
+    const draft = structuredClone(exported) as {
+      cards: { card: { effects: unknown[] } }[]
+    }
+    draft.cards[0].card.effects = [
+      {
+        text: 'Sem Reforço.',
+        trigger: null,
+        cost: [],
+        activation: [{ kind: 'forbidAttackBoost' }],
+        duration: { kind: 'infinite' },
+        mark: 'buff',
+      },
+    ]
+    const response = await request(ctx.app.getHttpServer())
+      .post('/lab/content/import?replace=true')
+      .send(draft)
+      .expect(400)
+    expect(response.body.error.code).toBe('CONTENT_INVALID')
+    expect(response.body.error.details.fields).toContainEqual({
+      path: 'cards.0.card.effects.0.activation.0',
+      message: 'Variação de efeito desconhecida.',
+    })
+  })
+
   it('REQ-48: com replace=true troca a coleção (201) e reproduz o export', async () => {
     const server = ctx.app.getHttpServer()
     const response = await request(server)
