@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.169 · **Data:** 2026-12-30
+> **Versão da spec:** 1.170 · **Data:** 2026-12-30
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -835,7 +835,7 @@ README 6.5, 12.2 e 13.3, CONTRATO 1.191 (aditivo da FEAT-57), FEAT-11 e FEAT-57.
 
 ### FEAT-60 — Efeitos das especializações (README 8.2, 8.8, 13, B.39)
 
-Planejamento de 2026-12-30, aprovado pelo autor. Contrato: lotes 0 e 1 `validado` (v1.198); lote 2 `validado` (v1.203); lote 3 `proposto (BE)` (v1.204). Decisões: D-249 a D-258. Altera REQ-275 e REQ-330: cada especialização ganha `effects` e `description` quando o efeito dela funciona.
+Planejamento de 2026-12-30, aprovado pelo autor. Contrato: lotes 0 e 1 `validado` (v1.198); lote 2 `validado` (v1.203); lote 3 `acordado` (v1.205). Decisões: D-249 a D-258. Altera REQ-275 e REQ-330: cada especialização ganha `effects` e `description` quando o efeito dela funciona.
 
 **Lotes.** Só os lotes 0 a 3 têm requisitos. Os outros são detalhados antes de começar, com textos, números e variantes aprovados pelo autor.
 
@@ -1688,7 +1688,7 @@ Contrato necessário: já `acordado` (CONTRATO v1.185). Sem migração do Drizzl
 
 ### FEAT-60 — Efeitos das especializações
 
-Contrato: FEAT-60, lotes 0 e 1 `validado` (v1.198); lote 2 `validado` (v1.203); lote 3 `proposto (BE)` (v1.204). Execução pela D-249. O frontend avisou em 2026-12-30 que aceita os formatos; a mesma trava vale para os tipos novos dos próximos lotes.
+Contrato: FEAT-60, lotes 0 e 1 `validado` (v1.198); lote 2 `validado` (v1.203); lote 3 `acordado` (v1.205). Execução pela D-249. O frontend avisou em 2026-12-30 que aceita os formatos; a mesma trava vale para os tipos novos dos próximos lotes.
 
 **Lote 0 — Base**
 
@@ -1716,7 +1716,7 @@ Acordo confirmado na v1.201. O frontend aceitou os dois gatilhos na T-437 antes 
 
 **Lote 3 — Condições de combate**
 
-O código espera a resposta do frontend à v1.204. A gravação do conteúdo (T-288) fica para o fim dos lotes (D-259). Sem validação do frontend até agora: lotes 3 a 9.
+Acordo na v1.205, sem mudanças. A gravação do conteúdo (T-288) fica para o fim dos lotes (D-259). Sem validação do frontend até agora: lotes 3 a 9.
 
 - [ ] **T-284 — Mão, inventário e aura do Menestrel (REQ-362, REQ-365, D-256).** TDD: limites 0, 1, 2 e 3, cópias empilhadas, montaria, solo, grupo, dois Menestréis e ordem do primeiro ciclo.
 - [ ] **T-285 — Vida do alvo e primeiro ataque (REQ-363, REQ-364, D-256, D-257).** TDD: metade exata, Área, duas condições, erro, habilidade com e sem Poder, alvo que agiu, turno perdido, ataque livre, reabertura, save antigo, prévia do Reforço e simulação da IA.
@@ -2002,3 +2002,4 @@ O código espera a resposta do frontend à v1.204. A gravação do conteúdo (T-
 | 1.167 | 2026-12-30 | FEAT-60, lote 2 `validado` pelo frontend (T-438, CONTRATO v1.203, devlog 337). Sem código. |
 | 1.168 | 2026-12-30 | FEAT-60, lote 3 planejado: REQ-362 a REQ-370, D-256 a D-258, T-284 a T-289 (README B.39, CONTRATO v1.204, devlog 338). Sem código. |
 | 1.169 | 2026-12-30 | D-259: lotes 3 a 9 da FEAT-60 em sequência, com validação única do frontend no fim. Sem código. |
+| 1.170 | 2026-12-30 | FEAT-60, lote 3 `acordado` pelo frontend (CONTRATO v1.205), sem mudanças. |

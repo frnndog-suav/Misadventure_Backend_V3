@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.204 · **Data:** 2026-12-30
+> **Versão do contrato:** 1.205 · **Data:** 2026-12-30
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -6653,7 +6653,7 @@ Pico 30, vida máxima 26, trava cumprida e nenhum outro modificador.
 8. Trava não cumprida em qualquer das cinco → valores sem o efeito.
 9. Salvar no Editor um item com `whileTargetEnemyType` ou `onElementAbilityDamage` → `400` `CONTENT_INVALID`.
 
-### Aditivo FEAT-60 — Lote 3: Menestrel, Caçador, Assassino, Asceta, Mestre Marcial, Demonologista e Ilusionista — `proposto (BE)`
+### Aditivo FEAT-60 — Lote 3: Menestrel, Caçador, Assassino, Asceta, Mestre Marcial, Demonologista e Ilusionista — `acordado`
 
 README 8.8 e B.39 (AM10 a AM12); SPEC-BACKEND REQ-362 a REQ-370. **Altera** `Trigger` e `Activation` (FEAT-11) e o conteúdo da FEAT-39. Sem rota, campo de resposta nem código de erro novo. **Ordem de entrega:** o frontend precisa aceitar os cinco formatos novos antes de eles entrarem no conteúdo.
 
@@ -7121,3 +7121,4 @@ interface ActivatableEffect {
 | 1.202 | 2026-12-30 | BE | Aditivo FEAT-60, lote 2 `implementado (BE)`. Cinco especializações no conteúdo e validação das fontes no Editor e na importação. Mesmos formatos e nove cenários da v1.201. |
 | 1.203 | 2026-12-30 | FE | Aditivo FEAT-60, lote 2 `validado`. Os nove cenários passaram na API 1.202 sem MSW (T-438, devlog 607). Sem mudança de formato. |
 | 1.204 | 2026-12-30 | BE | Aditivo FEAT-60, lote 3, `proposto (BE)` (README B.39, AM10 a AM12): Menestrel, Caçador, Assassino, Asceta, Mestre Marcial, Demonologista e Ilusionista. Formatos novos `whileTargetHealthPercent`, `whileFirstStrike`, `whileSlotEmpty`, `onLifeCostPaid` e `enemyAuraFlat`; `whileHandCount`, `whileInventoryResourceCount` e `extraAttack` valem também como passivos. CONTEUDO-CLASSES v1.5. Sem rota nem código de erro novo. |
+| 1.205 | 2026-12-30 | FE | Aditivo FEAT-60, lote 3, `acordado`, sem mudança de formato nem de cenários. O cliente atual ainda não aceita os cinco formatos: um deles faz a resposta inteira ser recusada. O backend só os grava no conteúdo depois do aviso do FE. |
