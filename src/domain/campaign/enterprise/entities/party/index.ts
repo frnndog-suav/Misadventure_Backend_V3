@@ -10508,12 +10508,35 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       return left('notScavengeable')
     }
     // REQ-159: inventário e, cheio, o inventário extra.
-    const withCard = this.addReward(player, card)
+    const tool = catalog.cards.find(
+      (t) =>
+        t.type === 'item' &&
+        t.itemCategory === 'tool' &&
+        t.toolKind === card.scavengeTool &&
+        t.scavengeZoneTypes.includes(zone.zoneType) &&
+        player.inventory.some((s) => s.cardId === t.id)
+    )
+    const inventory =
+      tool?.type === 'item' && tool.breakOnScavenge
+        ? removeFromInventory(player.inventory, tool.id, 1)
+        : null
+    const searching = inventory ? { ...player, inventory } : player
+    const withCard = this.addReward(searching, card)
     if (!rewardsEnabled && withCard === null) return left('inventoryFull')
     const restricted =
       freeKey === null &&
       restrictedDebit(player, new Map([[zone.id, zone]]), 'actionPoints')
     if (restricted) return left(restricted)
+    if (inventory && tool)
+      this.addDomainEvent({
+        type: 'SentToLimbo',
+        cardId: tool.id,
+        quantity: 1,
+        from: 'inventory',
+        memberId: actor.id,
+        occurredAt: at,
+        aggregateId: this.id,
+      })
     const found = this.searchReward(zone.zoneType, cardId)
     const origin = { type: 'rewardDeck', zoneType: zone.zoneType } as const
     const kept = found && withCard ? withCard : null
@@ -10524,9 +10547,9 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     const pending = found && withCard === null
     const { player: after, extra } =
       extraKey === null
-        ? { player: kept?.player ?? player, extra: null }
+        ? { player: kept?.player ?? searching, extra: null }
         : this.deliverExtraScavenge(
-            kept?.player ?? player,
+            kept?.player ?? searching,
             zone.zoneType,
             catalog.cards,
             ids,

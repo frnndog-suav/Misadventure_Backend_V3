@@ -452,6 +452,7 @@ export type TItemCard = Readonly<{
   effects: readonly TEffect[]
   /** D-86: só em `tool` (`kebab-case`); senão `null`. */
   toolKind: string | null
+  breakOnScavenge?: boolean
   /** D-86: zonas onde a ferramenta vasculha; não vazia se e só se `toolKind`. */
   scavengeZoneTypes: readonly TZoneType[]
   /** D-86: `toolKind` da ferramenta que coleta esta carta. */

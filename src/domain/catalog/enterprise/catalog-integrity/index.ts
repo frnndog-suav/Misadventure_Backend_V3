@@ -737,6 +737,8 @@ function checkEquipment(
 
 /** README 12.6, D-86: ferramenta = item `tool` com `toolKind` e zonas. */
 function checkTool(card: TItemCard, report: TReport): void {
+  if (card.breakOnScavenge && (card.itemCategory !== 'tool' || !card.toolKind))
+    report('breakOnScavenge', 'toolKindOnlyForTools')
   if (card.toolKind !== null && card.itemCategory !== 'tool') {
     report('toolKind', 'toolKindOnlyForTools')
   }

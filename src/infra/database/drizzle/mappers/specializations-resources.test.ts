@@ -567,6 +567,20 @@ describe('REQ-393: Vasculhar', () => {
     })
   const scavenge = (game: TGame) =>
     game.accept({ type: 'scavenge', cardId: fish.id })
+  it('REQ-409: Vasculhar válido quebra uma ferramenta, recusa preserva o estoque', async () => {
+    const game = scavenger([], {
+      cards: [{ ...rod, breakOnScavenge: true }, fish, shell],
+      player: { inventory: [{ cardId: rod.id, quantity: 2 }] },
+    })
+    await expect(
+      game.accept({ type: 'scavenge', cardId: shell.id })
+    ).rejects.toThrow()
+    expect(game.player().inventory[0].quantity).toBe(2)
+    await scavenge(game)
+    expect(game.player().inventory[0]).toEqual({ cardId: rod.id, quantity: 1 })
+    await scavenge(game)
+    expect(game.player().inventory.some((s) => s.cardId === rod.id)).toBe(false)
+  })
   const points = (game: TGame) => game.party().turn.actionPoints
   const deckOf = (game: TGame) => game.party().rewardDecks[0].cards
 

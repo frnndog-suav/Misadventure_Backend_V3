@@ -485,6 +485,7 @@ const cardSchemas = {
     tags: z.array(text),
     effects: z.array(effectSchema),
     toolKind: text.nullable(),
+    breakOnScavenge: z.boolean().optional(),
     scavengeZoneTypes: z.array(z.enum(ZONE_TYPES)),
     scavengeTool: text.nullable(),
     priceMultiplier: z.number().default(1),
