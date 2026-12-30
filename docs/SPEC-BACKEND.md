@@ -1,5 +1,6 @@
 # Misadventures — Especificação do backend
-| 1.182 | 2026-12-30 | FEAT-60, lote 8 entregue (T-314 a T-318, devlog 345), sem validação do frontend. |
+| 1.183 | 2026-12-30 | FEAT-60, lote 9 planejado (T-319 a T-321, devlog 346), sem validação do frontend. |
+| 1.183 | 2026-12-30 | FEAT-60, lote 8 entregue (T-314 a T-318, devlog 345), sem validação do frontend. |
 | 1.182 | 2026-12-30 | FEAT-60, lote 8 planejado (T-314 a T-318, devlog 345), sem validação do frontend. |
 | 1.181 | 2026-12-30 | FEAT-60, lote 7 entregue (T-307 a T-313, devlog 344), sem validação do frontend. |
 
@@ -2133,3 +2134,11 @@ D-270 — Aplicar Artista antes da iniciativa. A IA só ativa o pacto acima de m
 - [x] T-318 · REQ-408 — Catálogo, campanhas e testes HTTP.
 
 Lote 8 implementado, sem validação do frontend. A transmutação considera o inventário e as coleções dos materiais oferecidos. O pacto arredonda a perda para baixo e não revive nocauteados.
+
+## FEAT-60 — Lote 9
+
+D-271 — Usar quebra após um uso (README 12.6) e oferta de recurso pela etiqueta Munição.
+
+- [ ] T-319 · REQ-409 — Dado o Alicate, quando Vasculhar for válido, então 1 unidade vai ao limbo antes da entrega. Recusa preserva a ferramenta.
+- [ ] T-320 · REQ-410 — Dadas as nove entradas do devlog 346, quando carregadas com as classes dos lotes 3 a 8, então todas são válidas e nenhuma especialização fica sem efeito.
+- [ ] T-321 · REQ-411 — Preparar campanhas dos lotes 3 a 9, conferir catálogo, versão e exemplos HTTP.

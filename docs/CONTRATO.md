@@ -1,5 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
-| 1.216 | 2026-12-30 | BE | FEAT-60, lote 8 entregue (T-314 a T-318, devlog 345), sem validação do frontend. |
+| 1.217 | 2026-12-30 | BE | FEAT-60, lote 9 planejado (T-319 a T-321, devlog 346), sem validação do frontend. |
+| 1.217 | 2026-12-30 | BE | FEAT-60, lote 8 entregue (T-314 a T-318, devlog 345), sem validação do frontend. |
 | 1.216 | 2026-12-30 | BE | FEAT-60, lote 8 planejado (T-314 a T-318, devlog 345), sem validação do frontend. |
 | 1.215 | 2026-12-30 | BE | FEAT-60, lote 7 entregue (T-307 a T-313, devlog 344), sem validação do frontend. |
 
@@ -7409,3 +7410,7 @@ Ativações sem parâmetros adicionais: sanityWildcard, inspectEvent, orderDeck,
 Artista mostra o dado no texto do status. Pactário usa activateCombatEffect sem alvo. Diplomata usa os valores finais do mercado e cartas elegíveis do evento. Transmutador usa a ação transmute e a janela effectChoice.
 
 Ativações sem parâmetros adicionais: rollCombatBonus, combatPact, charismaWildcard, transmuteMaterials. Enviar transmute com cardIds de duas unidades, podendo repetir. Opções de type material com optionId, cardId e inputs. O servidor limita às coleções das entradas e ao espaço do inventário. Recusar preserva o uso. Na confirmação, resolveEffectChoice recebe um optionId. Sem par elegível, zoneActionUnavailable.
+
+## Aditivo FEAT-60 — Lote 9
+
+Item de ferramenta admite breakOnScavenge opcional. Se true, exibir “Quebra após 1 uso”. O servidor remove uma unidade a cada Vasculhar válido e envia o inventário atualizado. Munição usa offerResources com tag:Munição. Formatos dos lotes 3 a 8 passam ao catálogo de classes.
