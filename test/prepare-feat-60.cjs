@@ -1,15 +1,155 @@
-// T-278. Campanhas da FEAT-60 (lotes 0 e 1): usadas no E2E e, pela linha de
+// T-278 e T-283. Campanhas da FEAT-60 (lotes 0 a 2): usadas no E2E e, pela linha de
 // comando, para criar os grupos de validação na API que o autor já subiu.
 // Uso: node test/prepare-feat-60.cjs [chaves]   (FEAT60_API_URL muda a API)
+// Para criar só o lote 2, use: node test/prepare-feat-60.cjs lote-2
 /* global require, module, process, console, fetch, structuredClone, AbortSignal, URL */
 /* eslint-disable @typescript-eslint/no-require-imports */
 const assert = require('node:assert/strict')
 
 const BASE = {
   combat: 'base.goblin-raiders',
+  event: 'base.abandoned-cart',
+  dagger: '123-123-123.adaga-serrilhada-de-latao',
+  lute: '123-123-123.alaude-de-cordas-prateadas',
   sword: 'base.squire-longsword',
   potion: 'base.red-potion',
   enchantmentMaterial: '123-123-123.lingote-de-ferro',
+}
+
+// Lote 2. As ações de conferência ficam nos E2E, sem gastar a vez dos saves.
+const mixed = {
+  spec: 'necromancer',
+  playerClass: 'mage',
+  types: ['undead', 'beast'],
+  expected: { attack: 5 },
+}
+const exorcist = {
+  spec: 'exorcist',
+  playerClass: 'cleric',
+  types: ['spirit', 'demon', 'undead', 'beast'],
+  expected: { attack: 5 },
+}
+const area = { weapon: 'lute', types: ['beast', 'beast', 'beast'] }
+const elemental = {
+  ...area,
+  spec: 'elementalist',
+  playerClass: 'mage',
+  element: 'fire',
+  elements: ['frost', 'electric', 'water'],
+  defense: 4,
+}
+const shadow = {
+  spec: 'shadow-master',
+  playerClass: 'monk',
+  expected: { evasion: 44 },
+}
+const celestial = {
+  spec: 'celestial',
+  playerClass: 'sorcerer',
+  health: 20,
+  weapon: 'dagger',
+  element: 'celestial',
+}
+const LOT_TWO = [
+  { key: 'necromancer', ...mixed },
+  { key: 'necromancer-20', ...mixed, vigor: 20, enemyHealth: 1 },
+  { key: 'necromancer-28', ...mixed, vigor: 28, enemyHealth: 1 },
+  {
+    key: 'necromancer-area',
+    ...mixed,
+    ...area,
+    vigor: 20,
+    enemyHealth: 1,
+    expected: {},
+  },
+  { key: 'exorcist', ...exorcist },
+  { key: 'elementalist', ...elemental },
+  { key: 'shadow-master', ...shadow },
+  { key: 'shadow-event', ...shadow, event: true },
+  { key: 'celestial', ...celestial },
+  { key: 'celestial-area', ...celestial, ...area },
+  { key: 'celestial-miss', ...celestial, miss: true },
+  { key: 'celestial-fire', ...celestial, element: 'fire' },
+  {
+    key: 'locked-necromancer',
+    ...mixed,
+    locked: true,
+    vigor: 20,
+    enemyHealth: 1,
+  },
+  { key: 'locked-exorcist', ...exorcist, locked: true },
+  { key: 'locked-elementalist', ...elemental, locked: true },
+  {
+    key: 'locked-shadow-master',
+    ...shadow,
+    locked: true,
+    expected: { evasion: 33 },
+  },
+  { key: 'locked-celestial', ...celestial, locked: true },
+].map((s) => ({ expected: {}, combat: !s.event, ...s }))
+
+// Equipamento de fábrica. A troca de elemento vale apenas para o próximo uso.
+// O Acorde do Necromante é gratuito para isolar a recuperação de Vigor.
+function setupLotTwo(player, scenario, ids) {
+  const { weapon, element, vigor, miss } = scenario
+  player.vigor = vigor ?? 30
+  if (miss) {
+    // A adaga dá Precisão com três cartas de Destreza.
+    player.modifiers.accuracy = 0
+    player.deck.push(...player.hand.splice(2))
+    player.handCopies = player.handCopies.slice(0, 2)
+  }
+  if (!weapon) return
+  player.equipment.weapon = ids[weapon]
+  if (weapon === 'lute')
+    player.playerClasses.push({ playerClass: 'bard', deckLockMet: true })
+  const activation = element
+    ? { kind: 'changeNextAbilityElement', element }
+    : { kind: 'elementVigorCostModifier', element: 'sonic', percent: -100 }
+  player.statuses = [
+    {
+      statusId: 'feat-60-ability',
+      sourceCardId: ids[weapon],
+      effectIndex: 0,
+      text: element
+        ? 'Troca o elemento da próxima habilidade.'
+        : 'Acorde sem custo de Vigor.',
+      mark: 'buff',
+      activation: [activation],
+      duration: { kind: 'infinite' },
+      remaining: null,
+    },
+  ]
+}
+
+// Um bloco por alvo. Todos ficam parados e sem Esquiva.
+function setupTargets(combat, scenario) {
+  const {
+    types = ['beast'],
+    elements = [],
+    defense = 0,
+    enemyHealth = 500,
+  } = scenario
+  const block = combat.card.enemies[0]
+  const enemy = combat.enemies[0]
+  combat.card.enemies = types.map((type, i) => ({
+    ...structuredClone(block),
+    name: 'Alvo ' + (i + 1),
+    enemyTypes: [type],
+    element: elements[i] ?? null,
+    health: enemyHealth,
+    modifiers: { ...block.modifiers, defense },
+  }))
+  combat.enemies = combat.card.enemies.map((data, i) => ({
+    ...structuredClone(enemy),
+    id: combat.id + ':enemy:' + i,
+    blockIndex: i,
+    element: data.element,
+    health: enemyHealth,
+    maxHealth: enemyHealth,
+    effectiveModifiers: data.modifiers,
+  }))
+  combat.order = [combat.memberId, ...combat.enemies.map((e) => e.id)]
 }
 
 /** `expected`: modificadores do primeiro jogador logo depois de preparar. */
@@ -127,14 +267,22 @@ const SCENARIOS = [
     locked: true,
     expected: {},
   },
+  ...LOT_TWO,
 ]
 
 function preparePlayer(
   player,
-  { spec, locked, health, sword, potion, smith },
+  {
+    spec,
+    locked,
+    health,
+    sword,
+    potion,
+    smith,
+    playerClass = smith ? 'artificer' : 'warrior',
+  },
   ids
 ) {
-  const playerClass = smith ? 'artificer' : 'warrior'
   const pool = [...player.hand, ...player.deck]
   Object.assign(player, {
     peak: 30,
@@ -177,6 +325,7 @@ function prepareState(saved, scenario, ids) {
   const state = structuredClone(saved)
   const [human, helper] = state.members
   preparePlayer(human.player, scenario, ids)
+  if (scenario.playerClass) setupLotTwo(human.player, scenario, ids)
   if (helper) {
     helper.player = structuredClone(human.player)
     preparePlayer(helper.player, scenario.helper, ids)
@@ -190,7 +339,11 @@ function prepareState(saved, scenario, ids) {
   state.turn.memberId = human.id
   state.turn.actionPoints = 3
   state.eventDecks = [
-    { zoneType: 'urban', cards: [ids.combat, ids.combat], discard: [] },
+    {
+      zoneType: 'urban',
+      cards: scenario.event ? [ids.event] : [ids.combat, ids.combat],
+      discard: [],
+    },
   ]
   return state
 }
@@ -213,61 +366,88 @@ async function createCampaign({ api, change, ids = BASE }, scenario) {
   const { id } = await api('/parties', {
     name: 'FEAT-60 ' + scenario.key,
     characterName: 'Lia',
-    playerClass: scenario.smith ? 'artificer' : 'warrior',
+    playerClass:
+      scenario.playerClass ?? (scenario.smith ? 'artificer' : 'warrior'),
     aiHelperCount: scenario.helper ? 1 : 0,
   })
   // Antes da sessão: ao abrir, o ajudante jogaria se fosse o primeiro.
   await change(id, (state) => prepareState(state, scenario, ids))
   await api(`/parties/${id}/session`, {})
   const act = (body) => api(`/parties/${id}/actions`, body)
-  if (scenario.combat) {
+  if (scenario.combat || scenario.event) {
     const started = await act({ type: 'startEvent' })
     let party = await act({
       type: 'revealEvent',
       encounterId: started.randomEventEncounter.id,
     })
-    for (
-      let decision = party.pendingCombatDecision;
-      decision && decision.type !== 'turn';
-      decision = party.pendingCombatDecision
-    ) {
-      const { id: decisionId, combatId } = decision
-      party = await act(
-        decision.type === 'roster'
-          ? {
-              type: 'confirmCombatRoster',
-              combatId,
-              decisionId,
-              inviteeMemberIds: decision.candidateMemberIds,
-            }
-          : {
-              type: 'confirmCombatOrder',
-              combatId,
-              decisionId,
-              memberIds: decision.defaultMemberIds,
-            }
-      )
-    }
-    await change(id, (state) => {
-      calmEnemies(state)
-      return state
-    })
-    for (let i = 0; i < (scenario.cycles ?? 0); i++) {
-      const { combat } = await api('/parties/' + id)
-      await act({
-        type: 'endCombatTurn',
-        combatId: combat.id,
-        turnId: combat.turn.id,
+    if (scenario.combat) {
+      for (
+        let decision = party.pendingCombatDecision;
+        decision && decision.type !== 'turn';
+        decision = party.pendingCombatDecision
+      ) {
+        const { id: decisionId, combatId } = decision
+        party = await act(
+          decision.type === 'roster'
+            ? {
+                type: 'confirmCombatRoster',
+                combatId,
+                decisionId,
+                inviteeMemberIds: decision.candidateMemberIds,
+              }
+            : {
+                type: 'confirmCombatOrder',
+                combatId,
+                decisionId,
+                memberIds: decision.defaultMemberIds,
+              }
+        )
+      }
+      await change(id, (state) => {
+        calmEnemies(state)
+        return state
+      })
+      for (let i = 0; i < (scenario.cycles ?? 0); i++) {
+        const { combat } = await api('/parties/' + id)
+        await act({
+          type: 'endCombatTurn',
+          combatId: combat.id,
+          turnId: combat.turn.id,
+        })
+      }
+      await change(id, (state) => {
+        calmEnemies(state, scenario.enemyHealth)
+        if (scenario.playerClass) setupTargets(state.combat, scenario)
+        state.members[0].player.health = scenario.health ?? 26
+        return state
       })
     }
-    await change(id, (state) => {
-      calmEnemies(state, scenario.enemyHealth)
-      state.members[0].player.health = scenario.health ?? 26
-      return state
-    })
   }
   const party = await api('/parties/' + id)
   const { effectiveModifiers } = party.members[0].player
+  if (scenario.playerClass) {
+    const player = party.members[0].player
+    assert.equal(player.peak, 30)
+    assert.equal(player.maxHealth, 26)
+    assert.equal(player.health, scenario.health ?? 26)
+    assert.equal(player.vigor, scenario.vigor ?? 30)
+    assert.equal(player.specializations[0].deckLockMet, !scenario.locked)
+    if (scenario.miss) assert.equal(effectiveModifiers.accuracy, 0)
+    if (scenario.spec === 'shadow-master')
+      assert.equal(
+        (party.combat ?? party.randomEventEncounter).escape.threshold,
+        scenario.locked ? 10 : 7
+      )
+    if (scenario.weapon)
+      assert(
+        party.combat.abilities.some(
+          (a) =>
+            a.abilityId ===
+            (scenario.weapon === 'lute' ? 'acorde-ressonante' : 'golpe-rapido')
+        ),
+        scenario.key
+      )
+  }
   for (const [modifier, value] of Object.entries(scenario.expected))
     assert.equal(
       effectiveModifiers[modifier],
@@ -310,8 +490,14 @@ async function main() {
   }
   try {
     const keys = process.argv.slice(2)
-    for (const scenario of SCENARIOS) {
-      if (keys.length && !keys.includes(scenario.key)) continue
+    const selected =
+      keys.length === 0
+        ? SCENARIOS
+        : keys.length === 1 && keys[0] === 'lote-2'
+          ? LOT_TWO
+          : SCENARIOS.filter((s) => keys.includes(s.key))
+    assert(selected.length > 0, 'Chave de campanha desconhecida.')
+    for (const scenario of selected) {
       const { id } = await createCampaign({ api, change }, scenario)
       console.log(
         JSON.stringify({ key: scenario.key, id, ...scenario.expected })

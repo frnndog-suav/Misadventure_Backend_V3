@@ -23,6 +23,9 @@ import {
 
 const IDS = {
   combat: 'fixture.howling-wolves',
+  event: 'fixture.wounded-traveler',
+  dagger: 'fixture.adaga-serrilhada-de-latao',
+  lute: 'fixture.alaude-de-cordas-prateadas',
   sword: 'fixture.short-sword',
   potion: 'fixture.healing-potion',
   enchantmentMaterial: 'fixture.ember-shard',
@@ -76,6 +79,43 @@ describe('FEAT-60: efeitos das especializações, com o conteúdo de fábrica', 
           )
         )
       }
+      // Mesmo equipamento e habilidades das campanhas reais, na cópia isolada.
+      const abilitiesPath = join(root, 'abilities.json')
+      const equipmentPath = join(root, 'fixture', 'equipment.json')
+      const library = JSON.parse(await readFile(abilitiesPath, 'utf8'))
+      const equipment = JSON.parse(await readFile(equipmentPath, 'utf8'))
+      const weapons = JSON.parse(
+        await readFile('content/123-123-123/equipment.json', 'utf8')
+      ) as { id: string; abilityIds: string[] }[]
+      const added = weapons.filter((w) =>
+        [IDS.dagger, IDS.lute].includes(
+          w.id.replace('123-123-123.', 'fixture.')
+        )
+      )
+      const ids = added.flatMap((w) => w.abilityIds)
+      const source = JSON.parse(
+        await readFile('content/abilities.json', 'utf8')
+      ) as { ability: { id: string } }[]
+      await writeFile(
+        abilitiesPath,
+        JSON.stringify([
+          ...library,
+          ...source.filter((x) => ids.includes(x.ability.id)),
+        ])
+      )
+      await writeFile(
+        equipmentPath,
+        JSON.stringify([
+          ...equipment,
+          ...added.map((w) => ({
+            ...w,
+            id: w.id.replace('123-123-123.', 'fixture.'),
+            refinement: null,
+            artAssetId: null,
+            enchantment: null,
+          })),
+        ])
+      )
       const quiet = { text: '', steps: [] }
       await edit('combatEvent.json', IDS.combat, {
         goodOutcome: quiet,
@@ -87,7 +127,7 @@ describe('FEAT-60: efeitos das especializações, com o conteúdo de fábrica', 
     })
   })
   beforeEach(() => resetCampaign(ctx.app))
-  afterAll(() => ctx.close())
+  afterAll(() => ctx?.close())
 
   const server = () => ctx.app.getHttpServer()
   const db = () => ctx.app.get<Database>(DRIZZLE)
@@ -299,6 +339,81 @@ describe('FEAT-60: efeitos das especializações, com o conteúdo de fábrica', 
       .post(`/parties/${locked.id}/actions`)
       .send(enchant)
       .expect(409)
+  })
+
+  const hit = async (key: string, targets: number[]) => {
+    let party = await campaign(key)
+    const damage: number[] = []
+    for (const index of targets) {
+      const { combat } = party
+      party = await api('/parties/' + party.id + '/actions', {
+        type: 'combatAttack',
+        combatId: combat.id,
+        turnId: combat.turn.id,
+        targetId: combat.enemies[index].id,
+      })
+      damage.push(...dealt(party))
+    }
+    return { damage, player: player(party) }
+  }
+  const dealt = (p: TView) =>
+    p.combatUpdates
+      .filter(
+        (u: { type: string; actorId: string }) =>
+          u.type === 'combatDamageResolved' && u.actorId === p.members[0].id
+      )
+      .map((u: { damage: number }) => u.damage)
+  const cast = async (key: string, area = true) => {
+    const { id, combat } = await campaign(key)
+    return api('/parties/' + id + '/actions', {
+      type: 'useAbility',
+      combatId: combat.id,
+      turnId: combat.turn.id,
+      equipmentSlot: 'weapon',
+      abilityId: area ? 'acorde-ressonante' : 'golpe-rapido',
+      ...(!area && { targetId: combat.enemies[0].id }),
+    })
+  }
+  it('REQ-355 e REQ-356 — lote 2, cenários 2 e 4: bônus por alvo', async () => {
+    expect((await hit('necromancer', [0, 1])).damage).toEqual([9, 5])
+    expect((await hit('exorcist', [0, 1, 2, 3])).damage).toEqual([
+      10, 10, 10, 5,
+    ])
+  })
+  it('REQ-355 — lote 2, cenário 3: Vigor por golpe', async () => {
+    expect((await hit('necromancer-20', [0])).player.vigor).toBe(25)
+    expect((await hit('necromancer-28', [0])).player.vigor).toBe(30)
+    const result = await cast('necromancer-area')
+    expect(result.combat).toBeNull()
+    expect(player(result).vigor).toBe(25)
+  })
+  it('REQ-357 — lote 2, cenário 5: vantagem, neutro e desvantagem', async () => {
+    expect(dealt(await cast('elementalist'))).toEqual([30, 20, 15])
+  })
+  it('REQ-358 — lote 2, cenário 6: fuga em combate e evento', async () => {
+    expect((await campaign('shadow-master')).combat.escape.threshold).toBe(7)
+    expect(
+      (await campaign('shadow-event')).randomEventEncounter.escape.threshold
+    ).toBe(7)
+  })
+  it('REQ-359 — lote 2, cenário 7: cura uma vez com dano Celestial', async () => {
+    expect(player(await cast('celestial', false)).health).toBe(23)
+    expect(player(await cast('celestial-area')).health).toBe(23)
+    const missed = await cast('celestial-miss', false)
+    expect(dealt(missed)).toEqual([0])
+    expect(player(missed).health).toBe(20)
+    expect(player(await cast('celestial-fire', false)).health).toBe(20)
+  })
+  it('REQ-354 a REQ-359 — lote 2, cenário 8: sem trava', async () => {
+    const necro = await hit('locked-necromancer', [0])
+    expect(necro.damage).toEqual([5])
+    expect(necro.player.vigor).toBe(20)
+    expect((await hit('locked-exorcist', [0])).damage).toEqual([5])
+    expect(dealt(await cast('locked-elementalist'))).toEqual([25, 20, 15])
+    expect(
+      (await campaign('locked-shadow-master')).combat.escape.threshold
+    ).toBe(10)
+    expect(player(await cast('locked-celestial', false)).health).toBe(20)
   })
 
   it('REQ-360 — lote 2, cenário 9: o Editor recusa os gatilhos em item', async () => {

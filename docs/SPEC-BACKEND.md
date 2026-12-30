@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.165 · **Data:** 2026-12-30
+> **Versão da spec:** 1.166 · **Data:** 2026-12-30
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -835,7 +835,7 @@ README 6.5, 12.2 e 13.3, CONTRATO 1.191 (aditivo da FEAT-57), FEAT-11 e FEAT-57.
 
 ### FEAT-60 — Efeitos das especializações (README 8.2, 8.8, 13, B.39)
 
-Planejamento de 2026-12-30, aprovado pelo autor. Contrato: lotes 0 e 1 `validado` (v1.198); lote 2 `acordado` (v1.201). Decisões: D-249 a D-255. Altera REQ-275 e REQ-330: cada especialização ganha `effects` e `description` quando o efeito dela funciona.
+Planejamento de 2026-12-30, aprovado pelo autor. Contrato: lotes 0 e 1 `validado` (v1.198); lote 2 `implementado (BE)` (v1.202). Decisões: D-249 a D-255. Altera REQ-275 e REQ-330: cada especialização ganha `effects` e `description` quando o efeito dela funciona.
 
 **Lotes.** Só os lotes 0 a 2 têm requisitos. Os outros são detalhados antes de começar, com textos, números e variantes aprovados pelo autor.
 
@@ -1668,7 +1668,7 @@ Contrato necessário: já `acordado` (CONTRATO v1.185). Sem migração do Drizzl
 
 ### FEAT-60 — Efeitos das especializações
 
-Contrato: FEAT-60, lotes 0 e 1 `validado` (v1.198); lote 2 `acordado` (v1.201). Execução pela D-249. O frontend avisou em 2026-12-30 que aceita os formatos; a mesma trava vale para os tipos novos dos próximos lotes.
+Contrato: FEAT-60, lotes 0 e 1 `validado` (v1.198); lote 2 `implementado (BE)` (v1.202). Execução pela D-249. O frontend avisou em 2026-12-30 que aceita os formatos; a mesma trava vale para os tipos novos dos próximos lotes.
 
 **Lote 0 — Base**
 
@@ -1686,13 +1686,13 @@ Contrato: FEAT-60, lotes 0 e 1 `validado` (v1.198); lote 2 `acordado` (v1.201). 
 
 **Lote 2 — Alvo, elemento e fuga**
 
-O código espera o contrato `acordado`. A gravação em `content/base/class.json` (T-282) espera também o aviso de que o frontend aceita os dois formatos novos.
+Acordo confirmado na v1.201. O frontend aceitou os dois gatilhos na T-437 antes da gravação do conteúdo.
 
 - [x] **T-279 — Bônus contra um tipo de inimigo (REQ-354, REQ-355 a, REQ-356, D-253, D-254).** TDD: combate misto, Área, dois tipos no mesmo alvo, quem entrou no combate, dano de efeito e simulação da IA.
 - [x] **T-280 — Fuga e vantagem elemental como passivos (REQ-357, REQ-358, D-255).** TDD: combate e evento, limites 7 e 8, `fleeTargetOverride`, "Sem fuga", vantagem, neutro, desvantagem, bônus de equipamento, maior valor e trava não cumprida.
 - [x] **T-281 — Vigor por derrota e cura por dano (REQ-355 b, REQ-359, REQ-361).** TDD: Área com três derrotas, golpe final, derrota por aliado, teto do Pico e da vida, erro, dano 0, uso fora de combate, elemento trocado e aviso.
 - [x] **T-282 — Editor, conteúdo e textos (REQ-346, REQ-360).** Regras por fonte, importação, `content/base/class.json`, EFEITOS-CATALOGO e PROMPT-GERACAO-DE-CARTAS.
-- [ ] **T-283 — Entrega do lote 2.** Testes do lote uma vez, campanhas de teste, `client.http`, `contract-version.ts` e situação `implementado (BE)`.
+- [x] **T-283 — Entrega do lote 2.** Testes do lote uma vez, campanhas de teste, `client.http`, `contract-version.ts` e situação `implementado (BE)`.
 
 ## 8. Histórico
 
@@ -1967,3 +1967,4 @@ O código espera o contrato `acordado`. A gravação em `content/base/class.json
 | 1.163 | 2026-12-30 | FEAT-60, lote 2: contrato `acordado` (v1.201). REQ-354 inclui a prévia do Reforço com `targetId`. |
 | 1.164 | 2026-12-30 | FEAT-60, lote 2: T-279 a T-281 concluídas (devlog 334). O motor executa os cinco efeitos; T-282 espera o frontend aceitar os dois gatilhos. |
 | 1.165 | 2026-12-30 | FEAT-60, T-282. Regras por fonte e cinco especializações do lote 2 disponíveis no conteúdo (devlog 335). |
+| 1.166 | 2026-12-30 | FEAT-60, T-283. Lote 2 entregue: cenários em E2E, 17 campanhas e CONTRATO v1.202 `implementado (BE)` (devlog 336). |

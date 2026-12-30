@@ -363,3 +363,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 333 | FEAT-60 | [Planejamento do lote 2 das especializações](333-FEAT-60-lote-2-planejamento.md) | aguardando revisão |
 | 334 | FEAT-60 | [Lote 2 acordado e motor dos efeitos](334-FEAT-60-lote-2-motor.md) | aguardando revisão |
 | 335 | FEAT-60 | [Conteúdo e validação do lote 2](335-FEAT-60-lote-2-conteudo.md) | aguardando revisão |
+| 336 | FEAT-60 | [Entrega do lote 2](336-FEAT-60-lote-2-entrega.md) | aguardando revisão |
