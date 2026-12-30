@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.175 · **Data:** 2026-12-30
+> **Versão da spec:** 1.176 · **Data:** 2026-12-30
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -835,7 +835,7 @@ README 6.5, 12.2 e 13.3, CONTRATO 1.191 (aditivo da FEAT-57), FEAT-11 e FEAT-57.
 
 ### FEAT-60 — Efeitos das especializações (README 8.2, 8.8, 13, B.39)
 
-Planejamento de 2026-12-30, aprovado pelo autor. Contrato: lotes 0 e 1 `validado` (v1.198); lote 2 `validado` (v1.203); lote 3 `implementado (BE)` (v1.206), lote 4 `implementado (BE)` (v1.208) e lote 5 `proposto (BE)` (v1.209), todos sem validação do frontend. Decisões: D-249 a D-259, D-261 a D-263, D-264 a D-265. Altera REQ-275 e REQ-330: cada especialização ganha `effects` e `description` quando o efeito dela funciona.
+Planejamento de 2026-12-30, aprovado pelo autor. Contrato: lotes 0 e 1 `validado` (v1.198); lote 2 `validado` (v1.203); lote 3 `implementado (BE)` (v1.206), lote 4 `implementado (BE)` (v1.208) e lote 5 `implementado (BE)` (v1.210), todos sem validação do frontend. Decisões: D-249 a D-259, D-261 a D-263, D-264 a D-265. Altera REQ-275 e REQ-330: cada especialização ganha `effects` e `description` quando o efeito dela funciona.
 
 **Lotes.** Só os lotes 0 a 5 têm requisitos. Os outros são detalhados antes de começar, com textos, números e variantes aprovados pelo autor.
 
@@ -1781,11 +1781,11 @@ Proposta na v1.207, sem esperar a resposta do frontend (D-259).
 
 Proposta na v1.209, sem esperar a resposta do frontend (D-259).
 
-- [ ] **T-296 — Condição de zona (REQ-380, REQ-383, D-264).** TDD: 16 tipos, exclusão, local, equipamento, montaria, combate solo e em grupo, ficha do aliado e simulação da IA.
-- [ ] **T-297 — Momentos de zona (REQ-381, REQ-382, REQ-384).** TDD: mover, mover duas vezes, combate, fim da vez, ação recusada, Pico cheio, aliado em outra zona e reabertura.
-- [ ] **T-298 — Efeitos ao entrar na zona (REQ-385, D-265).** TDD: negativo, positivo, status, nocaute, zona de passagem e Explorador.
-- [ ] **T-299 — Editor, conteúdo e textos (REQ-346, REQ-386).** Regras por fonte, importação, conteúdo pendente, EFEITOS-CATALOGO e PROMPT-GERACAO-DE-CARTAS.
-- [ ] **T-300 — Entrega do lote 5.** Testes do lote uma vez, campanhas de teste, `client.http`, `contract-version.ts` e situação `implementado (BE)`.
+- [x] **T-296 — Condição de zona (REQ-380, REQ-383, D-264).** TDD: 16 tipos, exclusão, local, equipamento, montaria, combate solo e em grupo, ficha do aliado e simulação da IA.
+- [x] **T-297 — Momentos de zona (REQ-381, REQ-382, REQ-384).** TDD: mover, mover duas vezes, combate, fim da vez, ação recusada, Pico cheio, aliado em outra zona e reabertura.
+- [x] **T-298 — Efeitos ao entrar na zona (REQ-385, D-265).** TDD: negativo, positivo, status, nocaute, zona de passagem e Explorador.
+- [x] **T-299 — Editor, conteúdo e textos (REQ-346, REQ-386).** Regras por fonte, importação, conteúdo pendente, EFEITOS-CATALOGO e PROMPT-GERACAO-DE-CARTAS.
+- [x] **T-300 — Entrega do lote 5.** Testes do lote uma vez, campanhas de teste, `client.http`, `contract-version.ts` e situação `implementado (BE)`.
 
 ## 8. Histórico
 
@@ -2070,3 +2070,4 @@ Proposta na v1.209, sem esperar a resposta do frontend (D-259).
 | 1.173 | 2026-12-30 | FEAT-60, lote 4 planejado: REQ-371 a REQ-379, D-261 a D-263, T-290 a T-295 (README B.39, CONTRATO v1.207, devlog 341). Textos e números aprovados pelo autor. Sem código. |
 | 1.174 | 2026-12-30 | FEAT-60, lote 4 entregue (T-290 a T-295, CONTRATO v1.208, devlog 341), sem validação do frontend. Os efeitos esperam em `test/fixtures/feat-60-pending.json` (D-259). |
 | 1.175 | 2026-12-30 | FEAT-60, lote 5 planejado: REQ-380 a REQ-386, D-264 a D-265, T-296 a T-300 (README B.39, CONTRATO v1.209, devlog 342). Textos e números aprovados pelo autor. Sem código. |
+| 1.176 | 2026-12-30 | FEAT-60, lote 5 entregue (T-296 a T-300, CONTRATO v1.210, devlog 342), sem validação do frontend. Os efeitos esperam em `test/fixtures/feat-60-pending.json` (D-259). |

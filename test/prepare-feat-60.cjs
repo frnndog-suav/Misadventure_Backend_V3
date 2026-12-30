@@ -1,7 +1,7 @@
-// T-278, T-283, T-289 e T-295. Campanhas da FEAT-60 (lotes 0 a 4): usadas no E2E e, pela linha de
+// T-278, T-283, T-289, T-295 e T-300. Campanhas da FEAT-60 (lotes 0 a 5): usadas no E2E e, pela linha de
 // comando, para criar os grupos de validação na API que o autor já subiu.
 // Uso: node test/prepare-feat-60.cjs [chaves]   (FEAT60_API_URL muda a API)
-// Para criar só um lote, use: node test/prepare-feat-60.cjs lote-2 (até lote-4)
+// Para criar só um lote, use: node test/prepare-feat-60.cjs lote-2 (até lote-5)
 /* global require, module, process, console, fetch, structuredClone, AbortSignal, URL */
 /* eslint-disable @typescript-eslint/no-require-imports */
 const assert = require('node:assert/strict')
@@ -15,6 +15,8 @@ const BASE = {
   sword: 'base.squire-longsword',
   potion: 'base.red-potion',
   enchantmentMaterial: '123-123-123.lingote-de-ferro',
+  city: 'base.crown-city',
+  forest: 'base.whispering-woods',
 }
 
 // Lote 2. As ações de conferência ficam nos E2E, sem gastar a vez dos saves.
@@ -219,6 +221,95 @@ const LOT_FOUR = [
   { key: 'locked-elemental', ...elementalSorcerer, locked: true },
 ].map((s) => ({ expected: {}, combat: true, plain: true, ...s }))
 
+// Lote 5. `next`: zona posta ao lado da inicial (`city` a troca); `inNext`: já começa nela.
+const druid = { playerClass: 'druid', next: 'forest' }
+const tracker = { spec: 'tracker', playerClass: 'ranger', next: 'forest' }
+const shapeshifter = { ...druid, spec: 'shapeshifter' }
+const shaman = { ...druid, spec: 'shaman', vigor: 10 }
+const chant = {
+  ...shaman,
+  vigor: 30,
+  weapon: 'spirit',
+  combat: true,
+  plain: true,
+}
+const guardian = { ...druid, spec: 'guardian', inNext: true, helper: {} }
+const troubadour = {
+  spec: 'troubadour',
+  playerClass: 'bard',
+  next: 'forest',
+  vigor: 1,
+  helper: { vigor: 10 },
+}
+const explorer = {
+  spec: 'explorer',
+  playerClass: 'ranger',
+  next: 'harmful',
+}
+const LOT_FIVE = [
+  { key: 'tracker', ...tracker },
+  { key: 'shapeshifter', ...shapeshifter },
+  { key: 'shapeshifter-combat', ...shapeshifter, combat: true },
+  { key: 'shaman', ...shaman },
+  { key: 'shaman-ability', ...chant },
+  { key: 'guardian', ...guardian, combat: true },
+  { key: 'guardian-idle', ...guardian },
+  { key: 'guardian-city', ...guardian, inNext: false, combat: true },
+  { key: 'troubadour', ...troubadour },
+  {
+    key: 'troubadour-away',
+    ...troubadour,
+    helper: { vigor: 10, away: true },
+  },
+  { key: 'explorer', ...explorer },
+  { key: 'locked-tracker', ...tracker, locked: true },
+  { key: 'locked-shapeshifter', ...shapeshifter, locked: true },
+  { key: 'locked-shaman', ...shaman, locked: true },
+  { key: 'locked-shaman-ability', ...chant, locked: true },
+  { key: 'locked-guardian', ...guardian, locked: true, combat: true },
+  { key: 'locked-troubadour', ...troubadour, locked: true },
+  { key: 'locked-explorer', ...explorer, locked: true },
+].map((s) => ({ expected: {}, ...s }))
+
+/** Troca duas zonas de lugar; a que não está no mapa entra no lugar da outra. */
+function swapZones(map, from, to) {
+  if (from === to) return
+  const swap = (id) => (id === from ? to : id === to ? from : id)
+  const place = ({ x, y, arrows }) => ({ x, y, arrows })
+  const old = map.zones.find((zone) => zone.zoneId === from)
+  const other = map.zones.find((zone) => zone.zoneId === to)
+  map.zones = map.zones.flatMap((zone) =>
+    zone === old
+      ? other
+        ? [{ ...old, ...place(other) }]
+        : [{ zoneId: to, ...place(old) }]
+      : zone === other
+        ? [{ ...other, ...place(old) }]
+        : [zone]
+  )
+  for (const crossing of map.crossings)
+    crossing.zoneIds = crossing.zoneIds.map(swap).sort()
+}
+
+/** Zona inicial Urbana e, ao lado, a zona do cenário. */
+function setupZones(state, { next, inNext, helper: away }, ids) {
+  const { map } = state.dimension
+  const { player } = state.members[0]
+  swapZones(map, player.zoneId, ids.city)
+  const { zoneIds } = map.crossings.find((c) => c.zoneIds.includes(ids.city))
+  swapZones(
+    map,
+    zoneIds.find((id) => id !== ids.city),
+    ids[next]
+  )
+  state.dimension.startingCityZoneId = ids.city
+  state.members.forEach((member, i) => {
+    const moved = i === 0 ? inNext : inNext || away.away
+    member.player.zoneId = moved ? ids[next] : ids.city
+    member.player.respawnZoneId = ids.city
+  })
+}
+
 // Equipamento de fábrica. A troca de elemento vale apenas para o próximo uso.
 // O Acorde do Necromante é gratuito para isolar a recuperação de Vigor.
 function setupLotTwo(player, scenario, ids) {
@@ -415,9 +506,15 @@ const SCENARIOS = [
   ...LOT_TWO,
   ...LOT_THREE,
   ...LOT_FOUR,
+  ...LOT_FIVE,
 ]
 
-const LOTS = { 'lote-2': LOT_TWO, 'lote-3': LOT_THREE, 'lote-4': LOT_FOUR }
+const LOTS = {
+  'lote-2': LOT_TWO,
+  'lote-3': LOT_THREE,
+  'lote-4': LOT_FOUR,
+  'lote-5': LOT_FIVE,
+}
 
 function preparePlayer(
   player,
@@ -483,20 +580,22 @@ function prepareState(saved, scenario, ids) {
     preparePlayer(helper.player, scenario.helper, ids)
     // A vez do jogador vem antes da do ajudante.
     helper.player.modifiers.celerity = 1
+    helper.player.vigor = scenario.helper.vigor ?? helper.player.vigor
   }
+  if (scenario.next) setupZones(state, scenario, ids)
   state.turnOrder = [
     human.id,
     ...state.turnOrder.filter((id) => id !== human.id),
   ]
   state.turn.memberId = human.id
   state.turn.actionPoints = 3
-  state.eventDecks = [
-    {
-      zoneType: 'urban',
+  state.eventDecks = ['urban', ...(scenario.next ? ['forest'] : [])].map(
+    (zoneType) => ({
+      zoneType,
       cards: scenario.event ? [ids.event] : [ids.combat, ids.combat],
       discard: [],
-    },
-  ]
+    })
+  )
   return state
 }
 

@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.209 · **Data:** 2026-12-30
+> **Versão do contrato:** 1.210 · **Data:** 2026-12-30
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -6827,7 +6827,7 @@ Pico 30, trava cumprida e nenhum outro modificador.
 10. Trava não cumprida em qualquer das sete → valores sem o efeito.
 11. Salvar no Editor um item com qualquer formato novo → `400 CONTENT_INVALID`.
 
-### Aditivo FEAT-60 — Lote 5: Rastreador, Metamorfo, Xamã, Guardião, Trovador e Explorador — `proposto (BE)`
+### Aditivo FEAT-60 — Lote 5: Rastreador, Metamorfo, Xamã, Guardião, Trovador e Explorador — `implementado (BE)`
 
 README 8.8 e B.39 (AM16 e AM17); SPEC-BACKEND REQ-380 a REQ-386. **Altera** `Activation` e `Duration` (FEAT-11) e o conteúdo da FEAT-39. Três gatilhos que já existiam no formato passam a executar. Sem rota, campo de resposta nem código de erro novo. **Sem validação do frontend.** **Ordem de entrega:** o frontend precisa aceitar os três formatos novos antes de eles entrarem no conteúdo.
 
@@ -7291,3 +7291,4 @@ interface ActivatableEffect {
 | 1.207 | 2026-12-30 | BE | Aditivo FEAT-60, lote 4, `proposto (BE)` (README B.39, AM13 a AM15): Arqueiro, Punho Elemental, Dracônico, Trevoso, Invocador, Ocultista e Elemental. Formatos novos `whileUsingAbility`, `abilityVigorCostModifier`, `channelChargeModifier`, `enemyDebuffBoost` e `chooseNextAbilityElement`; janela única `effectChoice` com a ação `resolveEffectChoice`; `abilityStates[].chargesRequired`. CONTEUDO-CLASSES v1.6. Motivos novos `staleEffectChoice` e `effectChoiceInvalid`. |
 | 1.208 | 2026-12-30 | BE | Aditivo FEAT-60, lote 4, `implementado (BE)`, sem mudança de formato nem de cenários e **sem validação do frontend**. Os efeitos e textos ainda não estão no conteúdo: até a gravação, no fim dos lotes, `GET /catalog/classes` segue com `effects: []` e `description: null` nessas especializações. |
 | 1.209 | 2026-12-30 | BE | Aditivo FEAT-60, lote 5, `proposto (BE)` (README B.39, AM16 a AM17): Rastreador, Metamorfo, Xamã, Guardião, Trovador e Explorador. Formatos novos `untilCombatOrTurnEnd`, `restoreVigorInZone` e `ignoreZoneEntryHarm`. `onEnterZoneFilter`, `onZoneActionUsed` e `onEnterThisZone` passam a executar. **Sem validação do frontend.** |
+| 1.210 | 2026-12-30 | BE | Aditivo FEAT-60, lote 5, `implementado (BE)`, sem mudança de formato nem de cenários e **sem validação do frontend**. Os efeitos e textos ainda não estão no conteúdo: até a gravação, no fim dos lotes, `GET /catalog/classes` segue com `effects: []` e `description: null` nessas especializações. |

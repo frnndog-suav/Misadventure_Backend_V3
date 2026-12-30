@@ -30,12 +30,14 @@ const IDS = {
   sword: 'fixture.short-sword',
   potion: 'fixture.healing-potion',
   enchantmentMaterial: 'fixture.ember-shard',
+  city: 'fixture.gray-harbor',
+  forest: 'fixture.whispering-grove',
+  harmful: 'fixture.old-mine',
   // Lote 4: a mesma arma de teste, com uma habilidade por especialização.
   ...Object.fromEntries(
-    ['bow', 'claws', 'dragon', 'shadow', 'channel', 'curse'].map((key) => [
-      key,
-      'fixture.lot-4-claws',
-    ])
+    ['bow', 'claws', 'dragon', 'shadow', 'channel', 'curse', 'spirit'].map(
+      (key) => [key, 'fixture.lot-4-claws']
+    )
   ),
 }
 
@@ -44,6 +46,7 @@ const LOT_FOUR_ABILITIES = {
   claw: { element: 'fire' },
   breath: { element: 'draconic' },
   gloom: { element: 'dark' },
+  prayer: { element: 'spiritual' },
   ritual: {
     form: 'channeled',
     channel: { chargesRequired: 3, releaseForm: 'targeted' },
@@ -219,6 +222,27 @@ describe('FEAT-60: efeitos das especializações, com o conteúdo de fábrica', 
         goodOutcome: quiet,
         badOutcome: quiet,
       })
+      // Lote 5: nenhuma zona de fábrica fere quem entra.
+      await edit('zone.json', IDS.harmful, {
+        effects: [
+          {
+            text: 'Ao entrar, perca 3 de vida.',
+            trigger: { kind: 'onEnterThisZone' },
+            cost: [],
+            activation: [{ kind: 'loseLife', amount: 3 }],
+            duration: { kind: 'immediate' },
+            polarity: 'negative',
+          },
+          {
+            text: 'Ao entrar, ganhe 1 de ouro.',
+            trigger: { kind: 'onEnterThisZone' },
+            cost: [],
+            activation: [{ kind: 'gainGold', amount: 1 }],
+            duration: { kind: 'immediate' },
+            polarity: 'positive',
+          },
+        ],
+      })
       await edit('equipment.json', IDS.sword, {
         enchantment: { slots: [{ kind: 'effect', minRefinement: 3 }] },
       })
@@ -273,7 +297,7 @@ describe('FEAT-60: efeitos das especializações, com o conteúdo de fábrica', 
       ({ label }: { label: string }) => label === 'Cavaleiro'
     )
 
-  it('REQ-346 — cenário 1: o catálogo traz efeitos e textos do Guerreiro e dos lotes 2 e 3', async () => {
+  it('REQ-346 — cenário 1: o catálogo traz efeitos e textos do Guerreiro e dos lotes 2 a 5', async () => {
     const classes = await api('/catalog/classes')
     const options = (playerClass: string) =>
       classes.find(
@@ -310,6 +334,12 @@ describe('FEAT-60: efeitos das especializações, com o conteúdo de fábrica', 
       ['mage', 'summoner'],
       ['warlock', 'occultist'],
       ['sorcerer', 'elemental'],
+      ['ranger', 'tracker'],
+      ['druid', 'shapeshifter'],
+      ['druid', 'shaman'],
+      ['druid', 'guardian'],
+      ['bard', 'troubadour'],
+      ['ranger', 'explorer'],
     ]) {
       const option = options(cls).find((s: { id: string }) => s.id === id)
       expect(option.description).toEqual(expect.any(String))
@@ -839,6 +869,127 @@ describe('FEAT-60: efeitos das especializações, com o conteúdo de fábrica', 
         )
         .expect(400)
       expect(response.body.error.code).toBe('CONTENT_INVALID')
+    }
+  })
+
+  // Lote 5.
+  const act = (id: string, body: object) => api(`/parties/${id}/actions`, body)
+  const move = (id: string, zoneId = IDS.forest) =>
+    act(id, { type: 'move', zoneId })
+  /** Parcelas da especialização, por modificador. */
+  const parcels = (party: TView, label: string, index = 0) =>
+    Object.entries(
+      player(party, index).modifierBreakdown as Record<
+        string,
+        { label: string; amount: number }[]
+      >
+    ).flatMap(([modifier, entries]) =>
+      entries
+        .filter((entry) => entry.label === label)
+        .map(({ amount }) => [modifier, amount])
+    )
+
+  it('REQ-382 — lote 5, cenário 2: Rastreador ganha o status ao mover', async () => {
+    const { id } = await campaign('tracker')
+    const moved = await move(id)
+    expect(player(moved).statuses).toMatchObject([
+      { mark: 'buff', duration: { kind: 'untilCombatOrTurnEnd' } },
+    ])
+    expect(parcels(moved, 'Rastreador')).toEqual([
+      ['accuracy', 10],
+      ['celerity', 4],
+    ])
+    expect(player(await move(id, IDS.city)).statuses).toHaveLength(1)
+    expect(player(await api('/parties/' + id)).statuses).toHaveLength(1)
+    expect(player(await act(id, { type: 'endTurn' })).statuses).toEqual([])
+  })
+  it('REQ-380 — lote 5, cenário 3: Metamorfo muda com a zona', async () => {
+    const party = await campaign('shapeshifter')
+    expect(parcels(party, 'Metamorfo')).toEqual([['accuracy', 20]])
+    const moved = await move(party.id)
+    expect(parcels(moved, 'Metamorfo')).toEqual([['evasion', 10]])
+    expect(player(moved).statuses).toEqual([])
+    expect(parcels(await campaign('shapeshifter-combat'), 'Metamorfo')).toEqual(
+      [['accuracy', 20]]
+    )
+  })
+  it('REQ-384 — lote 5, cenário 4: Xamã recupera Vigor e paga menos', async () => {
+    const { id } = await campaign('shaman')
+    expect(player(await move(id)).vigor).toBe(15)
+    expect(player(await move(id, IDS.city)).vigor).toBe(15)
+    expect((await useLotFour('shaman-ability', 'prayer')).vigor).toBe(16)
+  })
+  it('REQ-380 — lote 5, cenário 5: Guardião protege o grupo fora da cidade', async () => {
+    const auras = async (key: string) => {
+      const party = await campaign(key)
+      return [0, 1].map((index) => parcels(party, 'Guardião', index))
+    }
+    const aura = [['defense', 3]]
+    expect(await auras('guardian')).toEqual([aura, aura])
+    expect(await auras('guardian-idle')).toEqual([[], []])
+    expect(await auras('guardian-city')).toEqual([[], []])
+  })
+  const recovered = async (key: string) => {
+    const { id } = await campaign(key)
+    const party = await act(id, { type: 'recover', option: 'none' })
+    return [0, 1].map((index) => player(party, index).vigor)
+  }
+  it('REQ-384 — lote 5, cenário 6: Trovador divide o descanso', async () => {
+    const [plain, ally] = await recovered('locked-troubadour')
+    expect(ally).toBe(10)
+    expect(await recovered('troubadour')).toEqual([plain + 4, 14])
+    expect(await recovered('troubadour-away')).toEqual([plain + 4, 10])
+  })
+  it('REQ-385 — lote 5, cenário 7: Explorador ignora só o que prejudica', async () => {
+    for (const [key, health] of [
+      ['explorer', 26],
+      ['locked-explorer', 23],
+    ] as const) {
+      const party = await campaign(key)
+      const moved = await move(party.id, IDS.harmful)
+      expect(player(moved).health).toBe(health)
+      expect(player(moved).gold).toBe(player(party).gold + 1)
+    }
+  })
+  it('REQ-381 — lote 5, cenário 8: sem trava', async () => {
+    const tracked = await campaign('locked-tracker')
+    expect(player(await move(tracked.id)).statuses).toEqual([])
+    expect(parcels(await campaign('locked-shapeshifter'), 'Metamorfo')).toEqual(
+      []
+    )
+    const rested = await campaign('locked-shaman')
+    expect(player(await move(rested.id)).vigor).toBe(10)
+    expect((await useLotFour('locked-shaman-ability', 'prayer')).vigor).toBe(20)
+    expect(parcels(await campaign('locked-guardian'), 'Guardião')).toEqual([])
+  })
+  it('REQ-386 — lote 5, cenário 9: o Editor recusa os formatos em item', async () => {
+    for (const [effect, path] of [
+      [{ duration: { kind: 'untilCombatOrTurnEnd' } }, 'effects.0.duration'],
+      [
+        { activation: [{ kind: 'restoreVigorInZone', amount: 4 }] },
+        'effects.0.activation.0',
+      ],
+      [
+        { activation: [{ kind: 'ignoreZoneEntryHarm' }] },
+        'effects.0.activation.0',
+      ],
+    ] as [Partial<TEffect>, string][]) {
+      const response = await request(server())
+        .post('/lab/content/collections/fixture/cards')
+        .send(
+          toCardInput(
+            makeItemCard({
+              id: 'fixture.invalid-lot-5',
+              effects: [makeEffect(effect)],
+            })
+          )
+        )
+        .expect(400)
+      expect(response.body.error.code).toBe('CONTENT_INVALID')
+      expect(response.body.error.details.fields).toContainEqual({
+        path,
+        message: 'Variação de efeito desconhecida.',
+      })
     }
   })
 
