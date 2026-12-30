@@ -1,6 +1,6 @@
 # Catálogo de variações de efeitos
 
-> **Versão:** 1.3 · **Data:** 2026-12-30 · **Situação:** **validado pelo autor de forma provisória** (todas as variações `entra`; pode ser revisto em qualquer nova validação)
+> **Versão:** 1.4 · **Data:** 2026-12-30 · **Situação:** **validado pelo autor de forma provisória** (todas as variações `entra`; pode ser revisto em qualquer nova validação)
 >
 > Uma linha por variação de **gatilho**, **custo**, **ativação** e **duração**, generalizada a partir dos exemplos de README 13.1 a 13.4 (e 13.6) em um `kind` (inglês `camelCase`) com parâmetros tipados. É o catálogo de III.3: o autor decide o que entra e o que sai. Só existe no backend; o contrato carrega os tipos que o frontend precisa (D-96).
 
@@ -61,6 +61,7 @@ A FEAT-11 não executa gatilhos (D-95). Todos os `entra` são tipos do modelo; a
 | `kind` | Parâmetros | Exemplo (pt-BR) | Origem | Executa | Autor |
 |---|---|---|---|---|---|
 | `onEnemyDefeated` | `count: int ≥1`; `distinct: bool` | "Ao derrotar um oponente." / "Ao derrotar três oponentes diferentes (`count: 3, distinct: true`)." | 13.1 | FEAT-13 | entra |
+| `onElementAbilityDamage` | `element: Element`. Uma vez por uso que tira vida de pelo menos um inimigo, sem contar dano contínuo posterior. Aceita `limit`. | "Ao causar dano com uma habilidade Celestial, cure 3 de vida." | 13.1, 8.8 | FEAT-60, só especialização, equipamento e montaria | entra |
 | `onBasicAttack` | `tags: texto[] (opc.)` (etiquetas da arma em uso, sem diferenciar maiúsculas); `firstOfTurn: bool` | "No seu primeiro ataque de cada turno com uma espada." | 13.1, 19.3 | FEAT-60, só especialização, equipamento e montaria | entra |
 | `onCombatCycleEnd` | — | "Ao fim de cada ciclo de combate." | 13.1, 19.1 | FEAT-60, só especialização, equipamento e montaria | entra |
 | `onCombatFleeAttempt` | — | "Ao tentar fugir." | 13.1 | FEAT-13 | entra |
@@ -123,6 +124,7 @@ A FEAT-11 não executa gatilhos (D-95). Todos os `entra` são tipos do modelo; a
 | `whileAttributeDeckCount` | `count: int ≥0`; `op` | "Se não tiver mais cartas no deck de atributos." | 13.1 | a definir | entra |
 | `whileHealth` | `value: int ≥0`; `op` | "Se tiver 10 ou mais pontos de vida." / "Se tiver 3 ou menos pontos de vida." | 13.1 | a definir | entra |
 | `whileHealthPercent` | `percent: int [1..100]` (da vida máxima); `op` | "Com metade da vida ou menos (`percent: 50, op: lte`)." | 13.1, 8.8 | FEAT-60, só no passivo de especialização, equipamento e montaria | entra |
+| `whileTargetEnemyType` | `enemyTypes: EnemyType[]` (1 a 11). Por alvo, uma única vez se algum tipo coincidir. Sem custo, `whileSourceActive`, só `modifierFlat` de `attack`, `accuracy` ou `piercing`. | "Contra Mortos-vivos, ganhe +3 de Ataque." | 13.1, 8.8 | FEAT-60, só especialização, equipamento e montaria | entra |
 | `whileEquipped` | `slots: EquipmentSlot[] (opc.)`; `tags: texto[] (opc.)` — pelo menos 1 filtro | "Com uma espada em uso (`slots: [weapon], tags: [espada]`)." | 13.1, 8.8 | FEAT-60, só no passivo de especialização, equipamento e montaria | entra |
 | `whileGold` | `value: int ≥0`; `op` | "Se tiver 30 ou mais moedas de ouro." | 13.1 | a definir | entra |
 
@@ -237,7 +239,7 @@ Use em efeito de zona sem gatilho ou custo, com duração `whileInThisZone` ou `
 | `skipEventBackfire` | — | "Não ative a coisa ruim de um evento no revés." | 13.3 | a definir (o motor ainda não executa) | entra |
 | `handLimit` | `max: int ≥0` | "Tenha no máximo 5 cartas na mão." | 13.3 | a definir | entra |
 | `fleeTargetOverride` | `value: int ≥1` | "O valor de sucesso de fuga passa a ser 5." | 13.3 | FEAT-12 | entra |
-| `fleeTargetModifier` | `amount: int` **ou** `formula: minusHandCount` | "Aumente o valor de fuga em 4." / "Diminua o valor de fuga em quantidade igual às cartas na mão." | 13.3 | FEAT-12 | entra |
+| `fleeTargetModifier` | `amount: int` **ou** `formula: minusHandCount` | "Aumente o valor de fuga em 4." / "Diminua o valor de fuga em quantidade igual às cartas na mão." | 13.3 | FEAT-12 e FEAT-60 (passivo sem custo de especialização, equipamento ou montaria) | entra |
 | `marketShowcaseModifier` | `mode: add | set`; `value: int ≥0` | "A vitrine do mercado mostra +2 cartas para você (`mode: add`)." / "A vitrine mostra apenas 1 carta para você (`mode: set`)." | 13.3 | a definir | entra |
 
 ### Interação de dados
@@ -265,7 +267,7 @@ Use em efeito de zona sem gatilho ou custo, com duração `whileInThisZone` ou `
 | `grantElementToAbility` | `element: Element` | "Dê o elemento X a uma habilidade sem elemento." | 13.3 | FEAT-13 | entra |
 | `removeEnemyElement` | — | "O inimigo perde o elemento (vira 'sem elemento')." | 13.3 | FEAT-13 | entra |
 | `ignoreElementalDisadvantage` | — | "Ignore desvantagens elementais neste combate." | 13.3 | FEAT-13 | entra |
-| `elementalAdvantageOverride` | `percent: int ≥0` | "A vantagem elemental passa a dar +50% em vez de +25%." | 13.3 | FEAT-13 | entra |
+| `elementalAdvantageOverride` | `percent: int ≥0` | "A vantagem elemental passa a dar +50% em vez de +25%." | 13.3 | FEAT-13 e FEAT-60 (passivo sem custo de especialização, equipamento ou montaria) | entra |
 | `invertElementalRelations` | — | "Inverta as relações elementais até o fim do combate." | 13.3 | FEAT-13 | entra |
 | `elementResistance` | `element: Element` | "Torne-se resistente ao elemento X (dano reduzido pela metade)." | 13.3 | FEAT-13 | entra |
 | `elementImmunity` | `element: Element` | "Torne-se imune ao elemento X." | 13.3 | FEAT-13 | entra |
@@ -371,3 +373,4 @@ Use em efeito de zona sem gatilho ou custo, com duração `whileInThisZone` ou `
 | 1.1 | 2026-12-04 | `restrictPayment` e execução de `whileInThisZone` no aditivo FEAT-11 / FEAT-37 do CONTRATO v1.61. |
 | 1.2 | 2026-12-29 | `forbidAttackBoost` (FEAT-59, CONTRATO v1.185). |
 | 1.3 | 2026-12-30 | Coluna Executa conferida no código (T-273): as variações sem execução voltam a `a definir`, e os custos já executados ganham a FEAT. Novas da FEAT-60: `extraEnchantment`, `combatAuraFlat`, `onBasicAttack`, `onCombatCycleEnd`, `whileHealthPercent`, `whileEquipped` e o campo opcional `limit` (`uses: int ≥1`; `per: combatTurn | combat`), que limita quantas vezes um efeito com gatilho de combate resolve. |
+| 1.4 | 2026-12-30 | FEAT-60, lote 2. Bônus por tipo do alvo, dano por habilidade elemental e passivos de fuga e vantagem elemental. |

@@ -355,9 +355,33 @@
         "name": "Exorcista",
         "additionalAttributes": ["sanity"],
         "reinforcedAttributes": ["spirit"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Contra Espíritos, Demônios e Mortos-vivos, ganhe +4 de Ataque.",
+            "trigger": {
+              "kind": "whileTargetEnemyType",
+              "enemyTypes": ["spirit", "demon", "undead"]
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "attack",
+                    "amount": 4
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Contra Espíritos, Demônios e Mortos-vivos, ganhe +4 de Ataque."
       },
       {
         "id": "inquisitor",
@@ -528,9 +552,52 @@
         "name": "Necromante",
         "additionalAttributes": ["sanity"],
         "reinforcedAttributes": ["intelligence", "spirit"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Ao derrotar inimigos, restaure 5 de Vigor.",
+            "trigger": {
+              "kind": "onEnemyDefeated",
+              "count": 1,
+              "distinct": false
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "restoreVigor",
+                "amount": 5
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          },
+          {
+            "text": "Contra Mortos-vivos, ganhe +3 de Ataque.",
+            "trigger": {
+              "kind": "whileTargetEnemyType",
+              "enemyTypes": ["undead"]
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "attack",
+                    "amount": 3
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Ao derrotar inimigos, restaure 5 de Vigor. Contra Mortos-vivos, ganhe +3 de Ataque."
       },
       {
         "id": "illusionist",
@@ -555,9 +622,25 @@
         "name": "Elementalista",
         "additionalAttributes": ["wisdom"],
         "reinforcedAttributes": ["intelligence", "spirit"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Sua vantagem elemental dá +50% de dano em vez de +25%.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "elementalAdvantageOverride",
+                "percent": 50
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Sua vantagem elemental dá +50% de dano em vez de +25%."
       }
     ]
   },
@@ -637,9 +720,45 @@
         "name": "Mestre das Sombras",
         "additionalAttributes": ["luck"],
         "reinforcedAttributes": ["dexterity"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Ganhe +8 de Esquiva.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "evasion",
+                    "amount": 8
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          },
+          {
+            "text": "O valor para fugir diminui em 3.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "fleeTargetModifier",
+                "amount": -3
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Ganhe +8 de Esquiva. O valor para fugir diminui em 3."
       },
       {
         "id": "elemental-fist",
@@ -910,9 +1029,28 @@
         "name": "Celestial",
         "additionalAttributes": ["wisdom"],
         "reinforcedAttributes": ["spirit", "charisma"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Ao causar dano com uma habilidade Celestial, cure 3 de vida.",
+            "trigger": {
+              "kind": "onElementAbilityDamage",
+              "element": "celestial"
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "heal",
+                "amount": 3
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Ao causar dano com uma habilidade Celestial, cure 3 de vida."
       },
       {
         "id": "fiendish",

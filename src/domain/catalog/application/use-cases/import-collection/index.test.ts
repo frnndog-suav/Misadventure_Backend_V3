@@ -247,6 +247,22 @@ describe('ImportCollectionUseCase', () => {
     ])
   })
 
+  it('REQ-360: a importação recusa os dois gatilhos em item', async () => {
+    for (const trigger of [
+      { kind: 'whileTargetEnemyType', enemyTypes: ['undead'] },
+      { kind: 'onElementAbilityDamage', element: 'celestial' },
+    ] as const) {
+      const card = makeItemCard({ effects: [makeEffect({ trigger })] })
+      const result = await fieldsOf(
+        file({ cards: [{ status: 'published', card }] })
+      )
+      expect(result?.fields).toContainEqual({
+        path: 'cards.0.card.effects.0.trigger',
+        reason: 'unknownEffectKind',
+      })
+    }
+  })
+
   it('REQ-99: carta publicada do arquivo cita zona que não existe em lugar nenhum → cards.N.card.effects.0...', async () => {
     const citing = makeItemCard({
       effects: [

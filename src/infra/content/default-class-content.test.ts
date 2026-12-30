@@ -16,6 +16,12 @@ type TSpec = {
 const DESCRIPTIONS: Record<string, string> = {
   'arcane-smith':
     'Pode pôr um encantamento além do limite nos próprios equipamentos.',
+  necromancer:
+    'Ao derrotar inimigos, restaure 5 de Vigor. Contra Mortos-vivos, ganhe +3 de Ataque.',
+  exorcist: 'Contra Espíritos, Demônios e Mortos-vivos, ganhe +4 de Ataque.',
+  elementalist: 'Sua vantagem elemental dá +50% de dano em vez de +25%.',
+  'shadow-master': 'Ganhe +8 de Esquiva. O valor para fugir diminui em 3.',
+  celestial: 'Ao causar dano com uma habilidade Celestial, cure 3 de vida.',
   knight: 'Em combate, você e seus aliados ganham +2 de Defesa.',
   barbarian:
     'Com metade da vida ou menos, ganhe +3 de Ataque. Com um quarto ou menos, o bônus passa a ser +5.',

@@ -135,7 +135,7 @@ describe('FEAT-60: efeitos das especializações, com o conteúdo de fábrica', 
       ({ label }: { label: string }) => label === 'Cavaleiro'
     )
 
-  it('REQ-346 — cenário 1: o catálogo traz efeitos e textos do Guerreiro e nada nas outras', async () => {
+  it('REQ-346 — cenário 1: o catálogo traz efeitos e textos do Guerreiro e do lote 2', async () => {
     const classes = await api('/catalog/classes')
     const options = (playerClass: string) =>
       classes.find(
@@ -152,8 +152,19 @@ describe('FEAT-60: efeitos das especializações, com o conteúdo de fábrica', 
       )
     ).toEqual(DESCRIPTIONS)
     for (const { effects } of warrior) expect(effects).not.toEqual([])
+    for (const [cls, id] of [
+      ['mage', 'necromancer'],
+      ['mage', 'elementalist'],
+      ['monk', 'shadow-master'],
+      ['cleric', 'exorcist'],
+      ['sorcerer', 'celestial'],
+    ]) {
+      const option = options(cls).find((s: { id: string }) => s.id === id)
+      expect(option.description).toEqual(expect.any(String))
+      expect(option.effects.length).toBeGreaterThan(0)
+    }
     expect(
-      options('mage').find(({ id }: { id: string }) => id === 'necromancer')
+      options('mage').find(({ id }: { id: string }) => id === 'illusionist')
     ).toMatchObject({ effects: [], description: null })
   })
 
@@ -288,6 +299,27 @@ describe('FEAT-60: efeitos das especializações, com o conteúdo de fábrica', 
       .post(`/parties/${locked.id}/actions`)
       .send(enchant)
       .expect(409)
+  })
+
+  it('REQ-360 — lote 2, cenário 9: o Editor recusa os gatilhos em item', async () => {
+    for (const trigger of [
+      { kind: 'whileTargetEnemyType', enemyTypes: ['undead'] },
+      { kind: 'onElementAbilityDamage', element: 'celestial' },
+    ] as const) {
+      const card = makeItemCard({
+        id: 'fixture.invalid-trigger',
+        effects: [makeEffect({ trigger })],
+      })
+      const response = await request(server())
+        .post('/lab/content/collections/fixture/cards')
+        .send(toCardInput(card))
+        .expect(400)
+      expect(response.body.error.code).toBe('CONTENT_INVALID')
+      expect(response.body.error.details.fields).toContainEqual({
+        path: 'effects.0.trigger',
+        message: 'Variação de efeito desconhecida.',
+      })
+    }
   })
 
   it('REQ-352 — cenário 8: o Editor recusa o efeito na fonte errada', async () => {

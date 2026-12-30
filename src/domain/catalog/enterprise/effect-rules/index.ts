@@ -825,8 +825,16 @@ export function checkEffects(card: TEffectSource, report: TEffectReport): void {
   })
 }
 
-const PASSIVE_CONDITIONS = new Set(['whileHealthPercent', 'whileEquipped'])
-const COMBAT_MOMENTS = new Set(['onBasicAttack', 'onCombatCycleEnd'])
+const PASSIVE_CONDITIONS = new Set([
+  'whileHealthPercent',
+  'whileEquipped',
+  'whileTargetEnemyType',
+])
+const COMBAT_MOMENTS = new Set([
+  'onBasicAttack',
+  'onCombatCycleEnd',
+  'onElementAbilityDamage',
+])
 /** Gatilhos que podem repetir no combate; os de entrada acontecem uma vez só. */
 const LIMITED_TRIGGERS = new Set([
   ...COMBAT_MOMENTS,
@@ -839,6 +847,7 @@ const LIMITED_TRIGGERS = new Set([
   'onElementDamageTaken',
   'onAttackedByEnemyBehavior',
 ])
+const TARGET_MODIFIERS = new Set(['attack', 'accuracy', 'piercing'])
 const PASSIVE_ACTIVATIONS = new Set([
   'modifierFlat',
   'modifierPercent',
@@ -861,7 +870,7 @@ const kindOf = (node: unknown) =>
   isRec(node) && typeof node.kind === 'string' ? node.kind : undefined
 
 /**
- * REQ-352: condições, momentos do combate, aura e `limit` só em especialização,
+ * REQ-352 e REQ-360: condições, momentos do combate, aura e `limit` só em especialização,
  * equipamento e montaria, nas combinações que o motor executa.
  */
 function checkSourcedEffect(
@@ -887,7 +896,20 @@ function checkSourcedEffect(
   else if (condition) {
     if (!free) refuse(`${path}.cost`)
     if (duration !== 'whileSourceActive') refuse(`${path}.duration`)
-    refuseOutside(PASSIVE_ACTIVATIONS)
+    if (trigger === 'whileTargetEnemyType') {
+      activation.forEach((entry, index) => {
+        if (
+          !isRec(entry) ||
+          entry.kind !== 'modifierFlat' ||
+          !Array.isArray(entry.changes) ||
+          entry.changes.some(
+            (change) =>
+              !isRec(change) || !TARGET_MODIFIERS.has(String(change.modifier))
+          )
+        )
+          refuse(`${path}.activation[${index}]`)
+      })
+    } else refuseOutside(PASSIVE_ACTIVATIONS)
   } else if (moment) {
     if (duration === 'whileSourceActive' || !COMBAT_DURATIONS.has(duration))
       refuse(`${path}.duration`)
@@ -897,11 +919,15 @@ function checkSourcedEffect(
     const passive =
       draft.trigger === null && free && duration === 'whileSourceActive'
     activation.forEach((entry, index) => {
+      const kind = kindOf(entry)
       if (
-        kindOf(entry) === 'combatAuraFlat' &&
-        !(sourced && passive) &&
-        !moment
+        (kind === 'fleeTargetModifier' ||
+          kind === 'elementalAdvantageOverride') &&
+        duration === 'whileSourceActive' &&
+        !(sourced && passive)
       )
+        refuse(`${path}.activation[${index}]`)
+      if (kind === 'combatAuraFlat' && !(sourced && passive) && !moment)
         refuse(`${path}.activation[${index}]`)
     })
   }

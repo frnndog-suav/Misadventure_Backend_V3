@@ -825,6 +825,101 @@ describe('REQ-352: variantes da FEAT-60', () => {
     growth,
   ]
 
+  const target = {
+    kind: 'whileTargetEnemyType',
+    enemyTypes: ['undead'],
+  } as const
+  const damage = {
+    kind: 'onElementAbilityDamage',
+    element: 'celestial',
+  } as const
+  it('REQ-360: aceita os gatilhos e passivos em equipamento e montaria', () => {
+    for (const effect of [
+      {
+        ...whole,
+        trigger: target,
+        activation: [
+          {
+            kind: 'modifierFlat',
+            changes: ['attack', 'accuracy', 'piercing'].map((modifier) => ({
+              modifier,
+              amount: 2,
+            })),
+          },
+        ],
+      },
+      { ...draw, trigger: damage },
+      {
+        ...whole,
+        activation: [
+          { kind: 'fleeTargetModifier', amount: -3 },
+          { kind: 'elementalAdvantageOverride', percent: 50 },
+        ],
+      },
+    ] as Partial<TEffect>[]) {
+      expect(problems(gear(effect))).toEqual([])
+      expect(
+        problems(makeMountCard({ effects: [makeEffect(effect)] }))
+      ).toEqual([])
+    }
+  })
+  it('REQ-360: rejeita modificadores e combinações fora do bônus por alvo', () => {
+    for (const activation of [
+      aura,
+      {
+        kind: 'modifierPercent',
+        changes: [{ modifier: 'attack', percent: 1 }],
+      },
+      {
+        kind: 'modifierFlat',
+        changes: [
+          { modifier: 'attack', amount: 1 },
+          { modifier: 'defense', amount: 2 },
+        ],
+      },
+    ] as TActivation[]) {
+      expect(
+        problems(
+          gear({ ...whole, trigger: target, activation: [flat, activation] })
+        )
+      ).toContainEqual(['effects[0].activation[1]', 'unknownEffectKind'])
+    }
+    expect(problems(gear({ ...draw, trigger: target }))).toEqual(
+      expect.arrayContaining([
+        ['effects[0].duration', 'unknownEffectKind'],
+        ['effects[0].limit', 'unknownEffectKind'],
+      ])
+    )
+    expect(
+      problems(
+        gear({
+          ...whole,
+          trigger: target,
+          activation: [flat],
+          cost: [{ kind: 'payGold', amount: 1 }],
+        })
+      )
+    ).toContainEqual(['effects[0].cost', 'unknownEffectKind'])
+    expect(
+      problems(gear({ ...whole, trigger: damage, activation: [flat] }))
+    ).toContainEqual(['effects[0].duration', 'unknownEffectKind'])
+  })
+  it('REQ-360: recusa os dois passivos em atributo', () => {
+    for (const activation of [
+      { kind: 'fleeTargetModifier', amount: -3 },
+      { kind: 'elementalAdvantageOverride', percent: 50 },
+    ] as TActivation[]) {
+      expect(
+        problems(
+          makeAttributeCard({
+            attributeKind: 'enhanced',
+            effects: [makeEffect({ ...whole, activation: [activation] })],
+          })
+        )
+      ).toContainEqual(['effects[0].activation[0]', 'unknownEffectKind'])
+    }
+  })
+
   it('REQ-352: equipamento e montaria aceitam as cinco', () => {
     for (const effect of valid) {
       expect(problems(gear(effect))).toEqual([])
@@ -963,6 +1058,10 @@ describe('REQ-352: variantes da FEAT-60', () => {
           }),
         ],
       })
+    for (const trigger of [target, damage])
+      expect(
+        problems(ability({ ...draw, trigger, limit: undefined }))
+      ).toContainEqual(['abilities[0].effects[0].trigger', 'unknownEffectKind'])
     expect(problems(ability(growth))).toEqual(
       expect.arrayContaining([
         ['abilities[0].effects[0].trigger', 'unknownEffectKind'],
