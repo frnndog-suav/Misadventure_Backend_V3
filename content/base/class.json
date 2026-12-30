@@ -57,36 +57,106 @@
         "name": "Transmutador",
         "additionalAttributes": ["spirit"],
         "reinforcedAttributes": ["intelligence"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Uma vez por vez, fora de combate, troque 2 materiais da mesma raridade por 1 à escolha dessa raridade.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "transmuteMaterials"
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff",
+            "limit": {
+              "uses": 1,
+              "per": "turn"
+            }
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Uma vez por vez, fora de combate, troque 2 materiais da mesma raridade por 1 à escolha dessa raridade."
       },
       {
         "id": "toxicologist",
         "name": "Toxicologista",
         "additionalAttributes": ["endurance"],
         "reinforcedAttributes": ["intelligence"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Ao causar dano com ataque, envenene o alvo. Ele perde 3 de vida no início de cada um dos próximos 3 turnos. Novo veneno renova a duração sem acumular.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "poisonOnAttack"
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Ao causar dano com ataque, envenene o alvo. Ele perde 3 de vida no início de cada um dos próximos 3 turnos. Novo veneno renova a duração sem acumular."
       },
       {
         "id": "bomber",
         "name": "Bombardeiro",
         "additionalAttributes": ["dexterity"],
         "reinforcedAttributes": ["intelligence"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Seus consumíveis de dano são 50% mais fortes e atingem todos os inimigos.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "damageConsumableBonus",
+                "percent": 50,
+                "allEnemies": true
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Seus consumíveis de dano são 50% mais fortes e atingem todos os inimigos."
       },
       {
         "id": "pharmacist",
         "name": "Farmacêutico",
         "additionalAttributes": ["wisdom"],
         "reinforcedAttributes": ["intelligence"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Suas Poções, Elixires, Unguentos, Infusões e Antídotos são 50% mais fortes e podem ser usados em um aliado na mesma zona.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "consumableBonus",
+                "tags": ["Poção", "Elixir", "Unguento", "Infusão", "Antídoto"],
+                "percent": 50,
+                "modifiers": true,
+                "allies": true
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Suas Poções, Elixires, Unguentos, Infusões e Antídotos são 50% mais fortes e podem ser usados em um aliado na mesma zona."
       }
     ]
   },
@@ -148,27 +218,81 @@
         "name": "Engenhoqueiro",
         "additionalAttributes": ["wisdom"],
         "reinforcedAttributes": ["dexterity"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Uma vez por vez, use Vasculhar sem gastar ponto de ação.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "freeScavenge"
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff",
+            "limit": {
+              "uses": 1,
+              "per": "turn"
+            }
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Uma vez por vez, use Vasculhar sem gastar ponto de ação."
       },
       {
         "id": "inventor",
         "name": "Inventor",
         "additionalAttributes": ["luck"],
         "reinforcedAttributes": ["intelligence"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Criar gasta 1 a menos de cada material, com mínimo de 1.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "craftMaterialDiscount",
+                "amount": 1
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Criar gasta 1 a menos de cada material, com mínimo de 1."
       },
       {
         "id": "builder",
         "name": "Construtor",
         "additionalAttributes": ["strength"],
         "reinforcedAttributes": ["intelligence"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Ganhe +1 de Defesa por armadura ou escudo refinado em uso, até +5.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "refinedEquipmentBonus",
+                "modifier": "defense",
+                "amount": 1,
+                "slots": ["head", "torso", "legs", "feet", "shield"],
+                "max": 5
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Ganhe +1 de Defesa por armadura ou escudo refinado em uso, até +5."
       },
       {
         "id": "arcane-smith",
@@ -255,36 +379,117 @@
         "name": "Menestrel",
         "additionalAttributes": ["dexterity"],
         "reinforcedAttributes": ["charisma"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Em combate, você e seus aliados ganham +1 de Ataque e +3 de Celeridade.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "combatAuraFlat",
+                "changes": [
+                  {
+                    "modifier": "attack",
+                    "amount": 1
+                  },
+                  {
+                    "modifier": "celerity",
+                    "amount": 3
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Em combate, você e seus aliados ganham +1 de Ataque e +3 de Celeridade."
       },
       {
         "id": "troubadour",
         "name": "Trovador",
         "additionalAttributes": ["wisdom"],
         "reinforcedAttributes": ["charisma"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Ao Recuperar, você e os aliados na mesma zona restauram mais 4 de Vigor.",
+            "trigger": {
+              "kind": "onZoneActionUsed",
+              "action": "recover",
+              "times": 1,
+              "consecutive": false
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "restoreVigorInZone",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Ao Recuperar, você e os aliados na mesma zona restauram mais 4 de Vigor."
       },
       {
         "id": "diplomat",
         "name": "Diplomata",
         "additionalAttributes": ["intelligence"],
         "reinforcedAttributes": ["charisma"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Compre 10% mais barato e venda 10% mais caro. Em cada evento, até 2 cartas de Carisma valem qualquer atributo.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "marketPriceModifier",
+                "buyPercent": -10,
+                "sellPercent": 10
+              },
+              {
+                "kind": "charismaWildcard"
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Compre 10% mais barato e venda 10% mais caro. Em cada evento, até 2 cartas de Carisma valem qualquer atributo."
       },
       {
         "id": "artist",
         "name": "Artista",
         "additionalAttributes": ["luck"],
         "reinforcedAttributes": ["charisma"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "No início do combate, role D20. De 1 a 5, +4 Defesa. De 6 a 10, +16 Esquiva. De 11 a 15, +8 Celeridade. De 16 a 19, +5 Ataque. Com 20, +5 Ataque e +4 Defesa.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "rollCombatBonus"
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "No início do combate, role D20. De 1 a 5, +4 Defesa. De 6 a 10, +16 Esquiva. De 11 a 15, +8 Celeridade. De 16 a 19, +5 Ataque. Com 20, +5 Ataque e +4 Defesa."
       }
     ]
   },
@@ -346,9 +551,25 @@
         "name": "Sacerdote",
         "additionalAttributes": ["charisma"],
         "reinforcedAttributes": ["wisdom", "spirit"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Suas curas são 30% mais fortes. Recuperar não conta.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "healingBonus",
+                "percent": 30
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Suas curas são 30% mais fortes. Recuperar não conta."
       },
       {
         "id": "exorcist",
@@ -388,18 +609,61 @@
         "name": "Inquisidor",
         "additionalAttributes": ["intelligence"],
         "reinforcedAttributes": ["wisdom", "spirit"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Uma vez por combate, remova os bônus de um inimigo e impeça suas habilidades por 1 ciclo.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "removeBuffs",
+                "target": "enemy"
+              },
+              {
+                "kind": "silenceEnemy"
+              }
+            ],
+            "duration": {
+              "kind": "forCombatCycles",
+              "cycles": 1
+            },
+            "mark": "debuff",
+            "limit": {
+              "uses": 1,
+              "per": "combat"
+            }
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Uma vez por combate, remova os bônus de um inimigo e impeça suas habilidades por 1 ciclo."
       },
       {
         "id": "oracle",
         "name": "Oráculo",
         "additionalAttributes": ["sanity"],
         "reinforcedAttributes": ["wisdom", "spirit"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Uma vez por vez, veja as 3 cartas do topo do seu deck de atributos e reordene-as.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "orderDeck"
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff",
+            "limit": {
+              "uses": 1,
+              "per": "turn"
+            }
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Uma vez por vez, veja as 3 cartas do topo do seu deck de atributos e reordene-as."
       }
     ]
   },
@@ -461,36 +725,275 @@
         "name": "Metamorfo",
         "additionalAttributes": ["dexterity"],
         "reinforcedAttributes": ["endurance"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Em zona Florestal, Campestre ou Rural, ganhe +10 de Esquiva.",
+            "trigger": {
+              "kind": "onEnterZoneFilter",
+              "zoneTypes": ["forest", "grassland", "rural"],
+              "excludeZoneTypes": [],
+              "locations": [],
+              "excludeLocations": []
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "evasion",
+                    "amount": 10
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "whileInThisZone"
+            },
+            "mark": "buff"
+          },
+          {
+            "text": "Em zona Montanhosa, Subterrânea ou Fortificada, ganhe +3 de Defesa.",
+            "trigger": {
+              "kind": "onEnterZoneFilter",
+              "zoneTypes": ["mountainous", "underground", "fortified"],
+              "excludeZoneTypes": [],
+              "locations": [],
+              "excludeLocations": []
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "defense",
+                    "amount": 3
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "whileInThisZone"
+            },
+            "mark": "buff"
+          },
+          {
+            "text": "Em zona Vulcânica, Desértica ou Industrial, ganhe +3 de Ataque.",
+            "trigger": {
+              "kind": "onEnterZoneFilter",
+              "zoneTypes": ["volcanic", "desert", "industrial"],
+              "excludeZoneTypes": [],
+              "locations": [],
+              "excludeLocations": []
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "attack",
+                    "amount": 3
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "whileInThisZone"
+            },
+            "mark": "buff"
+          },
+          {
+            "text": "Em zona Costeira, Lacustre, Fluvial ou Pantanosa, ganhe +5 de Celeridade.",
+            "trigger": {
+              "kind": "onEnterZoneFilter",
+              "zoneTypes": ["coastal", "lacustrine", "fluvial", "swamp"],
+              "excludeZoneTypes": [],
+              "locations": [],
+              "excludeLocations": []
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "celerity",
+                    "amount": 5
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "whileInThisZone"
+            },
+            "mark": "buff"
+          },
+          {
+            "text": "Em zona Urbana, Habitada ou Religiosa, ganhe +20 de Precisão.",
+            "trigger": {
+              "kind": "onEnterZoneFilter",
+              "zoneTypes": ["urban", "inhabited", "religious"],
+              "excludeZoneTypes": [],
+              "locations": [],
+              "excludeLocations": []
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "accuracy",
+                    "amount": 20
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "whileInThisZone"
+            },
+            "mark": "buff"
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Ganhe um bônus conforme a zona: Florestal, Campestre ou Rural, +10 de Esquiva; Montanhosa, Subterrânea ou Fortificada, +3 de Defesa; Vulcânica, Desértica ou Industrial, +3 de Ataque; Costeira, Lacustre, Fluvial ou Pantanosa, +5 de Celeridade; Urbana, Habitada ou Religiosa, +20 de Precisão."
       },
       {
         "id": "guardian",
         "name": "Guardião",
         "additionalAttributes": ["spirit"],
         "reinforcedAttributes": ["wisdom", "endurance"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Em combate fora de zona Urbana, Fortificada ou Industrial, você e seus aliados ganham +3 de Defesa.",
+            "trigger": {
+              "kind": "onEnterZoneFilter",
+              "zoneTypes": [],
+              "excludeZoneTypes": ["urban", "fortified", "industrial"],
+              "locations": [],
+              "excludeLocations": []
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "combatAuraFlat",
+                "changes": [
+                  {
+                    "modifier": "defense",
+                    "amount": 3
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "whileInThisZone"
+            },
+            "mark": "buff"
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Em combate fora de zona Urbana, Fortificada ou Industrial, você e seus aliados ganham +3 de Defesa."
       },
       {
         "id": "shaman",
         "name": "Xamã",
         "additionalAttributes": ["sanity"],
         "reinforcedAttributes": ["wisdom"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Ao entrar em zona Religiosa, Florestal ou Pantanosa, recupere 5 de Vigor.",
+            "trigger": {
+              "kind": "onEnterZoneFilter",
+              "zoneTypes": ["religious", "forest", "swamp"],
+              "excludeZoneTypes": [],
+              "locations": [],
+              "excludeLocations": []
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "restoreVigor",
+                "amount": 5
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          },
+          {
+            "text": "Suas habilidades Espirituais custam 20% menos Vigor.",
+            "trigger": {
+              "kind": "whileUsingAbility",
+              "forms": [],
+              "elements": ["spiritual"],
+              "sourceTags": [],
+              "maxHealthPercent": null
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "abilityVigorCostModifier",
+                "percent": -20
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Ao entrar em zona Religiosa, Florestal ou Pantanosa, recupere 5 de Vigor. Suas habilidades Espirituais custam 20% menos Vigor."
       },
       {
         "id": "naturalist",
         "name": "Naturalista",
         "additionalAttributes": ["intelligence"],
         "reinforcedAttributes": ["wisdom"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Uma vez por vez, Vasculhar dá mais 1 carta.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "extraScavenge",
+                "count": 1
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff",
+            "limit": {
+              "uses": 1,
+              "per": "turn"
+            }
+          },
+          {
+            "text": "Seus consumíveis de Erva ou Planta curam e restauram 50% mais.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "consumableBonus",
+                "tags": ["Erva", "Planta"],
+                "percent": 50,
+                "modifiers": false,
+                "allies": false
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Uma vez por vez, Vasculhar dá mais 1 carta. Seus consumíveis de Erva ou Planta curam e restauram 50% mais."
       }
     ]
   },
@@ -604,18 +1107,70 @@
         "name": "Ilusionista",
         "additionalAttributes": ["charisma"],
         "reinforcedAttributes": ["intelligence"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Em combate, os inimigos perdem 4 de Precisão.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "enemyAuraFlat",
+                "changes": [
+                  {
+                    "modifier": "accuracy",
+                    "amount": -4
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          },
+          {
+            "text": "O valor para fugir diminui em 3.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "fleeTargetModifier",
+                "amount": -3
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Em combate, os inimigos perdem 4 de Precisão. O valor para fugir diminui em 3."
       },
       {
         "id": "summoner",
         "name": "Invocador",
         "additionalAttributes": ["charisma"],
         "reinforcedAttributes": ["intelligence", "spirit"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Suas habilidades Canalizadas pedem 1 carga a menos, no mínimo 1.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "channelChargeModifier",
+                "amount": -1
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Suas habilidades Canalizadas pedem 1 carga a menos, no mínimo 1."
       },
       {
         "id": "elementalist",
@@ -702,18 +1257,87 @@
         "name": "Mestre Marcial",
         "additionalAttributes": ["strength"],
         "reinforcedAttributes": ["dexterity", "spirit"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Sem arma em uso, faça 1 ataque básico a mais por turno.",
+            "trigger": {
+              "kind": "whileSlotEmpty",
+              "slots": ["weapon"]
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "extraAttack",
+                "count": 1
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Sem arma em uso, faça 1 ataque básico a mais por turno."
       },
       {
         "id": "ascetic",
         "name": "Asceta",
         "additionalAttributes": ["endurance"],
         "reinforcedAttributes": ["spirit"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Com a mão vazia, ganhe +3 de Defesa.",
+            "trigger": {
+              "kind": "whileHandCount",
+              "count": 0,
+              "op": "eq"
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "defense",
+                    "amount": 3
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          },
+          {
+            "text": "Com até 2 cartas no inventário, ganhe +6 de Esquiva.",
+            "trigger": {
+              "kind": "whileInventoryResourceCount",
+              "count": 2,
+              "op": "lte",
+              "distinct": false
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "evasion",
+                    "amount": 6
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Com a mão vazia, ganhe +3 de Defesa. Com até 2 cartas no inventário, ganhe +6 de Esquiva."
       },
       {
         "id": "shadow-master",
@@ -765,9 +1389,58 @@
         "name": "Punho Elemental",
         "additionalAttributes": ["wisdom"],
         "reinforcedAttributes": ["spirit", "dexterity"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Suas habilidades elementais de manoplas e garras ganham +5 de Ataque e custam 20% menos Vigor.",
+            "trigger": {
+              "kind": "whileUsingAbility",
+              "forms": [],
+              "elements": [
+                "earth",
+                "water",
+                "fire",
+                "air",
+                "frost",
+                "electric",
+                "organic",
+                "toxic",
+                "arcane",
+                "dark",
+                "celestial",
+                "draconic",
+                "cosmic",
+                "sonic",
+                "psychic",
+                "blood",
+                "spiritual"
+              ],
+              "sourceTags": ["Manopla", "Garra"],
+              "maxHealthPercent": null
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "attack",
+                    "amount": 5
+                  }
+                ]
+              },
+              {
+                "kind": "abilityVigorCostModifier",
+                "percent": -20
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Suas habilidades elementais de manoplas e garras ganham +5 de Ataque e custam 20% menos Vigor."
       }
     ]
   },
@@ -829,36 +1502,160 @@
         "name": "Caçador",
         "additionalAttributes": ["endurance"],
         "reinforcedAttributes": ["dexterity", "wisdom"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Contra Feras, ganhe +3 de Ataque.",
+            "trigger": {
+              "kind": "whileTargetEnemyType",
+              "enemyTypes": ["beast"]
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "attack",
+                    "amount": 3
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          },
+          {
+            "text": "Contra inimigos com metade da vida ou menos, ganhe +2 de Ataque.",
+            "trigger": {
+              "kind": "whileTargetHealthPercent",
+              "percent": 50,
+              "op": "lte"
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "attack",
+                    "amount": 2
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Contra Feras, ganhe +3 de Ataque. Contra inimigos com metade da vida ou menos, ganhe +2 de Ataque."
       },
       {
         "id": "archer",
         "name": "Arqueiro",
         "additionalAttributes": ["strength"],
         "reinforcedAttributes": ["dexterity"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Suas habilidades de Projétil ganham +4 de Ataque e custam 15% menos Vigor.",
+            "trigger": {
+              "kind": "whileUsingAbility",
+              "forms": ["projectile"],
+              "elements": [],
+              "sourceTags": [],
+              "maxHealthPercent": null
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "attack",
+                    "amount": 4
+                  }
+                ]
+              },
+              {
+                "kind": "abilityVigorCostModifier",
+                "percent": -15
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Suas habilidades de Projétil ganham +4 de Ataque e custam 15% menos Vigor."
       },
       {
         "id": "explorer",
         "name": "Explorador",
         "additionalAttributes": ["endurance"],
         "reinforcedAttributes": ["wisdom"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Ignore os efeitos negativos de entrar em uma zona.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "ignoreZoneEntryHarm"
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Ignore os efeitos negativos de entrar em uma zona."
       },
       {
         "id": "tracker",
         "name": "Rastreador",
         "additionalAttributes": ["intelligence"],
         "reinforcedAttributes": ["wisdom", "dexterity"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Depois de se mover, ganhe +10 de Precisão e +4 de Celeridade no primeiro combate da mesma vez.",
+            "trigger": {
+              "kind": "onZoneActionUsed",
+              "action": "move",
+              "times": 1,
+              "consecutive": false
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "accuracy",
+                    "amount": 10
+                  },
+                  {
+                    "modifier": "celerity",
+                    "amount": 4
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "untilCombatOrTurnEnd"
+            },
+            "mark": "buff"
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Depois de se mover, ganhe +10 de Precisão e +4 de Celeridade no primeiro combate da mesma vez."
       }
     ]
   },
@@ -920,36 +1717,132 @@
         "name": "Ladrão",
         "additionalAttributes": ["intelligence"],
         "reinforcedAttributes": ["dexterity"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Pague 15% menos no mercado.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "marketPriceModifier",
+                "buyPercent": -15,
+                "sellPercent": 0
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          },
+          {
+            "text": "Ao vencer um combate, role um D20: com 15 ou mais, ganhe 10 de ouro.",
+            "trigger": {
+              "kind": "onCombatWon"
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "rollGold",
+                "minimum": 15,
+                "amount": 10
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Pague 15% menos no mercado. Ao vencer um combate, role um D20: com 15 ou mais, ganhe 10 de ouro."
       },
       {
         "id": "assassin",
         "name": "Assassino",
         "additionalAttributes": ["intelligence", "luck"],
         "reinforcedAttributes": ["dexterity"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "No seu primeiro ataque do combate, se o alvo ainda não agiu, ganhe +8 de Ataque.",
+            "trigger": {
+              "kind": "whileFirstStrike"
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "attack",
+                    "amount": 8
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "No seu primeiro ataque do combate, se o alvo ainda não agiu, ganhe +8 de Ataque."
       },
       {
         "id": "spy",
         "name": "Espião",
         "additionalAttributes": ["charisma"],
         "reinforcedAttributes": ["dexterity"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Uma vez por vez, na antecipação, veja a próxima carta de evento e decida se a manda para o fundo.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "inspectEvent"
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff",
+            "limit": {
+              "uses": 1,
+              "per": "turn"
+            }
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Uma vez por vez, na antecipação, veja a próxima carta de evento e decida se a manda para o fundo."
       },
       {
         "id": "trickster",
         "name": "Trapaceiro",
         "additionalAttributes": ["charisma", "luck"],
         "reinforcedAttributes": ["dexterity"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Uma vez por vez, em fuga, evento ou ferreiro, role dois D20 e escolha um.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "chooseRoll"
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff",
+            "limit": {
+              "uses": 1,
+              "per": "turn"
+            }
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Uma vez por vez, em fuga, evento ou ferreiro, role dois D20 e escolha um."
       }
     ]
   },
@@ -1011,18 +1904,83 @@
         "name": "Dracônico",
         "additionalAttributes": ["endurance"],
         "reinforcedAttributes": ["spirit"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Ganhe +4 de vida base.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "gainBaseHealth",
+                "amount": 4
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          },
+          {
+            "text": "Suas habilidades Dracônicas ganham +5 de Ataque e custam 20% menos Vigor.",
+            "trigger": {
+              "kind": "whileUsingAbility",
+              "forms": [],
+              "elements": ["draconic"],
+              "sourceTags": [],
+              "maxHealthPercent": null
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "attack",
+                    "amount": 5
+                  }
+                ]
+              },
+              {
+                "kind": "abilityVigorCostModifier",
+                "percent": -20
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Ganhe +4 de vida base. Suas habilidades Dracônicas ganham +5 de Ataque e custam 20% menos Vigor."
       },
       {
         "id": "elemental",
         "name": "Elemental",
         "additionalAttributes": ["wisdom"],
         "reinforcedAttributes": ["spirit"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Uma vez por combate, escolha o elemento da sua próxima habilidade.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "chooseNextAbilityElement"
+              }
+            ],
+            "duration": {
+              "kind": "untilNextCombatEnd"
+            },
+            "mark": "buff",
+            "limit": {
+              "uses": 1,
+              "per": "combat"
+            }
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Uma vez por combate, escolha o elemento da sua próxima habilidade."
       },
       {
         "id": "celestial",
@@ -1057,9 +2015,36 @@
         "name": "Trevoso",
         "additionalAttributes": ["sanity"],
         "reinforcedAttributes": ["spirit"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Com metade da vida ou menos, suas habilidades Obscuras ganham +6 de Ataque.",
+            "trigger": {
+              "kind": "whileUsingAbility",
+              "forms": [],
+              "elements": ["dark"],
+              "sourceTags": [],
+              "maxHealthPercent": 50
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "attack",
+                    "amount": 6
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Com metade da vida ou menos, suas habilidades Obscuras ganham +6 de Ataque."
       }
     ]
   },
@@ -1121,36 +2106,135 @@
         "name": "Demonologista",
         "additionalAttributes": ["endurance"],
         "reinforcedAttributes": ["spirit"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Em combate, ao pagar um custo com vida, ganhe +2 de Ataque até o fim do combate, até +6.",
+            "trigger": {
+              "kind": "onLifeCostPaid"
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "attack",
+                    "amount": 2
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "untilNextCombatEnd"
+            },
+            "mark": "buff",
+            "limit": {
+              "uses": 3,
+              "per": "combat"
+            }
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Em combate, ao pagar um custo com vida, ganhe +2 de Ataque até o fim do combate, até +6."
       },
       {
         "id": "occultist",
         "name": "Ocultista",
         "additionalAttributes": ["intelligence"],
         "reinforcedAttributes": ["sanity"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Os efeitos negativos que você aplica em inimigos reduzem 2 a mais e duram 1 ciclo a mais.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "enemyDebuffBoost",
+                "amount": 2,
+                "cycles": 1
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Os efeitos negativos que você aplica em inimigos reduzem 2 a mais e duram 1 ciclo a mais."
       },
       {
         "id": "pact-bearer",
         "name": "Pactário",
         "additionalAttributes": ["charisma"],
         "reinforcedAttributes": ["spirit"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Uma vez por combate, ganhe +6 Ataque até o fim. Depois perca 20% da vida máxima, ficando com pelo menos 1 de vida.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "combatPact"
+              }
+            ],
+            "duration": {
+              "kind": "untilNextCombatEnd"
+            },
+            "mark": "buff",
+            "limit": {
+              "uses": 1,
+              "per": "combat"
+            }
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Uma vez por combate, ganhe +6 Ataque até o fim. Depois perca 20% da vida máxima, ficando com pelo menos 1 de vida."
       },
       {
         "id": "abyssalist",
         "name": "Abissalista",
         "additionalAttributes": ["wisdom"],
         "reinforcedAttributes": ["spirit", "sanity"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Cartas de Sanidade valem qualquer atributo em custos, exceto requisitos de evento.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "sanityWildcard"
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          },
+          {
+            "text": "Habilidades Cósmicas gastam 20% menos Vigor.",
+            "trigger": {
+              "kind": "whileUsingAbility",
+              "forms": [],
+              "elements": ["cosmic"],
+              "sourceTags": [],
+              "maxHealthPercent": null
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "abilityVigorCostModifier",
+                "percent": -20
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Cartas de Sanidade valem qualquer atributo em custos, exceto requisitos de evento. Habilidades Cósmicas gastam 20% menos Vigor."
       }
     ]
   },

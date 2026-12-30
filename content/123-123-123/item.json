@@ -93,7 +93,8 @@
     "stockPrice": 20,
     "stockQuantity": 1,
     "boosterCollectionId": null,
-    "recipe": null
+    "recipe": null,
+    "breakOnScavenge": true
   },
   {
     "id": "123-123-123.ampola-de-ceu-raso",
@@ -2490,7 +2491,7 @@
     "rarity": "uncommon",
     "itemCategory": "material",
     "completionItem": false,
-    "tags": ["Pluma", "Fogo"],
+    "tags": ["Pluma", "Fogo", "Munição"],
     "effects": [],
     "toolKind": null,
     "scavengeZoneTypes": [],
@@ -2694,7 +2695,7 @@
     "tags": ["Tempero"],
     "effects": [
       {
-        "text": "Usar: receba +4 de Ataque até o fim desta vez sua.",
+        "text": "Usar: cause 10 de dano de efeito a um inimigo.",
         "trigger": null,
         "cost": [
           {
@@ -2703,19 +2704,14 @@
         ],
         "activation": [
           {
-            "kind": "modifierFlat",
-            "changes": [
-              {
-                "modifier": "attack",
-                "amount": 4
-              }
-            ]
+            "kind": "effectDamage",
+            "amount": 10
           }
         ],
         "duration": {
-          "kind": "untilEndOfTurn"
+          "kind": "immediate"
         },
-        "mark": "buff"
+        "mark": null
       }
     ],
     "toolKind": null,

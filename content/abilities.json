@@ -792,6 +792,17 @@
         {
           "kind": "spendVigor",
           "amount": 24
+        },
+        {
+          "kind": "offerResources",
+          "requirements": [
+            {
+              "resource": "tag:Munição",
+              "count": 1
+            }
+          ],
+          "constraint": "none",
+          "exclude": []
         }
       ],
       "power": 44,
@@ -3543,9 +3554,9 @@
   {
     "ability": {
       "name": "Florescer Ancestral",
-      "text": "Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 45). Você recupera 12 de vida.",
+      "text": "Canalize 2 cargas. Todos os oponentes recebem metade do dano do ataque (Ataque + Poder 45). Você recupera 12 de vida.",
       "id": "florescer-ancestral",
-      "form": "area",
+      "form": "channeled",
       "element": "organic",
       "cost": [
         {
@@ -3577,7 +3588,10 @@
       "usesPerTurn": 1,
       "target": "allOpponents",
       "duration": null,
-      "channel": null,
+      "channel": {
+        "chargesRequired": 2,
+        "releaseForm": "area"
+      },
       "amplify": null,
       "specializationRestriction": [],
       "telegraphed": false,
@@ -8082,6 +8096,10 @@
         {
           "kind": "spendVigor",
           "amount": 20
+        },
+        {
+          "kind": "donateLife",
+          "amount": 2
         }
       ],
       "power": 38,
@@ -9120,11 +9138,11 @@
       "text": "Ataque + Poder 6. Se acertar, revele as habilidades do alvo para o grupo até o fim do combate.",
       "id": "golpe-de-sondagem",
       "form": "targeted",
-      "element": null,
+      "element": "draconic",
       "cost": [
         {
           "kind": "spendVigor",
-          "amount": 2
+          "amount": 5
         }
       ],
       "power": 6,

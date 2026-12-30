@@ -317,7 +317,25 @@
     "arrowSides": ["east"],
     "zoneActions": ["startEvent", "takeQuest"],
     "questDeck": ["123-123-123.ferramentas-de-obsidiana"],
-    "effects": [],
+    "effects": [
+      {
+        "text": "Ao entrar, perca 3 de vida.",
+        "trigger": {
+          "kind": "onEnterThisZone"
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "loseLife",
+            "amount": 3
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
+        "polarity": "negative"
+      }
+    ],
     "market": null,
     "blacksmith": null
   },

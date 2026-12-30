@@ -6766,7 +6766,7 @@
     "flavorText": "Uma batida basta para ouvir o que há por dentro.",
     "rarity": "rare",
     "slot": "accessory",
-    "tags": [],
+    "tags": ["Manopla"],
     "modifiers": [],
     "peakRequirement": null,
     "classRestriction": [],

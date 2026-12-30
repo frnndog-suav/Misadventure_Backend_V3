@@ -128,21 +128,9 @@ describe('FEAT-60: efeitos das especializações, com o conteúdo de fábrica', 
           '"fixture.'
         )
       )
-      // Efeitos prontos que ainda não foram para o conteúdo (D-259).
-      const pending = JSON.parse(
-        await readFile('test/fixtures/feat-60-pending.json', 'utf8')
-      )
       await writeFile(
         join(root, 'fixture', 'class.json'),
-        JSON.stringify(
-          classes.map((entry) => ({
-            ...entry,
-            specializations: entry.specializations.map((option) => ({
-              ...option,
-              ...pending[option.id],
-            })),
-          }))
-        )
+        JSON.stringify(classes)
       )
       // Combate sem desfecho e espada sem slot de elemento, para o extra.
       const edit = async (name: string, id: string, change: object) => {
