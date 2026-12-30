@@ -274,6 +274,8 @@ export type TActivation =
   | Readonly<{ kind: 'forbidTrade' }>
   /** README 13.3 e 17.5: só na Passiva de um inimigo (REQ-337). */
   | Readonly<{ kind: 'forbidAttackBoost' }>
+  /** README 25.3: encantamentos além do limite; só em especialização (REQ-345). */
+  | Readonly<{ kind: 'extraEnchantment'; count: number }>
   | Readonly<{
       kind: 'restrictPayment'
       costKinds: readonly TPaymentCostKind[]

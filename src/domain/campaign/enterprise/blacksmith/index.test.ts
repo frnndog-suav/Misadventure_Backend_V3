@@ -15,6 +15,7 @@ import {
   makeEquipmentCard,
   makeItemCard,
   makeZoneCard,
+  makeEffect,
 } from '../../../../../test/factories/make-card'
 import { makePlayerState } from '../../../../../test/factories/make-party'
 
@@ -25,6 +26,14 @@ import {
 } from '../equipment-state'
 import type { TBlacksmithOperation } from '../party-action'
 import { applyBlacksmithOperations, describeBlacksmith } from '.'
+
+/** O encantamento extra vem do efeito, não do id (REQ-345). */
+const EXTRA = makeEffect({
+  cost: [],
+  activation: [{ kind: 'extraEnchantment', count: 1 }],
+  duration: { kind: 'whileSourceActive' },
+  mark: 'buff',
+})
 
 const ORE = makeItemCard({ id: 'fixture.iron-ore', itemCategory: 'material' })
 const SWORD = makeEquipmentCard({
@@ -773,6 +782,7 @@ describe('Encantar (REQ-151)', () => {
         playerClass: 'artificer' as const,
         specializationId: 'arcane-smith',
         deckLockMet: true,
+        effects: [EXTRA],
       },
     ],
   }
@@ -953,6 +963,7 @@ describe('Encantar (REQ-151)', () => {
     for (const specializations of [
       [],
       [{ ...ARCANE.specializations[0], deckLockMet: false }],
+      [{ ...ARCANE.specializations[0], effects: [] }],
     ])
       expect(
         run(
@@ -1113,6 +1124,7 @@ describe('Encantar â€” bordas da D-139 (REQ-151)', () => {
         playerClass: 'artificer' as const,
         specializationId: 'arcane-smith',
         deckLockMet: true,
+        effects: [EXTRA],
       },
     ],
   }

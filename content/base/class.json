@@ -175,7 +175,16 @@
         "name": "Ferreiro Arcano",
         "additionalAttributes": ["spirit"],
         "reinforcedAttributes": ["intelligence"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Pode pôr um encantamento além do limite nos próprios equipamentos.",
+            "trigger": null,
+            "cost": [],
+            "activation": [{ "kind": "extraEnchantment", "count": 1 }],
+            "duration": { "kind": "whileSourceActive" },
+            "mark": "buff"
+          }
+        ],
         "flavorText": null,
         "description": "Pode pôr um encantamento além do limite nos próprios equipamentos."
       }

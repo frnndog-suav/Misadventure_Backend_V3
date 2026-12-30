@@ -1,6 +1,5 @@
 import { readFile } from 'node:fs/promises'
 import { expect, it } from 'vitest'
-import { ARCANE_SMITH_SPECIALIZATION_ID } from '@/domain/campaign/enterprise/blacksmith'
 import { loadContent } from './load-content'
 
 type TSpec = {
@@ -34,7 +33,8 @@ it('REQ-275: as 12 classes da base têm texto e 4 especializações cada', async
     expect(definition.specializations, definition.playerClass).toHaveLength(4)
     expect(new Set(definition.specializations.map(({ id }) => id)).size).toBe(4)
     for (const option of definition.specializations) {
-      expect(option.effects).toEqual([])
+      // Efeito e texto andam juntos (REQ-346).
+      expect(option.effects.length > 0).toBe(option.description !== null)
       expect(option.flavorText ?? null).toBeNull()
       expect(option.description).toBe(
         option.id === 'arcane-smith'
@@ -72,12 +72,23 @@ it('REQ-275: o conteúdo real continua válido', async () => {
   expect(result.ok).toBe(true)
 })
 
-it('REQ-151 (D-242): o id do Ferreiro Arcano da regra é o do conteúdo de fábrica', async () => {
+it('REQ-345: o Ferreiro Arcano de fábrica traz o encantamento extra como efeito', async () => {
   const artificer = (await realClasses()).find(
     ({ playerClass }) => playerClass === 'artificer'
   )
   const smith = artificer?.specializations.find(
     ({ name }) => name === 'Ferreiro Arcano'
   )
-  expect(smith?.id).toBe(ARCANE_SMITH_SPECIALIZATION_ID)
+  expect(smith).toMatchObject({
+    id: 'arcane-smith',
+    effects: [
+      {
+        trigger: null,
+        cost: [],
+        activation: [{ kind: 'extraEnchantment', count: 1 }],
+        duration: { kind: 'whileSourceActive' },
+        mark: 'buff',
+      },
+    ],
+  })
 })

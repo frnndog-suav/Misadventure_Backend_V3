@@ -1,5 +1,6 @@
 import { equipmentAbility } from '@/domain/catalog/enterprise/ability-references'
 import { satisfiesEquipmentRestriction } from '@/domain/catalog/enterprise/library-ability'
+import { activeSpecializations } from '@/domain/campaign/enterprise/specializations'
 import { type Either, left, right } from '@/core/error/either'
 import type { SeededRng } from '@/core/rng/seeded-rng'
 import {
@@ -180,19 +181,22 @@ export const artificerActive = (player: Pick<TPlayerState, 'playerClasses'>) =>
     ({ playerClass, deckLockMet }) => playerClass === 'artificer' && deckLockMet
   )
 
-/** Id da especialização Ferreiro Arcano do Artífice (D-242). */
-export const ARCANE_SMITH_SPECIALIZATION_ID = 'arcane-smith'
-
-/** Ferreiro Arcano ativo (D-133, D-139): a especialização com a trava cumprida. */
-export const arcaneSmithActive = (
-  player: Pick<TPlayerState, 'specializations'>
-) =>
-  (player.specializations ?? []).some(
-    ({ playerClass, specializationId, deckLockMet }) =>
-      playerClass === 'artificer' &&
-      specializationId === ARCANE_SMITH_SPECIALIZATION_ID &&
-      deckLockMet
-  )
+/** Encantamentos além do limite que as especializações ativas dão (REQ-345, D-252). */
+const extraEnchantmentsOf = (player: Pick<TPlayerState, 'specializations'>) =>
+  activeSpecializations(player.specializations)
+    .flatMap(({ effects }) => effects)
+    .filter(
+      ({ trigger, cost, duration }) =>
+        trigger === null &&
+        cost.length === 0 &&
+        duration.kind === 'whileSourceActive'
+    )
+    .flatMap(({ activation }) => activation)
+    .reduce(
+      (total, entry) =>
+        entry.kind === 'extraEnchantment' ? total + entry.count : total,
+      0
+    )
 
 /** Ouro e limiar do encantamento pelo tipo (README 25.3). */
 const enchantCost = (
@@ -241,8 +245,12 @@ const eligibleSlots = (
       : []
   )
 
-const occupied = (state: TEquipmentState, slotIndex: number | null) =>
+const occupied = (state: TEquipmentState, slotIndex: number) =>
   state.enchantments.some((applied) => applied.slotIndex === slotIndex)
+
+const extraFree = (state: TEquipmentState, extraEnchantments: number) =>
+  state.enchantments.filter(({ slotIndex }) => slotIndex === null).length <
+  extraEnchantments
 
 /** Slot do inventário com a posição que tinha antes do lote (`null` = criado no lote). */
 type TTrackedSlot = Readonly<{ origin: number | null; slot: TInventorySlot }>
@@ -363,7 +371,7 @@ function plan(
     d20Bonus: number
     zoneId: string
     enchantments: readonly TBlacksmithEnchantment[]
-    arcaneSmith: boolean
+    extraEnchantments: number
     source: TBlacksmithSource
   }>
 ): TPlanned {
@@ -467,7 +475,7 @@ function plan(
       let slotIndex: number | null = null
       let replaceAt: number | null = null
       if (operation.extra === true) {
-        if (!input.arcaneSmith || occupied(state, null))
+        if (!extraFree(state, input.extraEnchantments))
           return { reason: 'enchantSlotUnavailable', cardId }
       } else {
         const eligible = eligibleSlots(card, enchantment, state.refinement)
@@ -741,7 +749,7 @@ export function applyBlacksmithOperations(input: {
     d20Bonus,
     zoneId: input.zoneId,
     enchantments: input.enchantments,
-    arcaneSmith: arcaneSmithActive(input.player),
+    extraEnchantments: extraEnchantmentsOf(input.player),
     source,
   }
 
@@ -912,7 +920,7 @@ function enchantOptionsOf(
   state: TEquipmentState,
   enchantments: readonly TBlacksmithEnchantment[],
   steps: readonly TRefineStep[],
-  arcaneSmith: boolean
+  extraEnchantments: number
 ): TEnchantOption[] {
   if (state.broken || card.enchantment === null) return []
   const slots = card.enchantment.slots
@@ -945,7 +953,7 @@ function enchantOptionsOf(
           requiresRefinement: Math.min(...later),
         },
       ]
-    if (arcaneSmith && !occupied(state, null))
+    if (extraFree(state, extraEnchantments))
       return [
         {
           enchantmentId: enchantment.id,
@@ -981,7 +989,7 @@ export function describeBlacksmith(input: {
   const artificer = artificerActive(player)
   if (!smithy && !artificer) return null
   const d20Bonus = artificer ? config.artificerD20Bonus : 0
-  const arcaneSmith = arcaneSmithActive(player)
+  const extraEnchantments = extraEnchantmentsOf(player)
   const enchantments = (smithy?.enchantments ?? []).filter(
     (entry) =>
       (canPayGold || enchantCost(config, entry).gold === 0) &&
@@ -1041,7 +1049,7 @@ export function describeBlacksmith(input: {
                   state,
                   enchantments,
                   refineSteps,
-                  arcaneSmith
+                  extraEnchantments
                 )
               : [],
           realign:

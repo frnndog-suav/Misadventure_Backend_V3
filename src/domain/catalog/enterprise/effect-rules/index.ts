@@ -199,6 +199,7 @@ const AMOUNT: Rule = { ints: { amount: GE1 } }
 const ACTIVATIONS: Record<TActivationKind, Rule> = {
   forbidTrade: NONE,
   forbidAttackBoost: NONE,
+  extraEnchantment: countOf(GE1),
   restrictPayment: {
     lists: { costKinds: [0], attributes: [0] },
     anyOf: ['costKinds', 'attributes'],
@@ -730,6 +731,17 @@ export function checkEffects(card: TEffectSource, report: TEffectReport): void {
           report(field, 'unknownEffectKind')
         // REQ-337: só na habilidade Passiva de um inimigo.
         if (isRec(entry) && entry.kind === 'forbidAttackBoost')
+          report(field, 'unknownEffectKind')
+        // REQ-345: só no passivo de uma especialização.
+        if (
+          isRec(entry) &&
+          entry.kind === 'extraEnchantment' &&
+          (card.type !== 'specialization' ||
+            draft.trigger !== null ||
+            cost.length !== 0 ||
+            !isRec(draft.duration) ||
+            draft.duration.kind !== 'whileSourceActive')
+        )
           report(field, 'unknownEffectKind')
       })
     }

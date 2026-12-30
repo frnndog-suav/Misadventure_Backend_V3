@@ -99,7 +99,19 @@ async function writeT73Content(root) {
               name,
               additionalAttributes: [],
               reinforcedAttributes: [],
-              effects: [],
+              effects:
+                id === 'arcane-smith'
+                  ? [
+                      {
+                        text: 'Pode pôr um encantamento além do limite.',
+                        trigger: null,
+                        cost: [],
+                        activation: [{ kind: 'extraEnchantment', count: 1 }],
+                        duration: { kind: 'whileSourceActive' },
+                        mark: 'buff',
+                      },
+                    ]
+                  : [],
             })),
           }
         : c

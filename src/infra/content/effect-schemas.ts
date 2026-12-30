@@ -339,6 +339,7 @@ const changesPercent = z.array(
 export const activationSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('forbidTrade') }),
   z.strictObject({ kind: z.literal('forbidAttackBoost') }),
+  z.strictObject({ kind: z.literal('extraEnchantment'), count: z.number() }),
   z.strictObject({
     kind: z.literal('restrictPayment'),
     costKinds: z.array(
