@@ -226,6 +226,13 @@ export type TTrigger =
   | Readonly<{ kind: 'onEnemyCategoryDefeated'; category: TEnemyCategory }>
   | Readonly<{ kind: 'whileEnemyCount'; count: number; op: TComparison }>
   | Readonly<{ kind: 'onAttackedByEnemyBehavior'; behavior: TEnemyBehavior }>
+  /** Ataque básico, acertando ou não; `tags` vazia = qualquer arma (REQ-350). */
+  | Readonly<{
+      kind: 'onBasicAttack'
+      tags: readonly string[]
+      firstOfTurn: boolean
+    }>
+  | Readonly<{ kind: 'onCombatCycleEnd' }>
   /** Vida atual × 100 comparada com vida máxima × percent (REQ-349). */
   | Readonly<{ kind: 'whileHealthPercent'; percent: number; op: TComparison }>
   /** Um equipamento em uso, funcionando, no slot e com a etiqueta (REQ-350). */
@@ -480,6 +487,14 @@ export type TDuration =
   | Readonly<{ kind: 'untilPartyEnd' }>
   | Readonly<{ kind: 'untilLeaveDimension' }>
 
+export const EFFECT_LIMIT_SCOPES = ['combatTurn', 'combat'] as const
+
+/** Quantas vezes um efeito com gatilho resolve (REQ-347). */
+export type TEffectLimit = Readonly<{
+  uses: number
+  per: (typeof EFFECT_LIMIT_SCOPES)[number]
+}>
+
 type TEffectBase = {
   /** pt-BR, não vazio, para exibir. */
   text: string
@@ -490,6 +505,8 @@ type TEffectBase = {
   /** Pelo menos 1. Aplicadas na ordem. */
   activation: readonly TActivation[]
   duration: TDuration
+  /** Ausente = sem limite. */
+  limit?: TEffectLimit
 }
 
 /** README 13, 13.6: efeito de atributo aprimorado, equipamento e item. */

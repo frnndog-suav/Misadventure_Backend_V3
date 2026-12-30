@@ -210,12 +210,14 @@ export const eventRequirement = z.union([
     )
     .map((option) => option.extend(eventRequirementBase)),
 ])
-const eventEffect = effectSchema.omit({ trigger: true, cost: true }).extend({
-  duration: z.union([
-    durationSchema,
-    z.strictObject({ kind: z.enum(['untilEventPhaseEnd', 'untilEventEnd']) }),
-  ]),
-})
+const eventEffect = effectSchema
+  .omit({ trigger: true, cost: true, limit: true })
+  .extend({
+    duration: z.union([
+      durationSchema,
+      z.strictObject({ kind: z.enum(['untilEventPhaseEnd', 'untilEventEnd']) }),
+    ]),
+  })
 const outcomeSteps = z
   .discriminatedUnion('type', [
     z.strictObject({ type: z.literal('effect'), effect: eventEffect }),

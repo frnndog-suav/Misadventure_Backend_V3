@@ -755,6 +755,7 @@ const combat = z.strictObject({
       lastAttacker: z.record(id, id),
       attacksThisCycle: z.record(id, z.array(id)).optional(),
       reactionMemberId: id.optional(),
+      cycleEnding: z.literal(true).optional(),
       areaReactions: z
         .array(
           z.strictObject({
@@ -768,6 +769,7 @@ const combat = z.strictObject({
                 z.strictObject({ type: z.literal('elementDamage'), element }),
                 z.strictObject({ type: z.literal('enemyDefeated'), id }),
                 z.strictObject({ type: z.literal('elementalAdvantage') }),
+                z.strictObject({ type: z.literal('combatCycleEnded') }),
               ])
             ),
           })
@@ -823,6 +825,17 @@ const combat = z.strictObject({
         charges: count.nullable(),
         channelHealth: count.nullable(),
         activeUntilCycle: count.nullable(),
+      })
+    )
+    .optional(),
+  effectUsage: z
+    .array(
+      z.strictObject({
+        memberId: id,
+        key: id,
+        uses: count,
+        turnId: id,
+        turnUses: count,
       })
     )
     .optional(),

@@ -17,6 +17,7 @@ import {
 } from '@/domain/catalog/enterprise/value-objects/card'
 import {
   COMPARISONS,
+  EFFECT_LIMIT_SCOPES,
   EFFECT_MARKS,
   EVENT_PHASES,
   QUANTITY_BASES,
@@ -284,6 +285,12 @@ export const triggerSchema = z.discriminatedUnion('kind', [
     kind: z.literal('onAttackedByEnemyBehavior'),
     behavior: enemyBehavior,
   }),
+  z.strictObject({
+    kind: z.literal('onBasicAttack'),
+    tags: z.array(z.string()),
+    firstOfTurn: z.boolean(),
+  }),
+  z.strictObject({ kind: z.literal('onCombatCycleEnd') }),
   z.strictObject({
     kind: z.literal('whileHealthPercent'),
     percent: z.number(),
@@ -641,6 +648,10 @@ const effectShape = {
   /** Pelo menos 1 (regra do domínio, REQ-99). Aplicadas na ordem. */
   activation: z.array(activationSchema),
   duration: durationSchema,
+  /** REQ-347; onde pode aparecer é regra do domínio. */
+  limit: z
+    .strictObject({ uses: z.number(), per: z.enum(EFFECT_LIMIT_SCOPES) })
+    .optional(),
 }
 
 /** README 13, 13.6: efeito de atributo aprimorado, equipamento e item. */

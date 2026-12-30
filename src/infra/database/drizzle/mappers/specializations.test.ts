@@ -242,6 +242,10 @@ function setup({
       })
       party.loadSpecializations(catalog.classes)
     },
+    effectId: () => party.describeCombat(cardMap)!.effects[0].effectId,
+    clearStatuses() {
+      Object.assign(party.members[0].player, { statuses: [] })
+    },
     view: (index = 0) =>
       PartyPresenter.toHTTP(party, cardMap, catalog.classes).members[index]
         .player,
@@ -620,5 +624,234 @@ describe('REQ-348: Cavaleiro', () => {
 
     // (5 + 2 + 1) × 1,3 = 10,4
     expect(game.modifiers().defense).toBe(10)
+  })
+})
+
+const swordDraw: TEffect = makeEffect({
+  text: 'Compre 1 carta.',
+  cost: [],
+  trigger: { kind: 'onBasicAttack', tags: ['espada'], firstOfTurn: true },
+  activation: [{ kind: 'drawCards', count: 1 }],
+  duration: { kind: 'immediate' },
+  mark: null,
+  limit: { uses: 2, per: 'combat' },
+})
+const cycleAttack: TEffect = makeEffect({
+  text: '+1 de Ataque.',
+  cost: [],
+  trigger: { kind: 'onCombatCycleEnd' },
+  activation: [flat('attack', 1)],
+  duration: { kind: 'untilNextCombatEnd' },
+  mark: 'buff',
+  limit: { uses: 4, per: 'combat' },
+})
+const activated = (updates: readonly TCombatUpdate[]) =>
+  updates.filter(({ type }) => type === 'combatEffectActivated')
+
+describe('REQ-347 e REQ-350: compra do Espadachim', () => {
+  const swordsman = spec('swordsman', 'Espadachim', [withSword, swordDraw])
+  const weapon = { tags: ['Espada'] }
+
+  it('REQ-350: compra no 1º e no 2º turno, nunca no 3º, mesmo reabrindo', async () => {
+    const game = setup({ specializations: [swordsman], weapon })
+    await game.start()
+    const hands = [game.player().hand.length]
+    const notices: number[] = []
+    for (let turn = 0; turn < 3; turn++) {
+      notices.push(activated(await game.attack()).length)
+      hands.push(game.player().hand.length)
+      game.reopen()
+    }
+
+    expect(hands).toEqual([7, 8, 9, 9])
+    expect(notices).toEqual([1, 1, 0])
+  })
+
+  it('REQ-350: também compra quando o ataque erra', async () => {
+    const game = setup({
+      specializations: [swordsman],
+      weapon,
+      player: {
+        modifiers: { ...makePlayerState().modifiers, accuracy: -10 },
+      },
+    })
+    await game.start()
+
+    const updates = await game.attack()
+
+    expect(updates).toContainEqual(
+      expect.objectContaining({ type: 'combatDamageResolved', hit: false })
+    )
+    expect(game.player().hand).toHaveLength(8)
+  })
+
+  it('REQ-350: o ataque extra do mesmo turno não compra', async () => {
+    const game = setup({
+      specializations: [swordsman],
+      weapon: {
+        ...weapon,
+        effects: [
+          makeEffect({
+            cost: [{ kind: 'spendVigor', amount: 1 }],
+            activation: [{ kind: 'extraAttack', count: 1 }],
+            duration: { kind: 'immediate' },
+          }),
+        ],
+      },
+    })
+    await game.start()
+    await game.accept({
+      type: 'activateCombatEffect',
+      ...game.turn(),
+      effectId: game.effectId(),
+    })
+
+    const turnId = game.turn().turnId
+    await game.attack()
+    expect(game.turn().turnId).toBe(turnId)
+    expect(game.player().hand).toHaveLength(8)
+    await game.attack()
+    expect(game.player().hand).toHaveLength(8)
+  })
+
+  it('REQ-350: sem espada, com ela quebrada ou sem a trava, não compra', async () => {
+    for (const options of [
+      {},
+      { weapon: { tags: ['Machado'] } },
+      { weapon, player: { brokenEquipment: ['weapon' as const] } },
+      { weapon: { ...weapon, peakRequirement: 31 } },
+      { weapon, deckLockMet: false },
+    ]) {
+      const game = setup({ specializations: [swordsman], ...options })
+      await game.start()
+      await game.attack()
+      expect(game.player().hand).toHaveLength(7)
+    }
+  })
+
+  it('REQ-347: o limite por turno volta no turno seguinte', async () => {
+    const everyTurn = {
+      ...swordDraw,
+      limit: { uses: 1, per: 'combatTurn' as const },
+    }
+    const game = setup({
+      specializations: [spec('swordsman', 'Espadachim', [everyTurn])],
+      weapon,
+    })
+    await game.start()
+    for (let turn = 0; turn < 3; turn++) await game.attack()
+
+    expect(game.player().hand).toHaveLength(10)
+  })
+})
+
+describe('REQ-351: Gladiador', () => {
+  const gladiator = spec('gladiator', 'Gladiador', [cycleAttack])
+
+  it('REQ-351: 7, 9, 10, 11, 13 e 13, num status só que cresce', async () => {
+    const game = setup({ specializations: [gladiator] })
+    await game.start()
+    const attacks = [game.modifiers().attack]
+    const notices: number[] = []
+    const ids = new Set<string>()
+    for (let cycle = 0; cycle < 5; cycle++) {
+      notices.push(activated(await game.endTurn()).length)
+      attacks.push(game.modifiers().attack)
+      const { statuses } = game.player()
+      expect(statuses).toHaveLength(1)
+      ids.add(statuses[0].statusId)
+      game.reopen()
+    }
+
+    expect(attacks).toEqual([7, 9, 10, 11, 13, 13])
+    expect(notices).toEqual([1, 1, 1, 1, 0])
+    expect(ids.size).toBe(1)
+    expect(game.player().statuses[0]).toMatchObject({
+      sourceCardId: null,
+      sourceSpecialization: {
+        classId: 'warrior',
+        specializationId: 'gladiator',
+      },
+      text: cycleAttack.text,
+      activation: [flat('attack', 4)],
+    })
+  })
+
+  it('REQ-351: removido, recomeça em +1 só com os usos que restam', async () => {
+    const game = setup({ specializations: [gladiator] })
+    await game.start()
+    for (let cycle = 0; cycle < 3; cycle++) await game.endTurn()
+    expect(game.modifiers().attack).toBe(11)
+
+    game.clearStatuses()
+    const attacks: number[] = [game.modifiers().attack]
+    for (let cycle = 0; cycle < 2; cycle++) {
+      await game.endTurn()
+      attacks.push(game.modifiers().attack)
+    }
+    expect(attacks).toEqual([7, 9, 9])
+  })
+
+  it('REQ-351: o combate seguinte começa sem bônus e com os 4 usos', async () => {
+    const game = setup({
+      specializations: [gladiator],
+      enemy: { health: 1 },
+      player: {
+        modifiers: { ...makePlayerState().modifiers, accuracy: 1000 },
+      },
+    })
+    await game.start()
+    await game.endTurn()
+    expect(game.modifiers().attack).toBe(9)
+    await game.attack()
+    expect(game.party().combatSnapshot().combat).toBeNull()
+    expect(game.player().statuses).toEqual([])
+
+    await game.start()
+    expect(game.modifiers().attack).toBe(7)
+    expect(game.party().combatSnapshot().combat!.effectUsage).toBeUndefined()
+  })
+
+  it('REQ-351 e REQ-353: em grupo, cada Gladiador cresce, e a vez da IA não para', async () => {
+    const game = setup({ specializations: [gladiator] })
+    await game.start()
+    game.joinAllies({ specializations: [granted('gladiator')] })
+
+    const updates = await game.endTurn()
+
+    expect(activated(updates)).toHaveLength(2)
+    expect(game.party().combatSnapshot().combat!.cycle).toBe(2)
+    expect(game.party().triggeredEffectChoice).toBeNull()
+    for (const { player } of game.party().members)
+      expect(player.statuses).toEqual([
+        expect.objectContaining({ activation: [flat('attack', 1)] }),
+      ])
+    const order = updates.map(({ type }) => type)
+    expect(order.lastIndexOf('combatTurnStarted')).toBeGreaterThan(
+      order.lastIndexOf('combatEffectActivated')
+    )
+  })
+
+  it('REQ-344: duas resoluções no mesmo fim de ciclo abrem escolha e o ciclo segue', async () => {
+    const game = setup({
+      specializations: [spec('twice', 'Dupla', [cycleAttack, cycleAttack])],
+    })
+    await game.start()
+    await game.endTurn()
+    game.reopen()
+
+    const choice = game.party().triggeredEffectChoice!
+    expect(choice.effects).toHaveLength(2)
+    await game.accept({
+      type: 'resolveTriggeredEffect',
+      choiceId: choice.choiceId,
+      effectId: choice.effects[0].effectId,
+      decision: 'resolve',
+    })
+    expect(game.party().combatSnapshot().combat).toMatchObject({
+      cycle: 2,
+      turn: { actorId: me, phase: 'prepare' },
+    })
+    expect(game.modifiers().attack).toBe(10)
   })
 })

@@ -4,6 +4,7 @@ import type {
   TEffectMark,
 } from '@/domain/catalog/enterprise/value-objects/effect'
 
+import type { TModifier } from '@/domain/catalog/enterprise/value-objects/card'
 import type { TSpecializationSource } from '@/domain/campaign/enterprise/specializations'
 
 type TStatusDuration = Extract<
@@ -50,6 +51,58 @@ export type TPlayerStatus = Readonly<{
   duration: TStatusDuration
   remaining: number | null
 }>
+
+const sameSource = (a: TPlayerStatus, b: TPlayerStatus) =>
+  a.effectIndex === b.effectIndex &&
+  a.sourceCardId === b.sourceCardId &&
+  a.sourceSpecialization?.classId === b.sourceSpecialization?.classId &&
+  a.sourceSpecialization?.specializationId ===
+    b.sourceSpecialization?.specializationId
+
+/**
+ * D-251 (d): o efeito com `limit` que resolve de novo soma o modificador fixo
+ * no status que ele já criou, se ainda existir, em vez de criar outro.
+ */
+export function growRepeatedStatus(
+  statuses: readonly TPlayerStatus[],
+  statusId: string
+): readonly TPlayerStatus[] {
+  // O recém-criado é o último; um id pode se repetir no mesmo turno.
+  const added = statuses.at(-1)
+  if (added?.statusId !== statusId) return statuses
+  const previous = statuses.find(
+    (status) => status !== added && sameSource(status, added)
+  )
+  const flat = (status: TPlayerStatus) =>
+    status.activation.flatMap((entry) =>
+      entry.kind === 'modifierFlat' ? entry.changes : []
+    )
+  if (
+    !previous ||
+    ![...previous.activation, ...added.activation].every(
+      ({ kind }) => kind === 'modifierFlat'
+    )
+  )
+    return statuses
+  const totals = new Map<TModifier, number>()
+  for (const { modifier, amount } of [...flat(previous), ...flat(added)])
+    totals.set(modifier, (totals.get(modifier) ?? 0) + amount)
+  const grown: TPlayerStatus = {
+    ...previous,
+    activation: [
+      {
+        kind: 'modifierFlat',
+        changes: [...totals].map(([modifier, amount]) => ({
+          modifier,
+          amount,
+        })),
+      },
+    ],
+  }
+  return statuses.flatMap((status) =>
+    status === added ? [] : [status === previous ? grown : status]
+  )
+}
 
 type TTurnTransition = Readonly<{
   ownTurnEnded: boolean

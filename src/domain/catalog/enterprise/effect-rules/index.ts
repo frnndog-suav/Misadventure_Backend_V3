@@ -169,6 +169,8 @@ const TRIGGERS: Record<TTriggerKind, Rule> = {
   onEnemyCategoryDefeated: NONE,
   whileEnemyCount: countOf(GE1),
   onAttackedByEnemyBehavior: NONE,
+  onBasicAttack: { lists: { tags: GE0 }, tagLists: ['tags'] },
+  onCombatCycleEnd: NONE,
   whileHealthPercent: { ints: { percent: [1, 100] } },
   whileEquipped: {
     lists: { slots: SLOTS, tags: GE0 },

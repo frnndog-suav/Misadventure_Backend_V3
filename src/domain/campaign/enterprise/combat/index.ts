@@ -13,6 +13,7 @@ import type {
 import type { TGameConfigValues } from '@/domain/lab/enterprise/value-objects/game-config/defaults'
 import type {
   TEffect,
+  TEffectLimit,
   TEnemyInfo,
   TQuantity,
   TTrigger,
@@ -290,6 +291,8 @@ export type TCombatState = {
     lastAttacker: Readonly<Record<string, string>>
     attacksThisCycle?: Readonly<Record<string, readonly string[]>>
     reactionMemberId?: string
+    /** O ciclo espera as reações de `areaReactions` para virar (REQ-351). */
+    cycleEnding?: true
     areaReactions?: readonly {
       memberId: string
       notices: readonly CombatNotice[]
@@ -312,7 +315,55 @@ export type TCombatState = {
   }
   enemies: readonly CombatEnemy[]
   abilityUsage?: readonly CombatAbilityUsage[]
+  /** Usos dos efeitos com `limit` neste combate (REQ-347). */
+  effectUsage?: readonly CombatEffectUsage[]
   actedThisCycle?: readonly string[]
+}
+
+type CombatEffectUsage = {
+  memberId: string
+  /** Fonte e índice do efeito. */
+  key: string
+  uses: number
+  turnId: string
+  turnUses: number
+}
+
+export function effectLimitReached(
+  state: TCombatState,
+  key: string,
+  limit: TEffectLimit | undefined
+): boolean {
+  if (!limit) return false
+  const usage = state.effectUsage?.find(
+    (entry) => entry.memberId === state.memberId && entry.key === key
+  )
+  if (!usage) return false
+  if (limit.per === 'combat') return usage.uses >= limit.uses
+  return usage.turnId === state.turn.id && usage.turnUses >= limit.uses
+}
+
+export function registerEffectUse(
+  state: TCombatState,
+  key: string
+): TCombatState {
+  const { memberId, turn } = state
+  const isOwn = (entry: CombatEffectUsage) =>
+    entry.memberId === memberId && entry.key === key
+  const previous = state.effectUsage?.find(isOwn)
+  return {
+    ...state,
+    effectUsage: [
+      ...(state.effectUsage ?? []).filter((entry) => !isOwn(entry)),
+      {
+        memberId,
+        key,
+        uses: (previous?.uses ?? 0) + 1,
+        turnId: turn.id,
+        turnUses: previous?.turnId === turn.id ? previous.turnUses + 1 : 1,
+      },
+    ],
+  }
 }
 
 export type CombatGroupParticipant = {
@@ -571,6 +622,8 @@ export type CombatNotice =
   | { type: 'elementDamage'; element: TElement }
   | { type: 'enemyDefeated'; id: string }
   | { type: 'elementalAdvantage' }
+  | { type: 'basicAttack'; firstOfTurn: boolean }
+  | { type: 'combatCycleEnded' }
 
 export function enemyDefeatNotices(
   before: TCombatState,
@@ -2380,9 +2433,15 @@ export function resolveCombatTurn(
           config
         )
       )
+      current = { ...participants, enemies }
+      // Antes da ordem nova, para o efeito já contar no ciclo seguinte (REQ-351).
+      if (advanced.cycle <= current.maxCycles) {
+        notify([{ type: 'combatCycleEnded' }])
+        if (combatIsTerminal(current, health)) return
+      }
       current = nextCombatTurn(
-        { ...participants, enemies },
-        participantsOf({ ...participants, enemies }, { ...player, health })
+        current,
+        participantsOf(current, { ...player, health })
       )
     } else {
       current = advanced
@@ -2537,7 +2596,10 @@ export function resolveCombatTurn(
         result.reflectedDamage,
         config
       )
-      notify(enemyDefeatNotices(before, current))
+      notify([
+        { type: 'basicAttack', firstOfTurn: before.turn.phase === 'prepare' },
+        ...enemyDefeatNotices(before, current),
+      ])
       if (
         player.reactionPending?.() ||
         current.turn.attacksRemaining > 0 ||
@@ -2550,6 +2612,7 @@ export function resolveCombatTurn(
 
   while (
     !turnCompleted &&
+    !player.reactionPending?.() &&
     current.turn.actorId !== current.memberId &&
     !combatIsTerminal(current, health)
   ) {

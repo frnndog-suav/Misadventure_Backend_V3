@@ -61,6 +61,7 @@ import type {
 import {
   combatAurasOf,
   type TCombatAura,
+  wearsMatching,
 } from '@/domain/campaign/enterprise/passive-effects'
 import {
   activeSpecializations,
@@ -94,6 +95,8 @@ import {
   enemyDefeatNotices,
   registerCombatAbility,
   releasesCharges,
+  effectLimitReached,
+  registerEffectUse,
   resolvePlayerAbility,
   resolveCombatTurn,
   enemyTarget,
@@ -256,6 +259,7 @@ import {
 import {
   combatStatusesAfterEnd,
   combatStatusesAfterTurn,
+  growRepeatedStatus,
   statusAfterTurn,
   statusesAfterAbility,
   type TPlayerStatus,
@@ -460,6 +464,12 @@ const originSource = (origin: TriggerSourceOrigin): TStatusSource =>
   origin.type === 'specialization'
     ? { classId: origin.classId, specializationId: origin.specializationId }
     : origin.cardId
+
+const limitKey = ({
+  sourceKey,
+  effectIndex,
+}: Pick<PendingTriggeredEffect, 'sourceKey' | 'effectIndex'>) =>
+  `${sourceKey}:${effectIndex}`
 
 type UsedTriggerAbility = {
   slot: TAbilitySlot
@@ -4682,7 +4692,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     effectId: string,
     effectIndex: number
   ) {
-    return applyAbilityEffect(
+    const applied = applyAbilityEffect(
       player,
       {
         ...effect,
@@ -4699,6 +4709,12 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       effectIndex,
       this.limboSink
     )
+    return effect.limit
+      ? {
+          ...applied,
+          statuses: growRepeatedStatus(applied.statuses, effectId),
+        }
+      : applied
   }
 
   private eligibleTriggeredEffects(
@@ -4767,6 +4783,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       }
       const source = sources.find(({ key }) => key === entry.sourceKey)
       const effect = source?.effects[entry.effectIndex]
+      if (battle && effectLimitReached(battle, limitKey(entry), effect?.limit))
+        return []
       return source?.origin && effect
         ? [{ ...entry, origin: source.origin, effect }]
         : []
@@ -4859,6 +4877,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     healthBeforeCost = player.health
   ) {
     const { effect, origin, effectId, effectIndex, targetIds } = selected
+    if (battle && effect.limit)
+      battle = registerEffectUse(battle, limitKey(selected))
     const victims =
       battle && targetIds && 'mark' in effect && selected.ability
         ? battle.enemies.filter(
@@ -5270,6 +5290,22 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
             return notices.some(
               (notice) => notice.type === 'elementalAdvantage'
             )
+          case 'onBasicAttack':
+            return notices.some(
+              (notice) =>
+                notice.type === 'basicAttack' &&
+                (!trigger.firstOfTurn || notice.firstOfTurn) &&
+                (!trigger.tags.length ||
+                  wearsMatching(
+                    this.combatEquipment(player, cards).filter((card) =>
+                      equipmentWorks(card, player.peak)
+                    ),
+                    ['weapon'],
+                    trigger.tags
+                  ))
+            )
+          case 'onCombatCycleEnd':
+            return notices.some(({ type }) => type === 'combatCycleEnded')
           case 'onEnemyDefeated':
             return trigger.count === 1
               ? defeats.length > 0
@@ -6316,10 +6352,19 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     if (!reaction) {
       const active = {
         ...state,
-        group: { ...state.group!, areaReactions: undefined },
+        group: {
+          ...state.group!,
+          areaReactions: undefined,
+          cycleEnding: undefined,
+        },
       }
       this.props.combat = active
-      this.finishGroupIfTerminal(active, cards)
+      if (this.finishGroupIfTerminal(active, cards)) return
+      if (state.group!.cycleEnding) {
+        const next = nextCombatTurn(active, this.groupInitiative(active, cards))
+        this.props.combat = next
+        this.recordCombatUpdates(combatTurnStarted(next))
+      }
       return
     }
     const index = this.combatMemberIndex(reaction.memberId)
@@ -6509,6 +6554,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     if (!turnCompleted) return
     const next = this.advanceGroupTurn(state, cards)
     this.props.combat = next
+    if (next.group?.cycleEnding) return
     if (!this.finishGroupIfTerminal(next, cards))
       this.recordCombatUpdates(combatTurnStarted(next))
   }
@@ -6576,6 +6622,38 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         )
       ),
     }
+    // REQ-351: quem reage ao fim do ciclo age antes de a ordem nova ser feita.
+    const areaReactions =
+      next.cycle > state.maxCycles
+        ? []
+        : this.standingCombatMembers(refreshed).flatMap(
+            ({ memberId, index, player }) =>
+              this.abilityTriggerSources(
+                player,
+                cards,
+                this.focusCombat(refreshed, index)
+              ).some(({ effects }) =>
+                effects.some(
+                  ({ trigger }) => trigger?.kind === 'onCombatCycleEnd'
+                )
+              )
+                ? [
+                    {
+                      memberId,
+                      notices: [{ type: 'combatCycleEnded' as const }],
+                    },
+                  ]
+                : []
+          )
+    if (areaReactions.length)
+      return {
+        ...refreshed,
+        group: {
+          ...refreshed.group!,
+          cycleEnding: true as const,
+          areaReactions,
+        },
+      }
     return nextCombatTurn(refreshed, this.groupInitiative(refreshed, cards))
   }
 
