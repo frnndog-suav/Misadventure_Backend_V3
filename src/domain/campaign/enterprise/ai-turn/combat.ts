@@ -137,6 +137,13 @@ export function combatCandidates(
       origin,
     } of party.combatEffectChoices(cards)) {
       if (origin.type === 'specialization') {
+        if (effect.activation.some((a) => a.kind === 'combatPact')) {
+          if (player.health * 2 > maxHealthOf(player))
+            return [
+              { action: { type: 'activateCombatEffect', ...ids, effectId } },
+            ]
+          continue
+        }
         if (targetIds.length) {
           const target = living.find(
             (e) =>

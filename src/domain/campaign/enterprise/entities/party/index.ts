@@ -4159,7 +4159,10 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       resolution === 'escaped'
         ? Math.max(0, player.peak - this.config.combatEscapePeakLoss)
         : player.peak
-    const health = Math.min(player.health, maxHealthOf({ ...player, peak }))
+    const health = Math.min(
+      this.afterPact(player),
+      maxHealthOf({ ...player, peak })
+    )
     this.healthReport(state.id)(null, state.memberId, player.health, health)
     player = {
       ...player,
@@ -4641,6 +4644,46 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       return left('combatTargetUnavailable')
     const { origin, effect } = option
     if (origin.type === 'specialization') {
+      if (effect.activation.some((a) => a.kind === 'combatPact')) {
+        const status = abilityEffectStatus(
+          {
+            ...effect,
+            activation: [
+              ...effect.activation,
+              {
+                kind: 'modifierFlat',
+                changes: [{ modifier: 'attack', amount: 6 }],
+              },
+            ],
+          },
+          {
+            classId: origin.classId,
+            specializationId: origin.specializationId,
+          },
+          option.effectId,
+          origin.effectIndex
+        )!
+        this.recordCombatUpdates({
+          type: 'combatEffectActivated',
+          combatId: state.id,
+          actorId: state.memberId,
+          effectId: option.effectId,
+          text: effect.text,
+          cardId: null,
+          targetIds: [state.memberId],
+        })
+        this.eventCatalog = cards
+        this.settleCombat(
+          index,
+          registerEffectUse(
+            state,
+            specializationKey(origin, origin.effectIndex)
+          ),
+          { ...player, statuses: [...player.statuses, status] },
+          cards
+        )
+        return right(undefined)
+      }
       if (targets.length) {
         const key = specializationKey(origin, origin.effectIndex)
         const enemies = state.enemies.map((enemy) =>
@@ -6859,6 +6902,16 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     ]
   }
 
+  private afterPact(player: TPlayerState) {
+    if (
+      player.health <= 0 ||
+      !player.statuses.some((s) =>
+        s.activation.some((a) => a.kind === 'combatPact')
+      )
+    )
+      return player.health
+    return Math.max(1, player.health - Math.floor(maxHealthOf(player) / 5))
+  }
   private rollArtist(player: TPlayerState, id: string, rng: SeededRng) {
     for (const { source, effects } of activeSpecializations(
       player.specializations
@@ -7409,6 +7462,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
           peak,
           vigor: Math.min(peak, before.vigor + (rewarded ? victoryVigor : 0)),
           abilityUsage: undefined,
+          health: this.afterPact(before),
           statuses: combatStatusesAfterEnd(before.statuses, won),
         },
         state.id,

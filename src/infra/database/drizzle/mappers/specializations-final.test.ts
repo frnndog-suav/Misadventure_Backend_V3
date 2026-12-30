@@ -30,3 +30,30 @@ it('REQ-404: Artista respeita as faixas e preserva o resultado', async () => {
     activation: status.activation,
   })
 })
+it('REQ-405: Pacto dá seis até o fim e não nocauteia', async () => {
+  for (const health of [26, 3]) {
+    const game = setup({
+      player: { ...caster(), health },
+      enemy: { health: 1 },
+      specializations: [
+        spec('pact-bearer', 'Pactário', [
+          passive([{ kind: 'combatPact' }], {
+            duration: { kind: 'untilNextCombatEnd' },
+            limit: { uses: 1, per: 'combat' },
+          }),
+        ]),
+      ],
+    })
+    await game.start()
+    await game.accept({
+      type: 'activateCombatEffect',
+      ...game.turn(),
+      effectId: game.effectId(),
+    })
+    expect(game.breakdown().attack).toContainEqual(
+      expect.objectContaining({ operation: 'add', amount: 6 })
+    )
+    await game.attack()
+    expect(game.player().health).toBe(Math.max(1, health - 5))
+  }
+})

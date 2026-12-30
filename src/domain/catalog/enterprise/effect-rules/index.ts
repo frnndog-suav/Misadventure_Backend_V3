@@ -257,6 +257,7 @@ const ACTIVATIONS: Record<TActivationKind, Rule> = {
   craftMaterialDiscount: AMOUNT,
   extraScavenge: { ints: { count: [1, 1] } },
   freeScavenge: NONE,
+  combatPact: NONE,
   rollCombatBonus: NONE,
   silenceEnemy: NONE,
   poisonOnAttack: NONE,
@@ -1085,7 +1086,7 @@ function checkSourcedEffect(
       )
         refuse(`${path}.activation[${index}]`)
       if (
-        kind === 'chooseNextAbilityElement' &&
+        (kind === 'combatPact' || kind === 'chooseNextAbilityElement') &&
         !(
           activated &&
           draft.limit !== undefined &&
@@ -1169,6 +1170,7 @@ export function checkAbilitySourcedEffects(
           kind === 'extraEnchantment' ||
           kind === 'enemyDebuffBoost' ||
           kind === 'silenceEnemy' ||
+          kind === 'combatPact' ||
           kind === 'chooseNextAbilityElement' ||
           kind === 'restoreVigorInZone' ||
           SOURCED_ONLY.has(kind) ||
