@@ -18,3 +18,22 @@ node test/prepare-feat-59.cjs --reveal
 A saída traz o id da campanha, `revealedInfo: []`, `boostTargetIds: []` e o efeito do Laudo com o inimigo em `targetIds`.
 
 **Commit:** `docs/record discard validation and prepare reveal campaign (feat-57 feat-59)`
+
+## Revisão 2026-12-30 — Laudo em Branco publicado
+
+O autor aprovou a publicação de Laudo em Branco. Ela foi feita por `POST /lab/content/cards/123-123-123.laudo-em-branco/publish`. Em `content/123-123-123/item.json`, só essa carta mudou de situação. Giz de Vistoria e Ampulheta de Turno continuam rascunhos; a regravação apenas os reordenou e preencheu os campos padrão. O arquivo passou em `validate:content`.
+
+**Conferido na API real (health 1.191), contra o Rei das Catacumbas:**
+
+| Passo | Resultado |
+|---|---|
+| Atacar com Reforço antes de revelar | 409 `boostForbidden` |
+| Usar o Laudo | 200, `revealedInfo: ["modifiers", "abilities"]`, uma cópia gasta, mesmo turno, `combatEffectActivated` e depois `combatEnemyInfoRevealed` |
+| GET seguinte | Mesmo estado |
+| Atacar com Reforço depois | 409 `boostForbidden`, com mão, ataque e vida do inimigo iguais |
+
+A campanha desse teste foi apagada. A do frontend é `c03dc71d-1c71-48d3-9d18-5326ae66b1c5`, sem nenhuma ação feita. Falta a validação na tela.
+
+**Atenção:** `validate:content` recompila `dist`, usado pelo servidor. A API continuou respondendo depois disso.
+
+**Commit:** `content/publish blank report for ability reveal (feat-59)`
