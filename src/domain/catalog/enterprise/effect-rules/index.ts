@@ -173,6 +173,8 @@ const TRIGGERS: Record<TTriggerKind, Rule> = {
   onCombatCycleEnd: NONE,
   onElementAbilityDamage: NONE,
   whileTargetEnemyType: { lists: { enemyTypes: [1, 11] } },
+  whileTargetHealthPercent: { ints: { percent: [1, 100] } },
+  whileFirstStrike: NONE,
   whileHealthPercent: { ints: { percent: [1, 100] } },
   whileEquipped: {
     lists: { slots: SLOTS, tags: GE0 },

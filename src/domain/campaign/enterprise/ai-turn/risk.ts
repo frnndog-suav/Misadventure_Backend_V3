@@ -3,6 +3,7 @@ import type { TGameConfigValues } from '@/domain/lab/enterprise/value-objects/ga
 import {
   type CombatPlayer,
   type TCombatState,
+  attackTarget,
   damageEnemy,
   estimateCombatDamage,
   elementalDefense,
@@ -92,7 +93,7 @@ export function combatEstimate(
                     action.strike?.form === 'projectile',
                   ...modifiersAgainst(
                     action.strike ?? actor,
-                    state.card.enemies[victim.blockIndex]
+                    attackTarget(state, victim)
                   ),
                   targets,
                   element,

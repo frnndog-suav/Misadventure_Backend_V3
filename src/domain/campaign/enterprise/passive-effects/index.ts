@@ -11,6 +11,16 @@ import type {
   TEffect,
 } from '@/domain/catalog/enterprise/value-objects/effect'
 
+/** O alvo de um ataque, visto pelas condições do passivo (REQ-354, 363, 364). */
+export type TAttackTarget = Readonly<{
+  enemyTypes: readonly TEnemyType[]
+  /** Antes do golpe. */
+  health: number
+  maxHealth: number
+  /** O atacante ainda não atacou e o alvo ainda não agiu neste combate. */
+  firstStrike: boolean
+}>
+
 /** O que as condições de um passivo olham; o que falta não satisfaz nenhuma. */
 export type TPassiveContext = Readonly<{
   hand?: readonly string[]
@@ -23,8 +33,8 @@ export type TPassiveContext = Readonly<{
   maxHealth?: number
   /** Só os equipamentos em uso que funcionam. */
   equipment: readonly Pick<TEquipmentCard, 'slot' | 'tags'>[]
-  /** Tipos do alvo do ataque; ausente fora dele (REQ-354). */
-  targetEnemyTypes?: readonly TEnemyType[]
+  /** Ausente fora de um ataque. */
+  target?: TAttackTarget
 }>
 
 function compares(left: number, op: TComparison, right: number): boolean {
@@ -70,7 +80,7 @@ function conditionHolds(
     health,
     maxHealth,
     equipment,
-    targetEnemyTypes,
+    target,
   }: TPassiveContext
 ): boolean {
   if (trigger === null) return true
@@ -97,10 +107,31 @@ function conditionHolds(
       compares(health * 100, trigger.op, maxHealth * trigger.percent)
     )
   if (trigger.kind === 'whileTargetEnemyType')
-    return trigger.enemyTypes.some((type) => targetEnemyTypes?.includes(type))
+    return trigger.enemyTypes.some((type) => target?.enemyTypes.includes(type))
+  if (trigger.kind === 'whileTargetHealthPercent')
+    return (
+      target !== undefined &&
+      compares(
+        target.health * 100,
+        trigger.op,
+        target.maxHealth * trigger.percent
+      )
+    )
+  if (trigger.kind === 'whileFirstStrike') return target?.firstStrike ?? false
   return (
     trigger.kind === 'whileEquipped' &&
     wearsMatching(equipment, trigger.slots, trigger.tags)
+  )
+}
+
+/** O passivo só vale contra certos alvos, e por isso é avaliado a cada golpe. */
+export function dependsOnTarget({
+  trigger,
+}: Readonly<{ trigger: TEffect['trigger'] }>): boolean {
+  return (
+    trigger?.kind === 'whileTargetEnemyType' ||
+    trigger?.kind === 'whileTargetHealthPercent' ||
+    trigger?.kind === 'whileFirstStrike'
   )
 }
 

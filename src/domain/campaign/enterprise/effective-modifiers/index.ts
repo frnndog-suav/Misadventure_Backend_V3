@@ -2,7 +2,6 @@ import {
   EQUIPMENT_SLOTS,
   MODIFIERS,
   type TCard,
-  type TEnemyType,
   type TEquipmentCard,
   type TEquipmentSlot,
   type TExecutableAbility,
@@ -13,6 +12,7 @@ import type { TEffect } from '@/domain/catalog/enterprise/value-objects/effect'
 import {
   passiveApplies,
   strongestAuras,
+  type TAttackTarget,
   type TCombatAura,
   type TPassiveContext,
 } from '@/domain/campaign/enterprise/passive-effects'
@@ -46,8 +46,8 @@ export type TEffectiveModifiersInput = Readonly<{
   equipmentStates?: TWornStates
   /** `refineBonusPercent` do laboratório (README 25.2). */
   refineBonusPercent?: number
-  /** Só ao atacar: os tipos do alvo (REQ-354). */
-  targetEnemyTypes?: readonly TEnemyType[]
+  /** Só ao atacar (REQ-354). */
+  target?: TAttackTarget
   abilityOwner?: Pick<
     TPlayerState,
     'playerClasses' | 'specializations' | 'brokenEquipment'
@@ -211,7 +211,7 @@ function compose(
     specializations,
     auras = [],
     statuses = [],
-    targetEnemyTypes,
+    target,
     abilityOwner,
     combat,
   }: TEffectiveModifiersInput,
@@ -260,7 +260,7 @@ function compose(
     maxHealth:
       baseHealth === undefined ? undefined : maxHealthOf({ baseHealth, peak }),
     equipment: working,
-    targetEnemyTypes,
+    target,
   }
   const bySlot = sources
     ? [...working].sort(

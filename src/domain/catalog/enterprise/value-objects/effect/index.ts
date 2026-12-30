@@ -240,6 +240,14 @@ export type TTrigger =
       kind: 'whileTargetEnemyType'
       enemyTypes: readonly TEnemyType[]
     }>
+  /** Só nos ataques contra um alvo com essa vida, antes do golpe (REQ-363). */
+  | Readonly<{
+      kind: 'whileTargetHealthPercent'
+      percent: number
+      op: TComparison
+    }>
+  /** Só no primeiro ataque do dono, contra quem ainda não agiu (REQ-364). */
+  | Readonly<{ kind: 'whileFirstStrike' }>
   /** Vida atual × 100 comparada com vida máxima × percent (REQ-349). */
   | Readonly<{ kind: 'whileHealthPercent'; percent: number; op: TComparison }>
   /** Um equipamento em uso, funcionando, no slot e com a etiqueta (REQ-350). */

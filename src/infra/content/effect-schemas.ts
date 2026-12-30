@@ -297,6 +297,12 @@ export const triggerSchema = z.discriminatedUnion('kind', [
     enemyTypes: z.array(enemyType),
   }),
   z.strictObject({
+    kind: z.literal('whileTargetHealthPercent'),
+    percent: z.number(),
+    op: comparison,
+  }),
+  z.strictObject({ kind: z.literal('whileFirstStrike') }),
+  z.strictObject({
     kind: z.literal('whileHealthPercent'),
     percent: z.number(),
     op: comparison,

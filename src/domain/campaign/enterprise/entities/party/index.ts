@@ -60,6 +60,7 @@ import type {
 } from '@/domain/catalog/enterprise/value-objects/effect'
 import {
   combatAurasOf,
+  dependsOnTarget,
   passiveApplies,
   type TCombatAura,
   wearsMatching,
@@ -80,6 +81,7 @@ import {
 } from '../../activatable-effects'
 import { moveRoutes } from '../../connected-zones'
 import {
+  attackTarget,
   combatAttackTargets,
   combatBoostTargets,
   combatActiveStatuses,
@@ -3378,11 +3380,9 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
           (card.peakRequirement === null || player.peak >= card.peakRequirement)
       ),
       modifiers: effectiveModifiers(modifierInput),
-      ...(sources.some(({ effects }) =>
-        effects.some(({ trigger }) => trigger?.kind === 'whileTargetEnemyType')
-      ) && {
-        modifiersAgainst: (targetEnemyTypes) =>
-          effectiveModifiers({ ...modifierInput, targetEnemyTypes }),
+      ...(sources.some(({ effects }) => effects.some(dependsOnTarget)) && {
+        modifiersAgainst: (target) =>
+          effectiveModifiers({ ...modifierInput, target }),
       }),
     }
   }
@@ -3658,8 +3658,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         undefined,
         false
       ),
-      targetEnemyTypes:
-        target && state.card.enemies[target.blockIndex].enemyTypes,
+      target: target && attackTarget(state, target),
     }
     const attack = effectiveModifiers(input).attack
     const boostedAttack = effectiveModifiers(input, {

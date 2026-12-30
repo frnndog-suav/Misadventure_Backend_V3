@@ -13,8 +13,12 @@ Fazer o motor executar os sete efeitos do lote 3 (REQ-362 a REQ-370).
 | Tarefa | Resultado | Commit |
 |---|---|---|
 | T-284 | Condições de mão e de inventário nos passivos; Menestrel pela aura que já existia | `feat/add hand and inventory conditions to passives (t-284 feat-60)` |
+| T-285 | Condições `whileTargetHealthPercent` e `whileFirstStrike`; registro de quem já atacou e já agiu | `feat/add target health and first strike conditions (t-285 feat-60)` |
 
 ## Decisões
 
 - **Mão e inventário só condicionam modificadores e auras.** Em outras ativações, como a fuga, o conteúdo continua aceito e sem ação, como diz o contrato.
 - **Montaria:** conta a mão e o inventário do jogador, nunca o inventário dela. `whileAttributeInHand` continua sem ação na montaria.
+- **Primeiro ataque:** o combate guarda uma lista só (`struck`), com os jogadores que já atacaram e os inimigos que já agiram. É opcional no `jsonb`; sem ela, o combate conta como primeiro ataque já feito (D-257).
+- **Área é um ataque só:** todos os alvos que ainda não agiram recebem o bônus do Assassino.
+- **"Maior ameaça"** (README B.30 b) conta a vida do inimigo, mas não o primeiro ataque: ele escolhe o alvo quando age.

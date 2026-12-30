@@ -1821,6 +1821,245 @@ describe('REQ-365: Asceta', () => {
   })
 })
 
+const onlyAttack = (amount: number, trigger: TEffect['trigger']) =>
+  passive([flat('attack', amount)], { trigger })
+const hunter = spec('hunter', 'Caçador', [
+  against(3, 'beast'),
+  onlyAttack(2, { kind: 'whileTargetHealthPercent', percent: 50, op: 'lte' }),
+])
+const assassin = spec('assassin', 'Assassino', [
+  onlyAttack(8, { kind: 'whileFirstStrike' }),
+])
+/** Ataque 6 (5 × 1,3). */
+const striker = caster({ attack: 5 })
+const instant = (activation: TEffect['activation'][number]) =>
+  makeEffect({ cost: [], activation: [activation] })
+/** Fere todos os alvos sem contar como ataque. */
+const wound = (amount: number) =>
+  ability({
+    id: 'wound',
+    power: null,
+    target: 'allOpponents',
+    form: 'area',
+    effects: [instant({ kind: 'effectDamage', amount })],
+  })
+
+describe('REQ-363: bônus pela vida do alvo', () => {
+  it('REQ-363: 10 na Fera, 9 com metade da vida, 13 com as duas e 6 sem nenhuma', async () => {
+    const blocks = [beast, undead]
+    const healthy = setup({
+      specializations: [hunter],
+      player: striker,
+      blocks,
+    })
+    await healthy.start()
+    expect(damages(await healthy.attackAt(0))).toEqual([10])
+    expect(damages(await healthy.attackAt(1))).toEqual([6])
+
+    const hurt = setup({
+      specializations: [hunter],
+      player: striker,
+      weapon: { abilities: [wound(250)] },
+      blocks,
+    })
+    await hurt.start()
+    await hurt.useAbility('wound')
+    expect(damages(await hurt.attackAt(0))).toEqual([13])
+    expect(damages(await hurt.attackAt(1))).toEqual([9])
+  })
+
+  it('REQ-363: vale na metade exata, não acima, e mede antes do golpe', async () => {
+    const hit = async (health: number, amount: number) => {
+      const game = setup({
+        specializations: [hunter],
+        player: striker,
+        weapon: { abilities: [wound(amount)] },
+        blocks: [{ ...undead, health }],
+      })
+      await game.start()
+      await game.useAbility('wound')
+      return damages(await game.attack())
+    }
+    expect(await hit(101, 50)).toEqual([6])
+    expect(await hit(101, 51)).toEqual([9])
+    expect(await hit(100, 50)).toEqual([9])
+  })
+
+  it('REQ-363: na Área cada alvo usa a própria vida, e a prévia segue o alvo', async () => {
+    const game = setup({
+      specializations: [hunter],
+      player: striker,
+      weapon: {
+        abilities: [
+          ability({ form: 'area', target: 'allOpponents', power: 10 }),
+          ability({
+            id: 'jab',
+            power: null,
+            effects: [instant({ kind: 'effectDamage', amount: 300 })],
+          }),
+        ],
+      },
+      blocks: [undead, undead],
+    })
+    await game.start()
+    await game.useAbility('jab', 0)
+
+    expect(game.boostPreview(0).attack).toBe(9)
+    expect(game.boostPreview(1).attack).toBe(6)
+    expect(game.boostPreview().attack).toBe(6)
+    // (5 + 2 + 10) × 1,3 = 22,1 e (5 + 10) × 1,3 = 19,5; metade em Área.
+    expect(damages(await game.useAbility('strike'))).toEqual([11, 9])
+  })
+})
+
+describe('REQ-364: primeiro ataque', () => {
+  const stun = ability({
+    id: 'stun',
+    form: 'area',
+    target: 'allOpponents',
+    power: null,
+    effects: [instant({ kind: 'skipEnemyTurn', count: 1 })],
+  })
+  const start = async (options: Partial<TSetup> = {}) => {
+    const game = setup({
+      specializations: [assassin],
+      player: striker,
+      ...options,
+    })
+    await game.start()
+    return game
+  }
+  const hit = async (game: Awaited<ReturnType<typeof start>>, target = 0) =>
+    damages(await game.attackAt(target))
+
+  it('REQ-364: 16 no primeiro ataque e 6 no seguinte, mesmo em outro alvo', async () => {
+    const game = await start({ enemies: 2 })
+
+    expect(game.boostPreview(0).attack).toBe(16)
+    expect(game.boostPreview().attack).toBe(6)
+    expect(game.view().effectiveModifiers.attack).toBe(6)
+    expect(await hit(game)).toEqual([16])
+    expect(game.boostPreview(1).attack).toBe(6)
+    expect(await hit(game, 1)).toEqual([6])
+  })
+
+  it('REQ-364: 6 contra quem já agiu, e 16 contra quem ainda não', async () => {
+    const blocks = [
+      {
+        modifiers: { ...makeEnemy().modifiers, defense: 0, celerity: 50 },
+      },
+      {},
+    ]
+    expect(await hit(await start({ blocks }), 0)).toEqual([6])
+    expect(await hit(await start({ blocks }), 1)).toEqual([16])
+  })
+
+  it('REQ-364: errar gasta o bônus, mesmo que o alvo ainda não tenha agido', async () => {
+    const game = await start({
+      player: caster({ attack: 5, accuracy: 0 }),
+      weapon: { abilities: [stun] },
+    })
+    await game.useAbility('stun')
+    expect(await hit(game)).toEqual([0])
+    expect(game.boostPreview(0).attack).toBe(6)
+  })
+
+  it('REQ-364: habilidade com Poder usa e gasta; sem Poder, não gasta', async () => {
+    const powered = await start({
+      weapon: {
+        abilities: [
+          ability({ form: 'area', target: 'allOpponents', power: 10 }),
+        ],
+      },
+      enemies: 2,
+    })
+    // (5 + 8 + 10) × 1,3 = 29,9; metade em Área, nos dois alvos.
+    expect(damages(await powered.useAbility('strike'))).toEqual([14, 14])
+    expect(await hit(powered)).toEqual([6])
+
+    const plain = await start({ weapon: { abilities: [wound(1)] } })
+    await plain.useAbility('wound')
+    expect(await hit(plain)).toEqual([16])
+  })
+
+  it('REQ-364: perder o turno não é agir; o ataque livre é', async () => {
+    const game = await start({ weapon: { abilities: [stun] } })
+    await game.useAbility('stun')
+    await game.endTurn()
+    expect(await hit(game)).toEqual([16])
+
+    const fled = await start({
+      weapon: { abilities: [stun] },
+      escapeThreshold: 20,
+    })
+    await fled.useAbility('stun')
+    await fled.escape()
+    expect(await hit(fled)).toEqual([6])
+  })
+
+  it('REQ-364: resiste a reabrir a sessão', async () => {
+    const game = await start()
+    game.reopen()
+    expect(await hit(game)).toEqual([16])
+    game.reopen()
+    expect(await hit(game)).toEqual([6])
+  })
+
+  it('REQ-364: o combate seguinte começa de novo', async () => {
+    const game = await start({ blocks: [{ health: 10 }] })
+    expect(await hit(game)).toEqual([16])
+
+    // O Pico foi a 31 com a vitória: (5 + 8) × 1,31 = 17,03.
+    await game.start()
+    expect(await hit(game)).toEqual([17])
+  })
+
+  it('REQ-364: combate salvo antes do registro conta como já feito', async () => {
+    const game = await start()
+    delete (game.party().combatSnapshot().combat as { struck?: unknown }).struck
+    game.reopen()
+
+    expect(await hit(game)).toEqual([6])
+  })
+
+  it('REQ-364: em grupo cada um tem o seu, e a simulação usa o mesmo valor', async () => {
+    const game = await start()
+    game.joinAllies({ ...striker, specializations: [granted('assassin')] })
+    const dealt = (memberId: string) => {
+      const { state, fighters } = game.forecast()
+      return combatEstimate(
+        { ...state, memberId },
+        fighters,
+        GAME_CONFIG_DEFAULTS
+      )({ targetId: state.enemies[0].id, outgoingOnly: true }).dealt
+    }
+    expect([dealt(me), dealt('ally-1')]).toEqual([16, 16])
+    // O ajudante ataca em seguida, ainda antes do inimigo.
+    const updates = await game.attack()
+    expect(
+      updates.flatMap((update) =>
+        update.type === 'combatDamageResolved'
+          ? [[update.actorId, update.damage]]
+          : []
+      )
+    ).toEqual(
+      expect.arrayContaining([
+        [me, 16],
+        ['ally-1', 16],
+      ])
+    )
+    expect([dealt(me), dealt('ally-1')]).toEqual([6, 6])
+  })
+
+  it('REQ-369: a condição vale num equipamento', async () => {
+    const game = await start({
+      specializations: [],
+      weapon: { effects: assassin.effects },
+    })
+    expect(await hit(game)).toEqual([16])
+  })
+})
+
 it('REQ-344: o nocaute retomado de um save antigo lê os efeitos da especialização', async () => {
   const steady = spec('steady', 'Firme', [
     passive([{ kind: 'keepPeakOnKnockout' }]),

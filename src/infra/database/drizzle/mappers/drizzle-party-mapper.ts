@@ -839,6 +839,7 @@ const combat = z.strictObject({
       })
     )
     .optional(),
+  struck: z.array(id).optional(),
   actedThisCycle: z.array(id).optional(),
 })
 const combatOutcome = z.strictObject({

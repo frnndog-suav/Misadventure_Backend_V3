@@ -4,13 +4,13 @@ import type {
   TCombatEventCard,
   TElement,
   TEnemy,
-  TEnemyType,
   TEnemyBehavior,
   TEnemyTargetPriority,
   TEquipmentSlot,
   TExecutableAbility,
   TModifier,
 } from '@/domain/catalog/enterprise/value-objects/card'
+import type { TAttackTarget } from '@/domain/campaign/enterprise/passive-effects'
 import type { TGameConfigValues } from '@/domain/lab/enterprise/value-objects/game-config/defaults'
 import type {
   TEffect,
@@ -339,6 +339,11 @@ export type TCombatState = {
   abilityUsage?: readonly CombatAbilityUsage[]
   /** Usos dos efeitos com `limit` neste combate (REQ-347). */
   effectUsage?: readonly CombatEffectUsage[]
+  /**
+   * Jogadores que já atacaram e inimigos que já agiram (REQ-364). Ausente num
+   * combate salvo antes do registro: ninguém tem mais o primeiro ataque.
+   */
+  struck?: readonly string[]
   actedThisCycle?: readonly string[]
 }
 
@@ -532,9 +537,9 @@ export type TCombatUpdate = { combatId: string } & (
 export type CombatPlayer = {
   health: number
   modifiers: Readonly<Record<TModifier, number>>
-  /** Só com um bônus por tipo do alvo: os modificadores no ataque contra ele (REQ-354). */
+  /** Só com um bônus que depende do alvo: os modificadores no ataque contra ele (REQ-354). */
   modifiersAgainst?: (
-    enemyTypes: readonly TEnemyType[]
+    target: TAttackTarget
   ) => Readonly<Record<TModifier, number>>
   shield?: boolean
   passiveDefenses?: TEffect['activation']
@@ -566,12 +571,40 @@ export type CombatPlayer = {
   ) => CombatPlayer
 }
 
-/** Modificadores do ataque contra este inimigo (REQ-354). */
+/** Modificadores do ataque contra este alvo (REQ-354). */
 export function modifiersAgainst(
   attacker: Pick<CombatPlayer, 'modifiers' | 'modifiersAgainst'>,
-  { enemyTypes }: Pick<TEnemy, 'enemyTypes'>
+  target: TAttackTarget
 ): CombatPlayer['modifiers'] {
-  return attacker.modifiersAgainst?.(enemyTypes) ?? attacker.modifiers
+  return attacker.modifiersAgainst?.(target) ?? attacker.modifiers
+}
+
+/** O inimigo como alvo de quem está em `state.memberId`. */
+export function attackTarget(
+  state: Pick<TCombatState, 'card' | 'memberId' | 'struck'>,
+  {
+    id,
+    blockIndex,
+    health,
+    maxHealth,
+  }: Pick<CombatEnemy, 'id' | 'blockIndex' | 'health' | 'maxHealth'>
+): TAttackTarget {
+  const { card, memberId, struck } = state
+  return {
+    enemyTypes: card.enemies[blockIndex].enemyTypes,
+    health,
+    maxHealth,
+    firstStrike:
+      struck !== undefined &&
+      !struck.includes(memberId) &&
+      !struck.includes(id),
+  }
+}
+
+function withStruck(state: TCombatState, id: string): TCombatState {
+  return state.struck && !state.struck.includes(id)
+    ? { ...state, struck: [...state.struck, id] }
+    : state
 }
 
 export type HealthReport = (
@@ -851,6 +884,7 @@ export function createCombat(
     maxCycles: config.maxCombatCycles,
     order,
     enemies,
+    struck: [],
     turn: {
       id: `${id}:turn:1:0`,
       actorId: order[0] ?? memberId,
@@ -1335,7 +1369,8 @@ export function resolvePlayerAbility(
         kind: 'attack',
         form,
         projectileAccuracyIncluded: player.projectileAccuracyIncluded,
-        ...modifiersAgainst(player, state.card.enemies[enemy.blockIndex]),
+        // `state`, e não `current`: a Área inteira é um ataque só (REQ-364).
+        ...modifiersAgainst(player, attackTarget(state, enemy)),
         element: ability.element,
         config,
         roll,
@@ -1470,7 +1505,7 @@ export function resolvePlayerAbility(
     }
   }
   return {
-    state: current,
+    state: attacked ? withStruck(current, state.memberId) : current,
     health,
     advantageHit,
     attacked,
@@ -1855,7 +1890,7 @@ export function prepareEnemyAbility(
     actor.health
   )
   current = {
-    ...registered.state,
+    ...withStruck(registered.state, actor.id),
     enemies: registered.state.enemies.map((entry) =>
       entry.id === actor.id
         ? enemyWithModifiers(
@@ -2514,6 +2549,7 @@ export function resolveCombatTurn(
   }
 
   const basicEnemyAttack = (enemy: CombatEnemy) => {
+    current = withStruck(current, enemy.id)
     const [result] = resolveCombatDamage({
       kind: 'attack',
       form: 'basic',
@@ -2585,10 +2621,7 @@ export function resolveCombatTurn(
     if (target) {
       const before = current
       const modifiers = target.effectiveModifiers
-      const own = modifiersAgainst(
-        player,
-        current.card.enemies[target.blockIndex]
-      )
+      const own = modifiersAgainst(player, attackTarget(current, target))
       const [result] = resolveCombatDamage({
         kind: 'attack',
         form: 'basic',
@@ -2612,7 +2645,10 @@ export function resolveCombatTurn(
         ],
       })
       current = {
-        ...damageEnemy(current, target.id, result.damage, config),
+        ...withStruck(
+          damageEnemy(current, target.id, result.damage, config),
+          current.memberId
+        ),
         turn: {
           ...current.turn,
           phase: 'attack',
@@ -2774,7 +2810,13 @@ function bestTargets<T extends EnemyTargetCandidate>(
       return lowest(
         (candidate) =>
           -meanBasicDamage(
-            modifiersAgainst(candidate, block),
+            modifiersAgainst(candidate, {
+              enemyTypes: block.enemyTypes,
+              health: enemy.health,
+              maxHealth: enemy.maxHealth,
+              // Ele escolhe o alvo ao agir: o primeiro ataque já não vale.
+              firstStrike: false,
+            }),
             { health: enemy.health, modifiers: enemy.effectiveModifiers },
             config
           )
