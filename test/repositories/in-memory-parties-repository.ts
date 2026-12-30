@@ -1,5 +1,6 @@
 import { PartiesRepository } from '@/domain/campaign/application/repositories/parties-repository'
 import { Party } from '@/domain/campaign/enterprise/entities/party'
+import { PartyMember } from '@/domain/campaign/enterprise/entities/party-member'
 
 /** Guarda cópias (não referências), para que ler devolva outro objeto, como no banco (REQ-22). */
 export class InMemoryPartiesRepository implements PartiesRepository {
@@ -64,12 +65,36 @@ export class InMemoryPartiesRepository implements PartiesRepository {
   }
 }
 
+/** Como no banco, o save não leva o que vem do catálogo (REQ-344). */
+function storedMember(member: PartyMember): PartyMember {
+  const { specializations } = member.player
+  if (!specializations?.length) return member
+  return PartyMember.create(
+    {
+      characterName: member.characterName,
+      avatarId: member.avatarId,
+      kind: member.kind,
+      player: {
+        ...member.player,
+        specializations: specializations.map(
+          ({ playerClass, specializationId, deckLockMet }) => ({
+            playerClass,
+            specializationId,
+            deckLockMet,
+          })
+        ),
+      },
+    },
+    member.id
+  )
+}
+
 function snapshot(party: Party): Party {
   return Party.restore(
     {
       name: party.name,
       revision: party.revision,
-      members: [...party.members],
+      members: party.members.map(storedMember),
       hostMemberId: party.hostMemberId,
       status: party.status,
       config: party.config,
