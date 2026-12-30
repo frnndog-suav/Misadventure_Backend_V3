@@ -25,3 +25,5 @@ export function createCampaign(
   },
   scenario: TSpecializationScenario
 ): Promise<TPartyView>
+
+export const LOTS: Record<string, TSpecializationScenario[]>

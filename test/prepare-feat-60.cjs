@@ -1,12 +1,24 @@
-// T-278, T-283, T-289, T-295, T-300 e T-306. Campanhas da FEAT-60 (lotes 0 a 6): usadas no E2E e, pela linha de
+// T-278, T-283, T-289, T-295, T-300, T-306, T-313, T-318 e T-321. Campanhas da FEAT-60 (lotes 0 a 9): usadas no E2E e, pela linha de
 // comando, para criar os grupos de validação na API que o autor já subiu.
 // Uso: node test/prepare-feat-60.cjs [chaves]   (FEAT60_API_URL muda a API)
-// Para criar só um lote, use: node test/prepare-feat-60.cjs lote-2 (até lote-8)
+// Para criar só um lote, use: node test/prepare-feat-60.cjs lote-2 (até lote-9)
 /* global require, module, process, console, fetch, structuredClone, AbortSignal, URL */
 /* eslint-disable @typescript-eslint/no-require-imports */
 const assert = require('node:assert/strict')
 
 const BASE = {
+  bow: '123-123-123.arco-longo-de-teixo',
+  claws: '123-123-123.adaga-serrilhada-de-latao',
+  dragon: '123-123-123.adaga-serrilhada-de-latao',
+  shadow: '123-123-123.grimorio-acorrentado-do-vazio',
+  channel: '123-123-123.cetro-primordial-da-arvore-mundo',
+  curse: '123-123-123.coroa-de-ossos-do-abismo',
+  spirit: '123-123-123.capuz-do-ultimo-eco',
+  bomb: '123-123-123.pimenta-de-estopim',
+  harmful: '123-123-123.zona-campo-de-lava-de-obsidiana',
+  crossbow: '123-123-123.besta-lancadora-de-galinhas-explosivas',
+  pliers: '123-123-123.alicate-do-terceiro-turno',
+  forge: '123-123-123.zona-forja-arcana-dos-golems',
   combat: 'base.goblin-raiders',
   event: 'base.abandoned-cart',
   dagger: '123-123-123.adaga-serrilhada-de-latao',
@@ -122,7 +134,7 @@ const martial = {
   playerClass: 'monk',
   expected: { attack: 5 },
 }
-// A única habilidade de fábrica paga com vida em combate pede Pico 45 e um aliado,
+// Enxerto Vital pede Pico 45 e um aliado,
 // e tem recarga: cada save já vem com os usos feitos e pronto para o próximo.
 // Ataque 5 + 20 da arma: (25, 27, 29 e 31) × 1,45 = 36, 39, 42 e 44.
 const demonologist = {
@@ -334,6 +346,32 @@ const thief = {
   start: 'city',
 }
 const win = { combat: true, enemyHealth: 1 }
+const LOT_NINE = [
+  {
+    key: 'ammo',
+    playerClass: 'ranger',
+    spec: 'archer',
+    weapon: 'crossbow',
+    items: { feather: 3 },
+    peak: 40,
+    combat: true,
+  },
+  {
+    key: 'life-cost',
+    playerClass: 'warlock',
+    spec: 'demonologist',
+    weapon: 'shadow',
+    peak: 40,
+    combat: true,
+  },
+  {
+    key: 'tool-wear',
+    playerClass: 'artificer',
+    spec: 'gadgeteer',
+    start: 'forge',
+    items: { pliers: 1 },
+  },
+].map((s) => ({ ...s, plain: true, expected: {} }))
 const LOT_EIGHT = [
   ['bard', 'artist'],
   ['bard', 'diplomat'],
@@ -465,7 +503,22 @@ function setupLotTwo(player, scenario, ids) {
     player.handCopies = player.handCopies.slice(0, 2)
   }
   if (!weapon) return
-  player.equipment.weapon = ids[weapon]
+  const slot =
+    ids === BASE
+      ? ({
+          claws: 'weapon',
+          dragon: 'weapon',
+          curse: 'head',
+          spirit: 'head',
+        }[weapon] ?? 'weapon')
+      : 'weapon'
+  player.equipment[slot] = ids[weapon]
+  if (
+    ids === BASE &&
+    weapon === 'shadow' &&
+    player.playerClasses[0].playerClass !== 'warlock'
+  )
+    player.playerClasses.push({ playerClass: 'warlock', deckLockMet: true })
   if (weapon === 'lute')
     player.playerClasses.push({ playerClass: 'bard', deckLockMet: true })
   if (scenario.plain) {
@@ -653,6 +706,7 @@ const SCENARIOS = [
   ...LOT_SIX,
   ...LOT_SEVEN,
   ...LOT_EIGHT,
+  ...LOT_NINE,
 ]
 
 const LOTS = {
@@ -663,6 +717,7 @@ const LOTS = {
   'lote-6': LOT_SIX,
   'lote-7': LOT_SEVEN,
   'lote-8': LOT_EIGHT,
+  'lote-9': LOT_NINE,
 }
 
 function preparePlayer(
@@ -740,6 +795,12 @@ function preparePlayer(
 /** Grupo na primeira vez do jogador, com dois combates no baralho da cidade. */
 function prepareState(saved, scenario, ids) {
   const state = structuredClone(saved)
+  if (scenario.key === 'tool-wear') {
+    state.dimension.dimensionCardId = '123-123-123.o-reino-em-obras'
+    state.rewardDecks = [
+      { zoneType: 'industrial', cards: ['123-123-123.mola-de-aco'] },
+    ]
+  }
   const [human, helper] = state.members
   preparePlayer(human.player, scenario, ids)
   if (scenario.playerClass) setupLotTwo(human.player, scenario, ids)
@@ -783,6 +844,10 @@ function calmEnemies({ combat }, health = 500) {
 
 /** `api(caminho, corpo?)` devolve o JSON; `change(id, edita)` muda o save. */
 async function createCampaign({ api, change, ids = BASE }, scenario) {
+  if (ids === BASE && scenario.plain) {
+    const peak = { channel: 75, curse: 50, shadow: 40 }[scenario.weapon]
+    if (peak) scenario = { ...scenario, peak }
+  }
   const { id } = await api('/parties', {
     name: 'FEAT-60 ' + scenario.key,
     characterName: 'Lia',
@@ -871,6 +936,19 @@ async function createCampaign({ api, change, ids = BASE }, scenario) {
       }
     }
   }
+  if (
+    ids === BASE &&
+    [
+      'naturalist',
+      'gadgeteer',
+      'abyssalist',
+      'inquisitor',
+      'spy',
+      'diplomat',
+      'trickster',
+    ].includes(scenario.spec)
+  )
+    await change(id, (state) => prepareExamples(state, scenario.spec))
   const party = await api('/parties/' + id)
   const { effectiveModifiers } = party.members[0].player
   if (scenario.playerClass) {
@@ -910,6 +988,65 @@ async function createCampaign({ api, change, ids = BASE }, scenario) {
   return party
 }
 
+function prepareExamples(state, spec) {
+  const p = state.members[0].player
+  const hand = (id) => {
+    p.hand = [id, id, id]
+    p.handCopies = p.hand.map((cardId, i) => ({
+      cardId,
+      copyId: 'c' + (i + 1),
+    }))
+  }
+  if (['naturalist', 'gadgeteer'].includes(spec)) {
+    p.inventory = p.inventory.map((slot) =>
+      slot.cardId === BASE.tool
+        ? { ...slot, cardId: '123-123-123.ima-de-ferro-fundo' }
+        : slot
+    )
+    const cards = [
+      '123-123-123.prego-de-ferro',
+      '123-123-123.lingote-de-prata',
+      '123-123-123.prego-de-ferro',
+    ]
+    state.rewardDecks = [
+      ...(state.rewardDecks ?? []).filter((d) => d.zoneType !== 'underground'),
+      { zoneType: 'underground', cards },
+    ]
+  }
+  if (spec === 'abyssalist') {
+    p.equipment.weapon = BASE.dagger
+    p.equipment.accessory = '123-123-123.astrolabio-da-duna-fixa'
+    hand('base.sanity-basic')
+  }
+  if (spec === 'inquisitor') {
+    state.combat.enemies[0].statuses = [
+      {
+        statusId: 'feat60-bonus',
+        sourceCardId: BASE.combat,
+        effectIndex: 0,
+        text: 'Defesa +3',
+        mark: 'buff',
+        activation: [
+          {
+            kind: 'modifierFlat',
+            changes: [{ modifier: 'defense', amount: 3 }],
+          },
+        ],
+        duration: { kind: 'untilNextCombatEnd' },
+        remaining: null,
+      },
+    ]
+    state.combat.enemies[0].effectiveModifiers.defense = 3
+  }
+  if (['spy', 'diplomat', 'trickster'].includes(spec)) {
+    if (spec === 'diplomat') hand('base.charisma-basic')
+    state.eventDecks.find((d) => d.zoneType === 'urban').cards = [
+      spec === 'diplomat' ? 'base.collapsed-bridge' : BASE.event,
+      BASE.combat,
+    ]
+  }
+  return state
+}
 async function main() {
   require('dotenv').config({ quiet: true })
   const { Client } = require('pg')
@@ -946,8 +1083,8 @@ async function main() {
     const selected =
       keys.length === 0
         ? SCENARIOS
-        : keys.length === 1 && LOTS[keys[0]]
-          ? LOTS[keys[0]]
+        : keys.every((key) => Object.hasOwn(LOTS, key))
+          ? [...new Set(keys)].flatMap((key) => LOTS[key])
           : SCENARIOS.filter((s) => keys.includes(s.key))
     assert(selected.length > 0, 'Chave de campanha desconhecida.')
     for (const scenario of selected) {
@@ -961,7 +1098,7 @@ async function main() {
   }
 }
 
-module.exports = { SCENARIOS, createCampaign }
+module.exports = { LOTS, SCENARIOS, createCampaign }
 if (require.main === module)
   main().catch((error) => {
     console.error(error)

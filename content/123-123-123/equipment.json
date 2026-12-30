@@ -6,7 +6,7 @@
     "flavorText": "Barata, afiada e com dentes que ninguém pediu.",
     "rarity": "common",
     "slot": "weapon",
-    "tags": ["Adaga", "Leve", "Curta"],
+    "tags": ["Adaga", "Leve", "Curta", "Garra"],
     "modifiers": [
       {
         "modifier": "attack",
@@ -6766,7 +6766,7 @@
     "flavorText": "Uma batida basta para ouvir o que há por dentro.",
     "rarity": "rare",
     "slot": "accessory",
-    "tags": ["Manopla"],
+    "tags": [],
     "modifiers": [],
     "peakRequirement": null,
     "classRestriction": [],

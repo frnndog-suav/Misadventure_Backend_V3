@@ -60,7 +60,7 @@ const IDS = {
 }
 
 const LOT_FOUR_ABILITIES = {
-  shot: { form: 'projectile' },
+  shot: { form: 'projectile', element: null },
   claw: { element: 'fire' },
   breath: { element: 'draconic' },
   gloom: { element: 'dark' },

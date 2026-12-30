@@ -181,10 +181,7 @@ it('REQ-410: cartas da coleção cobrem os efeitos aprovados', async () => {
     chargesRequired: 2,
     releaseForm: 'area',
   })
-  expect(byId('golpe-de-sondagem')).toMatchObject({
-    element: 'draconic',
-    power: 6,
-  })
+  expect(byId('golpe-rapido')).toMatchObject({ element: 'draconic', power: 15 })
   expect(byId('sifao-abissal').cost).toContainEqual({
     kind: 'donateLife',
     amount: 2,
@@ -192,8 +189,8 @@ it('REQ-410: cartas da coleção cobrem os efeitos aprovados', async () => {
   expect(byId('cacarejo-incendiario').cost).toContainEqual(
     expect.objectContaining({ kind: 'offerResources' })
   )
-  expect((await find('equipment', 'luva-do-inspetor')).tags).toContain(
-    'Manopla'
+  expect((await find('equipment', 'adaga-serrilhada-de-latao')).tags).toContain(
+    'Garra'
   )
   expect((await find('item', 'pena-chamuscada')).tags).toContain('Munição')
   expect(

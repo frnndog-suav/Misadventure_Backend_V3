@@ -1,8 +1,6 @@
 # Catálogo de variações de efeitos
-| 1.10 | 2026-12-30 | FEAT-60, lote 8. Quatro ativações de especialização. |
-| 1.10 | 2026-12-30 | FEAT-60, lote 7. Seis ativações de especialização. |
 
-> **Versão:** 1.9 · **Data:** 2026-12-30 · **Situação:** **validado pelo autor de forma provisória** (todas as variações `entra`; pode ser revisto em qualquer nova validação)
+> **Versão:** 1.11 · **Data:** 2026-12-30 · **Situação:** **validado pelo autor de forma provisória** (todas as variações `entra`; pode ser revisto em qualquer nova validação)
 >
 > Uma linha por variação de **gatilho**, **custo**, **ativação** e **duração**, generalizada a partir dos exemplos de README 13.1 a 13.4 (e 13.6) em um `kind` (inglês `camelCase`) com parâmetros tipados. É o catálogo de III.3: o autor decide o que entra e o que sai. Só existe no backend; o contrato carrega os tipos que o frontend precisa (D-96).
 
@@ -413,3 +411,6 @@ Use em efeito de zona sem gatilho ou custo, com duração `whileInThisZone` ou `
 | 1.6 | 2026-12-30 | FEAT-60, lote 4. Novas: `whileUsingAbility`, `abilityVigorCostModifier`, `channelChargeModifier`, `enemyDebuffBoost` e `chooseNextAbilityElement`. `gainBaseHealth` passa a executar como passivo, só na especialização. |
 | 1.7 | 2026-12-30 | FEAT-60, lote 5. Novas: `restoreVigorInZone`, `ignoreZoneEntryHarm` e `untilCombatOrTurnEnd`. Passam a executar: `onEnterThisZone`, `onEnterZoneFilter` e `onZoneActionUsed` (mover e recuperar, `times: 1`). |
 | 1.8 | 2026-12-30 | FEAT-60, lote 6. Novas: `onCombatWon`, `healingBonus`, `consumableBonus`, `damageConsumableBonus`, `refinedEquipmentBonus`, `craftMaterialDiscount`, `extraScavenge`, `freeScavenge`, `marketPriceModifier` e `rollGold`. `limit.per` ganha `turn`, só com os dois do Vasculhar. |
+| 1.9 | 2026-12-30 | FEAT-60, lote 7. Seis ativações de especialização. |
+| 1.10 | 2026-12-30 | FEAT-60, lote 8. Quatro ativações de especialização. |
+| 1.11 | 2026-12-30 | FEAT-60, lote 9 entregue (T-319 a T-321, devlog 346). Classes publicadas, nove entradas revistas e quebra de ferramenta após um uso. Sem validação do frontend. |

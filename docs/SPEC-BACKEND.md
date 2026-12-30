@@ -1,10 +1,6 @@
 # Misadventures — Especificação do backend
-| 1.183 | 2026-12-30 | FEAT-60, lote 9 planejado (T-319 a T-321, devlog 346), sem validação do frontend. |
-| 1.183 | 2026-12-30 | FEAT-60, lote 8 entregue (T-314 a T-318, devlog 345), sem validação do frontend. |
-| 1.182 | 2026-12-30 | FEAT-60, lote 8 planejado (T-314 a T-318, devlog 345), sem validação do frontend. |
-| 1.181 | 2026-12-30 | FEAT-60, lote 7 entregue (T-307 a T-313, devlog 344), sem validação do frontend. |
 
-> **Versão da spec:** 1.180 · **Data:** 2026-12-30
+> **Versão da spec:** 1.184 · **Data:** 2026-12-30
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -839,7 +835,7 @@ README 6.5, 12.2 e 13.3, CONTRATO 1.191 (aditivo da FEAT-57), FEAT-11 e FEAT-57.
 
 ### FEAT-60 — Efeitos das especializações (README 8.2, 8.8, 13, B.39)
 
-Planejamento de 2026-12-30, aprovado pelo autor. Contrato: lotes 0 e 1 `validado` (v1.198); lote 2 `validado` (v1.203); lote 3 `implementado (BE)` (v1.206), lote 4 `implementado (BE)` (v1.208), lote 5 `implementado (BE)` (v1.210) e lote 6 `implementado (BE)` (v1.212), todos sem validação do frontend. Decisões: D-249 a D-259, D-261 a D-263, D-264 a D-265, D-266 a D-268. Altera REQ-275 e REQ-330: cada especialização ganha `effects` e `description` quando o efeito dela funciona.
+Planejamento de 2026-12-30, aprovado pelo autor. Contrato: lotes 0 e 1 `validado` (v1.198); lote 2 `validado` (v1.203); lote 3 `implementado (BE)` (v1.206), lote 4 `implementado (BE)` (v1.208), lote 5 `implementado (BE)` (v1.210), lote 6 `implementado (BE)` (v1.212), lotes 7 a 9 `implementado (BE)` (v1.214, v1.216 e v1.218), todos sem validação do frontend. Decisões: D-249 a D-259, D-261 a D-263, D-264 a D-265, D-266 a D-271. Altera REQ-275 e REQ-330: cada especialização ganha `effects` e `description` quando o efeito dela funciona.
 
 **Lotes.** Só os lotes 0 a 6 têm requisitos. Os outros são detalhados antes de começar, com textos, números e variantes aprovados pelo autor.
 
@@ -2108,6 +2104,11 @@ Proposta na v1.211, sem esperar a resposta do frontend (D-259).
 | 1.177 | 2026-12-30 | FEAT-60, lote 6 planejado: REQ-387 a REQ-396, D-266 a D-268, T-301 a T-306 (README B.39, CONTRATO v1.211, devlog 343). Textos e números aprovados pelo autor. Sem código. |
 | 1.178 | 2026-12-30 | FEAT-60, lote 6 entregue (T-301 a T-306, CONTRATO v1.212, devlog 343), sem validação do frontend. Os efeitos esperam em `test/fixtures/feat-60-pending.json` (D-259). |
 | 1.179 | 2026-12-30 | FEAT-60, lote 7 planejado (T-307 a T-313), sem validação do frontend. |
+| 1.180 | 2026-12-30 | FEAT-60, lote 7 entregue (T-307 a T-313, devlog 344), sem validação do frontend. |
+| 1.181 | 2026-12-30 | FEAT-60, lote 8 planejado (T-314 a T-318, devlog 345), sem validação do frontend. |
+| 1.182 | 2026-12-30 | FEAT-60, lote 8 entregue (T-314 a T-318, devlog 345), sem validação do frontend. |
+| 1.183 | 2026-12-30 | FEAT-60, lote 9 planejado (T-319 a T-321, devlog 346), sem validação do frontend. |
+| 1.184 | 2026-12-30 | FEAT-60, lote 9 entregue (T-319 a T-321, devlog 346). Classes publicadas, nove entradas revistas e quebra de ferramenta após um uso. Sem validação do frontend. |
 
 ## FEAT-60 — Lote 7
 
@@ -2139,6 +2140,8 @@ Lote 8 implementado, sem validação do frontend. A transmutação considera o i
 
 D-271 — Usar quebra após um uso (README 12.6) e oferta de recurso pela etiqueta Munição.
 
-- [ ] T-319 · REQ-409 — Dado o Alicate, quando Vasculhar for válido, então 1 unidade vai ao limbo antes da entrega. Recusa preserva a ferramenta.
-- [ ] T-320 · REQ-410 — Dadas as nove entradas do devlog 346, quando carregadas com as classes dos lotes 3 a 8, então todas são válidas e nenhuma especialização fica sem efeito.
-- [ ] T-321 · REQ-411 — Preparar campanhas dos lotes 3 a 9, conferir catálogo, versão e exemplos HTTP.
+- [x] T-319 · REQ-409 — Dado o Alicate, quando Vasculhar for válido, então 1 unidade vai ao limbo antes da entrega. Recusa preserva a ferramenta.
+- [x] T-320 · REQ-410 — Dadas as nove entradas do devlog 346, quando carregadas com as classes dos lotes 3 a 8, então todas são válidas e nenhuma especialização fica sem efeito.
+- [x] T-321 · REQ-411 — Preparar campanhas dos lotes 3 a 9, conferir catálogo, versão e exemplos HTTP.
+
+Lote 9 implementado, sem validação do frontend. As 48 especializações estão no conteúdo e a fixture de pendências está vazia.

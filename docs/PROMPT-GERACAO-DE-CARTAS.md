@@ -508,6 +508,7 @@ Entregue JSON **só quando pedirem**. Fichas e JSON com o mesmo conteúdo; JSON 
 - Lote 6 da FEAT-60 (CONTRATO v1.212), em equipamento e montaria, com `cost: []`. Passivos com `trigger: null` e `whileSourceActive`: `healingBonus`, `consumableBonus` (as `tags` são as etiquetas do consumível), `damageConsumableBonus` e `refinedEquipmentBonus`. "Ao vencer um combate, role um D20 por ouro": `onCombatWon` com `rollGold` e `immediate`. `craftMaterialDiscount`, `extraScavenge`, `freeScavenge`, `marketPriceModifier` e `limit.per: "turn"` são só de especialização: não use em carta.
 - Lote 7 da FEAT-60. Reserve para especializações os formatos sanityWildcard, inspectEvent, orderDeck, chooseRoll, silenceEnemy, poisonOnAttack.
 - Lote 8 da FEAT-60. Reserve para especializações os formatos rollCombatBonus, combatPact, charismaWildcard, transmuteMaterials.
+- Lote 9. Para ferramenta descartável, use breakOnScavenge igual a true. Para custo de munição, use offerResources com resource igual a tag:Munição e count igual a 1. A etiqueta deve existir no item.
 - `status: "draft"` por padrão; `"published"` só se pedirem e se as dependências estiverem publicadas.
 - Imagem já cadastrada: `artAssetId`. Sem imagem: `artAssetId: null` e `imageUrl: null`.
 

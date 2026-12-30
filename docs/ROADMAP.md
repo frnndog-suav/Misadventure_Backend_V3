@@ -1,10 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
-| 1.188 | 2026-12-30 | FEAT-60, lote 9 planejado (T-319 a T-321, devlog 346), sem validação do frontend. |
-| 1.188 | 2026-12-30 | FEAT-60, lote 8 entregue (T-314 a T-318, devlog 345), sem validação do frontend. |
-| 1.187 | 2026-12-30 | FEAT-60, lote 8 planejado (T-314 a T-318, devlog 345), sem validação do frontend. |
-| 1.186 | 2026-12-30 | FEAT-60, lote 7 entregue (T-307 a T-313, devlog 344), sem validação do frontend. |
 
-> **Versão:** 1.185 · **Data:** 2026-12-30
+> **Versão:** 1.189 · **Data:** 2026-12-30
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -115,7 +111,7 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | FEAT-57 | Consultar as cartas do próprio descarte, em ordem, e buscar um atributo nele (CONTRATO v1.192) | 6.5 | validado | validado |
 | FEAT-58 | Avisos de mercado, ferreiro e recuperação na vez dos outros (B.35; CONTRATO v1.187) | 11.4 | validado | validado |
 | FEAT-59 | Inimigos que impedem o Reforço (B.38; CONTRATO v1.193) | 13.3, 17.5, 19.3 | validado | validado |
-| FEAT-60 | Efeitos das 48 especializações, em lotes, e revisão da coleção `123-123-123` (B.39; lotes 0 e 1 validados no CONTRATO v1.198; lote 2 validado na v1.203; lote 3 entregue pelo BE na v1.206, sem validação do frontend; lote 4 entregue pelo BE na v1.208, sem validação do frontend; lote 5 entregue pelo BE na v1.210, sem validação do frontend; lote 6 entregue pelo BE na v1.212, sem validação do frontend) | 5.1, 8.8, 13, 25.3 | em andamento | em andamento |
+| FEAT-60 | Efeitos das 48 especializações, em lotes, e revisão da coleção `123-123-123` (B.39; lotes 0 e 1 validados no CONTRATO v1.198; lote 2 validado na v1.203; lote 3 entregue pelo BE na v1.206, sem validação do frontend; lote 4 entregue pelo BE na v1.208, sem validação do frontend; lote 5 entregue pelo BE na v1.210, sem validação do frontend; lote 6 entregue pelo BE na v1.212, lotes 7 a 9 entregues nas versões 1.214, 1.216 e 1.218, sem validação do frontend) | 5.1, 8.8, 13, 25.3 | em andamento | em andamento |
 
 #### Pausa obrigatória para teste do autor
 
@@ -451,6 +447,11 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.182 | 2026-12-30 | FEAT-60, lote 6 (Sacerdote, Farmacêutico, Bombardeiro, Naturalista, Construtor, Inventor, Engenhoqueiro e Ladrão) `proposto (BE)` no CONTRATO v1.211. O BE segue sem esperar a resposta, por decisão do autor. |
 | 1.183 | 2026-12-30 | FEAT-60, lote 6: backend entregue (CONTRATO v1.212, `implementado (BE)`), sem validação do frontend. Os efeitos entram no conteúdo no fim dos lotes. |
 | 1.184 | 2026-12-30 | FEAT-60, lote 7 planejado (T-307 a T-313), sem validação do frontend. |
+| 1.185 | 2026-12-30 | FEAT-60, lote 7 entregue (T-307 a T-313, devlog 344), sem validação do frontend. |
+| 1.186 | 2026-12-30 | FEAT-60, lote 8 planejado (T-314 a T-318, devlog 345), sem validação do frontend. |
+| 1.187 | 2026-12-30 | FEAT-60, lote 8 entregue (T-314 a T-318, devlog 345), sem validação do frontend. |
+| 1.188 | 2026-12-30 | FEAT-60, lote 9 planejado (T-319 a T-321, devlog 346), sem validação do frontend. |
+| 1.189 | 2026-12-30 | FEAT-60, lote 9 entregue (T-319 a T-321, devlog 346). Classes publicadas, nove entradas revistas e quebra de ferramenta após um uso. Sem validação do frontend. |
 
 ## FEAT-60 — Lote 7
 

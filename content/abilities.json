@@ -4041,7 +4041,7 @@
       "text": "O oponente alvo recebe um ataque (Ataque + Poder 15).",
       "id": "golpe-rapido",
       "form": "targeted",
-      "element": null,
+      "element": "draconic",
       "cost": [
         {
           "kind": "spendVigor",
@@ -9138,11 +9138,11 @@
       "text": "Ataque + Poder 6. Se acertar, revele as habilidades do alvo para o grupo até o fim do combate.",
       "id": "golpe-de-sondagem",
       "form": "targeted",
-      "element": "draconic",
+      "element": null,
       "cost": [
         {
           "kind": "spendVigor",
-          "amount": 5
+          "amount": 2
         }
       ],
       "power": 6,

@@ -1,10 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
-| 1.217 | 2026-12-30 | BE | FEAT-60, lote 9 planejado (T-319 a T-321, devlog 346), sem validação do frontend. |
-| 1.217 | 2026-12-30 | BE | FEAT-60, lote 8 entregue (T-314 a T-318, devlog 345), sem validação do frontend. |
-| 1.216 | 2026-12-30 | BE | FEAT-60, lote 8 planejado (T-314 a T-318, devlog 345), sem validação do frontend. |
-| 1.215 | 2026-12-30 | BE | FEAT-60, lote 7 entregue (T-307 a T-313, devlog 344), sem validação do frontend. |
 
-> **Versão do contrato:** 1.214 · **Data:** 2026-12-30
+> **Versão do contrato:** 1.218 · **Data:** 2026-12-30
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -7398,19 +7394,26 @@ interface ActivatableEffect {
 | 1.211 | 2026-12-30 | BE | Aditivo FEAT-60, lote 6, `proposto (BE)` (README B.39, AM18 a AM20): Sacerdote, Farmacêutico, Bombardeiro, Naturalista, Construtor, Inventor, Engenhoqueiro e Ladrão. Um gatilho, nove ativações e o limite `turn` novos; `activate` ganha `targetMemberId`; `activatableEffects`, `lastScavenge` e `market` ganham campos. **Sem validação do frontend.** |
 | 1.212 | 2026-12-30 | BE | Aditivo FEAT-60, lote 6, `implementado (BE)`, sem mudança de formato nem de cenários e **sem validação do frontend**. Os efeitos e textos ainda não estão no conteúdo: até a gravação, no fim dos lotes, `GET /catalog/classes` segue com `effects: []` e `description: null` nessas especializações. |
 | 1.213 | 2026-12-30 | BE | FEAT-60, lote 7 planejado (T-307 a T-313), sem validação do frontend. |
+| 1.214 | 2026-12-30 | BE | FEAT-60, lote 7 entregue (T-307 a T-313, devlog 344), sem validação do frontend. |
+| 1.215 | 2026-12-30 | BE | FEAT-60, lote 8 planejado (T-314 a T-318, devlog 345), sem validação do frontend. |
+| 1.216 | 2026-12-30 | BE | FEAT-60, lote 8 entregue (T-314 a T-318, devlog 345), sem validação do frontend. |
+| 1.217 | 2026-12-30 | BE | FEAT-60, lote 9 planejado (T-319 a T-321, devlog 346), sem validação do frontend. |
+| 1.218 | 2026-12-30 | BE | FEAT-60, lote 9 entregue (T-319 a T-321, devlog 346). Classes publicadas, nove entradas revistas e quebra de ferramenta após um uso. Sem validação do frontend. |
 
-## Aditivo FEAT-60 — Lote 7
+### Aditivo FEAT-60 — Lote 7 — `implementado (BE)`
 
 Na antecipação, exibir a carta de evento e as ações Manter e Mandar para o fundo. No deck pessoal, exibir as três cartas em ordem com controles para mover e confirmar. Para o Trapaceiro, mostrar os dois dados como opções distintas mesmo no empate. Usar effectChoice e enviar resolveEffectChoice com os optionIds na ordem escolhida. No combate, destacar o alvo do Inquisidor e o veneno com duração restante.
 
 Ativações sem parâmetros adicionais: sanityWildcard, inspectEvent, orderDeck, chooseRoll, silenceEnemy, poisonOnAttack. Ação inspectDeck fora de combate com três cartas disponíveis, rollTwice antes da rolagem da vez e startEvent para o Espião. Opções com optionId e type: attributeCard ou eventCard com cardId, die com roll de 1 a 20. Espião aceita bottom ou decline. Oráculo exige os três IDs em ordem. Trapaceiro escolhe um ID e o resultado vale no próximo D20 de fuga ou ferreiro da vez. Inquisidor usa activateCombatEffect com targetId. Reenvio com nova chave após resolver recebe staleEffectChoice.
 
-## Aditivo FEAT-60 — Lote 8
+### Aditivo FEAT-60 — Lote 8 — `implementado (BE)`
 
 Artista mostra o dado no texto do status. Pactário usa activateCombatEffect sem alvo. Diplomata usa os valores finais do mercado e cartas elegíveis do evento. Transmutador usa a ação transmute e a janela effectChoice.
 
 Ativações sem parâmetros adicionais: rollCombatBonus, combatPact, charismaWildcard, transmuteMaterials. Enviar transmute com cardIds de duas unidades, podendo repetir. Opções de type material com optionId, cardId e inputs. O servidor limita às coleções das entradas e ao espaço do inventário. Recusar preserva o uso. Na confirmação, resolveEffectChoice recebe um optionId. Sem par elegível, zoneActionUnavailable.
 
-## Aditivo FEAT-60 — Lote 9
+### Aditivo FEAT-60 — Lote 9 — `implementado (BE)`
 
 Item de ferramenta admite breakOnScavenge opcional. Se true, exibir “Quebra após 1 uso”. O servidor remove uma unidade a cada Vasculhar válido e envia o inventário atualizado. Munição usa offerResources com tag:Munição. Formatos dos lotes 3 a 8 passam ao catálogo de classes.
+
+A partir da versão 1.218, as 48 especializações têm effects e description. Isso substitui os avisos anteriores de conteúdo pendente. Referências de tela do lote 7: use a janela do Elemental para escolhas, a antecipação para o Espião, o deck pessoal para o Oráculo, as opções de dado para o Trapaceiro e os status do inimigo para silêncio e veneno. Sem validação do frontend.
