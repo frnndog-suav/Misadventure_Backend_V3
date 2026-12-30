@@ -226,6 +226,14 @@ export type TTrigger =
   | Readonly<{ kind: 'onEnemyCategoryDefeated'; category: TEnemyCategory }>
   | Readonly<{ kind: 'whileEnemyCount'; count: number; op: TComparison }>
   | Readonly<{ kind: 'onAttackedByEnemyBehavior'; behavior: TEnemyBehavior }>
+  /** Vida atual × 100 comparada com vida máxima × percent (REQ-349). */
+  | Readonly<{ kind: 'whileHealthPercent'; percent: number; op: TComparison }>
+  /** Um equipamento em uso, funcionando, no slot e com a etiqueta (REQ-350). */
+  | Readonly<{
+      kind: 'whileEquipped'
+      slots: readonly TEquipmentSlot[]
+      tags: readonly string[]
+    }>
 
 export type TCost =
   | Readonly<{ kind: 'consumeSelf' }>

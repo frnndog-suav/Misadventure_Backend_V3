@@ -169,6 +169,12 @@ const TRIGGERS: Record<TTriggerKind, Rule> = {
   onEnemyCategoryDefeated: NONE,
   whileEnemyCount: countOf(GE1),
   onAttackedByEnemyBehavior: NONE,
+  whileHealthPercent: { ints: { percent: [1, 100] } },
+  whileEquipped: {
+    lists: { slots: SLOTS, tags: GE0 },
+    anyOf: ['slots', 'tags'],
+    tagLists: ['tags'],
+  },
 }
 
 const COSTS: Record<TCostKind, Rule> = {

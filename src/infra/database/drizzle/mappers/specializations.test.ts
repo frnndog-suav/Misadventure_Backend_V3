@@ -6,7 +6,10 @@ import {
   PartyMember,
   type TPlayerState,
 } from '@/domain/campaign/enterprise/entities/party-member'
-import { modifierBreakdown } from '@/domain/campaign/enterprise/effective-modifiers'
+import {
+  effectiveModifiers,
+  modifierBreakdown,
+} from '@/domain/campaign/enterprise/effective-modifiers'
 import type {
   TCard,
   TEnemy,
@@ -369,4 +372,95 @@ describe('REQ-344: especialização como fonte', () => {
     await game.endTurn()
     expect(game.modifiers().defense).toBe(9)
   })
+})
+
+const below = (percent: number, amount: number) =>
+  passive([flat('attack', amount)], {
+    trigger: { kind: 'whileHealthPercent', percent, op: 'lte' },
+  })
+const barbarian = spec('barbarian', 'Bárbaro', [below(50, 3), below(25, 2)])
+const withSword = passive(
+  [{ kind: 'modifierFlat', changes: [{ modifier: 'accuracy', amount: 10 }] }],
+  { trigger: { kind: 'whileEquipped', slots: ['weapon'], tags: ['espada'] } }
+)
+
+describe('REQ-349: Bárbaro', () => {
+  it.each([
+    [14, 7],
+    [13, 11],
+    [7, 11],
+    [6, 14],
+  ])('REQ-349: com %i de vida, o Ataque é %i', async (health, attack) => {
+    const game = setup({ specializations: [barbarian], player: { health } })
+    await game.start()
+
+    expect(game.modifiers().attack).toBe(attack)
+  })
+
+  it('REQ-349: os dois efeitos somam numa parcela só', async () => {
+    const game = setup({ specializations: [barbarian], player: { health: 6 } })
+    await game.start()
+
+    expect(
+      game.breakdown().attack.filter(({ label }) => label === 'Bárbaro')
+    ).toEqual([{ label: 'Bárbaro', operation: 'add', amount: 5 }])
+  })
+
+  it('REQ-349: vale fora de combate, e a cura acima do limite retira o bônus', () => {
+    const player = makePlayerState({
+      peak: 30,
+      specializations: [
+        {
+          playerClass: 'warrior',
+          specializationId: 'barbarian',
+          deckLockMet: true,
+          effects: barbarian.effects,
+        },
+      ],
+    })
+    const attack = (health: number) =>
+      effectiveModifiers({ ...player, health, equipment: [] }).attack
+
+    expect(attack(13)).toBe(11)
+    expect(attack(14)).toBe(7)
+  })
+})
+
+describe('REQ-350: Precisão do Espadachim', () => {
+  const swordsman = spec('swordsman', 'Espadachim', [withSword])
+  const accuracy = async (options: Partial<TSetup>) => {
+    const game = setup({ specializations: [swordsman], ...options })
+    await game.start()
+    return game.modifiers().accuracy
+  }
+
+  it.each(['Espada', 'espada'])(
+    'REQ-350: arma com a etiqueta %s dá +10 de Precisão',
+    async (tag) => {
+      expect(await accuracy({ weapon: { tags: [tag] } })).toBe(71)
+    }
+  )
+
+  it('REQ-350: sem arma, com outra etiqueta, quebrada ou sem Pico, nada vale', async () => {
+    const weapon = { tags: ['Espada'] }
+    expect(await accuracy({})).toBe(58)
+    expect(await accuracy({ weapon: { tags: ['Machado'] } })).toBe(58)
+    expect(
+      await accuracy({ weapon, player: { brokenEquipment: ['weapon'] } })
+    ).toBe(58)
+    expect(await accuracy({ weapon: { ...weapon, peakRequirement: 31 } })).toBe(
+      58
+    )
+  })
+})
+
+it('REQ-352: a mesma condição vale num equipamento', async () => {
+  const game = setup({
+    specializations: [],
+    weapon: { effects: [below(50, 3)] },
+    player: { health: 13 },
+  })
+  await game.start()
+
+  expect(game.modifiers().attack).toBe(11)
 })

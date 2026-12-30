@@ -9,10 +9,14 @@ import {
   type TMountCard,
 } from '@/domain/catalog/enterprise/value-objects/card'
 import type { TEffect } from '@/domain/catalog/enterprise/value-objects/effect'
+import {
+  passiveApplies,
+  type TPassiveContext,
+} from '@/domain/campaign/enterprise/passive-effects'
 import { activeSpecializations } from '@/domain/campaign/enterprise/specializations'
 
 import { applyEquipmentState, type TWornStates } from '../equipment-state'
-import type { TPlayerState } from '../entities/party-member'
+import { maxHealthOf, type TPlayerState } from '../entities/party-member'
 import type { TPlayerStatus } from '../player-status'
 
 export type TEffectiveModifiersInput = Readonly<{
@@ -21,6 +25,9 @@ export type TEffectiveModifiersInput = Readonly<{
   hand?: readonly string[]
   cards?: ReadonlyMap<string, TCard>
   peak: number
+  /** Com `baseHealth`, para as condições de vida (REQ-349). */
+  health?: number
+  baseHealth?: number
   /** Cartas dos equipamentos em uso (o agregado não conhece o catálogo, D-76). */
   equipment: readonly TEquipmentCard[]
   /** Carta da montaria em uso (REQ-157): vale como equipamento em uso, sem requisito de Pico. */
@@ -148,26 +155,9 @@ function zeros(): Record<TModifier, number> {
   }
 }
 
-function isPassiveModifierEffect(
-  effect: TEffect,
-  hand?: readonly string[],
-  cards?: ReadonlyMap<string, TCard>
-) {
-  const { duration } = effect
+function isPassiveModifierEffect(effect: TEffect, context: TPassiveContext) {
   return (
-    effect.trigger === null &&
-    effect.cost.length === 0 &&
-    (duration.kind === 'whileSourceActive' ||
-      (duration.kind === 'whileAttributeInHand' &&
-        hand &&
-        cards &&
-        hand.filter((id) => {
-          const card = cards.get(id)
-          return (
-            card?.type === 'attribute' &&
-            card.attributes.includes(duration.attribute)
-          )
-        }).length >= duration.count)) &&
+    passiveApplies(effect, context) &&
     effect.activation.every(
       ({ kind }) => kind === 'modifierFlat' || kind === 'modifierPercent'
     )
@@ -199,6 +189,8 @@ function compose(
     hand,
     cards,
     peak,
+    health,
+    baseHealth,
     equipment,
     mountCard = null,
     equipmentStates,
@@ -244,6 +236,14 @@ function compose(
   const working = standing.map((card) =>
     applyEquipmentState(card, equipmentStates?.[card.slot], refineBonusPercent)
   )
+  const context: TPassiveContext = {
+    hand,
+    cards,
+    health,
+    maxHealth:
+      baseHealth === undefined ? undefined : maxHealthOf({ baseHealth, peak }),
+    equipment: working,
+  }
   const bySlot = sources
     ? [...working].sort(
         (a, b) =>
@@ -255,13 +255,15 @@ function compose(
     for (const entry of card.modifiers)
       addFixed(entry.modifier, Math.round(entry.value * 100))
     for (const effect of card.effects)
-      if (isPassiveModifierEffect(effect, hand, cards))
+      if (isPassiveModifierEffect(effect, context))
         addActivations(effect.activation)
   }
   if (mountCard) {
     open(() => mountCard.name)
     for (const effect of mountCard.effects)
-      if (isPassiveModifierEffect(effect)) addActivations(effect.activation)
+      // Na montaria, `whileAttributeInHand` não é executada.
+      if (isPassiveModifierEffect(effect, { ...context, hand: undefined }))
+        addActivations(effect.activation)
   }
 
   if (abilityOwner) {
@@ -294,7 +296,7 @@ function compose(
   for (const { name, effects } of activeSpecializations(specializations)) {
     open(() => name)
     for (const effect of effects)
-      if (isPassiveModifierEffect(effect, hand, cards))
+      if (isPassiveModifierEffect(effect, context))
         addActivations(effect.activation)
   }
 

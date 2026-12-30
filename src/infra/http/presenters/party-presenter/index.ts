@@ -457,6 +457,8 @@ function playerToHTTP(
   const modifierInput = {
     modifiers: player.modifiers,
     peak: player.peak,
+    health: player.health,
+    baseHealth: player.baseHealth,
     equipment: equipmentCards,
     equipmentStates: player.equipmentStates,
     refineBonusPercent: party.config.refineBonusPercent,

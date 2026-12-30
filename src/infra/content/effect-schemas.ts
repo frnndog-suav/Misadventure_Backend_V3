@@ -284,6 +284,16 @@ export const triggerSchema = z.discriminatedUnion('kind', [
     kind: z.literal('onAttackedByEnemyBehavior'),
     behavior: enemyBehavior,
   }),
+  z.strictObject({
+    kind: z.literal('whileHealthPercent'),
+    percent: z.number(),
+    op: comparison,
+  }),
+  z.strictObject({
+    kind: z.literal('whileEquipped'),
+    slots: z.array(equipmentSlot),
+    tags: z.array(z.string()),
+  }),
 ])
 
 /** README 13.2 e 13 ("Usar um recurso"). */
