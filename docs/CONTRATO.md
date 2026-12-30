@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.194 · **Data:** 2026-12-30
+> **Versão do contrato:** 1.196 · **Data:** 2026-12-30
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -6510,7 +6510,7 @@ Só chefes e alguns inimigos da categoria Elite. **Nenhum Comum.** Lista aprovad
 5. Revelar as habilidades de `E1` → `revealedInfo` traz `abilities`, e a carta mostra o efeito.
 6. Pôr o efeito numa habilidade de jogador ou num equipamento → `400` `CONTENT_INVALID`.
 
-### FEAT-60 — Efeitos das especializações: base e Guerreiro — `proposto (BE)`
+### FEAT-60 — Efeitos das especializações: base e Guerreiro — `acordado`
 
 README 8.8, 5.1, 25.3 e B.39; SPEC-BACKEND REQ-344 a REQ-353. **Altera** a FEAT-11 (`Effect`, `Trigger`, `Activation`, `PlayerStatus`), a FEAT-13 (`CombatEffectOption.origin`) e o conteúdo da FEAT-39. Cobre os lotes 0 e 1; os próximos lotes entram como aditivos. **Ordem de entrega:** o frontend precisa aceitar os formatos novos antes de eles entrarem no conteúdo.
 
@@ -6560,6 +6560,11 @@ interface PlayerStatus {
 - **Onde é aceito:** especialização, equipamento e montaria. Em outra fonte, ou em combinação que o motor não executa → `400` `CONTENT_INVALID`. Sem código de erro novo.
 - **Efeitos automáticos** não abrem decisão, salvo quando dois ou mais resolvem ao mesmo tempo, como já é hoje em `triggeredEffectChoice`.
 - **Ferreiro Arcano:** nenhuma mudança no que a tela recebe do ferreiro.
+- **Esclarecimentos (v1.196, BE):**
+  1. **Gladiador:** um status só, que cresce. O `statusId` não muda, `activation[0].changes[0].amount` vai de 1 a 4 e `text` é o do efeito. Se um efeito remover o buff, sai o bônus inteiro. Os ciclos seguintes recomeçam em +1, só com os usos que restam dos 4 do combate.
+  2. **Espadachim (compra) e Gladiador:** cada resolução gera `combatEffectActivated`, com `text` do efeito, `cardId: null`, `actorId` e `targetIds` do dono. Com o limite esgotado, nada é gerado.
+  3. **Cavaleiro, Bárbaro e a Precisão do Espadachim:** só em `modifierBreakdown`. Não entram em `statuses`, não geram `combatEffectActivated` e não são removíveis.
+  4. **Textos:** `CONTEUDO-CLASSES.md` v1.3 traz as quatro descrições da tabela abaixo.
 
 #### Conteúdo
 
@@ -6981,3 +6986,5 @@ interface ActivatableEffect {
 | 1.192 | 2026-12-30 | FE | FEAT-57 e aditivo `validado`: cenário 4 e recusa `attributeNotInDiscard` contra a API real (health 1.191), sem MSW (devlog 593). O caso de mão com limite ativo fica com os testes do backend. FEAT-59 (cenário 5) segue em validação. Sem mudança de formato. |
 | 1.193 | 2026-12-30 | FE | FEAT-59 `validado`: cenário 5 na tela, com Laudo em Branco contra o Rei das Catacumbas, e cenários 3 e 6 por HTTP (health 1.191), sem MSW (devlog 595). O cenário 2 fica com os testes do backend. Sem mudança de formato. |
 | 1.194 | 2026-12-30 | BE | FEAT-60 `proposto (BE)` (README B.39): especialização como fonte de efeitos, Ferreiro Arcano como dado e as quatro do Guerreiro. Tipos novos `limit`, `whileHealthPercent`, `whileEquipped`, `onBasicAttack`, `onCombatCycleEnd`, `combatAuraFlat` e `extraEnchantment`; origem `specialization`; `PlayerStatus.sourceCardId` pode ser `null`. Sem rota nem código de erro novo. |
+| 1.195 | 2026-12-30 | FE | FEAT-60 `acordado`, sem mudança de formato nem de cenários. Quatro esclarecimentos a confirmar pelo BE, na seção. O cliente atual ainda não aceita os formatos: gatilho, ativação, origem `specialization` ou `sourceCardId: null` fazem a resposta inteira ser recusada, e `limit` se perde ao salvar no Editor. O backend só os coloca em uso depois do aviso do FE. |
+| 1.196 | 2026-12-30 | BE | FEAT-60 continua `acordado`, sem mudança de formato nem de cenários. Respondidos os quatro esclarecimentos da v1.195: status único do Gladiador, `combatEffectActivated` nos efeitos automáticos, condições só em `modifierBreakdown` e CONTEUDO-CLASSES v1.3. |

@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.159 · **Data:** 2026-12-30
+> **Versão da spec:** 1.160 · **Data:** 2026-12-30
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -835,7 +835,7 @@ README 6.5, 12.2 e 13.3, CONTRATO 1.191 (aditivo da FEAT-57), FEAT-11 e FEAT-57.
 
 ### FEAT-60 — Efeitos das especializações (README 8.2, 8.8, 13, B.39)
 
-Planejamento de 2026-12-30, aprovado pelo autor. Contrato: v1.194, `proposto (BE)`. Decisões: D-249 a D-252. Altera REQ-275 e REQ-330: cada especialização ganha `effects` e `description` quando o efeito dela funciona.
+Planejamento de 2026-12-30, aprovado pelo autor. Contrato: v1.196, `acordado`. Decisões: D-249 a D-252. Altera REQ-275 e REQ-330: cada especialização ganha `effects` e `description` quando o efeito dela funciona.
 
 **Lotes.** Só os lotes 0 e 1 têm requisitos. Os outros são detalhados antes de começar, com textos, números e variantes aprovados pelo autor.
 
@@ -861,7 +861,7 @@ Exemplos abaixo: Guerreiro com Pico 30, vida máxima 26 e nenhum outro modificad
 - **REQ-348 — Cavaleiro.** Dado o Cavaleiro ativo em combate, então ele e os jogadores do mesmo combate têm +2 de Defesa antes do Pico: 6 → 9, e um golpe de 15 de Ataque causa 6 em vez de 9. Vale no solo. Fora de combate, ou para quem não participa, não vale. Dois Cavaleiros no combate → +2, não +4. Um bônus comum de Defesa continua somando. Nocaute ou fuga do Cavaleiro encerra o bônus que vem dele. A IA que simula o combate usa o mesmo cálculo.
 - **REQ-349 — Bárbaro.** Dado o Bárbaro ativo, então o Ataque é 7 com 14 de vida, 11 com 13 e com 7, e 14 com 6. A comparação é `vida × 100 ≤ vida máxima × porcentagem`, sem arredondar. Cura acima do limite retira o bônus na hora. Vale dentro e fora de combate.
 - **REQ-350 — Espadachim.** Dada uma arma com a etiqueta "Espada" ou "espada" em uso, sem modificadores, então a Precisão vai de 58 para 71. No primeiro ataque básico de cada turno próprio de combate, acertando ou não, compra 1 carta, até 2 por combate, com as regras de compra em combate já existentes. Habilidade e ataque extra do mesmo turno não compram. Sem espada em uso, com ela quebrada ou sem o Pico exigido, nada vale.
-- **REQ-351 — Gladiador.** Dado o Gladiador ativo e de pé no combate, quando o ciclo termina, então ganha +1 de Ataque até o fim do combate, no máximo 4 vezes: 7, 9, 10, 11 e 13 nos ciclos 1 a 5, e 13 no 6. O bônus é um buff e pode ser removido; o que foi removido não volta, porque o limite conta usos. O combate seguinte começa em 7.
+- **REQ-351 — Gladiador.** Dado o Gladiador ativo e de pé no combate, quando o ciclo termina, então ganha +1 de Ataque até o fim do combate, no máximo 4 vezes: 7, 9, 10, 11 e 13 nos ciclos 1 a 5, e 13 no 6. O bônus é um status só, com o mesmo `statusId`, cujo valor cresce de 1 a 4. É um buff e pode ser removido por inteiro; os ciclos seguintes recomeçam em +1, só com os usos que restam. Cada resolução gera `combatEffectActivated` com `cardId: null`; com o limite esgotado, nada. O combate seguinte começa em 7.
 - **REQ-352 — Variantes.** Dado um equipamento ou uma montaria com `combatAuraFlat`, `whileHealthPercent`, `whileEquipped`, `onBasicAttack`, `onCombatCycleEnd` ou `limit`, então funciona como na especialização. Nas outras fontes, e em combinações que o motor não executa → `400 CONTENT_INVALID` no caminho do problema, ao salvar, publicar e importar. `extraEnchantment` só em especialização. Nenhuma carta publicada usa as variantes neste lote.
 - **REQ-353 — Ajudantes de IA.** Dado um ajudante com uma dessas especializações ativa, então recebe os mesmos efeitos automáticos, e a vez dele não para à espera de escolha.
 
@@ -1172,7 +1172,7 @@ Exemplos abaixo: Guerreiro com Pico 30, vida máxima 26 e nenhum outro modificad
 
 - **D-250 — Números na especialização (autor, 2026-12-30).** Os valores são dados do efeito, como nas cartas, e o texto pode citá-los. Pró: texto e efeito não divergem. Contra: testar outro valor exige editar o conteúdo, não o laboratório.
 
-- **D-251 — Forma dos efeitos do Guerreiro.** (a) A vida em % e o equipamento em uso são condições (`while…`) em `trigger`, aceitas com `whileSourceActive` e reavaliadas a cada consulta, sem gravar status. (b) O Bárbaro são dois efeitos, +3 até 50% e +2 até 25%. (c) A aura é uma ativação própria: entre auras vale o maior valor por modificador; as demais parcelas somam. (d) O Gladiador grava um status por ciclo, com o `limit` de 4. Contra: até 4 linhas iguais de status, que a tela pode agrupar. (e) Etiquetas são comparadas sem diferenciar maiúsculas, porque o conteúdo tem "Espada" e "espada"; vale só para `whileEquipped` e `onBasicAttack`.
+- **D-251 — Forma dos efeitos do Guerreiro.** (a) A vida em % e o equipamento em uso são condições (`while…`) em `trigger`, aceitas com `whileSourceActive` e reavaliadas a cada consulta, sem gravar status. (b) O Bárbaro são dois efeitos, +3 até 50% e +2 até 25%. (c) A aura é uma ativação própria: entre auras vale o maior valor por modificador; as demais parcelas somam. (d) O Gladiador usa `limit` de 4 e um status único que cresce: um efeito com `limit` que resolve de novo soma o modificador fixo no status da mesma fonte e do mesmo efeito, se ele ainda existir. Pró: uma linha na tela e o mesmo valor final. Contra: exige somar em vez de só acrescentar. Trocada em 2026-12-30 a pedido do frontend; antes era um status por ciclo. (e) Etiquetas são comparadas sem diferenciar maiúsculas, porque o conteúdo tem "Espada" e "espada"; vale só para `whileEquipped` e `onBasicAttack`.
 
 - **D-252 — Migração do Ferreiro Arcano.** O extra passa a vir do efeito, e a constante com o id sai do domínio (substitui a D-242 como forma de reconhecer a especialização; o id do conteúdo não muda). Pró: cartas são dados. Contra: uma `class.json` em que o autor tenha gravado outros efeitos nessa especialização precisa do efeito acrescentado à mão; em 2026-12-30 as 48 estão vazias.
 
@@ -1651,7 +1651,7 @@ Contrato necessário: já `acordado` (CONTRATO v1.185). Sem migração do Drizzl
 
 ### FEAT-60 — Efeitos das especializações
 
-Contrato necessário: FEAT-60 `acordado` (v1.194 `proposto (BE)`). Execução pela D-249. **Trava com o frontend:** os campos e tipos novos só entram no conteúdo depois do aviso de alinhamento dele.
+Contrato necessário: FEAT-60 `acordado` (v1.196). Execução pela D-249. **Trava com o frontend:** os campos e tipos novos só entram no conteúdo depois do aviso de alinhamento dele.
 
 **Lote 0 — Base**
 
@@ -1663,7 +1663,7 @@ Contrato necessário: FEAT-60 `acordado` (v1.194 `proposto (BE)`). Execução pe
 
 - [ ] **T-274 — Condições de vida e de equipamento em uso (REQ-349, REQ-350 na parte da Precisão, D-251 a, b, e).** TDD: limites exatos de vida, cura, etiqueta com maiúscula e minúscula, espada quebrada e sem Pico.
 - [ ] **T-275 — Aura de combate (REQ-348, D-251 c).** TDD: solo, grupo, dois Cavaleiros, nocaute, fuga e simulação da IA.
-- [ ] **T-276 — Limite de uso, ataque básico e fim de ciclo (REQ-347, REQ-350, REQ-351, D-251 d).** TDD: erro do ataque, ataque extra, habilidade, limite, reabertura e remoção de buff.
+- [ ] **T-276 — Limite de uso, ataque básico e fim de ciclo (REQ-347, REQ-350, REQ-351, D-251 d).** TDD: erro do ataque, ataque extra, habilidade, limite, status único que cresce, reabertura, remoção de buff no meio do combate e `combatEffectActivated`.
 - [ ] **T-277 — Editor, conteúdo e textos (REQ-346, REQ-352).** Regras por fonte, importação, `content/base/class.json`, CONTEUDO-CLASSES com os textos aprovados, EFEITOS-CATALOGO e PROMPT-GERACAO-DE-CARTAS.
 - [ ] **T-278 — Entrega dos lotes 0 e 1.** Testes do lote uma vez, campanhas de teste, `client.http`, `contract-version.ts` e situação `implementado (BE)`.
 
@@ -1934,3 +1934,4 @@ Contrato necessário: FEAT-60 `acordado` (v1.194 `proposto (BE)`). Execução pe
 | 1.157 | 2026-12-29 | Proposta de busca no descarte (REQ-341 a REQ-343, D-248, T-270, devlog 328). Implementação pendente. |
 | 1.158 | 2026-12-30 | T-270 concluída (devlog 328): regra aprovada pelo autor e busca no descarte implementada. Falta a validação do frontend. |
 | 1.159 | 2026-12-30 | Planejamento da FEAT-60 (efeitos das especializações): lotes 0 a 9, REQ-344 a REQ-353, D-249 a D-252, T-271 a T-278 (README B.39, CONTRATO v1.194, devlog 330). Sem código. |
+| 1.160 | 2026-12-30 | FEAT-60 `acordado` pelo frontend (CONTRATO v1.196): Gladiador com status único que cresce (REQ-351, D-251 d) e aviso de efeito ativado. CONTEUDO-CLASSES v1.3. Sem código. |

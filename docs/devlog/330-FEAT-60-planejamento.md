@@ -34,4 +34,15 @@ Conferência documental. Nenhum código, conteúdo ou teste mudou.
 
 ## Ponte com o frontend
 
-Falta o frontend confirmar a FEAT-60 do contrato 1.194. Depois do acordo e da autorização do autor, começa a T-271.
+O frontend aceitou os lotes 0 e 1 no contrato 1.195, sem mudar formato nem cenários (ROADMAP 1.167). Com a escolha delegada pelo autor, o contrato 1.196 responde às quatro perguntas:
+
+1. Gladiador: um status só, que cresce até +4 (antes, um por ciclo). O valor final é o mesmo.
+2. Espadachim e Gladiador geram `combatEffectActivated` com `cardId: null`. O motor já emite esse aviso em todo efeito disparado em combate.
+3. Cavaleiro, Bárbaro e a Precisão do Espadachim aparecem só na composição dos modificadores.
+4. CONTEUDO-CLASSES 1.3 com os textos aprovados do Guerreiro.
+
+**Trava:** o cliente atual recusa a resposta inteira se vier um formato novo, inclusive em `GET /catalog/classes`. O código pode ser feito, mas `content/base/class.json` só recebe os efeitos (T-272 e T-277) depois do aviso do frontend.
+
+No frontend, falta mostrar a `description` na escolha da provação, no resumo e na ficha do host e na ficha do ajudante. A arena do combate não lista status.
+
+Falta a autorização do autor para a T-271.

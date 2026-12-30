@@ -1,10 +1,10 @@
 # Misadventures — Textos padrão das classes e especializações
 
-> **Versão:** 1.2 · **Data:** 2026-12-29 · **Arquivo compartilhado** (frontend e backend), como o CONTRATO.
+> **Versão:** 1.3 · **Data:** 2026-12-30 · **Arquivo compartilhado** (frontend e backend), como o CONTRATO.
 >
-> Conteúdo de fábrica da coleção `base` (CONTRATO, Aditivo FEAT-39 "Conteúdo padrão das classes", v1.125). Atributos adicionais e reforçados vêm do README 8.6. Os textos partem dos conceitos do README 8.7 e 8.8. São **apresentação**: não criam regra e não têm números, porque os valores são configuráveis. São curtos e diretos, sem exemplos. Textos aprovados pelo autor em 2026-12-29 (D-191). O autor continua podendo editá-los no Editor.
+> Conteúdo de fábrica da coleção `base` (CONTRATO, Aditivo FEAT-39 "Conteúdo padrão das classes", v1.125). Atributos adicionais e reforçados vêm do README 8.6. Os textos partem dos conceitos do README 8.7 e 8.8. São **apresentação**: não criam regra. São curtos e diretos, sem exemplos. A `description` da classe não tem números, porque os modificadores são configuráveis. A da especialização com efeito em funcionamento traz os números dele, que ficam no próprio efeito (README B.39). Textos aprovados pelo autor em 2026-12-29 (D-191) e, os do Guerreiro com números, em 2026-12-30. O autor continua podendo editá-los no Editor.
 >
-> **Especializações:** o texto só entra no jogo quando o efeito dela funcionar. Até lá, a `description` publicada é `null` (CONTRATO, Aditivo FEAT-39 "Travas e textos diretos das classes", v1.183).
+> **Especializações:** o texto só entra no jogo quando o efeito dela funcionar. Até lá, a `description` publicada é `null` (CONTRATO, Aditivo FEAT-39 "Travas e textos diretos das classes", v1.183). Os textos sem números das demais são provisórios: cada lote da FEAT-60 traz os definitivos.
 >
 > Formato: `description` da classe; depois, para cada especialização, `id` · nome · adicionais · reforçados e a `description`. `flavorText`, `strengths` e `weaknesses` ficam como estão (`null` e `[]`).
 
@@ -19,10 +19,10 @@
 | `swordsman` | Espadachim | dexterity | strength |
 | `gladiator` | Gladiador | charisma | strength, endurance |
 
-- **knight:** Dá Defesa extra a você e aos aliados no mesmo combate.
-- **barbarian:** Quanto menos vida, maior o Ataque.
-- **swordsman:** Com espada, ganha Precisão e compra cartas ao atacar.
-- **gladiator:** Ganha Ataque a cada ciclo de combate.
+- **knight:** Em combate, você e seus aliados ganham +2 de Defesa.
+- **barbarian:** Com metade da vida ou menos, ganhe +3 de Ataque. Com um quarto ou menos, o bônus passa a ser +5.
+- **swordsman:** Com uma espada em uso, ganhe +10 de Precisão. No seu primeiro ataque de cada turno, compre 1 carta de atributo, até 2 por combate.
+- **gladiator:** Em combate, ganhe +1 de Ataque ao fim de cada ciclo, até +4.
 
 ## Mago (`mage`)
 
