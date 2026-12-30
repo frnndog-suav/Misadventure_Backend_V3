@@ -1187,5 +1187,29 @@
         }
       }
     ]
+  },
+  "diplomat": {
+    "description": "Compre 10% mais barato e venda 10% mais caro. Em cada evento, até 2 cartas de Carisma valem qualquer atributo.",
+    "effects": [
+      {
+        "text": "Compre 10% mais barato e venda 10% mais caro. Em cada evento, até 2 cartas de Carisma valem qualquer atributo.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "marketPriceModifier",
+            "buyPercent": -10,
+            "sellPercent": 10
+          },
+          {
+            "kind": "charismaWildcard"
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ]
   }
 }

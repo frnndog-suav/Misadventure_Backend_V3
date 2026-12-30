@@ -1,3 +1,4 @@
+import { specializationPassives } from '../specializations'
 import { left, right, type Either } from '@/core/error/either'
 import { SeededRng } from '@/core/rng/seeded-rng'
 import type {
@@ -303,6 +304,38 @@ function describeRequirements(
   const allowed = ({ cardId }: THandCopy) =>
     !restrictions ||
     blockedCardAttributes(cardId, cards, restrictions.attributes).length === 0
+  let wildcards = specializationPassives(player.specializations).some(
+    (a) => a.kind === 'charismaWildcard'
+  )
+    ? 2
+    : 0
+  const balances = new Map<string, TAttributes>()
+  for (const req of encounter.card?.requirements ?? [])
+    if (req.kind === 'attributes')
+      balances.set(req.id, { specific: req.specific, any: req.any })
+  const assign = (balance: TAttributes, cardId: string, paid: boolean) => {
+    const attrs = symbols(cardId, cards)
+    if (wildcards && attrs.includes('charisma') && !balance.specific.charisma) {
+      const other = (Object.keys(balance.specific) as TAttribute[]).find(
+        (a) => balance.specific[a] && !attrs.includes(a)
+      )
+      if (other) {
+        if (paid) wildcards--
+        return attributeBalance(
+          balance,
+          attrs.map((a) => (a === 'charisma' ? other : a))
+        )
+      }
+    }
+    return attributeBalance(balance, attrs)
+  }
+  for (const receipt of encounter.payments) {
+    let balance = balances.get(receipt.requirementId)
+    if (!balance) continue
+    for (const copy of receipt.handCards ?? [])
+      balance = assign(balance, copy.cardId, true)
+    balances.set(receipt.requirementId, balance)
+  }
   return (encounter.card?.requirements ?? []).map((requirement) => {
     const receipts = encounter.payments.filter(
       ({ requirementId }) => requirementId === requirement.id
@@ -324,12 +357,7 @@ function describeRequirements(
         result.status = 'check'
         break
       case 'attributes': {
-        const initial = { specific: requirement.specific, any: requirement.any }
-        const remaining = spent.reduce(
-          (balance, copy) =>
-            attributeBalance(balance, symbols(copy.cardId, cards)),
-          initial
-        )
+        const remaining = balances.get(requirement.id)!
         const due = (balance: TAttributes) =>
           balance.any +
           Object.values(balance.specific).reduce((sum, count) => sum + count, 0)
@@ -340,8 +368,7 @@ function describeRequirements(
           .filter(allowed)
           .filter(
             (copy) =>
-              due(attributeBalance(remaining, symbols(copy.cardId, cards))) <
-              due(remaining)
+              due(assign(remaining, copy.cardId, false)) < due(remaining)
           )
           .map(({ copyId }) => copyId)
         result.handCardSelection = 'choose'

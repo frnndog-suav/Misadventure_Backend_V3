@@ -57,3 +57,45 @@ it('REQ-405: Pacto dá seis até o fim e não nocauteia', async () => {
     expect(game.player().health).toBe(Math.max(1, health - 5))
   }
 })
+import {
+  makeAttributeCard,
+  makeRandomEventCard,
+} from '../../../../../test/factories/make-card'
+import { noOutcome } from '../../../../../test/factories/make-specialization-game'
+import { handCopiesOf } from '@/domain/campaign/enterprise/random-event'
+it('REQ-406: duas cartas de Carisma por evento mesmo entre requisitos', async () => {
+  const card = makeAttributeCard({
+    id: 'fixture.charisma',
+    attributes: ['charisma'],
+  })
+  const game = setup({
+    specializations: [
+      spec('diplomat', 'Diplomata', [passive([{ kind: 'charismaWildcard' }])]),
+    ],
+    cards: [card],
+    player: { hand: Array(3).fill(card.id) },
+    event: makeRandomEventCard({
+      requirements: ['a', 'b', 'c'].map((id) => ({
+        id,
+        text: id,
+        kind: 'attributes' as const,
+        specific: { strength: 1 },
+        any: 0,
+      })),
+      goodOutcome: noOutcome,
+      badOutcome: noOutcome,
+      escapeThreshold: null,
+    }),
+  })
+  await game.start()
+  const pay = (requirementId: string) =>
+    game.accept({
+      type: 'payEventRequirement',
+      encounterId: game.party().randomEventEncounter!.id,
+      requirementId,
+      payment: { handCards: [handCopiesOf(game.player())[0].copyId] },
+    })
+  await pay('b')
+  await pay('a')
+  await expect(pay('c')).rejects.toThrow()
+})
