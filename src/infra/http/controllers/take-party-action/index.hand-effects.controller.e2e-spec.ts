@@ -35,6 +35,7 @@ type TParty = {
     player: {
       hand: string[]
       gold: number
+      attributeDiscardPile: { cardId: string; copyId: string }[]
       attributeDiscardPileCount: number
       activatableEffects: TActivatable[]
       availableActions: string[]
@@ -223,6 +224,9 @@ describe('FEAT-11 — efeitos ativáveis da mão (e2e)', () => {
 
     expect(me(res.body).hand).toEqual([])
     expect(me(res.body).attributeDiscardPileCount).toBe(2)
+    const pile = me(res.body).attributeDiscardPile
+    expect(pile.map(({ cardId }) => cardId)).toEqual([CHAIN, CHAIN])
+    expect(pile[0].copyId).not.toBe(pile[1].copyId)
   })
 
   it('REQ-276: carta Básica na mão não aparece', async () => {

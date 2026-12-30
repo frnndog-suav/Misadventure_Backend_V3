@@ -348,3 +348,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 318 | CHORE | [Planejamento e verificação por escopo](318-chore-fluxo.md) | aguardando revisão |
 | 319 | T-261 | [Grupo com classe inativa](319-T-261.md) | aguardando revisão |
 | 320 | T-262 | [Travas e textos das classes](320-T-262.md) | aguardando revisão |
+| 321 | T-263 | [Consulta ao descarte](321-T-263.md) | aguardando revisão |

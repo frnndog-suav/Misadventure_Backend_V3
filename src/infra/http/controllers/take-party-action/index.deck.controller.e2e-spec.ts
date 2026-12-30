@@ -49,6 +49,7 @@ type TPlayer = {
   vigor: number
   hand: string[]
   attributeDeckCount: number
+  attributeDiscardPile: { copyId: string; cardId: string }[] | null
   attributeDiscardPileCount: number
   build: TCopies
   buildSize: number
@@ -368,7 +369,10 @@ describe('Deck de atributos — recover e adjustDeck (e2e)', () => {
     })
     const before = (await get(party.id)).members[0].player
     expect(before.hand).toHaveLength(3)
-    const { body } = await act(party.id, { type: 'recover', option: 'none' }).expect(200)
+    const { body } = await act(party.id, {
+      type: 'recover',
+      option: 'none',
+    }).expect(200)
     expect(body.turn.actionPoints).toBe(1)
     expect(body.members[0].player).toMatchObject({
       health: 10,
@@ -388,6 +392,13 @@ describe('Deck de atributos — recover e adjustDeck (e2e)', () => {
     })
     const before = (await get(party.id)).members[0].player
     expect(before.attributeDiscardPileCount).toBe(5)
+    expect(before.attributeDiscardPile).toHaveLength(5)
+    const session = '/parties/' + party.id + '/session'
+    await request(server()).post(session + '/end').expect(200)
+    await request(server()).post(session).expect(200)
+    expect(
+      (await get(party.id)).members[0].player.attributeDiscardPile
+    ).toEqual(before.attributeDiscardPile)
 
     const response = await act(party.id, {
       type: 'recover',
@@ -398,6 +409,7 @@ describe('Deck de atributos — recover e adjustDeck (e2e)', () => {
     expect(player.health).toBe(13)
     expect(player.vigor).toBe(4)
     expect(player.attributeDiscardPileCount).toBe(0)
+    expect(player.attributeDiscardPile).toEqual([])
     expect(player.attributeDeckCount).toBe(53)
     expect(player.hand).toEqual(before.hand)
   })

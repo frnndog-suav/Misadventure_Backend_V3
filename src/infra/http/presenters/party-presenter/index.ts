@@ -163,6 +163,7 @@ export interface TPlayerStateHttp {
   lastRewardSearch: TRewardSearch | null
   lastRewardDelivery: TRewardDelivery | null
   attributeDeckCount: number
+  attributeDiscardPile: { copyId: string; cardId: string }[] | null
   attributeDiscardPileCount: number
   zoneId: string
   respawnZoneId: string
@@ -559,6 +560,13 @@ function playerToHTTP(
     lastRewardSearch: player.lastRewardSearch ?? null,
     lastRewardDelivery: rewardDeliveryToHTTP(player.lastRewardDelivery, cards),
     attributeDeckCount: player.deck.length,
+    attributeDiscardPile:
+      isHuman && member.id.equals(party.hostMemberId)
+        ? player.discard.map((cardId, index) => ({
+            copyId: 'discard-' + index,
+            cardId,
+          }))
+        : null,
     attributeDiscardPileCount: player.discard.length,
     zoneId: player.zoneId,
     respawnZoneId: player.respawnZoneId,

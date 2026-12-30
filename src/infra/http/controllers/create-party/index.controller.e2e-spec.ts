@@ -103,6 +103,7 @@ describe('POST /parties (e2e)', () => {
             lastRewardSearch: null,
             lastRewardDelivery: null,
             attributeDeckCount: 53,
+            attributeDiscardPile: [],
             attributeDiscardPileCount: 0,
             zoneId: 'fixture.gray-harbor',
             respawnZoneId: 'fixture.gray-harbor',
