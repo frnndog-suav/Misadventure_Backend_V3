@@ -538,6 +538,7 @@ export const activationSchema = z.discriminatedUnion('kind', [
     amount: z.number(),
     cycles: z.number(),
   }),
+  z.strictObject({ kind: z.literal('chooseNextAbilityElement') }),
   z.strictObject({ kind: z.literal('defeatEnemy') }),
   z.strictObject({ kind: z.literal('extraAttack'), count: z.number() }),
   z.strictObject({ kind: z.literal('skipEnemyTurn'), count: z.number() }),

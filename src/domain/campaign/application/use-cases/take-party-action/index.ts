@@ -177,6 +177,10 @@ export class TakePartyActionUseCase {
       return this.executeHumanTrade(party, action)
     if (party.pendingTrade)
       return left(new ActionNotAllowedError('choicePending'))
+    if (action.type === 'resolveEffectChoice')
+      return this.applyHumanAction(party, action)
+    if (party.effectChoice)
+      return left(new ActionNotAllowedError('choicePending'))
     const decision = party.pendingCombatDecision
     const host = party.hostMemberId.toString()
     if ('decisionId' in action) return this.applyHumanAction(party, action)
@@ -448,6 +452,7 @@ export class TakePartyActionUseCase {
       if (
         party.pendingTrade ||
         party.pendingCombatDecision ||
+        party.effectChoice?.memberId === party.hostMemberId.toString() ||
         party.triggeredEffectChoice?.memberId === party.hostMemberId.toString()
       )
         return right({ party, combatUpdates })
@@ -622,6 +627,17 @@ export class TakePartyActionUseCase {
         if (result.isLeft())
           return left(new ActionNotAllowedError(result.value))
         party.completeKnockout(this.ids)
+        break
+      }
+      case 'resolveEffectChoice': {
+        const { cards } = await this.findEventCatalog(party)
+        const result = party.resolveEffectChoice(
+          action,
+          cards,
+          this.clock.now()
+        )
+        if (result.isLeft())
+          return left(new ActionNotAllowedError(result.value))
         break
       }
       case 'confirmCombatRoster':

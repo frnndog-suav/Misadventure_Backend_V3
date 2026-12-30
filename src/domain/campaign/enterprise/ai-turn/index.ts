@@ -22,6 +22,7 @@ import { sellOffersOf } from '../market-trade'
 import { capacitiesOf } from '../markets'
 import type { TPartyAction, TTradeAction } from '../party-action'
 import { aiBuildOptions } from './build'
+import { aiEffectChoice } from './effect-choice'
 import { eventPaymentIntents } from './event-payments'
 import { movesTowardLocations, movesTowardQuests } from './quest-movement'
 
@@ -103,6 +104,8 @@ function turnCandidates(
       actor.id
     )
   const player = projected ?? original
+  const choice = party.effectChoice
+  if (choice) return [{ action: aiEffectChoice(party, choice) }]
   const trigger = party.triggeredEffectChoice
   const effect = trigger?.effects[0]
   if (trigger && effect) {

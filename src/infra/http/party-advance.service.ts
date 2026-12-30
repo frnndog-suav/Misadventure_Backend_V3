@@ -47,6 +47,7 @@ function awaitsHuman(party: Party): boolean {
   return Boolean(
     party.pendingTrade ||
     party.pendingCombatDecision ||
+    party.effectChoice?.memberId === party.hostMemberId.toString() ||
     party.triggeredEffectChoice?.memberId === party.hostMemberId.toString()
   )
 }

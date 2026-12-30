@@ -1,11 +1,14 @@
-import type {
-  TCard,
-  TExecutableAbility,
+import {
+  ELEMENTS,
+  type TCard,
+  type TElement,
+  type TExecutableAbility,
 } from '@/domain/catalog/enterprise/value-objects/card'
 import type { TEffect } from '@/domain/catalog/enterprise/value-objects/effect'
 import {
   applyEnemyEffect,
   combatAbilityUsage,
+  hasElementalAdvantage,
   releasesCharges,
 } from '../combat'
 import {
@@ -70,6 +73,8 @@ export function combatCandidates(
         scores: { avoidKnockout: 1 - hit.risk, ...progress, peak: hit.dealt },
       }
     })
+  // Golpes prontos que ainda não têm vantagem contra nenhum inimigo (REQ-379).
+  const upgradable = new Set<Candidate['action']>()
   if (options.includes('useAbility')) {
     for (const option of combat.abilities) {
       const slot = 'mountAbility' in option ? 'mount' : option.equipmentSlot
@@ -91,6 +96,7 @@ export function combatCandidates(
       )
       const usage = combatAbilityUsage(state, state.memberId, slot, ability.id)
       const released = releasesCharges(ability, usage?.charges)
+      const before = candidates.length
       const action = {
         type: 'useAbility' as const,
         ...ids,
@@ -110,6 +116,16 @@ export function combatCandidates(
         released,
         source.card.tags
       )
+      const strikes =
+        ability.target === 'opponent' || ability.target === 'allOpponents'
+      if (
+        released &&
+        strikes &&
+        ability.power !== null &&
+        !advantageIn(ability.element)
+      )
+        for (const added of candidates.slice(before))
+          upgradable.add(added.action)
     }
   }
   if (options.includes('activateCombatEffect')) {
@@ -119,6 +135,10 @@ export function combatCandidates(
       targetIds,
       origin,
     } of party.combatEffectChoices(cards)) {
+      if (origin.type === 'specialization') {
+        chooseElement(effectId)
+        continue
+      }
       add(
         { type: 'activateCombatEffect', ...ids, effectId },
         origin.cardId,
@@ -145,6 +165,33 @@ export function combatCandidates(
     if (c.scores?.peak !== undefined)
       c.scores.peak = Math.max(0, c.scores.peak / best)
   return candidates
+
+  function advantageIn(element: TElement | null) {
+    return (
+      element !== null &&
+      living.some((enemy) => hasElementalAdvantage(element, enemy.element))
+    )
+  }
+
+  /** Vale o melhor golpe com o bônus de vantagem; sem vantagem possível, não usa. */
+  function chooseElement(effectId: string) {
+    if (!ELEMENTS.some(advantageIn)) return
+    const [strike] = candidates
+      .filter(({ action }) => upgradable.has(action))
+      .sort((a, b) => (b.scores?.peak ?? 0) - (a.scores?.peak ?? 0))
+    if (!strike) return
+    candidates.push({
+      ...strike,
+      action: { type: 'activateCombatEffect', ...ids, effectId },
+      scores: {
+        ...strike.scores,
+        peak:
+          ((strike.scores?.peak ?? 0) *
+            (100 + config.elementAdvantageBonusPercent)) /
+          100,
+      },
+    })
+  }
 
   function add(
     action: Choice,

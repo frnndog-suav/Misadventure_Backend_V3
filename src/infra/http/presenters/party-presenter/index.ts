@@ -292,6 +292,7 @@ export interface TPartyHttp {
   turn: TPartyTurnHttp
   randomEventEncounter: ReturnType<Party['describeRandomEvent']>
   triggeredEffectChoice: Party['triggeredEffectChoice']
+  effectChoice: Party['effectChoice']
   pendingTrade:
     | (Omit<TPendingTrade, 'offered' | 'requested'> & {
         offered: ReturnType<typeof tradeSideToHTTP>
@@ -504,6 +505,7 @@ function playerToHTTP(
     !party.combat &&
     !player.down &&
     !party.triggeredEffectChoice &&
+    !party.effectChoice &&
     party.turn.memberId.equals(member.id) &&
     party.pendingRewards.length === 0 &&
     (!encounter ||
@@ -932,6 +934,7 @@ export class PartyPresenter {
       },
       randomEventEncounter: encounter,
       triggeredEffectChoice: party.triggeredEffectChoice,
+      effectChoice: party.effectChoice,
       pendingTrade: trade && {
         ...trade,
         offered: tradeSideToHTTP(trade.offered, cards),

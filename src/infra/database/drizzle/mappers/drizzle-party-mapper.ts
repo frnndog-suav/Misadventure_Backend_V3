@@ -880,6 +880,28 @@ const combatResult = z.strictObject({
   playerDown: z.boolean(),
   peakDelta: z.number().int(),
 })
+const effectChoice = z.strictObject({
+  choiceId: id,
+  memberId: id,
+  origin: z.strictObject({
+    type: z.literal('specialization'),
+    classId: z.enum(PLAYER_CLASSES),
+    specializationId: id,
+    effectIndex: count,
+  }),
+  text: z.string(),
+  options: z.array(
+    z.strictObject({
+      optionId: id,
+      type: z.literal('element'),
+      element: z.enum(ELEMENTS),
+    })
+  ),
+  min: count,
+  max: count,
+  ordered: z.boolean(),
+  canDecline: z.boolean(),
+})
 const triggeredEffects = z.strictObject({
   effects: z.array(
     z.strictObject({
@@ -1375,6 +1397,7 @@ const v9Fields = {
   combatOutcome: combatOutcome.nullable().optional(),
   pendingTriggeredEffects: triggeredEffects.nullable().optional(),
   triggeredEffectSequence: count.optional(),
+  effectChoice: effectChoice.optional(),
   upgradedCombatDecks: z.array(zoneType).optional(),
   defeatedEventBossIds: z.array(z.string()).optional(),
 }
@@ -1621,6 +1644,7 @@ export class DrizzlePartyMapper {
               pendingTriggeredEffects:
                 state.pendingTriggeredEffects as TPartyProps['pendingTriggeredEffects'],
               triggeredEffectSequence: state.triggeredEffectSequence,
+              effectChoice: state.effectChoice,
               upgradedCombatDecks: state.upgradedCombatDecks,
               defeatedEventBossIds: state.defeatedEventBossIds,
             }
@@ -1892,6 +1916,9 @@ export class DrizzlePartyMapper {
         }),
         ...(snapshot.triggeredEffectSequence && {
           triggeredEffectSequence: snapshot.triggeredEffectSequence,
+        }),
+        ...(snapshot.effectChoice && {
+          effectChoice: effectChoice.parse(snapshot.effectChoice),
         }),
         ...(snapshot.upgradedCombatDecks && {
           upgradedCombatDecks: [...snapshot.upgradedCombatDecks],

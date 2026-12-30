@@ -429,6 +429,8 @@ export type TActivation =
   | Readonly<{ kind: 'channelChargeModifier'; amount: number }>
   /** Nos debuffs que o dono aplica em inimigos (REQ-376). */
   | Readonly<{ kind: 'enemyDebuffBoost'; amount: number; cycles: number }>
+  /** Só ativado por uma especialização, com `limit` (REQ-378). */
+  | Readonly<{ kind: 'chooseNextAbilityElement' }>
   | Readonly<{ kind: 'defeatEnemy' }>
   | Readonly<{ kind: 'extraAttack'; count: number }>
   | Readonly<{ kind: 'skipEnemyTurn'; count: number }>

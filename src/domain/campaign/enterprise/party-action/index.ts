@@ -99,6 +99,12 @@ export type TResolveTriggeredEffectAction = {
   | { decision: 'pay'; payment?: TEventPayment }
 )
 
+/** Resposta à janela de escolha (REQ-377). */
+export type TResolveEffectChoiceAction = {
+  type: 'resolveEffectChoice'
+  choiceId: string
+} & ({ decision: 'choose'; optionIds: string[] } | { decision: 'decline' })
+
 export type TRandomEventAction =
   | { type: 'startEvent' }
   | {
@@ -203,6 +209,7 @@ export type TPartyAction =
   | TRandomEventAction
   | TQuestAction
   | TResolveTriggeredEffectAction
+  | TResolveEffectChoiceAction
   | TCombatAction
   | TCombatTechniqueAction
   | TCombatDecisionAction
@@ -291,6 +298,8 @@ export function parsePartyAction(
       return combatEnabled
         ? parseTriggeredEffectAction(body)
         : left([{ field: 'type', reason: 'unknownAction' }])
+    case 'resolveEffectChoice':
+      return parseEffectChoiceAction(body)
     case 'confirmCombatRoster':
     case 'respondCombatInvite':
     case 'confirmCombatOrder':
@@ -397,6 +406,50 @@ function parseTriggeredEffectAction(
   return decision === 'pay'
     ? right({ ...command, decision, ...(payment && { payment }) })
     : right({ ...command, decision })
+}
+
+function parseEffectChoiceAction(
+  body: Record<string, unknown>
+): Either<TActionIssue[], TResolveEffectChoiceAction> {
+  const { choiceId, decision, optionIds } = body
+  const issues: TActionIssue[] = []
+  for (const field of ['choiceId', 'decision'])
+    if (typeof body[field] !== 'string')
+      issues.push({
+        field,
+        reason: body[field] === undefined ? 'required' : 'notString',
+      })
+  const chooses = decision === 'choose'
+  if (typeof decision === 'string' && !chooses && decision !== 'decline')
+    issues.push({ field: 'decision', reason: 'unknownOperation' })
+  const ids: string[] = []
+  if (chooses) {
+    if (!Array.isArray(optionIds))
+      issues.push({
+        field: 'optionIds',
+        reason: optionIds === undefined ? 'required' : 'notArray',
+      })
+    else
+      optionIds.forEach((id: unknown, index) => {
+        if (typeof id === 'string') ids.push(id)
+        else issues.push({ field: `optionIds.${index}`, reason: 'notString' })
+      })
+  }
+  issues.push(
+    ...extraKeys(body, [
+      'type',
+      'choiceId',
+      'decision',
+      ...(chooses ? ['optionIds'] : []),
+    ])
+  )
+  if (issues.length || typeof choiceId !== 'string') return left(issues)
+  const command = { type: 'resolveEffectChoice' as const, choiceId }
+  return right(
+    chooses
+      ? { ...command, decision: 'choose' as const, optionIds: ids }
+      : { ...command, decision: 'decline' as const }
+  )
 }
 
 function parseCombatDecisionAction(

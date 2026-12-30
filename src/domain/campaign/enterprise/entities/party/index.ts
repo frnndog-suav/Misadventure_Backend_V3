@@ -36,6 +36,7 @@ import type {
   TClassDefinition,
   TPlayerClass,
   TDimensionCard,
+  TElement,
   TEquipmentCard,
   TEquipmentSlot,
   TCombatEventCard,
@@ -50,6 +51,7 @@ import type {
 } from '@/domain/catalog/enterprise/value-objects/card'
 import {
   classifyAttributeArt,
+  ELEMENTS,
   EQUIPMENT_SLOTS,
 } from '@/domain/catalog/enterprise/value-objects/card'
 import { ENEMY_INFO } from '@/domain/catalog/enterprise/value-objects/effect'
@@ -167,6 +169,11 @@ import {
   withWornState,
   wornStateOf,
 } from '../../equipment-state'
+import {
+  chosenOptions,
+  type TEffectChoice,
+  type TEffectChoiceRefusal,
+} from '../../effect-choice'
 import { helperAvatarId } from '../../helper-avatar'
 import type { TInventorySlot } from '../../inventory'
 import {
@@ -244,6 +251,7 @@ import type {
   TCombatAction,
   TCombatTechniqueAction,
   TPartyAction,
+  TResolveEffectChoiceAction,
   TResolveTriggeredEffectAction,
 } from '../../party-action'
 import {
@@ -486,6 +494,17 @@ const limitKey = ({
   effectIndex,
 }: Pick<PendingTriggeredEffect, 'sourceKey' | 'effectIndex'>) =>
   `${sourceKey}:${effectIndex}`
+
+/** A mesma chave dos gatilhos da especialização (`abilityTriggerSources`). */
+const specializationKey = ({
+  classId,
+  specializationId,
+  effectIndex,
+}: TSpecializationSource & { effectIndex: number }) =>
+  limitKey({
+    sourceKey: `specialization:${classId}:${specializationId}`,
+    effectIndex,
+  })
 
 type UsedTriggerAbility = {
   slot: TAbilitySlot
@@ -736,6 +755,8 @@ export interface TPartyProps {
   combatOutcome?: CombatOutcome | null
   pendingTriggeredEffects?: PendingTriggeredEffects | null
   triggeredEffectSequence?: number
+  /** Janela de escolha aberta (REQ-377). */
+  effectChoice?: TEffectChoice | null
   pendingReward?: TPendingReward | null
   pendingTrade?: TPendingTrade | null
   automaticTradeAttempted?: boolean
@@ -939,7 +960,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     if (this.tradeCombatInProgress()) return 'combatInProgress'
     if (
       this.pendingTrade ||
-      this.triggeredEffectChoice ||
+      this.choosing ||
       this.pendingRewards.length ||
       this.eventEncounter ||
       this.questRewardDelivery
@@ -1305,6 +1326,14 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     return this.props.pendingTriggeredEffects?.choice ?? null
   }
 
+  get effectChoice(): TEffectChoice | null {
+    return this.props.effectChoice ?? null
+  }
+
+  private get choosing(): boolean {
+    return this.triggeredEffectChoice !== null || this.effectChoice !== null
+  }
+
   get lastCombatResult() {
     const result = this.props.lastCombatResult
     return result ? { ...result, finalBoss: result.finalBoss ?? false } : null
@@ -1426,6 +1455,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       combatOutcome,
       pendingTriggeredEffects,
       triggeredEffectSequence,
+      effectChoice,
       upgradedCombatDecks,
       defeatedEventBossIds,
     } = this.props
@@ -1439,6 +1469,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       combatOutcome,
       pendingTriggeredEffects,
       triggeredEffectSequence,
+      effectChoice,
       upgradedCombatDecks,
       defeatedEventBossIds,
     }
@@ -1501,7 +1532,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       boostTargetIds: combatBoostTargets(state, player.health),
       boostableCards:
         this.props.members[index].kind === 'human' &&
-        !this.triggeredEffectChoice &&
+        !this.choosing &&
         combatAttackTargets(state, player.health).length &&
         classes.length
           ? this.boostableCards(player, cards, classes)
@@ -1610,7 +1641,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     if (
       this.status !== 'inSession' ||
       this.props.combat ||
-      this.triggeredEffectChoice ||
+      this.choosing ||
       this.pendingRewards.length ||
       this.eventEncounter?.outcome ||
       this.eventEncounter?.payments.length
@@ -1941,7 +1972,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       // A montaria em uso, sem requisito de Pico (REQ-157).
       ...(mount ? [{ card: mount, equipmentSlot: 'mount' as const }] : []),
     ]
-    return sources
+    const cardEffects = sources
       .flatMap(({ card, equipmentSlot }) =>
         card.effects.map((effect, effectIndex) => {
           if (effect.trigger !== null || !effect.cost.length) return null
@@ -2065,6 +2096,147 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         })
       )
       .flatMap((entry) => (entry ? [entry] : []))
+    return [...cardEffects, ...this.specializationEffects(state, player, cards)]
+  }
+
+  /** O que o jogador ativa pelas especializações, sem custo e com limite (D-263). */
+  private specializationEffects(
+    state: TCombatState,
+    player: TPlayerState,
+    cards: ReadonlyMap<string, TCard>
+  ) {
+    return activeSpecializations(player.specializations).flatMap(
+      ({ source, effects }) =>
+        effects
+          .map((effect, effectIndex) => {
+            const { limit, text } = effect
+            if (!limit || effect.trigger !== null || effect.cost.length)
+              return null
+            const origin = {
+              type: 'specialization' as const,
+              ...source,
+              effectIndex,
+            }
+            const ref = {
+              type: 'effect' as const,
+              effectId: JSON.stringify([
+                state.turn.id,
+                'specialization',
+                source.classId,
+                source.specializationId,
+                effectIndex,
+              ]),
+              text,
+              origin,
+            }
+            const picksEnemy = false
+            const blocked = (reasonText: string) => ({
+              ref,
+              picksEnemy,
+              reasonText,
+            })
+            if (state.turn.phase !== 'prepare')
+              return blocked(UNAVAILABLE_REASONS.preparationOver)
+            if (effectLimitReached(state, specializationKey(origin), limit))
+              return blocked(
+                limit.per === 'combat'
+                  ? UNAVAILABLE_REASONS.effectUsedInCombat
+                  : UNAVAILABLE_REASONS.effectUsedInTurn
+              )
+            const payment = describeAbilityPayment(
+              player,
+              source.specializationId,
+              [],
+              cards,
+              this.rngState
+            )!
+            const targetIds: string[] = []
+            const { effectId } = ref
+            return {
+              ref,
+              picksEnemy,
+              option: { ...payment, effect, text, targetIds, effectId, origin },
+            }
+          })
+          .flatMap((entry) => (entry ? [entry] : []))
+    )
+  }
+
+  private openEffectChoice(
+    choice: Omit<TEffectChoice, 'choiceId'>,
+    at: Date
+  ): void {
+    const sequence = (this.props.triggeredEffectSequence ?? 0) + 1
+    this.props.triggeredEffectSequence = sequence
+    this.props.effectChoice = {
+      choiceId: `${this.id.toString()}:effect-choice:${sequence}`,
+      ...choice,
+    }
+    this.props.savedAt = at
+  }
+
+  /** A resposta à janela de escolha (REQ-377). */
+  resolveEffectChoice(
+    action: TResolveEffectChoiceAction,
+    cards: ReadonlyMap<string, TCard>,
+    at: Date
+  ): Either<TEffectChoiceRefusal, void> {
+    const choice = this.effectChoice
+    if (!choice || choice.choiceId !== action.choiceId)
+      return left('staleEffectChoice')
+    const chosen = chosenOptions(choice, action)
+    if (!chosen) return left('effectChoiceInvalid')
+    this.props.effectChoice = null
+    this.props.savedAt = at
+    const [option] = chosen
+    if (option) this.chooseAbilityElement(choice, option.element, cards)
+    return right(undefined)
+  }
+
+  /** REQ-378: vira o status da próxima habilidade e gasta o uso do combate. */
+  private chooseAbilityElement(
+    { choiceId, origin }: TEffectChoice,
+    element: TElement,
+    cards: ReadonlyMap<string, TCard>
+  ): void {
+    const battle = this.props.combat
+    if (!battle) return
+    const index = this.combatActorIndex(battle)
+    const state = this.focusCombat(battle, index)
+    const { player } = this.props.members[index]
+    const { classId, specializationId, effectIndex } = origin
+    const effect = activeSpecializations(player.specializations).find(
+      ({ source }) =>
+        source.classId === classId &&
+        source.specializationId === specializationId
+    )?.effects[effectIndex]
+    if (!effect) return
+    this.recordCombatUpdates({
+      type: 'combatEffectActivated',
+      combatId: state.id,
+      actorId: state.memberId,
+      effectId: choiceId,
+      text: effect.text,
+      cardId: null,
+      targetIds: [state.memberId],
+    })
+    this.eventCatalog = cards
+    this.settleCombat(
+      index,
+      registerEffectUse(state, specializationKey(origin)),
+      applyAbilityEffect(
+        player,
+        {
+          ...effect,
+          activation: [{ kind: 'changeNextAbilityElement', element }],
+        },
+        { classId, specializationId },
+        choiceId,
+        capacitiesOf(this.config, player.expansions).purse,
+        effectIndex
+      ),
+      cards
+    )
   }
 
   eventActionBlock(
@@ -2074,6 +2246,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     if (this.props.combatRecruitment?.decision) return 'combatDecisionPending'
     if (this.props.combatRecruitment?.phase === 'confirmed')
       return 'combatInProgress'
+    if (action.type === 'resolveEffectChoice') return null
+    if (this.effectChoice) return 'choicePending'
     if (action.type === 'resolveTriggeredEffect') return null
     if ('combatId' in action) return null
     if (this.triggeredEffectChoice) return 'choicePending'
@@ -3638,7 +3812,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       return left('staleCombat' as const)
     if (battle.turn.id !== action.turnId)
       return left('staleCombatTurn' as const)
-    if (this.triggeredEffectChoice) return left('choicePending' as const)
+    if (this.choosing) return left('choicePending' as const)
     const index = this.combatActorIndex(battle)
     const state = this.focusCombat(battle, index)
     const { player, kind } = this.props.members[index]
@@ -3707,7 +3881,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     const battle = this.props.combat
     if (!battle || battle.id !== action.combatId) return left('staleCombat')
     if (battle.turn.id !== action.turnId) return left('staleCombatTurn')
-    if (this.triggeredEffectChoice) return left('choicePending')
+    if (this.choosing) return left('choicePending')
     const index = this.combatActorIndex(battle)
     const state = this.focusCombat(battle, index)
     if (battle.group && state.turn.actorId !== state.memberId)
@@ -4399,6 +4573,26 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     )
       return left('combatTargetUnavailable')
     const { origin, effect } = option
+    if (origin.type === 'specialization') {
+      this.openEffectChoice(
+        {
+          memberId: state.memberId,
+          origin,
+          text: effect.text,
+          options: ELEMENTS.map((element) => ({
+            optionId: element,
+            type: 'element',
+            element,
+          })),
+          min: 1,
+          max: 1,
+          ordered: false,
+          canDecline: true,
+        },
+        at
+      )
+      return right(undefined)
+    }
     const paid = payAbility(
       player,
       origin.cardId,
@@ -8893,7 +9087,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     if (this.status !== 'inSession') return 'A sessão está encerrada.'
     if (
       this.pendingTrade ||
-      this.triggeredEffectChoice ||
+      this.choosing ||
       this.props.combatRecruitment ||
       this.pendingRewards.length ||
       this.eventEncounter?.outcome ||
@@ -9696,11 +9890,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
   > {
     if (this.status !== 'inSession') return left('sessionNotActive')
     if (this.props.combat) return left('combatInProgress')
-    if (
-      this.triggeredEffectChoice ||
-      this.pendingRewards.length ||
-      this.eventEncounter
-    )
+    if (this.choosing || this.pendingRewards.length || this.eventEncounter)
       return left('choicePending')
     const index = this.actorIndex()
     const player = this.props.members[index].player

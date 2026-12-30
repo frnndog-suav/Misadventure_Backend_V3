@@ -15,6 +15,8 @@ export const UNAVAILABLE_REASONS = {
   nullified: 'Anulada por um efeito.',
   ownerRestricted: 'Exige uma classe ou especialização ativa.',
   alreadyUsed: 'Já usada neste turno.',
+  effectUsedInTurn: 'Já usado neste turno.',
+  effectUsedInCombat: 'Já usado neste combate.',
   alreadyActive: 'Já está ativa.',
   noKnockedOutAlly: 'Nenhum aliado nocauteado.',
   noAlly: 'Nenhum aliado para escolher.',

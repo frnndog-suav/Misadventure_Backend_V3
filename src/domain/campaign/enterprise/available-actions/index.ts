@@ -47,6 +47,10 @@ export function availableActions(
     if (id === party.pendingTrade.inviteeMemberId) return ['respondToTrade']
     return id === party.pendingTrade.initiatorMemberId ? ['cancelTrade'] : []
   }
+  if (party.effectChoice)
+    return party.effectChoice.memberId === memberId.toString()
+      ? ['resolveEffectChoice']
+      : []
   const choice = party.triggeredEffectChoice
   if (choice)
     return choice.memberId === memberId.toString()

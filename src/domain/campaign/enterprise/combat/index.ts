@@ -242,6 +242,14 @@ export function resolveCombatDamage(
     })
 }
 
+/** O elemento tem vantagem contra o do alvo (README 16.1). */
+export function hasElementalAdvantage(
+  element: TElement,
+  target: TElement | null
+): boolean {
+  return elementalRelation(element, target) === 1
+}
+
 function elementalRelation(
   element: TElement,
   target: TElement | null,

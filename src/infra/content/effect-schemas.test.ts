@@ -214,6 +214,7 @@ const ACTIVATION_CASES: Record<string, Record<string, unknown>> = {
   abilityVigorCostModifier: { percent: -15 },
   channelChargeModifier: { amount: -1 },
   enemyDebuffBoost: { amount: 2, cycles: 1 },
+  chooseNextAbilityElement: {},
   revealEnemyInfo: {
     info: ['modifiers', 'abilities', 'vigor', 'phases'],
     target: 'enemy',

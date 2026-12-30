@@ -288,6 +288,7 @@ const ACTIVATIONS: Record<TActivationKind, Rule> = {
   abilityVigorCostModifier: { ints: { percent: ANY_INT } },
   channelChargeModifier: { ints: { amount: ANY_INT } },
   enemyDebuffBoost: { ints: { amount: GE0, cycles: GE0 } },
+  chooseNextAbilityElement: NONE,
   defeatEnemy: NONE,
   extraAttack: countOf(GE1),
   skipEnemyTurn: countOf(GE1),
@@ -823,6 +824,7 @@ export function checkEffects(card: TEffectSource, report: TEffectReport): void {
       draft,
       path,
       ['specialization', 'equipment', 'mount'].includes(card.type),
+      card.type === 'specialization',
       report
     )
 
@@ -916,6 +918,7 @@ function checkSourcedEffect(
   draft: Rec,
   path: string,
   sourced: boolean,
+  specialization: boolean,
   report: TEffectReport
 ): void {
   const trigger = kindOf(draft.trigger) ?? ''
@@ -924,6 +927,12 @@ function checkSourcedEffect(
   const free = !Array.isArray(draft.cost) || draft.cost.length === 0
   const condition = PASSIVE_CONDITIONS.has(trigger)
   const moment = COMBAT_MOMENTS.has(trigger)
+  /** O jogador ativa, sem gatilho nem custo (D-263). */
+  const activated =
+    specialization &&
+    draft.trigger === null &&
+    free &&
+    duration !== 'whileSourceActive'
   const refuse = (field: string) => report(field, 'unknownEffectKind')
   const refuseOutside = (allowed: ReadonlySet<string>) =>
     activation.forEach((entry, index) => {
@@ -976,6 +985,22 @@ function checkSourcedEffect(
       )
         refuse(`${path}.activation[${index}]`)
       if (
+        kind === 'chooseNextAbilityElement' &&
+        !(
+          activated &&
+          draft.limit !== undefined &&
+          duration === 'untilNextCombatEnd'
+        )
+      )
+        refuse(`${path}.activation[${index}]`)
+      // REQ-374: como passivo, só na especialização.
+      if (
+        kind === 'gainBaseHealth' &&
+        duration === 'whileSourceActive' &&
+        !(specialization && passive)
+      )
+        refuse(`${path}.activation[${index}]`)
+      if (
         kind === 'abilityVigorCostModifier' ||
         ((kind === 'channelChargeModifier' || kind === 'enemyDebuffBoost') &&
           !passive)
@@ -998,7 +1023,8 @@ function checkSourcedEffect(
     })
   }
   if (draft.limit !== undefined) {
-    if (!sourced || !LIMITED_TRIGGERS.has(trigger)) refuse(`${path}.limit`)
+    if (!activated && !(sourced && LIMITED_TRIGGERS.has(trigger)))
+      refuse(`${path}.limit`)
     else if (!isRec(draft.limit) || !inRange(draft.limit.uses, GE1))
       report(`${path}.limit.uses`, 'outOfRange')
   }
@@ -1025,6 +1051,7 @@ export function checkAbilitySourcedEffects(
           kind === 'enemyAuraFlat' ||
           kind === 'extraEnchantment' ||
           kind === 'enemyDebuffBoost' ||
+          kind === 'chooseNextAbilityElement' ||
           ABILITY_ACTIVATIONS.has(kind)
         )
           report(`${field}.activation[${entry}]`, 'unknownEffectKind')

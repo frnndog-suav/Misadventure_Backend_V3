@@ -2,6 +2,7 @@ import { DomainError } from '@/core/error/domain-error'
 import type { TBlacksmithRefusalReason } from '../../../enterprise/blacksmith'
 import type { TMarketRefusalReason } from '../../../enterprise/market-trade'
 import type { TCombatRefusal } from '../../../enterprise/combat'
+import type { TEffectChoiceRefusal } from '../../../enterprise/effect-choice'
 import type { TTriggeredEffectRefusal } from '../../../enterprise/entities/party'
 import type {
   TEventRefusal,
@@ -23,6 +24,7 @@ export type TActionNotAllowedReason =
   | 'tradeOfferUnavailable'
   | TQuestRefusal['reason']
   | TTriggeredEffectRefusal
+  | TEffectChoiceRefusal
   | Extract<TEventRefusal, string>
   | TRewardRefusal
   | 'eventMinimumNotMet'
