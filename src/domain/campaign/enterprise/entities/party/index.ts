@@ -2151,7 +2151,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
               origin,
             }
             const picksEnemy = effect.activation.some(
-              ({ kind }) => kind === 'nullifyAbilities'
+              ({ kind }) => kind === 'silenceEnemy'
             )
             const blocked = (reasonText: string) => ({
               ref,

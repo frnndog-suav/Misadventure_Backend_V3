@@ -1112,9 +1112,7 @@
             "target": "enemy"
           },
           {
-            "kind": "nullifyAbilities",
-            "slots": [],
-            "tags": []
+            "kind": "silenceEnemy"
           }
         ],
         "duration": {

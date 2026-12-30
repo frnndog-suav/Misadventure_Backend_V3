@@ -375,6 +375,7 @@ export type TActivation =
   /** Vasculhar: cartas a mais e uso sem ponto de ação, com `limit` (REQ-393). */
   | Readonly<{ kind: 'extraScavenge'; count: number }>
   | Readonly<{ kind: 'freeScavenge' }>
+  | Readonly<{ kind: 'silenceEnemy' }>
   | Readonly<{ kind: 'poisonOnAttack' }>
   | Readonly<{ kind: 'chooseRoll' }>
   | Readonly<{ kind: 'orderDeck' }>

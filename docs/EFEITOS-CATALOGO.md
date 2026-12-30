@@ -1,6 +1,7 @@
 # Catálogo de variações de efeitos
+| 1.9 | 2026-12-30 | FEAT-60, lote 7. Seis ativações de especialização. |
 
-> **Versão:** 1.8 · **Data:** 2026-12-30 · **Situação:** **validado pelo autor de forma provisória** (todas as variações `entra`; pode ser revisto em qualquer nova validação)
+> **Versão:** 1.9 · **Data:** 2026-12-30 · **Situação:** **validado pelo autor de forma provisória** (todas as variações `entra`; pode ser revisto em qualquer nova validação)
 >
 > Uma linha por variação de **gatilho**, **custo**, **ativação** e **duração**, generalizada a partir dos exemplos de README 13.1 a 13.4 (e 13.6) em um `kind` (inglês `camelCase`) com parâmetros tipados. É o catálogo de III.3: o autor decide o que entra e o que sai. Só existe no backend; o contrato carrega os tipos que o frontend precisa (D-96).
 
@@ -210,6 +211,12 @@ Use em efeito de zona sem gatilho ou custo, com duração `whileInThisZone` ou `
 | `craftMaterialDiscount` | `amount: int ≥1`, passivo sem condição | "Criar gasta 1 a menos de cada material, com mínimo de 1." | 8.8, B.39 | FEAT-60, só especialização | entra |
 | `extraScavenge` | `count: 1`, com `limit.per: turn` | "Uma vez por vez, Vasculhar dá mais 1 carta." | 8.8, B.39 | FEAT-60, só especialização | entra |
 | `freeScavenge` | — , com `limit.per: turn` | "Uma vez por vez, use Vasculhar sem gastar ponto de ação." | 8.8, B.39 | FEAT-60, só especialização | entra |
+| `sanityWildcard` | — | Sanidade em custos | 8.8, B.39 | FEAT-60, só especialização | entra |
+| `inspectEvent` | — | Inspecionar evento | 8.8, B.39 | FEAT-60, só especialização | entra |
+| `orderDeck` | — | Reordenar três cartas | 8.8, B.39 | FEAT-60, só especialização | entra |
+| `chooseRoll` | — | Escolher D20 | 8.8, B.39 | FEAT-60, só especialização | entra |
+| `silenceEnemy` | — | Bloquear habilidades | 8.8, B.39 | FEAT-60, só especialização | entra |
+| `poisonOnAttack` | — | Envenenar ao atacar | 8.8, B.39 | FEAT-60, só especialização | entra |
 | `marketPriceModifier` | `buyPercent: int ≥-99`; `sellPercent: int ≥-99`. Passivo sem condição | "Pague 15% menos no mercado." | 8.8, B.39 | FEAT-60, só especialização | entra |
 | `rollGold` | `minimum: int 1–20`; `amount: int ≥1`. Só com `onCombatWon` | "Role um D20: com 15 ou mais, ganhe 10 de ouro." | 8.8, B.39 | FEAT-60, só especialização, equipamento e montaria | entra |
 | `modifierFlat` | `changes: { modifier: Modifier, amount: int }[] [1..7]` (negativo reduz) | "Aumente Ataque e Esquiva em 3." / "Reduza Defesa, Perfuração e Reflexão em 5." | 13.3 | FEAT-11 (só com duração, REQ-104) | entra |

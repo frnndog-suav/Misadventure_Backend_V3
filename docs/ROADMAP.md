@@ -1,6 +1,7 @@
 # Misadventures — Roadmap de desenvolvimento
+| 1.185 | 2026-12-30 | FEAT-60, lote 7 entregue (T-307 a T-313, devlog 344), sem validação do frontend. |
 
-> **Versão:** 1.184 · **Data:** 2026-12-30
+> **Versão:** 1.185 · **Data:** 2026-12-30
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 

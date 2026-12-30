@@ -1088,7 +1088,9 @@ export function combatBoostTargets(
 
 function abilitiesNullified({ statuses }: Pick<CombatEnemy, 'statuses'>) {
   return statuses.some(({ activation }) =>
-    activation.some(({ kind }) => kind === 'nullifyAbilities')
+    activation.some(
+      ({ kind }) => kind === 'silenceEnemy' || kind === 'nullifyAbilities'
+    )
   )
 }
 
@@ -1714,7 +1716,9 @@ function resolveEnemyAbilityTriggers(
       if (
         changed.health === 0 ||
         changed.statuses.some(({ activation }) =>
-          activation.some(({ kind }) => kind === 'nullifyAbilities')
+          activation.some(
+            ({ kind }) => kind === 'silenceEnemy' || kind === 'nullifyAbilities'
+          )
         ) ||
         !matches(effect.trigger)
       )

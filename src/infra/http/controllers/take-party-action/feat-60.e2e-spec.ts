@@ -3,7 +3,15 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { eq } from 'drizzle-orm'
 import request from 'supertest'
-import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
+import {
+  afterAll,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from 'vitest'
 import type { TCard } from '@/domain/catalog/enterprise/value-objects/card'
 import type { TEffect } from '@/domain/catalog/enterprise/value-objects/effect'
 import { DRIZZLE, type Database } from '@/infra/database/database.tokens'
@@ -340,7 +348,7 @@ describe('FEAT-60: efeitos das especializações, com o conteúdo de fábrica', 
       ({ label }: { label: string }) => label === 'Cavaleiro'
     )
 
-  it('REQ-346 — cenário 1: o catálogo traz efeitos e textos do Guerreiro e dos lotes 2 a 6', async () => {
+  it('REQ-346 — cenário 1: o catálogo traz efeitos e textos do Guerreiro e dos lotes 2 a 7', async () => {
     const classes = await api('/catalog/classes')
     const options = (playerClass: string) =>
       classes.find(
@@ -391,13 +399,19 @@ describe('FEAT-60: efeitos das especializações, com o conteúdo de fábrica', 
       ['artificer', 'inventor'],
       ['artificer', 'gadgeteer'],
       ['rogue', 'thief'],
+      ['rogue', 'spy'],
+      ['rogue', 'trickster'],
+      ['cleric', 'oracle'],
+      ['cleric', 'inquisitor'],
+      ['alchemist', 'toxicologist'],
+      ['warlock', 'abyssalist'],
     ]) {
       const option = options(cls).find((s: { id: string }) => s.id === id)
       expect(option.description).toEqual(expect.any(String))
       expect(option.effects.length).toBeGreaterThan(0)
     }
     expect(
-      options('cleric').find(({ id }: { id: string }) => id === 'inquisitor')
+      options('bard').find(({ id }: { id: string }) => id === 'artist')
     ).toMatchObject({ effects: [], description: null })
   })
 
@@ -1288,6 +1302,28 @@ describe('FEAT-60: efeitos das especializações, com o conteúdo de fábrica', 
         path: 'effects.0.activation.0',
         message: 'Variação de efeito desconhecida.',
       })
+    }
+  })
+  it('REQ-403 — lote 7, opções do Oráculo, Espião e Trapaceiro', async () => {
+    for (const [key, type, count] of [
+      ['oracle', 'inspectDeck', 3],
+      ['spy', 'startEvent', 1],
+      ['trickster', 'rollTwice', 2],
+    ] as const) {
+      const party = await campaign(key)
+      const opened = await act(party.id, { type })
+      expect(opened.effectChoice.options).toHaveLength(count)
+      const { choiceId, options, min } = opened.effectChoice
+      const done = await act(party.id, {
+        type: 'resolveEffectChoice',
+        choiceId,
+        decision: 'choose',
+        optionIds: options
+          .slice(0, min)
+          .map((o: { optionId: string }) => o.optionId)
+          .reverse(),
+      })
+      expect(done.effectChoice).toBeNull()
     }
   })
 })

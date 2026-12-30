@@ -79,10 +79,7 @@ it('REQ-400: Trapaceiro conserva o dado escolhido ao reabrir e não repete', asy
 it('REQ-401: Inquisidor silencia o alvo por um ciclo e gasta o uso', async () => {
   const inquisitor = spec('inquisitor', 'Inquisidor', [
     passive(
-      [
-        { kind: 'removeBuffs', target: 'enemy' },
-        { kind: 'nullifyAbilities', slots: [], tags: [] },
-      ],
+      [{ kind: 'removeBuffs', target: 'enemy' }, { kind: 'silenceEnemy' }],
       {
         mark: 'debuff',
         duration: { kind: 'forCombatCycles', cycles: 1 },
