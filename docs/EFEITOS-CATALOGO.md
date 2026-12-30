@@ -1,6 +1,6 @@
 # Catálogo de variações de efeitos
 
-> **Versão:** 1.2 · **Data:** 2026-12-29 · **Situação:** **validado pelo autor de forma provisória** (todas as variações `entra`; pode ser revisto em qualquer nova validação)
+> **Versão:** 1.3 · **Data:** 2026-12-30 · **Situação:** **validado pelo autor de forma provisória** (todas as variações `entra`; pode ser revisto em qualquer nova validação)
 >
 > Uma linha por variação de **gatilho**, **custo**, **ativação** e **duração**, generalizada a partir dos exemplos de README 13.1 a 13.4 (e 13.6) em um `kind` (inglês `camelCase`) com parâmetros tipados. É o catálogo de III.3: o autor decide o que entra e o que sai. Só existe no backend; o contrato carrega os tipos que o frontend precisa (D-96).
 
@@ -28,7 +28,7 @@ Variação marcada **nova** que muda regra do jogo vai ao Apêndice B do README 
 
 ## 2. Gatilhos (`trigger`, 13.1)
 
-Nenhum gatilho é executado na FEAT-11 (fora do escopo, D-95): todos os `entra` viram tipos do modelo, executados pela FEAT da coluna.
+A FEAT-11 não executa gatilhos (D-95). Todos os `entra` são tipos do modelo; a coluna Executa diz quais o motor já resolve, conferida no código em 2026-12-30 (T-273).
 
 ### De zona
 
@@ -42,19 +42,19 @@ Nenhum gatilho é executado na FEAT-11 (fora do escopo, D-95): todos os `entra` 
 
 | `kind` | Parâmetros | Exemplo (pt-BR) | Origem | Executa | Autor |
 |---|---|---|---|---|---|
-| `onZoneActionUsed` | `action: ZoneAction`; `times: int ≥1`; `consecutive: bool` | "Ao usar Recuperar três vezes seguidas (`times: 3, consecutive: true`)." | 13.1 | FEAT-12 (`startEvent`); demais a definir | entra |
+| `onZoneActionUsed` | `action: ZoneAction`; `times: int ≥1`; `consecutive: bool` | "Ao usar Recuperar três vezes seguidas (`times: 3, consecutive: true`)." | 13.1 | a definir (o motor ainda não executa) | entra |
 | `onZoneActionSkipped` | `action: ZoneAction`; `zones: int ≥1` (zonas seguidas percorridas sem usar a ação) | "Ao passar por mais de duas zonas diferentes sem usar Iniciar evento (`zones: 3`)." | 13.1 | a definir | entra |
 | `whileZoneActionCountBelow` | `action: ZoneAction`; `max: int ≥0` | "Enquanto não usar Recuperar mais de 1 vez (`max: 1`)." | 13.1 | a definir | entra |
-| `onQuestCompleted` | — | "Ao finalizar uma missão." | 13.1 | FEAT-15 | entra |
-| `onZoneQuestsCompleted` | — | "Ao finalizar todas as missões de uma zona." | 13.1 | FEAT-15 | entra |
-| `onQuestCountReached` | `count: int ≥1`; `perZone: bool` (na mesma zona × em zonas diferentes) | "Ao finalizar mais de três missões numa zona (`count: 4, perZone: true`)." / "Ao finalizar uma missão em três zonas diferentes (`count: 3, perZone: false`)." | 13.1 | FEAT-15 | entra |
-| `onQuestAbandoned` | — | "Ao abandonar uma missão." | 13.1 | FEAT-15 | entra |
+| `onQuestCompleted` | — | "Ao finalizar uma missão." | 13.1 | a definir (o motor ainda não executa) | entra |
+| `onZoneQuestsCompleted` | — | "Ao finalizar todas as missões de uma zona." | 13.1 | a definir (o motor ainda não executa) | entra |
+| `onQuestCountReached` | `count: int ≥1`; `perZone: bool` (na mesma zona × em zonas diferentes) | "Ao finalizar mais de três missões numa zona (`count: 4, perZone: true`)." / "Ao finalizar uma missão em três zonas diferentes (`count: 3, perZone: false`)." | 13.1 | a definir (o motor ainda não executa) | entra |
+| `onQuestAbandoned` | — | "Ao abandonar uma missão." | 13.1 | a definir (o motor ainda não executa) | entra |
 
 ### De evento aleatório
 
 | `kind` | Parâmetros | Exemplo (pt-BR) | Origem | Executa | Autor |
 |---|---|---|---|---|---|
-| `onEventPhase` | `phases: EventPhase[] [1..4]`; `exclude: bool` | "Na fase de antecipação." / "Em qualquer fase que não seja a de antecipação (`exclude: true`)." | 13.1 | FEAT-12 | entra |
+| `onEventPhase` | `phases: EventPhase[] [1..4]`; `exclude: bool` | "Na fase de antecipação." / "Em qualquer fase que não seja a de antecipação (`exclude: true`)." | 13.1 | a definir (o motor ainda não executa) | entra |
 
 ### De evento de combate
 
@@ -92,10 +92,10 @@ Nenhum gatilho é executado na FEAT-11 (fora do escopo, D-95): todos os `entra` 
 
 | `kind` | Parâmetros | Exemplo (pt-BR) | Origem | Executa | Autor |
 |---|---|---|---|---|---|
-| `whileClassIs` | `classes: PlayerClass[] [1..12]`; `mode: anyOf | allOf` | "Se for um Guerreiro." / "Se for um Ladino ou Clérigo (`mode: anyOf`)." / "Se for Feiticeiro e Druida (`mode: allOf`)." | 13.1 | FEAT-15 | entra |
-| `whileSpecializationOf` | `classes: PlayerClass[] [1..12]` | "Enquanto você for de uma especialização da classe Bruxo." | 13.1 | FEAT-15 | entra |
-| `whilePrimaryClassCount` | `min: int ≥1`; `max: int ≥1 | null` | "Enquanto tiver apenas uma classe primária (`min: 1, max: 1`)." / "Se tiver mais de três classes primárias (`min: 4`)." | 13.1 | FEAT-15 | entra |
-| `whileSpecializationCount` | `min: int ≥1`; `max: int ≥1 | null` | "Se tiver duas especializações (`min: 2, max: 2`)." | 13.1 | FEAT-15 | entra |
+| `whileClassIs` | `classes: PlayerClass[] [1..12]`; `mode: anyOf | allOf` | "Se for um Guerreiro." / "Se for um Ladino ou Clérigo (`mode: anyOf`)." / "Se for Feiticeiro e Druida (`mode: allOf`)." | 13.1 | a definir (o motor ainda não executa) | entra |
+| `whileSpecializationOf` | `classes: PlayerClass[] [1..12]` | "Enquanto você for de uma especialização da classe Bruxo." | 13.1 | a definir (o motor ainda não executa) | entra |
+| `whilePrimaryClassCount` | `min: int ≥1`; `max: int ≥1 | null` | "Enquanto tiver apenas uma classe primária (`min: 1, max: 1`)." / "Se tiver mais de três classes primárias (`min: 4`)." | 13.1 | a definir (o motor ainda não executa) | entra |
+| `whileSpecializationCount` | `min: int ≥1`; `max: int ≥1 | null` | "Se tiver duas especializações (`min: 2, max: 2`)." | 13.1 | a definir (o motor ainda não executa) | entra |
 
 ### De modificador
 
@@ -157,13 +157,13 @@ Nenhum gatilho é executado na FEAT-11 (fora do escopo, D-95): todos os `entra` 
 |---|---|---|---|---|---|
 | `consumeSelf` | — (a própria carta; 1 unidade do slot → limbo) | "Use esta carta: ela vai para o limbo." | 13 | FEAT-11 | entra |
 | `discardFromHand` | `requirements: { attribute: Attribute | any, count: int ≥1 }[] [1..9]`; `excludeAttributes: Attribute[] (opc.)`; `constraint: none | distinct | same (none)`; `random: bool (false)` | "Pague um de Força." / "Pague um de Carisma + três de Destreza + dois de Sanidade." / "Descarte 2 cartas quaisquer." / "Descarte 1 carta que não seja Força nem Sabedoria." / "Descarte 3 cartas diferentes (`constraint: distinct`)." / "Descarte 1 carta aleatória (`random: true`)." | 13.2 | FEAT-11 | entra |
-| `discardHandDownTo` | `leave: int ≥0`; `minimum: int ≥1` | "Descarte cartas até ficar com 2 na mão (mín. 1)." | 13.2 | a definir | entra |
-| `discardWholeHand` | `minimum: int ≥1` | "Descarte toda a mão (mín. 3)." | 13.2 | a definir | entra |
+| `discardHandDownTo` | `leave: int ≥0`; `minimum: int ≥1` | "Descarte cartas até ficar com 2 na mão (mín. 1)." | 13.2 | FEAT-12 (requisito de evento) e FEAT-13 (custo em combate) | entra |
+| `discardWholeHand` | `minimum: int ≥1` | "Descarte toda a mão (mín. 3)." | 13.2 | FEAT-12 (requisito de evento) e FEAT-13 (custo em combate) | entra |
 | `donateLife` | `Quantidade` | "Doe 7 de vida." / "Doe vida igual à quantidade de equipamentos em uso (mín. 2)." / "Doe metade da sua vida (arredonde para cima)." / "Doe vida igual ao seu maior modificador (mín. 200)." | 13.2 | FEAT-11 (até 0 de vida, sem nocaute nesta FEAT, D-100) | entra |
 | `payGold` | `Quantidade` | "Pague 15 moedas de ouro." / "Pague ouro igual aos recursos no inventário (mín. 4)." / "Pague metade do seu ouro (arredonde para cima)." | 13.2 | FEAT-11 | entra |
-| `abandonEquipment` | `slots: EquipmentSlot[] (opc.)`; `excludeSlots: EquipmentSlot[] (opc.)`; `count: int [1..8]`; `random: bool (false)` | "Abdique do equipamento de cabeça." / "Abdique de capa e tronco (`count: 2`)." / "Abdique de um aleatório que não seja inferior." / "Abdique de três equipamentos." | 13.2 | a definir | entra |
-| `offerResources` | `requirements: { resource: item | equipment | any | ItemCategory | tag:<texto>, count: int ≥1 }[] [1..]`; `constraint: none | distinct | same (none)`; `exclude: (item | equipment | ItemCategory | EquipmentSlot | tag:<texto>)[] (opc.)` | "Ofereça 1 equipamento e 1 relíquia." / "Ofereça 5 recursos diferentes." / "Ofereça 4 diferentes que não sejam relíquias, tesouros ou calçados." | 13.2 | a definir | entra |
-| `manipulateAttributeCards` | `mode: millTop | millBottom | reshuffleDiscard | reshuffleHand | handToTop | handToBottom`; `count: int ≥1`; `minimum: int ≥0 (opc.)` | "Envie 3 cartas do topo do deck de atributos para a pilha de descarte." / "Reembaralhe no mínimo 3 cartas da mão no deck." / "Coloque no mínimo 1 carta da mão no fundo do deck." | 13.2 | a definir | entra |
+| `abandonEquipment` | `slots: EquipmentSlot[] (opc.)`; `excludeSlots: EquipmentSlot[] (opc.)`; `count: int [1..8]`; `random: bool (false)` | "Abdique do equipamento de cabeça." / "Abdique de capa e tronco (`count: 2`)." / "Abdique de um aleatório que não seja inferior." / "Abdique de três equipamentos." | 13.2 | FEAT-12 (requisito de evento) e FEAT-13 (custo em combate) | entra |
+| `offerResources` | `requirements: { resource: item | equipment | any | ItemCategory | tag:<texto>, count: int ≥1 }[] [1..]`; `constraint: none | distinct | same (none)`; `exclude: (item | equipment | ItemCategory | EquipmentSlot | tag:<texto>)[] (opc.)` | "Ofereça 1 equipamento e 1 relíquia." / "Ofereça 5 recursos diferentes." / "Ofereça 4 diferentes que não sejam relíquias, tesouros ou calçados." | 13.2 | FEAT-12 (requisito de evento) e FEAT-13 (custo em combate) | entra |
+| `manipulateAttributeCards` | `mode: millTop | millBottom | reshuffleDiscard | reshuffleHand | handToTop | handToBottom`; `count: int ≥1`; `minimum: int ≥0 (opc.)` | "Envie 3 cartas do topo do deck de atributos para a pilha de descarte." / "Reembaralhe no mínimo 3 cartas da mão no deck." / "Coloque no mínimo 1 carta da mão no fundo do deck." | 13.2 | FEAT-12 (requisito de evento) e FEAT-13 (custo em combate) | entra |
 | `spendVigor` | `Quantidade` | "Gaste 20 de Vigor." / "Gaste Vigor igual a 10× o número de inimigos (`base: perEnemy, multiplier: 10`)." / "Gaste todo o seu Vigor (mín. 30)." | 13.2 | FEAT-11 | entra |
 | `reducePeak` | `amount: int ≥1` **ou** `percent: int [1..100]` | "Reduza seu Pico em 5." / "Reduza seu Pico em 10%." | 13.2 | FEAT-11 | entra |
 
@@ -173,6 +173,7 @@ Nenhum gatilho é executado na FEAT-11 (fora do escopo, D-95): todos os `entra` 
 
 | `kind` | Parâmetros | Exemplo (pt-BR) | Origem | Executa | Autor |
 |---|---|---|---|---|---|
+| `extraEnchantment` | `count: int ≥1`. Só no passivo de uma especialização, com `whileSourceActive` | "Pode pôr um encantamento além do limite nos próprios equipamentos." | 25.3 | FEAT-60 | entra |
 | `forbidTrade` | nenhum | "Nesta zona não é permitido negociar." | 23 | FEAT-23 | entra |
 | `restrictPayment` | `costKinds` e `attributes`, listas sem repetição, pelo menos uma preenchida | "Aqui, nenhuma carta com Sanidade pode ser usada como pagamento." | CONTRATO v1.61, Restrições de pagamento | FEAT-11 / FEAT-37 | entra |
 
@@ -191,7 +192,7 @@ Use em efeito de zona sem gatilho ou custo, com duração `whileInThisZone` ou `
 | `modifierFlat` | `changes: { modifier: Modifier, amount: int }[] [1..7]` (negativo reduz) | "Aumente Ataque e Esquiva em 3." / "Reduza Defesa, Perfuração e Reflexão em 5." | 13.3 | FEAT-11 (só com duração, REQ-104) | entra |
 | `modifierPercent` | `changes: { modifier: Modifier, percent: int }[] [1..7]` (negativo reduz; fator somado com mínimo ×0, 7.4) | "+20% de Defesa." / "−10% de Celeridade." | 13 (passivo), 7.4 | FEAT-11 (só com duração, REQ-104) | entra |
 | `zeroModifiers` | `modifiers: Modifier[] [1..7]` | "Zere Celeridade e Defesa." | 13.3 | a definir | entra |
-| `attributeValueMultiplier` | `attribute: Attribute`; `factor: int ≥2` | "Uma carta do atributo X vale 2." | 13.3 | FEAT-12 | entra |
+| `attributeValueMultiplier` | `attribute: Attribute`; `factor: int ≥2` | "Uma carta do atributo X vale 2." | 13.3 | a definir (o motor ainda não executa) | entra |
 | `effectDamage` | `amount: int ≥1` | "Cause 10 de dano no oponente (dano de efeito, 19.2)." | 13.3 | FEAT-13 | entra |
 | `enemyModifierFlat` | `changes: { modifier: Modifier, amount: int }[] [1..7]` | "Reduza o ataque do oponente em 5." | 13.3 | FEAT-13 | entra |
 | `gainBaseHealth` | `amount: int ≥1` (bônus permanente de vida base, 9.1) | "Aumente sua vida base em 2." | nova (9.1) | a definir | entra |
@@ -211,7 +212,7 @@ Use em efeito de zona sem gatilho ou custo, com duração `whileInThisZone` ou `
 
 | `kind` | Parâmetros | Exemplo (pt-BR) | Origem | Executa | Autor |
 |---|---|---|---|---|---|
-| `nullifyEffects` | `target: equipment | item | attributeCard`; `slots: EquipmentSlot[] (opc.)`; `itemCategories: ItemCategory[] (opc.)` | "Anule todos os efeitos de um equipamento." / "…dos itens da categoria X." / "…de atributos aprimorados." | 13.3 | a definir | entra |
+| `nullifyEffects` | `target: equipment | item | attributeCard`; `slots: EquipmentSlot[] (opc.)`; `itemCategories: ItemCategory[] (opc.)` | "Anule todos os efeitos de um equipamento." / "…dos itens da categoria X." / "…de atributos aprimorados." | 13.3 | FEAT-13, só efeitos ativáveis em combate | entra |
 
 ### Interação de habilidade
 
@@ -228,7 +229,7 @@ Use em efeito de zona sem gatilho ou custo, com duração `whileInThisZone` ou `
 | `actionPointsBonus` | `amount: int ≥1` | "Ganhe 1 ponto de ação extra por vez." | 13.3 | a definir | entra |
 | `moveDistanceBonus` | `zones: int ≥2` | "Ande até 2 zonas de distância com um único Movimentar." | 13.3 | a definir | entra |
 | `recoverHealPercentOverride` | `percent: int [1..100]` | "Recuperar cura 25% da vida máxima em vez de 15%." | 13.3 | a definir | entra |
-| `skipEventBackfire` | — | "Não ative a coisa ruim de um evento no revés." | 13.3 | FEAT-12 | entra |
+| `skipEventBackfire` | — | "Não ative a coisa ruim de um evento no revés." | 13.3 | a definir (o motor ainda não executa) | entra |
 | `handLimit` | `max: int ≥0` | "Tenha no máximo 5 cartas na mão." | 13.3 | a definir | entra |
 | `fleeTargetOverride` | `value: int ≥1` | "O valor de sucesso de fuga passa a ser 5." | 13.3 | FEAT-12 | entra |
 | `fleeTargetModifier` | `amount: int` **ou** `formula: minusHandCount` | "Aumente o valor de fuga em 4." / "Diminua o valor de fuga em quantidade igual às cartas na mão." | 13.3 | FEAT-12 | entra |
@@ -238,7 +239,7 @@ Use em efeito de zona sem gatilho ou custo, com duração `whileInThisZone` ou `
 
 | `kind` | Parâmetros | Exemplo (pt-BR) | Origem | Executa | Autor |
 |---|---|---|---|---|---|
-| `diceChooseResult` | — | "Ao rolar um dado, escolha o resultado." | 13.3 | FEAT-12 | entra |
+| `diceChooseResult` | — | "Ao rolar um dado, escolha o resultado." | 13.3 | a definir (o motor ainda não executa) | entra |
 | `diceResultModifier` | `amount: int` **ou** `formula: minusHandCount` | "Some 3 ao resultado." / "Diminua do resultado uma quantidade igual às cartas na sua mão." | 13.3 | FEAT-12 | entra |
 
 ### Interação de recursos
@@ -282,7 +283,7 @@ Use em efeito de zona sem gatilho ou custo, com duração `whileInThisZone` ou `
 
 | `kind` | Parâmetros | Exemplo (pt-BR) | Origem | Executa | Autor |
 |---|---|---|---|---|---|
-| `teleportToRespawn` | — | "Teleporte para seu ponto de respawn." | 13.3 | FEAT-14 | entra |
+| `teleportToRespawn` | — | "Teleporte para seu ponto de respawn." | 13.3 | a definir (o motor ainda não executa) | entra |
 | `moveToZoneOfType` | `zoneType: ZoneType | sameAsCurrent` | "Mova-se para qualquer zona do mesmo tipo." | 13.3 | a definir | entra |
 
 ### Remover status (13.6)
@@ -306,7 +307,7 @@ Use em efeito de zona sem gatilho ou custo, com duração `whileInThisZone` ou `
 | `untilEndOfTurn` | — | "Até o fim da sua vez." | 13.4 | FEAT-11 | entra |
 | `untilStartOfNextTurn` | — | "Até o início da sua próxima vez." | 13.4 | FEAT-11 | entra |
 | `forOwnTurns` | `turns: int ≥1` | "Durante as próximas 2 vezes suas." | 13.4 | FEAT-11 | entra |
-| `untilEndOfNextPlayerTurn` | — | "Até o fim da vez do próximo jogador." | 13.4 | FEAT-20 | entra |
+| `untilEndOfNextPlayerTurn` | — | "Até o fim da vez do próximo jogador." | 13.4 | a definir (o motor ainda não executa) | entra |
 | `untilEndOfRound` | — | "Até o fim desta rodada." | 13.4 | FEAT-11 | entra |
 | `forRounds` | `rounds: int ≥1` | "Durante 2 rodadas." | 13.4 | FEAT-11 | entra |
 | `untilStartOfNextRound` | — | "Até o início da próxima rodada." | 13.4 | a definir | entra |
@@ -315,14 +316,14 @@ Use em efeito de zona sem gatilho ou custo, com duração `whileInThisZone` ou `
 | `untilEnterZoneType` | `zoneTypes: ZoneType[] [1..16]` | "Até entrar numa zona do tipo X." | 13.4 | a definir | entra |
 | `forZonesPassed` | `count: int ≥1` | "Até passar por 3 zonas." | 13.4 | a definir | entra |
 | `untilEventEnd` | — | "Até o fim deste evento." | 13.4 | FEAT-12 | entra |
-| `forEvents` | `count: int ≥1` | "Durante os próximos 2 eventos aleatórios." | 13.4 | FEAT-12 | entra |
-| `untilEventSuccess` | — | "Até resolver um evento com sucesso." | 13.4 | FEAT-12 | entra |
-| `untilEventFailure` | — | "Até falhar num evento." | 13.4 | FEAT-12 | entra |
+| `forEvents` | `count: int ≥1` | "Durante os próximos 2 eventos aleatórios." | 13.4 | a definir (o motor ainda não executa) | entra |
+| `untilEventSuccess` | — | "Até resolver um evento com sucesso." | 13.4 | a definir (o motor ainda não executa) | entra |
+| `untilEventFailure` | — | "Até falhar num evento." | 13.4 | a definir (o motor ainda não executa) | entra |
 | `untilNextCombatEnd` | — | "Até o fim do próximo combate." | 13.4 | FEAT-13 | entra |
 | `forCombats` | `count: int ≥1` | "Durante os próximos 2 combates." | 13.4 | FEAT-13 | entra |
 | `untilCombatWon` | — | "Até vencer um combate." | 13.4 | FEAT-13 | entra |
 | `untilEventPhaseEnd` | `phase: EventPhase` | "Até o fim da fase de encontro." | 13.4 | FEAT-12 | entra |
-| `duringEventPhases` | `phases: EventPhase[] [1..4]` | "Só durante a fase de êxito." / "Da antecipação até o revés." | 13.4 | FEAT-12 | entra |
+| `duringEventPhases` | `phases: EventPhase[] [1..4]` | "Só durante a fase de êxito." / "Da antecipação até o revés." | 13.4 | a definir (o motor ainda não executa) | entra |
 | `untilZoneActionUsed` | `action: ZoneAction`; `count: int ≥1` | "Até usar Recuperar." / "Até usar Movimentar duas vezes (`count: 2`)." | 13.4 | a definir | entra |
 | `forZoneActions` | `count: int ≥1` | "Durante as próximas 3 ações." | 13.4 | a definir | entra |
 | `untilOwnCombatTurnEnd` | — | "Até o fim do seu próximo turno de combate." | 13.4 | FEAT-13 | entra |
@@ -337,7 +338,7 @@ Use em efeito de zona sem gatilho ou custo, com duração `whileInThisZone` ou `
 | `untilOtherResourceEffectActivated` | — | "Até ativar outro efeito de recurso." | 13.4 | a definir | entra |
 | `untilAnyEffectNullified` | — | "Até que um efeito seja anulado." | 13.4 | a definir | entra |
 | `whileEffectActive` | `cardId: texto`; `effectIndex: int ≥0` | "Enquanto o efeito X estiver ativo." | 13.4 | a definir | entra |
-| `whileAttributeInHand` | `attribute: Attribute`; `count: int ≥1` | "Enquanto tiver uma carta de X na mão." | 13.4 | a definir | entra |
+| `whileAttributeInHand` | `attribute: Attribute`; `count: int ≥1` | "Enquanto tiver uma carta de X na mão." | 13.4 | FEAT-42, só no passivo de modificador de um equipamento | entra |
 | `untilAttributeDiscarded` | `attribute: Attribute` | "Até descartar uma carta de X." | 13.4 | a definir | entra |
 | `untilAttributeInDiscard` | `attribute: Attribute`; `count: int ≥1` | "Até ter 3 cartas de X na pilha de descarte." | 13.4 | a definir | entra |
 | `untilKnockout` | — | "Até ser nocauteado." | 13.4 | FEAT-14 | entra |
@@ -350,11 +351,11 @@ Use em efeito de zona sem gatilho ou custo, com duração `whileInThisZone` ou `
 | `whileHighestModifierIs` | `modifiers: Modifier[] [1..7]` | "Enquanto seu maior modificador for X." | 13.4 | a definir | entra |
 | `untilVigorBelow` | `value: int ≥0` | "Até seu Vigor cair abaixo de 20." | 13.4 | a definir | entra |
 | `whileModifierComparison` | mesma forma do gatilho `whileModifierComparison` | "Enquanto sua Defesa for maior que seu Ataque." | 13.4 | a definir | entra |
-| `whileHasClass` | `classes: PlayerClass[] [1..12]` | "Enquanto tiver a classe X." | 13.4 | FEAT-15 | entra |
-| `untilSpecializationGained` | — | "Até ganhar uma especialização." | 13.4 | FEAT-15 | entra |
-| `whileSinglePrimaryClass` | — | "Enquanto tiver apenas uma classe primária." | 13.4 | FEAT-15 | entra |
+| `whileHasClass` | `classes: PlayerClass[] [1..12]` | "Enquanto tiver a classe X." | 13.4 | a definir (o motor ainda não executa) | entra |
+| `untilSpecializationGained` | — | "Até ganhar uma especialização." | 13.4 | a definir (o motor ainda não executa) | entra |
+| `whileSinglePrimaryClass` | — | "Enquanto tiver apenas uma classe primária." | 13.4 | a definir (o motor ainda não executa) | entra |
 | `untilPartyEnd` | — | "Até o fim da partida." | 13.4 | FEAT-11 | entra |
-| `untilLeaveDimension` | — | "Até sair desta dimensão." | 13.4 | FEAT-19 | entra |
+| `untilLeaveDimension` | — | "Até sair desta dimensão." | 13.4 | a definir (o motor ainda não executa) | entra |
 
 ## 6. Histórico
 
@@ -364,3 +365,4 @@ Use em efeito de zona sem gatilho ou custo, com duração `whileInThisZone` ou `
 | 1.0 | 2026-11-18 | **Validação provisória do autor** (registrada pelo agente, a pedido dele): as 172 variações marcadas `entra`, sem cortes. As linhas com Executa "a definir" entram no modelo sem FEAT de execução atribuída — a atribuição fica para a primeira FEAT que mexer no momento. Provisória: o autor pode revisar qualquer linha (`sai`/`depois`) numa nova versão. |
 | 1.1 | 2026-12-04 | `restrictPayment` e execução de `whileInThisZone` no aditivo FEAT-11 / FEAT-37 do CONTRATO v1.61. |
 | 1.2 | 2026-12-29 | `forbidAttackBoost` (FEAT-59, CONTRATO v1.185). |
+| 1.3 | 2026-12-30 | Coluna Executa conferida no código (T-273): as variações sem execução voltam a `a definir`, e os custos já executados ganham a FEAT. Nova: `extraEnchantment` (FEAT-60). |
