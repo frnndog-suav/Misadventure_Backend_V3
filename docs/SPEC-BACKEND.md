@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.170 · **Data:** 2026-12-30
+> **Versão da spec:** 1.171 · **Data:** 2026-12-30
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -1718,12 +1718,12 @@ Acordo confirmado na v1.201. O frontend aceitou os dois gatilhos na T-437 antes 
 
 Acordo na v1.205, sem mudanças. A gravação do conteúdo (T-288) fica para o fim dos lotes (D-259). Sem validação do frontend até agora: lotes 3 a 9.
 
-- [ ] **T-284 — Mão, inventário e aura do Menestrel (REQ-362, REQ-365, D-256).** TDD: limites 0, 1, 2 e 3, cópias empilhadas, montaria, solo, grupo, dois Menestréis e ordem do primeiro ciclo.
-- [ ] **T-285 — Vida do alvo e primeiro ataque (REQ-363, REQ-364, D-256, D-257).** TDD: metade exata, Área, duas condições, erro, habilidade com e sem Poder, alvo que agiu, turno perdido, ataque livre, reabertura, save antigo, prévia do Reforço e simulação da IA.
-- [ ] **T-286 — Ataque a mais e custo pago com vida (REQ-366, REQ-367, D-258).** TDD: primeiro turno, arma quebrada, Reforço nos dois ataques, encerrar antes do segundo, fuga que falha, Amplificar, limite, queda pelo custo, fora de combate e ajudante de IA.
-- [ ] **T-287 — Redução nos inimigos (REQ-368).** TDD: mínimo 0, dois Ilusionistas, outro debuff, fases do inimigo, nocaute, fuga, evento e simulação da IA.
-- [ ] **T-288 — Editor, conteúdo e textos (REQ-346, REQ-369, REQ-370).** Regras por fonte, importação, `content/base/class.json`, EFEITOS-CATALOGO e PROMPT-GERACAO-DE-CARTAS.
-- [ ] **T-289 — Entrega do lote 3.** Testes do lote uma vez, campanhas de teste, `client.http`, `contract-version.ts` e situação `implementado (BE)`.
+- [x] **T-284 — Mão, inventário e aura do Menestrel (REQ-362, REQ-365, D-256).** TDD: limites 0, 1, 2 e 3, cópias empilhadas, montaria, solo, grupo, dois Menestréis e ordem do primeiro ciclo.
+- [x] **T-285 — Vida do alvo e primeiro ataque (REQ-363, REQ-364, D-256, D-257).** TDD: metade exata, Área, duas condições, erro, habilidade com e sem Poder, alvo que agiu, turno perdido, ataque livre, reabertura, save antigo, prévia do Reforço e simulação da IA.
+- [x] **T-286 — Ataque a mais e custo pago com vida (REQ-366, REQ-367, D-258).** TDD: primeiro turno, arma quebrada, Reforço nos dois ataques, encerrar antes do segundo, fuga que falha, Amplificar, limite, queda pelo custo, fora de combate e ajudante de IA.
+- [x] **T-287 — Redução nos inimigos (REQ-368).** TDD: mínimo 0, dois Ilusionistas, outro debuff, fases do inimigo, nocaute, fuga, evento e simulação da IA.
+- [x] **T-288 — Editor, conteúdo e textos (REQ-346, REQ-369, REQ-370).** Regras por fonte, importação, `content/base/class.json`, EFEITOS-CATALOGO e PROMPT-GERACAO-DE-CARTAS.
+- [x] **T-289 — Entrega do lote 3.** Testes do lote uma vez, campanhas de teste, `client.http`, `contract-version.ts` e situação `implementado (BE)`.
 
 ## 8. Histórico
 
@@ -2003,3 +2003,4 @@ Acordo na v1.205, sem mudanças. A gravação do conteúdo (T-288) fica para o f
 | 1.168 | 2026-12-30 | FEAT-60, lote 3 planejado: REQ-362 a REQ-370, D-256 a D-258, T-284 a T-289 (README B.39, CONTRATO v1.204, devlog 338). Sem código. |
 | 1.169 | 2026-12-30 | D-259: lotes 3 a 9 da FEAT-60 em sequência, com validação única do frontend no fim. Sem código. |
 | 1.170 | 2026-12-30 | FEAT-60, lote 3 `acordado` pelo frontend (CONTRATO v1.205), sem mudanças. |
+| 1.171 | 2026-12-30 | FEAT-60, lote 3 entregue (T-284 a T-289, CONTRATO v1.206, devlog 339), sem validação do frontend. A gravação em `content/base/class.json` segue pendente (D-259): os efeitos esperam em `test/fixtures/feat-60-pending.json`. |

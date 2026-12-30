@@ -816,3 +816,14 @@ Content-Type: application/json
 Idempotency-Key: {{$guid}}
 
 {"type":"combatAttack","combatId":"{{lot2Party.response.body.$.combat.id}}","turnId":"{{lot2Party.response.body.$.combat.turn.id}}","targetId":"{{lot2Party.response.body.$.combat.enemies[0].id}}"}
+
+### FEAT-60, lote 3 - campanha do lote (node test/prepare-feat-60.cjs lote-3; preencher party60)
+# @name lot3Party
+GET {{baseUrl}}/parties/{{party60}}
+
+### FEAT-60, lote 3 - ataque básico (assassin: 16 de dano; martial-master: sobra 1 ataque no turno)
+POST {{baseUrl}}/parties/{{party60}}/actions
+Content-Type: application/json
+Idempotency-Key: {{$guid}}
+
+{"type":"combatAttack","combatId":"{{lot3Party.response.body.$.combat.id}}","turnId":"{{lot3Party.response.body.$.combat.turn.id}}","targetId":"{{lot3Party.response.body.$.combat.enemies[0].id}}"}

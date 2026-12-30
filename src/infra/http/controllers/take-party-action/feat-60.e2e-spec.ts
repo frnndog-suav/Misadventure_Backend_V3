@@ -26,6 +26,7 @@ const IDS = {
   event: 'fixture.wounded-traveler',
   dagger: 'fixture.adaga-serrilhada-de-latao',
   lute: 'fixture.alaude-de-cordas-prateadas',
+  needle: 'fixture.agulha-da-arvore-mae',
   sword: 'fixture.short-sword',
   potion: 'fixture.healing-potion',
   enchantmentMaterial: 'fixture.ember-shard',
@@ -61,10 +62,27 @@ describe('FEAT-60: efeitos das especializações, com o conteúdo de fábrica', 
           attributes.push({ ...card, id })
       }
       await writeFile(attributesPath, JSON.stringify(attributes))
-      const classes = await readFile('content/base/class.json', 'utf8')
+      const classes: { specializations: { id: string }[] }[] = JSON.parse(
+        (await readFile('content/base/class.json', 'utf8')).replaceAll(
+          '"base.',
+          '"fixture.'
+        )
+      )
+      // Efeitos prontos que ainda não foram para o conteúdo (D-259).
+      const pending = JSON.parse(
+        await readFile('test/fixtures/feat-60-pending.json', 'utf8')
+      )
       await writeFile(
         join(root, 'fixture', 'class.json'),
-        classes.replaceAll('"base.', '"fixture.')
+        JSON.stringify(
+          classes.map((entry) => ({
+            ...entry,
+            specializations: entry.specializations.map((option) => ({
+              ...option,
+              ...pending[option.id],
+            })),
+          }))
+        )
       )
       // Combate sem desfecho e espada sem slot de elemento, para o extra.
       const edit = async (name: string, id: string, change: object) => {
@@ -88,7 +106,7 @@ describe('FEAT-60: efeitos das especializações, com o conteúdo de fábrica', 
         await readFile('content/123-123-123/equipment.json', 'utf8')
       ) as { id: string; abilityIds: string[] }[]
       const added = weapons.filter((w) =>
-        [IDS.dagger, IDS.lute].includes(
+        [IDS.dagger, IDS.lute, IDS.needle].includes(
           w.id.replace('123-123-123.', 'fixture.')
         )
       )
@@ -175,7 +193,7 @@ describe('FEAT-60: efeitos das especializações, com o conteúdo de fábrica', 
       ({ label }: { label: string }) => label === 'Cavaleiro'
     )
 
-  it('REQ-346 — cenário 1: o catálogo traz efeitos e textos do Guerreiro e do lote 2', async () => {
+  it('REQ-346 — cenário 1: o catálogo traz efeitos e textos do Guerreiro e dos lotes 2 e 3', async () => {
     const classes = await api('/catalog/classes')
     const options = (playerClass: string) =>
       classes.find(
@@ -198,13 +216,20 @@ describe('FEAT-60: efeitos das especializações, com o conteúdo de fábrica', 
       ['monk', 'shadow-master'],
       ['cleric', 'exorcist'],
       ['sorcerer', 'celestial'],
+      ['bard', 'minstrel'],
+      ['ranger', 'hunter'],
+      ['rogue', 'assassin'],
+      ['monk', 'ascetic'],
+      ['monk', 'martial-master'],
+      ['warlock', 'demonologist'],
+      ['mage', 'illusionist'],
     ]) {
       const option = options(cls).find((s: { id: string }) => s.id === id)
       expect(option.description).toEqual(expect.any(String))
       expect(option.effects.length).toBeGreaterThan(0)
     }
     expect(
-      options('mage').find(({ id }: { id: string }) => id === 'illusionist')
+      options('mage').find(({ id }: { id: string }) => id === 'summoner')
     ).toMatchObject({ effects: [], description: null })
   })
 
@@ -414,6 +439,181 @@ describe('FEAT-60: efeitos das especializações, com o conteúdo de fábrica', 
       (await campaign('locked-shadow-master')).combat.escape.threshold
     ).toBe(10)
     expect(player(await cast('locked-celestial', false)).health).toBe(20)
+  })
+
+  it('REQ-362 — lote 3, cenário 2: Menestrel sozinho, em grupo e em dupla', async () => {
+    const parcels = (party: TView, index: number) =>
+      ['attack', 'celerity'].map((modifier) =>
+        player(party, index)
+          .modifierBreakdown[modifier].filter(
+            ({ label }: { label: string }) => label === 'Menestrel'
+          )
+          .map(({ amount }: { amount: number }) => amount)
+      )
+    expect(parcels(await campaign('minstrel'), 0)).toEqual([[], []])
+    expect(parcels(await campaign('minstrel-combat'), 0)).toEqual([[1], [3]])
+    for (const key of ['minstrel-group', 'two-minstrels']) {
+      const group = await campaign(key)
+      expect(parcels(group, 0)).toEqual([[1], [3]])
+      expect(parcels(group, 1)).toEqual([[1], [3]])
+    }
+  })
+  it('REQ-363 e REQ-364 — lote 3, cenários 3 e 4: Caçador e Assassino', async () => {
+    expect((await hit('hunter', [0, 1, 2, 3])).damage).toEqual([10, 9, 13, 6])
+    expect((await hit('assassin', [0, 0])).damage).toEqual([16, 6])
+    expect((await hit('assassin-late', [0])).damage).toEqual([6])
+  })
+  it('REQ-365 — lote 3, cenário 5: Asceta pela mão e pelo inventário', async () => {
+    const label = (party: TView, modifier: string) =>
+      player(party).modifierBreakdown[modifier].filter(
+        ({ label }: { label: string }) => label === 'Asceta'
+      )
+    const free = await campaign('ascetic')
+    expect(label(free, 'defense')).toHaveLength(1)
+    expect(label(free, 'evasion')).toHaveLength(1)
+    const loaded = await campaign('ascetic-loaded')
+    expect(label(loaded, 'defense')).toEqual([])
+    expect(label(loaded, 'evasion')).toEqual([])
+  })
+  it('REQ-366 — lote 3, cenário 6: Mestre Marcial ataca duas vezes', async () => {
+    const { id, combat } = await campaign('martial-master')
+    expect(combat.turn.attacksRemaining).toBe(2)
+    const first = await inTurn(id, 'combatAttack')
+    expect(first.combat.turn).toMatchObject({
+      id: combat.turn.id,
+      attacksRemaining: 1,
+    })
+    expect(first.combat.boostableCards.length).toBeGreaterThan(0)
+    const ended = await inTurn(id, 'endCombatTurn')
+    expect(ended.combat.turn.attacksRemaining).toBe(2)
+    expect(ended.combat.turn.id).not.toBe(combat.turn.id)
+
+    const armed = await campaign('martial-master-armed')
+    expect(armed.combat.turn.attacksRemaining).toBe(1)
+  })
+  const graft = async (key: string) => {
+    const party = await campaign(key)
+    const { combat, id } = party
+    const used = await api('/parties/' + id + '/actions', {
+      type: 'useAbility',
+      combatId: combat.id,
+      turnId: combat.turn.id,
+      equipmentSlot: 'weapon',
+      abilityId: 'enxerto-vital',
+      targetId: combat.abilities[0].targetIds[0],
+    })
+    return {
+      attacks: [party, used].map(
+        (view) => player(view).effectiveModifiers.attack
+      ),
+      statuses: player(used).statuses.filter(
+        ({ sourceSpecialization }: { sourceSpecialization?: object }) =>
+          sourceSpecialization
+      ).length,
+      notices: used.combatUpdates.filter(
+        ({ type, cardId }: { type: string; cardId: string | null }) =>
+          type === 'combatEffectActivated' && cardId === null
+      ).length,
+    }
+  }
+  it('REQ-367 — lote 3, cenário 7: Demonologista cresce três vezes', async () => {
+    expect(await graft('demonologist')).toEqual({
+      attacks: [36, 39],
+      statuses: 1,
+      notices: 1,
+    })
+    expect(await graft('demonologist-twice')).toEqual({
+      attacks: [42, 44],
+      statuses: 1,
+      notices: 1,
+    })
+    expect(await graft('demonologist-full')).toEqual({
+      attacks: [44, 44],
+      statuses: 1,
+      notices: 0,
+    })
+  })
+  it('REQ-368 — lote 3, cenário 8: Ilusionista em combate, em dupla e em evento', async () => {
+    const accuracies = ({ combat }: TView) =>
+      combat.enemies.map(
+        ({
+          effectiveModifiers,
+        }: {
+          effectiveModifiers: { accuracy: number } | null
+        }) => effectiveModifiers?.accuracy
+      )
+    const states = async (key: string) => {
+      const party = await campaign(key)
+      const [row] = await db()
+        .select()
+        .from(parties)
+        .where(eq(parties.id, party.id))
+      return accuracies(row.state as unknown as TView)
+    }
+    expect(await states('illusionist')).toEqual([8, 0])
+    expect(await states('two-illusionists')).toEqual([8, 0])
+    expect(await states('locked-illusionist')).toEqual([12, 3])
+    expect(
+      (await campaign('illusionist-event')).randomEventEncounter.escape
+        .threshold
+    ).toBe(7)
+  })
+  it('REQ-362 a REQ-368 — lote 3, cenário 9: sem trava', async () => {
+    await campaign('locked-minstrel')
+    await campaign('locked-ascetic')
+    expect((await hit('locked-hunter', [0, 2])).damage).toEqual([6, 6])
+    expect((await hit('locked-assassin', [0])).damage).toEqual([6])
+    expect(
+      (await campaign('locked-martial-master')).combat.turn.attacksRemaining
+    ).toBe(1)
+    expect(await graft('locked-demonologist')).toEqual({
+      attacks: [36, 36],
+      statuses: 0,
+      notices: 0,
+    })
+  })
+  it('REQ-369 — lote 3, cenário 10: o Editor recusa os cinco formatos em item', async () => {
+    const passive = {
+      cost: [],
+      duration: { kind: 'whileSourceActive' },
+      mark: 'buff',
+    } as const
+    const accuracy: TEffect['activation'][number] = {
+      kind: 'enemyAuraFlat',
+      changes: [{ modifier: 'accuracy', amount: -4 }],
+    }
+    for (const [effect, path] of [
+      [
+        {
+          trigger: { kind: 'whileTargetHealthPercent', percent: 50, op: 'lte' },
+        },
+        'effects.0.trigger',
+      ],
+      [{ trigger: { kind: 'whileFirstStrike' } }, 'effects.0.trigger'],
+      [
+        { trigger: { kind: 'whileSlotEmpty', slots: ['weapon'] } },
+        'effects.0.trigger',
+      ],
+      [{ trigger: { kind: 'onLifeCostPaid' } }, 'effects.0.trigger'],
+      [{ ...passive, activation: [accuracy] }, 'effects.0.activation.0'],
+    ] as [Partial<TEffect>, string][]) {
+      const response = await request(server())
+        .post('/lab/content/collections/fixture/cards')
+        .send(
+          toCardInput(
+            makeItemCard({
+              id: 'fixture.invalid-lot-3',
+              effects: [makeEffect(effect)],
+            })
+          )
+        )
+        .expect(400)
+      expect(response.body.error.code).toBe('CONTENT_INVALID')
+      expect(response.body.error.details.fields).toContainEqual({
+        path,
+        message: 'Variação de efeito desconhecida.',
+      })
+    }
   })
 
   it('REQ-360 — lote 2, cenário 9: o Editor recusa os gatilhos em item', async () => {

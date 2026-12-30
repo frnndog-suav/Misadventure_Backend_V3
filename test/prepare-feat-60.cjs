@@ -1,7 +1,7 @@
-// T-278 e T-283. Campanhas da FEAT-60 (lotes 0 a 2): usadas no E2E e, pela linha de
+// T-278, T-283 e T-289. Campanhas da FEAT-60 (lotes 0 a 3): usadas no E2E e, pela linha de
 // comando, para criar os grupos de validação na API que o autor já subiu.
 // Uso: node test/prepare-feat-60.cjs [chaves]   (FEAT60_API_URL muda a API)
-// Para criar só o lote 2, use: node test/prepare-feat-60.cjs lote-2
+// Para criar só um lote, use: node test/prepare-feat-60.cjs lote-2 (ou lote-3)
 /* global require, module, process, console, fetch, structuredClone, AbortSignal, URL */
 /* eslint-disable @typescript-eslint/no-require-imports */
 const assert = require('node:assert/strict')
@@ -11,6 +11,7 @@ const BASE = {
   event: 'base.abandoned-cart',
   dagger: '123-123-123.adaga-serrilhada-de-latao',
   lute: '123-123-123.alaude-de-cordas-prateadas',
+  needle: '123-123-123.agulha-da-arvore-mae',
   sword: 'base.squire-longsword',
   potion: 'base.red-potion',
   enchantmentMaterial: '123-123-123.lingote-de-ferro',
@@ -88,11 +89,100 @@ const LOT_TWO = [
   { key: 'locked-celestial', ...celestial, locked: true },
 ].map((s) => ({ expected: {}, combat: !s.event, ...s }))
 
+// Lote 3.
+const minstrel = { spec: 'minstrel', playerClass: 'bard' }
+const plain = { attack: 5, celerity: 14 }
+const sung = { attack: 6, celerity: 18 }
+const hunter = {
+  spec: 'hunter',
+  playerClass: 'ranger',
+  types: ['beast', 'humanoid', 'beast', 'humanoid'],
+  healths: [500, 250, 250, 500],
+  expected: { attack: 6 },
+}
+const assassin = {
+  spec: 'assassin',
+  playerClass: 'rogue',
+  expected: { attack: 6 },
+}
+const ascetic = { spec: 'ascetic', playerClass: 'monk', combat: false }
+const light = { ...ascetic, hand: 0, potions: 2 }
+const martial = {
+  spec: 'martial-master',
+  playerClass: 'monk',
+  expected: { attack: 5 },
+}
+// A única habilidade de fábrica paga com vida em combate pede Pico 45 e um aliado,
+// e tem recarga: cada save já vem com os usos feitos e pronto para o próximo.
+// Ataque 5 + 20 da arma: (25, 27, 29 e 31) × 1,45 = 36, 39, 42 e 44.
+const demonologist = {
+  spec: 'demonologist',
+  playerClass: 'warlock',
+  weapon: 'needle',
+  peak: 45,
+  helper: {},
+  expected: { attack: 36 },
+}
+const illusionist = {
+  spec: 'illusionist',
+  playerClass: 'mage',
+  types: ['beast', 'beast'],
+  accuracies: [12, 3],
+  settle: true,
+}
+const LOT_THREE = [
+  { key: 'minstrel', ...minstrel, combat: false, expected: plain },
+  { key: 'minstrel-combat', ...minstrel, expected: sung },
+  { key: 'minstrel-group', ...minstrel, helper: {}, expected: sung },
+  { key: 'two-minstrels', ...minstrel, helper: minstrel, expected: sung },
+  { key: 'hunter', ...hunter },
+  { key: 'assassin', ...assassin },
+  { key: 'assassin-late', ...assassin, settle: true },
+  { key: 'ascetic', ...light, expected: { defense: 6, evasion: 41 } },
+  {
+    key: 'ascetic-loaded',
+    ...ascetic,
+    hand: 1,
+    potions: 3,
+    expected: { defense: 2, evasion: 33 },
+  },
+  { key: 'martial-master', ...martial },
+  { key: 'martial-master-armed', ...martial, sword: true, expected: {} },
+  { key: 'demonologist', ...demonologist },
+  {
+    key: 'demonologist-twice',
+    ...demonologist,
+    uses: 2,
+    expected: { attack: 42 },
+  },
+  {
+    key: 'demonologist-full',
+    ...demonologist,
+    uses: 3,
+    expected: { attack: 44 },
+  },
+  { key: 'illusionist', ...illusionist },
+  { key: 'two-illusionists', ...illusionist, helper: illusionist },
+  { key: 'illusionist-event', ...illusionist, event: true },
+  { key: 'locked-minstrel', ...minstrel, locked: true, expected: plain },
+  { key: 'locked-hunter', ...hunter, locked: true },
+  { key: 'locked-assassin', ...assassin, locked: true },
+  {
+    key: 'locked-ascetic',
+    ...light,
+    locked: true,
+    expected: { defense: 2, evasion: 33 },
+  },
+  { key: 'locked-martial-master', ...martial, locked: true },
+  { key: 'locked-demonologist', ...demonologist, locked: true, uses: 1 },
+  { key: 'locked-illusionist', ...illusionist, locked: true },
+].map((s) => ({ expected: {}, combat: !s.event, ...s }))
+
 // Equipamento de fábrica. A troca de elemento vale apenas para o próximo uso.
 // O Acorde do Necromante é gratuito para isolar a recuperação de Vigor.
 function setupLotTwo(player, scenario, ids) {
   const { weapon, element, vigor, miss } = scenario
-  player.vigor = vigor ?? 30
+  player.vigor = vigor ?? player.peak
   if (miss) {
     // A adaga dá Precisão com três cartas de Destreza.
     player.modifiers.accuracy = 0
@@ -105,7 +195,11 @@ function setupLotTwo(player, scenario, ids) {
     player.playerClasses.push({ playerClass: 'bard', deckLockMet: true })
   const activation = element
     ? { kind: 'changeNextAbilityElement', element }
-    : { kind: 'elementVigorCostModifier', element: 'sonic', percent: -100 }
+    : {
+        kind: 'elementVigorCostModifier',
+        element: weapon === 'needle' ? 'organic' : 'sonic',
+        percent: -100,
+      }
   player.statuses = [
     {
       statusId: 'feat-60-ability',
@@ -113,7 +207,7 @@ function setupLotTwo(player, scenario, ids) {
       effectIndex: 0,
       text: element
         ? 'Troca o elemento da próxima habilidade.'
-        : 'Acorde sem custo de Vigor.',
+        : 'Habilidade da arma sem custo de Vigor.',
       mark: 'buff',
       activation: [activation],
       duration: { kind: 'infinite' },
@@ -129,6 +223,8 @@ function setupTargets(combat, scenario) {
     elements = [],
     defense = 0,
     enemyHealth = 500,
+    healths = [],
+    accuracies = [],
   } = scenario
   const block = combat.card.enemies[0]
   const enemy = combat.enemies[0]
@@ -138,18 +234,22 @@ function setupTargets(combat, scenario) {
     enemyTypes: [type],
     element: elements[i] ?? null,
     health: enemyHealth,
-    modifiers: { ...block.modifiers, defense },
+    modifiers: { ...block.modifiers, defense, accuracy: accuracies[i] ?? 0 },
   }))
   combat.enemies = combat.card.enemies.map((data, i) => ({
     ...structuredClone(enemy),
     id: combat.id + ':enemy:' + i,
     blockIndex: i,
     element: data.element,
-    health: enemyHealth,
+    health: healths[i] ?? enemyHealth,
     maxHealth: enemyHealth,
     effectiveModifiers: data.modifiers,
   }))
-  combat.order = [combat.memberId, ...combat.enemies.map((e) => e.id)]
+  combat.order = [
+    ...(combat.group?.priority ?? [combat.memberId]),
+    ...combat.enemies.map((e) => e.id),
+  ]
+  combat.struck = []
 }
 
 /** `expected`: modificadores do primeiro jogador logo depois de preparar. */
@@ -268,7 +368,10 @@ const SCENARIOS = [
     expected: {},
   },
   ...LOT_TWO,
+  ...LOT_THREE,
 ]
+
+const LOTS = { 'lote-2': LOT_TWO, 'lote-3': LOT_THREE }
 
 function preparePlayer(
   player,
@@ -278,6 +381,9 @@ function preparePlayer(
     health,
     sword,
     potion,
+    potions = potion ? 1 : 0,
+    hand = 3,
+    peak = 30,
     smith,
     playerClass = smith ? 'artificer' : 'warrior',
   },
@@ -285,8 +391,8 @@ function preparePlayer(
 ) {
   const pool = [...player.hand, ...player.deck]
   Object.assign(player, {
-    peak: 30,
-    vigor: 30,
+    peak,
+    vigor: peak,
     health: health ?? 26,
     statuses: [],
     playerClasses: [{ playerClass, deckLockMet: true }],
@@ -296,12 +402,12 @@ function preparePlayer(
     equipment: Object.fromEntries(
       Object.keys(player.equipment).map((slot) => [slot, null])
     ),
-    inventory: potion ? [{ cardId: ids.potion, quantity: 1 }] : [],
-    hand: pool.slice(0, 3),
+    inventory: potions ? [{ cardId: ids.potion, quantity: potions }] : [],
+    hand: pool.slice(0, hand),
     handCopies: pool
-      .slice(0, 3)
+      .slice(0, hand)
       .map((cardId, i) => ({ copyId: `c${i + 1}`, cardId })),
-    deck: pool.slice(3),
+    deck: pool.slice(hand),
     discard: [],
   })
   delete player.equipmentStates
@@ -421,19 +527,46 @@ async function createCampaign({ api, change, ids = BASE }, scenario) {
         state.members[0].player.health = scenario.health ?? 26
         return state
       })
+      for (let i = 0; i < (scenario.uses ?? 0); i++) {
+        const { combat } = await api('/parties/' + id)
+        const [{ abilityId, targetIds }] = combat.abilities
+        await act({
+          type: 'useAbility',
+          combatId: combat.id,
+          turnId: combat.turn.id,
+          equipmentSlot: 'weapon',
+          abilityId,
+          targetId: targetIds[0],
+        })
+        await change(id, (state) => {
+          state.combat.abilityUsage = []
+          state.members[0].player.health = 26
+          return state
+        })
+      }
+      // Um ciclo inteiro: os inimigos agem e têm os modificadores refeitos.
+      if (scenario.settle) {
+        const { combat } = await api('/parties/' + id)
+        await act({
+          type: 'endCombatTurn',
+          combatId: combat.id,
+          turnId: combat.turn.id,
+        })
+      }
     }
   }
   const party = await api('/parties/' + id)
   const { effectiveModifiers } = party.members[0].player
   if (scenario.playerClass) {
     const player = party.members[0].player
-    assert.equal(player.peak, 30)
-    assert.equal(player.maxHealth, 26)
-    assert.equal(player.health, scenario.health ?? 26)
-    assert.equal(player.vigor, scenario.vigor ?? 30)
+    const peak = scenario.peak ?? 30
+    assert.equal(player.peak, peak)
+    if (peak === 30) assert.equal(player.maxHealth, 26)
+    if (!scenario.settle) assert.equal(player.health, scenario.health ?? 26)
+    assert.equal(player.vigor, scenario.vigor ?? peak)
     assert.equal(player.specializations[0].deckLockMet, !scenario.locked)
     if (scenario.miss) assert.equal(effectiveModifiers.accuracy, 0)
-    if (scenario.spec === 'shadow-master')
+    if (['shadow-master', 'illusionist'].includes(scenario.spec))
       assert.equal(
         (party.combat ?? party.randomEventEncounter).escape.threshold,
         scenario.locked ? 10 : 7
@@ -443,7 +576,11 @@ async function createCampaign({ api, change, ids = BASE }, scenario) {
         party.combat.abilities.some(
           (a) =>
             a.abilityId ===
-            (scenario.weapon === 'lute' ? 'acorde-ressonante' : 'golpe-rapido')
+            {
+              lute: 'acorde-ressonante',
+              dagger: 'golpe-rapido',
+              needle: 'enxerto-vital',
+            }[scenario.weapon]
         ),
         scenario.key
       )
@@ -493,8 +630,8 @@ async function main() {
     const selected =
       keys.length === 0
         ? SCENARIOS
-        : keys.length === 1 && keys[0] === 'lote-2'
-          ? LOT_TWO
+        : keys.length === 1 && LOTS[keys[0]]
+          ? LOTS[keys[0]]
           : SCENARIOS.filter((s) => keys.includes(s.key))
     assert(selected.length > 0, 'Chave de campanha desconhecida.')
     for (const scenario of selected) {
