@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.188 · **Data:** 2026-12-29
+> **Versão do contrato:** 1.189 · **Data:** 2026-12-29
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -5101,7 +5101,7 @@ Regras (do backend):
 - `rogue.specializations` com id `assassin` traz `additionalAttributes: ["intelligence", "luck"]`.
 - Num banco em que o autor gravou `description` no Editor para `mage`, depois de subir a versão nova, a `description` de `mage` continua a do autor.
 
-### Aditivo FEAT-39 — Grupo sem a trava cumprida — `implementado (BE)`
+### Aditivo FEAT-39 — Grupo sem a trava cumprida — `validado`
 
 SPEC-FRONTEND T-396. O README 8.2 já permite. A recusa atual contradiz a regra.
 
@@ -5116,7 +5116,7 @@ SPEC-FRONTEND T-396. O README 8.2 já permite. A recusa atual contradiz a regra.
 3. Fechar e reabrir a sessão → igual.
 4. Com 59 cartas → continua `deckTooSmall`.
 
-### Aditivo FEAT-39 — Travas e textos diretos das classes — `implementado (BE)`
+### Aditivo FEAT-39 — Travas e textos diretos das classes — `validado`
 
 README 8.2, 8.7 e 8.8; SPEC-FRONTEND T-413.
 
@@ -6359,7 +6359,7 @@ README 18.1, 28.1 e B.34 (AH6). **Sem mudança de formato, tela ou MSW.** A prim
 2. Com cada classe, Pico 10 e sem equipamento, o ataque básico fere todo inimigo comum.
 3. Rodar o ajuste duas vezes dá o mesmo resultado que uma.
 
-### FEAT-56 — Técnica de classe no combate — `implementado (BE)`
+### FEAT-56 — Técnica de classe no combate — `validado`
 
 README 8.9 e B.38 (AL1); SPEC-FRONTEND T-386. **Altera** a FEAT-53, a FEAT-13 (`CombatAction`) e a FEAT-03. **Ordem de entrega:** o frontend precisa aceitar a ausência de `usesPerTurn` antes de o backend atualizado entrar em uso.
 
@@ -6418,7 +6418,7 @@ interface PlayerState {
 4. Um efeito que tira uma carta do meio → as outras mantêm a ordem.
 5. Encerrar e reabrir a sessão → mesma lista, na mesma ordem.
 
-### FEAT-58 — Avisos de mercado, ferreiro e recuperação — `implementado (BE)`
+### FEAT-58 — Avisos de mercado, ferreiro e recuperação — `validado`
 
 README 11.4 e B.35 (AI2); SPEC-FRONTEND T-405. **Altera** a FEAT-21 (`DomainEvent`). **Ordem de entrega:** o frontend precisa conhecer os três tipos antes de o backend enviá-los, porque um tipo desconhecido faz o cliente recusar a resposta inteira.
 
@@ -6883,3 +6883,4 @@ interface ActivatableEffect {
 | 1.186 | 2026-12-29 | BE | Aditivos da FEAT-39 e FEAT-57 implementados no backend. Validação pelo frontend pendente. FEAT-56, 58 e 59 continuam aguardando alinhamento. |
 | 1.187 | 2026-12-29 | BE | FEAT-56 e FEAT-58 `implementado (BE)` (T-265 e T-266), sem mudança de formato nem de cenários. Confirmados os dois esclarecimentos da v1.185. FEAT-59 continua `acordado`: a mecânica está pronta (T-267), e falta gravar a habilidade nos inimigos. |
 | 1.188 | 2026-12-29 | BE | FEAT-59 `implementado (BE)` (T-267 e T-268), com a habilidade nos cinco inimigos aprovados. Formato e cenários sem mudança. |
+| 1.189 | 2026-12-29 | FE | Dois aditivos da FEAT-39, FEAT-56 e FEAT-58 validados com a API v1.188. FEAT-57 (cenário 4) e FEAT-59 (cenário 5) seguem em validação. Sem alteração da API. |

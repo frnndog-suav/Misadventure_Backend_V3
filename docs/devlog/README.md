@@ -353,3 +353,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 323 | T-265 a T-267 | [Técnica no combate, avisos e bloqueio do Reforço](323-T-265-T-267.md) | aguardando revisão |
 | 324 | T-268 e T-269 | [Presença Opressora no conteúdo e entrega](324-T-268-T-269.md) | aguardando revisão |
 | 325 | FEAT-39 e FEAT-56 a FEAT-59 | [Retorno parcial da integração](325-integracao-parcial.md) | aguardando revisão |
+| 326 | FEAT-39 e FEAT-56 a FEAT-59 | [Campanhas adicionais de integração](326-integracao-adicional.md) | validação parcial |

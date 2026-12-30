@@ -1,6 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
 
-> **Versão:** 1.161 · **Data:** 2026-12-29
+> **Versão:** 1.162 · **Data:** 2026-12-29
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend; o autor copia o arquivo inteiro quando ele muda. Base: README Parte III (III.2 e III.4). As regras estão em [`README.md`](README.md); o que trafega entre os lados, em [`CONTRATO.md`](CONTRATO.md).
 
@@ -107,9 +107,9 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | FEAT-52 | Reforço de ataque com cartas da mão (B.34; CONTRATO v1.175) | 19.3 | validado | validado |
 | FEAT-53 | Técnica de classe (B.34; CONTRATO v1.179) | 8.9 | validado | validado |
 | FEAT-54 | Calibragem dos inimigos, só conteúdo (B.34; CONTRATO v1.181) | 18.1, 28.1 | não se aplica | validado |
-| FEAT-56 | Técnica de classe no combate, um uso por classe (B.38; CONTRATO v1.187) | 8.9 | aguardando outro lado | pronto |
+| FEAT-56 | Técnica de classe no combate, um uso por classe (B.38; CONTRATO v1.187) | 8.9 | validado | validado |
 | FEAT-57 | Consultar as cartas do próprio descarte, em ordem (CONTRATO v1.186) | 6.5 | aguardando outro lado | pronto |
-| FEAT-58 | Avisos de mercado, ferreiro e recuperação na vez dos outros (B.35; CONTRATO v1.187) | 11.4 | aguardando outro lado | pronto |
+| FEAT-58 | Avisos de mercado, ferreiro e recuperação na vez dos outros (B.35; CONTRATO v1.187) | 11.4 | validado | validado |
 | FEAT-59 | Inimigos que impedem o Reforço (B.38; CONTRATO v1.188) | 13.3, 17.5, 19.3 | aguardando outro lado | pronto |
 
 #### Pausa obrigatória para teste do autor
@@ -422,3 +422,4 @@ O Momento 1 fecha com uma campanha solo jogável no navegador. Após o acabament
 | 1.159 | 2026-12-29 | Aditivos da FEAT-39 e FEAT-57 implementados no backend. Validação pelo frontend pendente. FEAT-56, 58 e 59 continuam aguardando alinhamento. |
 | 1.160 | 2026-12-29 | Junta as duas versões 1.159, escritas em paralelo. FE das FEAT-56 a FEAT-59 pronto com MSW (SPEC-FRONTEND v2.241). BE: aditivos da FEAT-39, FEAT-56, FEAT-57 e FEAT-58 prontos (CONTRATO v1.187); FEAT-59 com a mecânica pronta, falta o conteúdo dos inimigos. |
 | 1.161 | 2026-12-29 | FEAT-59 pronta no backend (T-268, CONTRATO v1.188). FEAT-56 a FEAT-59 e os aditivos da FEAT-39 aguardam a validação do frontend na API real. |
+| 1.162 | 2026-12-29 | CONTRATO v1.189. Dois aditivos da FEAT-39, FEAT-56 e FEAT-58 validados com a API v1.188. FEAT-57 (cenário 4) e FEAT-59 (cenário 5) seguem em validação. Sem alteração da API. |
