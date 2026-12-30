@@ -1,8 +1,8 @@
 # Misadventures — Textos padrão das classes e especializações
 
-> **Versão:** 1.5 · **Data:** 2026-12-30 · **Arquivo compartilhado** (frontend e backend), como o CONTRATO.
+> **Versão:** 1.6 · **Data:** 2026-12-30 · **Arquivo compartilhado** (frontend e backend), como o CONTRATO.
 >
-> Conteúdo de fábrica da coleção `base` (CONTRATO, Aditivo FEAT-39 "Conteúdo padrão das classes", v1.125). Atributos adicionais e reforçados vêm do README 8.6. Os textos partem dos conceitos do README 8.7 e 8.8. São **apresentação**: não criam regra. São curtos e diretos, sem exemplos. A `description` da classe não tem números, porque os modificadores são configuráveis. A da especialização com efeito em funcionamento traz os números dele, que ficam no próprio efeito (README B.39). Textos aprovados pelo autor em 2026-12-29 (D-191) e, os do Guerreiro e os dos lotes 2 e 3 da FEAT-60, com números, em 2026-12-30. O autor continua podendo editá-los no Editor.
+> Conteúdo de fábrica da coleção `base` (CONTRATO, Aditivo FEAT-39 "Conteúdo padrão das classes", v1.125). Atributos adicionais e reforçados vêm do README 8.6. Os textos partem dos conceitos do README 8.7 e 8.8. São **apresentação**: não criam regra. São curtos e diretos, sem exemplos. A `description` da classe não tem números, porque os modificadores são configuráveis. A da especialização com efeito em funcionamento traz os números dele, que ficam no próprio efeito (README B.39). Textos aprovados pelo autor em 2026-12-29 (D-191) e, os do Guerreiro e os dos lotes 2 a 4 da FEAT-60, com números, em 2026-12-30. O autor continua podendo editá-los no Editor.
 >
 > **Especializações:** o texto só entra no jogo quando o efeito dela funcionar. Até lá, a `description` publicada é `null` (CONTRATO, Aditivo FEAT-39 "Travas e textos diretos das classes", v1.183). Os textos sem números das demais são provisórios: cada lote da FEAT-60 traz os definitivos.
 >
@@ -37,7 +37,7 @@
 
 - **necromancer:** Ao derrotar inimigos, restaure 5 de Vigor. Contra Mortos-vivos, ganhe +3 de Ataque.
 - **illusionist:** Em combate, os inimigos perdem 4 de Precisão. O valor para fugir diminui em 3.
-- **summoner:** Habilidades Canalizadas precisam de uma carga a menos.
+- **summoner:** Suas habilidades Canalizadas pedem 1 carga a menos, no mínimo 1.
 - **elementalist:** Sua vantagem elemental dá +50% de dano em vez de +25%.
 
 ## Ladino (`rogue`)
@@ -84,7 +84,7 @@
 | `tracker` | Rastreador | intelligence | wisdom, dexterity |
 
 - **hunter:** Contra Feras, ganhe +3 de Ataque. Contra inimigos com metade da vida ou menos, ganhe +2 de Ataque.
-- **archer:** Habilidades de Projétil são mais fortes e gastam menos munição.
+- **archer:** Suas habilidades de Projétil ganham +4 de Ataque e custam 15% menos Vigor.
 - **explorer:** Ignora efeitos negativos ao entrar numa zona.
 - **tracker:** Ganha Precisão e Celeridade no primeiro combate depois de se mover.
 
@@ -118,7 +118,7 @@
 - **martial-master:** Sem arma em uso, faça 1 ataque básico a mais por turno.
 - **ascetic:** Com a mão vazia, ganhe +3 de Defesa. Com até 2 cartas no inventário, ganhe +6 de Esquiva.
 - **shadow-master:** Ganhe +8 de Esquiva. O valor para fugir diminui em 3.
-- **elemental-fist:** Habilidades elementais de manoplas e garras custam menos e causam mais dano.
+- **elemental-fist:** Suas habilidades elementais de manoplas e garras ganham +5 de Ataque e custam 20% menos Vigor.
 
 ## Bardo (`bard`)
 
@@ -180,7 +180,7 @@
 | `abyssalist` | Abissalista | wisdom | spirit, sanity |
 
 - **demonologist:** Em combate, ao pagar um custo com vida, ganhe +2 de Ataque até o fim do combate, até +6.
-- **occultist:** Maldições nos inimigos são mais fortes e duram mais.
+- **occultist:** Os efeitos negativos que você aplica em inimigos reduzem 2 a mais e duram 1 ciclo a mais.
 - **pact-bearer:** Recebe um bônus grande agora e paga depois com vida ou Pico.
 - **abyssalist:** Usa Sanidade no lugar de qualquer atributo em custos e fortalece habilidades Cósmicas.
 
@@ -195,7 +195,7 @@
 | `celestial` | Celestial | wisdom | spirit, charisma |
 | `fiendish` | Trevoso | sanity | spirit |
 
-- **draconic:** Tem mais vida e fortalece habilidades Dracônicas.
-- **elemental:** Uma vez por combate, troca o elemento de uma habilidade.
+- **draconic:** Ganhe +4 de vida base. Suas habilidades Dracônicas ganham +5 de Ataque e custam 20% menos Vigor.
+- **elemental:** Uma vez por combate, escolha o elemento da sua próxima habilidade.
 - **celestial:** Ao causar dano com uma habilidade Celestial, cure 3 de vida.
-- **fiendish:** Com pouca vida, causa mais dano com habilidades Obscuras.
+- **fiendish:** Com metade da vida ou menos, suas habilidades Obscuras ganham +6 de Ataque.

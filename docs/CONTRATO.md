@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.206 · **Data:** 2026-12-30
+> **Versão do contrato:** 1.207 · **Data:** 2026-12-30
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -425,6 +425,10 @@ Base dos nomes no código dos dois lados e dos termos com destaque e tooltip (RE
 | Sem equipamento no slot | `whileSlotEmpty` | FEAT-60, lote 3 |
 | Ao pagar um custo com vida | `onLifeCostPaid` | FEAT-60, lote 3 |
 | Redução para todos os inimigos no combate | `enemyAuraFlat` | FEAT-60, lote 3 |
+| Bônus conforme a habilidade usada | `whileUsingAbility` | FEAT-60, lote 4 |
+| Custo em Vigor / cargas da habilidade | `abilityVigorCostModifier` / `channelChargeModifier` | FEAT-60, lote 4 |
+| Efeitos negativos mais fortes em inimigos | `enemyDebuffBoost` | FEAT-60, lote 4 |
+| Janela de escolha de um efeito | `effectChoice` / `resolveEffectChoice` | FEAT-60, lote 4 |
 | Trava da classe e da especialização | `lockMinimums` | aditivo FEAT-39 |
 
 ## 3. Features
@@ -6719,6 +6723,107 @@ Pico 30, trava cumprida e nenhum outro modificador.
 9. Trava não cumprida em qualquer das sete → valores sem o efeito.
 10. Salvar no Editor um item com qualquer um dos cinco formatos novos → `400` `CONTENT_INVALID`.
 
+### Aditivo FEAT-60 — Lote 4: Arqueiro, Punho Elemental, Dracônico, Trevoso, Invocador, Ocultista e Elemental — `proposto (BE)`
+
+README 8.8 e B.39 (AM13 a AM15); SPEC-BACKEND REQ-371 a REQ-379. **Altera** `Trigger` e `Activation` (FEAT-11), `CombatState.abilityStates` e `CombatState.effects` (FEAT-13), `Party` (FEAT-05) e o conteúdo da FEAT-39. Traz a **janela de escolha única**, usada também pelos próximos lotes. Sem rota nem código de erro novo. **Sem validação do frontend.** **Ordem de entrega:** o frontend precisa aceitar os formatos novos antes de eles entrarem no conteúdo.
+
+#### Formato
+
+```ts
+// Trigger ganha:
+  /** Vale só na habilidade usada que passa em todos os filtros. Lista vazia = qualquer. */
+  | {
+      kind: 'whileUsingAbility'
+      forms: AbilityForm[] // a forma da habilidade ou a de liberação da Canalizada
+      elements: Element[] // o elemento que ela tem ao resolver
+      sourceTags: string[] // etiquetas do equipamento da habilidade, sem diferenciar maiúsculas
+      maxHealthPercent: number | null // 1..100; vida atual ≤ esse % da vida máxima
+    }
+
+// Activation ganha:
+  | { kind: 'abilityVigorCostModifier'; percent: number } // −15 = 15% a menos
+  | { kind: 'channelChargeModifier'; amount: number } // −1 = 1 carga a menos; mínimo 1
+  /** Status negativos que o dono aplica em inimigos. */
+  | { kind: 'enemyDebuffBoost'; amount: number; cycles: number } // ≥ 0
+  /** Só em especialização. Abre a janela de escolha com todos os elementos. */
+  | { kind: 'chooseNextAbilityElement' }
+
+// EffectLimit['per'] continua 'combatTurn' | 'combat'.
+
+// CombatState.abilityStates[] ganha:
+  /** Cargas que esta habilidade pede agora, já com os efeitos; `null` se não é Canalizada. */
+  chargesRequired: number | null
+
+// Party ganha:
+  effectChoice: EffectChoice | null
+
+interface EffectChoice {
+  choiceId: string
+  memberId: string
+  origin: { type: 'specialization'; classId: PlayerClass; specializationId: string; effectIndex: number }
+  text: string // o do efeito
+  options: EffectChoiceOption[]
+  /** Quantas opções enviar. */
+  min: number
+  max: number
+  /** `true` = a ordem de `optionIds` conta. */
+  ordered: boolean
+  canDecline: boolean
+}
+type EffectChoiceOption = { optionId: string } & (
+  | { type: 'element'; element: Element }
+  // os próximos lotes acrescentam tipos
+)
+
+// PartyAction ganha:
+  | { type: 'resolveEffectChoice'; choiceId: string; decision: 'choose'; optionIds: string[] }
+  | { type: 'resolveEffectChoice'; choiceId: string; decision: 'decline' }
+```
+
+- **Janela de escolha:** enquanto `effectChoice` não é `null`, o jogador de `memberId` tem `availableActions: ['resolveEffectChoice']` e qualquer outra ação recebe `409 ACTION_NOT_ALLOWED` com `choicePending`. Os ajudantes de IA nunca a deixam aberta. Ela resiste a fechar e reabrir a sessão.
+- **Recusas** (`409 ACTION_NOT_ALLOWED`): `choiceId` antigo → `staleEffectChoice`; opção desconhecida ou repetida, quantidade fora de `min` e `max`, ou recusar com `canDecline: false` → `effectChoiceInvalid`. Nada muda.
+- **Efeito que o jogador ativa:** a especialização pode ter um efeito com `trigger: null`, `cost: []`, `limit` e duração diferente de `whileSourceActive`. Em combate ele aparece em `combat.effects`, com `origin.type: 'specialization'`, `paymentCosts: []` e `vigorCost: 0`, e é usado com `activateCombatEffect`. Com o limite esgotado, sai de `effects` e aparece em `unavailableOptions` com o motivo pronto.
+- **`whileUsingAbility`:** especialização, equipamento e montaria, sem custo, com `whileSourceActive`. Ativações aceitas: `modifierFlat` de `attack`, `accuracy` e `piercing`, `abilityVigorCostModifier` e `channelChargeModifier`. O bônus não aparece em `effectiveModifiers`, `modifierBreakdown` nem `statuses`. O `vigorCost` e o texto do custo já vêm com o desconto.
+- **`abilityVigorCostModifier`** só com `whileUsingAbility`. Os percentuais somam entre si e com `elementVigorCostModifier`; o resultado é arredondado para baixo. O custo do Amplificar não muda.
+- **`channelChargeModifier`** também aceita `trigger: null`. A tela mostra as cargas de `chargesRequired`, e não as da carta.
+- **`enemyDebuffBoost`:** só passivo (`trigger: null`, `whileSourceActive`, sem custo), nas mesmas três fontes. Cada redução fixa do status fica `amount` maior, e a duração contada em ciclos ou turnos de combate ganha `cycles`. O status em `enemies[].statuses` já vem com os valores finais; o `text` não muda.
+- **`gainBaseHealth`** passa a valer como passivo, só em especialização. Soma na vida base antes do Pico: `maxHealth` já vem com ele, e `baseHealth` não muda.
+- **Onde não é aceito** → `400 CONTENT_INVALID`, como nos outros lotes.
+
+#### Conteúdo
+
+Textos em CONTEUDO-CLASSES v1.6. A gravação fica para o fim dos lotes.
+
+| Especialização | `description` |
+|---|---|
+| `archer` | Suas habilidades de Projétil ganham +4 de Ataque e custam 15% menos Vigor. |
+| `elemental-fist` | Suas habilidades elementais de manoplas e garras ganham +5 de Ataque e custam 20% menos Vigor. |
+| `draconic` | Ganhe +4 de vida base. Suas habilidades Dracônicas ganham +5 de Ataque e custam 20% menos Vigor. |
+| `fiendish` | Com metade da vida ou menos, suas habilidades Obscuras ganham +6 de Ataque. |
+| `summoner` | Suas habilidades Canalizadas pedem 1 carga a menos, no mínimo 1. |
+| `occultist` | Os efeitos negativos que você aplica em inimigos reduzem 2 a mais e duram 1 ciclo a mais. |
+| `elemental` | Uma vez por combate, escolha o elemento da sua próxima habilidade. |
+
+#### Telas a conferir no frontend
+
+Janela de escolha (nova), efeito da especialização na lista de efeitos do combate, cargas da habilidade Canalizada, custo em Vigor com desconto, vida máxima na ficha e formulário de efeitos do Editor (um gatilho e quatro ativações novos).
+
+#### Cenários de validação
+
+Pico 30, trava cumprida e nenhum outro modificador.
+
+1. `GET /catalog/classes` → as sete com `description` igual à tabela e `effects` não vazio.
+2. Arqueiro com habilidade de Projétil: o dano sobe pelo +4 de Ataque antes do Pico, e um custo de 20 de Vigor vira 17. Habilidade Direcionada → sem mudança.
+3. Punho Elemental: habilidade com elemento de uma manopla ou garra → +5 de Ataque e 20 de Vigor viram 16. Sem elemento, ou de outra arma → sem mudança.
+4. Dracônico: `maxHealth` 31 em vez de 26. Habilidade Dracônica → +5 de Ataque e −20% de Vigor.
+5. Trevoso com vida máxima 26: com 13 de vida, habilidade Obscura com +6 de Ataque; com 14, sem mudança.
+6. Invocador: habilidade que pede 3 cargas mostra `chargesRequired: 2` e libera no segundo uso. A que pede 1 continua em 1.
+7. Ocultista aplica um status de −3 de Defesa por 2 ciclos → −5 por 3 ciclos.
+8. Elemental: `activateCombatEffect` abre `effectChoice` com os 17 elementos, `min` e `max` 1 e `canDecline: true`. Escolher Fogo → a próxima habilidade é de Fogo, e a seguinte volta ao elemento dela. Recusar não gasta o uso. No mesmo combate, uma segunda vez → indisponível.
+9. Com a janela aberta, atacar → `409` com `choicePending`. Reabrir a sessão → a mesma janela.
+10. Trava não cumprida em qualquer das sete → valores sem o efeito.
+11. Salvar no Editor um item com qualquer formato novo → `400 CONTENT_INVALID`.
+
 ## 4. Códigos de erro
 
 | Código | Quando acontece | FEAT |
@@ -7123,3 +7228,4 @@ interface ActivatableEffect {
 | 1.204 | 2026-12-30 | BE | Aditivo FEAT-60, lote 3, `proposto (BE)` (README B.39, AM10 a AM12): Menestrel, Caçador, Assassino, Asceta, Mestre Marcial, Demonologista e Ilusionista. Formatos novos `whileTargetHealthPercent`, `whileFirstStrike`, `whileSlotEmpty`, `onLifeCostPaid` e `enemyAuraFlat`; `whileHandCount`, `whileInventoryResourceCount` e `extraAttack` valem também como passivos. CONTEUDO-CLASSES v1.5. Sem rota nem código de erro novo. |
 | 1.205 | 2026-12-30 | FE | Aditivo FEAT-60, lote 3, `acordado`, sem mudança de formato nem de cenários. O cliente atual ainda não aceita os cinco formatos: um deles faz a resposta inteira ser recusada. O backend só os grava no conteúdo depois do aviso do FE. |
 | 1.206 | 2026-12-30 | BE | Aditivo FEAT-60, lote 3, `implementado (BE)`, sem mudança de formato nem de cenários e **sem validação do frontend**. O motor, o Editor e a importação já aceitam os formatos. Os efeitos e textos das sete ainda não estão no conteúdo: até a gravação, no fim dos lotes, `GET /catalog/classes` segue com `effects: []` e `description: null` nelas. |
+| 1.207 | 2026-12-30 | BE | Aditivo FEAT-60, lote 4, `proposto (BE)` (README B.39, AM13 a AM15): Arqueiro, Punho Elemental, Dracônico, Trevoso, Invocador, Ocultista e Elemental. Formatos novos `whileUsingAbility`, `abilityVigorCostModifier`, `channelChargeModifier`, `enemyDebuffBoost` e `chooseNextAbilityElement`; janela única `effectChoice` com a ação `resolveEffectChoice`; `abilityStates[].chargesRequired`. CONTEUDO-CLASSES v1.6. Motivos novos `staleEffectChoice` e `effectChoiceInvalid`. |

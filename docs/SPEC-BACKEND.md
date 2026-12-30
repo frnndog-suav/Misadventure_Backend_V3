@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.172 · **Data:** 2026-12-30
+> **Versão da spec:** 1.173 · **Data:** 2026-12-30
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -835,9 +835,9 @@ README 6.5, 12.2 e 13.3, CONTRATO 1.191 (aditivo da FEAT-57), FEAT-11 e FEAT-57.
 
 ### FEAT-60 — Efeitos das especializações (README 8.2, 8.8, 13, B.39)
 
-Planejamento de 2026-12-30, aprovado pelo autor. Contrato: lotes 0 e 1 `validado` (v1.198); lote 2 `validado` (v1.203); lote 3 `acordado` (v1.205). Decisões: D-249 a D-258. Altera REQ-275 e REQ-330: cada especialização ganha `effects` e `description` quando o efeito dela funciona.
+Planejamento de 2026-12-30, aprovado pelo autor. Contrato: lotes 0 e 1 `validado` (v1.198); lote 2 `validado` (v1.203); lote 3 `implementado (BE)` (v1.206) e lote 4 `proposto (BE)` (v1.207), os dois sem validação do frontend. Decisões: D-249 a D-259, D-261 a D-263. Altera REQ-275 e REQ-330: cada especialização ganha `effects` e `description` quando o efeito dela funciona.
 
-**Lotes.** Só os lotes 0 a 3 têm requisitos. Os outros são detalhados antes de começar, com textos, números e variantes aprovados pelo autor.
+**Lotes.** Só os lotes 0 a 4 têm requisitos. Os outros são detalhados antes de começar, com textos, números e variantes aprovados pelo autor.
 
 | Lote | Conteúdo |
 |---|---|
@@ -887,6 +887,18 @@ Exemplos abaixo: Guerreiro com Pico 30, vida máxima 26 e nenhum outro modificad
 - **REQ-368 — Ilusionista.** Dado um passivo com `enemyAuraFlat`, então todo inimigo do combate perde o valor na soma fixa, com mínimo 0 no resultado: Precisão 12 → 8 e 3 → 0. Entre auras, vale a maior redução por modificador; outros debuffs continuam somando. Nocaute ou fuga do dono encerra a redução que vem dele. Não é status e não pode ser removida. O `threshold` da fuga segue o REQ-358 (7).
 - **REQ-369 — Variantes do lote 3.** Os cinco formatos novos, e os passivos com `whileHandCount`, `whileInventoryResourceCount` e `extraAttack`, funcionam em especialização, equipamento e montaria. Formato novo em outra fonte, ou em combinação que o motor não executa → `400 CONTENT_INVALID`. Conteúdo já gravado com as condições antigas continua aceito: na `123-123-123`, três equipamentos passam a valer como está escrito neles, e a Espada de Papelão do Herói Imaginário (`zeroModifiers`) segue sem ação.
 - **REQ-370 — Avisos e ajudantes.** Só o Demonologista gera `combatEffectActivated`, com `cardId: null`. O ajudante de IA recebe os sete sem parar à espera de escolha, faz o ataque a mais, e a simulação de combate usa os mesmos cálculos.
+
+**Lote 4.** Pico 30, trava cumprida e nenhum outro modificador.
+
+- **REQ-371 — Bônus pela habilidade usada.** Dado um passivo com `whileUsingAbility`, quando o dono usa uma habilidade com Poder que passa em todos os filtros, então os modificadores do efeito entram na soma fixa daquele golpe, antes do Pico. A forma conta também pela liberação da Canalizada, o elemento é o que ela tem ao resolver e as etiquetas são as do equipamento dela, sem diferenciar maiúsculas; a montaria não tem etiquetas. A vida é a de depois do custo. Ataque básico, dano de efeito, ficha e status não mudam. A IA que simula o combate usa o mesmo cálculo.
+- **REQ-372 — Custo em Vigor.** Dado `abilityVigorCostModifier`, então o custo em Vigor da habilidade que passa nos filtros muda, somando os percentuais entre si e com `elementVigorCostModifier`, com arredondamento para baixo: 20 → 17 (−15%), 16 (−20%). Vale na lista de opções, no pagamento, dentro e fora de combate. O custo por unidade do Amplificar não muda.
+- **REQ-373 — Arqueiro, Punho Elemental, Dracônico e Trevoso.** Arqueiro: forma Projétil, +4 e −15%. Punho Elemental: qualquer elemento, etiquetas manopla ou garra, +5 e −20%. Dracônico: elemento Dracônico, +5 e −20%. Trevoso: elemento Obscuro com vida até 50%, +6 (vida máxima 26: 13 vale, 14 não).
+- **REQ-374 — Vida base (Dracônico).** Dado `gainBaseHealth` passivo de uma especialização ativa, então a vida máxima é ⌊(vida base + 4) × (100 + Pico) ÷ 100⌋: 26 → 31. Curar, recuperar e renascer usam esse teto. Ganhar a trava não muda a vida atual; perdê-la limita a vida atual ao novo teto. `baseHealth` não muda.
+- **REQ-375 — Menos cargas (Invocador).** Dado `channelChargeModifier`, então a habilidade Canalizada pede essa quantidade a menos, no mínimo 1: 3 → 2, 1 → 1. `abilityStates[].chargesRequired` traz o valor. O Amplificar vale no uso que completa as cargas.
+- **REQ-376 — Debuffs mais fortes (Ocultista).** Dado `enemyDebuffBoost`, quando o dono aplica num inimigo um status marcado como debuff, por habilidade ou efeito, então cada redução fixa dele fica 2 maior e a duração em ciclos ou turnos de combate ganha 1: −3 por 2 ciclos → −5 por 3. Aumentos, percentuais, outras durações e o que já estava aplicado não mudam. Debuff aplicado por aliado também não.
+- **REQ-377 — Janela de escolha única.** Dado um efeito que pede escolha, então o agregado guarda uma janela com origem, texto, opções, mínimo, máximo, ordem e se dá para recusar. Enquanto ela existe, qualquer outra ação é recusada com `choicePending`. Escolha antiga → `staleEffectChoice`; escolha fora das regras → `effectChoiceInvalid`, sem mudar nada. Resiste a fechar e reabrir a sessão.
+- **REQ-378 — Elemental.** Dado o Elemental na preparação do turno, quando ativa o efeito, então abre a janela com os 17 elementos. Escolher cria o status `changeNextAbilityElement` até a próxima habilidade ou o fim do combate e gasta o uso do combate; recusar não gasta. Com o uso gasto, ou fora da preparação, o efeito aparece como indisponível, com o motivo. Gera `combatEffectActivated` com `cardId: null` só ao escolher.
+- **REQ-379 — Variantes e ajudantes do lote 4.** `whileUsingAbility`, `abilityVigorCostModifier`, `channelChargeModifier` e `enemyDebuffBoost` valem em especialização, equipamento e montaria; `chooseNextAbilityElement` e o `gainBaseHealth` passivo, só em especialização. Outra fonte ou combinação → `400 CONTENT_INVALID`. O ajudante Elemental escolhe um elemento com vantagem contra um inimigo de pé, só quando tem habilidade de dano pronta para usar, e nunca deixa a janela aberta; sem vantagem possível, não usa.
 
 ## Decisões
 
@@ -1212,6 +1224,12 @@ Exemplos abaixo: Guerreiro com Pico 30, vida máxima 26 e nenhum outro modificad
 - **D-258 — Bônus do Demonologista depois do uso.** O gatilho resolve quando a habilidade termina. Pró: a prévia e o custo da habilidade não mudam no meio do uso, e o ataque básico do mesmo turno já recebe o bônus. Contra: a habilidade que pagou a vida não fica mais forte.
 
 - **D-259 — Lotes 3 a 9 sem parar no frontend (autor, 2026-12-30).** Depois da resposta do frontend à proposta do lote 3, os lotes seguem em sequência, sem aviso ao frontend por lote. Cada lote entregue fica marcado aqui como "sem validação do frontend", e um único pedido de validação sai no fim de todos. O conteúdo com formatos novos só é gravado no fim, porque o cliente atual recusa a resposta inteira. Continuam valendo a aprovação do autor para os textos e números dos lotes 4 a 8 e para a tabela de cartas do lote 9. Pró: o autor não precisa fazer a ponte a cada lote. Contra: um problema de formato pode aparecer só no fim e atingir vários lotes; o autor está ciente.
+
+- **D-261 — Bônus pela habilidade como condição (lote 4).** Um só gatilho, `whileUsingAbility`, junta forma, elemento, etiqueta e vida, avaliado contra a habilidade usada, como `whileTargetEnemyType` é contra o alvo (D-254). Recusado: um formato por especialização. Contra: a ficha não mostra o bônus; o jogador o vê no texto, no custo e no dano.
+
+- **D-262 — Janela de escolha única (autor, 2026-12-30).** Uma janela guardada no agregado serve a todos os efeitos que pedem escolha, em combate e fora dele. É separada de `triggeredEffectChoice`, que escolhe a ordem de efeitos simultâneos e o pagamento deles. Pró: uma tela só para os lotes 4, 7 e 8. Contra: duas janelas parecidas no contrato. O campo é opcional no `jsonb`, sem migração.
+
+- **D-263 — Efeito ativável de especialização.** Sem gatilho e sem custo, com `limit` e duração própria. Em combate entra na lista de efeitos que já existe. Só em especialização: equipamento e item continuam pedindo custo para ativar (README 13). Pró: nenhuma ação nova para ativar. Contra: a lista passa a ter opções sem custo.
 
 - **D-260 — Ambiente de teste compartilhado (autor, 2026-12-30).** Existe um único ambiente de teste descartável, no Docker, com o script no repositório do frontend (lá, decisão D-211 e tarefa T-441). Este repositório pode ligar, atualizar e desligar o mesmo ambiente. Não há cópia do script nem segundo ambiente.
   - **Uso:** só a pedido do autor, e o pedido já é a autorização. Nunca para validar uma tarefa. Só no PC do autor, sem publicar.
@@ -1734,6 +1752,17 @@ Acordo na v1.205, sem mudanças. A gravação do conteúdo (T-288) fica para o f
 - [x] **T-288 — Editor, conteúdo e textos (REQ-346, REQ-369, REQ-370).** Regras por fonte, importação, `content/base/class.json`, EFEITOS-CATALOGO e PROMPT-GERACAO-DE-CARTAS.
 - [x] **T-289 — Entrega do lote 3.** Testes do lote uma vez, campanhas de teste, `client.http`, `contract-version.ts` e situação `implementado (BE)`.
 
+**Lote 4 — Habilidades**
+
+Proposta na v1.207, sem esperar a resposta do frontend (D-259).
+
+- [ ] **T-290 — Bônus, custo e cargas pela habilidade usada (REQ-371 a REQ-373, REQ-375, D-261).** TDD: forma e liberação, elemento trocado, etiqueta, montaria, limite de vida, Área, amplificada, custo dentro e fora de combate, soma com `elementVigorCostModifier`, cargas 1 e 3 e simulação da IA.
+- [ ] **T-291 — Vida base da especialização (REQ-374).** TDD: Pico 0 e 30, cura, recuperar, renascer, trava ganha e perdida e ficha.
+- [ ] **T-292 — Debuffs mais fortes (REQ-376).** TDD: habilidade, efeito ativado, Contínua, aumento e percentual sem mudança, aliado e simulação da IA.
+- [ ] **T-293 — Janela de escolha e Elemental (REQ-377, REQ-378, D-262, D-263).** TDD: abrir, escolher, recusar, escolha antiga e inválida, outra ação com a janela aberta, reabertura, limite, fim do combate, grupo e ajudante de IA.
+- [ ] **T-294 — Editor, conteúdo e textos (REQ-346, REQ-379).** Regras por fonte, importação, conteúdo pendente, EFEITOS-CATALOGO e PROMPT-GERACAO-DE-CARTAS.
+- [ ] **T-295 — Entrega do lote 4.** Testes do lote uma vez, campanhas de teste, `client.http`, `contract-version.ts` e situação `implementado (BE)`.
+
 ## 8. Histórico
 
 | Versão | Data | Mudança |
@@ -2014,3 +2043,4 @@ Acordo na v1.205, sem mudanças. A gravação do conteúdo (T-288) fica para o f
 | 1.170 | 2026-12-30 | FEAT-60, lote 3 `acordado` pelo frontend (CONTRATO v1.205), sem mudanças. |
 | 1.171 | 2026-12-30 | FEAT-60, lote 3 entregue (T-284 a T-289, CONTRATO v1.206, devlog 339), sem validação do frontend. A gravação em `content/base/class.json` segue pendente (D-259): os efeitos esperam em `test/fixtures/feat-60-pending.json`. |
 | 1.172 | 2026-12-30 | D-260: ambiente de teste compartilhado com o frontend e o que ele espera deste repositório (devlog 340). Sem código. |
+| 1.173 | 2026-12-30 | FEAT-60, lote 4 planejado: REQ-371 a REQ-379, D-261 a D-263, T-290 a T-295 (README B.39, CONTRATO v1.207, devlog 341). Textos e números aprovados pelo autor. Sem código. |
