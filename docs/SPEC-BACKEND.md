@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.171 · **Data:** 2026-12-30
+> **Versão da spec:** 1.172 · **Data:** 2026-12-30
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -1213,6 +1213,15 @@ Exemplos abaixo: Guerreiro com Pico 30, vida máxima 26 e nenhum outro modificad
 
 - **D-259 — Lotes 3 a 9 sem parar no frontend (autor, 2026-12-30).** Depois da resposta do frontend à proposta do lote 3, os lotes seguem em sequência, sem aviso ao frontend por lote. Cada lote entregue fica marcado aqui como "sem validação do frontend", e um único pedido de validação sai no fim de todos. O conteúdo com formatos novos só é gravado no fim, porque o cliente atual recusa a resposta inteira. Continuam valendo a aprovação do autor para os textos e números dos lotes 4 a 8 e para a tabela de cartas do lote 9. Pró: o autor não precisa fazer a ponte a cada lote. Contra: um problema de formato pode aparecer só no fim e atingir vários lotes; o autor está ciente.
 
+- **D-260 — Ambiente de teste compartilhado (autor, 2026-12-30).** Existe um único ambiente de teste descartável, no Docker, com o script no repositório do frontend (lá, decisão D-211 e tarefa T-441). Este repositório pode ligar, atualizar e desligar o mesmo ambiente. Não há cópia do script nem segundo ambiente.
+  - **Uso:** só a pedido do autor, e o pedido já é a autorização. Nunca para validar uma tarefa. Só no PC do autor, sem publicar.
+  - **Conteúdo:** último commit dos dois repositórios. O que não está commitado não entra e é avisado, sem commit por causa disso. Ligar só gera as builds e sobe: nada é implementado nem corrigido no caminho. Inclui o laboratório e o Editor.
+  - **Isolamento:** começa com banco vazio e o conteúdo do commit, sem saves, cartas nem cenários criados para ele. O autor testa a coleção `123-123-123`. Nada criado lá volta para o projeto. Só mexe no que se chama `misadventures-teste`, nunca em `misadventures-postgres`, `misadventures-assets` nem nos servidores locais.
+  - **Fim:** desligar apaga tudo (contêineres, builds, banco, saves, edições, rede, volumes e cache). Reiniciar ou desligar o PC equivale a desligar, e ele não volta sozinho.
+  - **Porta:** só a 8090 (jogo em `/`, API em `/api`, imagens em `/imagens`). Se estiver ocupada, para e diz quem usa, sem encerrar programas nem trocar de porta.
+  - **O que ele espera daqui:** `Dockerfile` na raiz, com a aplicação em `/app`, o conteúdo em `/app/content` e as imagens em `/app/content/assets`; migrações `.sql` em `src/infra/database/drizzle/migrations`, aplicáveis em ordem de nome num banco vazio; Postgres 17; variáveis `PORT`, `DATABASE_URL`, `LAB_ENABLED`, `CORS_ORIGIN` e `PUBLIC_ASSETS_URL`, sem outra obrigatória; `GET /health` com `contractVersion`, `GET /lab/config`, `GET /catalog/collections` e `GET /catalog/collections/:id/cards`. Mudar qualquer item exige avisar o autor, porque o script precisa mudar junto.
+  - Pró: o autor testa sem parar o desenvolvimento, com uma fonte só. Contra: os dois lados mexem no mesmo ambiente, e o script não tem trava contra duas subidas ao mesmo tempo.
+
 ## 4. Tarefas
 
 A entrega do Momento 2 termina com a pausa obrigatória do ROADMAP §3. O autor testa a versão com um humano e ajudantes de IA antes de autorizar explicitamente o Momento 3. A FEAT-25 a FEAT-28 e seus trabalhos preparatórios ficam bloqueados até essa autorização.
@@ -2004,3 +2013,4 @@ Acordo na v1.205, sem mudanças. A gravação do conteúdo (T-288) fica para o f
 | 1.169 | 2026-12-30 | D-259: lotes 3 a 9 da FEAT-60 em sequência, com validação única do frontend no fim. Sem código. |
 | 1.170 | 2026-12-30 | FEAT-60, lote 3 `acordado` pelo frontend (CONTRATO v1.205), sem mudanças. |
 | 1.171 | 2026-12-30 | FEAT-60, lote 3 entregue (T-284 a T-289, CONTRATO v1.206, devlog 339), sem validação do frontend. A gravação em `content/base/class.json` segue pendente (D-259): os efeitos esperam em `test/fixtures/feat-60-pending.json`. |
+| 1.172 | 2026-12-30 | D-260: ambiente de teste compartilhado com o frontend e o que ele espera deste repositório (devlog 340). Sem código. |

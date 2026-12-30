@@ -92,6 +92,7 @@ O aviso é o **único pedido** da resposta: sem outra lista de ações e sem per
 | Rodar os testes afetados (`tudo` só a pedido do autor) | `/testar` |
 | Registrar uma etapa no devlog | `/registrar-etapa` (a `/tarefa` já chama) |
 | Validar um arquivo de cartas | `/validar-cartas <arquivo>` |
+| Ligar, atualizar ou desligar o ambiente de teste (só a pedido do autor) | `/ambiente-teste` |
 
 **Ajustes por voz:** `/ajustes-voz` é a dinâmica padrão sempre que o autor abrir um chat de voz para passar ajustes, bugs ou melhorias, mesmo sem citar a skill. Um item por vez, só leitura até o "sim" do autor; depois dele, registra na spec e no devlog. A implementação vem depois, com `/tarefa T-xx` autorizada.
 
@@ -140,16 +141,30 @@ TypeScript, NestJS, Drizzle ORM, PostgreSQL, Docker Compose, Vitest, Supertest; 
 - **Estilo:** Prettier (sem ponto e vírgula, aspas simples, vírgula final es5). Rode `npm run format` antes de terminar.
 - **Verificação:** cada tarefa é verificada pelos testes, por comando (`curl`/`client.http`) e pelo roteiro de testes. Nenhum endpoint de depuração fora do laboratório.
 - **Commits (2026-12-29):** o agente principal faz o commit local ao fim da etapa, com os checks aplicáveis verdes, a entrada do devlog pronta e só os arquivos da etapa (`git add` com os caminhos, mais `.claude/tempo.jsonl`). Mensagem sempre **em inglês**, no formato `type/short description in lowercase` (ex.: `chore/backend foundation`). Push só com a aprovação do autor. O commit do agente **não** conta como revisão do autor. Subagentes não fazem commit, só sugerem a mensagem. Exceção: na `/ajustes-voz`, commit só se o autor pedir.
-- **Docker (manual, só o autor):** o agente **nunca** abre ou fecha o Docker Desktop nem roda/para containers (`docker compose up/down/start/stop/restart/build`, `docker run/stop`). Quando algo precisar do Docker (e2e, migração, roteiro de testes), **pare e peça ao autor**: abrir o Docker Desktop e qual comando rodar (ex.: `docker compose up -d postgres`); ao terminar, diga o que ele pode derrubar. Comandos só de leitura (`docker compose ps`, `docker compose logs`) são permitidos para conferir o estado.
+- **Docker (manual, só o autor):** o agente **nunca** abre ou fecha o Docker Desktop nem roda/para containers (`docker compose up/down/start/stop/restart/build`, `docker run/stop`). Quando algo precisar do Docker (e2e, migração, roteiro de testes), **pare e peça ao autor**: abrir o Docker Desktop e qual comando rodar (ex.: `docker compose up -d postgres`); ao terminar, diga o que ele pode derrubar. Comandos só de leitura (`docker compose ps`, `docker compose logs`) são permitidos para conferir o estado. Única exceção: o ambiente de teste, pelo script dele e a pedido do autor (seção "Ambiente de teste").
 - **Servidor do backend (manual, só o autor; 2026-11-17):** o agente **nunca** sobe nem para o backend (`npm run start:dev`, `npm run start`, `node dist/...`) nem encerra processos dele. Quando precisar do servidor no ar (roteiro de testes, `curl`, validação do frontend), **pare e peça ao autor**, como no Docker: qual comando rodar (ex.: `npm run start:dev`), a URL e como conferir (`curl http://localhost:3333/health`); ao terminar, diga o que ele pode parar. Os testes afetados (unitários e e2e) continuam com o agente. Ler o estado é permitido (ex.: `netstat` na porta, `curl` no servidor que o autor subiu).
 - **Comandos para o autor (2026-11-23):** o autor usa o **Git Bash**. Todo comando que ele precisa rodar vem **exato e pronto para colar**, em blocos numerados por terminal, começando com `cd /d/Github/Misadventure_Backend_V3`. Proibido: sintaxe PowerShell (`$env:X='…'`) e placeholders para ele substituir (`<CONTENT>`); use `X=valor comando` ou `export X="$(comando)"`. Diga o que parar antes (ex.: Ctrl+C no backend) e o que deve aparecer na saída.
 - **Mensagem para o frontend (2026-11-24):** sempre que o autor precisar levar algo ao frontend, entregue o **comando completo** para a sessão de lá (ex.: `/retorno-backend …`) num único bloco pronto para colar, já com todos os dados reais (URL, versões, IDs das campanhas, saídas que ele colou aqui, resultados esperados). Nunca use placeholders nem peça que ele monte ou complete a mensagem. Se o dado ainda não existe (ex.: saída de um comando que ele vai rodar), peça a saída primeiro e depois entregue o comando pronto.
 - **Datas** absolutas (AAAA-MM-DD) em tudo o que é registrado.
 
+## Ambiente de teste (2026-12-30)
+
+Ambiente descartável do jogo no Docker, **um só para os dois repositórios**, em http://localhost:8090. O script vive no frontend; detalhes e o que ele espera daqui: spec D-260.
+
+- Ligue, atualize ou desligue **só quando o autor pedir**, por texto ou voz ("liga / atualiza / desliga o ambiente de teste"), com `/ambiente-teste`. O pedido já é a autorização: não confirme, nem para desligar. Nunca por conta própria nem para validar uma tarefa.
+- Entra sempre o último commit dos dois lados. Avise o que não está commitado, mas não commite por isso. Não implemente, não corrija código e não crie saves, cartas nem cenários para ele.
+- Nada criado lá volta para o projeto. Desligar apaga tudo, e ele não volta sozinho depois de reiniciar o PC.
+- Só a porta 8090: se estiver ocupada, pare e diga quem usa. Não toque em `misadventures-postgres`, `misadventures-assets` nem nos servidores locais.
+- Nunca dois `on` ao mesmo tempo, contando o frontend. Se falhar, diga o motivo e pare; o script só é ajustado no frontend.
+- Mudou algo da lista da D-260 (`Dockerfile`, pasta ou formato das migrações, versão do Postgres, variável de ambiente, rotas de validação)? Termine com um **AVISO DE FRONTEND**.
+
 ## Escopo: só esta pasta
 
-- Trabalhe **somente dentro desta pasta** (`D:\Github\Misadventure_Backend_V3`). O frontend e qualquer outra pasta ficam fora, para leitura e para escrita.
-- Única exceção (autorizada em 2026-12-29): as pastas do próprio Claude Code em `~/.claude`: anexos do chat (`uploads/`) e saídas longas deste projeto, só para leitura; a memória deste projeto, para leitura e escrita.
+- Trabalhe **somente dentro desta pasta** (`D:\Github\Misadventure_Backend_V3`). Qualquer outra pasta fica fora, para leitura e para escrita, salvo as exceções abaixo.
+- Exceções autorizadas pelo autor:
+  - (2026-12-29) as pastas do próprio Claude Code em `~/.claude`: anexos do chat (`uploads/`) e saídas longas deste projeto, só para leitura; a memória deste projeto, para leitura e escrita.
+  - (2026-12-30) `D:\Github\Misadventure_Frontend_V3`: **só leitura**, e só quando for necessária. Nunca crie, edite nem apague nada lá.
+  - (2026-12-30) os três comandos do ambiente de teste (`on`, `off`, `sweep`), com o texto exato da `/ambiente-teste`.
 - Se uma tarefa exigir algo fora dela, **pare e peça ao autor**. Não contorne um bloqueio por outra ferramenta, script ou subagente.
 - O hook `.claude/hooks/scope-guard.mjs` bloqueia caminhos fora do projeto, segredos e comandos destrutivos; as permissões ficam em `.claude/settings.json`. Arquivos temporários ficam em `.tmp/` (ignorada pelo Git); apague no fim o que você criou.
 

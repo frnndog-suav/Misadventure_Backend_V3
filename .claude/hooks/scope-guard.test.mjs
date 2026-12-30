@@ -12,6 +12,8 @@ const CLAUDE_HOME = join(homedir(), '.claude')
 const MEMORY = join(CLAUDE_HOME, 'projects', ROOT.replace(/[^a-z0-9]/gi, '-'), 'memory', 'x.md')
 const UPLOAD = join(CLAUDE_HOME, 'uploads', 'x', 'a.md')
 const OUTSIDE = resolve(ROOT, '..', 'outro-projeto', 'a.ts')
+const FRONTEND = 'D:/Github/Misadventure_Frontend_V3'
+const TEST_ENV = `node ${FRONTEND}/scripts/test-env.mjs`
 
 const run = (input) => spawnSync(process.execPath, [GUARD], { input, encoding: 'utf8' }).status
 const call = (tool_name, tool_input) => run(JSON.stringify({ tool_name, tool_input, cwd: ROOT }))
@@ -35,6 +37,11 @@ cases('permite', ALLOWED, [
   ['rota HTTP que parece caminho', () => bash('curl -s http://localhost:3333/parties')],
   ['apagar um arquivo', () => bash('rm .tmp/a.txt')],
   ['push comum (quem pede aprovação é a permissão)', () => bash('git push origin main')],
+  ['ligar o ambiente de teste', () => bash(`${TEST_ENV} on`)],
+  ['desligar o ambiente de teste', () => bash(`${TEST_ENV} off`)],
+  ['limpar a sobra do ambiente de teste', () => bash(`${TEST_ENV} sweep`)],
+  ['ler o frontend', () => call('Read', { file_path: `${FRONTEND}/scripts/test-env.mjs` })],
+  ['ler o frontend pelo terminal', () => bash(`cat ${FRONTEND}/scripts/test-env.mjs`)],
 ])
 
 cases('bloqueia', BLOCKED, [
@@ -55,5 +62,16 @@ cases('bloqueia', BLOCKED, [
   ['git clean', () => bash('git clean -fd')],
   ['instalação global', () => bash('npm install -g typescript')],
   ['administrador', () => bash('sudo ls')],
-  ['entrada que não dá para conferir', () => run('isto não é JSON')],
+  ['ambiente de teste com argumento a mais', () => bash(`${TEST_ENV} on --x`)],
+  ['ambiente de teste encadeado', () => bash(`${TEST_ENV} on && ls`)],
+  ['outro script do frontend', () => bash(`node ${FRONTEND}/scripts/outro.mjs on`)],
+  ['editar o frontend', () => call('Edit', { file_path: `${FRONTEND}/scripts/test-env.mjs` })],
+  ['criar arquivo no frontend', () => call('Write', { file_path: `${FRONTEND}/novo.md` })],
+  ['redirecionar para o frontend', () => bash(`cat CLAUDE.md > ${FRONTEND}/novo.md`)],
+  ['copiar para o frontend', () => bash(`cp CLAUDE.md ${FRONTEND}/novo.md`)],
+  ['apagar no frontend', () => bash(`rm ${FRONTEND}/novo.md`)],
+  ['git no frontend', () => bash(`git -C ${FRONTEND} commit -m x`)],
+  ['ler segredo do frontend', () => call('Read', { file_path: `${FRONTEND}/.env` })],
+  ['ler pasta vizinha com nome parecido', () => call('Read', { file_path: `${FRONTEND}_2/a.md` })],
+  ['entrada que não dá para conferir',() => run('isto não é JSON')],
 ])

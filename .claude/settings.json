@@ -96,7 +96,10 @@
       "Bash(git switch *)",
       "PowerShell(git switch *)",
       "Bash(git checkout *)",
-      "PowerShell(git checkout *)"
+      "PowerShell(git checkout *)",
+      "Bash(node D:/Github/Misadventure_Frontend_V3/scripts/test-env.mjs on)",
+      "Bash(node D:/Github/Misadventure_Frontend_V3/scripts/test-env.mjs off)",
+      "Bash(node D:/Github/Misadventure_Frontend_V3/scripts/test-env.mjs sweep)"
     ],
     "ask": [
       "Edit(/.claude/settings*.json)",

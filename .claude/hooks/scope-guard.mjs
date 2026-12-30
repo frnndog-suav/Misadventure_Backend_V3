@@ -81,16 +81,23 @@ function isClaudeFolder(abs, access) {
   return /^[^/]+\/tool-results(\/|$)/.test(within(CLAUDE_PROJECT, abs) ?? '')
 }
 
+// Exceção autorizada pelo autor (2026-12-30): o repositório do frontend, SÓ para leitura.
+const FRONTEND = 'D:/Github/Misadventure_Frontend_V3'
+const isFrontendRead = (abs, access) => access === 'read' && within(FRONTEND, abs) !== null
+
+// Exceção autorizada pelo autor (2026-12-30): o ambiente de teste (spec D-260), só com o texto exato.
+const TEST_ENV_COMMANDS = new Set(['on', 'off', 'sweep'].map((action) => `node ${FRONTEND}/scripts/test-env.mjs ${action}`))
+
 const SECRET =
   /^(\.env(?!\.example$).*|.*\.(pem|key|pfx|p12|jks|keystore|kdbx|ppk|crt|cer|der)|id_(rsa|dsa|ecdsa|ed25519).*|\.netrc|\.pgpass|\.git-credentials|(credentials?|secrets?)(\.(json|ya?ml|txt|toml|ini|env))?)$/i
 const isSecret = (p) => p.split(/[\\/:]/).some((part) => SECRET.test(part))
 
-/** `access` ('read' ou 'edit') habilita a exceção das pastas do Claude; sem ele, só vale o projeto. */
+/** `access` ('read' ou 'edit') habilita as exceções (pastas do Claude, leitura do frontend); sem ele, só vale o projeto. */
 function checkPath(raw, cwd, access) {
   const p = expandVars(raw, cwd)
   if (isSecret(p)) block(`"${raw}" parece segredo (.env, chave, certificado ou credencial).`)
   const abs = toAbsolute(p, cwd)
-  if (!isInside(abs) && !isClaudeFolder(abs, access)) block(`"${raw}" fica fora do projeto (${ROOT}).`)
+  if (!isInside(abs) && !isClaudeFolder(abs, access) && !isFrontendRead(abs, access)) block(`"${raw}" fica fora do projeto (${ROOT}).`)
 }
 
 // ---------- Terminal: separar o comando em palavras ----------
@@ -184,7 +191,7 @@ const FILE_COMMANDS = words(
   'cd pushd chdir set-location sl push-location cat type get-content gc ls dir get-childitem gci tree head tail less more cp copy copy-item cpi mv move move-item mi rm del erase ' +
     'remove-item ri rmdir rd mkdir md new-item ni touch tee set-content add-content out-file ln find rsync robocopy xcopy tar unzip expand-archive code explorer start start-process invoke-item ii'
 )
-// Comandos que só leem: os únicos que alcançam as pastas do Claude pelo terminal.
+// Comandos que só leem: os únicos que alcançam as pastas do Claude e o frontend pelo terminal.
 const READ_ONLY = words('cat head tail wc diff grep ls get-content gc get-childitem gci select-string sls')
 const CD = words('cd pushd chdir set-location sl push-location')
 const PATTERN_FIRST = words('grep egrep fgrep rg sed awk gawk')
@@ -412,6 +419,7 @@ function analyze(src, state, shell, depth = 0) {
 function check({ tool_name: tool, tool_input: input = {}, cwd }) {
   const base = cwd ? toAbsolute(cwd, ROOT) : ROOT
   if (typeof input.command === 'string') {
+    if (tool === 'Bash' && TEST_ENV_COMMANDS.has(input.command)) return
     analyze(input.command, { cwd: base }, tool === 'PowerShell' ? 'ps' : 'bash')
     return
   }
