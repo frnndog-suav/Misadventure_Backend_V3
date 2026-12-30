@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises'
+
 import { describe, expect, it, vi } from 'vitest'
 
 import { UniqueEntityID } from '@/core/entities/unique-entity-id'
@@ -854,4 +856,22 @@ describe('REQ-351: Gladiador', () => {
     })
     expect(game.modifiers().attack).toBe(10)
   })
+})
+
+it('REQ-346: o conteúdo de fábrica traz os mesmos efeitos testados aqui', async () => {
+  const classes = JSON.parse(
+    await readFile('content/base/class.json', 'utf8')
+  ) as { playerClass: string; specializations: TSpecializationDefinition[] }[]
+  const rules = (effects: readonly TEffect[]) =>
+    effects.map((effect) => ({ ...effect, text: '' }))
+  const warrior = classes.find(({ playerClass }) => playerClass === 'warrior')!
+
+  expect(
+    warrior.specializations.map(({ id, effects }) => [id, rules(effects)])
+  ).toEqual([
+    ['knight', rules(knight.effects)],
+    ['barbarian', rules(barbarian.effects)],
+    ['swordsman', rules([withSword, swordDraw])],
+    ['gladiator', rules([cycleAttack])],
+  ])
 })

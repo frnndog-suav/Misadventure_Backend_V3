@@ -10,6 +10,7 @@ import {
   checkAbilityBoostBan,
   checkAbilityReveal,
   checkAbilityDurations,
+  checkAbilitySourcedEffects,
   checkAbilityPaymentRestrictions,
   checkEventCost,
   checkEventOutcomeEffect,
@@ -1329,6 +1330,7 @@ function checkAbility(
   checkAbilityBoostBan(ability, ofEnemy, field, report)
   checkAbilityPaymentRestrictions(ability, field, report)
   checkAbilityDurations(ability, field, report)
+  checkAbilitySourcedEffects(ability, field, report)
   if ((ability.form === 'channeled') !== (ability.channel !== null)) {
     report(`${field}.channel`, 'invalidAbility')
   }

@@ -22,6 +22,7 @@ import {
   makeZoneEffect,
 } from '../../../../../test/factories/make-card'
 
+import { makeLibraryAbility } from '../../../../../test/factories/make-library-ability'
 import { checkEventOutcomeEffect, EFFECT_KINDS } from '.'
 
 /** Problemas de uma carta sozinha, como `[campo, motivo]`. */
@@ -101,9 +102,9 @@ describe('REQ-337: impedir o Reforço fora de habilidade', () => {
 const unknown = <T>(value: unknown) => value as T
 
 describe('REQ-98: catálogo de variações (D-96, D-97)', () => {
-  it('REQ-98: as quatro uniões cobrem as 177 variações do catálogo validado', () => {
+  it('REQ-98: as quatro uniões cobrem as 183 variações do catálogo validado', () => {
     expect(Object.values(EFFECT_KINDS).map((kinds) => kinds.length)).toEqual([
-      46, 11, 61, 59,
+      50, 11, 63, 59,
     ])
   })
 
@@ -768,5 +769,210 @@ describe('REQ-99: citação conferida ao publicar (D-91)', () => {
         []
       )
     ).toEqual([])
+  })
+})
+
+describe('REQ-352: variantes da FEAT-60', () => {
+  const whole = {
+    cost: [],
+    duration: { kind: 'whileSourceActive' },
+    mark: 'buff',
+  } as const
+  const flat: TActivation = {
+    kind: 'modifierFlat',
+    changes: [{ modifier: 'attack', amount: 1 }],
+  }
+  const aura: TActivation = {
+    kind: 'combatAuraFlat',
+    changes: [{ modifier: 'defense', amount: 2 }],
+  }
+  const wounded: TTrigger = {
+    kind: 'whileHealthPercent',
+    percent: 50,
+    op: 'lte',
+  }
+  const armed: TTrigger = {
+    kind: 'whileEquipped',
+    slots: ['weapon'],
+    tags: ['espada'],
+  }
+  const strike: TTrigger = {
+    kind: 'onBasicAttack',
+    tags: [],
+    firstOfTurn: true,
+  }
+  const draw = {
+    cost: [],
+    trigger: strike,
+    activation: [{ kind: 'drawCards', count: 1 }],
+    duration: { kind: 'immediate' },
+    mark: null,
+    limit: { uses: 2, per: 'combat' },
+  } as const
+  const growth = {
+    cost: [],
+    trigger: { kind: 'onCombatCycleEnd' },
+    activation: [flat],
+    duration: { kind: 'untilNextCombatEnd' },
+    mark: 'buff',
+    limit: { uses: 4, per: 'combat' },
+  } as const
+  const valid: Partial<TEffect>[] = [
+    { ...whole, activation: [aura] },
+    { ...whole, trigger: wounded, activation: [flat] },
+    { ...whole, trigger: armed, activation: [flat] },
+    draw,
+    growth,
+  ]
+
+  it('REQ-352: equipamento e montaria aceitam as cinco', () => {
+    for (const effect of valid) {
+      expect(problems(gear(effect))).toEqual([])
+      expect(
+        problems(makeMountCard({ effects: [makeEffect(effect)] }))
+      ).toEqual([])
+    }
+  })
+
+  it('REQ-352: item, atributo e zona recusam no caminho do problema', () => {
+    const paths = [
+      'effects[0].activation[0]',
+      'effects[0].trigger',
+      'effects[0].trigger',
+      'effects[0].trigger',
+      'effects[0].trigger',
+    ]
+    valid.forEach((effect, index) => {
+      const refusal = [paths[index], 'unknownEffectKind']
+      expect(
+        problems(potion({ ...effect, cost: [{ kind: 'consumeSelf' }] }))
+      ).toContainEqual(refusal)
+      expect(
+        problems(
+          makeAttributeCard({
+            attributeKind: 'enhanced',
+            effects: [makeEffect(effect)],
+          })
+        )
+      ).toContainEqual(refusal)
+      const { mark: _mark, ...zoneEffect } = effect
+      expect(
+        problems(makeZoneCard({ effects: [makeZoneEffect(zoneEffect)] }))
+      ).toContainEqual(refusal)
+    })
+  })
+
+  it.each([
+    [
+      'condição com outra duração',
+      { ...growth, trigger: wounded, limit: undefined },
+      'effects[0].duration',
+    ],
+    [
+      'condição com ativação imediata',
+      { ...whole, trigger: armed, activation: [{ kind: 'heal', amount: 1 }] },
+      'effects[0].activation[0]',
+    ],
+    [
+      'condição com custo',
+      {
+        ...whole,
+        trigger: wounded,
+        activation: [flat],
+        cost: [{ kind: 'payGold', amount: 1 }],
+      },
+      'effects[0].cost',
+    ],
+    [
+      'momento com whileSourceActive',
+      { ...whole, trigger: strike, activation: [flat] },
+      'effects[0].duration',
+    ],
+    [
+      'momento com ativação que não executa',
+      { ...draw, activation: [{ kind: 'millDeck', count: 1, from: 'top' }] },
+      'effects[0].activation[0]',
+    ],
+    [
+      'aura com gatilho de momento',
+      { ...growth, activation: [aura] },
+      'effects[0].activation[0]',
+    ],
+    [
+      'aura com outra duração',
+      { ...whole, activation: [aura], duration: { kind: 'infinite' } },
+      'effects[0].activation[0]',
+    ],
+    [
+      'limite sem gatilho',
+      { ...whole, activation: [flat], limit: draw.limit },
+      'effects[0].limit',
+    ],
+    [
+      'limite em condição',
+      { ...whole, trigger: wounded, activation: [flat], limit: draw.limit },
+      'effects[0].limit',
+    ],
+    [
+      'encantamento extra em equipamento',
+      { ...whole, activation: [{ kind: 'extraEnchantment', count: 1 }] },
+      'effects[0].activation[0]',
+    ],
+  ] as [string, Partial<TEffect>, string][])(
+    'REQ-352: %s é recusado',
+    (_, effect, path) => {
+      expect(problems(gear(effect))).toContainEqual([path, 'unknownEffectKind'])
+    }
+  )
+
+  it('REQ-352: faixas de limit, percent e filtro do equipamento', () => {
+    expect(
+      problems(gear({ ...draw, limit: { uses: 0, per: 'combat' } }))
+    ).toEqual([['effects[0].limit.uses', 'outOfRange']])
+    expect(
+      problems(
+        gear({
+          ...whole,
+          trigger: { ...wounded, percent: 101 },
+          activation: [flat],
+        })
+      )
+    ).toEqual([['effects[0].trigger.percent', 'outOfRange']])
+    expect(
+      problems(
+        gear({
+          ...whole,
+          trigger: { kind: 'whileEquipped', slots: [], tags: [] },
+          activation: [flat],
+        })
+      )
+    ).toEqual([['effects[0].trigger', 'filterRequired']])
+  })
+
+  it('REQ-352: habilidade recusa os formatos novos', () => {
+    const ability = (effect: Partial<TEffect>) =>
+      makeEquipmentCard({
+        abilities: [
+          makeLibraryAbility({
+            form: 'passive',
+            target: 'self',
+            cost: [],
+            power: null,
+            effects: [makeEffect(effect)],
+          }),
+        ],
+      })
+    expect(problems(ability(growth))).toEqual(
+      expect.arrayContaining([
+        ['abilities[0].effects[0].trigger', 'unknownEffectKind'],
+        ['abilities[0].effects[0].limit', 'unknownEffectKind'],
+      ])
+    )
+    expect(
+      problems(ability({ ...growth, limit: undefined, activation: [aura] }))
+    ).toContainEqual([
+      'abilities[0].effects[0].activation[0]',
+      'unknownEffectKind',
+    ])
   })
 })

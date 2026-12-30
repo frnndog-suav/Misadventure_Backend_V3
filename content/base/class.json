@@ -180,8 +180,15 @@
             "text": "Pode pôr um encantamento além do limite nos próprios equipamentos.",
             "trigger": null,
             "cost": [],
-            "activation": [{ "kind": "extraEnchantment", "count": 1 }],
-            "duration": { "kind": "whileSourceActive" },
+            "activation": [
+              {
+                "kind": "extraEnchantment",
+                "count": 1
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
             "mark": "buff"
           }
         ],
@@ -1067,36 +1074,181 @@
         "name": "Cavaleiro",
         "additionalAttributes": ["wisdom"],
         "reinforcedAttributes": ["endurance"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Em combate, você e seus aliados ganham +2 de Defesa.",
+            "trigger": null,
+            "cost": [],
+            "activation": [
+              {
+                "kind": "combatAuraFlat",
+                "changes": [
+                  {
+                    "modifier": "defense",
+                    "amount": 2
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Em combate, você e seus aliados ganham +2 de Defesa."
       },
       {
         "id": "barbarian",
         "name": "Bárbaro",
         "additionalAttributes": ["spirit"],
         "reinforcedAttributes": ["strength", "endurance"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Com metade da vida ou menos, ganhe +3 de Ataque.",
+            "trigger": {
+              "kind": "whileHealthPercent",
+              "percent": 50,
+              "op": "lte"
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "attack",
+                    "amount": 3
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          },
+          {
+            "text": "Com um quarto da vida ou menos, ganhe mais +2 de Ataque.",
+            "trigger": {
+              "kind": "whileHealthPercent",
+              "percent": 25,
+              "op": "lte"
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "attack",
+                    "amount": 2
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Com metade da vida ou menos, ganhe +3 de Ataque. Com um quarto ou menos, o bônus passa a ser +5."
       },
       {
         "id": "swordsman",
         "name": "Espadachim",
         "additionalAttributes": ["dexterity"],
         "reinforcedAttributes": ["strength"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Com uma espada em uso, ganhe +10 de Precisão.",
+            "trigger": {
+              "kind": "whileEquipped",
+              "slots": ["weapon"],
+              "tags": ["espada"]
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "accuracy",
+                    "amount": 10
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "whileSourceActive"
+            },
+            "mark": "buff"
+          },
+          {
+            "text": "No seu primeiro ataque de cada turno com uma espada, compre 1 carta de atributo, até 2 por combate.",
+            "trigger": {
+              "kind": "onBasicAttack",
+              "tags": ["espada"],
+              "firstOfTurn": true
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "drawCards",
+                "count": 1
+              }
+            ],
+            "duration": {
+              "kind": "immediate"
+            },
+            "mark": null,
+            "limit": {
+              "uses": 2,
+              "per": "combat"
+            }
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Com uma espada em uso, ganhe +10 de Precisão. No seu primeiro ataque de cada turno, compre 1 carta de atributo, até 2 por combate."
       },
       {
         "id": "gladiator",
         "name": "Gladiador",
         "additionalAttributes": ["charisma"],
         "reinforcedAttributes": ["strength", "endurance"],
-        "effects": [],
+        "effects": [
+          {
+            "text": "Em combate, ganhe +1 de Ataque ao fim de cada ciclo, até +4.",
+            "trigger": {
+              "kind": "onCombatCycleEnd"
+            },
+            "cost": [],
+            "activation": [
+              {
+                "kind": "modifierFlat",
+                "changes": [
+                  {
+                    "modifier": "attack",
+                    "amount": 1
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "kind": "untilNextCombatEnd"
+            },
+            "mark": "buff",
+            "limit": {
+              "uses": 4,
+              "per": "combat"
+            }
+          }
+        ],
         "flavorText": null,
-        "description": null
+        "description": "Em combate, ganhe +1 de Ataque ao fim de cada ciclo, até +4."
       }
     ]
   }

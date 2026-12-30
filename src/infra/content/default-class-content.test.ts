@@ -12,6 +12,18 @@ type TSpec = {
   flavorText: string | null
 }
 
+/** Só as especializações com efeito têm texto (CONTRATO FEAT-60). */
+const DESCRIPTIONS: Record<string, string> = {
+  'arcane-smith':
+    'Pode pôr um encantamento além do limite nos próprios equipamentos.',
+  knight: 'Em combate, você e seus aliados ganham +2 de Defesa.',
+  barbarian:
+    'Com metade da vida ou menos, ganhe +3 de Ataque. Com um quarto ou menos, o bônus passa a ser +5.',
+  swordsman:
+    'Com uma espada em uso, ganhe +10 de Precisão. No seu primeiro ataque de cada turno, compre 1 carta de atributo, até 2 por combate.',
+  gladiator: 'Em combate, ganhe +1 de Ataque ao fim de cada ciclo, até +4.',
+}
+
 async function realClasses() {
   const raw = JSON.parse(await readFile('content/base/class.json', 'utf8'))
   return raw as {
@@ -36,11 +48,7 @@ it('REQ-275: as 12 classes da base têm texto e 4 especializações cada', async
       // Efeito e texto andam juntos (REQ-346).
       expect(option.effects.length > 0).toBe(option.description !== null)
       expect(option.flavorText ?? null).toBeNull()
-      expect(option.description).toBe(
-        option.id === 'arcane-smith'
-          ? 'Pode pôr um encantamento além do limite nos próprios equipamentos.'
-          : null
-      )
+      expect(option.description).toBe(DESCRIPTIONS[option.id] ?? null)
     }
   }
 })

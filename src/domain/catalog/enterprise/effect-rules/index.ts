@@ -798,6 +798,12 @@ export function checkEffects(card: TEffectSource, report: TEffectReport): void {
     }
 
     checkNode(draft.duration, DURATIONS, `${path}.duration`, report)
+    checkSourcedEffect(
+      draft,
+      path,
+      ['specialization', 'equipment', 'mount'].includes(card.type),
+      report
+    )
 
     // README 13.6: instantâneo não marca; com duração, buff ou debuff.
     // Duração desconhecida já foi reportada acima.
@@ -815,6 +821,116 @@ export function checkEffects(card: TEffectSource, report: TEffectReport): void {
       }
     }
   })
+}
+
+const PASSIVE_CONDITIONS = new Set(['whileHealthPercent', 'whileEquipped'])
+const COMBAT_MOMENTS = new Set(['onBasicAttack', 'onCombatCycleEnd'])
+/** Gatilhos que podem repetir no combate; os de entrada acontecem uma vez só. */
+const LIMITED_TRIGGERS = new Set([
+  ...COMBAT_MOMENTS,
+  'onEnemyDefeated',
+  'onEnemyCategoryDefeated',
+  'onCombatFleeAttempt',
+  'onAbilityUsed',
+  'onElementAbilityUsed',
+  'onElementalAdvantageHit',
+  'onElementDamageTaken',
+  'onAttackedByEnemyBehavior',
+])
+const PASSIVE_ACTIVATIONS = new Set([
+  'modifierFlat',
+  'modifierPercent',
+  'combatAuraFlat',
+])
+const MOMENT_ACTIVATIONS = new Set([
+  'gainGold',
+  'loseGold',
+  'heal',
+  'loseLife',
+  'gainPeak',
+  'restoreVigor',
+  'modifierFlat',
+  'modifierPercent',
+  'drawCards',
+  'removeDebuffs',
+  'removeBuffs',
+])
+const kindOf = (node: unknown) =>
+  isRec(node) && typeof node.kind === 'string' ? node.kind : undefined
+
+/**
+ * REQ-352: condições, momentos do combate, aura e `limit` só em especialização,
+ * equipamento e montaria, nas combinações que o motor executa.
+ */
+function checkSourcedEffect(
+  draft: Rec,
+  path: string,
+  sourced: boolean,
+  report: TEffectReport
+): void {
+  const trigger = kindOf(draft.trigger) ?? ''
+  const duration = kindOf(draft.duration) ?? ''
+  const activation = Array.isArray(draft.activation) ? draft.activation : []
+  const free = !Array.isArray(draft.cost) || draft.cost.length === 0
+  const condition = PASSIVE_CONDITIONS.has(trigger)
+  const moment = COMBAT_MOMENTS.has(trigger)
+  const refuse = (field: string) => report(field, 'unknownEffectKind')
+  const refuseOutside = (allowed: ReadonlySet<string>) =>
+    activation.forEach((entry, index) => {
+      if (!allowed.has(kindOf(entry) ?? ''))
+        refuse(`${path}.activation[${index}]`)
+    })
+
+  if ((condition || moment) && !sourced) refuse(`${path}.trigger`)
+  else if (condition) {
+    if (!free) refuse(`${path}.cost`)
+    if (duration !== 'whileSourceActive') refuse(`${path}.duration`)
+    refuseOutside(PASSIVE_ACTIVATIONS)
+  } else if (moment) {
+    if (duration === 'whileSourceActive' || !COMBAT_DURATIONS.has(duration))
+      refuse(`${path}.duration`)
+    refuseOutside(MOMENT_ACTIVATIONS)
+  }
+  if (!condition) {
+    const passive =
+      draft.trigger === null && free && duration === 'whileSourceActive'
+    activation.forEach((entry, index) => {
+      if (
+        kindOf(entry) === 'combatAuraFlat' &&
+        !(sourced && passive) &&
+        !moment
+      )
+        refuse(`${path}.activation[${index}]`)
+    })
+  }
+  if (draft.limit !== undefined) {
+    if (!sourced || !LIMITED_TRIGGERS.has(trigger)) refuse(`${path}.limit`)
+    else if (!isRec(draft.limit) || !inRange(draft.limit.uses, GE1))
+      report(`${path}.limit.uses`, 'outOfRange')
+  }
+}
+
+/** REQ-352: nada disso existe em habilidade, de jogador ou de inimigo. */
+export function checkAbilitySourcedEffects(
+  ability: TExecutableAbility,
+  path: string,
+  report: TEffectReport
+): void {
+  for (const [name, effects] of [
+    ['effects', ability.effects],
+    ['amplify.effectsPerUnit', ability.amplify?.effectsPerUnit ?? []],
+  ] as const)
+    effects.forEach((effect, index) => {
+      const field = `${path}.${name}[${index}]`
+      const trigger = effect.trigger?.kind ?? ''
+      if (PASSIVE_CONDITIONS.has(trigger) || COMBAT_MOMENTS.has(trigger))
+        report(`${field}.trigger`, 'unknownEffectKind')
+      effect.activation.forEach(({ kind }, entry) => {
+        if (kind === 'combatAuraFlat' || kind === 'extraEnchantment')
+          report(`${field}.activation[${entry}]`, 'unknownEffectKind')
+      })
+      if (effect.limit) report(`${field}.limit`, 'unknownEffectKind')
+    })
 }
 
 /** Variantes de FEAT-11 executáveis fora de combate e durações do encontro. */
