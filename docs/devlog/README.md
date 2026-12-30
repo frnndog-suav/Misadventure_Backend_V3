@@ -354,3 +354,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 324 | T-268 e T-269 | [Presença Opressora no conteúdo e entrega](324-T-268-T-269.md) | aguardando revisão |
 | 325 | FEAT-39 e FEAT-56 a FEAT-59 | [Retorno parcial da integração](325-integracao-parcial.md) | aguardando revisão |
 | 326 | FEAT-39 e FEAT-56 a FEAT-59 | [Campanhas adicionais de integração](326-integracao-adicional.md) | validação parcial |
+| 327 | FEAT-57 e FEAT-59 | [Revelação em combate e análise do descarte](327-integracao-adicional.md) | validação parcial |

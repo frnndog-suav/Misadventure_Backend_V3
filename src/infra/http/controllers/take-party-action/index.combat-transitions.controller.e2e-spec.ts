@@ -56,6 +56,7 @@ describe('FEAT-50 — transições com alvos e vida (e2e, T-249)', () => {
         {
           ...base,
           id: 't251-scan',
+          name: 'Sondagem',
           target: 'self',
           power: null,
           effects: [
@@ -67,7 +68,7 @@ describe('FEAT-50 — transições com alvos e vida (e2e, T-249)', () => {
                 {
                   kind: 'revealEnemyInfo',
                   target: 'allEnemies',
-                  info: ['vigor'],
+                  info: ['abilities', 'vigor'],
                 },
               ],
               duration: { kind: 'immediate' },
@@ -199,13 +200,16 @@ describe('FEAT-50 — transições com alvos e vida (e2e, T-249)', () => {
       expect.objectContaining({
         type: 'combatEnemyInfoRevealed',
         targetIds: [enemyId],
-        info: ['vigor'],
+        info: ['abilities', 'vigor'],
       })
     )
     const saved = await request(server())
       .get('/parties/' + id)
       .expect(200)
-    expect(saved.body.combat.enemies[0].revealedInfo).toEqual(['vigor'])
+    expect(saved.body.combat.enemies[0].revealedInfo).toEqual([
+      'abilities',
+      'vigor',
+    ])
   })
 
   const previewBoost = (id: string, body: object) =>
@@ -288,7 +292,7 @@ describe('FEAT-50 — transições com alvos e vida (e2e, T-249)', () => {
   })
 
   it('REQ-338/REQ-339: em grupo, o único alvo impede o Reforço', async () => {
-    const { id, body, turn, enemyId } = await combat(1)
+    const { id, body, turn, enemyId, mend } = await combat(1)
     const boostCopyIds = [body.combat.boostableCards[0].copyId]
     expect(body.combat.boostTargetIds).toEqual([enemyId])
     const mine = eq(parties.id, id)
@@ -300,6 +304,7 @@ describe('FEAT-50 — transições com alvos e vida (e2e, T-249)', () => {
     abilities.push({
       ...abilities[0],
       id: 't267-presence',
+      name: 'Presen\u00e7a Opressora',
       form: 'passive',
       target: 'self',
       power: null,
@@ -341,6 +346,27 @@ describe('FEAT-50 — transições com alvos e vida (e2e, T-249)', () => {
       attackTargetIds: [enemyId],
       boostTargetIds: [],
     })
+
+    // REQ-338, FEAT-59: a habilidade fica visivel sem liberar o Reforco.
+    expect(saved.body.combat.enemies[0].revealedInfo).toEqual([])
+    const scan = await act(id, { ...mend, abilityId: 't251-scan' })
+    expect(scan.body.combatUpdates).toContainEqual(
+      expect.objectContaining({
+        type: 'combatEnemyInfoRevealed',
+        targetIds: [enemyId],
+        info: ['abilities', 'vigor'],
+      })
+    )
+    const reopened = await request(server())
+      .get('/parties/' + id)
+      .expect(200)
+    for (const view of [scan.body.combat, reopened.body.combat]) {
+      expect(view.enemies[0].revealedInfo).toContain('abilities')
+      expect(view.boostTargetIds).toEqual([])
+      expect(view.card.enemies[0].abilities).toContainEqual(
+        expect.objectContaining({ id: 't267-presence' })
+      )
+    }
   })
 
   it('REQ-332: com o recrutamento aberto, a escolha vem antes', async () => {
