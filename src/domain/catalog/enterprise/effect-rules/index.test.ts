@@ -855,7 +855,7 @@ describe('REQ-352: variantes da FEAT-60', () => {
           })
         )
       ).toContainEqual(refusal)
-      const zoneEffect: Partial<typeof effect> = { ...effect }
+      const zoneEffect: Record<string, unknown> = { ...effect }
       delete zoneEffect.mark
       expect(
         problems(makeZoneCard({ effects: [makeZoneEffect(zoneEffect)] }))
