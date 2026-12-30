@@ -247,19 +247,40 @@ function elementalRelation(
 
 export function elementalRules(
   statuses: readonly TPlayerStatus[],
-  bonusPercent?: number
+  bonusPercent?: number,
+  passiveAdvantage: readonly number[] = []
 ) {
   const entries = statuses.flatMap(({ activation }) => activation)
+  // Entre passivos e status vale o maior (REQ-357).
+  const advantages = [
+    ...passiveAdvantage,
+    ...entries.flatMap((entry) =>
+      entry.kind === 'elementalAdvantageOverride' ? [entry.percent] : []
+    ),
+  ]
   return {
     bonusPercent,
     inverted: entries.some(({ kind }) => kind === 'invertElementalRelations'),
     ignoreDisadvantage: entries.some(
       ({ kind }) => kind === 'ignoreElementalDisadvantage'
     ),
-    advantagePercent: entries.findLast(
-      (entry) => entry.kind === 'elementalAdvantageOverride'
-    )?.percent,
+    advantagePercent: advantages.length ? Math.max(...advantages) : undefined,
   }
+}
+
+/** As regras do jogador ao usar este elemento, com o que vem das fontes dele. */
+export function playerElementalRules(
+  player: Pick<
+    CombatPlayer,
+    'statuses' | 'elementBonuses' | 'elementalAdvantages'
+  >,
+  element: TElement | null
+) {
+  return elementalRules(
+    player.statuses ?? [],
+    element ? player.elementBonuses?.[element] : undefined,
+    player.elementalAdvantages
+  )
 }
 
 type CombatEnemy = {
@@ -522,6 +543,8 @@ export type CombatPlayer = {
   brokenEquipment?: readonly TEquipmentSlot[]
   /** Bônus de efetividade por elemento dos encantamentos ligados (REQ-148). */
   elementBonuses?: Readonly<Partial<Record<TElement, number>>>
+  /** `elementalAdvantageOverride` passivos das fontes em uso (REQ-357). */
+  elementalAdvantages?: readonly number[]
   equippedSlots?: readonly TEquipmentSlot[]
   snapshot?: TPlayerState
   boostedAttack?: number
@@ -1315,10 +1338,7 @@ export function resolvePlayerAbility(
         config,
         roll,
         targets: [target],
-        elemental: elementalRules(
-          player.statuses ?? [],
-          ability.element ? player.elementBonuses?.[ability.element] : undefined
-        ),
+        elemental: playerElementalRules(player, ability.element),
       })
       attacked = true
       missed ||= result.hit === false
@@ -1382,12 +1402,7 @@ export function resolvePlayerAbility(
             ],
             config,
             roll,
-            elemental: elementalRules(
-              player.statuses ?? [],
-              ability.element
-                ? player.elementBonuses?.[ability.element]
-                : undefined
-            ),
+            elemental: playerElementalRules(player, ability.element),
           })
           const beforeHit = current
           current = damageEnemy(current, enemy.id, result.damage, config)

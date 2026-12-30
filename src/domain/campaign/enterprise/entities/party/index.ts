@@ -60,6 +60,7 @@ import type {
 } from '@/domain/catalog/enterprise/value-objects/effect'
 import {
   combatAurasOf,
+  passiveApplies,
   type TCombatAura,
   wearsMatching,
 } from '@/domain/campaign/enterprise/passive-effects'
@@ -3335,6 +3336,10 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         equipment.filter((card) => equipmentWorks(card, player.peak)),
         player.equipmentStates
       ),
+      elementalAdvantages: this.passiveActivations(player, cards).flatMap(
+        (entry) =>
+          entry.kind === 'elementalAdvantageOverride' ? [entry.percent] : []
+      ),
       equippedSlots: EQUIPMENT_SLOTS.filter(
         (slot) => player.equipment[slot] !== null
       ),
@@ -3395,6 +3400,50 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
   }
 
   /**
+   * Fontes de passivos do jogador (REQ-344): especializações ativas,
+   * equipamentos em uso que funcionam e a montaria.
+   */
+  private passiveSources(
+    owner: TPlayerState,
+    cards: ReadonlyMap<string, TCard>
+  ) {
+    const equipment = EQUIPMENT_SLOTS.flatMap((slot) => {
+      const card = this.equippedCard(owner, slot, cards)
+      return card &&
+        !owner.brokenEquipment?.includes(slot) &&
+        equipmentWorks(card, owner.peak)
+        ? [card]
+        : []
+    })
+    const mount = mountCardOf(owner, cards)
+    return {
+      sources: [
+        ...activeSpecializations(owner.specializations),
+        ...equipment,
+        ...(mount ? [mount] : []),
+      ],
+      context: {
+        health: owner.health,
+        maxHealth: maxHealthOf(owner),
+        equipment,
+      },
+    }
+  }
+
+  /** O que os passivos dessas fontes fazem agora (D-255). */
+  private passiveActivations(
+    owner: TPlayerState,
+    cards: ReadonlyMap<string, TCard>
+  ) {
+    const { sources, context } = this.passiveSources(owner, cards)
+    return sources.flatMap(({ effects }) =>
+      effects.flatMap((effect) =>
+        passiveApplies(effect, context) ? effect.activation : []
+      )
+    )
+  }
+
+  /**
    * Auras que valem para o jogador no combate (REQ-348): as dele e as dos
    * participantes de pé. `state` ausente = o combate ainda não começou.
    */
@@ -3404,27 +3453,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     state: TCombatState | null | undefined
   ): TCombatAura[] {
     const from = (owner: TPlayerState) => {
-      const equipment = EQUIPMENT_SLOTS.flatMap((slot) => {
-        const card = this.equippedCard(owner, slot, cards)
-        return card &&
-          !owner.brokenEquipment?.includes(slot) &&
-          equipmentWorks(card, owner.peak)
-          ? [card]
-          : []
-      })
-      const mount = mountCardOf(owner, cards)
-      return combatAurasOf(
-        [
-          ...activeSpecializations(owner.specializations),
-          ...equipment,
-          ...(mount ? [mount] : []),
-        ],
-        {
-          health: owner.health,
-          maxHealth: maxHealthOf(owner),
-          equipment,
-        }
-      )
+      const { sources, context } = this.passiveSources(owner, cards)
+      return combatAurasOf(sources, context)
     }
     const allies = state?.group
       ? this.standingCombatMembers(state).filter(
@@ -3673,7 +3703,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         combatIsTerminal(state, player.health)
       )
         return left('wrongCombatPhase')
-      const escape = this.combatEscape(state, player)
+      const escape = this.combatEscape(state, player, cards, false)
       if (escape.unavailableReason) return left(escape.unavailableReason)
       const restricted =
         escape.vigorCost > 0 && restrictedDebit(player, cards, 'spendVigor')
@@ -6420,6 +6450,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         shield,
         passiveDefenses,
         elementBonuses,
+        elementalAdvantages,
       } = this.combatPlayer(
         player,
         cards,
@@ -6437,6 +6468,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         shield,
         passiveDefenses,
         elementBonuses,
+        elementalAdvantages,
         healer: () => this.supportsAllies(state, memberId, player, cards),
       }
     })
@@ -7105,7 +7137,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
   private escapeOption(
     player: TPlayerState,
     baseThreshold: number,
-    noEscape: boolean
+    noEscape: boolean,
+    cards: ReadonlyMap<string, TCard>
   ) {
     const automatic = player.automaticEventEscape === true
     const vigorCost = automatic
@@ -7114,19 +7147,23 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
           1,
           Math.floor((player.peak * this.props.config.escapeVigorPercent) / 100)
         )
-    const threshold = player.statuses
-      .flatMap(({ activation }) => activation)
-      .reduce((value, effect) => {
-        if (effect.kind === 'fleeTargetOverride') return effect.value
-        if (effect.kind === 'fleeTargetModifier')
-          return (
-            value +
-            (effect.amount === 'minusHandCount'
-              ? -player.hand.length
-              : effect.amount)
-          )
-        return value
-      }, baseThreshold)
+    // Os passivos entram antes: um valor fixo ativo os troca (REQ-358).
+    const threshold = [
+      ...this.passiveActivations(player, cards).filter(
+        ({ kind }) => kind === 'fleeTargetModifier'
+      ),
+      ...player.statuses.flatMap(({ activation }) => activation),
+    ].reduce((value, effect) => {
+      if (effect.kind === 'fleeTargetOverride') return effect.value
+      if (effect.kind === 'fleeTargetModifier')
+        return (
+          value +
+          (effect.amount === 'minusHandCount'
+            ? -player.hand.length
+            : effect.amount)
+        )
+      return value
+    }, baseThreshold)
     const unavailableReason =
       noEscape || (!automatic && player.peak === 0)
         ? ('escapeForbidden' as const)
@@ -7139,21 +7176,20 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
   private eventEscape(
     encounter: TEventEncounter,
     player: TPlayerState,
-    cards?: ReadonlyMap<string, TCard>
+    cards: ReadonlyMap<string, TCard>
   ) {
     const escape = this.escapeOption(
       player,
       encounter.card?.escapeThreshold ?? 10,
-      encounter.card?.noEscape ?? false
+      encounter.card?.noEscape ?? false,
+      cards
     )
     return {
       ...escape,
       unavailableReason: encounter.payments.length
         ? ('eventPaymentStarted' as const)
         : (escape.unavailableReason ??
-          (cards &&
-          escape.vigorCost > 0 &&
-          restrictedDebit(player, cards, 'spendVigor')
+          (escape.vigorCost > 0 && restrictedDebit(player, cards, 'spendVigor')
             ? ('paymentRestricted' as const)
             : null)),
     }
@@ -7162,18 +7198,20 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
   private combatEscape(
     state: TCombatState,
     player: TPlayerState,
-    cards?: ReadonlyMap<string, TCard>
+    cards: ReadonlyMap<string, TCard>,
+    checkRestrictions = true
   ) {
     const escape = this.escapeOption(
       player,
       state.card.escapeThreshold ?? this.config.combatEscapeThreshold,
-      state.card.noEscape
+      state.card.noEscape,
+      cards
     )
     return {
       ...escape,
       unavailableReason:
         escape.unavailableReason ??
-        (cards &&
+        (checkRestrictions &&
         escape.vigorCost > 0 &&
         restrictedDebit(player, cards, 'spendVigor')
           ? ('paymentRestricted' as const)
@@ -7191,7 +7229,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       this.settleCombat(index, state, player, cards)
       return
     }
-    const escape = this.combatEscape(state, player)
+    const escape = this.combatEscape(state, player, cards, false)
     if (escape.unavailableReason) {
       this.settleCombat(index, state, player, cards)
       return

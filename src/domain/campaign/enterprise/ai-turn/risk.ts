@@ -6,7 +6,7 @@ import {
   damageEnemy,
   estimateCombatDamage,
   elementalDefense,
-  elementalRules,
+  playerElementalRules,
   enemyTarget,
   modifiersAgainst,
   currentEnemyBlock,
@@ -26,6 +26,7 @@ export type Fighter = Pick<
   | 'statuses'
   | 'passiveDefenses'
   | 'elementBonuses'
+  | 'elementalAdvantages'
 > & { memberId: string; healer?: () => boolean }
 type Action = {
   targetId?: string
@@ -95,10 +96,7 @@ export function combatEstimate(
                   ),
                   targets,
                   element,
-                  elemental: elementalRules(
-                    actor.statuses ?? [],
-                    element ? actor.elementBonuses?.[element] : undefined
-                  ),
+                  elemental: playerElementalRules(actor, element),
                   config,
                 }
               : {
@@ -107,10 +105,7 @@ export function combatEstimate(
                   targets,
                   element,
                   config,
-                  elemental: elementalRules(
-                    actor.statuses ?? [],
-                    element ? actor.elementBonuses?.[element] : undefined
-                  ),
+                  elemental: playerElementalRules(actor, element),
                 }
           )
           const expected = probability * result.damage

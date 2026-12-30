@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { describe, expect, it, vi } from 'vitest'
 
 import { UniqueEntityID } from '@/core/entities/unique-entity-id'
+import { SeededRng } from '@/core/rng/seeded-rng'
 import type { TCombatUpdate } from '@/domain/campaign/enterprise/combat'
 import { combatEstimate } from '@/domain/campaign/enterprise/ai-turn/risk'
 import { handCopiesOf } from '@/domain/campaign/enterprise/random-event'
@@ -20,6 +21,7 @@ import type {
   TEnemyType,
   TEquipmentCard,
   TExecutableAbility,
+  TRandomEventCard,
   TSpecializationDefinition,
 } from '@/domain/catalog/enterprise/value-objects/card'
 import type { TEffect } from '@/domain/catalog/enterprise/value-objects/effect'
@@ -33,6 +35,7 @@ import {
   makeEffect,
   makeEnemy,
   makeEquipmentCard,
+  makeRandomEventCard,
   makeUrbanZoneCard,
 } from '../../../../../test/factories/make-card'
 import {
@@ -91,6 +94,11 @@ type TSetup = {
   enemies?: number
   /** Um bloco por item, sobre `enemy`; troca `enemies`. */
   blocks?: Partial<TEnemy>[]
+  /** Troca o combate por este evento no baralho da zona. */
+  event?: TRandomEventCard
+  escapeThreshold?: number
+  noEscape?: boolean
+  seed?: number
   /** No combate em grupo, a vez da campanha é do aliado, que já agiu no ciclo. */
   allyTurn?: boolean
 }
@@ -104,6 +112,10 @@ function setup({
   enemies = 1,
   blocks = Array.from({ length: enemies }, () => ({})),
   allyTurn = false,
+  event,
+  escapeThreshold,
+  noEscape = false,
+  seed,
 }: TSetup) {
   const harbor = makeUrbanZoneCard({ zoneActions: ['startEvent'] })
   const sword = makeEquipmentCard({
@@ -116,6 +128,8 @@ function setup({
   })
   const block = makeEnemy({ health: 500, abilities: [], ...enemy })
   const combatCard = makeCombatEventCard({
+    escapeThreshold,
+    noEscape,
     goodOutcome: noOutcome,
     badOutcome: noOutcome,
     enemies: blocks.map((override) => ({
@@ -137,7 +151,10 @@ function setup({
   const dimension = makeDimensionCard({
     id: 'fixture.test-dimension',
     eventDecks: [
-      { zoneType: 'urban', cards: [{ cardId: combatCard.id, copies: 1 }] },
+      {
+        zoneType: 'urban',
+        cards: [{ cardId: (event ?? combatCard).id, copies: 1 }],
+      },
     ],
   })
   const memberId = new UniqueEntityID(me)
@@ -172,6 +189,7 @@ function setup({
     turn: { round: 1, memberId, actionPoints: 3 },
     config: GAME_CONFIG_DEFAULTS,
     rewardDecks: [{ zoneType: 'urban', cards: [] }],
+    ...(seed !== undefined && { rngState: SeededRng.fromSeed(seed).state() }),
   })
   const repository = new InMemoryPartiesRepository()
   vi.spyOn(repository, 'findById').mockImplementation(async () => party)
@@ -179,7 +197,14 @@ function setup({
     party = updated
   })
   const catalog = new InMemoryCardCatalog()
-  const cards: TCard[] = [combatCard, dimension, harbor, strength, sword]
+  const cards: TCard[] = [
+    combatCard,
+    dimension,
+    harbor,
+    strength,
+    sword,
+    ...(event ? [event] : []),
+  ]
   catalog.cards = cards
   catalog.classes = [makeClassDefinition({ specializations })]
   const sut = new TakePartyActionUseCase(
@@ -312,6 +337,10 @@ function setup({
       if (result.isLeft()) throw new Error(String(result.value))
       return result.value.preview
     },
+    escapeThreshold: () =>
+      party.describeCombat(cardMap)?.escape.threshold ??
+      party.describeRandomEvent(cardMap)!.escape!.threshold,
+    escape: () => accept({ type: 'escapeCombat', ...turn() }),
     forecast: () => party.combatForecast(cardMap)!,
     attackAt: (target: number) =>
       accept({
@@ -1159,6 +1188,237 @@ describe('REQ-354 a REQ-356: bônus contra um tipo de inimigo', () => {
     expect([dealt(me, 0), dealt('ally-1', 0), dealt('ally-1', 1)]).toEqual([
       5, 9, 5,
     ])
+  })
+})
+
+const easierEscape = (amount: number) =>
+  passive([{ kind: 'fleeTargetModifier', amount }])
+
+describe('REQ-358: Mestre das Sombras', () => {
+  const shadow = spec('shadow-master', 'Mestre das Sombras', [
+    passive([
+      { kind: 'modifierFlat', changes: [{ modifier: 'evasion', amount: 8 }] },
+    ]),
+    easierEscape(-3),
+  ])
+  const monk = caster({ evasion: 26 })
+  const event = makeRandomEventCard({
+    requirements: [{ id: 'gold', text: '10', kind: 'payGold', amount: 10 }],
+    goodOutcome: noOutcome,
+    badOutcome: noOutcome,
+    escapeThreshold: null,
+  })
+
+  it('REQ-358: Esquiva 44 com a parcela dele, e 33 sem a trava', async () => {
+    const game = setup({ specializations: [shadow], player: monk })
+    await game.start()
+    expect(game.modifiers().evasion).toBe(44)
+    expect(game.breakdown().evasion).toContainEqual({
+      label: 'Mestre das Sombras',
+      operation: 'add',
+      amount: 8,
+    })
+
+    const locked = setup({
+      specializations: [shadow],
+      deckLockMet: false,
+      player: monk,
+    })
+    await locked.start()
+    expect(locked.modifiers().evasion).toBe(33)
+    expect(locked.escapeThreshold()).toBe(10)
+  })
+
+  it('REQ-358: o valor para fugir é 7 em combate e em evento', async () => {
+    const combat = setup({ specializations: [shadow] })
+    await combat.start()
+    expect(combat.escapeThreshold()).toBe(7)
+
+    const encounter = setup({ specializations: [shadow], event })
+    await encounter.start()
+    expect(encounter.escapeThreshold()).toBe(7)
+  })
+
+  it('REQ-358: total 7 falha e 8 foge, com o mesmo custo em Vigor', async () => {
+    const outcomes = new Map<number, boolean>()
+    for (let seed = 1; seed <= 200 && outcomes.size < 20; seed++) {
+      const game = setup({ specializations: [shadow], seed })
+      await game.start()
+      const attempt = (await game.escape()).find(
+        (update) => update.type === 'combatEscapeAttempted'
+      )!
+      expect(attempt).toMatchObject({ threshold: 7, vigorSpent: 6 })
+      outcomes.set(attempt.total!, attempt.succeeded)
+    }
+    expect(outcomes.get(7)).toBe(false)
+    expect(outcomes.get(8)).toBe(true)
+  })
+
+  it('REQ-358: "Sem fuga" continua valendo', async () => {
+    const game = setup({ specializations: [shadow], noEscape: true })
+    await game.start()
+
+    await expect(game.escape()).rejects.toThrow('escapeForbidden')
+  })
+
+  it('REQ-358: um valor fixo ativo troca o resultado depois do passivo', async () => {
+    const game = setup({
+      specializations: [shadow],
+      player: {
+        statuses: [
+          {
+            statusId: 'fixed',
+            sourceCardId: 'fixture.sword',
+            effectIndex: 0,
+            text: 'Fugir pede 5.',
+            mark: 'buff',
+            activation: [{ kind: 'fleeTargetOverride', value: 5 }],
+            duration: { kind: 'infinite' },
+            remaining: null,
+          },
+        ],
+      },
+    })
+    await game.start()
+
+    expect(game.escapeThreshold()).toBe(5)
+  })
+
+  it('REQ-360: no equipamento em uso, soma com o da especialização; quebrado, não', async () => {
+    const weapon = { effects: [easierEscape(3)] }
+    const game = setup({ specializations: [shadow], weapon })
+    await game.start()
+    expect(game.escapeThreshold()).toBe(10)
+
+    const broken = setup({
+      specializations: [shadow],
+      weapon,
+      player: { brokenEquipment: ['weapon'] },
+    })
+    await broken.start()
+    expect(broken.escapeThreshold()).toBe(7)
+  })
+})
+
+describe('REQ-357: Elementalista', () => {
+  const stronger = (percent: number) =>
+    passive([{ kind: 'elementalAdvantageOverride', percent }])
+  const elementalist = spec('elementalist', 'Elementalista', [stronger(50)])
+  /** 20 de dano antes do elemento: Ataque 0 e efeito, ou (0 + 16) × 1,3 = 20. */
+  const burn = async (
+    element: TEnemy['element'],
+    options: Partial<TSetup> & { byEffect?: boolean } = {}
+  ) => {
+    const { byEffect, weapon, ...rest } = options
+    const game = setup({
+      specializations: [elementalist],
+      player: caster({ attack: 0 }),
+      enemy: { element },
+      ...rest,
+      weapon: {
+        abilities: [
+          ability({
+            element: 'fire',
+            power: byEffect ? null : 16,
+            effects: byEffect
+              ? [
+                  makeEffect({
+                    cost: [],
+                    activation: [{ kind: 'effectDamage', amount: 20 }],
+                  }),
+                ]
+              : [],
+          }),
+        ],
+        ...weapon,
+      },
+    })
+    await game.start()
+    const { state, fighters } = game.forecast()
+    const { dealt } = combatEstimate(
+      state,
+      fighters,
+      GAME_CONFIG_DEFAULTS
+    )({
+      targetId: state.enemies[0].id,
+      element: 'fire',
+      amounts: [20],
+      outgoingOnly: true,
+    })
+    const [damage] = damages(await game.useAbility('strike', 0))
+    // A simulação da IA chega ao mesmo dano.
+    expect(dealt).toBe(damage)
+    return damage
+  }
+
+  it('REQ-357: 30 com vantagem, 20 neutro e 15 com desvantagem', async () => {
+    expect(await burn('frost')).toBe(30)
+    expect(await burn('electric')).toBe(20)
+    expect(await burn('water')).toBe(15)
+  })
+
+  it('REQ-357: vale no dano de efeito e some sem a trava', async () => {
+    expect(await burn('frost', { byEffect: true })).toBe(30)
+    expect(await burn('frost', { deckLockMet: false })).toBe(25)
+  })
+
+  it('REQ-357: entre passivos e status, vale o maior', async () => {
+    const equipped = (percent: number) => ({
+      weapon: { effects: [stronger(percent)] },
+    })
+    expect(await burn('frost', equipped(75))).toBe(35)
+    expect(await burn('frost', equipped(10))).toBe(30)
+
+    const status = (statusId: string, percent: number) => ({
+      statusId,
+      sourceCardId: 'fixture.sword',
+      effectIndex: 0,
+      text: 'Vantagem.',
+      mark: 'buff' as const,
+      activation: [{ kind: 'elementalAdvantageOverride' as const, percent }],
+      duration: { kind: 'infinite' as const },
+      remaining: null,
+    })
+    expect(
+      await burn('frost', {
+        player: {
+          ...caster({ attack: 0 }),
+          statuses: [status('high', 100), status('low', 10)],
+        },
+      })
+    ).toBe(40)
+  })
+
+  it('REQ-357: o bônus de elemento do equipamento continua somando', async () => {
+    expect(
+      await burn('frost', {
+        player: {
+          ...caster({ attack: 0 }),
+          equipmentStates: {
+            weapon: {
+              refinement: 0,
+              enchantments: [
+                {
+                  enchantment: {
+                    id: 'ember',
+                    name: 'Brasa',
+                    kind: 'element',
+                    element: 'fire',
+                    bonusPercent: 10,
+                    materials: [],
+                  },
+                  zoneId: 'fixture.gray-harbor',
+                  slotIndex: null,
+                },
+              ],
+              repairMarks: 0,
+              primaryModifierIndex: 0,
+              realigned: false,
+            },
+          },
+        },
+      })
+    ).toBe(32)
   })
 })
 
