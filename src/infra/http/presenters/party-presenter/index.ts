@@ -460,6 +460,7 @@ function playerToHTTP(
     equipment: equipmentCards,
     equipmentStates: player.equipmentStates,
     refineBonusPercent: party.config.refineBonusPercent,
+    specializations: player.specializations,
     statuses: player.statuses,
     abilityOwner: player,
     mountCard: mountCardOf(player, cards),
@@ -724,7 +725,8 @@ export async function findPartyCards(
     }
     for (const { cardId } of player.vault.slots) cardIds.add(cardId)
     // REQ-204 (D-166 d): rótulo do status = nome da carta de origem.
-    for (const { sourceCardId } of player.statuses) cardIds.add(sourceCardId)
+    for (const { sourceCardId } of player.statuses)
+      if (sourceCardId !== null) cardIds.add(sourceCardId)
     for (const cardId of Object.values(player.equipment)) {
       if (cardId !== null) cardIds.add(cardId)
     }
@@ -877,6 +879,7 @@ export class PartyPresenter {
     cards: TPartyCards,
     classes: readonly TClassDefinition[] = []
   ): TPartyHttp {
+    party.loadSpecializations(classes)
     const { dimensionCardId, startingCityZoneId, map } = party.dimension
     const encounter = party.describeRandomEvent(cards)
     const options = tradeOptions(party, cards)

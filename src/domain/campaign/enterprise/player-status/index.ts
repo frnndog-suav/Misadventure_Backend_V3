@@ -4,6 +4,8 @@ import type {
   TEffectMark,
 } from '@/domain/catalog/enterprise/value-objects/effect'
 
+import type { TSpecializationSource } from '@/domain/campaign/enterprise/specializations'
+
 type TStatusDuration = Extract<
   TDuration,
   {
@@ -38,7 +40,9 @@ type TStatusDuration = Extract<
 /** Estado de um efeito já aplicado ao jogador (REQ-103, D-99). */
 export type TPlayerStatus = Readonly<{
   statusId: string
-  sourceCardId: string
+  /** `null` quando a origem é uma especialização (CONTRATO FEAT-60). */
+  sourceCardId: string | null
+  sourceSpecialization?: TSpecializationSource
   effectIndex: number
   text: string
   mark: TEffectMark

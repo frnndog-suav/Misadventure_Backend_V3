@@ -9,6 +9,7 @@ import {
   type TMountCard,
 } from '@/domain/catalog/enterprise/value-objects/card'
 import type { TEffect } from '@/domain/catalog/enterprise/value-objects/effect'
+import { activeSpecializations } from '@/domain/campaign/enterprise/specializations'
 
 import { applyEquipmentState, type TWornStates } from '../equipment-state'
 import type { TPlayerState } from '../entities/party-member'
@@ -24,6 +25,8 @@ export type TEffectiveModifiersInput = Readonly<{
   equipment: readonly TEquipmentCard[]
   /** Carta da montaria em uso (REQ-157): vale como equipamento em uso, sem requisito de Pico. */
   mountCard?: TMountCard | null
+  /** Com a trava cumprida, valem como equipamento em uso (REQ-344). */
+  specializations?: TPlayerState['specializations']
   statuses?: readonly TPlayerStatus[]
   /** Estado dos equipamentos em uso (REQ-148); o que falta é o estado padrão. */
   equipmentStates?: TWornStates
@@ -171,6 +174,21 @@ function isPassiveModifierEffect(
   )
 }
 
+function specializationName(
+  specializations: TPlayerState['specializations'],
+  source: TPlayerStatus['sourceSpecialization']
+): string {
+  return (
+    specializations?.find(
+      ({ playerClass, specializationId }) =>
+        playerClass === source?.classId &&
+        specializationId === source.specializationId
+    )?.name ??
+    source?.specializationId ??
+    ''
+  )
+}
+
 /**
  * Pipeline de README 7.4 (REQ-71, REQ-102) separado por origem (D-166 c):
  * o valor final e a composição saem das mesmas parcelas. Sem `statusLabel`,
@@ -185,6 +203,7 @@ function compose(
     mountCard = null,
     equipmentStates,
     refineBonusPercent = 0,
+    specializations,
     statuses = [],
     abilityOwner,
     combat,
@@ -272,12 +291,24 @@ function compose(
     }
   }
 
+  for (const { name, effects } of activeSpecializations(specializations)) {
+    open(() => name)
+    for (const effect of effects)
+      if (isPassiveModifierEffect(effect, hand, cards))
+        addActivations(effect.activation)
+  }
+
   const disabledIds = new Set(
     equipment.filter((card) => !standing.includes(card)).map(({ id }) => id)
   )
   for (const status of statuses) {
-    if (disabledIds.has(status.sourceCardId)) continue
-    open(() => statusLabel?.(status.sourceCardId) ?? status.sourceCardId)
+    const { sourceCardId, sourceSpecialization } = status
+    if (sourceCardId !== null && disabledIds.has(sourceCardId)) continue
+    open(() =>
+      sourceCardId === null
+        ? specializationName(specializations, sourceSpecialization)
+        : (statusLabel?.(sourceCardId) ?? sourceCardId)
+    )
     addActivations(status.activation)
   }
 

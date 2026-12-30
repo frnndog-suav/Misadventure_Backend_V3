@@ -58,6 +58,12 @@ import type {
   TTrigger,
   TZoneEffect,
 } from '@/domain/catalog/enterprise/value-objects/effect'
+import {
+  activeSpecializations,
+  type TSpecializationSource,
+  type TStatusSource,
+  withSpecializationContent,
+} from '@/domain/campaign/enterprise/specializations'
 import type { TGameConfigValues } from '@/domain/lab/enterprise/value-objects/game-config/defaults'
 
 import {
@@ -440,6 +446,16 @@ type TriggerSourceOrigin =
   /** A carta da montaria e suas habilidades (REQ-157; CONTRATO FEAT-18 v0.89). */
   | { type: 'mount'; cardId: string }
   | { type: 'mountAbility'; cardId: string; abilityId: string }
+  /** Especialização com a trava cumprida (REQ-344; CONTRATO FEAT-60). */
+  | ({ type: 'specialization' } & TSpecializationSource)
+
+const originCardId = (origin: TriggerSourceOrigin) =>
+  origin.type === 'specialization' ? null : origin.cardId
+
+const originSource = (origin: TriggerSourceOrigin): TStatusSource =>
+  origin.type === 'specialization'
+    ? { classId: origin.classId, specializationId: origin.specializationId }
+    : origin.cardId
 
 type UsedTriggerAbility = {
   slot: TAbilitySlot
@@ -751,6 +767,23 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
 
   get members(): readonly PartyMember[] {
     return [...this.props.members]
+  }
+
+  /**
+   * Nome e efeitos das especializações concedidas, lidos do catálogo (REQ-344).
+   * Chamado ao carregar a partida, antes de qualquer regra ou projeção.
+   */
+  loadSpecializations(classes: readonly TClassDefinition[]): void {
+    this.props.members.forEach(({ player }, index) => {
+      if (player.specializations?.length)
+        this.replaceActor(index, {
+          ...player,
+          specializations: withSpecializationContent(
+            player.specializations,
+            classes
+          ),
+        })
+    })
   }
 
   get hostMemberId(): UniqueEntityID {
@@ -3243,7 +3276,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         if (
           !passiveAbility &&
           origin?.type !== 'equipment' &&
-          origin?.type !== 'mount'
+          origin?.type !== 'mount' &&
+          origin?.type !== 'specialization'
         )
           return []
         return effects.flatMap((effect) => {
@@ -3411,7 +3445,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
                   ? 'buff'
                   : 'debuff',
           },
-          origin.id,
+          origin.origin ? originSource(origin.origin) : origin.id,
           `${state.id}:conditional:${origin.key}:${index}`,
           index
         )
@@ -4579,7 +4613,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
   private applyTriggeredEffect(
     player: TPlayerState,
     effect: TEffect | TZoneEffect,
-    cardId: string,
+    source: TStatusSource,
     effectId: string,
     effectIndex: number
   ) {
@@ -4594,7 +4628,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
               ? 'buff'
               : 'debuff',
       },
-      cardId,
+      source,
       effectId,
       capacitiesOf(this.config, player.expansions).purse,
       effectIndex,
@@ -4713,7 +4747,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
           return { ...option, mode: 'automatic', paymentCosts: [] }
         const payment = describeAbilityPayment(
           player,
-          origin.cardId,
+          originCardId(origin) ?? '',
           effect.cost,
           cards,
           rngState,
@@ -4775,7 +4809,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         actorId: memberId,
         effectId,
         text: effect.text,
-        cardId: origin.cardId,
+        cardId: originCardId(origin),
         targetIds: victims?.map(({ id }) => id) ?? [memberId],
       })
       report?.(memberId, memberId, healthBeforeCost, player.health)
@@ -4791,7 +4825,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
           effects: [{ ...effect, trigger: null }],
         },
         victims,
-        origin.cardId,
+        originCardId(origin) ?? '',
         this.config,
         rng
       )
@@ -4808,7 +4842,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     const applied = this.applyTriggeredEffect(
       player,
       effect,
-      origin.cardId,
+      originSource(origin),
       effectId,
       effectIndex
     )
@@ -4855,7 +4889,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     if (action.decision === 'pay') {
       const paid = payAbility(
         player,
-        selected.origin.cardId,
+        originCardId(selected.origin) ?? '',
         selected.effect.cost,
         cards,
         rngState,
@@ -5053,6 +5087,14 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         battle,
         usedAbility,
         enteringCombat
+      ),
+      ...activeSpecializations(player.specializations).map(
+        ({ source, effects }) => ({
+          id: source.specializationId,
+          key: `specialization:${source.classId}:${source.specializationId}`,
+          effects,
+          origin: { type: 'specialization' as const, ...source },
+        })
       ),
     ]
   }
@@ -7897,7 +7939,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       for (const cardId of Object.values(equipment)) {
         if (cardId !== null) cardIds.add(cardId)
       }
-      for (const { sourceCardId } of statuses) cardIds.add(sourceCardId)
+      for (const { sourceCardId } of statuses)
+        if (sourceCardId !== null) cardIds.add(sourceCardId)
       for (const { playerClass } of member.player.playerClasses) {
         playerClasses.add(playerClass)
       }
@@ -8475,18 +8518,21 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     const peakProtected =
       player.statuses.some(
         (status) =>
-          !inactiveSources.has(status.sourceCardId) && protectsPeak(status)
+          (status.sourceCardId === null ||
+            !inactiveSources.has(status.sourceCardId)) &&
+          protectsPeak(status)
       ) ||
-      equipped.some(
-        (card) =>
-          !inactiveSources.has(card.id) &&
-          card.effects.some(
-            (effect) =>
-              effect.trigger === null &&
-              effect.cost.length === 0 &&
-              effect.duration.kind === 'whileSourceActive' &&
-              protectsPeak(effect)
-          )
+      [
+        ...equipped.filter(({ id }) => !inactiveSources.has(id)),
+        ...activeSpecializations(player.specializations),
+      ].some(({ effects }) =>
+        effects.some(
+          (effect) =>
+            effect.trigger === null &&
+            effect.cost.length === 0 &&
+            effect.duration.kind === 'whileSourceActive' &&
+            protectsPeak(effect)
+        )
       )
     this.props.members[index] = this.updateStatuses(
       this.props.members[index],
@@ -10186,6 +10232,8 @@ function rebuildPlayerDeck(
     if (!definition || !option) return entry
     return {
       ...entry,
+      name: option.name,
+      effects: option.effects,
       deckLockMet: isSpecializationActive({
         build: lockEntries,
         essentialAttributes: definition.essentialAttributes,

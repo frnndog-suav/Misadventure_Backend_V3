@@ -329,7 +329,13 @@ const v6PlayerFields = {
 const v6PlayerSchema = z.strictObject(v6PlayerFields)
 const statusSchema = z.strictObject({
   statusId: id,
-  sourceCardId: id,
+  sourceCardId: id.nullable(),
+  sourceSpecialization: z
+    .strictObject({
+      classId: z.enum(PLAYER_CLASSES),
+      specializationId: id,
+    })
+    .optional(),
   effectIndex: z.number().int().nonnegative(),
   text: z.string().min(1),
   mark: z.enum(EFFECT_MARKS),
@@ -908,6 +914,12 @@ const triggeredEffects = z.strictObject({
               type: z.literal('mountAbility'),
               cardId: id,
               abilityId: id,
+              effectIndex: count,
+            }),
+            z.strictObject({
+              type: z.literal('specialization'),
+              classId: z.enum(PLAYER_CLASSES),
+              specializationId: id,
               effectIndex: count,
             }),
           ]),
@@ -1701,9 +1713,14 @@ export class DrizzlePartyMapper {
               questOrder: [...m.player.questOrder],
             }),
             ...(m.player.specializations !== undefined && {
-              specializations: m.player.specializations.map((entry) => ({
-                ...entry,
-              })),
+              // Nome e efeitos vêm do catálogo ao carregar (REQ-344).
+              specializations: m.player.specializations.map(
+                ({ playerClass, specializationId, deckLockMet }) => ({
+                  playerClass,
+                  specializationId,
+                  deckLockMet,
+                })
+              ),
             }),
             ...(m.player.completedZoneQuests !== undefined && {
               completedZoneQuests: m.player.completedZoneQuests.map(

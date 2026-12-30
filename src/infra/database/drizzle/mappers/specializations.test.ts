@@ -1,0 +1,372 @@
+import { describe, expect, it, vi } from 'vitest'
+
+import { UniqueEntityID } from '@/core/entities/unique-entity-id'
+import type { TCombatUpdate } from '@/domain/campaign/enterprise/combat'
+import {
+  PartyMember,
+  type TPlayerState,
+} from '@/domain/campaign/enterprise/entities/party-member'
+import { modifierBreakdown } from '@/domain/campaign/enterprise/effective-modifiers'
+import type {
+  TCard,
+  TEnemy,
+  TEquipmentCard,
+  TSpecializationDefinition,
+} from '@/domain/catalog/enterprise/value-objects/card'
+import type { TEffect } from '@/domain/catalog/enterprise/value-objects/effect'
+import { GAME_CONFIG_DEFAULTS } from '@/domain/lab/enterprise/value-objects/game-config/defaults'
+
+import {
+  makeAttributeCard,
+  makeClassDefinition,
+  makeCombatEventCard,
+  makeDimensionCard,
+  makeEffect,
+  makeEnemy,
+  makeEquipmentCard,
+  makeUrbanZoneCard,
+} from '../../../../../test/factories/make-card'
+import {
+  makeParty,
+  makePlayerState,
+} from '../../../../../test/factories/make-party'
+import { fixedClock } from '../../../../../test/fakes/fixed-clock'
+import { InMemoryCardCatalog } from '../../../../../test/fakes/in-memory-card-catalog'
+import { sequentialIds } from '../../../../../test/fakes/sequential-ids'
+import { InMemoryPartiesRepository } from '../../../../../test/repositories/in-memory-parties-repository'
+import { TakePartyActionUseCase } from '@/domain/campaign/application/use-cases/take-party-action'
+import { DrizzlePartyMapper } from './drizzle-party-mapper'
+
+// FEAT-60: efeitos das especializações (REQ-344 a REQ-353).
+
+const me = 'member-1'
+const strength = makeAttributeCard()
+const noOutcome = { text: '', steps: [] }
+
+const spec = (
+  id: string,
+  name: string,
+  effects: TEffect[]
+): TSpecializationDefinition => ({
+  id,
+  name,
+  additionalAttributes: [],
+  reinforcedAttributes: [],
+  effects,
+})
+
+const passive = (
+  activation: TEffect['activation'],
+  override: Partial<TEffect> = {}
+) =>
+  makeEffect({
+    text: 'Passivo.',
+    cost: [],
+    activation,
+    duration: { kind: 'whileSourceActive' },
+    mark: 'buff',
+    ...override,
+  })
+
+const flat = (modifier: 'attack' | 'defense', amount: number) =>
+  ({ kind: 'modifierFlat', changes: [{ modifier, amount }] }) as const
+
+type TSetup = {
+  specializations: TSpecializationDefinition[]
+  deckLockMet?: boolean
+  player?: Partial<TPlayerState>
+  weapon?: Partial<TEquipmentCard>
+  enemy?: Partial<TEnemy>
+  enemies?: number
+}
+
+function setup({
+  specializations,
+  deckLockMet = true,
+  player = {},
+  weapon,
+  enemy = {},
+  enemies = 1,
+}: TSetup) {
+  const harbor = makeUrbanZoneCard({ zoneActions: ['startEvent'] })
+  const sword = makeEquipmentCard({
+    id: 'fixture.sword',
+    abilities: [],
+    effects: [],
+    modifiers: [],
+    peakRequirement: null,
+    ...weapon,
+  })
+  const block = makeEnemy({ health: 500, abilities: [], ...enemy })
+  const combatCard = makeCombatEventCard({
+    goodOutcome: noOutcome,
+    badOutcome: noOutcome,
+    enemies: Array.from({ length: enemies }, () => ({
+      ...block,
+      modifiers: {
+        attack: 0,
+        defense: 0,
+        accuracy: 0,
+        evasion: 0,
+        celerity: 0,
+        piercing: 0,
+        reflection: 0,
+        ...enemy.modifiers,
+      },
+    })),
+  })
+  const dimension = makeDimensionCard({
+    id: 'fixture.test-dimension',
+    eventDecks: [
+      { zoneType: 'urban', cards: [{ cardId: combatCard.id, copies: 1 }] },
+    ],
+  })
+  const memberId = new UniqueEntityID(me)
+  const base = makePlayerState()
+  let party = makeParty({
+    status: 'inSession',
+    members: [
+      PartyMember.create(
+        {
+          characterName: 'Lia',
+          kind: 'human',
+          player: makePlayerState({
+            peak: 30,
+            vigor: 30,
+            health: 26,
+            equipment: {
+              ...base.equipment,
+              weapon: weapon ? sword.id : null,
+            },
+            specializations: specializations.map(({ id }) => ({
+              playerClass: 'warrior',
+              specializationId: id,
+              deckLockMet,
+            })),
+            ...player,
+          }),
+        },
+        memberId
+      ),
+    ],
+    hostMemberId: memberId,
+    turn: { round: 1, memberId, actionPoints: 3 },
+    config: GAME_CONFIG_DEFAULTS,
+    rewardDecks: [{ zoneType: 'urban', cards: [] }],
+  })
+  const repository = new InMemoryPartiesRepository()
+  vi.spyOn(repository, 'findById').mockImplementation(async () => party)
+  vi.spyOn(repository, 'save').mockImplementation(async (updated) => {
+    party = updated
+  })
+  const catalog = new InMemoryCardCatalog()
+  const cards: TCard[] = [combatCard, dimension, harbor, strength, sword]
+  catalog.cards = cards
+  catalog.classes = [makeClassDefinition({ specializations })]
+  const sut = new TakePartyActionUseCase(
+    repository,
+    fixedClock('2026-12-30T12:00:00Z'),
+    catalog,
+    sequentialIds()
+  )
+  const cardMap = new Map(cards.map((card) => [card.id, card]))
+  const accept = async (body: unknown): Promise<TCombatUpdate[]> => {
+    const result = await sut.execute({ partyId: party.id.toString(), body })
+    if (result.isLeft())
+      throw new Error(`Ação recusada: ${JSON.stringify(result.value)}`)
+    return [...result.value.party.combatUpdates]
+  }
+  const turn = () => {
+    const combat = party.combatSnapshot().combat!
+    return { combatId: combat.id, turnId: combat.turn.id }
+  }
+  return {
+    accept,
+    turn,
+    party: () => party,
+    player: () => party.members[0].player,
+    modifiers: () => party.combatPlayerModifiers(cardMap)!,
+    breakdown: () =>
+      party.combatPlayerModifierBreakdown(cardMap, () => undefined)!,
+    /** Grava e lê pelo mapper, como fechar e reabrir a partida. */
+    reopen() {
+      party = DrizzlePartyMapper.toDomain({
+        ...JSON.parse(JSON.stringify(DrizzlePartyMapper.toDrizzle(party))),
+        createdAt: party.createdAt,
+        savedAt: party.savedAt,
+      } as never)
+    },
+    async start() {
+      await accept({ type: 'startEvent' })
+      await accept({
+        type: 'revealEvent',
+        encounterId: party.randomEventEncounter!.id,
+      })
+    },
+    attack: () =>
+      accept({
+        type: 'combatAttack',
+        ...turn(),
+        targetId: party
+          .combatSnapshot()
+          .combat!.enemies.find(({ health }) => health > 0)!.id,
+      }),
+    endTurn: () => accept({ type: 'endCombatTurn', ...turn() }),
+  }
+}
+
+describe('REQ-344: especialização como fonte', () => {
+  const guard = spec('guard', 'Guarda', [passive([flat('defense', 2)])])
+  const duelist = spec('duelist', 'Duelista', [passive([flat('attack', 3)])])
+
+  it('REQ-344: o passivo entra nos modificadores com a parcela do nome', async () => {
+    const game = setup({ specializations: [guard] })
+    await game.start()
+
+    // (5 + 2) × 1,3 = 9,1
+    expect(game.modifiers().defense).toBe(9)
+    expect(game.breakdown().defense).toContainEqual({
+      label: 'Guarda',
+      operation: 'add',
+      amount: 2,
+    })
+  })
+
+  it('REQ-344: sem a trava, nada vale e a parcela some', async () => {
+    const game = setup({ specializations: [guard], deckLockMet: false })
+    await game.start()
+
+    expect(game.modifiers().defense).toBe(6)
+    expect(
+      game.breakdown().defense.some(({ label }) => label === 'Guarda')
+    ).toBe(false)
+  })
+
+  it('REQ-344: duas especializações ativas valem juntas', async () => {
+    const game = setup({ specializations: [guard, duelist] })
+    await game.start()
+
+    expect(game.modifiers()).toMatchObject({ defense: 9, attack: 11 })
+  })
+
+  it('REQ-344: o passivo também vale fora de combate', () => {
+    const { defense } = modifierBreakdown({
+      modifiers: makePlayerState().modifiers,
+      peak: 0,
+      equipment: [],
+      hasPlayerClass: true,
+      specializations: [
+        {
+          playerClass: 'warrior',
+          specializationId: 'guard',
+          deckLockMet: true,
+          name: guard.name,
+          effects: guard.effects,
+        },
+      ],
+    })
+    expect(defense[1]).toEqual({ label: 'Guarda', operation: 'add', amount: 2 })
+  })
+
+  const reaper = spec('reaper', 'Ceifador', [
+    makeEffect({
+      text: 'Ao derrotar um inimigo, ganhe +1 de Ataque.',
+      cost: [],
+      trigger: { kind: 'onEnemyDefeated', count: 1, distinct: false },
+      activation: [flat('attack', 1)],
+      duration: { kind: 'untilNextCombatEnd' },
+      mark: 'buff',
+    }),
+  ])
+
+  it('REQ-344: o gatilho resolve no grupo do jogador e marca a origem', async () => {
+    const game = setup({
+      specializations: [reaper],
+      enemy: { health: 1 },
+      enemies: 2,
+      player: {
+        modifiers: { ...makePlayerState().modifiers, accuracy: 1000 },
+      },
+    })
+    await game.start()
+
+    const updates = await game.attack()
+
+    expect(updates).toContainEqual(
+      expect.objectContaining({
+        type: 'combatEffectActivated',
+        text: reaper.effects[0].text,
+        cardId: null,
+        actorId: me,
+        targetIds: [me],
+      })
+    )
+    expect(game.player().statuses).toEqual([
+      expect.objectContaining({
+        sourceCardId: null,
+        sourceSpecialization: {
+          classId: 'warrior',
+          specializationId: 'reaper',
+        },
+      }),
+    ])
+    expect(game.breakdown().attack).toContainEqual({
+      label: 'Ceifador',
+      operation: 'add',
+      amount: 1,
+    })
+  })
+
+  it('REQ-344: dois efeitos ao mesmo tempo abrem a escolha com a origem', async () => {
+    const twice = spec('reaper', 'Ceifador', [
+      reaper.effects[0],
+      reaper.effects[0],
+    ])
+    const game = setup({
+      specializations: [twice],
+      enemy: { health: 1 },
+      enemies: 2,
+      player: {
+        modifiers: { ...makePlayerState().modifiers, accuracy: 1000 },
+      },
+    })
+    await game.start()
+    await game.attack()
+    game.reopen()
+
+    const choice = game.party().triggeredEffectChoice!
+    expect(choice.effects.map(({ origin }) => origin)).toEqual([
+      {
+        type: 'specialization',
+        classId: 'warrior',
+        specializationId: 'reaper',
+        effectIndex: 0,
+      },
+      {
+        type: 'specialization',
+        classId: 'warrior',
+        specializationId: 'reaper',
+        effectIndex: 1,
+      },
+    ])
+    await game.accept({
+      type: 'resolveTriggeredEffect',
+      choiceId: choice.choiceId,
+      effectId: choice.effects[0].effectId,
+      decision: 'resolve',
+    })
+    expect(game.player().statuses).toHaveLength(2)
+  })
+
+  it('REQ-344 e REQ-346: o save guarda só a concessão, e reabrir refaz o efeito', async () => {
+    const game = setup({ specializations: [guard] })
+    await game.start()
+    game.reopen()
+
+    expect(game.player().specializations).toEqual([
+      { playerClass: 'warrior', specializationId: 'guard', deckLockMet: true },
+    ])
+    await game.endTurn()
+    expect(game.modifiers().defense).toBe(9)
+  })
+})

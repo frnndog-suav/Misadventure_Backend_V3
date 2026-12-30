@@ -9,6 +9,10 @@ import type {
   TTrigger,
 } from '@/domain/catalog/enterprise/value-objects/effect'
 import {
+  statusSourceFields,
+  type TStatusSource,
+} from '@/domain/campaign/enterprise/specializations'
+import {
   isExecutableActivation,
   isStatusDuration,
 } from '../activatable-effects'
@@ -91,7 +95,7 @@ export function equippedAbility(
 export function applyAbilityEffect(
   player: TPlayerState,
   effect: Pick<TEffect, 'activation' | 'duration' | 'mark' | 'text'>,
-  sourceCardId: string,
+  source: TStatusSource,
   statusId: string,
   purseCapacity: number,
   effectIndex: number,
@@ -120,12 +124,7 @@ export function applyAbilityEffect(
       })
     }
   }
-  const status = abilityEffectStatus(
-    effect,
-    sourceCardId,
-    statusId,
-    effectIndex
-  )
+  const status = abilityEffectStatus(effect, source, statusId, effectIndex)
   return status
     ? { ...changed, statuses: [...changed.statuses, status] }
     : changed
@@ -133,7 +132,7 @@ export function applyAbilityEffect(
 
 export function abilityEffectStatus(
   effect: Pick<TEffect, 'activation' | 'duration' | 'mark' | 'text'>,
-  sourceCardId: string,
+  source: TStatusSource,
   statusId: string,
   effectIndex: number
 ) {
@@ -155,14 +154,18 @@ export function abilityEffectStatus(
     return null
   return {
     statusId,
-    sourceCardId,
+    ...statusSourceFields(source),
     effectIndex,
     text,
     mark,
     activation,
     duration:
       duration.kind === 'whileAbilityActive' && duration.cardId === null
-        ? { ...duration, cardId: sourceCardId }
+        ? {
+            ...duration,
+            cardId:
+              typeof source === 'string' ? source : source.specializationId,
+          }
         : duration,
     remaining:
       duration.kind === 'forOwnTurns' || duration.kind === 'forOwnCombatTurns'

@@ -122,11 +122,9 @@ export class TakePartyActionUseCase {
     )
       return left(new ActionNotAllowedError('combatDecisionExpired'))
     const { cards } = await this.findEventCatalog(party)
-    const result = party.previewAttackBoost(
-      parsed.value,
-      cards,
-      await this.cardCatalog.listClasses()
-    )
+    const classes = await this.cardCatalog.listClasses()
+    party.loadSpecializations(classes)
+    const result = party.previewAttackBoost(parsed.value, cards, classes)
     return result.isLeft()
       ? left(new ActionNotAllowedError(result.value))
       : right(result.value.preview)
@@ -167,6 +165,7 @@ export class TakePartyActionUseCase {
   ): Promise<TTakePartyActionUseCaseResponse> {
     if (party.status !== 'inSession')
       return left(new PartySessionNotActiveError())
+    party.loadSpecializations(await this.cardCatalog.listClasses())
     // REQ-323: a Técnica tem as próprias recusas, antes das de combate e de vez.
     if (action.type === 'prepare' && action.operation === 'useClassTechnique')
       return this.applyClassTechnique(party, action)
@@ -444,6 +443,7 @@ export class TakePartyActionUseCase {
     const maxChoices = 96
     const combatUpdates: TCombatUpdate[] = []
     const classes = await this.cardCatalog.listClasses()
+    party.loadSpecializations(classes)
     for (let choice = 0; choice < maxChoices || party.combatActor; choice++) {
       if (
         party.pendingTrade ||

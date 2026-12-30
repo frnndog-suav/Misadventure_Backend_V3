@@ -3,6 +3,7 @@ import type {
   TPlayerClass,
   TZoneQuestCard,
 } from '@/domain/catalog/enterprise/value-objects/card'
+import type { TEffect } from '@/domain/catalog/enterprise/value-objects/effect'
 import type { TMapZone } from '../map-assembly'
 
 export type TZoneQuestAction =
@@ -38,6 +39,9 @@ export type TGrantedSpecialization = Readonly<{
   playerClass: TPlayerClass
   specializationId: string
   deckLockMet: boolean
+  /** Do catálogo, só em memória (REQ-344); ausentes até `loadSpecializations`. */
+  name?: string
+  effects?: readonly TEffect[]
 }>
 
 export const GENERIC_QUEST_TITLES = {
