@@ -23,3 +23,9 @@ Roteiro: em ammo, use Cacarejo Incendiário oferecendo uma Pena Chamuscada. Conf
 ## Campanhas persistentes
 
 API local http://localhost:3333, health 1.218 após reinício pelo autor. Criadas e consultadas 100 campanhas com IDs distintos (24, 15, 18, 20, 12, 8 e 3 por lote, do 3 ao 9). A consulta revelou que a picareta básica não tinha alvo na dimensão ativa. O preparador agora equipa o Ímã de Ferro-Fundo, inclui eventos distintos para o Espião, duas exigências de atributo para o Diplomata, bônus removível para o Inquisidor, Sanidade e habilidade Cósmica para o Abissalista. Os cenários afetados foram ajustados e relidos na API, mantendo os IDs. Os 14 e2e desses pares passaram. Roteiro e IDs na entrega única ao frontend. Não executar o preparador de novo para testar esses saves, pois cria grupos adicionais.
+
+## Retorno do frontend (lote 3)
+
+2026-12-30. O frontend concluiu a T-439 com mocks e aceita os cinco formatos do lote 3 (CONTRATO v1.205). O pedido de implementar o lote já estava atendido desde a T-289. O ROADMAP recebido era a versão 1.177, escrita em paralelo com a daqui: as duas foram reunidas na 1.190, sem trazer a cópia antiga por cima.
+
+Conferido na API (health 1.218): 48 especializações com efeitos e texto e os 100 saves dos lotes 3 a 9 sem uso. Como o conteúdo já traz os formatos dos lotes 4 a 9, o frontend precisa aceitá-los antes de validar o lote 3. Sem mudança de código nem testes nesta etapa.
