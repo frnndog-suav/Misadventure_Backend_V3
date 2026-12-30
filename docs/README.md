@@ -1122,9 +1122,9 @@ Nos conceitos abaixo, palavras como espada, armadura, manopla, garra, poção, e
 | Monge | Punho Elemental | Habilidades elementais de manoplas e garras: +5 de Ataque e 20% menos custo de Vigor |
 | Bardo | Menestrel | Em combate, você e seus aliados ganham +1 de Ataque e +3 de Celeridade |
 | Bardo | Trovador | Ao Recuperar, ele e os aliados na mesma zona recebem mais 4 de Vigor |
-| Bardo | Diplomata | Descontos no mercado e vantagens na negociação; paga alguns requisitos de evento com Carisma |
-| Bardo | Artista | Rola um D20 para receber um bônus aleatório forte |
-| Alquimista | Transmutador | Converte materiais em outros materiais |
+| Bardo | Diplomata | Compre 10% mais barato e venda 10% mais caro. Em cada evento, até 2 cartas de Carisma valem qualquer atributo. |
+| Bardo | Artista | No início do combate, role D20. De 1 a 5, +4 Defesa. De 6 a 10, +16 Esquiva. De 11 a 15, +8 Celeridade. De 16 a 19, +5 Ataque. Com 20, +5 Ataque e +4 Defesa. |
+| Alquimista | Transmutador | Uma vez por vez, fora de combate, troque 2 materiais da mesma raridade por 1 à escolha dessa raridade. |
 | Alquimista | Toxicologista | Ao causar dano com ataque, envenene o alvo. Ele perde 3 de vida no início de cada um dos próximos 3 turnos. Novo veneno renova a duração sem acumular. |
 | Alquimista | Bombardeiro | Consumíveis de dano: 50% mais fortes e atingem todos os inimigos |
 | Alquimista | Farmacêutico | Poção, Elixir, Unguento, Infusão e Antídoto: 50% mais fortes e podem ser usados em um aliado na mesma zona |
@@ -1134,7 +1134,7 @@ Nos conceitos abaixo, palavras como espada, armadura, manopla, garra, poção, e
 | Artífice | Ferreiro Arcano | 1 encantamento além do limite, só nos próprios equipamentos ([25.3](#253-encantar)) |
 | Bruxo | Demonologista | Em combate, ao pagar um custo com vida, +2 de Ataque até o fim do combate, até +6 |
 | Bruxo | Ocultista | Os efeitos negativos que aplica em inimigos reduzem 2 a mais e duram 1 ciclo a mais |
-| Bruxo | Pactário | Bônus grande agora, com um custo cobrado depois (vida ou Pico) |
+| Bruxo | Pactário | Uma vez por combate, ganhe +6 Ataque até o fim. Depois perca 20% da vida máxima, ficando com pelo menos 1 de vida. |
 | Bruxo | Abissalista | Cartas de Sanidade valem qualquer atributo em custos, exceto requisitos de evento. Habilidades Cósmicas gastam 20% menos Vigor. |
 | Feiticeiro | Dracônico | +4 de vida base (só com a trava cumprida, F18). Habilidades Dracônicas: +5 de Ataque e 20% menos custo de Vigor |
 | Feiticeiro | Elemental | Uma vez por combate, escolhe o elemento da próxima habilidade, entre todos |

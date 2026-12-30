@@ -1,5 +1,6 @@
 # Misadventures — Especificação do backend
-| 1.180 | 2026-12-30 | FEAT-60, lote 7 entregue (T-307 a T-313, devlog 344), sem validação do frontend. |
+| 1.181 | 2026-12-30 | FEAT-60, lote 8 planejado (T-314 a T-318, devlog 345), sem validação do frontend. |
+| 1.181 | 2026-12-30 | FEAT-60, lote 7 entregue (T-307 a T-313, devlog 344), sem validação do frontend. |
 
 > **Versão da spec:** 1.180 · **Data:** 2026-12-30
 >
@@ -2119,3 +2120,13 @@ D-269 — Reusar EffectChoice (D-262). IA escolhe o maior dado e o primeiro inim
 - [x] T-313 · REQ-403 — Catálogo, campanhas, referências de tela e E2E.
 
 Lote 7 implementado, sem validação do frontend. D-269. Oráculo fora de combate com três cartas disponíveis. Trapaceiro reserva o dado antes da próxima fuga ou operação com D20, só nesta vez. Eventos usam D20 na fuga.
+
+## FEAT-60 — Lote 8
+
+D-270 — Aplicar Artista antes da iniciativa. A IA só ativa o pacto acima de metade da vida e ignora transmutação.
+
+- [ ] T-314 · REQ-404 — Dada a trava de Artista cumprida, quando o efeito for aplicável, então vale a regra aprovada. No início do combate, role D20. De 1 a 5, +4 Defesa. De 6 a 10, +16 Esquiva. De 11 a 15, +8 Celeridade. De 16 a 19, +5 Ataque. Com 20, +5 Ataque e +4 Defesa. Sem trava, nenhum bônus.
+- [ ] T-315 · REQ-405 — Dada a trava de Pactário cumprida, quando o efeito for aplicável, então vale a regra aprovada. Uma vez por combate, ganhe +6 Ataque até o fim. Depois perca 20% da vida máxima, ficando com pelo menos 1 de vida. Sem trava, nenhum bônus.
+- [ ] T-316 · REQ-406 — Dada a trava de Diplomata cumprida, quando o efeito for aplicável, então vale a regra aprovada. Compre 10% mais barato e venda 10% mais caro. Em cada evento, até 2 cartas de Carisma valem qualquer atributo. Sem trava, nenhum bônus.
+- [ ] T-317 · REQ-407 — Dada a trava de Transmutador cumprida, quando o efeito for aplicável, então vale a regra aprovada. Uma vez por vez, fora de combate, troque 2 materiais da mesma raridade por 1 à escolha dessa raridade. Sem trava, nenhum bônus.
+- [ ] T-318 · REQ-408 — Catálogo, campanhas e testes HTTP.

@@ -1,5 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
-| 1.214 | 2026-12-30 | BE | FEAT-60, lote 7 entregue (T-307 a T-313, devlog 344), sem validação do frontend. |
+| 1.215 | 2026-12-30 | BE | FEAT-60, lote 8 planejado (T-314 a T-318, devlog 345), sem validação do frontend. |
+| 1.215 | 2026-12-30 | BE | FEAT-60, lote 7 entregue (T-307 a T-313, devlog 344), sem validação do frontend. |
 
 > **Versão do contrato:** 1.214 · **Data:** 2026-12-30
 >
@@ -7401,3 +7402,7 @@ interface ActivatableEffect {
 Na antecipação, exibir a carta de evento e as ações Manter e Mandar para o fundo. No deck pessoal, exibir as três cartas em ordem com controles para mover e confirmar. Para o Trapaceiro, mostrar os dois dados como opções distintas mesmo no empate. Usar effectChoice e enviar resolveEffectChoice com os optionIds na ordem escolhida. No combate, destacar o alvo do Inquisidor e o veneno com duração restante.
 
 Ativações sem parâmetros adicionais: sanityWildcard, inspectEvent, orderDeck, chooseRoll, silenceEnemy, poisonOnAttack. Ação inspectDeck fora de combate com três cartas disponíveis, rollTwice antes da rolagem da vez e startEvent para o Espião. Opções com optionId e type: attributeCard ou eventCard com cardId, die com roll de 1 a 20. Espião aceita bottom ou decline. Oráculo exige os três IDs em ordem. Trapaceiro escolhe um ID e o resultado vale no próximo D20 de fuga ou ferreiro da vez. Inquisidor usa activateCombatEffect com targetId. Reenvio com nova chave após resolver recebe staleEffectChoice.
+
+## Aditivo FEAT-60 — Lote 8
+
+Artista mostra o dado no texto do status. Pactário usa activateCombatEffect sem alvo. Diplomata usa os valores finais do mercado e cartas elegíveis do evento. Transmutador usa a ação transmute e a janela effectChoice.

@@ -1,6 +1,6 @@
 # Misadventures — Textos padrão das classes e especializações
 
-> **Versão:** 1.9 · **Data:** 2026-12-30 · **Arquivo compartilhado** (frontend e backend), como o CONTRATO.
+> **Versão:** 1.10 · **Data:** 2026-12-30 · **Arquivo compartilhado** (frontend e backend), como o CONTRATO.
 >
 > Conteúdo de fábrica da coleção `base` (CONTRATO, Aditivo FEAT-39 "Conteúdo padrão das classes", v1.125). Atributos adicionais e reforçados vêm do README 8.6. Os textos partem dos conceitos do README 8.7 e 8.8. São **apresentação**: não criam regra. São curtos e diretos, sem exemplos. A `description` da classe não tem números, porque os modificadores são configuráveis. A da especialização com efeito em funcionamento traz os números dele, que ficam no próprio efeito (README B.39). Textos aprovados pelo autor em 2026-12-29 (D-191) e, os do Guerreiro e os dos lotes 2 a 6 da FEAT-60, com números, em 2026-12-30. O autor continua podendo editá-los no Editor.
 >
@@ -133,8 +133,8 @@
 
 - **minstrel:** Em combate, você e seus aliados ganham +1 de Ataque e +3 de Celeridade.
 - **troubadour:** Ao Recuperar, você e os aliados na mesma zona restauram mais 4 de Vigor.
-- **diplomat:** Paga menos no mercado, negocia melhor e usa Carisma em alguns requisitos de evento.
-- **artist:** Rola um D20 para receber um bônus forte e aleatório.
+- **diplomat:** Compre 10% mais barato e venda 10% mais caro. Em cada evento, até 2 cartas de Carisma valem qualquer atributo.
+- **artist:** No início do combate, role D20. De 1 a 5, +4 Defesa. De 6 a 10, +16 Esquiva. De 11 a 15, +8 Celeridade. De 16 a 19, +5 Ataque. Com 20, +5 Ataque e +4 Defesa.
 
 ## Alquimista (`alchemist`)
 
@@ -147,7 +147,7 @@
 | `bomber` | Bombardeiro | dexterity | intelligence |
 | `pharmacist` | Farmacêutico | wisdom | intelligence |
 
-- **transmuter:** Transforma materiais em outros materiais.
+- **transmuter:** Uma vez por vez, fora de combate, troque 2 materiais da mesma raridade por 1 à escolha dessa raridade.
 - **toxicologist:** Ao causar dano com ataque, envenene o alvo. Ele perde 3 de vida no início de cada um dos próximos 3 turnos. Novo veneno renova a duração sem acumular.
 - **bomber:** Seus consumíveis de dano são 50% mais fortes e atingem todos os inimigos.
 - **pharmacist:** Suas Poções, Elixires, Unguentos, Infusões e Antídotos são 50% mais fortes e podem ser usados em um aliado na mesma zona.
@@ -181,7 +181,7 @@
 
 - **demonologist:** Em combate, ao pagar um custo com vida, ganhe +2 de Ataque até o fim do combate, até +6.
 - **occultist:** Os efeitos negativos que você aplica em inimigos reduzem 2 a mais e duram 1 ciclo a mais.
-- **pact-bearer:** Recebe um bônus grande agora e paga depois com vida ou Pico.
+- **pact-bearer:** Uma vez por combate, ganhe +6 Ataque até o fim. Depois perca 20% da vida máxima, ficando com pelo menos 1 de vida.
 - **abyssalist:** Cartas de Sanidade valem qualquer atributo em custos, exceto requisitos de evento. Habilidades Cósmicas gastam 20% menos Vigor.
 
 ## Feiticeiro (`sorcerer`)
@@ -201,3 +201,4 @@
 - **fiendish:** Com metade da vida ou menos, suas habilidades Obscuras ganham +6 de Ataque.
 
 Revisão 1.9 · 2026-12-30 | FEAT-60, lote 7 planejado (T-307 a T-313), sem validação do frontend.
+Revisão 1.10 · Textos aprovados do lote 8.

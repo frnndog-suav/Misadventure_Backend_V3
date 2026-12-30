@@ -1,5 +1,6 @@
 # Misadventures — Roadmap de desenvolvimento
-| 1.185 | 2026-12-30 | FEAT-60, lote 7 entregue (T-307 a T-313, devlog 344), sem validação do frontend. |
+| 1.186 | 2026-12-30 | FEAT-60, lote 8 planejado (T-314 a T-318, devlog 345), sem validação do frontend. |
+| 1.186 | 2026-12-30 | FEAT-60, lote 7 entregue (T-307 a T-313, devlog 344), sem validação do frontend. |
 
 > **Versão:** 1.185 · **Data:** 2026-12-30
 >
