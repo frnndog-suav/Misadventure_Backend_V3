@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.193 · **Data:** 2026-12-30
+> **Versão do contrato:** 1.194 · **Data:** 2026-12-30
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -413,6 +413,11 @@ Base dos nomes no código dos dois lados e dos termos com destaque e tooltip (RE
 | Cartas do descarte, em ordem de entrada | `attributeDiscardPile` | FEAT-57 |
 | Foi ao mercado / ao ferreiro / recuperou | `marketVisited` / `blacksmithVisited` / `recovered` | acontecimentos, FEAT-58 |
 | Impedir o Reforço / alvos que aceitam Reforço | `forbidAttackBoost` / `boostTargetIds` | FEAT-59 |
+| Limite de uso do efeito | `limit` (`uses`, `per`) | FEAT-60 |
+| Bônus para si e aliados no combate | `combatAuraFlat` | FEAT-60 |
+| Vida em % / equipamento em uso | `whileHealthPercent` / `whileEquipped` | FEAT-60 |
+| Ao fazer um ataque básico / ao fim do ciclo | `onBasicAttack` / `onCombatCycleEnd` | FEAT-60 |
+| Encantamento extra (Ferreiro Arcano) | `extraEnchantment` | FEAT-60 |
 | Trava da classe e da especialização | `lockMinimums` | aditivo FEAT-39 |
 
 ## 3. Features
@@ -6505,6 +6510,85 @@ Só chefes e alguns inimigos da categoria Elite. **Nenhum Comum.** Lista aprovad
 5. Revelar as habilidades de `E1` → `revealedInfo` traz `abilities`, e a carta mostra o efeito.
 6. Pôr o efeito numa habilidade de jogador ou num equipamento → `400` `CONTENT_INVALID`.
 
+### FEAT-60 — Efeitos das especializações: base e Guerreiro — `proposto (BE)`
+
+README 8.8, 5.1, 25.3 e B.39; SPEC-BACKEND REQ-344 a REQ-353. **Altera** a FEAT-11 (`Effect`, `Trigger`, `Activation`, `PlayerStatus`), a FEAT-13 (`CombatEffectOption.origin`) e o conteúdo da FEAT-39. Cobre os lotes 0 e 1; os próximos lotes entram como aditivos. **Ordem de entrega:** o frontend precisa aceitar os formatos novos antes de eles entrarem no conteúdo.
+
+#### Formato
+
+```ts
+/** Ausente = sem limite. Só em efeito com gatilho. */
+interface EffectLimit {
+  uses: number // ≥ 1
+  per: 'combatTurn' | 'combat'
+}
+interface Effect {
+  // … atuais …
+  limit?: EffectLimit
+}
+
+// Trigger ganha:
+  /** Vida atual × 100 comparada com vida máxima × percent. */
+  | { kind: 'whileHealthPercent'; percent: number; op: Comparison } // 1..100
+  /** Algum equipamento em uso, funcionando, no slot e com a etiqueta. Pelo menos 1 filtro; "ou" dentro de cada um. */
+  | { kind: 'whileEquipped'; slots: EquipmentSlot[]; tags: string[] }
+  /** Ataque básico, acertando ou não. `tags`: etiquetas da arma em uso; vazio = qualquer ataque. */
+  | { kind: 'onBasicAttack'; tags: string[]; firstOfTurn: boolean }
+  | { kind: 'onCombatCycleEnd' }
+
+// Activation ganha:
+  /** Vale para o dono e os jogadores do mesmo combate. Entre auras, vale o maior por modificador. */
+  | { kind: 'combatAuraFlat'; changes: { modifier: Modifier; amount: number }[] }
+  /** Só em especialização. */
+  | { kind: 'extraEnchantment'; count: number } // ≥ 1
+
+// CombatEffectOption['origin'] e TriggeredEffectOrigin ganham:
+  | { type: 'specialization'; classId: PlayerClass; specializationId: string; effectIndex: number }
+
+interface PlayerStatus {
+  // … atuais …
+  /** `null` quando a origem é uma especialização. */
+  sourceCardId: string | null
+  /** Ausente quando a origem é uma carta. */
+  sourceSpecialization?: { classId: PlayerClass; specializationId: string }
+}
+```
+
+- **Quando vale:** só com `player.specializations[].deckLockMet: true`. O backend já manda os valores prontos em `effectiveModifiers`; a tela não soma nada.
+- **Composição:** `modifierBreakdown` ganha uma parcela com o nome da especialização. A aura recebida de um aliado aparece com o nome da especialização dele.
+- **Etiquetas** desses gatilhos são comparadas sem diferenciar maiúsculas.
+- **Onde é aceito:** especialização, equipamento e montaria. Em outra fonte, ou em combinação que o motor não executa → `400` `CONTENT_INVALID`. Sem código de erro novo.
+- **Efeitos automáticos** não abrem decisão, salvo quando dois ou mais resolvem ao mesmo tempo, como já é hoje em `triggeredEffectChoice`.
+- **Ferreiro Arcano:** nenhuma mudança no que a tela recebe do ferreiro.
+
+#### Conteúdo
+
+`GET /catalog/classes` passa a trazer `effects` e `description` nas quatro do Guerreiro, e `effects` no `arcane-smith`, que mantém o texto. As outras 43 seguem com `effects: []` e `description: null`. Texto ou efeito gravado no Editor não é sobrescrito.
+
+| Especialização | `description` |
+|---|---|
+| `knight` | Em combate, você e seus aliados ganham +2 de Defesa. |
+| `barbarian` | Com metade da vida ou menos, ganhe +3 de Ataque. Com um quarto ou menos, o bônus passa a ser +5. |
+| `swordsman` | Com uma espada em uso, ganhe +10 de Precisão. No seu primeiro ataque de cada turno, compre 1 carta de atributo, até 2 por combate. |
+| `gladiator` | Em combate, ganhe +1 de Ataque ao fim de cada ciclo, até +4. |
+
+#### Telas a conferir no frontend
+
+Escolha da classe no Novo jogo, escolha da provação, ficha do jogador, composição dos modificadores, status no combate e formulário de efeitos do Editor (tipos novos e `limit`).
+
+#### Cenários de validação
+
+Guerreiro com Pico 30, vida máxima 26, trava cumprida e nenhum outro modificador.
+
+1. `GET /catalog/classes` → as quatro do Guerreiro com `description` igual à tabela e `effects` não vazio; `necromancer` com `effects: []` e `description: null`.
+2. Cavaleiro: fora de combate, Defesa 6; em combate, 9, com a parcela "Cavaleiro" de +2. Em grupo, o aliado no mesmo combate recebe a parcela. Dois Cavaleiros → uma só, de +2.
+3. Bárbaro: vida 14 → Ataque 7; 13 → 11; 6 → 14; curar para 14 → 7.
+4. Espadachim com uma espada sem modificadores: Precisão 71. Um ataque básico por turno, em 3 turnos → 1 carta no 1º, 1 no 2º e nenhuma no 3º. Sem espada: Precisão 58 e nenhuma carta.
+5. Gladiador: Ataque 7, 9, 10, 11 e 13 nos ciclos 1 a 5; 13 no 6. Combate seguinte começa em 7. O status traz `sourceCardId: null` e `sourceSpecialization`.
+6. Trava não cumprida em qualquer das quatro → valores sem o efeito.
+7. Ferreiro Arcano: mesmos resultados dos cenários do extra na FEAT-17.
+8. Salvar no Editor um equipamento com `extraEnchantment`, ou um item com `combatAuraFlat` → `400` `CONTENT_INVALID`.
+
 ## 4. Códigos de erro
 
 | Código | Quando acontece | FEAT |
@@ -6896,3 +6980,4 @@ interface ActivatableEffect {
 | 1.191 | 2026-12-30 | BE | Aditivo FEAT-57 (busca no descarte) `implementado (BE)` (T-270), sem mudança de formato. Esclarecido o caso de mão com limite ativo. |
 | 1.192 | 2026-12-30 | FE | FEAT-57 e aditivo `validado`: cenário 4 e recusa `attributeNotInDiscard` contra a API real (health 1.191), sem MSW (devlog 593). O caso de mão com limite ativo fica com os testes do backend. FEAT-59 (cenário 5) segue em validação. Sem mudança de formato. |
 | 1.193 | 2026-12-30 | FE | FEAT-59 `validado`: cenário 5 na tela, com Laudo em Branco contra o Rei das Catacumbas, e cenários 3 e 6 por HTTP (health 1.191), sem MSW (devlog 595). O cenário 2 fica com os testes do backend. Sem mudança de formato. |
+| 1.194 | 2026-12-30 | BE | FEAT-60 `proposto (BE)` (README B.39): especialização como fonte de efeitos, Ferreiro Arcano como dado e as quatro do Guerreiro. Tipos novos `limit`, `whileHealthPercent`, `whileEquipped`, `onBasicAttack`, `onCombatCycleEnd`, `combatAuraFlat` e `extraEnchantment`; origem `specialization`; `PlayerStatus.sourceCardId` pode ser `null`. Sem rota nem código de erro novo. |

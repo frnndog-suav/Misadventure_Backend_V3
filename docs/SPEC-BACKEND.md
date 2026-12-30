@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.158 · **Data:** 2026-12-30
+> **Versão da spec:** 1.159 · **Data:** 2026-12-30
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -833,6 +833,38 @@ README 6.5, 12.2 e 13.3, CONTRATO 1.191 (aditivo da FEAT-57), FEAT-11 e FEAT-57.
 - **REQ-342 — Elegibilidade e ordem.** Dado um consumível do inventário com efeito imediato sem gatilho, custo único `consumeSelf` e ativação única `searchAttribute` com `source: "discardPile"`, `count: 1` e `shuffle: false`, quando há mais de uma carta cujo conjunto de atributos inclui o solicitado, então retirar a primeira em ordem de entrada. Com [Sorte A, Força, Sorte B], a mão recebe A e sobram [Força, Sorte B]. Uma carta de sinergia compatível conta uma vez. Preservar os identificadores das cartas que já estavam na mão. O critério é o formato do efeito, sem condição pelo nome do item. Outras variações não ganham execução nesta tarefa.
 - **REQ-343 — Sem correspondência ou com limite.** Dado descarte vazio ou [Força, Destreza], quando consultado, o efeito de Sorte não aparece em `activatableEffects`. Se solicitado diretamente após as verificações de REQ-105, a resposta é 409 `ACTION_NOT_ALLOWED` com motivo `attributeNotInDiscard`. Não consumir o item nem alterar o save, emitir eventos ou avançar o RNG. Sete cartas não são um teto. Se uma regra ativa limitar a mão a 7 e ela já tiver 7, a carta recebida em excesso volta ao fim do descarte, conforme README 6.5 e regra de mão. Exemplo: [Força, Sorte, Destreza] passa a [Força, Destreza, Sorte], mão com 7 e item consumido uma vez. Não introduzir um limite geral.
 
+### FEAT-60 — Efeitos das especializações (README 8.2, 8.8, 13, B.39)
+
+Planejamento de 2026-12-30, aprovado pelo autor. Contrato: v1.194, `proposto (BE)`. Decisões: D-249 a D-252. Altera REQ-275 e REQ-330: cada especialização ganha `effects` e `description` quando o efeito dela funciona.
+
+**Lotes.** Só os lotes 0 e 1 têm requisitos. Os outros são detalhados antes de começar, com textos, números e variantes aprovados pelo autor.
+
+| Lote | Conteúdo |
+|---|---|
+| 0. Base | Especialização como fonte de efeitos; Ferreiro Arcano como dado |
+| 1. Guerreiro | Cavaleiro, Bárbaro, Espadachim, Gladiador |
+| 2. Só ligar | Necromante, Elementalista, Exorcista, Mestre das Sombras, Celestial |
+| 3. Condições de combate | Menestrel, Caçador, Assassino, Asceta, Mestre Marcial, Demonologista, Ilusionista |
+| 4. Habilidades | Arqueiro, Punho Elemental, Dracônico, Trevoso, Invocador, Ocultista, Elemental. O contrato define o formato único da janela de escolha |
+| 5. Zonas e ações | Rastreador, Metamorfo, Xamã, Guardião, Trovador, Explorador |
+| 6. Itens e economia | Sacerdote, Farmacêutico, Bombardeiro, Naturalista, Construtor, Inventor, Engenhoqueiro, Ladrão |
+| 7. Escolhas | Inquisidor, Espião, Oráculo, Trapaceiro, Toxicologista, Abissalista. O contrato leva referências de tela ao frontend |
+| 8. Conceitos a definir | Artista, Transmutador, Pactário, Diplomata |
+| 9. Coleção `123-123-123` | Revisão das cartas com os efeitos novos, sem criar cartas; teto por raridade no Editor. Nenhuma carta é editada antes de o autor aprovar a tabela com antes, depois e motivo |
+
+Exemplos abaixo: Guerreiro com Pico 30, vida máxima 26 e nenhum outro modificador, salvo indicação.
+
+- **REQ-344 — Especialização como fonte.** Dado um jogador com a especialização e `deckLockMet: true`, então os `effects` dela valem como os de um equipamento em uso: passivos entram nos modificadores, com uma parcela em `modifierBreakdown` de `label` igual ao nome dela, e gatilhos de combate resolvem no grupo do jogador, com `origin` do tipo `specialization`. Com `deckLockMet: false`, nada vale, e a parcela some. Duas especializações ativas valem ao mesmo tempo. Dimensão, zona, inventário, equipamento e montaria continuam com o mesmo resultado e a mesma ordem.
+- **REQ-345 — Ferreiro Arcano como dado (README 25.3).** Dado `arcane-smith` com o efeito passivo `extraEnchantment` de `count: 1`, quando o jogador o tem ativo, então o ferreiro se comporta como em REQ-151: 1 encantamento extra por equipamento próprio, mesmas ofertas, custos, testes e recusas. O domínio não cita o id `arcane-smith`. Sem a trava, o extra não é oferecido, e o já aplicado se comporta como hoje.
+- **REQ-346 — Conteúdo gravado.** Dado `content/base/class.json`, quando um lote entrega uma especialização, então só preenche `effects` vazio e `description` nula; o que o autor gravou no Editor fica como está. A especialização sem efeito em funcionamento segue com `effects: []` e `description: null`. Saves existentes passam a ter o efeito ao abrir, sem migração do Drizzle.
+- **REQ-347 — Limite de uso.** Dado um efeito com gatilho e `limit: { uses: 2, per: "combat" }`, quando o gatilho acontece pela 3ª vez no combate, então o efeito não resolve nem abre escolha. A contagem é por fonte e efeito, resiste a fechar e reabrir a sessão e zera no combate seguinte. `limit` ausente = sem limite.
+- **REQ-348 — Cavaleiro.** Dado o Cavaleiro ativo em combate, então ele e os jogadores do mesmo combate têm +2 de Defesa antes do Pico: 6 → 9, e um golpe de 15 de Ataque causa 6 em vez de 9. Vale no solo. Fora de combate, ou para quem não participa, não vale. Dois Cavaleiros no combate → +2, não +4. Um bônus comum de Defesa continua somando. Nocaute ou fuga do Cavaleiro encerra o bônus que vem dele. A IA que simula o combate usa o mesmo cálculo.
+- **REQ-349 — Bárbaro.** Dado o Bárbaro ativo, então o Ataque é 7 com 14 de vida, 11 com 13 e com 7, e 14 com 6. A comparação é `vida × 100 ≤ vida máxima × porcentagem`, sem arredondar. Cura acima do limite retira o bônus na hora. Vale dentro e fora de combate.
+- **REQ-350 — Espadachim.** Dada uma arma com a etiqueta "Espada" ou "espada" em uso, sem modificadores, então a Precisão vai de 58 para 71. No primeiro ataque básico de cada turno próprio de combate, acertando ou não, compra 1 carta, até 2 por combate, com as regras de compra em combate já existentes. Habilidade e ataque extra do mesmo turno não compram. Sem espada em uso, com ela quebrada ou sem o Pico exigido, nada vale.
+- **REQ-351 — Gladiador.** Dado o Gladiador ativo e de pé no combate, quando o ciclo termina, então ganha +1 de Ataque até o fim do combate, no máximo 4 vezes: 7, 9, 10, 11 e 13 nos ciclos 1 a 5, e 13 no 6. O bônus é um buff e pode ser removido; o que foi removido não volta, porque o limite conta usos. O combate seguinte começa em 7.
+- **REQ-352 — Variantes.** Dado um equipamento ou uma montaria com `combatAuraFlat`, `whileHealthPercent`, `whileEquipped`, `onBasicAttack`, `onCombatCycleEnd` ou `limit`, então funciona como na especialização. Nas outras fontes, e em combinações que o motor não executa → `400 CONTENT_INVALID` no caminho do problema, ao salvar, publicar e importar. `extraEnchantment` só em especialização. Nenhuma carta publicada usa as variantes neste lote.
+- **REQ-353 — Ajudantes de IA.** Dado um ajudante com uma dessas especializações ativa, então recebe os mesmos efeitos automáticos, e a vez dele não para à espera de escolha.
+
 ## Decisões
 
 - **D-111 — Persistência da FEAT-15.** Salvar quadro, deck de origem, missões e etapas, vínculo de tentativa, concessões e entrega pendente pelas portas existentes. Usar IDs e RNG pelas portas, com transições atômicas e ordem estável. Recusas preservam save, decks e RNG. GET e reabertura não reaplicam progresso e preservam a retomada do nocaute da FEAT-14.
@@ -1135,6 +1167,14 @@ README 6.5, 12.2 e 13.3, CONTRATO 1.191 (aditivo da FEAT-57), FEAT-11 e FEAT-57.
 - **D-247 — Presença Opressora (FEAT-59).** (a) O efeito é lido da passiva em vigor do inimigo a cada consulta, sem gravar status; passiva bloqueada por fase (REQ-290) ainda não vale. (b) Anular habilidades não o suspende: o contrato diz "enquanto o inimigo estiver vivo", e hoje a anulação também não atinge as passivas de inimigo. (c) O Editor não recusa a habilidade num inimigo Comum, porque o contrato não prevê essa recusa. Contra: o "nunca um Comum" (README 17.5) depende de quem escreve a carta. (d) Os ajudantes não usam o Reforço, então a IA não muda.
 
 - **D-248 — Migalha de Sorte (aprovada pelo autor em 2026-12-30).** Começar pela busca automática da primeira correspondência no descarte. Isso preserva a ordem e dispensa seleção por identificadores posicionais, mas não permite escolher entre versões diferentes do mesmo atributo. A ausência de carta não é falta de pagamento. A recusa específica de REQ-343 está no CONTRATO 1.191. Os ajudantes de IA recebem a oferta, mas não usam a busca, porque a previsão deles não a avalia. Deixar fora desta etapa a escolha manual, a busca no deck, o embaralhamento, o combate e a publicação de conteúdo.
+
+- **D-249 — Execução em lotes, só na FEAT-60 (autor, 2026-12-30).** Várias tarefas em sequência, um commit local por tarefa e os testes do contexto uma única vez no fim do lote. As tarefas só ficam `[x]` com esse resultado verde. Pró: menos tempo repetindo testes. Contra: um erro da primeira tarefa pode aparecer só no fim. É uma exceção pontual: nas outras demandas valem a ordem e os testes por tarefa, salvo pedido explícito do autor. Cada lote só fecha com README, contrato, roadmap, catálogo de efeitos, textos e devlog atualizados.
+
+- **D-250 — Números na especialização (autor, 2026-12-30).** Os valores são dados do efeito, como nas cartas, e o texto pode citá-los. Pró: texto e efeito não divergem. Contra: testar outro valor exige editar o conteúdo, não o laboratório.
+
+- **D-251 — Forma dos efeitos do Guerreiro.** (a) A vida em % e o equipamento em uso são condições (`while…`) em `trigger`, aceitas com `whileSourceActive` e reavaliadas a cada consulta, sem gravar status. (b) O Bárbaro são dois efeitos, +3 até 50% e +2 até 25%. (c) A aura é uma ativação própria: entre auras vale o maior valor por modificador; as demais parcelas somam. (d) O Gladiador grava um status por ciclo, com o `limit` de 4. Contra: até 4 linhas iguais de status, que a tela pode agrupar. (e) Etiquetas são comparadas sem diferenciar maiúsculas, porque o conteúdo tem "Espada" e "espada"; vale só para `whileEquipped` e `onBasicAttack`.
+
+- **D-252 — Migração do Ferreiro Arcano.** O extra passa a vir do efeito, e a constante com o id sai do domínio (substitui a D-242 como forma de reconhecer a especialização; o id do conteúdo não muda). Pró: cartas são dados. Contra: uma `class.json` em que o autor tenha gravado outros efeitos nessa especialização precisa do efeito acrescentado à mão; em 2026-12-30 as 48 estão vazias.
 
 ## 4. Tarefas
 
@@ -1609,6 +1649,24 @@ Contrato necessário: já `acordado` (CONTRATO v1.185). Sem migração do Drizzl
 
 - [x] **T-270 — Busca no descarte em aventura (REQ-341 a REQ-343, D-248).** Testes de domínio e HTTP com conteúdo isolado e implementação. Cobrir retirada central, duplicatas, sinergia, ausência, mão com 7, limite explícito quando aplicável, reabertura e recusa sem consumo. Confirmar que outras variações continuam indisponíveis. O cenário 4 da FEAT-57 só vira `validado` quando o frontend ativar o efeito na API real e conferir o carrossel.
 
+### FEAT-60 — Efeitos das especializações
+
+Contrato necessário: FEAT-60 `acordado` (v1.194 `proposto (BE)`). Execução pela D-249. **Trava com o frontend:** os campos e tipos novos só entram no conteúdo depois do aviso de alinhamento dele.
+
+**Lote 0 — Base**
+
+- [ ] **T-271 — Especialização como fonte de efeitos (REQ-344, REQ-353).** Passivos, gatilhos, origem no contrato e parcela na composição. TDD: trava cumprida e não cumprida, duas especializações, ordem das fontes atuais, ajudante de IA e reabertura.
+- [ ] **T-272 — Ferreiro Arcano como dado (REQ-345, REQ-346, D-252).** Efeito `extraEnchantment`, remoção do id fixo e conteúdo. TDD: regressão de REQ-151 e trava não cumprida.
+- [ ] **T-273 — Catálogo de efeitos conferido.** Corrigir a coluna "Executa" do EFEITOS-CATALOGO pelo que o motor executa (ex.: `diceChooseResult` aparece como FEAT-12 e nada o executa). Só documentação.
+
+**Lote 1 — Guerreiro**
+
+- [ ] **T-274 — Condições de vida e de equipamento em uso (REQ-349, REQ-350 na parte da Precisão, D-251 a, b, e).** TDD: limites exatos de vida, cura, etiqueta com maiúscula e minúscula, espada quebrada e sem Pico.
+- [ ] **T-275 — Aura de combate (REQ-348, D-251 c).** TDD: solo, grupo, dois Cavaleiros, nocaute, fuga e simulação da IA.
+- [ ] **T-276 — Limite de uso, ataque básico e fim de ciclo (REQ-347, REQ-350, REQ-351, D-251 d).** TDD: erro do ataque, ataque extra, habilidade, limite, reabertura e remoção de buff.
+- [ ] **T-277 — Editor, conteúdo e textos (REQ-346, REQ-352).** Regras por fonte, importação, `content/base/class.json`, CONTEUDO-CLASSES com os textos aprovados, EFEITOS-CATALOGO e PROMPT-GERACAO-DE-CARTAS.
+- [ ] **T-278 — Entrega dos lotes 0 e 1.** Testes do lote uma vez, campanhas de teste, `client.http`, `contract-version.ts` e situação `implementado (BE)`.
+
 ## 8. Histórico
 
 | Versão | Data | Mudança |
@@ -1875,3 +1933,4 @@ Contrato necessário: já `acordado` (CONTRATO v1.185). Sem migração do Drizzl
 | 1.156 | 2026-12-29 | T-268 e T-269 concluídas (devlog 324). Lista dos cinco inimigos autorizada pelo autor depois da simulação. |
 | 1.157 | 2026-12-29 | Proposta de busca no descarte (REQ-341 a REQ-343, D-248, T-270, devlog 328). Implementação pendente. |
 | 1.158 | 2026-12-30 | T-270 concluída (devlog 328): regra aprovada pelo autor e busca no descarte implementada. Falta a validação do frontend. |
+| 1.159 | 2026-12-30 | Planejamento da FEAT-60 (efeitos das especializações): lotes 0 a 9, REQ-344 a REQ-353, D-249 a D-252, T-271 a T-278 (README B.39, CONTRATO v1.194, devlog 330). Sem código. |

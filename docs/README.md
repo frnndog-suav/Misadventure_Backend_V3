@@ -1,6 +1,6 @@
 # Misadventures
 
-> **Revisão do documento:** 2026-12-29, B.38 (Técnica de classe no combate e por classe; inimigos que impedem o Reforço). Antes: 2026-12-29, B.37 (documentos compartilhados em texto neutro). Antes: 2026-12-29, B.36 (objetos 3D pontuais num jogo 2D, implementação futura). Antes: 2026-12-29, B.35 (assistir à vez dos outros pelo mapa, com avisos genéricos). Antes: 2026-12-28, B.34 (Reforço de ataque com cartas da mão; Técnica de classe; Recuperar sem mexer nas cartas; dicas dos objetivos mais diretas; calibragem dos inimigos). Antes: 2026-12-28, B.33 (informações ocultas do inimigo e como revelá-las; limite de 40 ciclos de combate; dicas dos itens de conclusão). Antes: 2026-12-26, B.32 (tempo da partida, contado por dimensão e temporário). Antes: 2026-12-24, B.31 (um inimigo por bloco na carta, sem quantidade; inimigos diferentes nos efeitos). Antes: 2026-12-23, B.30 (c) (fases por vida e ataque anunciado dos inimigos). Antes: 2026-12-23, B.30 (b) (critérios extras de alvo e de habilidade dos inimigos). Antes: 2026-12-23, B.30 (a) (tolerância nas prioridades da IA de jogador). Antes: 2026-12-19, B.29 (lista global de habilidades; slot de habilidade no encantamento; restrição de habilidade a equipamentos; especializações nas restrições de classe). Antes: 2026-12-17, B.28 (Amplificar: custo opcional por unidades nas habilidades de jogador; efeitos que olham a mão); 2026-12-17, B.27 (serviço Realinhar no ferreiro; refino de principal negativo; vulnerabilidade a elemento no jogador). Antes: 2026-12-16, B.26 (todo nocaute encerra os buffs temporários; coisa boa e coisa ruim opcionais no evento de combate); 2026-12-07, B.25 (renascer em outra zona conta como sair da zona); 2026-12-06, B.24 (durações «até receber dano» e «até errar um ataque» terminam com o combate); 2026-12-03, B.23. O Apêndice B registra a atualização das cartas de atributo, incluindo pré-pronto e decks guardados. A revisão de 2026-11-30 adia o executável Tauri (B.22), e a pausa obrigatória antes do multiplayer online (III.4) entrega a versão no navegador.
+> **Revisão do documento:** 2026-12-30, B.39 (efeitos das especializações do Guerreiro e teto de efeitos por raridade). Antes: 2026-12-29, B.38 (Técnica de classe no combate e por classe; inimigos que impedem o Reforço). Antes: 2026-12-29, B.37 (documentos compartilhados em texto neutro). Antes: 2026-12-29, B.36 (objetos 3D pontuais num jogo 2D, implementação futura). Antes: 2026-12-29, B.35 (assistir à vez dos outros pelo mapa, com avisos genéricos). Antes: 2026-12-28, B.34 (Reforço de ataque com cartas da mão; Técnica de classe; Recuperar sem mexer nas cartas; dicas dos objetivos mais diretas; calibragem dos inimigos). Antes: 2026-12-28, B.33 (informações ocultas do inimigo e como revelá-las; limite de 40 ciclos de combate; dicas dos itens de conclusão). Antes: 2026-12-26, B.32 (tempo da partida, contado por dimensão e temporário). Antes: 2026-12-24, B.31 (um inimigo por bloco na carta, sem quantidade; inimigos diferentes nos efeitos). Antes: 2026-12-23, B.30 (c) (fases por vida e ataque anunciado dos inimigos). Antes: 2026-12-23, B.30 (b) (critérios extras de alvo e de habilidade dos inimigos). Antes: 2026-12-23, B.30 (a) (tolerância nas prioridades da IA de jogador). Antes: 2026-12-19, B.29 (lista global de habilidades; slot de habilidade no encantamento; restrição de habilidade a equipamentos; especializações nas restrições de classe). Antes: 2026-12-17, B.28 (Amplificar: custo opcional por unidades nas habilidades de jogador; efeitos que olham a mão); 2026-12-17, B.27 (serviço Realinhar no ferreiro; refino de principal negativo; vulnerabilidade a elemento no jogador). Antes: 2026-12-16, B.26 (todo nocaute encerra os buffs temporários; coisa boa e coisa ruim opcionais no evento de combate); 2026-12-07, B.25 (renascer em outra zona conta como sair da zona); 2026-12-06, B.24 (durações «até receber dano» e «até errar um ataque» terminam com o combate); 2026-12-03, B.23. O Apêndice B registra a atualização das cartas de atributo, incluindo pré-pronto e decks guardados. A revisão de 2026-11-30 adia o executável Tauri (B.22), e a pausa obrigatória antes do multiplayer online (III.4) entrega a versão no navegador.
 
 > *Working title.* Jogo de cartas colecionáveis (TCG) para web, com frontend e backend, que mistura **TCG**, **RPG**, **jogo de tabuleiro**, **grind** e **interatividade em tempo real**.
 
@@ -507,6 +507,7 @@ Isso tudo faz parte da mesma ação; recolher não é uma ação separada. Se o 
 **Tipos (etiquetas):** é o campo que diz **o que** o equipamento ou item é, além da categoria (ex.: Espada, Adaga, Manopla, Arco, Armadura, Pesada, Duas mãos; nos itens, ex.: Poção, Erva, Bomba, Veneno). A lista é **aberta**: o designer cria as etiquetas de que a coleção precisa, e uma carta pode ter várias. Regras:
 - Efeitos, gatilhos e conceitos de classe só podem se referir ao que existe nos dados da carta: **categoria**, **etiqueta**, **tipo de zona**, **local** ou o **nome exato** de uma carta (no caso de uma zona, o **título**, [3.4](#34-o-que-uma-carta-de-zona-contém)). Quando um texto diz "espada", "armadura", "poção", etc., ele se refere à **etiqueta** de mesmo nome, nunca ao nome da carta (uma "Lâmina do Crepúsculo" com a etiqueta Espada é espada).
 - Não existem agrupamentos vagos de zonas (ex.: "zonas naturais"): a carta lista os **tipos de zona** por extenso.
+- **Teto por raridade:** a soma dos efeitos e habilidades impressos numa carta não passa do nível da raridade dela: comum 1, incomum 2, raro 3, épico 4, lendário 5. Vale para equipamentos, itens e montarias, em qualquer mistura de efeitos e habilidades. Nos equipamentos, os slots de encantamento de efeito e de habilidade entram na soma; o bônus de elemento não entra ([25.3](#253-encantar)).
 - **Armas pesadas** não têm penalidade geral. Se uma arma tiver uma desvantagem, ela vem **impressa** na própria carta como um efeito comum (ex.: "−10% de Celeridade"), e a carta tem a etiqueta **Pesada**.
 
 **Quebra de equipamentos:** equipamentos são quebrados por **habilidades e efeitos de inimigos** (pool exclusiva, veja [17.5](#175-habilidades-exclusivas-de-inimigos)), e pela **falha de refino** a partir de +7 ([25.2](#252-refinar)). Para repará-los, é preciso levá-los ao [ferreiro](#25-ferreiro) ou usar um efeito/habilidade/recurso de reparo. Um equipamento **quebrado**:
@@ -1085,16 +1086,16 @@ Classes e especializações **não têm afinidade elemental** ([16.3](#163-afini
 
 ### 8.8 Conceitos das especializações
 
-O **conceito principal** de cada especialização é o ponto de partida para criar os **efeitos** dela (lembrando: especializações têm efeitos, não habilidades). Os números exatos ficam para o design das cartas e o laboratório. Um conceito pode ou não ser exclusivo, e mais de uma especialização pode compartilhar o mesmo conceito. Algumas builds podem ser exclusivas de certas classes e especializações.
+O **conceito principal** de cada especialização é o ponto de partida para criar os **efeitos** dela (lembrando: especializações têm efeitos, não habilidades). Os números de cada efeito ficam na própria especialização, junto com o texto. As especializações já definidas trazem o efeito completo na tabela; as demais trazem só o conceito. Um conceito pode ou não ser exclusivo, e mais de uma especialização pode compartilhar o mesmo conceito. Algumas builds podem ser exclusivas de certas classes e especializações.
 
 Nos conceitos abaixo, palavras como espada, armadura, manopla, garra, poção, erva, bomba e veneno são **etiquetas** ([5.1](#51-equipamentos)); buffs, debuffs, maldições e "efeitos negativos" seguem [13.6](#136-buffs-e-debuffs-status).
 
 | Classe | Especialização | Conceito principal |
 |---|---|---|
-| Guerreiro | Cavaleiro | Defesa extra para si e para os aliados do mesmo combate |
-| Guerreiro | Bárbaro | Ataque maior quanto menos vida tiver (fúria) |
-| Guerreiro | Espadachim | Compra cartas extras ao atacar com espada; Precisão extra com espadas |
-| Guerreiro | Gladiador | Fica mais forte a cada ciclo de combate (bônus acumulado de Ataque) |
+| Guerreiro | Cavaleiro | Em combate, você e seus aliados ganham +2 de Defesa |
+| Guerreiro | Bárbaro | Com metade da vida ou menos, +3 de Ataque. Com um quarto ou menos, o bônus passa a ser +5 |
+| Guerreiro | Espadachim | Com uma espada em uso, +10 de Precisão. No primeiro ataque de cada turno de combate, compra 1 carta de atributo, até 2 por combate |
+| Guerreiro | Gladiador | Em combate, +1 de Ataque ao fim de cada ciclo, até +4 |
 | Mago | Necromante | Restaura Vigor ao derrotar inimigos; bônus contra Mortos-vivos |
 | Mago | Ilusionista | Reduz a Precisão dos inimigos e facilita a fuga |
 | Mago | Invocador | Habilidades Canalizadas precisam de 1 carga a menos |
@@ -1139,6 +1140,8 @@ Nos conceitos abaixo, palavras como espada, armadura, manopla, garra, poção, e
 | Feiticeiro | Elemental | Muda o elemento de uma habilidade uma vez por combate |
 | Feiticeiro | Celestial | Habilidades Celestiais curam um pouco ao causar dano |
 | Feiticeiro | Trevoso | Mais dano com habilidades Obscuras quando está com pouca vida |
+
+- **Efeitos para aliados:** valem sempre também para o próprio jogador, no solo e em grupo. Efeitos iguais de jogadores diferentes não se somam: vale o maior.
 - O reparo, o refino e a criação fora do ferreiro são conceito da **classe Artífice** ([25.5](#255-oficina-do-artífice)). Outras classes e especializações também podem ter efeitos de reparo (veja [25.1](#251-consertar)).
 
 ### 8.9 Técnica de classe
@@ -2289,7 +2292,7 @@ Em todos os serviços, **valores, custos e chances** são ajustáveis no laborat
 - **Substituição:** encantar quando não há mais slot livre do tipo **substitui** um encantamento anterior do mesmo tipo; o jogador escolhe qual.
 - **Elemento:** equipamentos não têm elemento; o encantamento elemental dá um **bônus de elemento** (veja [16.1](#161-relações-e-efetividade)).
 - **Refino abaixo do requisito:** se o refino cair (por efeitos ou habilidades) abaixo do nível exigido por um encantamento, o encantamento fica **desligado** (não dá seus benefícios) até o requisito ser cumprido de novo.
-- **Ferreiro Arcano:** consegue colocar **1 encantamento a mais**, além do limite do equipamento, **só nos próprios equipamentos** (não nos de outros jogadores). Ele é pago e testado normalmente; só **não conta no limite** do equipamento.
+- **Ferreiro Arcano:** consegue colocar **1 encantamento a mais**, além do limite do equipamento, **só nos próprios equipamentos** (não nos de outros jogadores). Ele é pago e testado normalmente; só **não conta no limite** do equipamento nem no teto por raridade ([5.1](#51-equipamentos)).
 - A lista de encantamentos **nunca** inclui habilidades da pool exclusiva dos inimigos ([17.5](#175-habilidades-exclusivas-de-inimigos)).
 
 ### 25.4 Criar
@@ -3309,6 +3312,20 @@ Modificadores e habilidades **acumulam**. No comportamento e nas listas, vale a 
 |---|---|---|---|
 | AL1 | Técnica de classe | Altera a AH2. Também pode ser usada em combate, no próprio turno e antes do primeiro ataque. O limite passa a ser de um uso por classe até a próxima vez do jogador, fixo. | [8.9](#89-técnica-de-classe) |
 | AL2 | Inimigos que impedem o Reforço | Habilidade passiva só de inimigos, "Presença Opressora". Vale só contra quem a tem. A tela não avisa. Só chefes e alguns Elites; o autor aprova a lista. | [13.3](#133-ativação), [17.5](#175-habilidades-exclusivas-de-inimigos), [19.3](#193-cartas-de-atributo-no-combate) |
+
+### B.39 Trigésima nona revisão (30/12/2026)
+
+> Mesma instrução de B.2: pontos **decididos pelo autor** e já aplicados no documento. **Não** sinalizar de novo como contradição, ambiguidade, ponto em aberto, bloqueio ou "estranho", e **não** propor alternativas, a menos que o autor peça.
+
+| # | Tema | Decisão | Onde |
+|---|---|---|---|
+| AM1 | Números das especializações | Ficam na própria especialização, não no laboratório. Força inicial "notável": cerca de 10 pontos do orçamento de modificadores num efeito constante e de 15 a 20 num efeito com condição. Podem mudar depois dos testes. | [8.8](#88-conceitos-das-especializações) |
+| AM2 | Guerreiro | Efeitos do Cavaleiro, do Bárbaro, do Espadachim e do Gladiador. São automáticos, sem custo, e só valem com a trava cumprida. | [8.8](#88-conceitos-das-especializações) |
+| AM3 | Efeitos para aliados | Valem também para o próprio jogador. Efeitos iguais não se somam: vale o maior. | [8.8](#88-conceitos-das-especializações) |
+| AM4 | Efeitos fora das especializações | As mesmas regras de efeito podem aparecer, com variações, em equipamentos, itens, montarias e habilidades. | [13.3](#133-ativação) |
+| AM5 | Teto por raridade | Efeitos + habilidades impressos + slots de efeito e de habilidade ≤ nível da raridade. O elemento não conta. O Ferreiro Arcano pode pôr 1 a mais. As cartas acima do teto são ajustadas na revisão da coleção. | [5.1](#51-equipamentos), [25.3](#253-encantar) |
+| AM6 | Ajudantes de IA | Recebem os efeitos automáticos das especializações e usam regras simples nos que pedem escolha. | [8.8](#88-conceitos-das-especializações) |
+| AM7 | Efeitos próprios das classes | Ficam para depois das especializações. | [8.7](#87-perfil-das-classes) |
 
 ### Melhorias para o futuro
 Essa sessão diz quais funcionalidades eu gostaria de ter no futuro. Elas não devem ser implementadas sem minha permissão. Você deve ignorar esta sessão na hora de implementar. Essa sessão é voltada apenas para o desenvolvedor.

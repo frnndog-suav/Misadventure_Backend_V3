@@ -357,3 +357,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 327 | FEAT-57 e FEAT-59 | [Revelação em combate e análise do descarte](327-integracao-adicional.md) | validação parcial |
 | 328 | FEAT-57 | [Migalha de Sorte](328-migalha-de-sorte.md) | aguardando revisão |
 | 329 | FEAT-57 e FEAT-59 | [FEAT-57 validada e preparo da revelação](329-FEAT-57-validada.md) | aguardando revisão |
+| 330 | FEAT-60 | [Planejamento dos efeitos das especializações](330-FEAT-60-planejamento.md) | aguardando revisão |
