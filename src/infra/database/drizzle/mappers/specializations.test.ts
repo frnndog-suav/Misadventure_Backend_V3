@@ -35,6 +35,7 @@ import {
   makeEffect,
   makeEnemy,
   makeEquipmentCard,
+  makeMountCard,
   makeRandomEventCard,
   makeUrbanZoneCard,
 } from '../../../../../test/factories/make-card'
@@ -1620,6 +1621,203 @@ describe('REQ-359: Celestial', () => {
     await game.attack()
 
     expect(game.player().health).toBe(20)
+  })
+})
+
+const minstrel = spec('minstrel', 'Menestrel', [
+  passive([
+    {
+      kind: 'combatAuraFlat',
+      changes: [
+        { modifier: 'attack', amount: 1 },
+        { modifier: 'celerity', amount: 3 },
+      ],
+    },
+  ]),
+])
+const bardic = {
+  modifiers: { ...makePlayerState().modifiers, attack: 4, celerity: 11 },
+}
+
+describe('REQ-362: Menestrel', () => {
+  it('REQ-362: 5 e 14 fora de combate, 6 e 18 em combate, com as parcelas', async () => {
+    const game = setup({ specializations: [minstrel], player: bardic })
+    expect(game.view().effectiveModifiers).toMatchObject({
+      attack: 5,
+      celerity: 14,
+    })
+
+    await game.start()
+
+    expect(game.modifiers()).toMatchObject({ attack: 6, celerity: 18 })
+    const { attack, celerity } = game.view().modifierBreakdown
+    expect(attack).toContainEqual({
+      label: 'Menestrel',
+      operation: 'add',
+      amount: 1,
+    })
+    expect(celerity).toContainEqual({
+      label: 'Menestrel',
+      operation: 'add',
+      amount: 3,
+    })
+  })
+
+  it('REQ-362: em grupo o aliado recebe, e dois Menestréis não somam', async () => {
+    const game = setup({ specializations: [minstrel], player: bardic })
+    await game.start()
+    game.joinAllies({
+      ...bardic,
+      specializations: [granted('minstrel')],
+    })
+
+    const ally = game.view(1)
+    expect(ally.effectiveModifiers).toMatchObject({ attack: 6, celerity: 18 })
+    expect(
+      ally.modifierBreakdown.celerity.filter(
+        ({ label }) => label === 'Menestrel'
+      )
+    ).toHaveLength(1)
+  })
+
+  it('REQ-362: a aura já vale na ordem do primeiro ciclo', async () => {
+    const first = async (deckLockMet: boolean) => {
+      const game = setup({
+        specializations: [minstrel],
+        deckLockMet,
+        player: bardic,
+        enemy: { modifiers: { ...makeEnemy().modifiers, celerity: 16 } },
+      })
+      await game.start()
+      return game.party().combatSnapshot().combat!.order[0]
+    }
+    expect(await first(true)).toBe(me)
+    expect(await first(false)).not.toBe(me)
+  })
+})
+
+const emptyHand = passive([flat('defense', 3)], {
+  trigger: { kind: 'whileHandCount', count: 0, op: 'eq' },
+})
+const lightPack = (distinct = false) =>
+  passive(
+    [{ kind: 'modifierFlat', changes: [{ modifier: 'evasion', amount: 6 }] }],
+    {
+      trigger: {
+        kind: 'whileInventoryResourceCount',
+        count: 2,
+        op: 'lte',
+        distinct,
+      },
+    }
+  )
+const ascetic = spec('ascetic', 'Asceta', [emptyHand, lightPack()])
+
+describe('REQ-365: Asceta', () => {
+  const monastic = (override: Partial<TPlayerState> = {}) => ({
+    modifiers: { ...makePlayerState().modifiers, defense: 2, evasion: 26 },
+    ...override,
+  })
+  const slots = (...quantities: number[]) =>
+    quantities.map((quantity, index) => ({
+      cardId: `fixture.item-${index}`,
+      quantity,
+    }))
+
+  it.each([
+    [0, 6],
+    [1, 2],
+  ])(
+    'REQ-365: com %i cartas na mão, Defesa %i dentro e fora de combate',
+    async (count, defense) => {
+      const game = setup({
+        specializations: [ascetic],
+        player: monastic({ hand: Array<string>(count).fill(strength.id) }),
+      })
+      expect(game.view().effectiveModifiers.defense).toBe(defense)
+
+      await game.start()
+      expect(game.modifiers().defense).toBe(defense)
+      expect(
+        game
+          .view()
+          .modifierBreakdown.defense.filter(({ label }) => label === 'Asceta')
+      ).toEqual(count ? [] : [{ label: 'Asceta', operation: 'add', amount: 3 }])
+    }
+  )
+
+  it.each([
+    [[], 41],
+    [[1, 1], 41],
+    [[2], 41],
+    [[3], 33],
+    [[1, 1, 1], 33],
+  ])(
+    'REQ-365: inventário com as quantidades %j dá Esquiva %i',
+    async (quantities, evasion) => {
+      const game = setup({
+        specializations: [ascetic],
+        player: monastic({ inventory: slots(...quantities) }),
+      })
+      expect(game.view().effectiveModifiers.evasion).toBe(evasion)
+
+      await game.start()
+      expect(game.modifiers().evasion).toBe(evasion)
+    }
+  )
+
+  it('REQ-365: `distinct` conta cartas diferentes, e o inventário da montaria não conta', () => {
+    const evasion = (distinct: boolean) => {
+      const player = makePlayerState({
+        ...monastic({ inventory: slots(3), peak: 30 }),
+        mount: {
+          cardId: 'fixture.plow-horse',
+          inventory: slots(1, 1, 1),
+          tcgFolder: [],
+        },
+      })
+      return effectiveModifiers({
+        ...player,
+        equipment: [],
+        mountCard: makeMountCard({ effects: [lightPack(distinct)] }),
+      }).evasion
+    }
+    expect(evasion(true)).toBe(41)
+    expect(evasion(false)).toBe(33)
+  })
+
+  it('REQ-369: na montaria e no equipamento, a condição da mão também vale', () => {
+    const defense = (hand: string[]) =>
+      effectiveModifiers({
+        ...makePlayerState({ ...monastic({ hand }), peak: 30 }),
+        equipment: [
+          makeEquipmentCard({
+            modifiers: [],
+            peakRequirement: null,
+            effects: [emptyHand],
+          }),
+        ],
+        mountCard: makeMountCard({ effects: [emptyHand] }),
+      }).defense
+    // (2 + 3 + 3) × 1,3 = 10,4
+    expect(defense([])).toBe(10)
+    expect(defense([strength.id])).toBe(2)
+  })
+
+  it('REQ-369: a condição da mão vale na aura, e não em ativação sem suporte', async () => {
+    const game = setup({
+      specializations: [
+        spec('empty', 'Vazio', [
+          { ...aura(2), trigger: emptyHand.trigger },
+          { ...easierEscape(-3), trigger: emptyHand.trigger },
+        ]),
+      ],
+      player: { hand: [] },
+    })
+    await game.start()
+
+    expect(game.modifiers().defense).toBe(9)
+    expect(game.escapeThreshold()).toBe(10)
   })
 })
 

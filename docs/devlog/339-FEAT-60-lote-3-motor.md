@@ -1,0 +1,20 @@
+# 339 — FEAT-60 — Lote 3 no motor e no Editor
+
+2026-12-30 · em andamento · SPEC-BACKEND 1.170 (T-284 a T-289) · CONTRATO 1.205 · ROADMAP 1.176
+
+**Sem validação do frontend** (D-259): a validação dos lotes 3 a 9 é uma só, no fim.
+
+## Objetivo
+
+Fazer o motor executar os sete efeitos do lote 3 (REQ-362 a REQ-370).
+
+## O que foi feito
+
+| Tarefa | Resultado | Commit |
+|---|---|---|
+| T-284 | Condições de mão e de inventário nos passivos; Menestrel pela aura que já existia | `feat/add hand and inventory conditions to passives (t-284 feat-60)` |
+
+## Decisões
+
+- **Mão e inventário só condicionam modificadores e auras.** Em outras ativações, como a fuga, o conteúdo continua aceito e sem ação, como diz o contrato.
+- **Montaria:** conta a mão e o inventário do jogador, nunca o inventário dela. `whileAttributeInHand` continua sem ação na montaria.

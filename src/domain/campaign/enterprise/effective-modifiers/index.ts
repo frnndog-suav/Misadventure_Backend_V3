@@ -26,6 +26,8 @@ export type TEffectiveModifiersInput = Readonly<{
   /** Valor base (classe ou padrões; REQ-34, D-76). */
   modifiers: Readonly<Record<TModifier, number>>
   hand?: readonly string[]
+  /** Para a condição do inventário (REQ-365). */
+  inventory?: TPlayerState['inventory']
   cards?: ReadonlyMap<string, TCard>
   peak: number
   /** Com `baseHealth`, para as condições de vida (REQ-349). */
@@ -197,6 +199,7 @@ function specializationName(
 function compose(
   {
     hand,
+    inventory,
     cards,
     peak,
     health,
@@ -250,6 +253,8 @@ function compose(
   )
   const context: TPassiveContext = {
     hand,
+    handCount: hand?.length,
+    inventory,
     cards,
     health,
     maxHealth:

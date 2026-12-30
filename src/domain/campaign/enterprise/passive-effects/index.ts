@@ -1,3 +1,4 @@
+import type { TInventorySlot } from '@/domain/campaign/enterprise/inventory'
 import type {
   TCard,
   TEnemyType,
@@ -13,6 +14,10 @@ import type {
 /** O que as condições de um passivo olham; o que falta não satisfaz nenhuma. */
 export type TPassiveContext = Readonly<{
   hand?: readonly string[]
+  /** À parte de `hand`, que a montaria não lê (REQ-365). */
+  handCount?: number
+  /** Sem o inventário da montaria (REQ-365). */
+  inventory?: readonly TInventorySlot[]
   cards?: ReadonlyMap<string, TCard>
   health?: number
   maxHealth?: number
@@ -59,9 +64,31 @@ export function wearsMatching(
 /** A condição do passivo, reavaliada a cada consulta (D-251 a); sem gatilho, vale sempre. */
 function conditionHolds(
   trigger: TEffect['trigger'],
-  { health, maxHealth, equipment, targetEnemyTypes }: TPassiveContext
+  {
+    handCount,
+    inventory,
+    health,
+    maxHealth,
+    equipment,
+    targetEnemyTypes,
+  }: TPassiveContext
 ): boolean {
   if (trigger === null) return true
+  if (trigger.kind === 'whileHandCount')
+    return (
+      handCount !== undefined && compares(handCount, trigger.op, trigger.count)
+    )
+  if (trigger.kind === 'whileInventoryResourceCount')
+    return (
+      inventory !== undefined &&
+      compares(
+        trigger.distinct
+          ? new Set(inventory.map(({ cardId }) => cardId)).size
+          : inventory.reduce((sum, { quantity }) => sum + quantity, 0),
+        trigger.op,
+        trigger.count
+      )
+    )
   if (trigger.kind === 'whileHealthPercent')
     // Sem arredondar (REQ-349).
     return (

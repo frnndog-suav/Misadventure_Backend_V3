@@ -3423,6 +3423,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         ...(mount ? [mount] : []),
       ],
       context: {
+        handCount: owner.hand.length,
+        inventory: owner.inventory,
         health: owner.health,
         maxHealth: maxHealthOf(owner),
         equipment,
@@ -3436,9 +3438,13 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     cards: ReadonlyMap<string, TCard>
   ) {
     const { sources, context } = this.passiveSources(owner, cards)
+    // A mão e o inventário só condicionam modificadores e auras (REQ-369).
+    const { health, maxHealth, equipment } = context
     return sources.flatMap(({ effects }) =>
       effects.flatMap((effect) =>
-        passiveApplies(effect, context) ? effect.activation : []
+        passiveApplies(effect, { health, maxHealth, equipment })
+          ? effect.activation
+          : []
       )
     )
   }

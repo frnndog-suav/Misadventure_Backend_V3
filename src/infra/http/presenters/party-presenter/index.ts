@@ -456,6 +456,8 @@ function playerToHTTP(
     .filter((card): card is TEquipmentCard => card?.type === 'equipment')
   const modifierInput = {
     modifiers: player.modifiers,
+    hand: player.hand,
+    inventory: player.inventory,
     peak: player.peak,
     health: player.health,
     baseHealth: player.baseHealth,
