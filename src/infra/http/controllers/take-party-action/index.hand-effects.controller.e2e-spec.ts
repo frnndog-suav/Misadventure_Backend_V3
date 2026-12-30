@@ -27,6 +27,7 @@ type TActivatable = {
   effectIndex: number
   source: string
   handPayment: unknown
+  allyTargetIds: string[]
 }
 
 type TParty = {

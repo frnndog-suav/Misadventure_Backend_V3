@@ -552,6 +552,15 @@ export type TCombatUpdate = { combatId: string } & (
       succeeded: boolean
     }
   | { type: 'combatRewardDelivered'; memberId: string; rewardId: string }
+  | {
+      type: 'combatGoldRolled'
+      memberId: string
+      text: string
+      roll: number
+      minimum: number
+      /** O que entrou na bolsa. */
+      gold: number
+    }
   | { type: 'combatEnded'; result: import('../entities/party').TCombatResult }
 )
 

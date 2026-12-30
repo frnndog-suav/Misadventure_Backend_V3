@@ -181,6 +181,7 @@ function isPassiveModifierEffect(effect: TEffect, context: TPassiveContext) {
         kind === 'modifierFlat' ||
         kind === 'modifierPercent' ||
         kind === 'combatAuraFlat' ||
+        kind === 'refinedEquipmentBonus' ||
         kind === 'abilityVigorCostModifier' ||
         kind === 'channelChargeModifier'
     )
@@ -254,6 +255,16 @@ function compose(
       if (activation.kind === 'modifierPercent') {
         for (const change of activation.changes)
           percent[change.modifier] += change.percent
+      }
+      if (activation.kind === 'refinedEquipmentBonus') {
+        // Construtor (REQ-391): conta o que funciona e tem refino.
+        const { slots: counted, amount, max, modifier } = activation
+        const refined = working.filter(
+          ({ slot }) =>
+            counted.includes(slot) &&
+            (equipmentStates?.[slot]?.refinement ?? 0) >= 1
+        ).length
+        addFixed(modifier, Math.min(max, refined * amount) * 100)
       }
     }
   }

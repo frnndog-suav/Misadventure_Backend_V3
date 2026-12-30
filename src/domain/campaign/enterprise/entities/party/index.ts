@@ -4144,6 +4144,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       playerDown: down,
       peakDelta: peak - startingPeak,
     }
+    if (won && !down)
+      player = this.rollVictoryGold(state.id, state.memberId, player, cards)
     player = this.recordQuestOutcome(
       player,
       state.id,
@@ -7055,6 +7057,42 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     }
   }
 
+  /** Rolagens por ouro de quem venceu de pé (REQ-395). */
+  private rollVictoryGold(
+    combatId: string,
+    memberId: string,
+    player: TPlayerState,
+    cards: ReadonlyMap<string, TCard>
+  ): TPlayerState {
+    for (const { effects } of passiveSourcesOf(player, cards).sources)
+      for (const { trigger, text, activation } of effects) {
+        if (trigger?.kind !== 'onCombatWon') continue
+        for (const entry of activation) {
+          if (entry.kind !== 'rollGold') continue
+          const rng = SeededRng.fromState(this.props.rngState)
+          const roll = rng.nextInt(1, 20)
+          this.props.rngState = rng.state()
+          const room =
+            capacitiesOf(this.config, player.expansions).purse - player.gold
+          const gold =
+            roll >= entry.minimum
+              ? Math.max(0, Math.min(entry.amount, room))
+              : 0
+          player = { ...player, gold: player.gold + gold }
+          this.recordCombatUpdates({
+            type: 'combatGoldRolled',
+            combatId,
+            memberId,
+            text,
+            roll,
+            minimum: entry.minimum,
+            gold,
+          })
+        }
+      }
+    return player
+  }
+
   private finishGroupIfTerminal(
     state: TCombatState,
     cards: ReadonlyMap<string, TCard>
@@ -7124,7 +7162,9 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       const peak = before.peak + (rewarded ? victoryPeak : 0)
       const player = this.recordQuestOutcome(
         {
-          ...before,
+          ...(rewarded
+            ? this.rollVictoryGold(state.id, memberId, before, cards)
+            : before),
           peak,
           vigor: Math.min(peak, before.vigor + (rewarded ? victoryVigor : 0)),
           abilityUsage: undefined,

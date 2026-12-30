@@ -3,7 +3,10 @@ import type {
   TClassDefinition,
   TPlayerClass,
 } from '@/domain/catalog/enterprise/value-objects/card'
-import type { TEffect } from '@/domain/catalog/enterprise/value-objects/effect'
+import type {
+  TActivation,
+  TEffect,
+} from '@/domain/catalog/enterprise/value-objects/effect'
 
 /** Especialização como origem de um efeito (CONTRATO FEAT-60). */
 export type TSpecializationSource = Readonly<{
@@ -60,3 +63,17 @@ export function activeSpecializations(
         : []
   )
 }
+
+/** O que os passivos sem condição das especializações ativas fazem (D-268). */
+export const specializationPassives = (
+  specializations: readonly TGrantedSpecialization[] | undefined
+): TActivation[] =>
+  activeSpecializations(specializations)
+    .flatMap(({ effects }) => effects)
+    .filter(
+      ({ trigger, cost, duration }) =>
+        trigger === null &&
+        cost.length === 0 &&
+        duration.kind === 'whileSourceActive'
+    )
+    .flatMap(({ activation }) => activation)

@@ -1,18 +1,27 @@
 import { describe, expect, it } from 'vitest'
 
+import type { TCombatUpdate } from '@/domain/campaign/enterprise/combat'
+import type { TPlayerState } from '@/domain/campaign/enterprise/entities/party-member'
+import { DEFAULT_EQUIPMENT_STATE } from '@/domain/campaign/enterprise/equipment-state'
 import type { TItemCard } from '@/domain/catalog/enterprise/value-objects/card'
 import type {
   TActivation,
   TEffect,
 } from '@/domain/catalog/enterprise/value-objects/effect'
 
+import { GAME_CONFIG_DEFAULTS } from '@/domain/lab/enterprise/value-objects/game-config/defaults'
+
 import {
   makeEffect,
+  makeEquipmentCard,
   makeItemCard,
 } from '../../../../../test/factories/make-card'
+import { makePlayerState } from '../../../../../test/factories/make-party'
 import {
   ability,
+  caster,
   flat,
+  granted,
   neighbor,
   passive,
   setup,
@@ -338,5 +347,174 @@ describe('REQ-389: consumível em aliado', () => {
     ).toMatchObject({ actorId: 'member-1', targetId: 'ally-1', amount: 7 })
     await inCombat(game, potion, 'member-1')
     expect(game.player().health).toBe(17)
+  })
+})
+
+const thief = spec('thief', 'Ladrão', [
+  passive([{ kind: 'marketPriceModifier', buyPercent: -15, sellPercent: 0 }]),
+  makeEffect({
+    text: 'Role um D20 pelo ouro.',
+    trigger: { kind: 'onCombatWon' },
+    cost: [],
+    activation: [{ kind: 'rollGold', minimum: 15, amount: 10 }],
+    duration: { kind: 'immediate' },
+    mark: null,
+  }),
+])
+
+describe('REQ-391: Construtor', () => {
+  const builder = spec('builder', 'Construtor', [
+    passive([
+      {
+        kind: 'refinedEquipmentBonus',
+        modifier: 'defense',
+        amount: 1,
+        slots: ['head', 'torso', 'legs', 'feet', 'shield'],
+        max: 2,
+      },
+    ]),
+  ])
+  const armor = (['head', 'torso', 'legs', 'feet'] as const).map((slot) =>
+    makeEquipmentCard({
+      id: `fixture.armor-${slot}`,
+      slot,
+      abilities: [],
+      effects: [],
+      modifiers: [],
+      peakRequirement: slot === 'feet' ? 99 : null,
+    })
+  )
+  const refined = { ...DEFAULT_EQUIPMENT_STATE, refinement: 1 }
+  const bonus = (
+    slots: ('head' | 'torso' | 'legs' | 'feet' | 'weapon')[],
+    over: Partial<TSetup> = {},
+    player: Partial<TPlayerState> = {}
+  ) => {
+    const game = setup({
+      specializations: [builder],
+      cards: armor,
+      weapon: {},
+      ...over,
+      player: {
+        equipment: {
+          ...makePlayerState().equipment,
+          weapon: 'fixture.sword',
+          head: armor[0].id,
+          torso: armor[1].id,
+          legs: armor[2].id,
+          feet: armor[3].id,
+        },
+        equipmentStates: Object.fromEntries(
+          slots.map((slot) => [slot, refined])
+        ),
+        ...player,
+      },
+    })
+    return {
+      game,
+      amount:
+        game
+          .view()
+          .modifierBreakdown.defense.find(({ label }) => label === 'Construtor')
+          ?.amount ?? 0,
+    }
+  }
+
+  it('REQ-391: conta o refinado em uso nos slots, até o teto', () => {
+    expect(bonus([]).amount).toBe(0)
+    expect(bonus(['head']).amount).toBe(1)
+    expect(bonus(['head', 'torso']).amount).toBe(2)
+    expect(bonus(['head', 'torso', 'legs']).amount).toBe(2)
+  })
+
+  it('REQ-391: arma, sem Pico, quebrado e trava não cumprida não contam', () => {
+    expect(bonus(['weapon', 'feet']).amount).toBe(0)
+    expect(bonus(['head'], {}, { brokenEquipment: ['head'] }).amount).toBe(0)
+    expect(bonus(['head'], { deckLockMet: false }).amount).toBe(0)
+  })
+
+  it('REQ-391: vale também em combate', async () => {
+    const { game } = bonus(['head', 'torso'])
+    const outside = game.view().effectiveModifiers.defense
+    await game.start()
+    expect(game.modifiers().defense).toBe(outside)
+    expect(
+      game.breakdown().defense.find(({ label }) => label === 'Construtor')
+    ).toMatchObject({ amount: 2 })
+  })
+})
+
+describe('REQ-395: Ladrão na vitória', () => {
+  const won = async (seed: number, over: Partial<TSetup> = {}) => {
+    const game = setup({
+      specializations: [thief],
+      seed,
+      enemy: { health: 1 },
+      ...over,
+      player: { ...caster(), gold: 5, ...over.player },
+    })
+    await game.start()
+    const updates = await game.attack()
+    return {
+      game,
+      rolls: updates.filter(({ type }) => type === 'combatGoldRolled'),
+      types: updates.map(({ type }) => type),
+    }
+  }
+  const seeds = Array.from({ length: 30 }, (_, seed) => seed + 1)
+
+  it('REQ-395: 15 ou mais dá 10 de ouro, com aviso antes do fim do combate', async () => {
+    const seen = new Set<boolean>()
+    for (const seed of seeds) {
+      const { game, rolls, types } = await won(seed)
+      expect(rolls).toHaveLength(1)
+      const [roll] = rolls as Extract<
+        TCombatUpdate,
+        { type: 'combatGoldRolled' }
+      >[]
+      const gold = roll.roll >= 15 ? 10 : 0
+      expect(roll).toMatchObject({
+        memberId: 'member-1',
+        text: 'Role um D20 pelo ouro.',
+        minimum: 15,
+        gold,
+      })
+      expect(game.player().gold).toBe(5 + gold)
+      expect(types.indexOf('combatGoldRolled')).toBeLessThan(
+        types.indexOf('combatEnded')
+      )
+      expect((await won(seed)).rolls).toEqual(rolls)
+      seen.add(gold > 0)
+    }
+    expect(seen.size).toBe(2)
+  })
+
+  it('REQ-395: a bolsa cheia limita o ganho, e a trava não cumprida não rola', async () => {
+    const lucky = await Promise.all(seeds.map((seed) => won(seed))).then(
+      (all) => seeds[all.findIndex(({ game }) => game.player().gold === 15)]
+    )
+    const purse = GAME_CONFIG_DEFAULTS.purseCapacity
+    const { game, rolls } = await won(lucky, { player: { gold: purse - 3 } })
+    expect(rolls).toMatchObject([{ gold: 3 }])
+    expect(game.player().gold).toBe(purse)
+    expect((await won(lucky, { deckLockMet: false })).rolls).toEqual([])
+  })
+
+  it('REQ-395: em grupo, cada dono de pé rola o seu', async () => {
+    const game = setup({
+      specializations: [thief],
+      enemy: { health: 1 },
+      player: caster(),
+    })
+    await game.start()
+    game.joinAllies(
+      { specializations: [granted('thief')], gold: 0 },
+      { gold: 0 }
+    )
+    const updates = await game.attack()
+    const rolls = updates.flatMap((update) =>
+      update.type === 'combatGoldRolled' ? [update.memberId] : []
+    )
+    expect(rolls.sort()).toEqual(['ally-1', 'member-1'])
   })
 })

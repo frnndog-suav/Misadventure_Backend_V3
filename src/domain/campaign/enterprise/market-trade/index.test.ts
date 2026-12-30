@@ -6,12 +6,14 @@ import { GAME_CONFIG_DEFAULTS } from '@/domain/lab/enterprise/value-objects/game
 
 import {
   makeAttributeCard,
+  makeEffect,
   makeEquipmentCard,
   makeItemCard,
 } from '../../../../../test/factories/make-card'
 import { makePlayerState } from '../../../../../test/factories/make-party'
 
 import type { TPlayerState } from '../entities/party-member'
+import { DEFAULT_EQUIPMENT_STATE } from '../equipment-state'
 import type { TMarketOperation } from '../party-action'
 import { capacitiesOf, noExpansions, type TMarketsState } from '../markets'
 import {
@@ -1157,5 +1159,118 @@ describe('applyMarketOperations — expansões (REQ-143; D-120)', () => {
     if (!result.isRight()) return
     expect(result.value.player.gold).toBe(600)
     expect(result.value.result.goldLost).toBe(15)
+  })
+})
+
+describe('Preços das especializações (REQ-394)', () => {
+  const trader = (
+    buyPercent: number,
+    sellPercent: number,
+    deckLockMet = true
+  ) => ({
+    specializations: [
+      {
+        playerClass: 'rogue' as const,
+        specializationId: 'thief',
+        deckLockMet,
+        effects: [
+          makeEffect({
+            trigger: null,
+            cost: [],
+            activation: [
+              { kind: 'marketPriceModifier', buyPercent, sellPercent },
+            ],
+            duration: { kind: 'whileSourceActive' },
+          }),
+        ],
+      },
+    ],
+  })
+  const viewOf = (player: Parameters<typeof makePlayerState>[0]) =>
+    describeMarket({
+      config,
+      player: makePlayerState({ gold: 1000, ...player }),
+      cards: ALL,
+      zoneId: ZONE,
+      zoneStock: [P.id, A.id, F.id],
+      collectionId: 'fixture',
+      state: state(),
+    })
+
+  it('REQ-394: a compra arredonda para cima em estoque, booster, vitrine e serviço', () => {
+    const plain = viewOf({})
+    const view = viewOf(trader(-15, 0))
+    const cut = (price: number) => Math.ceil((price * 85) / 100)
+    expect(plain.priceModifiers).toEqual({ buyPercent: 0, sellPercent: 0 })
+    expect(view.priceModifiers).toEqual({ buyPercent: -15, sellPercent: 0 })
+    expect(view.stock.map(({ price }) => price)).toEqual(
+      plain.stock.map(({ price }) => cut(price))
+    )
+    expect(view.boosters[0].price).toBe(26)
+    expect(view.showcase![0].offer!.price).toBe(
+      cut(plain.showcase![0].offer!.price)
+    )
+    expect(view.services.map(({ price }) => price)).toEqual(
+      plain.services.map(({ price }) => cut(price))
+    )
+    expect(viewOf(trader(-15, 0, false))).toEqual(plain)
+  })
+
+  it('REQ-394: a operação cobra e paga o preço da oferta', () => {
+    const player = { ...trader(-15, 10), gold: 1000 }
+    const view = viewOf(player)
+    const { result } = apply(
+      [
+        { operation: 'buyStock', cardId: F.id, quantity: 2 },
+        { operation: 'buyBooster', cardId: BO.id, quantity: 2 },
+        { operation: 'buySingle', slotIndex: 0 },
+        { operation: 'buyExpansion', expansion: 'vaultSlots' },
+      ],
+      { player: { ...player, inventory: [] }, steps: [[0, 0, 0]] }
+    )
+    if (result.isLeft()) throw new Error(JSON.stringify(result.value))
+    expect(result.value.result.results.map(({ gold }) => -gold)).toEqual([
+      view.stock[2].price * 2,
+      view.boosters[0].price * 2,
+      view.showcase![0].offer!.price,
+      view.services[0].price,
+    ])
+  })
+
+  it('REQ-394: a venda arredonda para baixo e o quebrado segue em 0', () => {
+    const inventory = [
+      { cardId: P.id, quantity: 2 },
+      { cardId: W.id, quantity: 1 },
+      {
+        cardId: W.id,
+        quantity: 1,
+        equipmentState: { ...DEFAULT_EQUIPMENT_STATE, broken: true },
+      },
+    ]
+    const plain = viewOf({ inventory }).sellOffers
+    const player = { ...trader(0, 50), inventory, gold: 0 }
+    const offers = viewOf(player).sellOffers
+    expect(offers.map(({ price }) => price)).toEqual(
+      plain.map(({ price }) => Math.floor(price * 1.5))
+    )
+    expect(offers[2].price).toBe(0)
+    const { result } = apply(
+      [
+        { operation: 'sell', source: 'inventory', cardId: P.id, quantity: 2 },
+        {
+          operation: 'sell',
+          source: 'inventory',
+          cardId: W.id,
+          quantity: 1,
+          inventorySlotIndex: 1,
+        },
+      ],
+      { player }
+    )
+    if (result.isLeft()) throw new Error(JSON.stringify(result.value))
+    expect(result.value.result.results.map(({ gold }) => gold)).toEqual([
+      offers[0].price * 2,
+      offers[1].price,
+    ])
   })
 })

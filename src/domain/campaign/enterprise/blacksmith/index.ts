@@ -1,6 +1,6 @@
 import { equipmentAbility } from '@/domain/catalog/enterprise/ability-references'
 import { satisfiesEquipmentRestriction } from '@/domain/catalog/enterprise/library-ability'
-import { activeSpecializations } from '@/domain/campaign/enterprise/specializations'
+import { specializationPassives } from '@/domain/campaign/enterprise/specializations'
 import { type Either, left, right } from '@/core/error/either'
 import type { SeededRng } from '@/core/rng/seeded-rng'
 import {
@@ -183,20 +183,31 @@ export const artificerActive = (player: Pick<TPlayerState, 'playerClasses'>) =>
 
 /** Encantamentos além do limite que as especializações ativas dão (REQ-345, D-252). */
 const extraEnchantmentsOf = (player: Pick<TPlayerState, 'specializations'>) =>
-  activeSpecializations(player.specializations)
-    .flatMap(({ effects }) => effects)
-    .filter(
-      ({ trigger, cost, duration }) =>
-        trigger === null &&
-        cost.length === 0 &&
-        duration.kind === 'whileSourceActive'
-    )
-    .flatMap(({ activation }) => activation)
-    .reduce(
-      (total, entry) =>
-        entry.kind === 'extraEnchantment' ? total + entry.count : total,
-      0
-    )
+  specializationPassives(player.specializations).reduce(
+    (total, entry) =>
+      entry.kind === 'extraEnchantment' ? total + entry.count : total,
+    0
+  )
+
+/** A receita com o desconto de materiais do jogador, mínimo 1 (REQ-392). */
+function discountedRecipe(
+  recipe: NonNullable<TItemCard['recipe']>,
+  player: Pick<TPlayerState, 'specializations'>
+): NonNullable<TItemCard['recipe']> {
+  const discount = specializationPassives(player.specializations).reduce(
+    (total, entry) =>
+      entry.kind === 'craftMaterialDiscount' ? total + entry.amount : total,
+    0
+  )
+  if (!discount) return recipe
+  return {
+    ...recipe,
+    materials: recipe.materials.map((material) => ({
+      ...material,
+      quantity: Math.max(1, material.quantity - discount),
+    })),
+  }
+}
 
 /** Ouro e limiar do encantamento pelo tipo (README 25.3). */
 const enchantCost = (
@@ -623,7 +634,10 @@ function plan(
       if (!entry) return { reason: 'notInInventory' }
       const recipeCard = cards.get(entry.slot.cardId)
       const recipeCardId = entry.slot.cardId
-      const recipe = recipeCard?.type === 'item' ? recipeCard.recipe : null
+      const recipe =
+        recipeCard?.type === 'item' && recipeCard.recipe
+          ? discountedRecipe(recipeCard.recipe, work.player)
+          : null
       const equipment = recipe ? cards.get(recipe.equipmentId) : undefined
       if (
         !recipe ||
@@ -1068,7 +1082,10 @@ export function describeBlacksmith(input: {
       !card.recipe
     )
       return []
-    const { equipmentId, materials, gold, consumed } = card.recipe
+    const { equipmentId, materials, gold, consumed } = discountedRecipe(
+      card.recipe,
+      player
+    )
     return [
       {
         inventorySlotIndex: origin,

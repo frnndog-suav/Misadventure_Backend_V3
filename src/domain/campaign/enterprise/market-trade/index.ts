@@ -34,6 +34,7 @@ import {
   type TMarketsState,
 } from '../markets'
 import type { TMarketOperation } from '../party-action'
+import { specializationPassives } from '../specializations'
 import { pickFromSlots } from '../vault'
 
 /**
@@ -84,6 +85,31 @@ const mountBasePrice = (config: TGameConfigValues, rarity: TRarity) =>
     epic: config.mountPriceEpic,
     legendary: config.mountPriceLegendary,
   })
+
+export type TPriceModifiers = Readonly<{
+  buyPercent: number
+  sellPercent: number
+}>
+
+/** Percentuais das especializações ativas sobre os preços (REQ-394). */
+export function priceModifiersOf(
+  player: Pick<TPlayerState, 'specializations'>
+): TPriceModifiers {
+  let buyPercent = 0
+  let sellPercent = 0
+  for (const entry of specializationPassives(player.specializations)) {
+    if (entry.kind !== 'marketPriceModifier') continue
+    buyPercent += entry.buyPercent
+    sellPercent += entry.sellPercent
+  }
+  return { buyPercent, sellPercent }
+}
+
+const buyPrice = (price: number, { buyPercent }: TPriceModifiers): number =>
+  Math.ceil((price * Math.max(0, 100 + buyPercent)) / 100)
+
+const salePrice = (price: number, { sellPercent }: TPriceModifiers): number =>
+  Math.floor((price * Math.max(0, 100 + sellPercent)) / 100)
 
 /** Estábulo (REQ-158 a): ⌈preço base da raridade × fator⌉. */
 export const mountPurchasePrice = (
@@ -289,9 +315,10 @@ export type TSellOffer = Readonly<{
  */
 export function sellOffersOf(
   config: TGameConfigValues,
-  player: Pick<TPlayerState, 'inventory' | 'tcgFolder'>,
+  player: Pick<TPlayerState, 'inventory' | 'tcgFolder' | 'specializations'>,
   cards: TCards
 ): TSellOffer[] {
+  const prices = priceModifiersOf(player)
   const offers: TSellOffer[] = []
   const owned = new Map<string, number>()
   for (const { cardId, quantity } of player.inventory) {
@@ -305,7 +332,13 @@ export function sellOffersOf(
     const card = cards.get(cardId)
     const value = card ? sellValue(config, card) : null
     if (value === null || amount < value.lotSize) return
-    offers.push({ source, cardId, owned: amount, ...value })
+    offers.push({
+      source,
+      cardId,
+      owned: amount,
+      ...value,
+      price: salePrice(value.price, prices),
+    })
   }
   const listed = new Set<string>()
   for (const [index, slot] of player.inventory.entries()) {
@@ -317,7 +350,10 @@ export function sellOffersOf(
         cardId: slot.cardId,
         owned: 1,
         lotSize: 1,
-        price: equipmentSellPrice(config, card, equipmentState),
+        price: salePrice(
+          equipmentSellPrice(config, card, equipmentState),
+          prices
+        ),
         inventorySlotIndex: index,
         equipmentState,
       })
@@ -335,6 +371,8 @@ export function sellOffersOf(
 export type TMarketView = Readonly<{
   zoneId: string
   factorPercent: number
+  /** Já aplicados em todos os preços da projeção (REQ-394). */
+  priceModifiers: TPriceModifiers
   stock: readonly {
     cardId: string
     price: number
@@ -380,6 +418,7 @@ export function describeMarket(input: {
   const { config, player, cards, zoneId, state } = input
   const market = state.markets.find((entry) => entry.zoneId === zoneId)
   const factorPercent = market?.factorPercent ?? 100
+  const priceModifiers = priceModifiersOf(player)
 
   const stock = input.zoneStock.flatMap((cardId) => {
     const card = cards.get(cardId)
@@ -389,7 +428,10 @@ export function describeMarket(input: {
       ? [
           {
             cardId,
-            price: stockPurchasePrice(card.stockPrice, factorPercent),
+            price: buyPrice(
+              stockPurchasePrice(card.stockPrice, factorPercent),
+              priceModifiers
+            ),
             copiesPerPurchase: card.stockQuantity,
           },
         ]
@@ -409,12 +451,15 @@ export function describeMarket(input: {
               ? null
               : {
                   cardId: card.id,
-                  price: singlePrice(
-                    config,
-                    card,
-                    factorPercent,
-                    state.pool.find((entry) => entry.cardId === card.id)
-                      ?.departed ?? 0
+                  price: buyPrice(
+                    singlePrice(
+                      config,
+                      card,
+                      factorPercent,
+                      state.pool.find((entry) => entry.cardId === card.id)
+                        ?.departed ?? 0
+                    ),
+                    priceModifiers
                   ),
                   // REQ-159: onde a cópia entraria agora (não cabe → o principal).
                   destination:
@@ -433,16 +478,20 @@ export function describeMarket(input: {
   return {
     zoneId,
     factorPercent,
+    priceModifiers,
     stock,
     boosters: marketBoosters(
       cards,
       input.commercialCollectionIds ?? input.collectionId
     ).map(({ id }) => ({
       cardId: id,
-      price: config.boosterPrice,
+      price: buyPrice(config.boosterPrice, priceModifiers),
     })),
     showcase,
-    services: servicesOf(config, player.expansions),
+    services: servicesOf(config, player.expansions).map((service) => ({
+      ...service,
+      price: buyPrice(service.price, priceModifiers),
+    })),
     sellOffers: sellOffersOf(config, player, cards),
     stable: describeStable(
       config,
@@ -463,13 +512,17 @@ function describeStable(
   factorPercent: number
 ): TMarketView['stable'] {
   if (zoneMounts.length === 0) return null
+  const prices = priceModifiersOf(player)
   const offers = zoneMounts.flatMap((cardId) => {
     const card = cards.get(cardId)
     return card?.type === 'mount'
       ? [
           {
             cardId,
-            price: mountPurchasePrice(config, card.rarity, factorPercent),
+            price: buyPrice(
+              mountPurchasePrice(config, card.rarity, factorPercent),
+              prices
+            ),
           },
         ]
       : []
@@ -482,7 +535,7 @@ function describeStable(
       mount !== null && card?.type === 'mount'
         ? {
             cardId: mount.cardId,
-            price: mountSellPrice(config, card.rarity),
+            price: salePrice(mountSellPrice(config, card.rarity), prices),
             sellable: mountIsEmpty(mount),
           }
         : null,
@@ -608,6 +661,7 @@ export function applyMarketOperations(input: {
       input.commercialCollectionIds ?? input.collectionId
     ).map(({ id }) => id)
   )
+  const prices = priceModifiersOf(input.player)
   const results: TMarketOperationResult[] = []
   let goldLost = 0
   /** D-141: índice de cada slot no inventário de antes do lote (`null` = entrou no lote). */
@@ -691,7 +745,8 @@ export function applyMarketOperations(input: {
           return refuse('notInMarketStock', cardId)
         }
         const total =
-          stockPurchasePrice(card.stockPrice, factorPercent) * quantity
+          buyPrice(stockPurchasePrice(card.stockPrice, factorPercent), prices) *
+          quantity
         if (gold < total) return refuse('notEnoughGold', cardId)
         const copies = card.stockQuantity * quantity
         const added = receiveItems(card, copies)
@@ -713,7 +768,7 @@ export function applyMarketOperations(input: {
         if (!boosterIds.has(cardId) || card?.type !== 'item') {
           return refuse('notMarketBooster', cardId)
         }
-        const total = config.boosterPrice * quantity
+        const total = buyPrice(config.boosterPrice, prices) * quantity
         if (gold < total) return refuse('notEnoughGold', cardId)
         const added = receiveItems(card, quantity)
         if (added === null) return refuse('inventoryFull', cardId)
@@ -745,11 +800,14 @@ export function applyMarketOperations(input: {
         ) {
           return refuse('showcaseSlotEmpty')
         }
-        const price = singlePrice(
-          config,
-          card,
-          factorPercent,
-          state.pool.find((entry) => entry.cardId === cardId)?.departed ?? 0
+        const price = buyPrice(
+          singlePrice(
+            config,
+            card,
+            factorPercent,
+            state.pool.find((entry) => entry.cardId === cardId)?.departed ?? 0
+          ),
+          prices
         )
         if (gold < price) return refuse('notEnoughGold', cardId)
         let destination: TReceiveSpace
@@ -809,10 +867,13 @@ export function applyMarketOperations(input: {
           ) {
             return refuse('notInInventory', cardId)
           }
-          const proceeds = equipmentSellPrice(
-            config,
-            card,
-            slot.equipmentState ?? DEFAULT_EQUIPMENT_STATE
+          const proceeds = salePrice(
+            equipmentSellPrice(
+              config,
+              card,
+              slot.equipmentState ?? DEFAULT_EQUIPMENT_STATE
+            ),
+            prices
           )
           inventory = inventory.filter((_, index) => index !== current)
           origins = origins.filter((_, index) => index !== current)
@@ -831,7 +892,8 @@ export function applyMarketOperations(input: {
         if (quantity % value.lotSize !== 0) {
           return refuse('notLotMultiple', cardId)
         }
-        let proceeds = value.price * (quantity / value.lotSize)
+        let proceeds =
+          salePrice(value.price, prices) * (quantity / value.lotSize)
         if (source === 'inventory') {
           const picked = pickFromSlots(inventory, cardId, quantity)
           if (picked === null) return refuse(notOwned, cardId)
@@ -840,10 +902,13 @@ export function applyMarketOperations(input: {
               (sum, slot) =>
                 sum +
                 slot.quantity *
-                  equipmentSellPrice(
-                    config,
-                    card,
-                    slot.equipmentState ?? DEFAULT_EQUIPMENT_STATE
+                  salePrice(
+                    equipmentSellPrice(
+                      config,
+                      card,
+                      slot.equipmentState ?? DEFAULT_EQUIPMENT_STATE
+                    ),
+                    prices
                   ),
               0
             )
@@ -870,14 +935,15 @@ export function applyMarketOperations(input: {
         const service = servicesOf(config, expansions)[
           MARKET_EXPANSIONS.indexOf(expansion)
         ]
-        if (gold < service.price) return refuse('notEnoughGold')
-        gold -= service.price
+        const price = buyPrice(service.price, prices)
+        if (gold < price) return refuse('notEnoughGold')
+        gold -= price
         expansions = { ...expansions, [expansion]: expansions[expansion] + 1 }
         results.push({
           operation: 'buyExpansion',
           expansion,
           capacity: service.capacity,
-          gold: -service.price,
+          gold: -price,
         })
         break
       }
@@ -888,7 +954,10 @@ export function applyMarketOperations(input: {
           return refuse('mountNotOffered', cardId)
         }
         if (mount !== null) return refuse('mountAlreadyOwned', cardId)
-        const price = mountPurchasePrice(config, card.rarity, factorPercent)
+        const price = buyPrice(
+          mountPurchasePrice(config, card.rarity, factorPercent),
+          prices
+        )
         if (gold < price) return refuse('notEnoughGold', cardId)
         gold -= price
         mount = { cardId, inventory: [], tcgFolder: [] }
@@ -900,7 +969,9 @@ export function applyMarketOperations(input: {
         if (!mountIsEmpty(mount)) return refuse('mountNotEmpty', mount.cardId)
         const card = cards.get(mount.cardId)
         const proceeds =
-          card?.type === 'mount' ? mountSellPrice(config, card.rarity) : 0
+          card?.type === 'mount'
+            ? salePrice(mountSellPrice(config, card.rarity), prices)
+            : 0
         receive(proceeds)
         results.push({
           operation: 'sellMount',

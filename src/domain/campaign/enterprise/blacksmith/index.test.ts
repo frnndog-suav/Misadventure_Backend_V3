@@ -1612,3 +1612,94 @@ describe('Realinhar (REQ-245, REQ-246, REQ-248; D-198, D-199)', () => {
     ])
   })
 })
+
+describe('Criar com desconto de materiais (REQ-392)', () => {
+  const inventor = (amounts: number[], deckLockMet = true) => ({
+    playerClasses: ARTIFICER,
+    specializations: [
+      {
+        playerClass: 'artificer' as const,
+        specializationId: 'inventor',
+        deckLockMet,
+        effects: amounts.map((amount) =>
+          makeEffect({
+            trigger: null,
+            cost: [],
+            activation: [{ kind: 'craftMaterialDiscount', amount }],
+            duration: { kind: 'whileSourceActive' },
+          })
+        ),
+      },
+    ],
+  })
+  const craft = (player: Partial<TPlayerState>) =>
+    run(
+      {
+        gold: 99,
+        inventory: [{ cardId: BLUEPRINT.id, quantity: 1 }, ore(1)],
+        ...player,
+      },
+      [{ operation: 'craft', inventorySlotIndex: 0 }]
+    )
+
+  it('REQ-392: gasta 1 a menos de cada material, com mínimo 1', () => {
+    expect(craft({}).isLeft()).toBe(true)
+    expect(craft(inventor([1], false)).isLeft()).toBe(true)
+    for (const amounts of [[1], [1, 5]]) {
+      const outcome = craft(inventor(amounts))
+      if (outcome.isLeft()) throw new Error('recusado')
+      expect(outcome.value.player.inventory).toEqual([
+        { cardId: BLUEPRINT.id, quantity: 1 },
+        sword(),
+      ])
+    }
+    expect(
+      craft({
+        ...inventor([5]),
+        inventory: [{ cardId: BLUEPRINT.id, quantity: 1 }],
+      }).value
+    ).toMatchObject({ reason: 'materialsMissing' })
+  })
+
+  it('REQ-392: a oferta mostra o desconto; refinar não muda', () => {
+    const costly = {
+      ...SWORD,
+      refinement: {
+        ...SWORD.refinement!,
+        materials: [{ cardId: ORE.id, quantity: 3 }],
+      },
+    }
+    const view = describeBlacksmith({
+      config,
+      player: makePlayerState({
+        ...inventor([1]),
+        gold: 99,
+        inventory: [{ cardId: BLUEPRINT.id, quantity: 1 }, ore(1), sword()],
+      }),
+      cards: new Map(CARDS).set(SWORD.id, costly),
+      zone: makeZoneCard({ id: 'fixture.gray-harbor', zoneActions: [] }),
+    })
+    expect(view?.recipes[0]).toMatchObject({
+      materials: [{ cardId: ORE.id, quantity: 1 }],
+      canCraft: true,
+    })
+    expect(
+      view?.workshop?.equipment[0].refineSteps[0].materials[0].quantity
+    ).toBe(3)
+    const refining = applyBlacksmithOperations({
+      player: makePlayerState({
+        ...inventor([1]),
+        gold: 999,
+        inventory: [sword(), ore(2)],
+      }),
+      config,
+      cards: new Map(CARDS).set(SWORD.id, costly),
+      operations: [{ operation: 'refine', target: inv(0) }],
+      zoneId: 'fixture.gray-harbor',
+      enchantments: ENCHANTMENTS,
+      actionPointsSpent: 2,
+      rng: rolls(),
+    })
+    expect(refining.value).toMatchObject({ reason: 'materialsMissing' })
+  })
+})
