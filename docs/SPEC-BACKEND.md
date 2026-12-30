@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.156 · **Data:** 2026-12-29
+> **Versão da spec:** 1.157 · **Data:** 2026-12-29
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -825,6 +825,14 @@ Altera REQ-317 a REQ-319. Decisão: D-247.
 - **REQ-325 — Uma vez só.** Dado o ajuste já aplicado, quando roda de novo, então nenhum arquivo muda e a saída informa a data da aplicação. O registro guarda os valores anteriores e os novos de cada inimigo. Se alguma carta ficar inválida, nada é gravado.
 - **REQ-326 — Saves.** Dado um combate em andamento, quando o conteúdo é ajustado, então ele termina com os valores com que começou; combates novos usam os ajustados.
 
+### FEAT-57 — Busca de um atributo no descarte (proposta para aprovação)
+
+README 6.5, 12.2 e 13.3, CONTRATO 1.189, FEAT-11 e FEAT-57. Complemento proposto de REQ-104 a REQ-106 e REQ-335. O contrato ainda não autoriza a execução dessa variação. A proposta não publica cartas.
+
+- **REQ-341 — Retirada central.** Dado o jogador da vez em aventura com 0 PA, 7 cartas na mão, 1 Migalha de Sorte no inventário e descarte [Força, Sorte, Destreza], quando usa Preparar com `operation: "activate"`, `cardId: "123-123-123.migalha-de-sorte"` e `effectIndex: 0`, então recebe 200. A mão preserva as 7 cartas e ganha Sorte no fim com identidade própria. O descarte fica [Força, Destreza], contagem 2. O deck mantém a ordem e o tamanho. Continuam 0 PA. Uma unidade do consumível vai ao limbo, sem consumo duplo pelo custo `consumeSelf`. Aplicar a ordem de eventos de REQ-104. Sem sorteio. Reabrir a sessão mantém mão e descarte. A lista pública respeita REQ-335, inclusive o sigilo dos demais membros. O identificador posicional do descarte não vira identificador da mão.
+- **REQ-342 — Elegibilidade e ordem.** Dado um consumível do inventário com efeito imediato sem gatilho, custo único `consumeSelf` e ativação única `searchAttribute` com `source: "discardPile"`, `count: 1` e `shuffle: false`, quando há mais de uma carta cujo conjunto de atributos inclui o solicitado, então retirar a primeira em ordem de entrada. Com [Sorte A, Força, Sorte B], a mão recebe A e sobram [Força, Sorte B]. Uma carta de sinergia compatível conta uma vez. Preservar os identificadores das cartas que já estavam na mão. O critério é o formato do efeito, sem condição pelo nome do item. Outras variações não ganham execução nesta tarefa.
+- **REQ-343 — Sem correspondência ou com limite.** Dado descarte vazio ou [Força, Destreza], quando consultado, o efeito de Sorte não aparece em `activatableEffects`. Se solicitado diretamente após as verificações de REQ-105, a proposta é 409 `ACTION_NOT_ALLOWED` com motivo `attributeNotInDiscard`, sujeito a acordo. Não consumir o item nem alterar o save, emitir eventos ou avançar o RNG. Sete cartas não são um teto. Se uma regra ativa limitar a mão a 7 e ela já tiver 7, a carta recebida em excesso volta ao fim do descarte, conforme README 6.5 e regra de mão. Exemplo: [Força, Sorte, Destreza] passa a [Força, Destreza, Sorte], mão com 7 e item consumido uma vez. Não introduzir um limite geral.
+
 ## Decisões
 
 - **D-111 — Persistência da FEAT-15.** Salvar quadro, deck de origem, missões e etapas, vínculo de tentativa, concessões e entrega pendente pelas portas existentes. Usar IDs e RNG pelas portas, com transições atômicas e ordem estável. Recusas preservam save, decks e RNG. GET e reabertura não reaplicam progresso e preservam a retomada do nocaute da FEAT-14.
@@ -1125,6 +1133,8 @@ Altera REQ-317 a REQ-319. Decisão: D-247.
 - **D-246 — Registro dos avisos (FEAT-58).** O agregado registra o acontecimento no fim de `recover`, `visitMarket` e `visitBlacksmith`, no registro da vez automática que já recebe os de combate. Pró: ordem certa, nada em ação recusada nem nas simulações da IA. Recusado: traduzir os `domainEvent` internos no infra, que perderia a ordem em relação aos de combate.
 
 - **D-247 — Presença Opressora (FEAT-59).** (a) O efeito é lido da passiva em vigor do inimigo a cada consulta, sem gravar status; passiva bloqueada por fase (REQ-290) ainda não vale. (b) Anular habilidades não o suspende: o contrato diz "enquanto o inimigo estiver vivo", e hoje a anulação também não atinge as passivas de inimigo. (c) O Editor não recusa a habilidade num inimigo Comum, porque o contrato não prevê essa recusa. Contra: o "nunca um Comum" (README 17.5) depende de quem escreve a carta. (d) Os ajudantes não usam o Reforço, então a IA não muda.
+
+- **D-248 — Migalha de Sorte (proposta).** Começar pela busca automática da primeira correspondência no descarte. Isso preserva a ordem e dispensa seleção por identificadores posicionais, mas não permite escolher entre versões diferentes do mesmo atributo. A ausência de carta não é falta de pagamento. A recusa específica de REQ-343 exige acordo com o frontend antes da implementação. Deixar fora desta etapa a escolha manual, a busca no deck, o embaralhamento, o combate e a publicação de conteúdo.
 
 ## 4. Tarefas
 
@@ -1597,6 +1607,8 @@ Contrato necessário: já `acordado` (CONTRATO v1.185). Sem migração do Drizzl
 - [x] **T-268 — Os cinco inimigos (REQ-340).** Depois da T-267 e do aviso do frontend. Antes de gravar, simular os cinco combates com e sem o efeito, com as 12 classes e o método e os equipamentos da D-241 (c), e mostrar o resultado ao autor. Gravar só com o "sim" dele. **Verificação:** `validate:content` e diff só na habilidade nova e nos cinco inimigos.
 - [x] **T-269 — Entrega das FEAT-56, 58 e 59.** Depois da T-268. Preparador com os combates dos cenários, `curl`, `client.http`, `contract-version.ts`; `/contrato` marca `implementado (BE)`. `validado` com o retorno do frontend.
 
+- [ ] **T-270 — Busca no descarte em aventura (proposta, REQ-341 a REQ-343, D-248).** Aguardar aprovação da regra e acordo do contrato para a recusa. Depois, testes de domínio e HTTP com conteúdo isolado, implementação e validação pelo cliente real sem MSW. Cobrir retirada central, duplicatas, sinergia, ausência, mão com 7, limite explícito quando aplicável, reabertura e recusa sem consumo. Confirmar que outras variações continuam indisponíveis. Só fechar o cenário 4 da FEAT-57 depois de ativar o efeito e conferir o carrossel.
+
 ## 8. Histórico
 
 | Versão | Data | Mudança |
@@ -1861,3 +1873,4 @@ Contrato necessário: já `acordado` (CONTRATO v1.185). Sem migração do Drizzl
 | 1.154 | 2026-12-29 | T-264 (devlog 322). Aditivos da FEAT-39 e FEAT-57 implementados no backend. Validação pelo frontend pendente. FEAT-56, 58 e 59 continuam aguardando alinhamento. |
 | 1.155 | 2026-12-29 | T-265 a T-267 concluídas depois do aviso de alinhamento do frontend (devlog 323). Falta o "sim" do autor à lista da T-268. |
 | 1.156 | 2026-12-29 | T-268 e T-269 concluídas (devlog 324). Lista dos cinco inimigos autorizada pelo autor depois da simulação. |
+| 1.157 | 2026-12-29 | Proposta de busca no descarte (REQ-341 a REQ-343, D-248, T-270, devlog 328). Implementação pendente. |
