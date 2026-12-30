@@ -1,6 +1,6 @@
 # Catálogo de variações de efeitos
 
-> **Versão:** 1.6 · **Data:** 2026-12-30 · **Situação:** **validado pelo autor de forma provisória** (todas as variações `entra`; pode ser revisto em qualquer nova validação)
+> **Versão:** 1.7 · **Data:** 2026-12-30 · **Situação:** **validado pelo autor de forma provisória** (todas as variações `entra`; pode ser revisto em qualquer nova validação)
 >
 > Uma linha por variação de **gatilho**, **custo**, **ativação** e **duração**, generalizada a partir dos exemplos de README 13.1 a 13.4 (e 13.6) em um `kind` (inglês `camelCase`) com parâmetros tipados. É o catálogo de III.3: o autor decide o que entra e o que sai. Só existe no backend; o contrato carrega os tipos que o frontend precisa (D-96).
 
@@ -34,15 +34,15 @@ A FEAT-11 não executa gatilhos (D-95). Todos os `entra` são tipos do modelo; a
 
 | `kind` | Parâmetros | Exemplo (pt-BR) | Origem | Executa | Autor |
 |---|---|---|---|---|---|
-| `onEnterThisZone` | — | "Ao entrar nesta zona." | 13.1 | a definir (momento desde a FEAT-07) | entra |
+| `onEnterThisZone` | — | "Ao entrar nesta zona." | 13.1 | FEAT-60, em efeito de zona sem custo, ao terminar um Movimentar | entra |
 | `onEnterZoneTitle` | `zoneTitle: texto` (título exato) | "Ao entrar na zona 'Forte Cinzento'." | 13.1 | a definir | entra |
-| `onEnterZoneFilter` | `zoneTypes: ZoneType[] [1..16] (opc.)`; `excludeZoneTypes: ZoneType[] (opc.)`; `locations: texto[] (opc.)`; `excludeLocations: texto[] (opc.)` — pelo menos 1 dos 4 | "Ao entrar numa zona campestre, fluvial ou religiosa." / "…em qualquer zona que não seja vulcânica ou subterrânea." / "…numa zona desértica que não seja um oásis." | 13.1 | a definir | entra |
+| `onEnterZoneFilter` | `zoneTypes: ZoneType[] [1..16] (opc.)`; `excludeZoneTypes: ZoneType[] (opc.)`; `locations: texto[] (opc.)`; `excludeLocations: texto[] (opc.)` — pelo menos 1 dos 4 | "Ao entrar numa zona campestre, fluvial ou religiosa." / "…em qualquer zona que não seja vulcânica ou subterrânea." / "…numa zona desértica que não seja um oásis." | 13.1 | FEAT-60, sem custo; com `whileInThisZone` é condição, com outra duração é momento; só especialização, equipamento e montaria | entra |
 
 ### De ação de zona
 
 | `kind` | Parâmetros | Exemplo (pt-BR) | Origem | Executa | Autor |
 |---|---|---|---|---|---|
-| `onZoneActionUsed` | `action: ZoneAction`; `times: int ≥1`; `consecutive: bool` | "Ao usar Recuperar três vezes seguidas (`times: 3, consecutive: true`)." | 13.1 | a definir (o motor ainda não executa) | entra |
+| `onZoneActionUsed` | `action: ZoneAction`; `times: int ≥1`; `consecutive: bool` | "Ao usar Recuperar três vezes seguidas (`times: 3, consecutive: true`)." | 13.1 | FEAT-60, sem custo e com `times: 1`, em `move` e `recover`; só especialização, equipamento e montaria | entra |
 | `onZoneActionSkipped` | `action: ZoneAction`; `zones: int ≥1` (zonas seguidas percorridas sem usar a ação) | "Ao passar por mais de duas zonas diferentes sem usar Iniciar evento (`zones: 3`)." | 13.1 | a definir | entra |
 | `whileZoneActionCountBelow` | `action: ZoneAction`; `max: int ≥0` | "Enquanto não usar Recuperar mais de 1 vez (`max: 1`)." | 13.1 | a definir | entra |
 | `onQuestCompleted` | — | "Ao finalizar uma missão." | 13.1 | a definir (o motor ainda não executa) | entra |
@@ -200,6 +200,8 @@ Use em efeito de zona sem gatilho ou custo, com duração `whileInThisZone` ou `
 | `loseLife` | `amount: int ≥1` **ou** `formula: halfHealth` | "Perca 5 pontos de vida." / "Reduza sua vida pela metade (arredonde para cima)." | 13.3 | FEAT-11 | entra |
 | `gainPeak` | `amount: int ≥1` | "Aumente seu Pico em 2." | 13.3 | FEAT-11 | entra |
 | `restoreVigor` | `amount: int ≥1` | "Restaure 15 de Vigor (nunca acima do Pico)." | 13.3 | FEAT-11 | entra |
+| `restoreVigorInZone` | `amount: int ≥1`, só com `onZoneActionUsed` ou `onEnterZoneFilter` | "Ao Recuperar, você e os aliados na mesma zona restauram mais 4 de Vigor." | 8.8, B.39 | FEAT-60, só especialização, equipamento e montaria | entra |
+| `ignoreZoneEntryHarm` | — , passivo sem condição | "Ignore os efeitos negativos de entrar em uma zona." | 8.8, B.39 | FEAT-60, só especialização, equipamento e montaria | entra |
 | `modifierFlat` | `changes: { modifier: Modifier, amount: int }[] [1..7]` (negativo reduz) | "Aumente Ataque e Esquiva em 3." / "Reduza Defesa, Perfuração e Reflexão em 5." | 13.3 | FEAT-11 (só com duração, REQ-104) | entra |
 | `modifierPercent` | `changes: { modifier: Modifier, percent: int }[] [1..7]` (negativo reduz; fator somado com mínimo ×0, 7.4) | "+20% de Defesa." / "−10% de Celeridade." | 13 (passivo), 7.4 | FEAT-11 (só com duração, REQ-104) | entra |
 | `combatAuraFlat` | `changes: { modifier: Modifier, amount: int }[] [1..7]`, passivo com `whileSourceActive` | "Em combate, você e seus aliados ganham +2 de Defesa." Entre auras, vale a maior. | 8.8, B.39 | FEAT-60, só especialização, equipamento e montaria | entra |
@@ -337,6 +339,7 @@ Use em efeito de zona sem gatilho ou custo, com duração `whileInThisZone` ou `
 | `untilEventSuccess` | — | "Até resolver um evento com sucesso." | 13.4 | a definir (o motor ainda não executa) | entra |
 | `untilEventFailure` | — | "Até falhar num evento." | 13.4 | a definir (o motor ainda não executa) | entra |
 | `untilNextCombatEnd` | — | "Até o fim do próximo combate." | 13.4 | FEAT-13 | entra |
+| `untilCombatOrTurnEnd` | — . O que vier antes. Só com `onZoneActionUsed` ou `onEnterZoneFilter`. | "No primeiro combate da mesma vez." | 8.8, B.39 | FEAT-60, só especialização, equipamento e montaria | entra |
 | `forCombats` | `count: int ≥1` | "Durante os próximos 2 combates." | 13.4 | FEAT-13 | entra |
 | `untilCombatWon` | — | "Até vencer um combate." | 13.4 | FEAT-13 | entra |
 | `untilEventPhaseEnd` | `phase: EventPhase` | "Até o fim da fase de encontro." | 13.4 | FEAT-12 | entra |
@@ -386,3 +389,4 @@ Use em efeito de zona sem gatilho ou custo, com duração `whileInThisZone` ou `
 | 1.4 | 2026-12-30 | FEAT-60, lote 2. Bônus por tipo do alvo, dano por habilidade elemental e passivos de fuga e vantagem elemental. |
 | 1.5 | 2026-12-30 | FEAT-60, lote 3. Novas: `whileTargetHealthPercent`, `whileFirstStrike`, `whileSlotEmpty`, `onLifeCostPaid` e `enemyAuraFlat`. Passam a executar como passivo: `whileHandCount`, `whileInventoryResourceCount` e `extraAttack`. |
 | 1.6 | 2026-12-30 | FEAT-60, lote 4. Novas: `whileUsingAbility`, `abilityVigorCostModifier`, `channelChargeModifier`, `enemyDebuffBoost` e `chooseNextAbilityElement`. `gainBaseHealth` passa a executar como passivo, só na especialização. |
+| 1.7 | 2026-12-30 | FEAT-60, lote 5. Novas: `restoreVigorInZone`, `ignoreZoneEntryHarm` e `untilCombatOrTurnEnd`. Passam a executar: `onEnterThisZone`, `onEnterZoneFilter` e `onZoneActionUsed` (mover e recuperar, `times: 1`). |

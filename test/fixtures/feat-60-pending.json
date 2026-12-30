@@ -487,5 +487,296 @@
         }
       }
     ]
+  },
+  "tracker": {
+    "description": "Depois de se mover, ganhe +10 de Precisão e +4 de Celeridade no primeiro combate da mesma vez.",
+    "effects": [
+      {
+        "text": "Depois de se mover, ganhe +10 de Precisão e +4 de Celeridade no primeiro combate da mesma vez.",
+        "trigger": {
+          "kind": "onZoneActionUsed",
+          "action": "move",
+          "times": 1,
+          "consecutive": false
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "accuracy",
+                "amount": 10
+              },
+              {
+                "modifier": "celerity",
+                "amount": 4
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "untilCombatOrTurnEnd"
+        },
+        "mark": "buff"
+      }
+    ]
+  },
+  "shapeshifter": {
+    "description": "Ganhe um bônus conforme a zona: Florestal, Campestre ou Rural, +10 de Esquiva; Montanhosa, Subterrânea ou Fortificada, +3 de Defesa; Vulcânica, Desértica ou Industrial, +3 de Ataque; Costeira, Lacustre, Fluvial ou Pantanosa, +5 de Celeridade; Urbana, Habitada ou Religiosa, +20 de Precisão.",
+    "effects": [
+      {
+        "text": "Em zona Florestal, Campestre ou Rural, ganhe +10 de Esquiva.",
+        "trigger": {
+          "kind": "onEnterZoneFilter",
+          "zoneTypes": ["forest", "grassland", "rural"],
+          "excludeZoneTypes": [],
+          "locations": [],
+          "excludeLocations": []
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "evasion",
+                "amount": 10
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileInThisZone"
+        },
+        "mark": "buff"
+      },
+      {
+        "text": "Em zona Montanhosa, Subterrânea ou Fortificada, ganhe +3 de Defesa.",
+        "trigger": {
+          "kind": "onEnterZoneFilter",
+          "zoneTypes": ["mountainous", "underground", "fortified"],
+          "excludeZoneTypes": [],
+          "locations": [],
+          "excludeLocations": []
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "defense",
+                "amount": 3
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileInThisZone"
+        },
+        "mark": "buff"
+      },
+      {
+        "text": "Em zona Vulcânica, Desértica ou Industrial, ganhe +3 de Ataque.",
+        "trigger": {
+          "kind": "onEnterZoneFilter",
+          "zoneTypes": ["volcanic", "desert", "industrial"],
+          "excludeZoneTypes": [],
+          "locations": [],
+          "excludeLocations": []
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "attack",
+                "amount": 3
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileInThisZone"
+        },
+        "mark": "buff"
+      },
+      {
+        "text": "Em zona Costeira, Lacustre, Fluvial ou Pantanosa, ganhe +5 de Celeridade.",
+        "trigger": {
+          "kind": "onEnterZoneFilter",
+          "zoneTypes": ["coastal", "lacustrine", "fluvial", "swamp"],
+          "excludeZoneTypes": [],
+          "locations": [],
+          "excludeLocations": []
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "celerity",
+                "amount": 5
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileInThisZone"
+        },
+        "mark": "buff"
+      },
+      {
+        "text": "Em zona Urbana, Habitada ou Religiosa, ganhe +20 de Precisão.",
+        "trigger": {
+          "kind": "onEnterZoneFilter",
+          "zoneTypes": ["urban", "inhabited", "religious"],
+          "excludeZoneTypes": [],
+          "locations": [],
+          "excludeLocations": []
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "modifierFlat",
+            "changes": [
+              {
+                "modifier": "accuracy",
+                "amount": 20
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileInThisZone"
+        },
+        "mark": "buff"
+      }
+    ]
+  },
+  "shaman": {
+    "description": "Ao entrar em zona Religiosa, Florestal ou Pantanosa, recupere 5 de Vigor. Suas habilidades Espirituais custam 20% menos Vigor.",
+    "effects": [
+      {
+        "text": "Ao entrar em zona Religiosa, Florestal ou Pantanosa, recupere 5 de Vigor.",
+        "trigger": {
+          "kind": "onEnterZoneFilter",
+          "zoneTypes": ["religious", "forest", "swamp"],
+          "excludeZoneTypes": [],
+          "locations": [],
+          "excludeLocations": []
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "restoreVigor",
+            "amount": 5
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
+        "mark": null
+      },
+      {
+        "text": "Suas habilidades Espirituais custam 20% menos Vigor.",
+        "trigger": {
+          "kind": "whileUsingAbility",
+          "forms": [],
+          "elements": ["spiritual"],
+          "sourceTags": [],
+          "maxHealthPercent": null
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "abilityVigorCostModifier",
+            "percent": -20
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ]
+  },
+  "guardian": {
+    "description": "Em combate fora de zona Urbana, Fortificada ou Industrial, você e seus aliados ganham +3 de Defesa.",
+    "effects": [
+      {
+        "text": "Em combate fora de zona Urbana, Fortificada ou Industrial, você e seus aliados ganham +3 de Defesa.",
+        "trigger": {
+          "kind": "onEnterZoneFilter",
+          "zoneTypes": [],
+          "excludeZoneTypes": ["urban", "fortified", "industrial"],
+          "locations": [],
+          "excludeLocations": []
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "combatAuraFlat",
+            "changes": [
+              {
+                "modifier": "defense",
+                "amount": 3
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "kind": "whileInThisZone"
+        },
+        "mark": "buff"
+      }
+    ]
+  },
+  "troubadour": {
+    "description": "Ao Recuperar, você e os aliados na mesma zona restauram mais 4 de Vigor.",
+    "effects": [
+      {
+        "text": "Ao Recuperar, você e os aliados na mesma zona restauram mais 4 de Vigor.",
+        "trigger": {
+          "kind": "onZoneActionUsed",
+          "action": "recover",
+          "times": 1,
+          "consecutive": false
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "restoreVigorInZone",
+            "amount": 4
+          }
+        ],
+        "duration": {
+          "kind": "immediate"
+        },
+        "mark": null
+      }
+    ]
+  },
+  "explorer": {
+    "description": "Ignore os efeitos negativos de entrar em uma zona.",
+    "effects": [
+      {
+        "text": "Ignore os efeitos negativos de entrar em uma zona.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "ignoreZoneEntryHarm"
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ]
   }
 }

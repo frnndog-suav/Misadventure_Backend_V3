@@ -1334,6 +1334,89 @@ describe('REQ-352: variantes da FEAT-60', () => {
     }
   )
 
+  // Lote 5: zonas e ações.
+  const zone = {
+    kind: 'onEnterZoneFilter',
+    zoneTypes: ['forest'],
+    excludeZoneTypes: [],
+    locations: [],
+    excludeLocations: [],
+  } as const
+  const inZone = { ...whole, duration: { kind: 'whileInThisZone' } } as const
+  const moved = {
+    cost: [],
+    trigger: {
+      kind: 'onZoneActionUsed',
+      action: 'move',
+      times: 1,
+      consecutive: false,
+    },
+    activation: [flat],
+    duration: { kind: 'untilCombatOrTurnEnd' },
+    mark: 'buff',
+  } as const
+  const sharedVigor: TActivation = { kind: 'restoreVigorInZone', amount: 4 }
+  const unharmed: TActivation = { kind: 'ignoreZoneEntryHarm' }
+  const byZone: Partial<TEffect>[] = [
+    { ...inZone, trigger: zone, activation: [flat, aura] },
+    moved,
+    {
+      ...moved,
+      trigger: zone,
+      activation: [sharedVigor],
+      duration: { kind: 'immediate' },
+      mark: null,
+    },
+    { ...whole, activation: [unharmed] },
+  ]
+
+  it('REQ-386: aceita os formatos do lote 5 em especialização, equipamento e montaria', () => {
+    for (const effect of byZone) {
+      expect(sourced('specialization', effect)).toEqual([])
+      expect(problems(gear(effect))).toEqual([])
+      expect(
+        problems(makeMountCard({ effects: [makeEffect(effect)] }))
+      ).toEqual([])
+    }
+  })
+
+  it('REQ-386: item recusa os três formatos novos', () => {
+    for (const [effect, path] of [
+      [moved, 'effects[0].duration'],
+      [byZone[2], 'effects[0].activation[0]'],
+      [byZone[3], 'effects[0].activation[0]'],
+    ] as [Partial<TEffect>, string][])
+      expect(
+        problems(potion({ ...effect, cost: [{ kind: 'consumeSelf' }] }))
+      ).toContainEqual([path, 'unknownEffectKind'])
+  })
+
+  it.each([
+    [
+      'Vigor na zona sem momento de zona',
+      { ...whole, activation: [sharedVigor] },
+      'effects[0].activation[0]',
+    ],
+    [
+      'imunidade de entrada com condição',
+      { ...inZone, trigger: zone, activation: [unharmed] },
+      'effects[0].activation[0]',
+    ],
+    [
+      'duração nova num momento de combate',
+      { ...growth, duration: { kind: 'untilCombatOrTurnEnd' } },
+      'effects[0].duration',
+    ],
+  ] as [string, Partial<TEffect>, string][])(
+    'REQ-386: %s é recusado',
+    (_, effect, path) => {
+      expect(sourced('specialization', effect)).toContainEqual([
+        path,
+        'unknownEffectKind',
+      ])
+    }
+  )
+
   it('REQ-352: habilidade recusa os formatos novos', () => {
     const ability = (effect: Partial<TEffect>) =>
       makeEquipmentCard({
@@ -1371,6 +1454,8 @@ describe('REQ-352: variantes da FEAT-60', () => {
       charges,
       curse,
       ...choose.activation,
+      sharedVigor,
+      unharmed,
     ])
       expect(
         problems(

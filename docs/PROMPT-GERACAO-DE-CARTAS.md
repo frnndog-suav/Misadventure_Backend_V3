@@ -504,6 +504,7 @@ Entregue JSON **só quando pedirem**. Fichas e JSON com o mesmo conteúdo; JSON 
 - Lote 2 da FEAT-60, em equipamento e montaria. Use `whileTargetEnemyType` com 1 a 11 tipos em `enemyTypes`, sem custo, com `whileSourceActive` e somente `modifierFlat` de `attack`, `accuracy` ou `piercing`. O bônus vale uma vez por alvo compatível. Para reagir ao dano de uma habilidade, use `onElementAbilityDamage` com `element`, nas mesmas combinações de `onBasicAttack`, inclusive `limit`. Dispara uma vez por uso que tira vida de ao menos um inimigo. Para fuga e vantagem elemental, `fleeTargetModifier` e `elementalAdvantageOverride` também aceitam `trigger: null`, `cost: []` e `whileSourceActive`.
 - Lote 3 da FEAT-60 (CONTRATO v1.205), em equipamento e montaria. `whileTargetHealthPercent` (`percent` de 1 a 100 e `op`) e `whileFirstStrike` seguem as combinações de `whileTargetEnemyType`. `whileSlotEmpty`, com 1 a 8 `slots`, usa `cost: []`, `whileSourceActive` e modificadores, aura ou `extraAttack`. `onLifeCostPaid` segue as combinações de `onBasicAttack`, inclusive `limit`. `enemyAuraFlat` é passiva, com `trigger: null`, `cost: []`, `whileSourceActive` e `amount` de −1 para baixo. Como passivos: `whileHandCount` e `whileInventoryResourceCount` só agem com modificadores ou aura; `extraAttack` aceita `trigger: null`, `whileEquipped`, `whileSlotEmpty` ou `whileHealthPercent`.
 - Lote 4 da FEAT-60 (CONTRATO v1.208), em equipamento e montaria. `whileUsingAbility` vale só na habilidade usada que passa em todos os filtros (`forms`, `elements`, `sourceTags` e `maxHealthPercent`; lista vazia ou `null` = qualquer), com `cost: []`, `whileSourceActive` e `modifierFlat` de `attack`, `accuracy` ou `piercing`, `abilityVigorCostModifier` ou `channelChargeModifier`. `channelChargeModifier` também aceita `trigger: null`. `enemyDebuffBoost` é passiva, com `trigger: null`. `chooseNextAbilityElement` e `gainBaseHealth` com `whileSourceActive` são só de especialização: não use em carta.
+- Lote 5 da FEAT-60 (CONTRATO v1.210), em equipamento e montaria, com `cost: []`. "Enquanto equipado, em zona X": `onEnterZoneFilter` com `whileInThisZone` e só modificadores ou aura. "Ao entrar em zona X": `onEnterZoneFilter` com outra duração. "Depois de mover / recuperar": `onZoneActionUsed` com `action` `move` ou `recover` e `times: 1`. `restoreVigorInZone` e a duração `untilCombatOrTurnEnd` só com esses dois gatilhos. `ignoreZoneEntryHarm` é passiva, com `trigger: null` e `whileSourceActive`. Em carta de zona, `onEnterThisZone` com `cost: []` resolve quando um jogador termina um Movimentar nela; use `polarity: "negative"` para o que prejudica.
 - `status: "draft"` por padrão; `"published"` só se pedirem e se as dependências estiverem publicadas.
 - Imagem já cadastrada: `artAssetId`. Sem imagem: `artAssetId: null` e `imageUrl: null`.
 
@@ -1138,6 +1139,8 @@ type Activation =
   | { kind: 'loseLife'; amount: number | 'halfHealth' }
   | { kind: 'gainPeak'; amount: number }
   | { kind: 'restoreVigor'; amount: number }
+  | { kind: 'restoreVigorInZone'; amount: number } // só com onZoneActionUsed ou onEnterZoneFilter
+  | { kind: 'ignoreZoneEntryHarm' }
   | { kind: 'modifierFlat'; changes: Array<{ modifier: Modifier; amount: number }> }
   | { kind: 'modifierPercent'; changes: Array<{ modifier: Modifier; percent: number }> }
   | { kind: 'zeroModifiers'; modifiers: Array<Modifier> }
@@ -1255,6 +1258,7 @@ type Duration =
   | { kind: 'untilEventSuccess' }
   | { kind: 'untilEventFailure' }
   | { kind: 'untilNextCombatEnd' }
+  | { kind: 'untilCombatOrTurnEnd' } // só com onZoneActionUsed ou onEnterZoneFilter
   | { kind: 'forCombats'; count: number }
   | { kind: 'untilCombatWon' }
   | { kind: 'untilEventPhaseEnd'; phase: EventPhase }
