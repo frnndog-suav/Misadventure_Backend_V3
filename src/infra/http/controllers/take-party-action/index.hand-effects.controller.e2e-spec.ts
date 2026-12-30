@@ -56,6 +56,7 @@ const entry = (cardId: string, source: string): TActivatable => ({
   effectIndex: 0,
   source,
   handPayment: null,
+  allyTargetIds: [],
 })
 
 describe('FEAT-11 — efeitos ativáveis da mão (e2e)', () => {

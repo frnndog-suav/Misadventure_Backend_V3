@@ -71,6 +71,7 @@ import {
 import {
   boostedEffect,
   hitsAllEnemies,
+  servesAllies,
 } from '@/domain/campaign/enterprise/effect-bonus'
 import {
   passiveActivationsOf,
@@ -89,6 +90,7 @@ import {
   isStatusDuration,
   prepareEffect,
   type TActivateRefusal,
+  type TActivatableEffect,
 } from '../../activatable-effects'
 import { moveRoutes } from '../../connected-zones'
 import {
@@ -1998,6 +2000,10 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
               kind === 'elementVulnerability'
             )
           })
+          const shared =
+            servesAllies(card, passives) && !targetsEnemy
+              ? this.combatAllyTargets(state, [])
+              : []
           const revives = effect.activation.some(
             ({ kind }) => kind === 'reviveAlly'
           )
@@ -2097,7 +2103,9 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
                       .map(({ id }) => id),
                     ...allies,
                   ]
-                : [],
+                : shared.length
+                  ? [state.memberId, ...shared]
+                  : [],
             effectId: ref.effectId,
             origin: ref.origin,
             allEnemies,
@@ -4641,6 +4649,31 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     const rng = SeededRng.fromState(paid.value.rngState)
     const changed = paid.value.player
     report(state.memberId, state.memberId, player.health, changed.health)
+    // Consumível dado a um aliado (REQ-389): quem usa só paga.
+    const allyIndex =
+      !struck &&
+      action.targetId !== undefined &&
+      action.targetId !== state.memberId &&
+      servesAllies(
+        cards.get(origin.cardId),
+        passiveActivationsOf(player, cards)
+      )
+        ? this.combatMemberIndex(action.targetId)
+        : -1
+    if (allyIndex >= 0) {
+      const ally = this.props.members[allyIndex].player
+      const next = applyAbilityEffect(
+        ally,
+        effect,
+        origin.cardId,
+        option.effectId,
+        capacitiesOf(this.config, ally.expansions).purse,
+        origin.effectIndex,
+        this.limboSink
+      )
+      this.replaceActor(allyIndex, next)
+      report(state.memberId, action.targetId!, ally.health, next.health)
+    }
     const resolved = struck
       ? resolvePlayerAbility(
           state,
@@ -4662,15 +4695,18 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       : {
           state,
           health: changed.health,
-          player: applyAbilityEffect(
-            changed,
-            effect,
-            origin.cardId,
-            option.effectId,
-            capacitiesOf(this.config, changed.expansions).purse,
-            origin.effectIndex,
-            this.limboSink
-          ),
+          player:
+            allyIndex >= 0
+              ? changed
+              : applyAbilityEffect(
+                  changed,
+                  effect,
+                  origin.cardId,
+                  option.effectId,
+                  capacitiesOf(this.config, changed.expansions).purse,
+                  origin.effectIndex,
+                  this.limboSink
+                ),
         }
     if ('player' in resolved)
       report(
@@ -10224,6 +10260,19 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         )
         if (prepared.isLeft()) return left(prepared.value)
 
+        const { targetMemberId = actor.id.toString() } = operation
+        const receiverIndex = this.props.members.findIndex(
+          ({ id }) => id.toString() === targetMemberId
+        )
+        if (
+          receiverIndex !== index &&
+          !this.effectAllies(
+            actor,
+            { ...operation, source: 'inventory' },
+            new Map(catalog.cards.map((card) => [card.id, card]))
+          ).includes(targetMemberId)
+        )
+          return left({ reason: 'targetUnavailable' })
         const { paid, consumed } = prepared.value
         const byId = new Map(catalog.cards.map((card) => [card.id, card]))
         const effect = boostedEffect(
@@ -10231,15 +10280,17 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
           byId.get(operation.cardId),
           passiveActivationsOf(player, byId)
         )
+        // Só depois das recusas: quem usa paga e o alvo recebe (REQ-389).
+        this.replaceActor(index, prepared.value.player)
+        const receiver = this.props.members[receiverIndex].player
         const {
           player: changed,
           applied,
           limbo,
         } = applyActivations(
-          prepared.value.player,
+          receiver,
           effect.activation,
-          capacitiesOf(this.props.config, prepared.value.player.expansions)
-            .purse
+          capacitiesOf(this.props.config, receiver.expansions).purse
         )
         const { cardId, effectIndex } = operation
         const { duration, mark, text } = effect
@@ -10263,7 +10314,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
             : null
 
         this.replaceActor(
-          index,
+          receiverIndex,
           status === null
             ? changed
             : {
@@ -10300,6 +10351,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         if (status)
           this.addDomainEvent({
             ...base,
+            memberId: this.props.members[receiverIndex].id,
             type: 'StatusApplied',
             statusId: status.statusId,
           })
@@ -10641,6 +10693,40 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
   }
 
   /** Posição do membro da vez (D-63). */
+  /** Os outros membros que podem receber este efeito fora de combate (REQ-389). */
+  effectAllies(
+    member: PartyMember,
+    {
+      cardId,
+      effectIndex,
+      source,
+    }: Pick<TActivatableEffect, 'cardId' | 'effectIndex' | 'source'>,
+    cards: ReadonlyMap<string, TCard>
+  ): string[] {
+    const card = cards.get(cardId)
+    if (
+      source !== 'inventory' ||
+      card?.type !== 'item' ||
+      this.props.combat ||
+      this.eventEncounter ||
+      // A busca no descarte já vem resolvida para quem usa (REQ-101).
+      card.effects[effectIndex]?.activation.some(
+        ({ kind }) => kind === 'searchAttribute'
+      ) ||
+      !servesAllies(card, passiveActivationsOf(member.player, cards))
+    )
+      return []
+    return this.props.members
+      .filter(
+        ({ id, player }) =>
+          !id.equals(member.id) &&
+          player.zoneId === member.player.zoneId &&
+          player.health > 0 &&
+          !player.down
+      )
+      .map(({ id }) => id.toString())
+  }
+
   private actorIndex(): number {
     return this.props.members.findIndex((member) =>
       member.id.equals(this.props.turn.memberId)

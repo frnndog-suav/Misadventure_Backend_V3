@@ -140,11 +140,18 @@ export function combatCandidates(
         chooseElement(effectId)
         continue
       }
+      // Consumível que serve a aliados (REQ-389): o ajudante usa em si.
+      const own = targetIds.includes(state.memberId)
       add(
-        { type: 'activateCombatEffect', ...ids, effectId },
+        {
+          type: 'activateCombatEffect',
+          ...ids,
+          effectId,
+          ...(own && { targetId: state.memberId }),
+        },
         origin.cardId,
         effect.cost,
-        allEnemies ? living.map(({ id }) => id) : targetIds,
+        allEnemies ? living.map(({ id }) => id) : own ? [] : targetIds,
         [effect],
         undefined,
         true,

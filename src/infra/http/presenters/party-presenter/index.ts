@@ -201,7 +201,8 @@ export interface TPlayerStateHttp {
   /** FEAT-34 (REQ-204). */
   modifierBreakdown: Record<TModifier, TModifierComponent[]>
   statuses: readonly TPlayerStatus[]
-  activatableEffects: TActivatableEffect[]
+  /** `allyTargetIds`: quem mais pode receber o efeito (REQ-389). */
+  activatableEffects: (TActivatableEffect & { allyTargetIds: string[] })[]
   /** FEAT-32 (REQ-83, REQ-90, REQ-96). */
   vault: {
     slots: TInventorySlotHttp[]
@@ -615,7 +616,10 @@ function playerToHTTP(
     inventory: player.inventory.map((slot) => slotToHTTP(slot, cards)),
     completionItems: player.completionItems,
     statuses: player.statuses,
-    activatableEffects: effects,
+    activatableEffects: effects.map((effect) => ({
+      ...effect,
+      allyTargetIds: party.effectAllies(member, effect, cards),
+    })),
     inventoryCapacity: party.config.inventoryCapacity,
     equipment: { ...player.equipment },
     equipmentStates: Object.fromEntries(

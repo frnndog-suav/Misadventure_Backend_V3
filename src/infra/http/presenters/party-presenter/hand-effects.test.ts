@@ -57,6 +57,7 @@ describe('PartyPresenter — efeitos ativáveis da mão (REQ-276)', () => {
         effectIndex: 0,
         source: 'hand',
         handPayment: null,
+        allyTargetIds: [],
       },
     ])
     expect(first.player.availableActions).toContain('prepare')

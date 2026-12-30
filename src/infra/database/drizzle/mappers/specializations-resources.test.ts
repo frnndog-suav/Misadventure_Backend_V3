@@ -13,6 +13,7 @@ import {
 import {
   ability,
   flat,
+  neighbor,
   passive,
   setup,
   spec,
@@ -260,5 +261,82 @@ describe('REQ-390: Bombardeiro', () => {
     await game.start()
     await inCombat(game, bomb, game.enemies()[1].id)
     expect(game.enemies().map(({ health }) => health)).toEqual([500, 490])
+  })
+})
+
+describe('REQ-389: consumível em aliado', () => {
+  const allies = (game: TGame, card: TItemCard) =>
+    game.view().activatableEffects.find(({ cardId }) => cardId === card.id)!
+      .allyTargetIds
+  const group = (over: Partial<TSetup> = {}) =>
+    stocked({
+      specializations: [pharmacist],
+      helpers: [
+        { health: 10 },
+        { health: 10, zoneId: neighbor },
+        { health: 0, down: true },
+      ],
+      ...over,
+    })
+
+  it('REQ-389: só quem está de pé na mesma zona, e só nas etiquetas', async () => {
+    const game = group()
+    expect(allies(game, potion)).toEqual(['helper-1'])
+    expect(allies(game, bread)).toEqual([])
+    expect(allies(group({ deckLockMet: false }), potion)).toEqual([])
+  })
+
+  it('REQ-389: quem usa paga e o aliado recebe a cura e o status', async () => {
+    const game = group()
+    await use(game, potion, { targetMemberId: 'helper-1' })
+    await use(game, balm, { targetMemberId: 'helper-1' })
+    const [owner, ally] = game.party().members.map(({ player }) => player)
+    expect(owner).toMatchObject({ health: 10, statuses: [] })
+    expect(owner.inventory[0].quantity).toBe(1)
+    expect(ally.health).toBe(17)
+    expect(ally.statuses).toMatchObject([{ sourceCardId: balm.id }])
+  })
+
+  it('REQ-389: alvo fora da lista é recusado, sem mudança', async () => {
+    for (const [card, targetMemberId] of [
+      [potion, 'helper-2'],
+      [potion, 'helper-3'],
+      [potion, 'ninguém'],
+      [bread, 'helper-1'],
+    ] as const) {
+      const game = group()
+      await expect(use(game, card, { targetMemberId })).rejects.toThrow(
+        'targetUnavailable'
+      )
+      expect(game.player().inventory).toHaveLength(items.length)
+      expect(game.player().inventory[0].quantity).toBe(2)
+    }
+    const game = group()
+    await use(game, potion, { targetMemberId: 'member-1' })
+    expect(game.player().health).toBe(17)
+  })
+
+  it('REQ-389: em combate, o alvo é quem usa ou um aliado de pé', async () => {
+    const game = stocked({ specializations: [pharmacist] })
+    await game.start()
+    const targets = () =>
+      game
+        .combat()
+        .effects.find(
+          ({ origin }) => 'cardId' in origin && origin.cardId === potion.id
+        )!.targetIds
+    expect(targets()).toEqual([])
+    game.joinAllies({ health: 10 })
+    expect(targets()).toEqual(['member-1', 'ally-1'])
+    await expect(inCombat(game, potion)).rejects.toThrow()
+    const updates = await inCombat(game, potion, 'ally-1')
+    expect(game.party().members.map(({ player }) => player.health)).toEqual([
+      10, 17,
+    ])
+    expect(
+      updates.find(({ type }) => type === 'combatHealthChanged')
+    ).toMatchObject({ actorId: 'member-1', targetId: 'ally-1', amount: 7 })
+    await inCombat(game, potion, 'member-1')
+    expect(game.player().health).toBe(17)
   })
 })

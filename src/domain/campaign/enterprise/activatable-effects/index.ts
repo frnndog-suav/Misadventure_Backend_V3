@@ -138,6 +138,7 @@ export type TActivateRefusal =
         | 'notActivatable'
         | 'notActivatableYet'
         | 'attributeNotInDiscard'
+        | 'targetUnavailable'
       cardId?: string
     }
 export type TActivatableEffect = {

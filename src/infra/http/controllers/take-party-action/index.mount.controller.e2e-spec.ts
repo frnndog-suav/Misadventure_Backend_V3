@@ -193,6 +193,7 @@ describe('FEAT-18 — estado da montaria (e2e, T-75)', () => {
         effectIndex: 0,
         source: 'mount',
         handPayment: null,
+        allyTargetIds: [],
       })
       const ability = player(donated).usableAbilities.find(
         ({ abilityId }) => abilityId === 'pony-rest'

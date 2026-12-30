@@ -263,6 +263,7 @@ describe('FEAT-11 — efeitos e status (e2e)', () => {
       effectIndex: 0,
       source: 'inventory',
       handPayment: null,
+      allyTargetIds: [],
     }
     expect(player(await give(party, POTION, 2)).activatableEffects).toEqual([
       potionEffect,
@@ -278,12 +279,14 @@ describe('FEAT-11 — efeitos e status (e2e)', () => {
         effectIndex: 0,
         source: 'equipment',
         handPayment: null,
+        allyTargetIds: [],
       },
       {
         cardId: AMULET,
         effectIndex: 1,
         source: 'equipment',
         handPayment: null,
+        allyTargetIds: [],
       },
       {
         cardId: AMULET,
@@ -562,6 +565,7 @@ describe('FEAT-11 — efeitos e status (e2e)', () => {
       effectIndex: 0,
       source: 'inventory',
       handPayment: null,
+      allyTargetIds: [],
     })
     const afterFormula = player(await applied(party, mixedEffects))
     expect(afterFormula).toMatchObject({

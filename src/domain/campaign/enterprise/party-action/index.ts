@@ -82,6 +82,8 @@ export type TActivateOperation = {
   cardId: string
   effectIndex: number
   payment?: { handCards: readonly string[] }
+  /** Quem recebe o efeito (REQ-389); ausente = quem usa. */
+  targetMemberId?: string
 }
 
 export type TEventPayment = {
@@ -1186,8 +1188,12 @@ function parseActivate(
       'cardId',
       'effectIndex',
       'payment',
+      'targetMemberId',
     ])
   )
+  const { targetMemberId } = body
+  if (targetMemberId !== undefined && typeof targetMemberId !== 'string')
+    issues.push({ field: 'targetMemberId', reason: 'notString' })
   if (issues.length > 0 || typeof cardId !== 'string' || !validIndex)
     return left(issues)
   return right({
@@ -1196,6 +1202,7 @@ function parseActivate(
     cardId,
     effectIndex,
     ...(payment === undefined ? {} : { payment: { handCards } }),
+    ...(typeof targetMemberId === 'string' && { targetMemberId }),
   })
 }
 

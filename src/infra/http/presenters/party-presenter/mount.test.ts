@@ -236,7 +236,13 @@ describe('PartyPresenter — montaria como recurso em uso (REQ-157, D-148)', () 
     })
 
     expect(player.activatableEffects).toEqual([
-      { cardId: PONY.id, effectIndex: 0, source: 'mount', handPayment: null },
+      {
+        cardId: PONY.id,
+        effectIndex: 0,
+        source: 'mount',
+        handPayment: null,
+        allyTargetIds: [],
+      },
     ])
   })
 
