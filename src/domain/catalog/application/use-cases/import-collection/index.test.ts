@@ -247,10 +247,14 @@ describe('ImportCollectionUseCase', () => {
     ])
   })
 
-  it('REQ-360: a importação recusa os dois gatilhos em item', async () => {
+  it('REQ-360 e REQ-369: a importação recusa os gatilhos novos em item', async () => {
     for (const trigger of [
       { kind: 'whileTargetEnemyType', enemyTypes: ['undead'] },
       { kind: 'onElementAbilityDamage', element: 'celestial' },
+      { kind: 'whileTargetHealthPercent', percent: 50, op: 'lte' },
+      { kind: 'whileFirstStrike' },
+      { kind: 'whileSlotEmpty', slots: ['weapon'] },
+      { kind: 'onLifeCostPaid' },
     ] as const) {
       const card = makeItemCard({ effects: [makeEffect({ trigger })] })
       const result = await fieldsOf(

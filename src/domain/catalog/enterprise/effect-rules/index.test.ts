@@ -102,9 +102,9 @@ describe('REQ-337: impedir o Reforço fora de habilidade', () => {
 const unknown = <T>(value: unknown) => value as T
 
 describe('REQ-98: catálogo de variações (D-96, D-97)', () => {
-  it('REQ-98: as quatro uniões cobrem as 185 variações do catálogo validado', () => {
+  it('REQ-98: as quatro uniões cobrem as 190 variações do catálogo validado', () => {
     expect(Object.values(EFFECT_KINDS).map((kinds) => kinds.length)).toEqual([
-      52, 11, 63, 59,
+      56, 11, 64, 59,
     ])
   })
 
@@ -1045,6 +1045,170 @@ describe('REQ-352: variantes da FEAT-60', () => {
     ).toEqual([['effects[0].trigger', 'filterRequired']])
   })
 
+  const slotEmpty = { kind: 'whileSlotEmpty', slots: ['weapon'] } as const
+  const emptyHand = { kind: 'whileHandCount', count: 0, op: 'eq' } as const
+  const lightPack = {
+    kind: 'whileInventoryResourceCount',
+    count: 2,
+    op: 'lte',
+    distinct: false,
+  } as const
+  const lifePaid = { kind: 'onLifeCostPaid' } as const
+  const onTarget = [
+    { kind: 'whileTargetHealthPercent', percent: 50, op: 'lte' },
+    { kind: 'whileFirstStrike' },
+  ] as const
+  const again: TActivation = { kind: 'extraAttack', count: 1 }
+  const enemyAura = (amount: number): TActivation => ({
+    kind: 'enemyAuraFlat',
+    changes: [{ modifier: 'accuracy', amount }],
+  })
+
+  it('REQ-369: aceita os formatos do lote 3 em equipamento e montaria', () => {
+    for (const effect of [
+      ...onTarget.map((trigger) => ({
+        ...whole,
+        trigger,
+        activation: [flat],
+      })),
+      ...[null, slotEmpty, armed, wounded].map((trigger) => ({
+        ...whole,
+        trigger,
+        activation: [again],
+      })),
+      ...[slotEmpty, emptyHand, lightPack].map((trigger) => ({
+        ...whole,
+        trigger,
+        activation: [flat, aura],
+      })),
+      { ...growth, trigger: lifePaid },
+      { ...whole, activation: [enemyAura(-4)] },
+    ] as Partial<TEffect>[]) {
+      expect(problems(gear(effect))).toEqual([])
+      expect(
+        problems(makeMountCard({ effects: [makeEffect(effect)] }))
+      ).toEqual([])
+    }
+  })
+
+  it('REQ-369: o conteúdo gravado com as condições antigas segue aceito', () => {
+    for (const trigger of [emptyHand, lightPack])
+      expect(
+        problems(
+          gear({
+            ...whole,
+            trigger,
+            activation: [{ kind: 'zeroModifiers', modifiers: ['attack'] }],
+          })
+        )
+      ).toEqual([])
+  })
+
+  it('REQ-369: item e atributo recusam os cinco formatos', () => {
+    for (const [effect, path] of [
+      ...[...onTarget, slotEmpty].map((trigger) => [
+        { ...whole, trigger, activation: [flat] },
+        'effects[0].trigger',
+      ]),
+      [{ ...growth, trigger: lifePaid }, 'effects[0].trigger'],
+      [{ ...whole, activation: [enemyAura(-4)] }, 'effects[0].activation[0]'],
+      [
+        { ...whole, trigger: emptyHand, activation: [aura] },
+        'effects[0].activation[0]',
+      ],
+    ] as [Partial<TEffect>, string][]) {
+      const refusal = [path, 'unknownEffectKind']
+      expect(
+        problems(potion({ ...effect, cost: [{ kind: 'consumeSelf' }] }))
+      ).toContainEqual(refusal)
+      expect(
+        problems(
+          makeAttributeCard({
+            attributeKind: 'enhanced',
+            effects: [makeEffect(effect)],
+          })
+        )
+      ).toContainEqual(refusal)
+    }
+  })
+
+  it.each([
+    [
+      'ataque a mais contra um alvo',
+      { ...whole, trigger: onTarget[1], activation: [again] },
+      'effects[0].activation[0]',
+    ],
+    [
+      'Defesa pela vida do alvo',
+      { ...whole, trigger: onTarget[0], activation: [aura] },
+      'effects[0].activation[0]',
+    ],
+    [
+      'slot vazio com outra duração',
+      { ...growth, trigger: slotEmpty, limit: undefined },
+      'effects[0].duration',
+    ],
+    [
+      'custo com vida com whileSourceActive',
+      { ...whole, trigger: lifePaid, activation: [flat] },
+      'effects[0].duration',
+    ],
+    [
+      'ataque a mais no custo com vida',
+      { ...growth, trigger: lifePaid, activation: [again] },
+      'effects[0].activation[0]',
+    ],
+    [
+      'redução com condição',
+      { ...whole, trigger: slotEmpty, activation: [enemyAura(-4)] },
+      'effects[0].activation[0]',
+    ],
+    [
+      'redução com a mão',
+      { ...whole, trigger: emptyHand, activation: [enemyAura(-4)] },
+      'effects[0].activation[0]',
+    ],
+    [
+      'redução com outra duração',
+      { ...whole, activation: [enemyAura(-4)], duration: { kind: 'infinite' } },
+      'effects[0].activation[0]',
+    ],
+  ] as [string, Partial<TEffect>, string][])(
+    'REQ-369: %s é recusado',
+    (_, effect, path) => {
+      expect(problems(gear(effect))).toContainEqual([path, 'unknownEffectKind'])
+    }
+  )
+
+  it('REQ-369: faixas da vida do alvo, dos slots e da redução', () => {
+    for (const [effect, path] of [
+      [
+        { trigger: { ...onTarget[0], percent: 0 }, activation: [flat] },
+        'effects[0].trigger.percent',
+      ],
+      [
+        { activation: [enemyAura(0)] },
+        'effects[0].activation[0].changes[0].amount',
+      ],
+      [
+        { activation: [enemyAura(4)] },
+        'effects[0].activation[0].changes[0].amount',
+      ],
+    ] as [Partial<TEffect>, string][])
+      expect(problems(gear({ ...whole, ...effect }))).toEqual([
+        [path, 'outOfRange'],
+      ])
+    expect(
+      problems(
+        gear({
+          ...whole,
+          trigger: { ...slotEmpty, slots: [] },
+          activation: [flat],
+        })
+      ).map(([path]) => path)
+    ).toEqual(['effects[0].trigger.slots'])
+  })
+
   it('REQ-352: habilidade recusa os formatos novos', () => {
     const ability = (effect: Partial<TEffect>) =>
       makeEquipmentCard({
@@ -1058,7 +1222,7 @@ describe('REQ-352: variantes da FEAT-60', () => {
           }),
         ],
       })
-    for (const trigger of [target, damage])
+    for (const trigger of [target, damage, ...onTarget, slotEmpty, lifePaid])
       expect(
         problems(ability({ ...draw, trigger, limit: undefined }))
       ).toContainEqual(['abilities[0].effects[0].trigger', 'unknownEffectKind'])
@@ -1068,11 +1232,14 @@ describe('REQ-352: variantes da FEAT-60', () => {
         ['abilities[0].effects[0].limit', 'unknownEffectKind'],
       ])
     )
-    expect(
-      problems(ability({ ...growth, limit: undefined, activation: [aura] }))
-    ).toContainEqual([
-      'abilities[0].effects[0].activation[0]',
-      'unknownEffectKind',
-    ])
+    for (const activation of [aura, enemyAura(-4)])
+      expect(
+        problems(
+          ability({ ...growth, limit: undefined, activation: [activation] })
+        )
+      ).toContainEqual([
+        'abilities[0].effects[0].activation[0]',
+        'unknownEffectKind',
+      ])
   })
 })

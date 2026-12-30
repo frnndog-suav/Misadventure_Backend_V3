@@ -191,12 +191,15 @@ export function combatAurasOf(
  * Entre auras vale o maior valor por modificador (D-251 c) ou, nos inimigos, a
  * maior redução (REQ-368); no empate, a primeira.
  */
-export function strongestAuras(auras: readonly TCombatAura[]) {
+export function strongestAuras(
+  auras: readonly TCombatAura[],
+  sign: 1 | -1 = 1
+) {
   const best = new Map<TModifier, { name: string; amount: number }>()
   for (const { name, changes } of auras)
     for (const { modifier, amount } of changes) {
       const current = best.get(modifier)
-      if (!current || Math.abs(amount) > Math.abs(current.amount))
+      if (!current || amount * sign > current.amount * sign)
         best.set(modifier, { name, amount })
     }
   return best

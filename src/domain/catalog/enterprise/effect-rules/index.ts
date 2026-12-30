@@ -830,15 +830,28 @@ export function checkEffects(card: TEffectSource, report: TEffectReport): void {
   })
 }
 
+/** Avaliadas a cada golpe, contra o alvo (REQ-354, 363, 364). */
+const TARGET_CONDITIONS = new Set([
+  'whileTargetEnemyType',
+  'whileTargetHealthPercent',
+  'whileFirstStrike',
+])
 const PASSIVE_CONDITIONS = new Set([
   'whileHealthPercent',
   'whileEquipped',
-  'whileTargetEnemyType',
+  'whileSlotEmpty',
+  ...TARGET_CONDITIONS,
+])
+/** Já existiam no conteúdo: fora destas combinações, seguem aceitas e sem ação (REQ-369). */
+const HOLDING_CONDITIONS = new Set([
+  'whileHandCount',
+  'whileInventoryResourceCount',
 ])
 const COMBAT_MOMENTS = new Set([
   'onBasicAttack',
   'onCombatCycleEnd',
   'onElementAbilityDamage',
+  'onLifeCostPaid',
 ])
 /** Gatilhos que podem repetir no combate; os de entrada acontecem uma vez só. */
 const LIMITED_TRIGGERS = new Set([
@@ -857,6 +870,7 @@ const PASSIVE_ACTIVATIONS = new Set([
   'modifierFlat',
   'modifierPercent',
   'combatAuraFlat',
+  'extraAttack',
 ])
 const MOMENT_ACTIVATIONS = new Set([
   'gainGold',
@@ -901,7 +915,7 @@ function checkSourcedEffect(
   else if (condition) {
     if (!free) refuse(`${path}.cost`)
     if (duration !== 'whileSourceActive') refuse(`${path}.duration`)
-    if (trigger === 'whileTargetEnemyType') {
+    if (TARGET_CONDITIONS.has(trigger)) {
       activation.forEach((entry, index) => {
         if (
           !isRec(entry) ||
@@ -921,19 +935,38 @@ function checkSourcedEffect(
     refuseOutside(MOMENT_ACTIVATIONS)
   }
   if (!condition) {
-    const passive =
-      draft.trigger === null && free && duration === 'whileSourceActive'
+    const lasting = sourced && free && duration === 'whileSourceActive'
+    const passive = lasting && draft.trigger === null
     activation.forEach((entry, index) => {
       const kind = kindOf(entry)
       if (
         (kind === 'fleeTargetModifier' ||
           kind === 'elementalAdvantageOverride') &&
         duration === 'whileSourceActive' &&
-        !(sourced && passive)
+        !passive
       )
         refuse(`${path}.activation[${index}]`)
-      if (kind === 'combatAuraFlat' && !(sourced && passive) && !moment)
+      if (
+        kind === 'combatAuraFlat' &&
+        !passive &&
+        !(lasting && HOLDING_CONDITIONS.has(trigger)) &&
+        !moment
+      )
         refuse(`${path}.activation[${index}]`)
+      if (kind === 'enemyAuraFlat' && !passive && !moment)
+        refuse(`${path}.activation[${index}]`)
+      if (
+        kind === 'enemyAuraFlat' &&
+        isRec(entry) &&
+        Array.isArray(entry.changes)
+      )
+        entry.changes.forEach((change, position) => {
+          if (isRec(change) && Number(change.amount) >= 0)
+            report(
+              `${path}.activation[${index}].changes[${position}].amount`,
+              'outOfRange'
+            )
+        })
     })
   }
   if (draft.limit !== undefined) {
@@ -959,7 +992,11 @@ export function checkAbilitySourcedEffects(
       if (PASSIVE_CONDITIONS.has(trigger) || COMBAT_MOMENTS.has(trigger))
         report(`${field}.trigger`, 'unknownEffectKind')
       effect.activation.forEach(({ kind }, entry) => {
-        if (kind === 'combatAuraFlat' || kind === 'extraEnchantment')
+        if (
+          kind === 'combatAuraFlat' ||
+          kind === 'enemyAuraFlat' ||
+          kind === 'extraEnchantment'
+        )
           report(`${field}.activation[${entry}]`, 'unknownEffectKind')
       })
       if (effect.limit) report(`${field}.limit`, 'unknownEffectKind')

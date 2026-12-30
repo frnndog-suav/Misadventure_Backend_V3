@@ -1,4 +1,6 @@
-import { readFile } from 'node:fs/promises'
+import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { expect, it } from 'vitest'
 import { loadContent } from './load-content'
 
@@ -84,6 +86,34 @@ it('REQ-275: exemplos do contrato (warrior/barbarian, rogue/assassin)', async ()
 it('REQ-275: o conteúdo real continua válido', async () => {
   const result = await loadContent('content')
   expect(result.ok).toBe(true)
+})
+
+// D-259: o cliente atual recusa os formatos novos; os efeitos esperam aqui o fim dos lotes.
+it('REQ-346: os efeitos pendentes são de especializações vazias e válidos', async () => {
+  const pending: Record<string, { description: string; effects: unknown[] }> =
+    JSON.parse(await readFile('test/fixtures/feat-60-pending.json', 'utf8'))
+  const classes = await realClasses()
+  const options = classes.flatMap(({ specializations }) => specializations)
+  for (const id of Object.keys(pending))
+    expect(options.find((option) => option.id === id)).toMatchObject({
+      effects: [],
+      description: null,
+    })
+  const merged = classes.map((definition) => ({
+    ...definition,
+    specializations: definition.specializations.map((option) => ({
+      ...option,
+      ...pending[option.id],
+    })),
+  }))
+  const root = await mkdtemp(join(tmpdir(), 'feat-60-'))
+  try {
+    await cp('content', root, { recursive: true })
+    await writeFile(join(root, 'base', 'class.json'), JSON.stringify(merged))
+    expect(await loadContent(root)).toMatchObject({ ok: true })
+  } finally {
+    await rm(root, { recursive: true })
+  }
 })
 
 it('REQ-345: o Ferreiro Arcano de fábrica traz o encantamento extra como efeito', async () => {

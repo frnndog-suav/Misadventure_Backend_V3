@@ -119,6 +119,10 @@ const TRIGGER_CASES: Record<string, Record<string, unknown>> = {
   onCombatCycleEnd: {},
   onElementAbilityDamage: { element: 'celestial' },
   whileTargetEnemyType: { enemyTypes: ['undead'] },
+  whileTargetHealthPercent: { percent: 50, op: 'lte' },
+  whileFirstStrike: {},
+  whileSlotEmpty: { slots: ['weapon'] },
+  onLifeCostPaid: {},
   whileHealthPercent: { percent: 50, op: 'lte' },
   whileEquipped: { slots: ['weapon'], tags: ['espada'] },
 }
@@ -199,6 +203,7 @@ const ACTIVATION_CASES: Record<string, Record<string, unknown>> = {
   swapCombatOrder: {},
   forbidAttackBoost: {},
   combatAuraFlat: { changes: [{ modifier: 'defense', amount: 2 }] },
+  enemyAuraFlat: { changes: [{ modifier: 'accuracy', amount: -4 }] },
   extraEnchantment: { count: 1 },
   revealEnemyInfo: {
     info: ['modifiers', 'abilities', 'vigor', 'phases'],

@@ -3504,7 +3504,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       const { sources, context } = this.passiveSources(owner, cards)
       return combatAurasOf(sources, context, 'enemyAuraFlat')
     })
-    return [...strongestAuras(auras)].map(([modifier, { amount }]) => ({
+    return [...strongestAuras(auras, -1)].map(([modifier, { amount }]) => ({
       modifier,
       amount,
     }))
