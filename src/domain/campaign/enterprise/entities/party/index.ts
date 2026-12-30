@@ -174,6 +174,7 @@ import {
   type TEffectChoice,
   type TEffectChoiceRefusal,
 } from '../../effect-choice'
+import { zoneMomentEffects, type TZoneMoment } from '../../zone-moments'
 import { helperAvatarId } from '../../helper-avatar'
 import type { TInventorySlot } from '../../inventory'
 import {
@@ -280,6 +281,7 @@ import {
   combatStatusesAfterEnd,
   combatStatusesAfterTurn,
   growRepeatedStatus,
+  renewStatus,
   statusAfterTurn,
   statusesAfterAbility,
   type TPlayerStatus,
@@ -9390,6 +9392,65 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       aggregateId: this.id,
     })
     return right(undefined)
+  }
+
+  /**
+   * O que a ação de zona aceita dispara no membro da vez (REQ-381, REQ-385),
+   * no estado que ela deixou. O status do mesmo efeito é renovado, não somado.
+   */
+  resolveZoneMoment(
+    moment: TZoneMoment,
+    cards: ReadonlyMap<string, TCard>,
+    at: Date
+  ): void {
+    const index = this.actorIndex()
+    const { player } = this.props.members[index]
+    const zone = cards.get(player.zoneId)
+    if (zone?.type !== 'zone') return
+    for (const { source, effect, effectIndex } of zoneMomentEffects(
+      player,
+      moment,
+      zone,
+      cards
+    )) {
+      const owner = this.props.members[index].player
+      if (owner.health === 0) return
+      const sequence = (this.props.triggeredEffectSequence ?? 0) + 1
+      this.props.triggeredEffectSequence = sequence
+      const statusId = `${this.id.toString()}:zone-moment:${sequence}`
+      const applied = this.applyTriggeredEffect(
+        owner,
+        effect,
+        source,
+        statusId,
+        effectIndex
+      )
+      this.replaceActor(index, {
+        ...applied,
+        statuses: renewStatus(applied.statuses, statusId),
+      })
+      if (applied.statuses.some((status) => status.statusId === statusId))
+        this.addDomainEvent({
+          type: 'StatusApplied',
+          memberId: this.props.members[index].id,
+          statusId,
+          occurredAt: at,
+          aggregateId: this.id,
+        })
+      for (const entry of effect.activation)
+        if (entry.kind === 'restoreVigorInZone')
+          this.restoreVigorInZone(player.zoneId, entry.amount)
+    }
+  }
+
+  private restoreVigorInZone(zoneId: string, amount: number): void {
+    this.props.members.forEach(({ player }, index) => {
+      if (player.zoneId === zoneId && player.health > 0)
+        this.replaceActor(index, {
+          ...player,
+          vigor: Math.min(player.peak, player.vigor + amount),
+        })
+    })
   }
 
   /**

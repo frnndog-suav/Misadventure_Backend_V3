@@ -240,6 +240,8 @@ const ACTIVATIONS: Record<TActivationKind, Rule> = {
   loseLife: { intsOrWord: { amount: [GE1, 'halfHealth'] } },
   gainPeak: AMOUNT,
   restoreVigor: AMOUNT,
+  restoreVigorInZone: AMOUNT,
+  ignoreZoneEntryHarm: NONE,
   modifierFlat: { changes: 'amount' },
   modifierPercent: { changes: 'percent' },
   zeroModifiers: { lists: { modifiers: MODS } },
@@ -329,6 +331,7 @@ const DURATIONS: Record<TDurationKind, Rule> = {
   untilEventSuccess: NONE,
   untilEventFailure: NONE,
   untilNextCombatEnd: NONE,
+  untilCombatOrTurnEnd: NONE,
   forCombats: countOf(GE1),
   untilCombatWon: NONE,
   untilEventPhaseEnd: NONE,
@@ -875,6 +878,8 @@ const COMBAT_MOMENTS = new Set([
   'onElementAbilityDamage',
   'onLifeCostPaid',
 ])
+/** Resolvem fora de combate, depois de uma ação de zona (REQ-381). */
+const ZONE_MOMENTS = new Set(['onZoneActionUsed', 'onEnterZoneFilter'])
 /** Gatilhos que podem repetir no combate; os de entrada acontecem uma vez só. */
 const LIMITED_TRIGGERS = new Set([
   ...COMBAT_MOMENTS,
@@ -938,6 +943,17 @@ function checkSourcedEffect(
     draft.trigger === null &&
     free &&
     duration !== 'whileSourceActive'
+  /** Condição de zona ou momento de zona; os antigos seguem aceitos (REQ-386). */
+  const zoneMoment =
+    sourced &&
+    free &&
+    ZONE_MOMENTS.has(trigger) &&
+    duration !== 'whileInThisZone'
+  const zoneCondition =
+    sourced &&
+    free &&
+    trigger === 'onEnterZoneFilter' &&
+    duration === 'whileInThisZone'
   const refuse = (field: string) => report(field, 'unknownEffectKind')
   const refuseOutside = (allowed: ReadonlySet<string>) =>
     activation.forEach((entry, index) => {
@@ -986,6 +1002,7 @@ function checkSourcedEffect(
         kind === 'combatAuraFlat' &&
         !passive &&
         !(lasting && HOLDING_CONDITIONS.has(trigger)) &&
+        !zoneCondition &&
         !moment
       )
         refuse(`${path}.activation[${index}]`)
@@ -996,6 +1013,11 @@ function checkSourcedEffect(
           draft.limit !== undefined &&
           duration === 'untilNextCombatEnd'
         )
+      )
+        refuse(`${path}.activation[${index}]`)
+      if (
+        (kind === 'restoreVigorInZone' && !zoneMoment) ||
+        (kind === 'ignoreZoneEntryHarm' && !passive)
       )
         refuse(`${path}.activation[${index}]`)
       // REQ-374: como passivo, só na especialização.
@@ -1027,6 +1049,8 @@ function checkSourcedEffect(
         })
     })
   }
+  if (duration === 'untilCombatOrTurnEnd' && !zoneMoment)
+    refuse(`${path}.duration`)
   if (draft.limit !== undefined) {
     if (!activated && !(sourced && LIMITED_TRIGGERS.has(trigger)))
       refuse(`${path}.limit`)
@@ -1057,6 +1081,8 @@ export function checkAbilitySourcedEffects(
           kind === 'extraEnchantment' ||
           kind === 'enemyDebuffBoost' ||
           kind === 'chooseNextAbilityElement' ||
+          kind === 'restoreVigorInZone' ||
+          kind === 'ignoreZoneEntryHarm' ||
           ABILITY_ACTIVATIONS.has(kind)
         )
           report(`${field}.activation[${entry}]`, 'unknownEffectKind')

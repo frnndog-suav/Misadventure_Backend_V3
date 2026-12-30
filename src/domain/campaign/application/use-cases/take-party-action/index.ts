@@ -810,6 +810,12 @@ export class TakePartyActionUseCase {
             }
           }
         }
+        party.resolveZoneMoment(
+          'move',
+          (await this.findEventCatalog(party)).cards,
+          this.clock.now()
+        )
+        party.completeKnockout(this.ids)
         break
       }
       case 'recover': {
@@ -833,6 +839,11 @@ export class TakePartyActionUseCase {
             }
           }
         }
+        party.resolveZoneMoment(
+          'recover',
+          (await this.findEventCatalog(party)).cards,
+          this.clock.now()
+        )
         break
       }
       case 'adjustDeck': {

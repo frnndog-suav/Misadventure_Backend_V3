@@ -411,6 +411,11 @@ export const activationSchema = z.discriminatedUnion('kind', [
   }),
   z.strictObject({ kind: z.literal('gainPeak'), amount: z.number() }),
   z.strictObject({ kind: z.literal('restoreVigor'), amount: z.number() }),
+  z.strictObject({
+    kind: z.literal('restoreVigorInZone'),
+    amount: z.number(),
+  }),
+  z.strictObject({ kind: z.literal('ignoreZoneEntryHarm') }),
   z.strictObject({ kind: z.literal('modifierFlat'), changes: changesAmount }),
   z.strictObject({
     kind: z.literal('modifierPercent'),
@@ -602,6 +607,7 @@ export const durationSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('untilEventSuccess') }),
   z.strictObject({ kind: z.literal('untilEventFailure') }),
   z.strictObject({ kind: z.literal('untilNextCombatEnd') }),
+  z.strictObject({ kind: z.literal('untilCombatOrTurnEnd') }),
   z.strictObject({ kind: z.literal('forCombats'), count: z.number() }),
   z.strictObject({ kind: z.literal('untilCombatWon') }),
   z.strictObject({ kind: z.literal('untilEventPhaseEnd'), phase: eventPhase }),

@@ -150,6 +150,7 @@ export function abilityEffectStatus(
     duration.kind === 'forAbilitiesUsed' ||
     duration.kind === 'whileAbilityActive' ||
     duration.kind === 'untilNextCombatEnd' ||
+    duration.kind === 'untilCombatOrTurnEnd' ||
     duration.kind === 'forCombats' ||
     duration.kind === 'untilCombatWon'
   if (mark === null || !(combatDuration || isStatusDuration(duration)))

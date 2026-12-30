@@ -32,6 +32,7 @@ type TStatusDuration = Extract<
       | 'forAbilitiesUsed'
       | 'whileAbilityActive'
       | 'untilNextCombatEnd'
+      | 'untilCombatOrTurnEnd'
       | 'forCombats'
       | 'untilCombatWon'
       | 'untilKnockout'
@@ -104,6 +105,19 @@ export function growRepeatedStatus(
   )
 }
 
+/** Tira o status anterior do mesmo efeito e da mesma fonte (REQ-381). */
+export function renewStatus(
+  statuses: readonly TPlayerStatus[],
+  statusId: string
+): readonly TPlayerStatus[] {
+  const added = statuses.find((status) => status.statusId === statusId)
+  return added
+    ? statuses.filter(
+        (status) => status === added || !sameSource(status, added)
+      )
+    : statuses
+}
+
 type TTurnTransition = Readonly<{
   ownTurnEnded: boolean
   ownTurnStarted: boolean
@@ -117,6 +131,7 @@ export function statusAfterTurn(
   const duration = status.duration
   switch (duration.kind) {
     case 'untilEndOfTurn':
+    case 'untilCombatOrTurnEnd':
       return ownTurnEnded ? null : status
     case 'untilStartOfNextTurn':
       return ownTurnStarted ? null : status
@@ -186,6 +201,7 @@ export function combatStatusesAfterEnd(
       case 'forOwnCombatTurns':
       case 'forCombatCycles':
       case 'untilNextCombatEnd':
+      case 'untilCombatOrTurnEnd':
       case 'whileAbilityActive':
       case 'untilAttackMade':
       case 'untilAttackMissed':

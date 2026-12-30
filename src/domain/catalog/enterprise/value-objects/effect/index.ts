@@ -340,6 +340,10 @@ export type TActivation =
   | Readonly<{ kind: 'loseLife'; amount: number | 'halfHealth' }>
   | Readonly<{ kind: 'gainPeak'; amount: number }>
   | Readonly<{ kind: 'restoreVigor'; amount: number }>
+  /** Para o dono e os jogadores de pé na mesma zona (REQ-384). */
+  | Readonly<{ kind: 'restoreVigorInZone'; amount: number }>
+  /** Passivo: os efeitos negativos de entrar numa zona não resolvem (REQ-385). */
+  | Readonly<{ kind: 'ignoreZoneEntryHarm' }>
   | Readonly<{
       kind: 'modifierFlat'
       changes: readonly TModifierChange<'amount'>[]
@@ -472,6 +476,8 @@ export type TDuration =
   | Readonly<{ kind: 'untilEventSuccess' }>
   | Readonly<{ kind: 'untilEventFailure' }>
   | Readonly<{ kind: 'untilNextCombatEnd' }>
+  /** O que vier antes: o fim do próximo combate ou da vez do dono (REQ-382). */
+  | Readonly<{ kind: 'untilCombatOrTurnEnd' }>
   | Readonly<{ kind: 'forCombats'; count: number }>
   | Readonly<{ kind: 'untilCombatWon' }>
   | Readonly<{ kind: 'untilEventPhaseEnd'; phase: TEventPhase }>

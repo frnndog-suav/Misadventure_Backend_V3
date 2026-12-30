@@ -357,6 +357,7 @@ const statusSchema = z.strictObject({
         'untilAttackMade',
         'untilAttackMissed',
         'untilNextCombatEnd',
+        'untilCombatOrTurnEnd',
         'untilCombatWon',
       ]),
     }),
