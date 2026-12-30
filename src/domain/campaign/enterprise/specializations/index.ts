@@ -113,3 +113,16 @@ export function registerTurnUse(
     { key, uses: uses + 1 },
   ]
 }
+
+export function artistBonus(roll: number): TActivation[] {
+  const flat = (
+    modifier: 'attack' | 'defense' | 'celerity' | 'evasion',
+    amount: number
+  ): TActivation => ({ kind: 'modifierFlat', changes: [{ modifier, amount }] })
+  if (roll <= 5) return [flat('defense', 4)]
+  if (roll <= 10) return [flat('evasion', 16)]
+  if (roll <= 15) return [flat('celerity', 8)]
+  return roll === 20
+    ? [flat('attack', 5), flat('defense', 4)]
+    : [flat('attack', 5)]
+}

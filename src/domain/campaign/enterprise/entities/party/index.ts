@@ -79,6 +79,7 @@ import {
 } from '@/domain/campaign/enterprise/passive-effects/sources'
 import {
   activeSpecializations,
+  artistBonus,
   registerTurnUse,
   specializationKey,
   type TSpecializationSource,
@@ -6716,6 +6717,14 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
   prepareGroupCombat(cards: ReadonlyMap<string, TCard>) {
     const entry = this.props.combatRecruitment
     if (entry?.phase !== 'confirmed' || entry.decision) return
+    const rng = SeededRng.fromState(this.rngState)
+    for (const memberId of entry.participantMemberIds) {
+      const index = this.combatMemberIndex(memberId)
+      const before = this.props.members[index].player
+      const after = this.rollArtist(before, entry.combatId, rng)
+      if (before !== after) this.replaceActor(index, after)
+    }
+    this.props.rngState = rng.state()
     const priority = this.groupPriority(entry.participantMemberIds)
     const humanId = priority.find(
       (id) => this.props.members[this.combatMemberIndex(id)].kind === 'human'
@@ -6850,6 +6859,30 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     ]
   }
 
+  private rollArtist(player: TPlayerState, id: string, rng: SeededRng) {
+    for (const { source, effects } of activeSpecializations(
+      player.specializations
+    )) {
+      const index = effects.findIndex((e) =>
+        e.activation.some((a) => a.kind === 'rollCombatBonus')
+      )
+      if (index < 0) continue
+      const roll = rng.nextInt(1, 20)
+      const status = abilityEffectStatus(
+        {
+          text: 'Artista · D20 ' + roll,
+          activation: artistBonus(roll),
+          duration: { kind: 'untilNextCombatEnd' },
+          mark: 'buff',
+        },
+        source,
+        id + ':artist',
+        index
+      )!
+      return { ...player, statuses: [...player.statuses, status] }
+    }
+    return player
+  }
   private startGroupCombat(
     entry: Extract<CombatRecruitment, { phase: 'confirmed' }>,
     priority: readonly string[],
@@ -7641,7 +7674,9 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     rngState: RngState,
     finalBoss?: true
   ) {
-    player = { ...player, abilityUsage: undefined }
+    const rng = SeededRng.fromState(rngState)
+    player = this.rollArtist({ ...player, abilityUsage: undefined }, id, rng)
+    rngState = rng.state()
     const state = createCombat(
       id,
       card,

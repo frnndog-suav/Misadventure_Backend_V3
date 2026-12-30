@@ -1,0 +1,32 @@
+import { it, expect } from 'vitest'
+import {
+  spec,
+  setup,
+  passive,
+  flat,
+  caster,
+} from '../../../../../test/factories/make-specialization-game'
+import { artistBonus } from '@/domain/campaign/enterprise/specializations'
+it('REQ-404: Artista respeita as faixas e preserva o resultado', async () => {
+  for (const [lo, hi, bonus] of [
+    [1, 5, flat('defense', 4)],
+    [6, 10, flat('evasion', 16)],
+    [11, 15, flat('celerity', 8)],
+    [16, 19, flat('attack', 5)],
+  ] as const)
+    for (const n of [lo, hi]) expect(artistBonus(n)).toEqual([bonus])
+  expect(artistBonus(20)).toEqual([flat('attack', 5), flat('defense', 4)])
+  const game = setup({
+    specializations: [
+      spec('artist', 'Artista', [passive([{ kind: 'rollCombatBonus' }])]),
+    ],
+  })
+  await game.start()
+  const status = game.player().statuses[0]
+  expect(status.text).toContain('D20')
+  game.reopen()
+  expect(game.player().statuses[0]).toMatchObject({
+    text: status.text,
+    activation: status.activation,
+  })
+})

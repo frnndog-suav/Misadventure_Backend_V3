@@ -1145,5 +1145,24 @@
         "mark": "buff"
       }
     ]
+  },
+  "artist": {
+    "description": "No início do combate, role D20. De 1 a 5, +4 Defesa. De 6 a 10, +16 Esquiva. De 11 a 15, +8 Celeridade. De 16 a 19, +5 Ataque. Com 20, +5 Ataque e +4 Defesa.",
+    "effects": [
+      {
+        "text": "No início do combate, role D20. De 1 a 5, +4 Defesa. De 6 a 10, +16 Esquiva. De 11 a 15, +8 Celeridade. De 16 a 19, +5 Ataque. Com 20, +5 Ataque e +4 Defesa.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "rollCombatBonus"
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ]
   }
 }

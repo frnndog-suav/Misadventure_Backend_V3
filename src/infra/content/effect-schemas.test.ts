@@ -177,6 +177,7 @@ const ACTIVATION_CASES: Record<string, Record<string, unknown>> = {
   craftMaterialDiscount: { amount: 1 },
   extraScavenge: { count: 1 },
   freeScavenge: {},
+  rollCombatBonus: {},
   silenceEnemy: {},
   poisonOnAttack: {},
   chooseRoll: {},
