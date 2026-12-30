@@ -1098,5 +1098,35 @@
         }
       }
     ]
+  },
+  "inquisitor": {
+    "description": "Uma vez por combate, remova os bônus de um inimigo e impeça suas habilidades por 1 ciclo.",
+    "effects": [
+      {
+        "text": "Uma vez por combate, remova os bônus de um inimigo e impeça suas habilidades por 1 ciclo.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "removeBuffs",
+            "target": "enemy"
+          },
+          {
+            "kind": "nullifyAbilities",
+            "slots": [],
+            "tags": []
+          }
+        ],
+        "duration": {
+          "kind": "forCombatCycles",
+          "cycles": 1
+        },
+        "mark": "debuff",
+        "limit": {
+          "uses": 1,
+          "per": "combat"
+        }
+      }
+    ]
   }
 }

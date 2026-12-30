@@ -137,7 +137,24 @@ export function combatCandidates(
       origin,
     } of party.combatEffectChoices(cards)) {
       if (origin.type === 'specialization') {
-        chooseElement(effectId)
+        if (targetIds.length) {
+          const target = living.find(
+            (e) =>
+              targetIds.includes(e.id) &&
+              e.statuses.some((s) => s.mark === 'buff')
+          )
+          if (target)
+            return [
+              {
+                action: {
+                  type: 'activateCombatEffect',
+                  ...ids,
+                  effectId,
+                  targetId: target.id,
+                },
+              },
+            ]
+        } else chooseElement(effectId)
         continue
       }
       // Consumível que serve a aliados (REQ-389): o ajudante usa em si.

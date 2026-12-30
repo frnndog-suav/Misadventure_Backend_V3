@@ -1348,7 +1348,7 @@ export function applyEnemyEffect(
   statusId: string,
   index: number,
   config: TGameConfigValues,
-  sourceCardId = state.card.id
+  sourceCardId: Parameters<typeof abilityEffectStatus>[1] = state.card.id
 ) {
   let changed = settleEnemy(state, enemy)
   for (const activation of effect.activation) {

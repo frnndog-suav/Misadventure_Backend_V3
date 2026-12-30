@@ -75,3 +75,34 @@ it('REQ-400: Trapaceiro conserva o dado escolhido ao reabrir e não repete', asy
   expect(game.party().turn.chosenRoll).toBe(second.roll)
   await expect(game.accept({ type: 'rollTwice' })).rejects.toThrow()
 })
+
+it('REQ-401: Inquisidor silencia o alvo por um ciclo e gasta o uso', async () => {
+  const inquisitor = spec('inquisitor', 'Inquisidor', [
+    passive(
+      [
+        { kind: 'removeBuffs', target: 'enemy' },
+        { kind: 'nullifyAbilities', slots: [], tags: [] },
+      ],
+      {
+        mark: 'debuff',
+        duration: { kind: 'forCombatCycles', cycles: 1 },
+        limit: { uses: 1, per: 'combat' },
+      }
+    ),
+  ])
+  const game = setup({ specializations: [inquisitor] })
+  await game.start()
+  const targetId = game.enemies()[0].id
+  expect(game.combat().effects[0].targetIds).toContain(targetId)
+  await game.accept({
+    type: 'activateCombatEffect',
+    ...game.turn(),
+    effectId: game.effectId(),
+    targetId,
+  })
+  game.reopen()
+  expect(game.enemies()[0].statuses).toMatchObject([
+    { mark: 'debuff', remaining: 1 },
+  ])
+  expect(game.combat().effects).toHaveLength(0)
+})

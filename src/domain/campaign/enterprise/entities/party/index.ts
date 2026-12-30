@@ -118,6 +118,7 @@ import {
   releasesCharges,
   effectLimitReached,
   registerEffectUse,
+  applyEnemyEffect,
   resolvePlayerAbility,
   resolveCombatTurn,
   enemyTarget,
@@ -2125,7 +2126,11 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         effects
           .map((effect, effectIndex) => {
             const { limit, text } = effect
-            if (!limit || effect.trigger !== null || effect.cost.length)
+            if (
+              limit?.per !== 'combat' ||
+              effect.trigger !== null ||
+              effect.cost.length
+            )
               return null
             const origin = {
               type: 'specialization' as const,
@@ -2144,7 +2149,9 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
               text,
               origin,
             }
-            const picksEnemy = false
+            const picksEnemy = effect.activation.some(
+              ({ kind }) => kind === 'nullifyAbilities'
+            )
             const blocked = (reasonText: string) => ({
               ref,
               picksEnemy,
@@ -2171,7 +2178,9 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
               cards,
               this.rngState
             )!
-            const targetIds: string[] = []
+            const targetIds = picksEnemy
+              ? state.enemies.filter((e) => e.health > 0).map((e) => e.id)
+              : []
             const { effectId } = ref
             return {
               ref,
@@ -4630,6 +4639,42 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       return left('combatTargetUnavailable')
     const { origin, effect } = option
     if (origin.type === 'specialization') {
+      if (targets.length) {
+        const key = specializationKey(origin, origin.effectIndex)
+        const enemies = state.enemies.map((enemy) =>
+          enemy.id === action.targetId
+            ? applyEnemyEffect(
+                state,
+                enemy,
+                effect,
+                option.effectId,
+                origin.effectIndex,
+                this.config,
+                {
+                  classId: origin.classId,
+                  specializationId: origin.specializationId,
+                }
+              )
+            : enemy
+        )
+        this.recordCombatUpdates({
+          type: 'combatEffectActivated',
+          combatId: state.id,
+          actorId: state.memberId,
+          effectId: option.effectId,
+          text: effect.text,
+          cardId: null,
+          targetIds: targets.map((e) => e.id),
+        })
+        this.eventCatalog = cards
+        this.settleCombat(
+          index,
+          registerEffectUse({ ...state, enemies }, key),
+          player,
+          cards
+        )
+        return right(undefined)
+      }
       this.openEffectChoice(
         {
           memberId: state.memberId,
