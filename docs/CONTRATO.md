@@ -1,5 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
-| 1.215 | 2026-12-30 | BE | FEAT-60, lote 8 planejado (T-314 a T-318, devlog 345), sem validação do frontend. |
+| 1.216 | 2026-12-30 | BE | FEAT-60, lote 8 entregue (T-314 a T-318, devlog 345), sem validação do frontend. |
+| 1.216 | 2026-12-30 | BE | FEAT-60, lote 8 planejado (T-314 a T-318, devlog 345), sem validação do frontend. |
 | 1.215 | 2026-12-30 | BE | FEAT-60, lote 7 entregue (T-307 a T-313, devlog 344), sem validação do frontend. |
 
 > **Versão do contrato:** 1.214 · **Data:** 2026-12-30
@@ -7406,3 +7407,5 @@ Ativações sem parâmetros adicionais: sanityWildcard, inspectEvent, orderDeck,
 ## Aditivo FEAT-60 — Lote 8
 
 Artista mostra o dado no texto do status. Pactário usa activateCombatEffect sem alvo. Diplomata usa os valores finais do mercado e cartas elegíveis do evento. Transmutador usa a ação transmute e a janela effectChoice.
+
+Ativações sem parâmetros adicionais: rollCombatBonus, combatPact, charismaWildcard, transmuteMaterials. Enviar transmute com cardIds de duas unidades, podendo repetir. Opções de type material com optionId, cardId e inputs. O servidor limita às coleções das entradas e ao espaço do inventário. Recusar preserva o uso. Na confirmação, resolveEffectChoice recebe um optionId. Sem par elegível, zoneActionUnavailable.

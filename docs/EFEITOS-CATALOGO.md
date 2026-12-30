@@ -1,5 +1,6 @@
 # Catálogo de variações de efeitos
-| 1.9 | 2026-12-30 | FEAT-60, lote 7. Seis ativações de especialização. |
+| 1.10 | 2026-12-30 | FEAT-60, lote 8. Quatro ativações de especialização. |
+| 1.10 | 2026-12-30 | FEAT-60, lote 7. Seis ativações de especialização. |
 
 > **Versão:** 1.9 · **Data:** 2026-12-30 · **Situação:** **validado pelo autor de forma provisória** (todas as variações `entra`; pode ser revisto em qualquer nova validação)
 >
@@ -211,6 +212,10 @@ Use em efeito de zona sem gatilho ou custo, com duração `whileInThisZone` ou `
 | `craftMaterialDiscount` | `amount: int ≥1`, passivo sem condição | "Criar gasta 1 a menos de cada material, com mínimo de 1." | 8.8, B.39 | FEAT-60, só especialização | entra |
 | `extraScavenge` | `count: 1`, com `limit.per: turn` | "Uma vez por vez, Vasculhar dá mais 1 carta." | 8.8, B.39 | FEAT-60, só especialização | entra |
 | `freeScavenge` | — , com `limit.per: turn` | "Uma vez por vez, use Vasculhar sem gastar ponto de ação." | 8.8, B.39 | FEAT-60, só especialização | entra |
+| `rollCombatBonus` | — | D20 no início do combate | 8.8, B.39 | FEAT-60, só especialização | entra |
+| `combatPact` | — | Pacto de combate | 8.8, B.39 | FEAT-60, só especialização | entra |
+| `charismaWildcard` | — | Carisma em eventos | 8.8, B.39 | FEAT-60, só especialização | entra |
+| `transmuteMaterials` | — | Troca de materiais | 8.8, B.39 | FEAT-60, só especialização | entra |
 | `sanityWildcard` | — | Sanidade em custos | 8.8, B.39 | FEAT-60, só especialização | entra |
 | `inspectEvent` | — | Inspecionar evento | 8.8, B.39 | FEAT-60, só especialização | entra |
 | `orderDeck` | — | Reordenar três cartas | 8.8, B.39 | FEAT-60, só especialização | entra |

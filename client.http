@@ -881,3 +881,10 @@ Content-Type: application/json
 Idempotency-Key: {{$guid}}
 
 {"type":"rollTwice"}
+
+### FEAT-60, lote 8 - Transmutador
+POST {{baseUrl}}/parties/{{party60}}/actions
+Content-Type: application/json
+Idempotency-Key: {{$guid}}
+
+{"type":"transmute","cardIds":["123-123-123.palha-encantada","123-123-123.palha-encantada"]}

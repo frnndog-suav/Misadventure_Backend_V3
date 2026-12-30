@@ -1,7 +1,7 @@
 // T-278, T-283, T-289, T-295, T-300 e T-306. Campanhas da FEAT-60 (lotes 0 a 6): usadas no E2E e, pela linha de
 // comando, para criar os grupos de validação na API que o autor já subiu.
 // Uso: node test/prepare-feat-60.cjs [chaves]   (FEAT60_API_URL muda a API)
-// Para criar só um lote, use: node test/prepare-feat-60.cjs lote-2 (até lote-7)
+// Para criar só um lote, use: node test/prepare-feat-60.cjs lote-2 (até lote-8)
 /* global require, module, process, console, fetch, structuredClone, AbortSignal, URL */
 /* eslint-disable @typescript-eslint/no-require-imports */
 const assert = require('node:assert/strict')
@@ -334,6 +334,27 @@ const thief = {
   start: 'city',
 }
 const win = { combat: true, enemyHealth: 1 }
+const LOT_EIGHT = [
+  ['bard', 'artist'],
+  ['bard', 'diplomat'],
+  ['warlock', 'pact-bearer'],
+  ['alchemist', 'transmuter'],
+].flatMap(([playerClass, spec]) =>
+  [false, true].map((locked) => ({
+    key: (locked ? 'locked-' : '') + spec,
+    playerClass,
+    spec,
+    locked,
+    expected: {},
+    combat: ['artist', 'pact-bearer'].includes(spec),
+    ...(spec === 'transmuter' && { items: { straw: 3, feather: 2 } }),
+    ...(spec === 'diplomat' && {
+      start: 'city',
+      gold: 50,
+      items: { potion: 2 },
+    }),
+  }))
+)
 const LOT_SEVEN = [
   ['rogue', 'spy'],
   ['rogue', 'trickster'],
@@ -631,6 +652,7 @@ const SCENARIOS = [
   ...LOT_FIVE,
   ...LOT_SIX,
   ...LOT_SEVEN,
+  ...LOT_EIGHT,
 ]
 
 const LOTS = {
@@ -640,6 +662,7 @@ const LOTS = {
   'lote-5': LOT_FIVE,
   'lote-6': LOT_SIX,
   'lote-7': LOT_SEVEN,
+  'lote-8': LOT_EIGHT,
 }
 
 function preparePlayer(

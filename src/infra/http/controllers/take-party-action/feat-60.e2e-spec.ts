@@ -348,7 +348,7 @@ describe('FEAT-60: efeitos das especializações, com o conteúdo de fábrica', 
       ({ label }: { label: string }) => label === 'Cavaleiro'
     )
 
-  it('REQ-346 — cenário 1: o catálogo traz efeitos e textos do Guerreiro e dos lotes 2 a 7', async () => {
+  it('REQ-346 — cenário 1: o catálogo traz efeitos e textos do Guerreiro e dos lotes 2 a 8', async () => {
     const classes = await api('/catalog/classes')
     const options = (playerClass: string) =>
       classes.find(
@@ -399,6 +399,10 @@ describe('FEAT-60: efeitos das especializações, com o conteúdo de fábrica', 
       ['artificer', 'inventor'],
       ['artificer', 'gadgeteer'],
       ['rogue', 'thief'],
+      ['bard', 'artist'],
+      ['bard', 'diplomat'],
+      ['warlock', 'pact-bearer'],
+      ['alchemist', 'transmuter'],
       ['rogue', 'spy'],
       ['rogue', 'trickster'],
       ['cleric', 'oracle'],
@@ -410,9 +414,6 @@ describe('FEAT-60: efeitos das especializações, com o conteúdo de fábrica', 
       expect(option.description).toEqual(expect.any(String))
       expect(option.effects.length).toBeGreaterThan(0)
     }
-    expect(
-      options('bard').find(({ id }: { id: string }) => id === 'artist')
-    ).toMatchObject({ effects: [], description: null })
   })
 
   it('REQ-348 — cenário 2: Cavaleiro fora de combate, em combate e em grupo', async () => {
@@ -1325,5 +1326,23 @@ describe('FEAT-60: efeitos das especializações, com o conteúdo de fábrica', 
       })
       expect(done.effectChoice).toBeNull()
     }
+  })
+  it('REQ-408 — lote 8, preços, bônus e transmutação', async () => {
+    expect(player(await campaign('diplomat')).market.priceModifiers).toEqual({
+      buyPercent: -10,
+      sellPercent: 10,
+    })
+    expect(player(await campaign('artist')).statuses).toContainEqual(
+      expect.objectContaining({ text: expect.stringContaining('D20') })
+    )
+    expect((await campaign('pact-bearer')).combat.effects[0].targetIds).toEqual(
+      []
+    )
+    const { id } = await campaign('transmuter')
+    const opened = await act(id, {
+      type: 'transmute',
+      cardIds: [IDS.straw, IDS.straw],
+    })
+    expect(opened.effectChoice.options[0].type).toBe('material')
   })
 })

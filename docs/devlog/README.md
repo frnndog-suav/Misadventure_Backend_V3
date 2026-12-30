@@ -372,4 +372,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 342 | FEAT-60 | [Lote 5: planejamento e entrega](342-FEAT-60-lote-5.md) | aguardando revisão |
 | 343 | FEAT-60 | [Lote 6: planejamento e entrega](343-FEAT-60-lote-6.md) | aguardando revisão |
 | 344 | FEAT-60 | [Lote 7](344-FEAT-60-lote-7.md) | aguardando revisão |
-| 345 | FEAT-60 | [Lote 8](345-FEAT-60-lote-8.md) | em andamento |
+| 345 | FEAT-60 | [Lote 8](345-FEAT-60-lote-8.md) | aguardando revisão |
