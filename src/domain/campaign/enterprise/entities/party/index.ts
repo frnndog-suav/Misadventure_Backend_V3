@@ -4225,6 +4225,11 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
           ),
         }
         if (resolved.advantageHit) notices.push({ type: 'elementalAdvantage' })
+        if (resolved.damaged && ability.element !== null)
+          notices.push({
+            type: 'elementAbilityDamage',
+            element: ability.element,
+          })
       }
       combat = this.applyCombatTurnEffects(
         combat,
@@ -5332,6 +5337,12 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
           case 'onElementalAdvantageHit':
             return notices.some(
               (notice) => notice.type === 'elementalAdvantage'
+            )
+          case 'onElementAbilityDamage':
+            return notices.some(
+              (notice) =>
+                notice.type === 'elementAbilityDamage' &&
+                notice.element === trigger.element
             )
           case 'onBasicAttack':
             return notices.some(

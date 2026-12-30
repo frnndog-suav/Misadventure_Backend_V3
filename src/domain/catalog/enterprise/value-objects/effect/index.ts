@@ -233,6 +233,8 @@ export type TTrigger =
       firstOfTurn: boolean
     }>
   | Readonly<{ kind: 'onCombatCycleEnd' }>
+  /** Uma vez por uso, quando a habilidade tira vida de um inimigo (REQ-359). */
+  | Readonly<{ kind: 'onElementAbilityDamage'; element: TElement }>
   /** Só nos ataques contra um alvo com algum desses tipos (REQ-354). */
   | Readonly<{
       kind: 'whileTargetEnemyType'

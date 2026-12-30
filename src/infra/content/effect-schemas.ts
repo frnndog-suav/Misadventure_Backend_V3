@@ -291,6 +291,7 @@ export const triggerSchema = z.discriminatedUnion('kind', [
     firstOfTurn: z.boolean(),
   }),
   z.strictObject({ kind: z.literal('onCombatCycleEnd') }),
+  z.strictObject({ kind: z.literal('onElementAbilityDamage'), element }),
   z.strictObject({
     kind: z.literal('whileTargetEnemyType'),
     enemyTypes: z.array(enemyType),

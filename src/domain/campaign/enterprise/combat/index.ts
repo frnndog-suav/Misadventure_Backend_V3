@@ -658,6 +658,7 @@ export type CombatNotice =
   | { type: 'elementDamage'; element: TElement }
   | { type: 'enemyDefeated'; id: string }
   | { type: 'elementalAdvantage' }
+  | { type: 'elementAbilityDamage'; element: TElement }
   | { type: 'basicAttack'; firstOfTurn: boolean }
   | { type: 'combatCycleEnded' }
 
@@ -1305,6 +1306,7 @@ export function resolvePlayerAbility(
   let advantageHit = false
   let attacked = false
   let missed = false
+  let damaged = false
   let reflected = 0
   const hitTargets: string[] = []
   const advantageTargets: string[] = []
@@ -1342,6 +1344,7 @@ export function resolvePlayerAbility(
       })
       attacked = true
       missed ||= result.hit === false
+      damaged ||= result.damage > 0
       reflected += result.reflectedDamage
       const beforeHit = current
       current = damageEnemy(current, enemy.id, result.damage, config)
@@ -1404,6 +1407,7 @@ export function resolvePlayerAbility(
             roll,
             elemental: playerElementalRules(player, ability.element),
           })
+          damaged ||= result.damage > 0
           const beforeHit = current
           current = damageEnemy(current, enemy.id, result.damage, config)
           reportDamage(
@@ -1471,6 +1475,8 @@ export function resolvePlayerAbility(
     advantageHit,
     attacked,
     missed,
+    /** O ataque ou o dano de efeito tirou vida de algum alvo (REQ-359). */
+    damaged,
     reflected,
     hitTargets,
     advantageTargets,

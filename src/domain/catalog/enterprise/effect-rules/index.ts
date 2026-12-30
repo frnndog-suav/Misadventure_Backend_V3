@@ -171,6 +171,7 @@ const TRIGGERS: Record<TTriggerKind, Rule> = {
   onAttackedByEnemyBehavior: NONE,
   onBasicAttack: { lists: { tags: GE0 }, tagLists: ['tags'] },
   onCombatCycleEnd: NONE,
+  onElementAbilityDamage: NONE,
   whileTargetEnemyType: { lists: { enemyTypes: [1, 11] } },
   whileHealthPercent: { ints: { percent: [1, 100] } },
   whileEquipped: {

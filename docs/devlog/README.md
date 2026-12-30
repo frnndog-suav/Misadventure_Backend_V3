@@ -361,3 +361,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 331 | FEAT-60 | [Efeitos das especializações: base e Guerreiro](331-FEAT-60-lotes-0-e-1.md) | aguardando revisão |
 | 332 | FEAT-60 | [Retorno da validação dos lotes 0 e 1](332-feat-60-validacao.md) | aguardando revisão |
 | 333 | FEAT-60 | [Planejamento do lote 2 das especializações](333-FEAT-60-lote-2-planejamento.md) | aguardando revisão |
+| 334 | FEAT-60 | [Lote 2 acordado e motor dos efeitos](334-FEAT-60-lote-2-motor.md) | aguardando revisão |

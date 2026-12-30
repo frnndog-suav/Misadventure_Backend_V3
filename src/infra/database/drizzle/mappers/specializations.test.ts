@@ -1422,6 +1422,207 @@ describe('REQ-357: Elementalista', () => {
   })
 })
 
+const vigorOnDefeat = makeEffect({
+  text: 'Restaure 5 de Vigor.',
+  cost: [],
+  trigger: { kind: 'onEnemyDefeated', count: 1, distinct: false },
+  activation: [{ kind: 'restoreVigor', amount: 5 }],
+})
+const celestialHeal = makeEffect({
+  text: 'Cure 3 de vida.',
+  cost: [],
+  trigger: { kind: 'onElementAbilityDamage', element: 'celestial' },
+  activation: [{ kind: 'heal', amount: 3 }],
+})
+const specialized = (updates: readonly TCombatUpdate[]) =>
+  updates.filter(
+    (update) =>
+      update.type === 'combatEffectActivated' && update.cardId === null
+  )
+
+describe('REQ-355: Vigor do Necromante', () => {
+  const necromancer = spec('necromancer', 'Necromante', [vigorOnDefeat])
+  const weak = { health: 1 }
+  const sweep = {
+    abilities: [ability({ form: 'area', target: 'allOpponents', power: 10 })],
+  }
+
+  it.each([
+    [20, 25],
+    [28, 30],
+  ])('REQ-355: Vigor %i vai a %i, com o aviso', async (vigor, expected) => {
+    const game = setup({
+      specializations: [necromancer],
+      player: { ...caster(), vigor },
+      enemy: weak,
+      enemies: 2,
+    })
+    await game.start()
+
+    const updates = await game.attack()
+
+    expect(game.player().vigor).toBe(expected)
+    expect(specialized(updates)).toEqual([
+      expect.objectContaining({ actorId: me, targetIds: [me] }),
+    ])
+  })
+
+  it('REQ-355: uma Área que derrota três restaura uma vez', async () => {
+    const game = setup({
+      specializations: [necromancer],
+      player: { ...caster(), vigor: 20 },
+      weapon: sweep,
+      enemy: weak,
+      blocks: [{}, {}, {}, { health: 500 }],
+    })
+    await game.start()
+    await game.useAbility('strike')
+
+    expect(game.enemies().filter(({ health }) => health === 0)).toHaveLength(3)
+    expect(game.player().vigor).toBe(25)
+  })
+
+  it('REQ-355: vale no golpe que encerra o combate, básico ou de habilidade', async () => {
+    for (const finish of ['attack', 'ability'] as const) {
+      const game = setup({
+        specializations: [necromancer],
+        player: { ...caster(), vigor: 20 },
+        weapon: sweep,
+        enemy: weak,
+        enemies: finish === 'attack' ? 1 : 3,
+      })
+      await game.start()
+      await (finish === 'attack' ? game.attack() : game.useAbility('strike'))
+
+      expect(game.party().combatSnapshot().combat).toBeNull()
+      expect(game.player().vigor).toBe(25)
+    }
+  })
+
+  it('REQ-355: a derrota causada por um aliado não restaura', async () => {
+    const game = setup({
+      specializations: [necromancer],
+      player: { ...caster(), vigor: 20, specializations: [] },
+      // O ajudante joga em seguida e não derrota o segundo.
+      blocks: [weak, { health: 500 }],
+    })
+    await game.start()
+    game.joinAllies({
+      vigor: 20,
+      specializations: [granted('necromancer')],
+    })
+    const updates = await game.attack()
+
+    expect(game.enemies().some(({ health }) => health === 0)).toBe(true)
+    expect(specialized(updates)).toEqual([])
+    expect(game.party().members[1].player.vigor).toBe(20)
+  })
+})
+
+describe('REQ-359: Celestial', () => {
+  const celestial = spec('celestial', 'Celestial', [celestialHeal])
+  const effectDamage = (amount: number) =>
+    makeEffect({ cost: [], activation: [{ kind: 'effectDamage', amount }] })
+  const cast = async (
+    override: Partial<TExecutableAbility>,
+    options: Partial<TSetup> = {}
+  ) => {
+    const game = setup({
+      specializations: [celestial],
+      enemies: 3,
+      ...options,
+      player: { ...caster(), health: 20, ...options.player },
+      weapon: {
+        abilities: [ability({ element: 'celestial', ...override })],
+      },
+    })
+    await game.start()
+    const self = ['self', 'allOpponents'].includes(override.target ?? '')
+    const updates = await game.useAbility('strike', self ? undefined : 0)
+    return { game, updates, health: game.player().health }
+  }
+
+  it('REQ-359: cura 3 ao tirar vida, com o aviso e a mudança de vida', async () => {
+    const { health, updates } = await cast({})
+
+    expect(health).toBe(23)
+    expect(specialized(updates)).toHaveLength(1)
+    expect(updates).toContainEqual(
+      expect.objectContaining({
+        type: 'combatHealthChanged',
+        targetId: me,
+        amount: 3,
+        targetHealth: 23,
+      })
+    )
+  })
+
+  it('REQ-359: uma vez por uso, mesmo com vários alvos', async () => {
+    const area = { form: 'area', target: 'allOpponents', power: 10 } as const
+    expect((await cast(area)).health).toBe(23)
+  })
+
+  it('REQ-359: o dano de efeito aplicado no uso também cura', async () => {
+    expect(
+      (await cast({ power: null, effects: [effectDamage(4)] })).health
+    ).toBe(23)
+  })
+
+  it('REQ-359: não passa da vida máxima', async () => {
+    expect((await cast({}, { player: { health: 25 } })).health).toBe(26)
+  })
+
+  it('REQ-359: erro, dano 0, sem dano, outro elemento e sem a trava não curam', async () => {
+    const results = [
+      await cast({}, { player: caster({ accuracy: 0 }) }),
+      await cast({}, { player: caster({ attack: 0 }) }),
+      await cast({ power: null, effects: [] }),
+      await cast({ target: 'self', power: null, effects: [] }),
+      await cast({ element: 'fire' }),
+      await cast({ element: null }),
+      await cast({}, { deckLockMet: false }),
+    ]
+    expect(results.map(({ health }) => health)).toEqual(Array(7).fill(20))
+    expect(results.flatMap(({ updates }) => specialized(updates))).toEqual([])
+  })
+
+  it('REQ-359: vale o elemento que a habilidade tem ao resolver', async () => {
+    const changed = (element: 'celestial' | 'fire') => ({
+      player: {
+        statuses: [
+          {
+            statusId: 'element',
+            sourceCardId: 'fixture.sword',
+            effectIndex: 0,
+            text: 'Troca o elemento.',
+            mark: 'buff' as const,
+            activation: [
+              { kind: 'changeNextAbilityElement' as const, element },
+            ],
+            duration: { kind: 'infinite' as const },
+            remaining: null,
+          },
+        ],
+      },
+    })
+    expect((await cast({ element: 'fire' }, changed('celestial'))).health).toBe(
+      23
+    )
+    expect((await cast({}, changed('fire'))).health).toBe(20)
+  })
+
+  it('REQ-359: o ataque básico não cura', async () => {
+    const game = setup({
+      specializations: [celestial],
+      player: { ...caster(), health: 20 },
+    })
+    await game.start()
+    await game.attack()
+
+    expect(game.player().health).toBe(20)
+  })
+})
+
 it('REQ-344: o nocaute retomado de um save antigo lê os efeitos da especialização', async () => {
   const steady = spec('steady', 'Firme', [
     passive([{ kind: 'keepPeakOnKnockout' }]),

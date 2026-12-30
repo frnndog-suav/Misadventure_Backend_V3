@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.163 · **Data:** 2026-12-30
+> **Versão da spec:** 1.164 · **Data:** 2026-12-30
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -1688,9 +1688,9 @@ Contrato: FEAT-60, lotes 0 e 1 `validado` (v1.198); lote 2 `acordado` (v1.201). 
 
 O código espera o contrato `acordado`. A gravação em `content/base/class.json` (T-282) espera também o aviso de que o frontend aceita os dois formatos novos.
 
-- [ ] **T-279 — Bônus contra um tipo de inimigo (REQ-354, REQ-355 a, REQ-356, D-253, D-254).** TDD: combate misto, Área, dois tipos no mesmo alvo, quem entrou no combate, dano de efeito e simulação da IA.
-- [ ] **T-280 — Fuga e vantagem elemental como passivos (REQ-357, REQ-358, D-255).** TDD: combate e evento, limites 7 e 8, `fleeTargetOverride`, "Sem fuga", vantagem, neutro, desvantagem, bônus de equipamento, maior valor e trava não cumprida.
-- [ ] **T-281 — Vigor por derrota e cura por dano (REQ-355 b, REQ-359, REQ-361).** TDD: Área com três derrotas, golpe final, derrota por aliado, teto do Pico e da vida, erro, dano 0, uso fora de combate, elemento trocado e aviso.
+- [x] **T-279 — Bônus contra um tipo de inimigo (REQ-354, REQ-355 a, REQ-356, D-253, D-254).** TDD: combate misto, Área, dois tipos no mesmo alvo, quem entrou no combate, dano de efeito e simulação da IA.
+- [x] **T-280 — Fuga e vantagem elemental como passivos (REQ-357, REQ-358, D-255).** TDD: combate e evento, limites 7 e 8, `fleeTargetOverride`, "Sem fuga", vantagem, neutro, desvantagem, bônus de equipamento, maior valor e trava não cumprida.
+- [x] **T-281 — Vigor por derrota e cura por dano (REQ-355 b, REQ-359, REQ-361).** TDD: Área com três derrotas, golpe final, derrota por aliado, teto do Pico e da vida, erro, dano 0, uso fora de combate, elemento trocado e aviso.
 - [ ] **T-282 — Editor, conteúdo e textos (REQ-346, REQ-360).** Regras por fonte, importação, `content/base/class.json`, EFEITOS-CATALOGO e PROMPT-GERACAO-DE-CARTAS.
 - [ ] **T-283 — Entrega do lote 2.** Testes do lote uma vez, campanhas de teste, `client.http`, `contract-version.ts` e situação `implementado (BE)`.
 
@@ -1965,3 +1965,4 @@ O código espera o contrato `acordado`. A gravação em `content/base/class.json
 | 1.161 | 2026-12-30 | FEAT-60, lotes 0 e 1 concluídos: T-271 a T-278 (CONTRATO v1.197, devlog 331). Nome e efeitos da especialização vêm do catálogo a cada uso; o save guarda só a concessão e a trava. REQ-353 diz de quem é a escolha no combate em grupo. |
 | 1.162 | 2026-12-30 | FEAT-60, lote 2 planejado: REQ-354 a REQ-361, D-253 a D-255, T-279 a T-283 (README B.39, CONTRATO v1.199, devlog 333). Sem código. |
 | 1.163 | 2026-12-30 | FEAT-60, lote 2: contrato `acordado` (v1.201). REQ-354 inclui a prévia do Reforço com `targetId`. |
+| 1.164 | 2026-12-30 | FEAT-60, lote 2: T-279 a T-281 concluídas (devlog 334). O motor executa os cinco efeitos; T-282 espera o frontend aceitar os dois gatilhos. |
