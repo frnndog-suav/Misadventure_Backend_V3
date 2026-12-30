@@ -272,6 +272,8 @@ export type TActivation =
       target: 'enemy' | 'allEnemies'
     }>
   | Readonly<{ kind: 'forbidTrade' }>
+  /** README 13.3 e 17.5: só na Passiva de um inimigo (REQ-337). */
+  | Readonly<{ kind: 'forbidAttackBoost' }>
   | Readonly<{
       kind: 'restrictPayment'
       costKinds: readonly TPaymentCostKind[]

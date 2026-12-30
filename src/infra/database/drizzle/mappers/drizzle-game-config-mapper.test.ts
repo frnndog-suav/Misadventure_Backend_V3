@@ -47,6 +47,17 @@ describe('DrizzleGameConfigMapper', () => {
     expect(Object.keys(config.values)).not.toContain('removedKey')
   })
 
+  it.each([0, 1, 3])(
+    'REQ-334: laboratório salvo com techniqueUsesPerTurn %i abre sem a chave',
+    (techniqueUsesPerTurn) => {
+      expect(
+        DrizzleGameConfigMapper.toDomain({ values: { techniqueUsesPerTurn } })
+          .values
+      ).toEqual(GAME_CONFIG_DEFAULTS)
+      expect(GAME_CONFIG_DEFAULTS).not.toHaveProperty('techniqueUsesPerTurn')
+    }
+  )
+
   it('REQ-196 (D-165 d): aiSimulationMaxRounds salvo acima de 300 volta ao padrão 200', () => {
     const config = DrizzleGameConfigMapper.toDomain({
       values: { aiSimulationMaxRounds: 1000 },

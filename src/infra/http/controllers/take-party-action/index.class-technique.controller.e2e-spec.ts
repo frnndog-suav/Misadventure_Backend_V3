@@ -107,7 +107,6 @@ describe('Técnica de classe (HTTP e save)', () => {
         text: 'Descarte 2 cartas da mão e pague 10% do Pico em Vigor: busque 1 carta básica de Força no deck e embaralhe-o.',
         discardCount: 2,
         vigorPercent: 10,
-        usesPerTurn: 1,
       },
       expect.objectContaining({
         attribute: 'endurance',
@@ -245,8 +244,63 @@ describe('Técnica de classe (HTTP e save)', () => {
     }
   )
 
-  it('REQ-321/REQ-323 — cenário 5: em combate', async () => {
+  /** Combate solo aberto, no turno do jogador. */
+  async function inCombat() {
     const id = await setup('combat')
+    const started = await act(id, { type: 'startEvent' }).expect(200)
+    const { body } = await act(id, {
+      type: 'revealEvent',
+      encounterId: started.body.randomEventEncounter.id,
+    }).expect(200)
+    const turn = { combatId: body.combat.id, turnId: body.combat.turn.id }
+    const inFight = (discardCopyIds: unknown, ids: object = turn) => ({
+      type: 'useClassTechnique',
+      ...ids,
+      playerClass: 'warrior',
+      discardCopyIds,
+    })
+    return { id, body, turn, inFight }
+  }
+
+  it('REQ-333 — cenários 3, 4 e 6: uso no turno do jogador', async () => {
+    const { id, body, turn, inFight } = await inCombat()
+    const before = body.members[0].player
+    expect(body.combat.turn.phase).toBe('prepare')
+    expect(before.classTechniques[0]).toMatchObject({ available: true })
+    expect(before.availableActions).not.toContain('useClassTechnique')
+
+    const used = await act(id, inFight(['c1', 'c2'])).expect(200)
+
+    const after = used.body.members[0].player
+    expect(after).toMatchObject({
+      vigor: 9,
+      attributeDiscardPileCount: before.attributeDiscardPileCount + 2,
+      classTechniques: [
+        { available: false, unavailableReason: 'Já usada nesta vez.' },
+      ],
+    })
+    expect(after.hand).toHaveLength(6)
+    expect(used.body.combatUpdates).toEqual([])
+    expect(used.body.combat.turn).toEqual(body.combat.turn)
+    expect(used.body.combat.attackTargetIds).toEqual(
+      body.combat.attackTargetIds
+    )
+    expect(
+      used.body.combat.boostableCards.map((c: { copyId: string }) => c.copyId)
+    ).toContain(after.handCopies.at(-1).copyId)
+    expect((await get(id).expect(200)).body.combat).toEqual(used.body.combat)
+    await refused(id, inFight(['c3', 'c4']), 'techniqueUnavailable')
+
+    const next = await act(id, { type: 'endCombatTurn', ...turn }).expect(200)
+    if (next.body.combat)
+      expect(next.body.members[0].player.classTechniques[0]).toMatchObject({
+        unavailableReason: 'Já usada nesta vez.',
+      })
+  })
+
+  it('REQ-331 — cenário 2: usada no mapa, continua usada no combate', async () => {
+    const id = await setup('combat')
+    await act(id, technique(['c1', 'c2'])).expect(200)
     const started = await act(id, { type: 'startEvent' }).expect(200)
     const { body } = await act(id, {
       type: 'revealEvent',
@@ -255,9 +309,74 @@ describe('Técnica de classe (HTTP e save)', () => {
     expect(body.combat).not.toBeNull()
     expect(body.members[0].player.classTechniques[0]).toMatchObject({
       available: false,
-      unavailableReason: 'Indisponível em combate.',
+      unavailableReason: 'Já usada nesta vez.',
     })
+  })
+
+  it('REQ-332/REQ-333 — cenário 5: depois do primeiro ataque', async () => {
+    const { id, turn, inFight } = await inCombat()
+    const state = (await stored(id)).state as unknown as {
+      combat: { turn: { phase: string } }
+    }
+    state.combat.turn.phase = 'attack'
+    await db()
+      .update(parties)
+      .set({ state: state as never })
+      .where(eq(parties.id, id))
+    const { body } = await get(id).expect(200)
+    expect(body.combat.turn.id).toBe(turn.turnId)
+    expect(body.members[0].player.classTechniques[0]).toMatchObject({
+      available: false,
+      unavailableReason: 'A preparação deste turno já acabou.',
+    })
+    await refused(id, inFight(['c1', 'c2']), 'techniqueUnavailable')
+  })
+
+  it('REQ-333: recusas do solo, na ordem', async () => {
+    const { id, turn, inFight } = await inCombat()
+    await refused(
+      id,
+      inFight(['c1'], { ...turn, combatId: 'old', turnId: 'old' }),
+      'staleCombat'
+    )
+    await refused(
+      id,
+      inFight(['c1'], { ...turn, turnId: 'old' }),
+      'staleCombatTurn'
+    )
+    await refused(
+      id,
+      { ...inFight(['c1']), playerClass: 'rogue' },
+      'techniqueUnavailable'
+    )
+    await refused(id, inFight(['c1', 'nope']), 'notInHand')
     await refused(id, technique(['c1', 'c2']), 'techniqueUnavailable')
+    const before = await stored(id)
+    for (const [body, field, reason] of [
+      [inFight(['c1']), 'discardCopyIds', 'wrongCardCount'],
+      [inFight(['c1', 'c1']), 'discardCopyIds.1', 'duplicateCard'],
+      [inFight(['c1', 'c2'], {}), 'combatId', 'required'],
+      [{ ...inFight(['c1', 'c2']), extra: 1 }, 'extra', 'unknownKey'],
+    ] as const) {
+      const response = await act(id, body).expect(400)
+      expect(response.body.error.details.fields[0]).toEqual({ field, reason })
+    }
+    expect(await stored(id)).toEqual(before)
+  })
+
+  it('REQ-333: fora de combate, a ação de combate é staleCombat', async () => {
+    const id = await setup()
+    await refused(
+      id,
+      {
+        type: 'useClassTechnique',
+        combatId: 'x',
+        turnId: 'y',
+        playerClass: 'warrior',
+        discardCopyIds: ['c1', 'c2'],
+      },
+      'staleCombat'
+    )
   })
 
   it('REQ-323: forma do corpo, quantidade e cópia fora da mão', async () => {
@@ -286,12 +405,9 @@ describe('Técnica de classe (HTTP e save)', () => {
     const id = await setup()
     const state = (await stored(id)).state as TRawState
     delete state.members[0].player.techniqueAttribute
-    for (const key of [
-      'techniqueDiscardCount',
-      'techniqueVigorPercent',
-      'techniqueUsesPerTurn',
-    ])
+    for (const key of ['techniqueDiscardCount', 'techniqueVigorPercent'])
       delete state.config[key]
+    state.config.techniqueUsesPerTurn = 0
     await db().update(parties).set({ state }).where(eq(parties.id, id))
     const { body } = await get(id).expect(200)
     expect(body.members[0].player.classTechniques[0]).toMatchObject({
@@ -308,14 +424,21 @@ describe('Técnica de classe (HTTP e save)', () => {
       { techniqueDiscardCount: 0 },
       { techniqueDiscardCount: 11 },
       { techniqueVigorPercent: 101 },
-      { techniqueUsesPerTurn: 11 },
     ])
       await request(server()).patch('/lab/config').send(patch).expect(400)
     const { body } = await request(server()).get('/lab/config').expect(200)
     expect(body.values).toMatchObject({
       techniqueDiscardCount: 2,
       techniqueVigorPercent: 10,
-      techniqueUsesPerTurn: 1,
     })
+    expect(body.values).not.toHaveProperty('techniqueUsesPerTurn')
+    expect(body.limits).not.toHaveProperty('techniqueUsesPerTurn')
+    const refusedKey = await request(server())
+      .patch('/lab/config')
+      .send({ techniqueUsesPerTurn: 1 })
+      .expect(400)
+    expect(refusedKey.body.error.details.fields).toEqual([
+      { field: 'techniqueUsesPerTurn', reason: 'unknownKey' },
+    ])
   })
 })

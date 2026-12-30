@@ -258,6 +258,102 @@ describe('FEAT-50 — transições com alvos e vida (e2e, T-249)', () => {
     expect(sent.body.error.details.reason).toBe('combatDecisionPending')
   })
 
+  it('REQ-333: em grupo, usa a Técnica no turno e recusa ids antigos', async () => {
+    const { id, body, turn } = await combat(1)
+    const { player } = body.members.find(
+      ({ kind }: { kind: string }) => kind === 'human'
+    )
+    expect(player.classTechniques[0].available).toBe(true)
+    const technique = {
+      type: 'useClassTechnique',
+      ...turn,
+      playerClass: 'warrior',
+      discardCopyIds: player.handCopies
+        .slice(0, 2)
+        .map(({ copyId }: { copyId: string }) => copyId),
+    }
+    const send = (one: object) =>
+      request(server())
+        .post(`/parties/${id}/actions`)
+        .set('Idempotency-Key', randomUUID())
+        .send(one)
+    for (const stale of [{ combatId: 'old' }, { turnId: 'old' }]) {
+      const sent = await send({ ...technique, ...stale }).expect(409)
+      expect(sent.body.error.details.reason).toBe('combatDecisionExpired')
+    }
+    const used = await send(technique).expect(200)
+    expect(used.body.combat.turn).toEqual(body.combat.turn)
+    expect(used.body.combatUpdates).toEqual([])
+    expect(used.body.pendingCombatDecision).toEqual(body.pendingCombatDecision)
+  })
+
+  it('REQ-338/REQ-339: em grupo, o único alvo impede o Reforço', async () => {
+    const { id, body, turn, enemyId } = await combat(1)
+    const boostCopyIds = [body.combat.boostableCards[0].copyId]
+    expect(body.combat.boostTargetIds).toEqual([enemyId])
+    const mine = eq(parties.id, id)
+    const [row] = await db().select().from(parties).where(mine)
+    const state = structuredClone(row.state) as unknown as {
+      combat: { card: { enemies: { abilities: object[] }[] } }
+    }
+    const [{ abilities }] = state.combat.card.enemies
+    abilities.push({
+      ...abilities[0],
+      id: 't267-presence',
+      form: 'passive',
+      target: 'self',
+      power: null,
+      effects: [
+        {
+          text: 'Sem Reforço contra ele.',
+          trigger: null,
+          cost: [],
+          activation: [{ kind: 'forbidAttackBoost' }],
+          duration: { kind: 'infinite' },
+          mark: 'buff',
+        },
+      ],
+    })
+    await db()
+      .update(parties)
+      .set({ state: state as never })
+      .where(mine)
+    const before = await db().select().from(parties).where(mine)
+    const refused = [
+      await previewBoost(id, { ...turn, boostCopyIds, targetId: enemyId }),
+      await request(server())
+        .post(`/parties/${id}/actions`)
+        .set('Idempotency-Key', randomUUID())
+        .send({
+          type: 'combatAttack',
+          ...turn,
+          boostCopyIds,
+          targetId: enemyId,
+        }),
+    ]
+    for (const sent of refused) {
+      expect(sent.status).toBe(409)
+      expect(sent.body.error.details.reason).toBe('boostForbidden')
+    }
+    expect(await db().select().from(parties).where(mine)).toEqual(before)
+    const saved = await request(server()).get(`/parties/${id}`).expect(200)
+    expect(saved.body.combat).toMatchObject({
+      attackTargetIds: [enemyId],
+      boostTargetIds: [],
+    })
+  })
+
+  it('REQ-332: com o recrutamento aberto, a escolha vem antes', async () => {
+    const { body } = await reveal(1, true)
+    expect(
+      body.members.find(({ kind }: { kind: string }) => kind === 'human').player
+        .classTechniques[0]
+    ).toMatchObject({
+      available: false,
+      unavailableReason: 'Resolva antes a escolha pendente.',
+    })
+  })
+
   it('REQ-314 (cenário 8): vida 10 de 20, cura 15 → amount 10 e targetHealth 20', async () => {
     const { id, memberId, turn, mend } = await combat()
 

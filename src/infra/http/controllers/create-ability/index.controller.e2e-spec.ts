@@ -131,6 +131,42 @@ describe('/lab/content/abilities (e2e)', () => {
       message: 'O campo é incompatível com a habilidade.',
     })
   })
+  it('REQ-337 — FEAT-59 6: só passiva de inimigo impede o Reforço', async () => {
+    const send = (id: string, override: object) =>
+      request(server())
+        .post('/lab/content/abilities')
+        .send({
+          ...NEW_ABILITY,
+          id,
+          holder: 'enemy',
+          form: 'passive',
+          target: 'self',
+          cost: [],
+          power: null,
+          effects: [
+            {
+              text: 'Sem Reforço contra ele.',
+              trigger: null,
+              cost: [],
+              activation: [{ kind: 'forbidAttackBoost' }],
+              duration: { kind: 'infinite' },
+              mark: 'buff',
+            },
+          ],
+          ...override,
+        })
+    const created = await send('fixture.presence', {}).expect(201)
+    expect(created.body.ability.effects[0].activation).toEqual([
+      { kind: 'forbidAttackBoost' },
+    ])
+    const refused = await send('fixture.presence-2', {
+      holder: 'player',
+    }).expect(400)
+    expect(refused.body.error).toMatchObject(CONTENT_INVALID)
+    expect(refused.body.error.details.fields).toEqual([
+      { path: 'holder', message: 'O campo é incompatível com a habilidade.' },
+    ])
+  })
   it('REQ-259: holder inválido e inimigo com restrição → 400 CONTENT_INVALID por campo, em pt-BR', async () => {
     const holder = await request(server())
       .post('/lab/content/abilities')

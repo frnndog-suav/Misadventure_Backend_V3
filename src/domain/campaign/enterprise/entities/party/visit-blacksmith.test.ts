@@ -85,6 +85,24 @@ function expectUntouched(party: Party, before: Party) {
 }
 
 describe('Party.visitBlacksmith (REQ-149; D-132)', () => {
+  it('REQ-336: aviso só do Ir ao Ferreiro, nunca da Oficina nem de recusa', () => {
+    const party = partyOf({
+      gold: 300,
+      playerClasses: [{ playerClass: 'artificer', deckLockMet: true }],
+    })
+    const events: Parameters<Party['recordAutomaticTurn']>[0] = []
+    party.recordAutomaticTurn(events)
+    expect(
+      party.artificerWorkshop([REFINE], { cards: CARDS }, LATER).isRight()
+    ).toBe(true)
+    expect(run(party, [REFINE], null).isLeft()).toBe(true)
+    expect(events).toEqual([])
+    expect(run(party, [REFINE]).isRight()).toBe(true)
+    expect(events).toEqual([
+      { type: 'blacksmithVisited', payload: { zoneId: HARBOR.id } },
+    ])
+  })
+
   it('REQ-149: aceito → gasta todos os PA, rola 1 D20 do RNG do grupo, grava lastBlacksmithVisit e registra BlacksmithVisited', () => {
     const party = partyOf()
     const rngBefore = party.rngState

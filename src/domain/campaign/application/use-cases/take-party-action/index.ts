@@ -27,6 +27,8 @@ import {
 } from '@/domain/campaign/application/market-catalog'
 import {
   parsePartyAction,
+  type TClassTechniqueIntent,
+  type TCombatTechniqueAction,
   type TPartyAction,
   type TPrepareOperation,
   type TTradeAction,
@@ -226,7 +228,7 @@ export class TakePartyActionUseCase {
 
   private async applyClassTechnique(
     party: Party,
-    operation: Extract<TPrepareOperation, { operation: 'useClassTechnique' }>
+    action: TClassTechniqueIntent | TCombatTechniqueAction
   ): Promise<TTakePartyActionUseCaseResponse> {
     const player = party.members.find((member) => party.isHost(member))?.player
     const cards = new Map<string, TCard>()
@@ -238,7 +240,7 @@ export class TakePartyActionUseCase {
       if (card) cards.set(card.id, card)
     }
     const used = party.useClassTechnique(
-      operation,
+      action,
       cards,
       await this.cardCatalog.listClasses(),
       this.clock.now()
@@ -548,6 +550,9 @@ export class TakePartyActionUseCase {
     action: Exclude<TPartyAction, TTradeAction>,
     aiClasses?: readonly TClassDefinition[]
   ): Promise<TTakePartyActionUseCaseResponse> {
+    // REQ-333: as recusas são as da Técnica, não as de `eventActionBlock`.
+    if (action.type === 'useClassTechnique')
+      return this.applyClassTechnique(party, action)
     await this.provideMarketCandidates(party)
     const blocked =
       action.type === 'saveRespawnPoint' || 'decisionId' in action

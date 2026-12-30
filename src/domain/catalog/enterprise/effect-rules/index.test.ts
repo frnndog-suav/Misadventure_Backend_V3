@@ -22,7 +22,7 @@ import {
   makeZoneEffect,
 } from '../../../../../test/factories/make-card'
 
-import { EFFECT_KINDS } from '.'
+import { checkEventOutcomeEffect, EFFECT_KINDS } from '.'
 
 /** Problemas de uma carta sozinha, como `[campo, motivo]`. */
 function problems(card: TCard): [string, string][] {
@@ -69,12 +69,41 @@ describe('REQ-315: revelar informações', () => {
   })
 })
 
+describe('REQ-337: impedir o Reforço fora de habilidade', () => {
+  const effect = {
+    trigger: null,
+    cost: [],
+    activation: [{ kind: 'forbidAttackBoost' }],
+    duration: { kind: 'infinite' },
+    mark: 'buff',
+  } as const
+  it('recusa em equipamento, item e montaria', () => {
+    for (const card of [
+      gear(effect),
+      potion({ ...effect, cost: [{ kind: 'consumeSelf' }] }),
+      makeMountCard({ effects: [makeEffect(effect)] }),
+    ])
+      expect(problems(card)).toEqual([
+        ['effects[0].activation[0]', 'unknownEffectKind'],
+      ])
+  })
+  it('recusa em desfecho de evento', () => {
+    const reported: string[] = []
+    checkEventOutcomeEffect(
+      { text: 'Impeça.', ...effect },
+      'badOutcome.steps[0].effect',
+      (field) => reported.push(field)
+    )
+    expect(reported).toEqual(['badOutcome.steps[0].effect.activation[0]'])
+  })
+})
+
 const unknown = <T>(value: unknown) => value as T
 
 describe('REQ-98: catálogo de variações (D-96, D-97)', () => {
-  it('REQ-98: as quatro uniões cobrem as 176 variações do catálogo validado', () => {
+  it('REQ-98: as quatro uniões cobrem as 177 variações do catálogo validado', () => {
     expect(Object.values(EFFECT_KINDS).map((kinds) => kinds.length)).toEqual([
-      46, 11, 60, 59,
+      46, 11, 61, 59,
     ])
   })
 

@@ -17,7 +17,7 @@ import { sequentialIds } from '../../../../../../test/fakes/sequential-ids'
 
 import { UniqueEntityID } from '@/core/entities/unique-entity-id'
 import { assembleMap } from '../../map-assembly'
-import { PartyMember, type TPlayerState } from '../party-member'
+import { maxHealthOf, PartyMember, type TPlayerState } from '../party-member'
 import { shuffle } from '../../shuffle'
 import { createStartingPlayer } from '../../starting-player'
 import { Party, type TCreatePartyInput } from '.'
@@ -816,6 +816,39 @@ describe('Party', () => {
     })
   })
 
+  it('REQ-336: Recuperar avisa se a vida aumentou; recusado, não avisa', () => {
+    const recoverWith = (health: number, actionPoints = 1) => {
+      const base = makeParty()
+      const [host] = base.members
+      const party = makeParty({
+        members: [
+          PartyMember.create(
+            {
+              characterName: host.characterName,
+              kind: host.kind,
+              player: makePlayerState({ health }),
+            },
+            host.id
+          ),
+        ],
+        turn: { ...base.turn, actionPoints },
+        status: 'inSession',
+      })
+      const events: Parameters<Party['recordAutomaticTurn']>[0] = []
+      party.recordAutomaticTurn(events)
+      party.recover('drawToHand', LATER)
+      return events
+    }
+    const { zoneId } = makePlayerState()
+    expect(recoverWith(1)).toEqual([
+      { type: 'recovered', payload: { zoneId, healed: true } },
+    ])
+    expect(recoverWith(maxHealthOf(makePlayerState()))).toEqual([
+      { type: 'recovered', payload: { zoneId, healed: false } },
+    ])
+    expect(recoverWith(1, 0)).toEqual([])
+  })
+
   describe('recover (REQ-63, REQ-64)', () => {
     const PLAYER = (override: Partial<TPlayerState> = {}) =>
       makePlayerState(override)
@@ -907,23 +940,34 @@ describe('Party', () => {
     it.each([
       [7, 9, 10],
       [22, 10, 22],
-    ])('REQ-63 (d): none com vida %i e Vigor %i preserva cartas e RNG', (health, vigor, expected) => {
-      const cards = { hand: ['a', 'b', 'c'], deck: ['d', 'e'], discard: ['f', 'g'] }
-      const party = partyOf({ health, vigor, ...structuredClone(cards) })
-      const rng = [...party.rngState]
+    ])(
+      'REQ-63 (d): none com vida %i e Vigor %i preserva cartas e RNG',
+      (health, vigor, expected) => {
+        const cards = {
+          hand: ['a', 'b', 'c'],
+          deck: ['d', 'e'],
+          discard: ['f', 'g'],
+        }
+        const party = partyOf({ health, vigor, ...structuredClone(cards) })
+        const rng = [...party.rngState]
 
-      expect(party.recover('none', LATER).isRight()).toBe(true)
-      expect(playerOf(party)).toMatchObject({ ...cards, health: expected, vigor: 10 })
-      expect(party.turn.actionPoints).toBe(2)
-      expect(party.rngState).toEqual(rng)
-      expect(party.pullDomainEvents()[0]).toMatchObject({
-        type: 'PlayerRecovered',
-        option: 'none',
-        cardsDrawn: 0,
-        healthRestored: expected - health,
-        vigorRestored: 10 - vigor,
-      })
-    })
+        expect(party.recover('none', LATER).isRight()).toBe(true)
+        expect(playerOf(party)).toMatchObject({
+          ...cards,
+          health: expected,
+          vigor: 10,
+        })
+        expect(party.turn.actionPoints).toBe(2)
+        expect(party.rngState).toEqual(rng)
+        expect(party.pullDomainEvents()[0]).toMatchObject({
+          type: 'PlayerRecovered',
+          option: 'none',
+          cardsDrawn: 0,
+          healthRestored: expected - health,
+          vigorRestored: 10 - vigor,
+        })
+      }
+    )
 
     it('REQ-63 (a): compra do topo até a mão ter recoverHandSize; o RNG fica intacto', () => {
       const deck = ['d1', 'd2', 'd3', 'd4', 'd5']

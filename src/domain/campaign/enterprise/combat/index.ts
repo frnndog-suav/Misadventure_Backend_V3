@@ -38,6 +38,7 @@ export type TCombatRefusal =
   | Extract<TPaymentRefusal, { reason: 'paymentRestricted' }>
   | 'boostCardNotInHand'
   | 'boostCardNotEligible'
+  | 'boostForbidden'
   | 'combatInProgress'
   | 'combatDecisionPending'
   | 'choicePending'
@@ -880,6 +881,39 @@ export function currentEnemyBlock(
         ({ id }) => id === undefined || !locked.has(id)
       ),
     }
+  )
+}
+
+/**
+ * REQ-338 (D-247): lido da Passiva em vigor, sem status. Anular habilidades ou
+ * remover buffs não o suspende.
+ */
+export function forbidsAttackBoost(
+  state: Pick<TCombatState, 'card'>,
+  enemy: Pick<CombatEnemy, 'blockIndex' | 'phase'>
+): boolean {
+  return currentEnemyBlock(state, enemy).abilities.some(
+    (ability) =>
+      ability.id !== undefined &&
+      ability.form === 'passive' &&
+      ability.effects.some(({ activation }) =>
+        activation.some(({ kind }) => kind === 'forbidAttackBoost')
+      )
+  )
+}
+
+/** Os alvos do ataque que aceitam Reforço (CONTRATO FEAT-59; REQ-338). */
+export function combatBoostTargets(
+  state: TCombatState,
+  playerHealth: number
+): string[] {
+  const forbidden = new Set(
+    state.enemies
+      .filter((enemy) => forbidsAttackBoost(state, enemy))
+      .map(({ id }) => id)
+  )
+  return combatAttackTargets(state, playerHealth).filter(
+    (id) => !forbidden.has(id)
   )
 }
 

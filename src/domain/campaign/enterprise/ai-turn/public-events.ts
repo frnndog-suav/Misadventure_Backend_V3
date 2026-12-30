@@ -15,6 +15,9 @@ export type TAutomaticTurnEvent =
       type: 'moved'
       payload: { fromZoneId: string; traversedZoneIds: string[] }
     }
+  | { type: 'marketVisited'; payload: { zoneId: string } }
+  | { type: 'blacksmithVisited'; payload: { zoneId: string } }
+  | { type: 'recovered'; payload: { zoneId: string; healed: boolean } }
   | {
       type: 'randomEventStarted'
       payload: { encounterId: string; zoneId: string }

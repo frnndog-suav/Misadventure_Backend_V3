@@ -51,8 +51,8 @@ export type TPlayerState = Readonly<{
   specializations?: readonly TGrantedSpecialization[]
   /** Técnica escolhida para a classe inicial (README 8.9; REQ-320); ausente = o primeiro essencial. */
   techniqueAttribute?: TAttribute
-  /** Usos da Técnica na vez atual, somando as classes (REQ-322). */
-  classTechniqueUses?: number
+  /** Classes que já usaram a Técnica desde o começo da última vez dele (REQ-331). */
+  classTechniquesUsed?: readonly TPlayerClass[]
   completedZoneQuests?: readonly {
     dimensionCardId: string
     questCardId: string

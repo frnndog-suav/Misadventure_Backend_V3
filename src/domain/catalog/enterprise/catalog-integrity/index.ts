@@ -7,6 +7,7 @@ import {
 import {
   checkEffects,
   checkEnemyAbilityExecution,
+  checkAbilityBoostBan,
   checkAbilityReveal,
   checkAbilityDurations,
   checkAbilityPaymentRestrictions,
@@ -1325,6 +1326,7 @@ function checkAbility(
     ('holder' in ability ? ability.holder !== 'player' : ofEnemy)
   )
     report(field + '.holder', 'invalidAbility')
+  checkAbilityBoostBan(ability, ofEnemy, field, report)
   checkAbilityPaymentRestrictions(ability, field, report)
   checkAbilityDurations(ability, field, report)
   if ((ability.form === 'channeled') !== (ability.channel !== null)) {

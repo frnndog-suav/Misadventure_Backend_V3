@@ -153,7 +153,7 @@ const configSchema = z.strictObject(
   ) as Record<TLegacyConfigKey, z.ZodNumber>
 )
 
-const currentConfigSchema = configSchema.extend({
+const savedConfigSchema = configSchema.extend({
   aiPlayerPriorities: z
     .array(z.enum(AI_PLAYER_PRIORITIES))
     .refine(isAiPlayerPriorities)
@@ -204,6 +204,14 @@ const currentConfigSchema = configSchema.extend({
     .min(1)
     .optional(),
 })
+
+/** REQ-334 (D-244 b): a chave que saiu é descartada; outra desconhecida segue recusada. */
+const currentConfigSchema = z.preprocess((saved) => {
+  if (typeof saved !== 'object' || saved === null) return saved
+  const config: Record<string, unknown> = { ...saved }
+  delete config.techniqueUsesPerTurn
+  return config
+}, savedConfigSchema)
 
 const v5ConfigSchema = z.strictObject(
   Object.fromEntries(
@@ -640,6 +648,8 @@ const playerSchema = v7PlayerSchema.extend({
   handCopies: z.array(handCopy).optional(),
   handCopySequence: count.optional(),
   techniqueAttribute: z.enum(ATTRIBUTES).optional(),
+  classTechniquesUsed: z.array(z.enum(PLAYER_CLASSES)).optional(),
+  // Só leitura (D-244): o contador de antes da FEAT-56.
   classTechniqueUses: count.optional(),
   nextTurnActionPointDebt: count.optional(),
   automaticEventEscape: z.boolean().optional(),
@@ -1711,8 +1721,8 @@ export class DrizzlePartyMapper {
             ...(m.player.techniqueAttribute !== undefined && {
               techniqueAttribute: m.player.techniqueAttribute,
             }),
-            ...(m.player.classTechniqueUses !== undefined && {
-              classTechniqueUses: m.player.classTechniqueUses,
+            ...(m.player.classTechniquesUsed !== undefined && {
+              classTechniquesUsed: [...m.player.classTechniquesUsed],
             }),
             ...(m.player.nextTurnActionPointDebt !== undefined && {
               nextTurnActionPointDebt: m.player.nextTurnActionPointDebt,
@@ -1891,6 +1901,7 @@ function storedEquipmentStates(player: TPlayerState) {
 type TStoredPlayer = Omit<z.infer<typeof legacyPlayerSchema>, 'mount'> & {
   /** Save v10: estado completo (com `broken`) de cada equipamento em uso. */
   equipmentStates?: Partial<Record<TEquipmentSlot, TEquipmentState>>
+  classTechniqueUses?: number
 } & Partial<
     Pick<
       TPlayerState,
@@ -1904,7 +1915,7 @@ type TStoredPlayer = Omit<z.infer<typeof legacyPlayerSchema>, 'mount'> & {
       | 'handCopies'
       | 'handCopySequence'
       | 'techniqueAttribute'
-      | 'classTechniqueUses'
+      | 'classTechniquesUsed'
       | 'nextTurnActionPointDebt'
       | 'automaticEventEscape'
       | 'lastRandomEvent'
@@ -1930,9 +1941,15 @@ function upgradePlayer(
 ): TPlayerState {
   const expansions = player.expansions ?? noExpansions()
   const respawn = player.respawnZoneId
-  const { equipmentStates: stored, ...rest } = player
+  const { equipmentStates: stored, classTechniqueUses, ...rest } = player
   const upgraded: TPlayerState = {
     ...rest,
+    // REQ-334: o contador antigo não diz a classe; todas contam como usadas.
+    ...(classTechniqueUses && {
+      classTechniquesUsed: player.playerClasses.map(
+        ({ playerClass }) => playerClass
+      ),
+    }),
     respawnZoneId:
       respawn && dimension.map.zones.some(({ zoneId }) => zoneId === respawn)
         ? respawn

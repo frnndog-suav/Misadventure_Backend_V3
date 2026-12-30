@@ -2364,3 +2364,66 @@ describe('DrizzlePartyMapper — tempo da partida (REQ-301, D-229)', () => {
     expect(restored.party.playTimeSeconds).toBe(0)
   })
 })
+
+describe('DrizzlePartyMapper — Técnica por classe (REQ-331, REQ-334, D-244)', () => {
+  const read = (
+    config: Record<string, unknown>,
+    player: Record<string, unknown> = {}
+  ) => {
+    const row = DrizzlePartyMapper.toDrizzle(
+      makeParty({
+        members: [
+          PartyMember.create(
+            {
+              kind: 'human',
+              characterName: 'Lia',
+              player: makePlayerState({
+                playerClasses: [
+                  { playerClass: 'warrior', deckLockMet: true },
+                  { playerClass: 'rogue', deckLockMet: false },
+                ],
+              }),
+            },
+            new UniqueEntityID('member-1')
+          ),
+        ],
+      })
+    )
+    const state = JSON.parse(JSON.stringify(row.state))
+    Object.assign(state.config, config)
+    Object.assign(state.members[0].player, player)
+    return DrizzlePartyMapper.toDomain({ ...row, state })
+  }
+
+  it.each([0, 1, 3])(
+    'REQ-334: grupo salvo com techniqueUsesPerTurn %i abre e perde a chave',
+    (techniqueUsesPerTurn) => {
+      const party = read({ techniqueUsesPerTurn })
+      expect(party.config).not.toHaveProperty('techniqueUsesPerTurn')
+      expect(DrizzlePartyMapper.toDrizzle(party).state.config).toEqual(
+        read({}).config
+      )
+    }
+  )
+
+  it('REQ-334: outra chave desconhecida da configuração continua recusada', () => {
+    expect(() => read({ techniqueOther: 1 })).toThrow()
+  })
+
+  it('REQ-334: contador antigo maior que 0 marca todas as classes', () => {
+    const { player } = read({}, { classTechniqueUses: 1 }).members[0]
+    expect(player.classTechniquesUsed).toEqual(['warrior', 'rogue'])
+    expect(player).not.toHaveProperty('classTechniqueUses')
+    expect(
+      read({}, { classTechniqueUses: 0 }).members[0].player.classTechniquesUsed
+    ).toBeUndefined()
+  })
+
+  it('REQ-331: a lista de classes usadas volta igual', () => {
+    const party = read({}, { classTechniquesUsed: ['rogue'] })
+    const row = DrizzlePartyMapper.toDrizzle(party)
+    expect(
+      DrizzlePartyMapper.toDomain(row).members[0].player.classTechniquesUsed
+    ).toEqual(['rogue'])
+  })
+})

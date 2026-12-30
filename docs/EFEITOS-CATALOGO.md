@@ -1,6 +1,6 @@
 # Catálogo de variações de efeitos
 
-> **Versão:** 1.1 · **Data:** 2026-12-04 · **Situação:** **validado pelo autor de forma provisória** (todas as variações `entra`; pode ser revisto em qualquer nova validação)
+> **Versão:** 1.2 · **Data:** 2026-12-29 · **Situação:** **validado pelo autor de forma provisória** (todas as variações `entra`; pode ser revisto em qualquer nova validação)
 >
 > Uma linha por variação de **gatilho**, **custo**, **ativação** e **duração**, generalizada a partir dos exemplos de README 13.1 a 13.4 (e 13.6) em um `kind` (inglês `camelCase`) com parâmetros tipados. É o catálogo de III.3: o autor decide o que entra e o que sai. Só existe no backend; o contrato carrega os tipos que o frontend precisa (D-96).
 
@@ -275,6 +275,7 @@ Use em efeito de zona sem gatilho ou custo, com duração `whileInThisZone` ou `
 | `skipEnemyTurn` | `count: int ≥1` | "O inimigo perde o próximo turno de combate." | 13.3 | FEAT-13 | entra |
 | `swapCombatOrder` | — | "Troque de lugar na ordem de Celeridade com outro participante." | 13.3 | FEAT-13 | entra |
 | `revealEnemyInfo` | `info`: 1 a 4 sem repetir (`modifiers`, `abilities`, `vigor`, `phases`), `target`: `enemy` ou `allEnemies`, duração `immediate` | "Revele o Vigor do inimigo até o fim do combate." | 13.3, AG3 | FEAT-50 | entra |
+| `forbidAttackBoost` | nenhum. Só em habilidade Passiva com `holder: enemy` e `target: self`, sem gatilho nem custo, única ativação do efeito, duração `infinite`, marca `buff` | "Enquanto este inimigo estiver vivo, os ataques contra ele não podem receber Reforço." | 13.3, 17.5, AL2 | FEAT-59 | entra |
 | `reviveAlly` | `healthPercent: int [1..100]` | "Ressuscite um aliado nocauteado com metade da vida máxima (`healthPercent: 50`)." | 13.3 | FEAT-14 | entra |
 
 ### Interação de movimento (só o próprio jogador, 13.3)
@@ -362,3 +363,4 @@ Use em efeito de zona sem gatilho ou custo, com duração `whileInThisZone` ou `
 | 0.1 | 2026-11-18 | Proposta inicial do backend (T-34, REQ-97, D-96): 46 gatilhos, 11 custos, 56 ativações e 59 durações generalizados de README 13.1 a 13.4 e 13.6, com `kind`, parâmetros, exemplo pt-BR, origem, FEAT que executa e coluna Autor vazia. **Aguardando validação do autor.** |
 | 1.0 | 2026-11-18 | **Validação provisória do autor** (registrada pelo agente, a pedido dele): as 172 variações marcadas `entra`, sem cortes. As linhas com Executa "a definir" entram no modelo sem FEAT de execução atribuída — a atribuição fica para a primeira FEAT que mexer no momento. Provisória: o autor pode revisar qualquer linha (`sai`/`depois`) numa nova versão. |
 | 1.1 | 2026-12-04 | `restrictPayment` e execução de `whileInThisZone` no aditivo FEAT-11 / FEAT-37 do CONTRATO v1.61. |
+| 1.2 | 2026-12-29 | `forbidAttackBoost` (FEAT-59, CONTRATO v1.185). |

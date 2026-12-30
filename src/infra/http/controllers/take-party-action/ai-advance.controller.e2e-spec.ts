@@ -326,6 +326,45 @@ describe('FEAT-20: avanço e recuperação (T-90)', () => {
     expect(await stored(id)).toEqual(row)
   })
 
+  it.each([
+    ['marketVisited', {}, { coin: 1 }],
+    ['recovered', { healed: true }, { health: 1 }],
+  ] as const)(
+    'REQ-336 — FEAT-58 1 a 3: %s na vez do ajudante e no reenvio',
+    async (type, extra, state: { coin?: number; health?: number }) => {
+      const { id, firstHelper } = await fixture('helper')
+      const row = await stored(id)
+      const { player } = row.state.members.find(
+        (one) => one.id === firstHelper
+      )!
+      if (state.coin)
+        player.inventory = [{ cardId: 'fixture.lucky-coin', quantity: 1 }]
+      if (state.health) player.health = state.health
+      row.state.turn.actionPoints = 1
+      for (const zone of row.state.dimension.map.zones) zone.questDeck = []
+      await repository.save(DrizzlePartyMapper.toDomain(row))
+
+      const opened = (await session(id, KEY).expect(200)).body
+
+      expect(
+        opened.domainEvents.filter(
+          (event: { type: string }) => event.type === type
+        )
+      ).toEqual([
+        {
+          id: expect.any(String),
+          memberId: firstHelper,
+          dimensionId: 'fixture.test-dimension',
+          round: 1,
+          type,
+          payload: { zoneId: player.zoneId, ...extra },
+        },
+      ])
+      const replay = await session(id, KEY).expect(200)
+      expect(replay.body.domainEvents).toEqual(opened.domainEvents)
+    }
+  )
+
   it('REQ-194: IA recusa proposta da outra IA e a vez segue com os bens intactos', async () => {
     const { id, firstHelper, lastHelper } = await tradeFixture(
       'helper',

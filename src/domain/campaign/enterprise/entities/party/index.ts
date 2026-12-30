@@ -69,6 +69,7 @@ import {
 import { moveRoutes } from '../../connected-zones'
 import {
   combatAttackTargets,
+  combatBoostTargets,
   combatActiveStatuses,
   combatAbilityUsage,
   usageMatchesSlot,
@@ -214,7 +215,9 @@ import type {
   TMarketOperation,
   TVaultOperation,
   TRandomEventAction,
+  TClassTechniqueIntent,
   TCombatAction,
+  TCombatTechniqueAction,
   TPartyAction,
   TResolveTriggeredEffectAction,
 } from '../../party-action'
@@ -1116,15 +1119,39 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
   protected override addDomainEvent(event: TPartyEvent): void {
     this.flushLimbo(event.occurredAt)
     super.addDomainEvent(event)
-    if (this.automaticTurnEvents && event.type === 'PlayerMoved') {
-      const { fromZoneId, viaZoneId, toZoneId } = event
-      this.automaticTurnEvents.push({
-        type: 'moved',
-        payload: {
-          fromZoneId,
-          traversedZoneIds: viaZoneId ? [viaZoneId, toZoneId] : [toZoneId],
-        },
-      })
+    const notice = this.automaticTurnEvents && this.automaticTurnNotice(event)
+    if (notice) this.automaticTurnEvents?.push(notice)
+  }
+
+  /** O que os outros jogadores veem da ação (README 11.4; REQ-336, D-246). */
+  private automaticTurnNotice(event: TPartyEvent): TAutomaticTurnEvent | null {
+    switch (event.type) {
+      case 'PlayerMoved': {
+        const { fromZoneId, viaZoneId, toZoneId } = event
+        return {
+          type: 'moved',
+          payload: {
+            fromZoneId,
+            traversedZoneIds: viaZoneId ? [viaZoneId, toZoneId] : [toZoneId],
+          },
+        }
+      }
+      case 'MarketVisited':
+        return { type: 'marketVisited', payload: { zoneId: event.zoneId } }
+      case 'BlacksmithVisited':
+        return event.source === 'blacksmith'
+          ? { type: 'blacksmithVisited', payload: { zoneId: event.zoneId } }
+          : null
+      case 'PlayerRecovered':
+        return {
+          type: 'recovered',
+          payload: {
+            zoneId: this.props.members[this.actorIndex()].player.zoneId,
+            healed: event.healthRestored > 0,
+          },
+        }
+      default:
+        return null
     }
   }
 
@@ -1389,6 +1416,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       })),
       escape: this.combatEscape(state, player, cards),
       attackTargetIds: combatAttackTargets(state, player.health),
+      boostTargetIds: combatBoostTargets(state, player.health),
       boostableCards:
         this.props.members[index].kind === 'human' &&
         !this.triggeredEffectChoice &&
@@ -2276,7 +2304,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
             duration.kind !== 'whileInThisZone'
         ),
         abilityUsage: undefined,
-        classTechniqueUses: undefined,
+        classTechniquesUsed: undefined,
         nextTurnActionPointDebt: 0,
         skipNextTurn: false,
       })
@@ -3414,7 +3442,12 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
   }
 
   previewAttackBoost(
-    action: { combatId: string; turnId: string; boostCopyIds: string[] },
+    action: {
+      combatId: string
+      turnId: string
+      boostCopyIds: string[]
+      targetId?: string
+    },
     cards: ReadonlyMap<string, TCard>,
     classes: readonly TClassDefinition[]
   ): Either<
@@ -3437,6 +3470,13 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     if (!player.health) return left('playerDown' as const)
     if (kind !== 'human' || !this.combatActions().includes('combatAttack'))
       return left('wrongCombatPhase' as const)
+    const { targetId } = action
+    if (targetId !== undefined) {
+      if (!combatAttackTargets(state, player.health).includes(targetId))
+        return left('combatTargetUnavailable')
+      if (!combatBoostTargets(state, player.health).includes(targetId))
+        return left('boostForbidden')
+    }
     if (!action.boostCopyIds.length) return left('boostCardNotInHand')
     const options = boostOptions(player, classes, cards)
     const hand = new Map(
@@ -8531,21 +8571,37 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     })
   }
 
-  /** Motivo do estado do grupo que impede a Técnica do membro (REQ-321). */
+  /** Motivo do estado do grupo ou do combate que impede a Técnica do membro (REQ-332). */
   private techniqueStateBlock(member: PartyMember): string | null {
     if (member.kind === 'aiHelper') return 'Ajudantes não usam a Técnica.'
     if (this.status === 'frozen') return 'A dimensão já foi concluída.'
-    if (!member.id.equals(this.turn.memberId)) return 'Só na sua vez.'
-    if (this.tradeCombatInProgress()) return 'Indisponível em combate.'
+    if (this.status !== 'inSession') return 'A sessão está encerrada.'
     if (
       this.pendingTrade ||
       this.triggeredEffectChoice ||
+      this.props.combatRecruitment ||
       this.pendingRewards.length ||
       this.eventEncounter?.outcome ||
       this.questRewardDelivery
     )
       return 'Resolva antes a escolha pendente.'
-    return null
+    const battle = this.props.combat
+    const memberId = member.id.toString()
+    const fighting =
+      battle &&
+      (battle.group
+        ? battle.group.participants.some((one) => one.memberId === memberId)
+        : battle.memberId === memberId)
+    if (!fighting)
+      return member.id.equals(this.turn.memberId) ? null : 'Só na sua vez.'
+    const index = this.combatActorIndex(battle)
+    const state = this.focusCombat(battle, index)
+    if (combatIsTerminal(state, this.props.members[index].player.health))
+      return 'O combate já acabou.'
+    if (battle.turn.actorId !== memberId) return 'Só no seu turno.'
+    return battle.turn.phase === 'prepare'
+      ? null
+      : UNAVAILABLE_REASONS.preparationOver
   }
 
   /** As Técnicas das classes do membro (README 8.9; REQ-321). */
@@ -8564,24 +8620,29 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
   }
 
   /**
-   * Usar a Técnica do host (README 8.9; REQ-322, REQ-323). Não gasta ponto nem
-   * altera o encontro em andamento.
+   * Usar a Técnica do host (README 8.9; REQ-322, REQ-323, REQ-333). Não gasta
+   * ponto nem altera o encontro ou o turno de combate em andamento.
    */
   useClassTechnique(
-    operation: Extract<TPrepareOperation, { operation: 'useClassTechnique' }>,
+    action: TClassTechniqueIntent | TCombatTechniqueAction,
     cards: ReadonlyMap<string, TCard>,
     classes: readonly TClassDefinition[],
     at: Date
   ): Either<TClassTechniqueRefusal, void> {
     if (this.status !== 'inSession') return left('sessionNotActive')
+    const battle = this.props.combat
+    if ('combatId' in action) {
+      if (battle?.id !== action.combatId) return left('staleCombat')
+      if (battle.turn.id !== action.turnId) return left('staleCombatTurn')
+    } else if (battle) return left('techniqueUnavailable')
     const index = this.members.findIndex((entry) => this.isHost(entry))
     const member = this.members[index]
     if (!member || this.techniqueStateBlock(member) !== null)
       return left('techniqueUnavailable')
     const applied = applyClassTechnique(
       member.player,
-      operation.playerClass,
-      operation.discardCopyIds,
+      action.playerClass,
+      action.discardCopyIds,
       this.config,
       cards,
       classes,
@@ -8595,7 +8656,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     this.addDomainEvent({
       type: 'ClassTechniqueUsed',
       memberId: member.id,
-      playerClass: operation.playerClass,
+      playerClass: action.playerClass,
       ...used,
       occurredAt: at,
       aggregateId: this.id,
@@ -8664,10 +8725,10 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         nextTurnActionPointDebt: 0,
         ...(skip && { skipNextTurn: false }),
       })
-    if (nextPlayer.classTechniqueUses)
+    if (nextPlayer.classTechniquesUsed)
       this.replaceActor(nextIndex, {
         ...this.props.members[nextIndex].player,
-        classTechniqueUses: undefined,
+        classTechniquesUsed: undefined,
       })
 
     this.props.turn = {

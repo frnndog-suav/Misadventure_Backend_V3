@@ -22,7 +22,7 @@ import { shuffle } from '../shuffle'
 type TCards = ReadonlyMap<string, TCard>
 type TTechniqueConfig = Pick<
   TGameConfigValues,
-  'techniqueDiscardCount' | 'techniqueVigorPercent' | 'techniqueUsesPerTurn'
+  'techniqueDiscardCount' | 'techniqueVigorPercent'
 >
 
 /** CONTRATO FEAT-53, entrada de `classTechniques`. */
@@ -37,9 +37,11 @@ export type TClassTechnique = {
   unavailableReason: string | null
 }
 
-/** Por que o uso da Técnica foi recusado, na ordem de REQ-323. */
+/** Por que o uso da Técnica foi recusado, na ordem de REQ-323 e REQ-333. */
 export type TClassTechniqueRefusal =
   | 'sessionNotActive'
+  | 'staleCombat'
+  | 'staleCombatTurn'
   | 'techniqueUnavailable'
   | 'wrongCardCount'
   | 'notInHand'
@@ -70,7 +72,6 @@ export function techniquesOfClass(
     ...describeTechnique(attribute, config),
     discardCount: config.techniqueDiscardCount,
     vigorPercent: config.techniqueVigorPercent,
-    usesPerTurn: config.techniqueUsesPerTurn,
   }))
 }
 
@@ -115,10 +116,10 @@ function playerBlock(
   config: TTechniqueConfig,
   cards: TCards
 ): string | null {
-  const { techniqueDiscardCount: count, techniqueUsesPerTurn: limit } = config
+  const { techniqueDiscardCount: count } = config
   if (player.down) return 'Você está nocauteado.'
-  if (limit === 0) return 'Desativada na configuração do grupo.'
-  if ((player.classTechniqueUses ?? 0) >= limit) return 'Já usada nesta vez.'
+  if (player.classTechniquesUsed?.includes(playerClass))
+    return 'Já usada nesta vez.'
   if (
     !player.playerClasses.some(
       (entry) => entry.playerClass === playerClass && entry.deckLockMet
@@ -194,7 +195,10 @@ export function applyClassTechnique(
   classes: readonly TClassDefinition[],
   rngState: RngState
 ): Either<
-  Exclude<TClassTechniqueRefusal, 'sessionNotActive'>,
+  Exclude<
+    TClassTechniqueRefusal,
+    'sessionNotActive' | 'staleCombat' | 'staleCombatTurn'
+  >,
   {
     player: TPlayerState
     rngState: RngState
@@ -248,7 +252,7 @@ export function applyClassTechnique(
         rng
       ),
       vigor: player.vigor - vigorSpent,
-      classTechniqueUses: (player.classTechniqueUses ?? 0) + 1,
+      classTechniquesUsed: [...(player.classTechniquesUsed ?? []), playerClass],
     }),
     rngState: rng.state(),
     discardedCardIds,

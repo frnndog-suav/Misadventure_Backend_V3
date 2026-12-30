@@ -19,6 +19,7 @@ import {
   createCombat,
   currentEnemyBlock,
   enemyTarget,
+  forbidsAttackBoost,
   resolveCombatTurn,
   resolvePlayerAbility,
   type TCombatState,
@@ -335,6 +336,48 @@ describe('REQ-290 — fases por vida', () => {
       behavior: 'hunter',
       combatRules: { targetPriority: ['lowestDefense'] },
     })
+  })
+})
+
+describe('REQ-338 — impedir o Reforço', () => {
+  const presence = ability('presence', {
+    form: 'passive',
+    power: null,
+    target: 'self',
+    effects: [
+      effect([{ kind: 'forbidAttackBoost' }], {
+        duration: { kind: 'infinite' },
+        mark: 'buff',
+      }),
+    ],
+  })
+
+  it('REQ-338: vale com a habilidade em vigor, mesmo anulada, e sem status', () => {
+    const battle = fight({ abilities: [presence] })
+    const forbids = () => forbidsAttackBoost(battle.state, battle.boss())
+    expect(forbids()).toBe(true)
+    expect(battle.boss().statuses).toEqual([])
+    battle.use(silence)
+    battle.use(
+      effect([{ kind: 'removeBuffs', target: 'enemy' }], { mark: null })
+    )
+    expect(forbids()).toBe(true)
+    const other = fight()
+    expect(forbidsAttackBoost(other.state, other.boss())).toBe(false)
+  })
+
+  it('REQ-338 (REQ-290): bloqueada por fase, só vale quando a fase começa', () => {
+    const battle = fight(
+      {
+        abilities: [presence],
+        phases: [{ healthBelowPercent: 70, abilityIds: ['presence'] }],
+      },
+      31
+    )
+    const forbids = () => forbidsAttackBoost(battle.state, battle.boss())
+    expect(forbids()).toBe(false)
+    battle.turn()
+    expect(forbids()).toBe(true)
   })
 })
 

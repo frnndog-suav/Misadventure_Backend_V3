@@ -191,6 +191,7 @@ const ACTIVATION_CASES: Record<string, Record<string, unknown>> = {
   extraAttack: { count: 1 },
   skipEnemyTurn: { count: 1 },
   swapCombatOrder: {},
+  forbidAttackBoost: {},
   revealEnemyInfo: {
     info: ['modifiers', 'abilities', 'vigor', 'phases'],
     target: 'enemy',

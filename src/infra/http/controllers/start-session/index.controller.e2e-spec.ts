@@ -45,6 +45,12 @@ describe('POST /parties/:partyId/session (e2e)', () => {
           ...member,
           player: {
             ...member.player,
+            // REQ-332: fora da sessão a Técnica fica indisponível.
+            classTechniques: member.player.classTechniques.map((entry) => ({
+              ...entry,
+              available: true,
+              unavailableReason: null,
+            })),
             availableActions: [
               'move',
               'recover',

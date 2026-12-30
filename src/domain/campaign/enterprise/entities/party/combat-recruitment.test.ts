@@ -6,6 +6,8 @@ import type {
   TZoneQuestCard,
 } from '@/domain/catalog/enterprise/value-objects/card'
 import {
+  makeAttributeCard,
+  makeClassDefinition,
   makeCombatEventCard,
   makeDimensionCard,
   makeEffect,
@@ -59,6 +61,7 @@ function encounter(
   rewardCards: string[] = []
 ) {
   const party = makeParty({
+    status: 'inSession',
     ...(maxCombatCycles !== undefined && {
       config: { ...makeParty().config, maxCombatCycles },
     }),
@@ -98,6 +101,72 @@ function encounter(
   ).toBe(true)
   return { party, combatId, catalog }
 }
+
+describe('REQ-331 a REQ-333 — Técnica no combate da vez do ajudante', () => {
+  const deck = Array<string>(10).fill('fixture.strength-basic')
+  const catalog = new Map(cards).set(deck[0], makeAttributeCard())
+  const classes = [makeClassDefinition()]
+  const setup = (accept: boolean, player: Partial<TPlayerState> = {}) => {
+    const human = member('human', 'human', { hand: deck, deck, ...player })
+    const ai = member('ai', 'aiHelper')
+    const { party, combatId } = encounter([human, ai], ai)
+    const technique = () =>
+      party.classTechniques(party.members[0], catalog, classes)[0]
+    expect(technique().unavailableReason).toBe(
+      'Resolva antes a escolha pendente.'
+    )
+    expect(
+      party
+        .respondCombatInvite(
+          'human',
+          combatId,
+          (party.pendingCombatDecision as { id: string }).id,
+          accept,
+          cards,
+          now
+        )
+        .isRight()
+    ).toBe(true)
+    return { party, technique }
+  }
+  const intent = {
+    playerClass: 'warrior' as const,
+    discardCopyIds: ['hand-1', 'hand-2'],
+  }
+
+  it('REQ-332: quem recusou o convite só usa na própria vez', () => {
+    const { technique } = setup(false)
+    expect(technique().unavailableReason).toBe('Só na sua vez.')
+  })
+
+  it('REQ-331/REQ-333 (cenário 7): usa no próprio turno e não renova no combate', () => {
+    const { party, technique } = setup(true, {
+      modifiers: { ...makePlayerState().modifiers, celerity: 500 },
+    })
+    const { id: combatId, turn } = party.combat!
+    expect(turn.actorId).toBe('human')
+    expect(technique().available).toBe(true)
+    expect(party.useClassTechnique(intent, catalog, classes, now).value).toBe(
+      'techniqueUnavailable'
+    )
+    const ids = { combatId, turnId: turn.id }
+    expect(
+      party
+        .useClassTechnique(
+          { type: 'useClassTechnique', ...ids, ...intent },
+          catalog,
+          classes,
+          now
+        )
+        .isRight()
+    ).toBe(true)
+    expect(party.combat!.turn).toEqual(turn)
+    expect(technique().unavailableReason).toBe('Já usada nesta vez.')
+    party.takeCombatAction({ type: 'endCombatTurn', ...ids }, cards, now)
+    expect(party.combat!.turn.actorId).toBe('ai')
+    expect(technique().unavailableReason).toBe('Só no seu turno.')
+  })
+})
 
 describe('REQ-186 — recrutamento de combate', () => {
   it.each(['quest', 'finalBoss'])(

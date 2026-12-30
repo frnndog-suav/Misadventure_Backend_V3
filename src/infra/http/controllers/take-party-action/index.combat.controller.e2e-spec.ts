@@ -333,6 +333,102 @@ describe('Combate solo (HTTP e save)', () => {
     }
     expect(await stored(id)).toEqual(before)
   })
+  /** Grava "Presença Opressora" nos inimigos dados do combate em andamento. */
+  async function oppress(id: string, blocks: number[]) {
+    const { state } = DrizzlePartyMapper.toDrizzle(
+      DrizzlePartyMapper.toDomain(await stored(id))
+    )
+    const presence = {
+      id: 't267-presence',
+      name: 'Presença Opressora',
+      text: 'Os ataques contra ele não podem receber Reforço.',
+      form: 'passive',
+      element: null,
+      cost: [],
+      power: null,
+      effects: [
+        {
+          text: 'Os ataques contra ele não podem receber Reforço.',
+          trigger: null,
+          cost: [],
+          activation: [{ kind: 'forbidAttackBoost' }],
+          duration: { kind: 'infinite' },
+          mark: 'buff',
+        },
+      ],
+      cooldown: 0,
+      timing: 'combat',
+      classRestriction: [],
+      specializationRestriction: [],
+      usesPerTurn: 1,
+      target: 'self',
+      duration: null,
+      channel: null,
+      amplify: null,
+      telegraphed: false,
+    }
+    const battle = state.combat as unknown as {
+      card: { enemies: { abilities: unknown[] }[] }
+    }
+    for (const block of blocks)
+      battle.card.enemies[block].abilities.push(presence)
+    await db().update(parties).set({ state }).where(eq(parties.id, id))
+    return (await get(id).expect(200)).body.combat
+  }
+
+  it('REQ-338 — FEAT-59 1 e 4: boostTargetIds', async () => {
+    const { id, combat } = await boostSetup()
+    const [e1, e2] = combat.enemies.map((enemy: { id: string }) => enemy.id)
+    expect(combat.boostTargetIds).toEqual([e1, e2])
+    const one = await oppress(id, [0])
+    expect(one.boostTargetIds).toEqual([e2])
+    expect(one.attackTargetIds).toEqual([e1, e2])
+    expect(one.enemies[0]).toMatchObject({ statuses: [], revealedInfo: [] })
+    expect(JSON.stringify(one.unavailableOptions)).not.toContain('Reforço')
+    expect((await oppress(id, [1])).boostTargetIds).toEqual([])
+  })
+
+  it('REQ-338: sem carta para o Reforço, boostTargetIds não muda', async () => {
+    const { combat } = await boostSetup(false)
+    expect(combat.boostableCards).toEqual([])
+    expect(combat.boostTargetIds).toEqual(combat.attackTargetIds)
+  })
+
+  it('REQ-339 — FEAT-59 2 e 3: recusa no ataque e na prévia, sem gastar nada', async () => {
+    const { id, combat, attack, preview } = await boostSetup()
+    await oppress(id, [0])
+    const [{ id: e1 }, { id: e2 }] = combat.enemies
+    const before = await stored(id)
+    const reasonOf = async (sent: ReturnType<typeof attack>) =>
+      (await sent.expect(409)).body.error.details.reason
+    const previewOn = (targetId: unknown, boostCopyIds = ['c0']) =>
+      request(server())
+        .post('/parties/' + id + '/combat/attack-boost-preview')
+        .send({
+          combatId: combat.id,
+          turnId: combat.turn.id,
+          boostCopyIds,
+          targetId,
+        })
+    expect(await reasonOf(attack(['c0', 'c1']))).toBe('boostForbidden')
+    expect(await reasonOf(attack(['nope']))).toBe('boostForbidden')
+    expect(await reasonOf(previewOn(e1))).toBe('boostForbidden')
+    expect(await reasonOf(previewOn(e1, ['nope']))).toBe('boostForbidden')
+    expect(await reasonOf(previewOn('nobody'))).toBe('combatTargetUnavailable')
+    expect((await previewOn(3).expect(400)).body.error.details.fields).toEqual([
+      { field: 'targetId', reason: 'notString' },
+    ])
+    expect((await previewOn(e2).expect(200)).body).toEqual(
+      (await preview(['c0']).expect(200)).body
+    )
+    expect(await stored(id)).toEqual(before)
+    const { body } = await attack().expect(200)
+    expect(body.combatUpdates[0]).toMatchObject({
+      type: 'combatDamageResolved',
+      targetId: e1,
+    })
+  })
+
   it('REQ-317 — FEAT-52 7, trava', async () => {
     const { id, combat } = await boostSetup(false)
     expect(combat.boostableCards).toEqual([])

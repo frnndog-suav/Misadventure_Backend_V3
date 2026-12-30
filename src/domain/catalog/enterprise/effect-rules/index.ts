@@ -198,6 +198,7 @@ const AMOUNT: Rule = { ints: { amount: GE1 } }
 
 const ACTIVATIONS: Record<TActivationKind, Rule> = {
   forbidTrade: NONE,
+  forbidAttackBoost: NONE,
   restrictPayment: {
     lists: { costKinds: [0], attributes: [0] },
     anyOf: ['costKinds', 'attributes'],
@@ -391,6 +392,49 @@ export function checkAbilityReveal(
     })
   }
   return reveals
+}
+
+const forbidsBoost = ({ kind }: { kind: string }) =>
+  kind === 'forbidAttackBoost'
+
+/** REQ-337: a única forma em que uma habilidade impede o Reforço. */
+export function checkAbilityBoostBan(
+  ability: TExecutableAbility,
+  ofEnemy: boolean,
+  path: string,
+  report: (
+    field: string,
+    reason: 'invalidAbility' | 'unknownEffectKind'
+  ) => void
+): void {
+  ability.amplify?.effectsPerUnit.forEach(({ activation }, i) =>
+    activation.forEach((entry, j) => {
+      if (forbidsBoost(entry))
+        report(
+          `${path}.amplify.effectsPerUnit[${i}].activation[${j}]`,
+          'unknownEffectKind'
+        )
+    })
+  )
+  const bans = ability.effects.flatMap((effect, index) =>
+    effect.activation.some(forbidsBoost) ? [{ effect, index }] : []
+  )
+  if (!bans.length) return
+  if (!ofEnemy) report(`${path}.holder`, 'invalidAbility')
+  if (ability.form !== 'passive') report(`${path}.form`, 'invalidAbility')
+  if (ability.target !== 'self') report(`${path}.target`, 'invalidAbility')
+  for (const { effect, index } of bans) {
+    const field = `${path}.effects[${index}]`
+    if (effect.trigger !== null) report(`${field}.trigger`, 'invalidAbility')
+    if (effect.cost.length) report(`${field}.cost`, 'invalidAbility')
+    const own = effect.activation.findIndex(forbidsBoost)
+    effect.activation.forEach((_, i) => {
+      if (i !== own) report(`${field}.activation[${i}]`, 'invalidAbility')
+    })
+    if (effect.duration.kind !== 'infinite')
+      report(`${field}.duration`, 'invalidAbility')
+    if (effect.mark !== 'buff') report(`${field}.mark`, 'invalidAbility')
+  }
 }
 
 function isRec(value: unknown): value is Rec {
@@ -684,6 +728,9 @@ export function checkEffects(card: TEffectSource, report: TEffectReport): void {
             ))
         )
           report(field, 'unknownEffectKind')
+        // REQ-337: só na habilidade Passiva de um inimigo.
+        if (isRec(entry) && entry.kind === 'forbidAttackBoost')
+          report(field, 'unknownEffectKind')
       })
     }
 
@@ -844,6 +891,7 @@ const COMBAT_ACTIVATIONS = new Set([
   'swapCombatOrder',
   'removeDebuffs',
   'removeBuffs',
+  'forbidAttackBoost',
 ])
 
 const COMBAT_DURATIONS = new Set([

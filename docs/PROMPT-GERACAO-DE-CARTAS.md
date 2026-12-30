@@ -499,6 +499,7 @@ Entregue JSON **só quando pedirem**. Fichas e JSON com o mesmo conteúdo; JSON 
 - Dimensão: `eventDecks` e `rewardDecks` por tipo de zona, com IDs completos. Itens de conclusão: `completionItem: true` no item e `{ cardId, count, hint }` em `completion.requirement`. `completion.finalBoss` usa o bloco de inimigos, sem desfechos.
 - Dica (FEAT-51, AH4). Indique em `hint` o tipo de zona ou um ponto de referência em até 200 caracteres sobre como encontrar o item, sem nomear zona, evento ou inimigo. Exemplo: “Procure em uma zona subterrânea, perto de trilhos e minério.” Ausência ou só espaços vira `null`. A saída sempre inclui a chave.
 - Revelação (CONTRATO v1.169, FEAT-50). Use `{ "kind": "revealEnemyInfo", "info": ["modifiers", "abilities"], "target": "enemy" }` com duração `immediate`. Escolha de uma a quatro informações distintas. O grupo vê os dados até o fim do combate. Use `enemy` em efeito sem gatilho e com custo de item, equipamento ou montaria, ou em habilidade de jogador contra `opponent` ou `allOpponents` (inclusive gatilhos e Amplificar). Em outros efeitos de combate use `allEnemies`. Habilidades exigem `holder: "player"`. Contra oponentes, `enemy` revela os atingidos e `allEnemies` exige ao menos um acerto. Só inimigos vivos são revelados.
+- Impedir o Reforço (CONTRATO v1.185, FEAT-59). `{ "kind": "forbidAttackBoost" }` só existe em habilidade Passiva exclusiva de inimigo (`holder: "enemy"`, `target: "self"`), como única ativação de um efeito com `trigger: null`, `cost: []`, `duration: { "kind": "infinite" }` e `mark: "buff"`. Use só em chefes e em alguns inimigos de categoria Elite, nunca em Comum.
 - `status: "draft"` por padrão; `"published"` só se pedirem e se as dependências estiverem publicadas.
 - Imagem já cadastrada: `artAssetId`. Sem imagem: `artAssetId: null` e `imageUrl: null`.
 
@@ -1193,6 +1194,7 @@ type Activation =
   | { kind: 'elementVigorCostModifier'; element: Element; percent: number }
   | { kind: 'defeatEnemy' }
   | { kind: 'revealEnemyInfo'; info: Array<'modifiers' | 'abilities' | 'vigor' | 'phases'>; target: 'enemy' | 'allEnemies' }
+  | { kind: 'forbidAttackBoost' }
   | { kind: 'extraAttack'; count: number }
   | { kind: 'skipEnemyTurn'; count: number }
   | { kind: 'swapCombatOrder' }

@@ -66,12 +66,7 @@ const use = (
   discardCopyIds = ['hand-1', 'hand-2'],
   playerClass: 'warrior' | 'rogue' = 'warrior'
 ) =>
-  party.useClassTechnique(
-    { operation: 'useClassTechnique', playerClass, discardCopyIds },
-    CARDS,
-    classes,
-    now
-  )
+  party.useClassTechnique({ playerClass, discardCopyIds }, CARDS, classes, now)
 
 describe('Técnica de classe', () => {
   it('REQ-321: projeta nome, texto e custo com os valores da configuração do grupo', () => {
@@ -154,24 +149,45 @@ describe('Técnica de classe', () => {
     expect(new Set(ids).size).toBe(7)
   })
 
-  it('REQ-322: o limite é do jogador, somando as classes, e zera na vez seguinte', () => {
+  it('REQ-331: um uso por classe, mesmo com o mesmo atributo, e volta na vez seguinte', () => {
     const party = partyOf({
       playerClasses: [
         { playerClass: 'warrior', deckLockMet: true },
-        { playerClass: 'rogue', deckLockMet: true },
+        { playerClass: 'cleric', deckLockMet: true },
       ],
-      deck: [S, 'fixture.dexterity-basic', S],
     })
-    const all = () => party.classTechniques(party.members[0], CARDS, classes)
+    const both = [
+      ...classes,
+      makeClassDefinition({
+        playerClass: 'cleric',
+        essentialAttributes: ['strength', 'wisdom'],
+      }),
+    ]
+    const all = () => party.classTechniques(party.members[0], CARDS, both)
+    const useOf = (playerClass: 'warrior' | 'cleric') =>
+      party.useClassTechnique(
+        {
+          playerClass,
+          discardCopyIds: handCopiesOf(playerOf(party))
+            .slice(0, 2)
+            .map(({ copyId }) => copyId),
+        },
+        CARDS,
+        both,
+        now
+      )
     expect(all().map(({ attribute }) => attribute)).toEqual([
       'strength',
-      'dexterity',
+      'strength',
     ])
-    expect(use(party).isRight()).toBe(true)
+    expect(useOf('warrior').isRight()).toBe(true)
+    expect(all().map(({ unavailableReason }) => unavailableReason)).toEqual([
+      'Já usada nesta vez.',
+      null,
+    ])
+    expect(useOf('warrior').value).toBe('techniqueUnavailable')
+    expect(useOf('cleric').isRight()).toBe(true)
     expect(all().map(({ available }) => available)).toEqual([false, false])
-    expect(use(party, ['hand-3', 'hand-4'], 'rogue').value).toBe(
-      'techniqueUnavailable'
-    )
     party.endTurn(now)
     expect(all().map(({ available }) => available)).toEqual([true, true])
   })
@@ -246,6 +262,16 @@ describe('Técnica de classe', () => {
     expect(use(party, undefined, 'rogue').value).toBe('techniqueUnavailable')
     expect(use(partyOf({}, { status: 'idle' })).value).toBe('sessionNotActive')
     expect(playerOf(party)).toEqual(playerOf(partyOf()))
+  })
+
+  it('REQ-332: sessão encerrada e dimensão concluída', () => {
+    expect(techniqueOf(partyOf({}, { status: 'idle' }))).toMatchObject({
+      available: false,
+      unavailableReason: 'A sessão está encerrada.',
+    })
+    expect(
+      techniqueOf(partyOf({}, { status: 'frozen' })).unavailableReason
+    ).toBe('A dimensão já foi concluída.')
   })
 
   it('REQ-323: só a restrição de pagamento impede → paymentRestricted', () => {

@@ -350,3 +350,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 320 | T-262 | [Travas e textos das classes](320-T-262.md) | aguardando revisão |
 | 321 | T-263 | [Consulta ao descarte](321-T-263.md) | aguardando revisão |
 | 322 | T-264 | [Entrega de grupos, catálogo e descarte](322-T-264.md) | aguardando revisão |
+| 323 | T-265 a T-267 | [Técnica no combate, avisos e bloqueio do Reforço](323-T-265-T-267.md) | aguardando revisão |

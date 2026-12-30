@@ -33,15 +33,23 @@ export type TPrepareOperation =
   | TTransferMountOperation
   | TActivateOperation
   /** Técnica de classe (README 8.9; REQ-322). */
-  | {
-      operation: 'useClassTechnique'
-      playerClass: TPlayerClass
-      discardCopyIds: string[]
-    }
+  | ({ operation: 'useClassTechnique' } & TClassTechniqueIntent)
   | ({
       operation: 'useAbility'
       amplify?: TAbilityAmplifyRequest
     } & TAbilityIntent)
+
+export type TClassTechniqueIntent = {
+  playerClass: TPlayerClass
+  discardCopyIds: string[]
+}
+
+/** Técnica de classe no turno do jogador (README 8.9; REQ-333). Não encerra a preparação. */
+export type TCombatTechniqueAction = {
+  type: 'useClassTechnique'
+  combatId: string
+  turnId: string
+} & TClassTechniqueIntent
 
 /** Transferir entre o jogador e a montaria (Apêndice B U1; REQ-160; D-143). */
 export type TTransferMountOperation = {
@@ -196,6 +204,7 @@ export type TPartyAction =
   | TQuestAction
   | TResolveTriggeredEffectAction
   | TCombatAction
+  | TCombatTechniqueAction
   | TCombatDecisionAction
   | TResolveRewardAction
   | { type: 'move'; zoneId: string; viaZoneId?: string }
@@ -295,6 +304,10 @@ export function parsePartyAction(
     case 'endCombatTurn':
       return combatEnabled
         ? parseCombatAction(body.type, body)
+        : left([{ field: 'type', reason: 'unknownAction' }])
+    case 'useClassTechnique':
+      return combatEnabled
+        ? parseCombatTechnique(body)
         : left([{ field: 'type', reason: 'unknownAction' }])
     case 'move':
       return parseMove(body)
@@ -428,6 +441,59 @@ function parseCombatDecisionAction(
     case 'confirmCombatOrder':
       return right({ type, ...ids, memberIds: value as string[] })
   }
+}
+
+/** `combatId` e `turnId`, obrigatórios nas ações de combate. */
+function readCombatTurn(
+  body: Record<string, unknown>,
+  issues: TActionIssue[]
+): { combatId: string; turnId: string } {
+  for (const field of ['combatId', 'turnId'])
+    if (typeof body[field] !== 'string')
+      issues.push({
+        field,
+        reason: body[field] === undefined ? 'required' : 'notString',
+      })
+  return { combatId: body.combatId as string, turnId: body.turnId as string }
+}
+
+function parseCombatTechnique(
+  body: Record<string, unknown>
+): Either<TActionIssue[], TCombatTechniqueAction> {
+  const issues: TActionIssue[] = []
+  const turn = readCombatTurn(body, issues)
+  const intent = readTechniqueIntent(body, ['combatId', 'turnId'], issues)
+  return intent && !issues.length
+    ? right({ type: 'useClassTechnique', ...turn, ...intent })
+    : left(issues)
+}
+
+/** `playerClass`, `discardCopyIds` e os campos a mais, no mapa e no combate. */
+function readTechniqueIntent(
+  body: Record<string, unknown>,
+  keys: string[],
+  issues: TActionIssue[]
+): TClassTechniqueIntent | null {
+  const playerClass = PLAYER_CLASSES.find((entry) => entry === body.playerClass)
+  if (!playerClass)
+    issues.push({
+      field: 'playerClass',
+      reason:
+        body.playerClass === undefined
+          ? 'required'
+          : typeof body.playerClass === 'string'
+            ? 'unknownOption'
+            : 'notString',
+    })
+  const discardCopyIds = readCopyIds(
+    'discardCopyIds',
+    body.discardCopyIds,
+    issues
+  )
+  issues.push(
+    ...extraKeys(body, ['type', ...keys, 'playerClass', 'discardCopyIds'])
+  )
+  return playerClass ? { playerClass, discardCopyIds } : null
 }
 
 function parseCombatAction(
@@ -926,34 +992,9 @@ function parsePrepare(
         : left(issues)
     }
     case 'useClassTechnique': {
-      const playerClass = PLAYER_CLASSES.find(
-        (entry) => entry === body.playerClass
-      )
-      if (!playerClass)
-        issues.push({
-          field: 'playerClass',
-          reason:
-            body.playerClass === undefined
-              ? 'required'
-              : typeof body.playerClass === 'string'
-                ? 'unknownOption'
-                : 'notString',
-        })
-      const discardCopyIds = readCopyIds(
-        'discardCopyIds',
-        body.discardCopyIds,
-        issues
-      )
-      issues.push(
-        ...extraKeys(body, [
-          'type',
-          'operation',
-          'playerClass',
-          'discardCopyIds',
-        ])
-      )
-      return playerClass && !issues.length
-        ? right({ type: 'prepare', operation, playerClass, discardCopyIds })
+      const intent = readTechniqueIntent(body, ['operation'], issues)
+      return intent && !issues.length
+        ? right({ type: 'prepare', operation, ...intent })
         : left(issues)
     }
     case 'equip':
@@ -1864,30 +1905,36 @@ function readCopyIds(name: string, value: unknown, issues: TActionIssue[]) {
   return [...seen]
 }
 
-export function parseBoostPreview(
-  body: unknown
-): Either<
+export function parseBoostPreview(body: unknown): Either<
   TActionIssue[],
-  { combatId: string; turnId: string; boostCopyIds: string[] }
+  {
+    combatId: string
+    turnId: string
+    boostCopyIds: string[]
+    targetId?: string
+  }
 > {
   if (!body || typeof body !== 'object' || Array.isArray(body))
     return left([{ field: null, reason: 'invalidBody' }])
   const input = body as Record<string, unknown>
-  const issues = extraKeys(input, ['combatId', 'turnId', 'boostCopyIds'])
-  for (const field of ['combatId', 'turnId'])
-    if (typeof input[field] !== 'string')
-      issues.push({
-        field,
-        reason: input[field] === undefined ? 'required' : 'notString',
-      })
+  const { targetId } = input
+  const issues = extraKeys(input, [
+    'combatId',
+    'turnId',
+    'boostCopyIds',
+    'targetId',
+  ])
+  const turn = readCombatTurn(input, issues)
+  if (targetId !== undefined && typeof targetId !== 'string')
+    issues.push({ field: 'targetId', reason: 'notString' })
   const boostCopyIds = readCopyIds('boostCopyIds', input.boostCopyIds, issues)
   if (!issues.length && !boostCopyIds.length)
     issues.push({ field: 'boostCopyIds', reason: 'invalidLength' })
   return issues.length
     ? left(issues)
     : right({
-        combatId: input.combatId as string,
-        turnId: input.turnId as string,
+        ...turn,
         boostCopyIds,
+        ...(typeof targetId === 'string' && { targetId }),
       })
 }

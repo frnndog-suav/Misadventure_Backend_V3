@@ -74,6 +74,80 @@ describe('REQ-315: habilidade que revela', () => {
   })
 })
 
+describe('REQ-337: habilidade que impede o Reforço', () => {
+  const forbid = { kind: 'forbidAttackBoost' } as const
+  const effect = makeEffect({
+    trigger: null,
+    cost: [],
+    activation: [forbid],
+    duration: { kind: 'infinite' },
+    mark: 'buff',
+  })
+  const presence = makeLibraryAbility({
+    holder: 'enemy',
+    form: 'passive',
+    target: 'self',
+    power: null,
+    cost: [],
+    effects: [effect],
+  })
+
+  it('aceita a forma do contrato', () => {
+    expect(libraryAbilityIssues(presence, [])).toEqual([])
+  })
+
+  it.each([
+    [{ holder: 'player' }, 'holder'],
+    [{ holder: 'both' }, 'holder'],
+    [{ form: 'targeted' }, 'form'],
+    [{ target: 'opponent' }, 'target'],
+  ] as const)('recusa a habilidade com %o', (override, path) => {
+    expect(
+      libraryAbilityIssues(makeLibraryAbility({ ...presence, ...override }), [])
+    ).toEqual([{ path, reason: 'invalidAbility' }])
+  })
+
+  it.each([
+    [{ trigger: { kind: 'onCombatFleeAttempt' } }, 'trigger'],
+    [{ cost: [{ kind: 'spendVigor', amount: 1 }] }, 'cost'],
+    [{ activation: [forbid, { kind: 'heal', amount: 1 }] }, 'activation.1'],
+    [{ duration: { kind: 'forCombatCycles', cycles: 1 } }, 'duration'],
+    [{ mark: 'debuff' }, 'mark'],
+  ] as const)('recusa o efeito com %o', (override, path) => {
+    expect(
+      libraryAbilityIssues(
+        makeLibraryAbility({
+          ...presence,
+          effects: [{ ...effect, ...override }],
+        }),
+        []
+      )
+    ).toEqual([{ path: `effects.0.${path}`, reason: 'invalidAbility' }])
+  })
+
+  it('recusa no Amplificar', () => {
+    expect(
+      libraryAbilityIssues(
+        makeLibraryAbility({
+          amplify: {
+            unitCost: [{ kind: 'payGold', amount: 1 }],
+            maxUnits: 1,
+            powerPerUnit: 1,
+            effectsPerUnit: [effect],
+            text: 'Impeça.',
+          },
+        }),
+        []
+      )
+    ).toEqual([
+      {
+        path: 'amplify.effectsPerUnit.0.activation.0',
+        reason: 'unknownEffectKind',
+      },
+    ])
+  })
+})
+
 const knight = {
   id: 'knight',
   name: 'Cavaleiro',

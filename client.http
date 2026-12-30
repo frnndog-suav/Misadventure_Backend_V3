@@ -754,6 +754,19 @@ Idempotency-Key: {{$guid}}
 
 {"type":"prepare","operation":"useClassTechnique","playerClass":"warrior","discardCopyIds":["{{copyA53}}","{{copyB53}}"]}
 
+### FEAT-56 — Técnica no turno de combate (preencher também combat52 e turn52)
+POST {{baseUrl}}/parties/{{party53}}/actions
+Content-Type: application/json
+Idempotency-Key: {{$guid}}
+
+{"type":"useClassTechnique","combatId":"{{combat52}}","turnId":"{{turn52}}","playerClass":"warrior","discardCopyIds":["{{copyA53}}","{{copyB53}}"]}
+
+### FEAT-59 — Prévia do Reforço contra um alvo
+POST {{baseUrl}}/parties/{{party52}}/combat/attack-boost-preview
+Content-Type: application/json
+
+{"combatId":"{{combat52}}","turnId":"{{turn52}}","targetId":"{{target52}}","boostCopyIds":["{{copy52}}"]}
+
 ### FEAT-39 - requisitos de classe e especializacao (lockMinimums)
 GET {{baseUrl}}/catalog/classes
 

@@ -107,6 +107,26 @@ function expectUntouched(party: Party, before: Party) {
   expect(party.pullDomainEvents()).toEqual([])
 }
 
+describe('Party.visitMarket — aviso da vez automática (REQ-336)', () => {
+  it('REQ-336: uma ida ao mercado gera um marketVisited, só com a zona', () => {
+    const party = partyOf({ inventory: [{ cardId: C.id, quantity: 2 }] })
+    const events: Parameters<Party['recordAutomaticTurn']>[0] = []
+    party.recordAutomaticTurn(events)
+    const sell: TMarketOperation = {
+      operation: 'sell',
+      source: 'inventory',
+      cardId: C.id,
+      quantity: 1,
+    }
+    expect(run(party, [{ ...sell, quantity: 9 }]).isLeft()).toBe(true)
+    expect(events).toEqual([])
+    expect(run(party, [sell, sell]).isRight()).toBe(true)
+    expect(events).toEqual([
+      { type: 'marketVisited', payload: { zoneId: ZONE } },
+    ])
+  })
+})
+
 describe('Party.visitMarket — portas (REQ-140)', () => {
   it('REQ-140: grupo idle → sessionNotActive, nada muda', () => {
     const party = partyOf({}, 'idle')
