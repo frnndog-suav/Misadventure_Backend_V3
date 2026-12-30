@@ -269,7 +269,15 @@ export function payEffectCosts(
             return left({ reason: 'paymentInvalid' })
           const hand = removeHandCards(player.hand, choice)
           if (hand.isLeft()) return left(hand.value)
-          if (matchingHands(cost, choice, catalog).next().done) {
+          if (
+            matchingHands(
+              cost,
+              choice,
+              catalog,
+              undefined,
+              player.specializations
+            ).next().done
+          ) {
             return left({
               reason: 'paymentInvalid',
               ...(choice.length === 1 ? { cardId: choice[0] } : {}),
@@ -290,7 +298,13 @@ export function payEffectCosts(
           .slice(index + 1)
           .some((entry) => entry.kind === 'discardFromHand')
         let failure: TPaymentRefusal | undefined
-        for (const choice of matchingHands(cost, candidates, catalog)) {
+        for (const choice of matchingHands(
+          cost,
+          candidates,
+          catalog,
+          undefined,
+          player.specializations
+        )) {
           const result = spend(choice, rngState)
           if (result.isRight() || !hasLaterDiscard) return result
           failure ??= result.value

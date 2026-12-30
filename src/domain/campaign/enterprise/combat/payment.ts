@@ -61,7 +61,7 @@ function handOptions(
     const card = cards.get(cardId)
     if (card) catalog.set(copyId, card)
   }
-  return matchingHands(cost, ids, catalog)
+  return matchingHands(cost, ids, catalog, undefined, player.specializations)
 }
 
 export function discardHand(

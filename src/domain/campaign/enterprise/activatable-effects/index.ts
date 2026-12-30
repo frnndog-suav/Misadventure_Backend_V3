@@ -166,7 +166,8 @@ export function handPayment(effect: TEffect) {
 function describeEffectPayment(
   effect: TEffect,
   hand: readonly string[],
-  catalog: ReadonlyMap<string, TCard>
+  catalog: ReadonlyMap<string, TCard>,
+  specializations: TPlayerState['specializations']
 ): TActivatableEffect['handPayment'] {
   const summary = handPayment(effect)
   if (!summary) return null
@@ -175,7 +176,8 @@ function describeEffectPayment(
     const description = describeHandPayment([cost])
     if (!description) return []
     const eligibleCardIds = [...new Set(hand)].filter(
-      (id) => !matchingHands(cost, hand, catalog, id).next().done
+      (id) =>
+        !matchingHands(cost, hand, catalog, id, specializations).next().done
     )
     return [{ costIndex, ...description, eligibleCardIds }]
   })
@@ -335,7 +337,8 @@ export function activatableEffects(
         handPayment: describeEffectPayment(
           effect.value,
           payableHand(owner),
-          catalog
+          catalog,
+          owner.specializations
         ),
       })
     }

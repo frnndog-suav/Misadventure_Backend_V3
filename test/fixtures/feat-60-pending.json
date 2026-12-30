@@ -989,5 +989,45 @@
         "mark": null
       }
     ]
+  },
+  "abyssalist": {
+    "description": "Cartas de Sanidade valem qualquer atributo em custos, exceto requisitos de evento. Habilidades Cósmicas gastam 20% menos Vigor.",
+    "effects": [
+      {
+        "text": "Cartas de Sanidade valem qualquer atributo em custos, exceto requisitos de evento.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "sanityWildcard"
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      },
+      {
+        "text": "Habilidades Cósmicas gastam 20% menos Vigor.",
+        "trigger": {
+          "kind": "whileUsingAbility",
+          "forms": [],
+          "elements": ["cosmic"],
+          "sourceTags": [],
+          "maxHealthPercent": null
+        },
+        "cost": [],
+        "activation": [
+          {
+            "kind": "abilityVigorCostModifier",
+            "percent": -20
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff"
+      }
+    ]
   }
 }

@@ -5,6 +5,9 @@
 import type { THandRequirement } from '@/domain/catalog/enterprise/value-objects/effect'
 import { ATTRIBUTES } from '@/domain/catalog/enterprise/value-objects/card'
 
+import { specializationPassives } from '../specializations'
+import type { TPlayerState } from '../entities/party-member'
+
 export const ATTRIBUTE_NAMES: Record<TAttribute, string> = {
   strength: 'Força',
   dexterity: 'Destreza',
@@ -67,7 +70,8 @@ export function* matchingHands(
   cost: THandRequirement,
   hand: readonly string[],
   catalog: ReadonlyMap<string, TCard>,
-  requiredCardId?: string
+  requiredCardId?: string,
+  specializations?: TPlayerState['specializations']
 ): Generator<string[]> {
   const count = handCount(cost)
   if (
@@ -86,11 +90,16 @@ export function* matchingHands(
     ]
   }
 
+  const wildcard = specializationPassives(specializations).some(
+    ({ kind }) => kind === 'sanityWildcard'
+  )
   const attributesByCard = hand.map((id) => {
     const card = catalog.get(id)
     if (card?.type !== 'attribute') return []
     if (card.attributes.some((attr) => cost.excludeAttributes.includes(attr)))
       return []
+    if (wildcard && card.attributes.includes('sanity'))
+      return ATTRIBUTES.filter((attr) => !cost.excludeAttributes.includes(attr))
     return card.attributes
   })
   const requiredByAttribute = new Map<TAttribute | 'any', number>()

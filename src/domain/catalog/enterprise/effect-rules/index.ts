@@ -257,6 +257,7 @@ const ACTIVATIONS: Record<TActivationKind, Rule> = {
   craftMaterialDiscount: AMOUNT,
   extraScavenge: { ints: { count: [1, 1] } },
   freeScavenge: NONE,
+  sanityWildcard: NONE,
   marketPriceModifier: {
     ints: { buyPercent: [-99], sellPercent: [-99] },
   },
@@ -925,6 +926,7 @@ const TURN_ACTIVATIONS = new Set(['extraScavenge', 'freeScavenge'])
 const SPECIALIZATION_PASSIVES = new Set([
   'craftMaterialDiscount',
   'marketPriceModifier',
+  'sanityWildcard',
   ...TURN_ACTIVATIONS,
 ])
 /** Formatos da FEAT-60 que uma habilidade não tem. */
