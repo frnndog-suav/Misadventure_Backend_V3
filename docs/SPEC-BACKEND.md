@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.177 · **Data:** 2026-12-30
+> **Versão da spec:** 1.178 · **Data:** 2026-12-30
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -835,7 +835,7 @@ README 6.5, 12.2 e 13.3, CONTRATO 1.191 (aditivo da FEAT-57), FEAT-11 e FEAT-57.
 
 ### FEAT-60 — Efeitos das especializações (README 8.2, 8.8, 13, B.39)
 
-Planejamento de 2026-12-30, aprovado pelo autor. Contrato: lotes 0 e 1 `validado` (v1.198); lote 2 `validado` (v1.203); lote 3 `implementado (BE)` (v1.206), lote 4 `implementado (BE)` (v1.208), lote 5 `implementado (BE)` (v1.210) e lote 6 `proposto (BE)` (v1.211), todos sem validação do frontend. Decisões: D-249 a D-259, D-261 a D-263, D-264 a D-265, D-266 a D-268. Altera REQ-275 e REQ-330: cada especialização ganha `effects` e `description` quando o efeito dela funciona.
+Planejamento de 2026-12-30, aprovado pelo autor. Contrato: lotes 0 e 1 `validado` (v1.198); lote 2 `validado` (v1.203); lote 3 `implementado (BE)` (v1.206), lote 4 `implementado (BE)` (v1.208), lote 5 `implementado (BE)` (v1.210) e lote 6 `implementado (BE)` (v1.212), todos sem validação do frontend. Decisões: D-249 a D-259, D-261 a D-263, D-264 a D-265, D-266 a D-268. Altera REQ-275 e REQ-330: cada especialização ganha `effects` e `description` quando o efeito dela funciona.
 
 **Lotes.** Só os lotes 0 a 6 têm requisitos. Os outros são detalhados antes de começar, com textos, números e variantes aprovados pelo autor.
 
@@ -1810,12 +1810,12 @@ Proposta na v1.209, sem esperar a resposta do frontend (D-259).
 
 Proposta na v1.211, sem esperar a resposta do frontend (D-259).
 
-- [ ] **T-301 — Curas e consumíveis mais fortes (REQ-387, REQ-388, REQ-390, D-266).** TDD: item, habilidade, gatilho, combate, soma de percentuais, arredondamento, etiqueta, bomba em todos os inimigos e trava.
-- [ ] **T-302 — Consumível em aliado (REQ-389).** TDD: mesma zona, outra zona, caído, combate, custo de quem usa, status no alvo, evento e recusa.
-- [ ] **T-303 — Construtor, Inventor e Ladrão (REQ-391, REQ-392, REQ-394, REQ-395).** TDD: teto, equipamento sem refino, mínimo 1, oferta igual ao custo, compra, venda, bolsa cheia, grupo e semente.
-- [ ] **T-304 — Vasculhar (REQ-393, D-267).** TDD: 0 pontos, segundo uso, vez seguinte, reabertura, deck vazio, inventário cheio e ação recusada.
-- [ ] **T-305 — Editor, conteúdo e textos (REQ-346, REQ-396).** Regras por fonte, importação, conteúdo pendente, EFEITOS-CATALOGO e PROMPT-GERACAO-DE-CARTAS.
-- [ ] **T-306 — Entrega do lote 6.** Testes do lote uma vez, campanhas de teste, `client.http`, `contract-version.ts` e situação `implementado (BE)`.
+- [x] **T-301 — Curas e consumíveis mais fortes (REQ-387, REQ-388, REQ-390, D-266).** TDD: item, habilidade, gatilho, combate, soma de percentuais, arredondamento, etiqueta, bomba em todos os inimigos e trava.
+- [x] **T-302 — Consumível em aliado (REQ-389).** TDD: mesma zona, outra zona, caído, combate, custo de quem usa, status no alvo, evento e recusa.
+- [x] **T-303 — Construtor, Inventor e Ladrão (REQ-391, REQ-392, REQ-394, REQ-395).** TDD: teto, equipamento sem refino, mínimo 1, oferta igual ao custo, compra, venda, bolsa cheia, grupo e semente.
+- [x] **T-304 — Vasculhar (REQ-393, D-267).** TDD: 0 pontos, segundo uso, vez seguinte, reabertura, deck vazio, inventário cheio e ação recusada.
+- [x] **T-305 — Editor, conteúdo e textos (REQ-346, REQ-396).** Regras por fonte, importação, conteúdo pendente, EFEITOS-CATALOGO e PROMPT-GERACAO-DE-CARTAS.
+- [x] **T-306 — Entrega do lote 6.** Testes do lote uma vez, campanhas de teste, `client.http`, `contract-version.ts` e situação `implementado (BE)`.
 
 ## 8. Histórico
 
@@ -2102,3 +2102,4 @@ Proposta na v1.211, sem esperar a resposta do frontend (D-259).
 | 1.175 | 2026-12-30 | FEAT-60, lote 5 planejado: REQ-380 a REQ-386, D-264 a D-265, T-296 a T-300 (README B.39, CONTRATO v1.209, devlog 342). Textos e números aprovados pelo autor. Sem código. |
 | 1.176 | 2026-12-30 | FEAT-60, lote 5 entregue (T-296 a T-300, CONTRATO v1.210, devlog 342), sem validação do frontend. Os efeitos esperam em `test/fixtures/feat-60-pending.json` (D-259). |
 | 1.177 | 2026-12-30 | FEAT-60, lote 6 planejado: REQ-387 a REQ-396, D-266 a D-268, T-301 a T-306 (README B.39, CONTRATO v1.211, devlog 343). Textos e números aprovados pelo autor. Sem código. |
+| 1.178 | 2026-12-30 | FEAT-60, lote 6 entregue (T-301 a T-306, CONTRATO v1.212, devlog 343), sem validação do frontend. Os efeitos esperam em `test/fixtures/feat-60-pending.json` (D-259). |

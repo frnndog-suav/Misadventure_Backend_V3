@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.211 · **Data:** 2026-12-30
+> **Versão do contrato:** 1.212 · **Data:** 2026-12-30
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -6892,7 +6892,7 @@ Pico 30, trava cumprida e nenhum outro modificador.
 8. Trava não cumprida em qualquer das seis → valores sem o efeito.
 9. Salvar no Editor um item com um dos três formatos novos → `400 CONTENT_INVALID`.
 
-### Aditivo FEAT-60 — Lote 6: Sacerdote, Farmacêutico, Bombardeiro, Naturalista, Construtor, Inventor, Engenhoqueiro e Ladrão — `proposto (BE)`
+### Aditivo FEAT-60 — Lote 6: Sacerdote, Farmacêutico, Bombardeiro, Naturalista, Construtor, Inventor, Engenhoqueiro e Ladrão — `implementado (BE)`
 
 README 8.8 e B.39 (AM18 a AM20); SPEC-BACKEND REQ-387 a REQ-396. **Altera** `Activation`, `Trigger` e `EffectLimit` (FEAT-11), `PlayerState`, a ação `prepare`/`activate` e o conteúdo da FEAT-39. Sem rota nem código de erro novo. **Sem validação do frontend.** **Ordem de entrega:** o frontend precisa aceitar os formatos novos antes de eles entrarem no conteúdo.
 
@@ -6979,7 +6979,7 @@ Pico 30, trava cumprida e nenhum outro modificador.
 6. Construtor com armadura e escudo refinados → +2 de Defesa, com parcela em `modifierBreakdown`.
 7. Inventor com uma receita de 3 e 2 materiais → pede e gasta 2 e 1. Material de quantidade 1 → continua 1.
 8. Engenhoqueiro → `freeScavenge: true`; o primeiro Vasculhar da vez não muda `actionPoints`, o segundo gasta 1.
-9. Ladrão no mercado → item de 10 custa 9; a venda não muda. Vitória → `combatGoldRolled`, com `gold: 10` se `roll` ≥ 15 e 0 se não.
+9. Ladrão no mercado → item de 14 custa 12; a venda não muda. Vitória → `combatGoldRolled`, com `gold: 10` se `roll` ≥ 15 e 0 se não.
 10. Trava não cumprida em qualquer das oito → valores sem o efeito.
 11. Salvar no Editor um item com um dos formatos novos → `400 CONTENT_INVALID`.
 
@@ -7392,3 +7392,4 @@ interface ActivatableEffect {
 | 1.209 | 2026-12-30 | BE | Aditivo FEAT-60, lote 5, `proposto (BE)` (README B.39, AM16 a AM17): Rastreador, Metamorfo, Xamã, Guardião, Trovador e Explorador. Formatos novos `untilCombatOrTurnEnd`, `restoreVigorInZone` e `ignoreZoneEntryHarm`. `onEnterZoneFilter`, `onZoneActionUsed` e `onEnterThisZone` passam a executar. **Sem validação do frontend.** |
 | 1.210 | 2026-12-30 | BE | Aditivo FEAT-60, lote 5, `implementado (BE)`, sem mudança de formato nem de cenários e **sem validação do frontend**. Os efeitos e textos ainda não estão no conteúdo: até a gravação, no fim dos lotes, `GET /catalog/classes` segue com `effects: []` e `description: null` nessas especializações. |
 | 1.211 | 2026-12-30 | BE | Aditivo FEAT-60, lote 6, `proposto (BE)` (README B.39, AM18 a AM20): Sacerdote, Farmacêutico, Bombardeiro, Naturalista, Construtor, Inventor, Engenhoqueiro e Ladrão. Um gatilho, nove ativações e o limite `turn` novos; `activate` ganha `targetMemberId`; `activatableEffects`, `lastScavenge` e `market` ganham campos. **Sem validação do frontend.** |
+| 1.212 | 2026-12-30 | BE | Aditivo FEAT-60, lote 6, `implementado (BE)`, sem mudança de formato nem de cenários e **sem validação do frontend**. Os efeitos e textos ainda não estão no conteúdo: até a gravação, no fim dos lotes, `GET /catalog/classes` segue com `effects: []` e `description: null` nessas especializações. |

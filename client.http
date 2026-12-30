@@ -849,3 +849,21 @@ Content-Type: application/json
 Idempotency-Key: {{$guid}}
 
 {"type":"move","zoneId":"base.whispering-woods"}
+
+### FEAT-60, lote 6 - campanha do lote (node test/prepare-feat-60.cjs lote-6; preencher party60)
+# @name lot6Party
+GET {{baseUrl}}/parties/{{party60}}
+
+### FEAT-60, lote 6 - poção num aliado (campanha pharmacist; preencher ally60 com o id do ajudante)
+POST {{baseUrl}}/parties/{{party60}}/actions
+Content-Type: application/json
+Idempotency-Key: {{$guid}}
+
+{"type":"prepare","operation":"activate","cardId":"base.red-potion","effectIndex":0,"targetMemberId":"{{ally60}}"}
+
+### FEAT-60, lote 6 - Vasculhar (campanhas naturalist e gadgeteer)
+POST {{baseUrl}}/parties/{{party60}}/actions
+Content-Type: application/json
+Idempotency-Key: {{$guid}}
+
+{"type":"scavenge","cardId":"base.montressor-iron"}

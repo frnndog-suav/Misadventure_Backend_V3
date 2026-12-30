@@ -1,7 +1,7 @@
-// T-278, T-283, T-289, T-295 e T-300. Campanhas da FEAT-60 (lotes 0 a 5): usadas no E2E e, pela linha de
+// T-278, T-283, T-289, T-295, T-300 e T-306. Campanhas da FEAT-60 (lotes 0 a 6): usadas no E2E e, pela linha de
 // comando, para criar os grupos de validação na API que o autor já subiu.
 // Uso: node test/prepare-feat-60.cjs [chaves]   (FEAT60_API_URL muda a API)
-// Para criar só um lote, use: node test/prepare-feat-60.cjs lote-2 (até lote-5)
+// Para criar só um lote, use: node test/prepare-feat-60.cjs lote-2 (até lote-6)
 /* global require, module, process, console, fetch, structuredClone, AbortSignal, URL */
 /* eslint-disable @typescript-eslint/no-require-imports */
 const assert = require('node:assert/strict')
@@ -17,6 +17,14 @@ const BASE = {
   enchantmentMaterial: '123-123-123.lingote-de-ferro',
   city: 'base.crown-city',
   forest: 'base.whispering-woods',
+  herb: 'base.healing-herb',
+  mine: 'base.dwarven-deeps',
+  tool: 'base.dwarven-pickaxe',
+  recipe: '123-123-123.patente-do-ovo-de-guarda',
+  straw: '123-123-123.palha-encantada',
+  feather: '123-123-123.pena-chamuscada',
+  armor: '123-123-123.tunica-de-linho-rustico',
+  shield: '123-123-123.broquel-de-carvalho-reforcado',
 }
 
 // Lote 2. As ações de conferência ficam nos E2E, sem gastar a vez dos saves.
@@ -271,6 +279,103 @@ const LOT_FIVE = [
   { key: 'locked-explorer', ...explorer, locked: true },
 ].map((s) => ({ expected: {}, ...s }))
 
+// Lote 6. `start`: zona em que o grupo começa; `items`: inventário por apelido;
+// `refined`: equipamento em uso com refino 1.
+const priest = {
+  spec: 'priest',
+  playerClass: 'cleric',
+  health: 10,
+  items: { potion: 2 },
+}
+const pharmacist = {
+  spec: 'pharmacist',
+  playerClass: 'alchemist',
+  health: 10,
+  items: { potion: 2 },
+  next: 'forest',
+  helper: { health: 10 },
+}
+const bomber = {
+  spec: 'bomber',
+  playerClass: 'alchemist',
+  items: { bomb: 2 },
+  types: ['beast', 'beast'],
+  combat: true,
+}
+const naturalist = {
+  spec: 'naturalist',
+  playerClass: 'druid',
+  health: 10,
+  items: { tool: 1, herb: 2 },
+  start: 'mine',
+}
+const builder = {
+  spec: 'builder',
+  playerClass: 'artificer',
+  refined: { torso: 'armor', shield: 'shield' },
+}
+const inventor = {
+  spec: 'inventor',
+  playerClass: 'artificer',
+  items: { recipe: 1, straw: 3, feather: 2 },
+  gold: 50,
+}
+const gadgeteer = {
+  spec: 'gadgeteer',
+  playerClass: 'artificer',
+  items: { tool: 1 },
+  start: 'mine',
+}
+const thief = {
+  spec: 'thief',
+  playerClass: 'rogue',
+  items: { potion: 2 },
+  gold: 50,
+  start: 'city',
+}
+const win = { combat: true, enemyHealth: 1 }
+const LOT_SIX = [
+  { key: 'priest', ...priest },
+  { key: 'pharmacist', ...pharmacist },
+  {
+    key: 'pharmacist-away',
+    ...pharmacist,
+    helper: { health: 10, away: true },
+  },
+  // Ferido antes, o ajudante recusaria o combate.
+  {
+    key: 'pharmacist-combat',
+    ...pharmacist,
+    combat: true,
+    helper: {},
+    allyHealth: 10,
+  },
+  { key: 'bomber', ...bomber },
+  { key: 'naturalist', ...naturalist },
+  { key: 'builder', ...builder },
+  { key: 'inventor', ...inventor },
+  { key: 'gadgeteer', ...gadgeteer },
+  { key: 'thief', ...thief },
+  { key: 'thief-combat', ...thief, ...win },
+  { key: 'locked-priest', ...priest, locked: true },
+  { key: 'locked-pharmacist', ...pharmacist, locked: true },
+  { key: 'locked-bomber', ...bomber, locked: true },
+  { key: 'locked-naturalist', ...naturalist, locked: true },
+  { key: 'locked-builder', ...builder, locked: true },
+  { key: 'locked-inventor', ...inventor, locked: true },
+  { key: 'locked-gadgeteer', ...gadgeteer, locked: true },
+  { key: 'locked-thief', ...thief, locked: true },
+  { key: 'locked-thief-combat', ...thief, ...win, locked: true },
+].map((s) => ({ expected: {}, ...s }))
+
+/** Todo o grupo começa nesta zona, com o preço do mercado sem variação. */
+function setupStart(state, { start }, ids) {
+  swapZones(state.dimension.map, state.members[0].player.zoneId, ids[start])
+  if (start === 'city') state.dimension.startingCityZoneId = ids.city
+  for (const { player } of state.members) player.zoneId = ids[start]
+  for (const market of state.markets ?? []) market.factorPercent = 100
+}
+
 /** Troca duas zonas de lugar; a que não está no mapa entra no lugar da outra. */
 function swapZones(map, from, to) {
   if (from === to) return
@@ -507,6 +612,7 @@ const SCENARIOS = [
   ...LOT_THREE,
   ...LOT_FOUR,
   ...LOT_FIVE,
+  ...LOT_SIX,
 ]
 
 const LOTS = {
@@ -514,6 +620,7 @@ const LOTS = {
   'lote-3': LOT_THREE,
   'lote-4': LOT_FOUR,
   'lote-5': LOT_FIVE,
+  'lote-6': LOT_SIX,
 }
 
 function preparePlayer(
@@ -528,6 +635,9 @@ function preparePlayer(
     hand = 3,
     peak = 30,
     smith,
+    items,
+    refined,
+    gold,
     playerClass = smith ? 'artificer' : 'warrior',
   },
   ids
@@ -554,6 +664,22 @@ function preparePlayer(
     discard: [],
   })
   delete player.equipmentStates
+  if (items)
+    player.inventory = Object.entries(items).map(([key, quantity]) => ({
+      cardId: ids[key],
+      quantity,
+    }))
+  if (gold) player.gold = gold
+  if (refined)
+    player.equipmentStates = Object.fromEntries(
+      Object.entries(refined).map(([slot, key]) => {
+        player.equipment[slot] = ids[key]
+        return [
+          slot,
+          { refinement: 1, enchantments: [], repairMarks: 0, broken: false },
+        ]
+      })
+    )
   if (sword || smith) player.equipment.weapon = ids.sword
   if (smith) {
     player.equipmentStates = {
@@ -583,6 +709,7 @@ function prepareState(saved, scenario, ids) {
     helper.player.vigor = scenario.helper.vigor ?? helper.player.vigor
   }
   if (scenario.next) setupZones(state, scenario, ids)
+  if (scenario.start) setupStart(state, scenario, ids)
   state.turnOrder = [
     human.id,
     ...state.turnOrder.filter((id) => id !== human.id),
@@ -670,6 +797,8 @@ async function createCampaign({ api, change, ids = BASE }, scenario) {
         calmEnemies(state, scenario.enemyHealth)
         if (scenario.playerClass) setupTargets(state.combat, scenario)
         state.members[0].player.health = scenario.health ?? 26
+        if (scenario.allyHealth)
+          state.members[1].player.health = scenario.allyHealth
         return state
       })
       for (let i = 0; i < (scenario.uses ?? 0); i++) {

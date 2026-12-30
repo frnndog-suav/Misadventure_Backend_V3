@@ -3,7 +3,7 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { eq } from 'drizzle-orm'
 import request from 'supertest'
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { TCard } from '@/domain/catalog/enterprise/value-objects/card'
 import type { TEffect } from '@/domain/catalog/enterprise/value-objects/effect'
 import { DRIZZLE, type Database } from '@/infra/database/database.tokens'
@@ -33,6 +33,16 @@ const IDS = {
   city: 'fixture.gray-harbor',
   forest: 'fixture.whispering-grove',
   harmful: 'fixture.old-mine',
+  // Lote 6: a cidade de teste também tem o Vasculhar.
+  mine: 'fixture.gray-harbor',
+  tool: 'fixture.fishing-rod',
+  herb: 'fixture.herb',
+  bomb: 'fixture.bomb',
+  recipe: 'fixture.sword-blueprint',
+  straw: 'fixture.iron-ore',
+  feather: 'fixture.silver-fish',
+  armor: 'fixture.guardian-armor',
+  shield: 'fixture.oak-shield',
   // Lote 4: a mesma arma de teste, com uma habilidade por especialização.
   ...Object.fromEntries(
     ['bow', 'claws', 'dragon', 'shadow', 'channel', 'curse', 'spirit'].map(
@@ -79,6 +89,9 @@ const DESCRIPTIONS = {
     'Com uma espada em uso, ganhe +10 de Precisão. No seu primeiro ataque de cada turno, compre 1 carta de atributo, até 2 por combate.',
   gladiator: 'Em combate, ganhe +1 de Ataque ao fim de cada ciclo, até +4.',
 }
+
+// Cada cenário cria várias campanhas: 5 s não bastam com a máquina ocupada.
+vi.setConfig({ testTimeout: 20_000 })
 
 describe('FEAT-60: efeitos das especializações, com o conteúdo de fábrica', () => {
   let ctx: Awaited<ReturnType<typeof createContentApp>>
@@ -243,6 +256,36 @@ describe('FEAT-60: efeitos das especializações, com o conteúdo de fábrica', 
           },
         ],
       })
+      // Lote 6: erva e bomba, e uma receita de 3 e 2 materiais.
+      await edit('item.json', IDS.recipe, {
+        recipe: {
+          equipmentId: IDS.sword,
+          materials: [
+            { cardId: IDS.straw, quantity: 3 },
+            { cardId: IDS.feather, quantity: 2 },
+          ],
+          gold: 15,
+          consumed: false,
+        },
+      })
+      const itemPath = join(root, 'fixture', 'item.json')
+      const items = JSON.parse(await readFile(itemPath, 'utf8'))
+      const potion = items.find(({ id }: { id: string }) => id === IDS.potion)
+      const variant = (id: string, tags: string[], activation: object) => ({
+        ...potion,
+        id,
+        tags,
+        stockPrice: null,
+        effects: [{ ...potion.effects[0], activation: [activation] }],
+      })
+      await writeFile(
+        itemPath,
+        JSON.stringify([
+          ...items,
+          variant(IDS.herb, ['Erva'], { kind: 'heal', amount: 3 }),
+          variant(IDS.bomb, ['Bomba'], { kind: 'effectDamage', amount: 10 }),
+        ])
+      )
       await edit('equipment.json', IDS.sword, {
         enchantment: { slots: [{ kind: 'effect', minRefinement: 3 }] },
       })
@@ -297,7 +340,7 @@ describe('FEAT-60: efeitos das especializações, com o conteúdo de fábrica', 
       ({ label }: { label: string }) => label === 'Cavaleiro'
     )
 
-  it('REQ-346 — cenário 1: o catálogo traz efeitos e textos do Guerreiro e dos lotes 2 a 5', async () => {
+  it('REQ-346 — cenário 1: o catálogo traz efeitos e textos do Guerreiro e dos lotes 2 a 6', async () => {
     const classes = await api('/catalog/classes')
     const options = (playerClass: string) =>
       classes.find(
@@ -340,13 +383,21 @@ describe('FEAT-60: efeitos das especializações, com o conteúdo de fábrica', 
       ['druid', 'guardian'],
       ['bard', 'troubadour'],
       ['ranger', 'explorer'],
+      ['cleric', 'priest'],
+      ['alchemist', 'pharmacist'],
+      ['alchemist', 'bomber'],
+      ['druid', 'naturalist'],
+      ['artificer', 'builder'],
+      ['artificer', 'inventor'],
+      ['artificer', 'gadgeteer'],
+      ['rogue', 'thief'],
     ]) {
       const option = options(cls).find((s: { id: string }) => s.id === id)
       expect(option.description).toEqual(expect.any(String))
       expect(option.effects.length).toBeGreaterThan(0)
     }
     expect(
-      options('cleric').find(({ id }: { id: string }) => id === 'priest')
+      options('cleric').find(({ id }: { id: string }) => id === 'inquisitor')
     ).toMatchObject({ effects: [], description: null })
   })
 
@@ -988,6 +1039,193 @@ describe('FEAT-60: efeitos das especializações, com o conteúdo de fábrica', 
       expect(response.body.error.code).toBe('CONTENT_INVALID')
       expect(response.body.error.details.fields).toContainEqual({
         path,
+        message: 'Variação de efeito desconhecida.',
+      })
+    }
+  })
+
+  // Lote 6.
+  const using = (id: string, cardId: string, extra: object = {}) =>
+    act(id, {
+      type: 'prepare',
+      operation: 'activate',
+      cardId,
+      effectIndex: 0,
+      ...extra,
+    })
+  const inCombat = async (id: string, targetId?: string) => {
+    const { combat } = await api('/parties/' + id)
+    return act(id, {
+      type: 'activateCombatEffect',
+      combatId: combat.id,
+      turnId: combat.turn.id,
+      effectId: combat.effects[0].effectId,
+      ...(targetId && { targetId }),
+    })
+  }
+  const scavenge = (id: string) =>
+    act(id, { type: 'scavenge', cardId: IDS.feather })
+
+  it('REQ-387 — lote 6, cenário 2: Sacerdote cura mais, menos ao Recuperar', async () => {
+    const health = async (key: string) => {
+      const [item, rest] = [await campaign(key), await campaign(key)]
+      return [
+        player(await using(item.id, IDS.potion)).health,
+        player(await act(rest.id, { type: 'recover', option: 'none' })).health,
+      ]
+    }
+    const [cured, rested] = await health('priest')
+    const [plain, plainRest] = await health('locked-priest')
+    expect([cured, plain]).toEqual([16, 15])
+    expect(rested).toBe(plainRest)
+  })
+  it('REQ-389 — lote 6, cenário 3: Farmacêutico cura o aliado da zona', async () => {
+    const party = await campaign('pharmacist')
+    const allyId = party.members[1].id
+    expect(player(party).activatableEffects).toMatchObject([
+      { cardId: IDS.potion, allyTargetIds: [allyId] },
+    ])
+    const healed = await using(party.id, IDS.potion, { targetMemberId: allyId })
+    expect([0, 1].map((i) => player(healed, i).health)).toEqual([10, 17])
+
+    const away = await campaign('pharmacist-away')
+    expect(player(away).activatableEffects[0].allyTargetIds).toEqual([])
+    await expect(
+      using(away.id, IDS.potion, { targetMemberId: away.members[1].id })
+    ).rejects.toThrow('targetUnavailable')
+
+    const fight = await campaign('pharmacist-combat')
+    const targets = fight.members.map(({ id }: { id: string }) => id)
+    expect(fight.combat.effects[0].targetIds).toEqual(targets)
+    const after = await inCombat(fight.id, targets[1])
+    expect(player(after, 1).health).toBe(17)
+  })
+  it('REQ-390 — lote 6, cenário 4: Bombardeiro atinge todos', async () => {
+    const party = await campaign('bomber')
+    expect(party.combat.effects[0].targetIds).toEqual([])
+    const after = await inCombat(party.id)
+    expect(
+      after.combat.enemies.map(({ health }: { health: number }) => health)
+    ).toEqual([485, 485])
+  })
+  it('REQ-393 — lote 6, cenário 5: Naturalista leva a carta extra', async () => {
+    const { id } = await campaign('naturalist')
+    const first = player(await scavenge(id)).lastScavenge
+    expect(first).toMatchObject({
+      found: true,
+      extra: { cardId: expect.any(String), delivery: 'inventory' },
+    })
+    expect(player(await scavenge(id)).lastScavenge.extra).toBeNull()
+    expect(player(await using(id, IDS.herb)).health).toBe(14)
+  })
+  it('REQ-391 — lote 6, cenário 6: Construtor soma os refinados', async () => {
+    expect(parcels(await campaign('builder'), 'Construtor')).toEqual([
+      ['defense', 2],
+    ])
+  })
+  const craft = async (key: string) => {
+    const { id } = await campaign(key)
+    const before = player(await api('/parties/' + id))
+    const after = player(
+      await act(id, {
+        type: 'artificerWorkshop',
+        operations: [{ operation: 'craft', inventorySlotIndex: 0 }],
+      })
+    )
+    return [before.blacksmith.recipes[0].materials, after.inventory].map(
+      (list: { cardId: string; quantity: number }[]) =>
+        [IDS.straw, IDS.feather].map(
+          (cardId) =>
+            list.find((entry) => entry.cardId === cardId)?.quantity ?? 0
+        )
+    )
+  }
+  it('REQ-392 — lote 6, cenário 7: Inventor gasta menos', async () => {
+    expect(await craft('inventor')).toEqual([
+      [2, 1],
+      [1, 1],
+    ])
+  })
+  it('REQ-393 — lote 6, cenário 8: Engenhoqueiro vasculha de graça', async () => {
+    const party = await campaign('gadgeteer')
+    expect(player(party).freeScavenge).toBe(true)
+    const first = await scavenge(party.id)
+    expect(first.turn.actionPoints).toBe(party.turn.actionPoints)
+    expect(player(first).freeScavenge).toBe(false)
+    const second = await scavenge(party.id)
+    expect(second.turn.actionPoints).toBe(party.turn.actionPoints - 1)
+  })
+  it('REQ-394 — lote 6, cenário 9: Ladrão paga menos e rola na vitória', async () => {
+    const party = await campaign('thief')
+    const { market } = player(party)
+    const plain = player(await campaign('locked-thief')).market
+    expect(market.priceModifiers).toEqual({ buyPercent: -15, sellPercent: 0 })
+    expect(market.stock.map(({ price }: { price: number }) => price)).toEqual(
+      plain.stock.map(({ price }: { price: number }) =>
+        Math.ceil((price * 85) / 100)
+      )
+    )
+    expect(market.sellOffers).toEqual(plain.sellOffers)
+    const rod = market.stock.find(
+      ({ cardId }: { cardId: string }) => cardId === IDS.tool
+    )
+    expect(rod.price).toBe(17)
+    const bought = await act(party.id, {
+      type: 'visitMarket',
+      operations: [{ operation: 'buyStock', cardId: IDS.tool, quantity: 1 }],
+    })
+    expect(player(bought).gold).toBe(33)
+
+    const fight = await campaign('thief-combat')
+    const won = await inTurn(fight.id, 'combatAttack')
+    const rolls = won.combatUpdates.filter(
+      ({ type }: { type: string }) => type === 'combatGoldRolled'
+    )
+    expect(rolls).toHaveLength(1)
+    expect(rolls[0].gold).toBe(rolls[0].roll >= 15 ? 10 : 0)
+    expect(player(won).gold).toBe(50 + rolls[0].gold)
+  })
+  it('REQ-396 — lote 6, cenário 10: sem trava', async () => {
+    const pharmacist = await campaign('locked-pharmacist')
+    expect(player(pharmacist).activatableEffects[0].allyTargetIds).toEqual([])
+    const bomber = await campaign('locked-bomber')
+    expect(bomber.combat.effects[0].targetIds).toHaveLength(2)
+    const herbal = await campaign('locked-naturalist')
+    expect(player(await scavenge(herbal.id)).lastScavenge.extra).toBeNull()
+    expect(player(await using(herbal.id, IDS.herb)).health).toBe(13)
+    expect(parcels(await campaign('locked-builder'), 'Construtor')).toEqual([])
+    expect(await craft('locked-inventor')).toEqual([
+      [3, 2],
+      [0, 0],
+    ])
+    expect(player(await campaign('locked-gadgeteer')).freeScavenge).toBe(false)
+    const fight = await campaign('locked-thief-combat')
+    const won = await inTurn(fight.id, 'combatAttack')
+    expect(
+      won.combatUpdates.map(({ type }: { type: string }) => type)
+    ).not.toContain('combatGoldRolled')
+  })
+  it('REQ-396 — lote 6, cenário 11: o Editor recusa os formatos em item', async () => {
+    for (const activation of [
+      { kind: 'healingBonus', percent: 30 },
+      { kind: 'freeScavenge' },
+      { kind: 'marketPriceModifier', buyPercent: -15, sellPercent: 0 },
+      { kind: 'rollGold', minimum: 15, amount: 10 },
+    ] as const) {
+      const response = await request(server())
+        .post('/lab/content/collections/fixture/cards')
+        .send(
+          toCardInput(
+            makeItemCard({
+              id: 'fixture.invalid-lot-6',
+              effects: [makeEffect({ activation: [activation] })],
+            })
+          )
+        )
+        .expect(400)
+      expect(response.body.error.code).toBe('CONTENT_INVALID')
+      expect(response.body.error.details.fields).toContainEqual({
+        path: 'effects.0.activation.0',
         message: 'Variação de efeito desconhecida.',
       })
     }

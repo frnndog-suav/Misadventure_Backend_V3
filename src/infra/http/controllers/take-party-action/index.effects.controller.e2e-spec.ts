@@ -304,6 +304,7 @@ describe('FEAT-11 — efeitos e status (e2e)', () => {
             },
           ],
         },
+        allyTargetIds: [],
       },
     ])
   })
