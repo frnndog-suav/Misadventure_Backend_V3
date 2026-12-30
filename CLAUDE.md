@@ -155,6 +155,7 @@ Ambiente descartável do jogo no Docker, **um só para os dois repositórios**, 
 - Entra sempre o último commit dos dois lados. Avise o que não está commitado, mas não commite por isso. Não implemente, não corrija código e não crie saves, cartas nem cenários para ele.
 - Nada criado lá volta para o projeto. Desligar apaga tudo, e ele não volta sozinho depois de reiniciar o PC.
 - Só a porta 8090: se estiver ocupada, pare e diga quem usa. Não toque em `misadventures-postgres`, `misadventures-assets` nem nos servidores locais.
+- O `sweep` roda sozinho ao abrir ou retomar uma sessão (hook `SessionStart`): só apaga a sobra de um ambiente que já parou. É a única ação automática permitida.
 - Nunca dois `on` ao mesmo tempo, contando o frontend. Se falhar, diga o motivo e pare; o script só é ajustado no frontend.
 - Mudou algo da lista da D-260 (`Dockerfile`, pasta ou formato das migrações, versão do Postgres, variável de ambiente, rotas de validação)? Termine com um **AVISO DE FRONTEND**.
 

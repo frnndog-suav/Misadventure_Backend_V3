@@ -11,7 +11,7 @@ Registrar o ambiente de teste descartável criado no repositório do frontend e 
 - Regras do autor e lista do que o ambiente espera deste repositório: **D-260**.
 - O script não é copiado nem alterado aqui. Daqui só se executam os três comandos dele.
 - O script fica fora desta pasta, e a guarda de escopo bloqueava a execução. O autor autorizou em 2026-12-30: os três comandos, com o texto exato, e a leitura do repositório do frontend quando for necessária. Escrever lá continua proibido e bloqueado.
-- O `sweep` ao abrir uma sessão **não foi ligado**: espera a decisão do autor.
+- O `sweep` roda sozinho, em segundo plano, ao abrir ou retomar uma sessão de trabalho aqui (autorizado pelo autor em 2026-12-30).
 - Pela leitura do script, o `sweep` não apaga uma build em andamento: ele para se houver um contêiner ligado com o nome do ambiente, e o que gera as builds tem esse nome. Resta uma janela curta no começo do `on`, antes de esse contêiner subir.
 
 ## Conferência da lista com o commit `a9d7da0`
@@ -51,7 +51,7 @@ O `on` mostra a URL (http://localhost:8090), os commits e os avisos. O `off` con
 
 ## Pendências
 
-- Decisão do autor sobre o `sweep` ao abrir uma sessão.
+- Conferir o `sweep` automático na próxima sessão aberta: a configuração foi validada só na forma, sem execução.
 - Ligar a partir daqui, desligar e reiniciar o PC ainda não foram testados.
 
 Commit sugerido: `chore/register shared test environment`

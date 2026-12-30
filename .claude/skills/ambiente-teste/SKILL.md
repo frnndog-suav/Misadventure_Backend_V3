@@ -19,7 +19,7 @@ Um por chamada, no Bash, **exatamente** assim (sem `cd`, redirecionamento, encad
 | "liga", "sobe", "atualiza" | `node D:/Github/Misadventure_Frontend_V3/scripts/test-env.mjs on` |
 | "desliga", "derruba", "apaga" | `node D:/Github/Misadventure_Frontend_V3/scripts/test-env.mjs off` |
 
-O `sweep` apaga a sobra de um ambiente que já parou. Só rode se o autor pedir.
+O `sweep` apaga a sobra de um ambiente que já parou. Ele já roda sozinho ao abrir a sessão; fora disso, só se o autor pedir.
 
 O pedido já é a autorização: não peça confirmação, nem para desligar. Se não der para saber se é ligar ou desligar, pergunte. "Liga o backend" ou "sobe o banco" não é este ambiente.
 
