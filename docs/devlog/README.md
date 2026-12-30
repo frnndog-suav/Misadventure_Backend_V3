@@ -356,3 +356,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 326 | FEAT-39 e FEAT-56 a FEAT-59 | [Campanhas adicionais de integração](326-integracao-adicional.md) | validação parcial |
 | 327 | FEAT-57 e FEAT-59 | [Revelação em combate e análise do descarte](327-integracao-adicional.md) | validação parcial |
 | 328 | FEAT-57 | [Migalha de Sorte](328-migalha-de-sorte.md) | aguardando revisão |
+| 329 | FEAT-57 e FEAT-59 | [FEAT-57 validada e preparo da revelação](329-FEAT-57-validada.md) | aguardando revisão |

@@ -142,6 +142,29 @@ async function main() {
       console.log(JSON.stringify({ pile: await prepareDiscard() }))
       return
     }
+    // Cenario 5: revelar em jogo. Exige a carta publicada.
+    if (process.argv.includes('--reveal')) {
+      const report = COLLECTION + '.laudo-em-branco'
+      await api('/catalog/cards/' + report)
+      const reveal = await fight('Laudo em Branco', KING)
+      await change(reveal, (state) => {
+        state.members[0].player.inventory = [{ cardId: report, quantity: 2 }]
+      })
+      const { combat } = await api('/parties/' + reveal)
+      console.log(
+        JSON.stringify({
+          reveal,
+          revealedInfo: combat.enemies[0].revealedInfo,
+          boostTargetIds: combat.boostTargetIds,
+          effects: combat.effects.map(({ effectId, origin, targetIds }) => ({
+            effectId,
+            origin,
+            targetIds,
+          })),
+        })
+      )
+      return
+    }
     if (extra) {
       if (
         !pair ||

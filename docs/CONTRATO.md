@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.191 · **Data:** 2026-12-30
+> **Versão do contrato:** 1.192 · **Data:** 2026-12-30
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -6393,7 +6393,7 @@ type CombatAction =
 6. Mudar de ciclo não renova. Na próxima vez do jogador, volta a `true`.
 7. Combate na vez de outro participante: vale o uso que restou desde a última vez do jogador.
 
-### FEAT-57 — Cartas do descarte — `implementado (BE)`
+### FEAT-57 — Cartas do descarte — `validado`
 
 README 6.5; SPEC-FRONTEND T-394. **Altera** `PlayerState` (FEAT-09).
 
@@ -6420,7 +6420,7 @@ interface PlayerState {
 4. Um efeito que tira uma carta do meio → as outras mantêm a ordem.
 5. Encerrar e reabrir a sessão → mesma lista, na mesma ordem.
 
-### Aditivo FEAT-57 — Busca de atributo no descarte — `implementado (BE)`
+### Aditivo FEAT-57 — Busca de atributo no descarte — `validado`
 
 Em aventura, Preparar com operação activate (FEAT-11) aceita consumível do inventário sem gatilho, custo único consumeSelf, duração imediata e ativação única searchAttribute com source discardPile, count 1 e shuffle false. A primeira carta compatível na ordem da pilha vai ao fim da mão. Não há escolha de cópia. Preservar a ordem restante e os IDs da mão. Sem correspondência, omitir a oferta e devolver 409 ACTION_NOT_ALLOWED com details.reason igual a attributeNotInDiscard, sem consumir o item.
 
@@ -6894,3 +6894,4 @@ interface ActivatableEffect {
 | 1.189 | 2026-12-29 | FE | Dois aditivos da FEAT-39, FEAT-56 e FEAT-58 validados com a API v1.188. FEAT-57 (cenário 4) e FEAT-59 (cenário 5) seguem em validação. Sem alteração da API. |
 | 1.190 | 2026-12-29 | BE e FE | Aditivo FEAT-57, busca unitária no descarte em aventura e recusa attributeNotInDiscard. |
 | 1.191 | 2026-12-30 | BE | Aditivo FEAT-57 (busca no descarte) `implementado (BE)` (T-270), sem mudança de formato. Esclarecido o caso de mão com limite ativo. |
+| 1.192 | 2026-12-30 | FE | FEAT-57 e aditivo `validado`: cenário 4 e recusa `attributeNotInDiscard` contra a API real (health 1.191), sem MSW (devlog 593). O caso de mão com limite ativo fica com os testes do backend. FEAT-59 (cenário 5) segue em validação. Sem mudança de formato. |
