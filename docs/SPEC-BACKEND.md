@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.168 · **Data:** 2026-12-30
+> **Versão da spec:** 1.169 · **Data:** 2026-12-30
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -1211,6 +1211,8 @@ Exemplos abaixo: Guerreiro com Pico 30, vida máxima 26 e nenhum outro modificad
 
 - **D-258 — Bônus do Demonologista depois do uso.** O gatilho resolve quando a habilidade termina. Pró: a prévia e o custo da habilidade não mudam no meio do uso, e o ataque básico do mesmo turno já recebe o bônus. Contra: a habilidade que pagou a vida não fica mais forte.
 
+- **D-259 — Lotes 3 a 9 sem parar no frontend (autor, 2026-12-30).** Depois da resposta do frontend à proposta do lote 3, os lotes seguem em sequência, sem aviso ao frontend por lote. Cada lote entregue fica marcado aqui como "sem validação do frontend", e um único pedido de validação sai no fim de todos. O conteúdo com formatos novos só é gravado no fim, porque o cliente atual recusa a resposta inteira. Continuam valendo a aprovação do autor para os textos e números dos lotes 4 a 8 e para a tabela de cartas do lote 9. Pró: o autor não precisa fazer a ponte a cada lote. Contra: um problema de formato pode aparecer só no fim e atingir vários lotes; o autor está ciente.
+
 ## 4. Tarefas
 
 A entrega do Momento 2 termina com a pausa obrigatória do ROADMAP §3. O autor testa a versão com um humano e ajudantes de IA antes de autorizar explicitamente o Momento 3. A FEAT-25 a FEAT-28 e seus trabalhos preparatórios ficam bloqueados até essa autorização.
@@ -1714,7 +1716,7 @@ Acordo confirmado na v1.201. O frontend aceitou os dois gatilhos na T-437 antes 
 
 **Lote 3 — Condições de combate**
 
-O código espera o `acordado` da v1.204; a gravação do conteúdo (T-288) espera o frontend aceitar os cinco formatos.
+O código espera a resposta do frontend à v1.204. A gravação do conteúdo (T-288) fica para o fim dos lotes (D-259). Sem validação do frontend até agora: lotes 3 a 9.
 
 - [ ] **T-284 — Mão, inventário e aura do Menestrel (REQ-362, REQ-365, D-256).** TDD: limites 0, 1, 2 e 3, cópias empilhadas, montaria, solo, grupo, dois Menestréis e ordem do primeiro ciclo.
 - [ ] **T-285 — Vida do alvo e primeiro ataque (REQ-363, REQ-364, D-256, D-257).** TDD: metade exata, Área, duas condições, erro, habilidade com e sem Poder, alvo que agiu, turno perdido, ataque livre, reabertura, save antigo, prévia do Reforço e simulação da IA.
@@ -1999,3 +2001,4 @@ O código espera o `acordado` da v1.204; a gravação do conteúdo (T-288) esper
 | 1.166 | 2026-12-30 | FEAT-60, T-283. Lote 2 entregue: cenários em E2E, 17 campanhas e CONTRATO v1.202 `implementado (BE)` (devlog 336). |
 | 1.167 | 2026-12-30 | FEAT-60, lote 2 `validado` pelo frontend (T-438, CONTRATO v1.203, devlog 337). Sem código. |
 | 1.168 | 2026-12-30 | FEAT-60, lote 3 planejado: REQ-362 a REQ-370, D-256 a D-258, T-284 a T-289 (README B.39, CONTRATO v1.204, devlog 338). Sem código. |
+| 1.169 | 2026-12-30 | D-259: lotes 3 a 9 da FEAT-60 em sequência, com validação única do frontend no fim. Sem código. |

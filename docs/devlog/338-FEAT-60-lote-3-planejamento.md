@@ -34,3 +34,7 @@ Conferência documental. Valores dos cenários calculados com os modificadores b
 Aditivo do lote 3 `proposto (BE)`. O código espera o `acordado`; o conteúdo espera o aviso de que o cliente aceita os cinco formatos novos.
 
 Commit: `docs/plan feat-60 lot 3 specialization effects`
+
+## Execução dos próximos lotes
+
+Pedido do autor depois desta etapa (D-259): com a resposta do frontend ao lote 3, os lotes 3 a 9 seguem em sequência, sem aviso por lote. Um pedido único de validação sai no fim.
