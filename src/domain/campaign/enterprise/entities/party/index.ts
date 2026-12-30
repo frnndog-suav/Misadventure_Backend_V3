@@ -60,6 +60,7 @@ import type {
 } from '@/domain/catalog/enterprise/value-objects/effect'
 import {
   combatAurasOf,
+  strongestAuras,
   dependsOnTarget,
   passiveApplies,
   type TCombatAura,
@@ -95,6 +96,7 @@ import {
   cycleOrder,
   nextCombatTurn,
   enemyWithModifiers,
+  withEnemyAura,
   type CombatGroupParticipant,
   enemyDefeatNotices,
   registerCombatAbility,
@@ -3363,6 +3365,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         entry.kind === 'elementalAdvantageOverride' ? [entry.percent] : []
       ),
       extraAttacks: extraAttacksOf(passives),
+      enemyAura: this.enemyAuraOf([player], cards),
       equippedSlots: EQUIPMENT_SLOTS.filter(
         (slot) => player.equipment[slot] !== null
       ),
@@ -3490,6 +3493,32 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         )
       : []
     return [...from(player), ...allies.flatMap((ally) => from(ally.player))]
+  }
+
+  /** A maior redução por modificador que estes donos impõem aos inimigos (REQ-368). */
+  private enemyAuraOf(
+    owners: readonly TPlayerState[],
+    cards: ReadonlyMap<string, TCard>
+  ) {
+    const auras = owners.flatMap((owner) => {
+      const { sources, context } = this.passiveSources(owner, cards)
+      return combatAurasOf(sources, context, 'enemyAuraFlat')
+    })
+    return [...strongestAuras(auras)].map(([modifier, { amount }]) => ({
+      modifier,
+      amount,
+    }))
+  }
+
+  /** Refaz a redução nos inimigos com quem está de pé agora (REQ-368). */
+  private refreshEnemyAura(
+    state: TCombatState,
+    cards: ReadonlyMap<string, TCard>
+  ): TCombatState {
+    const owners = state.group
+      ? this.standingCombatMembers(state).map(({ player }) => player)
+      : [this.props.members[this.combatMemberIndex(state.memberId)].player]
+    return withEnemyAura(state, this.enemyAuraOf(owners, cards), this.config)
   }
 
   /** As auras de um participante, para a composição fora do turno dele. */
@@ -3902,8 +3931,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       this.triggeredEffectChoice ||
       (!escaped && !combatIsTerminal(state, player.health))
     ) {
-      this.props.combat = state
       this.replaceActor(index, player)
+      this.props.combat = this.refreshEnemyAura(state, cards)
       return
     }
     const resolution = won ? 'victory' : down ? 'defeat' : 'escaped'
@@ -6323,7 +6352,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
   ): TCombatState {
     const player =
       this.props.members[this.combatMemberIndex(entry.initiatorMemberId)].player
-    return {
+    const state = {
       ...createCombat(
         entry.combatId,
         entry.card,
@@ -6336,7 +6365,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         priority,
         participants: entry.participantMemberIds.map((memberId) => ({
           memberId,
-          condition: 'standing',
+          condition: 'standing' as const,
           knockedOut: false,
           revived: false,
           peakDelta: 0,
@@ -6345,6 +6374,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         lastAttacker: {},
       },
     }
+    return this.refreshEnemyAura(state, cards)
   }
 
   private groupInitiative(
@@ -6654,6 +6684,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     if (player.health === 0)
       turnCompleted ||=
         memberId === state.turn.actorId || state.turn.attacksRemaining === 0
+    state = this.refreshEnemyAura(state, cards)
     this.props.combat = state
     if (this.triggeredEffectChoice || state.group?.areaReactions) return
     if (this.finishGroupIfTerminal(state, cards)) return

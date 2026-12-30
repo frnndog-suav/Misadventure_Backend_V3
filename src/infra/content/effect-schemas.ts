@@ -376,6 +376,10 @@ export const activationSchema = z.discriminatedUnion('kind', [
     kind: z.literal('combatAuraFlat'),
     changes: changesAmount,
   }),
+  z.strictObject({
+    kind: z.literal('enemyAuraFlat'),
+    changes: changesAmount,
+  }),
   z.strictObject({ kind: z.literal('extraEnchantment'), count: z.number() }),
   z.strictObject({
     kind: z.literal('restrictPayment'),

@@ -313,6 +313,11 @@ export type TActivation =
       kind: 'combatAuraFlat'
       changes: readonly TModifierChange<'amount'>[]
     }>
+  /** Reduz os inimigos do combate; entre auras, a maior redução (REQ-368). */
+  | Readonly<{
+      kind: 'enemyAuraFlat'
+      changes: readonly TModifierChange<'amount'>[]
+    }>
   /** README 25.3: encantamentos além do limite; só em especialização (REQ-345). */
   | Readonly<{ kind: 'extraEnchantment'; count: number }>
   | Readonly<{

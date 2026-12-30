@@ -4,7 +4,10 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { UniqueEntityID } from '@/core/entities/unique-entity-id'
 import { SeededRng } from '@/core/rng/seeded-rng'
-import type { TCombatUpdate } from '@/domain/campaign/enterprise/combat'
+import {
+  prepareEnemyAbility,
+  type TCombatUpdate,
+} from '@/domain/campaign/enterprise/combat'
 import { combatEstimate } from '@/domain/campaign/enterprise/ai-turn/risk'
 import { handCopiesOf } from '@/domain/campaign/enterprise/random-event'
 import {
@@ -323,6 +326,10 @@ function setup({
           targetId: party.combatSnapshot().combat!.enemies[target].id,
         }),
       }),
+    previewFight() {
+      party.loadSpecializations(catalog.classes)
+      return party.previewFight(combatCard, cardMap)
+    },
     boostable: () =>
       party.describeCombat(cardMap, catalog.classes)!.boostableCards,
     boostPreview: (target?: number) => {
@@ -2363,6 +2370,207 @@ describe('REQ-367: custo pago com vida', () => {
       player: { ...striker, health: 1 },
     })
     expect(specialized(await game.useAbility('rite'))).toEqual([])
+  })
+})
+
+const enemyAura = (amount: number) =>
+  passive([
+    { kind: 'enemyAuraFlat', changes: [{ modifier: 'accuracy', amount }] },
+  ])
+const illusionist = spec('illusionist', 'Ilusionista', [
+  enemyAura(-4),
+  easierEscape(-3),
+])
+
+describe('REQ-368: redução nos inimigos', () => {
+  const accurate = (accuracy: number): Partial<TEnemy> => ({
+    modifiers: { ...makeEnemy().modifiers, accuracy, celerity: 0 },
+  })
+  type Game = ReturnType<typeof setup>
+  const accuracies = (game: Game) =>
+    game.enemies().map(({ effectiveModifiers }) => effectiveModifiers.accuracy)
+
+  it('REQ-368: todos perdem 4, com mínimo 0, sem status e mesmo reabrindo', async () => {
+    const game = setup({
+      specializations: [illusionist],
+      blocks: [accurate(12), accurate(3)],
+    })
+    await game.start()
+    expect(accuracies(game)).toEqual([8, 0])
+    expect(game.enemies().flatMap(({ statuses }) => statuses)).toEqual([])
+    expect(game.escapeThreshold()).toBe(7)
+
+    game.reopen()
+    await game.endTurn()
+    expect(accuracies(game)).toEqual([8, 0])
+  })
+
+  it('REQ-368: sem a trava, nada muda', async () => {
+    const game = setup({
+      specializations: [illusionist],
+      deckLockMet: false,
+      enemy: accurate(12),
+    })
+    await game.start()
+    expect(accuracies(game)).toEqual([12])
+  })
+
+  it('REQ-368: a redução de Celeridade já vale na primeira ordem', async () => {
+    const slow = spec('slow', 'Lentidão', [
+      passive([
+        {
+          kind: 'enemyAuraFlat',
+          changes: [{ modifier: 'celerity', amount: -20 }],
+        },
+      ]),
+    ])
+    const enemy = {
+      modifiers: { ...makeEnemy().modifiers, attack: 0, celerity: 25 },
+    }
+    const order = async (specializations: TSpecializationDefinition[]) => {
+      const game = setup({ specializations, enemy })
+      await game.start()
+      return game.party().combatSnapshot().combat!.order[0] === me
+    }
+    expect(await order([])).toBe(false)
+    expect(await order([slow])).toBe(true)
+  })
+
+  it('REQ-368: entre auras vale a maior redução; outro debuff soma', async () => {
+    const debuff = makeEffect({
+      text: '−2 de Precisão.',
+      cost: [],
+      activation: [
+        {
+          kind: 'enemyModifierFlat',
+          changes: [{ modifier: 'accuracy', amount: -2 }],
+        },
+      ],
+      duration: { kind: 'untilNextCombatEnd' },
+      mark: 'debuff',
+    })
+    const game = setup({
+      specializations: [illusionist],
+      weapon: {
+        effects: [enemyAura(-3)],
+        abilities: [ability({ id: 'blind', power: null, effects: [debuff] })],
+      },
+      enemy: accurate(12),
+    })
+    await game.start()
+    expect(accuracies(game)).toEqual([8])
+    await game.useAbility('blind', 0)
+    expect(accuracies(game)).toEqual([6])
+  })
+
+  it('REQ-368: a habilidade do inimigo também perde a Precisão', async () => {
+    const accuracyUsed = async (
+      specializations: TSpecializationDefinition[]
+    ) => {
+      const game = setup({
+        specializations,
+        enemy: accurate(12),
+      })
+      await game.start()
+      const state = game.party().combatSnapshot().combat!
+      const [actor] = state.enemies
+      return prepareEnemyAbility(
+        state,
+        actor,
+        { ability: ability(), paid: actor, wounded: undefined },
+        0,
+        GAME_CONFIG_DEFAULTS
+      ).strike!.modifiers.accuracy
+    }
+    expect(await accuracyUsed([])).toBe(12)
+    expect(await accuracyUsed([illusionist])).toBe(8)
+  })
+
+  it('REQ-368: a fase nova do inimigo mantém a redução', async () => {
+    const game = setup({
+      specializations: [illusionist],
+      player: caster({ attack: 50 }),
+      enemy: {
+        ...accurate(12),
+        health: 100,
+        phases: [
+          {
+            healthBelowPercent: 90,
+            modifiers: { accuracy: 20 },
+          },
+        ],
+      },
+    })
+    await game.start()
+    await game.attack()
+    expect(game.enemies()[0].phase).toBe(1)
+    expect(accuracies(game)).toEqual([28])
+  })
+
+  it('REQ-368: em grupo, dois não somam, e o nocaute dos donos encerra', async () => {
+    const game = setup({
+      specializations: [illusionist],
+      enemy: accurate(12),
+    })
+    await game.start()
+    game.joinAllies({ specializations: [granted('illusionist')] })
+    await game.endTurn()
+    expect(accuracies(game)).toEqual([8])
+
+    const { group } = game.party().combatSnapshot().combat!
+    Object.assign(group!.participants[0], { condition: 'knockedOut' })
+    expect(accuracies(game)).toEqual([8])
+  })
+
+  it('REQ-368: quando o dono foge, os inimigos recuperam a Precisão', async () => {
+    const game = setup({
+      specializations: [illusionist],
+      player: { specializations: [] },
+      enemy: accurate(12),
+    })
+    await game.start()
+    game.joinAllies({ specializations: [granted('illusionist')] })
+    await game.endTurn()
+    expect(accuracies(game)).toEqual([8])
+
+    const { group } = game.party().combatSnapshot().combat!
+    Object.assign(group!.participants[1], { condition: 'escaped' })
+    await game.endTurn()
+    expect(accuracies(game)).toEqual([12])
+  })
+
+  it('REQ-368: quando o dono cai, os inimigos recuperam a Precisão', async () => {
+    const game = setup({
+      specializations: [illusionist],
+      player: { specializations: [] },
+      noEscape: true,
+      enemy: {
+        combatRules: { targetPriority: ['lowestHealth'] },
+        modifiers: {
+          ...makeEnemy().modifiers,
+          attack: 20,
+          accuracy: 1000,
+          celerity: 0,
+        },
+      },
+    })
+    await game.start()
+    game.joinAllies({ health: 1, specializations: [granted('illusionist')] })
+    await game.endTurn()
+    expect(
+      game.party().combatSnapshot().combat!.group!.participants[1].condition
+    ).toBe('knockedOut')
+    expect(accuracies(game)).toEqual([1000])
+  })
+
+  it('REQ-368 e REQ-370: a prévia da luta já conta a redução', () => {
+    const game = setup({
+      specializations: [illusionist],
+      enemy: accurate(12),
+    })
+    expect(
+      game.previewFight().state.enemies[0].effectiveModifiers.accuracy
+    ).toBe(8)
   })
 })
 

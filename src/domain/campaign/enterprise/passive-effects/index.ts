@@ -173,28 +173,30 @@ export type TCombatAura = Readonly<{
 
 export function combatAurasOf(
   sources: readonly Readonly<{ name: string; effects: readonly TEffect[] }>[],
-  context: TPassiveContext
+  context: TPassiveContext,
+  aura: 'combatAuraFlat' | 'enemyAuraFlat' = 'combatAuraFlat'
 ): TCombatAura[] {
   return sources.flatMap(({ name, effects }) =>
     effects.flatMap((effect) =>
       passiveApplies(effect, context)
         ? effect.activation.flatMap((entry) =>
-            entry.kind === 'combatAuraFlat'
-              ? [{ name, changes: entry.changes }]
-              : []
+            entry.kind === aura ? [{ name, changes: entry.changes }] : []
           )
         : []
     )
   )
 }
 
-/** Entre auras vale o maior valor por modificador (D-251 c); no empate, a primeira. */
+/**
+ * Entre auras vale o maior valor por modificador (D-251 c) ou, nos inimigos, a
+ * maior redução (REQ-368); no empate, a primeira.
+ */
 export function strongestAuras(auras: readonly TCombatAura[]) {
   const best = new Map<TModifier, { name: string; amount: number }>()
   for (const { name, changes } of auras)
     for (const { modifier, amount } of changes) {
       const current = best.get(modifier)
-      if (!current || amount > current.amount)
+      if (!current || Math.abs(amount) > Math.abs(current.amount))
         best.set(modifier, { name, amount })
     }
   return best

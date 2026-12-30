@@ -840,6 +840,9 @@ const combat = z.strictObject({
     )
     .optional(),
   struck: z.array(id).optional(),
+  enemyAura: z
+    .array(z.strictObject({ modifier: z.enum(MODIFIERS), amount: z.number() }))
+    .optional(),
   actedThisCycle: z.array(id).optional(),
 })
 const combatOutcome = z.strictObject({

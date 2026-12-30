@@ -354,6 +354,8 @@ export type TCombatState = {
    * combate salvo antes do registro: ninguém tem mais o primeiro ataque.
    */
   struck?: readonly string[]
+  /** Redução que os jogadores de pé impõem a todos os inimigos (REQ-368). */
+  enemyAura?: readonly { modifier: TModifier; amount: number }[]
   actedThisCycle?: readonly string[]
 }
 
@@ -562,6 +564,8 @@ export type CombatPlayer = {
   elementalAdvantages?: readonly number[]
   /** `extraAttack` passivos: ataques a mais no turno que começar agora (REQ-366). */
   extraAttacks?: number
+  /** Redução dele nos inimigos; em grupo, quem junta as de todos é o agregado (REQ-368). */
+  enemyAura?: TCombatState['enemyAura']
   equippedSlots?: readonly TEquipmentSlot[]
   snapshot?: TPlayerState
   boostedAttack?: number
@@ -887,7 +891,11 @@ export function createCombat(
     announcement: null,
   }))
   const enemies = printedEnemies.map((enemy) =>
-    enemyWithModifiers({ card, enemies: printedEnemies }, enemy, config)
+    enemyWithModifiers(
+      { card, enemies: printedEnemies, enemyAura: player.enemyAura },
+      enemy,
+      config
+    )
   )
   const participants = participantsOf({ memberId, enemies }, player)
   const order = cycleOrder(participants)
@@ -900,6 +908,7 @@ export function createCombat(
     order,
     enemies,
     struck: [],
+    ...(player.enemyAura?.length && { enemyAura: player.enemyAura }),
     turn: {
       id: `${id}:turn:1:0`,
       actorId: order[0] ?? memberId,
@@ -1088,8 +1097,50 @@ function settleEnemy(
   }
 }
 
+/** A redução dos jogadores (REQ-368), só para a conta: não é status do inimigo. */
+function enemyAuraStatuses({ enemyAura }: Pick<TCombatState, 'enemyAura'>) {
+  if (!enemyAura?.length) return []
+  const status = abilityEffectStatus(
+    {
+      text: '',
+      activation: [{ kind: 'modifierFlat', changes: enemyAura }],
+      duration: { kind: 'infinite' },
+      mark: 'debuff',
+    },
+    'enemyAura',
+    'enemyAura',
+    0
+  )
+  return status ? [status] : []
+}
+
+/** Troca a redução dos jogadores e refaz os inimigos, se ela mudou (REQ-368). */
+export function withEnemyAura(
+  state: TCombatState,
+  enemyAura: NonNullable<TCombatState['enemyAura']>,
+  config: TGameConfigValues
+): TCombatState {
+  const current = state.enemyAura ?? []
+  if (
+    current.length === enemyAura.length &&
+    current.every(({ modifier, amount }) =>
+      enemyAura.some(
+        (entry) => entry.modifier === modifier && entry.amount === amount
+      )
+    )
+  )
+    return state
+  const changed = { ...state, enemyAura }
+  return {
+    ...changed,
+    enemies: changed.enemies.map((enemy) =>
+      enemyWithModifiers(changed, enemy, config)
+    ),
+  }
+}
+
 export function enemyWithModifiers(
-  state: Pick<TCombatState, 'card' | 'enemies' | 'abilityUsage'>,
+  state: Pick<TCombatState, 'card' | 'enemies' | 'abilityUsage' | 'enemyAura'>,
   current: CombatEnemy,
   config: TGameConfigValues
 ): CombatEnemy {
@@ -1160,7 +1211,7 @@ export function enemyWithModifiers(
       modifiers: block.modifiers,
       peak: 0,
       equipment: [],
-      statuses: [...passive, ...statuses],
+      statuses: [...passive, ...statuses, ...enemyAuraStatuses(state)],
       combat: {
         exhaustionPenaltyPercent:
           enemy.vigor === 0 ? config.exhaustionPenaltyPercent : 0,
@@ -1994,6 +2045,7 @@ export function prepareEnemyAbility(
 
   const modifiers = effectiveModifiers({
     ...actor,
+    statuses: [...actor.statuses, ...enemyAuraStatuses(state)],
     modifiers: currentEnemyBlock(state, payer).modifiers,
     peak: 0,
     equipment: [],
@@ -2535,6 +2587,7 @@ export function resolveCombatTurn(
       current.cycle <= current.maxCycles
     )
       player.update?.(combatTurnStarted(current))
+    current = withEnemyAura(current, player.enemyAura ?? [], config)
     const remaining = combatActiveStatuses(current, current.memberId, statuses)
     if (remaining.length !== statuses.length) {
       statuses = remaining
