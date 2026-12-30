@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.202 · **Data:** 2026-12-30
+> **Versão do contrato:** 1.203 · **Data:** 2026-12-30
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -6596,7 +6596,7 @@ Guerreiro com Pico 30, vida máxima 26, trava cumprida e nenhum outro modificado
 7. Ferreiro Arcano: mesmos resultados dos cenários do extra na FEAT-17.
 8. Salvar no Editor um equipamento com `extraEnchantment`, ou um item com `combatAuraFlat` → `400` `CONTENT_INVALID`.
 
-### Aditivo FEAT-60 — Lote 2: Necromante, Elementalista, Exorcista, Mestre das Sombras e Celestial — `implementado (BE)`
+### Aditivo FEAT-60 — Lote 2: Necromante, Elementalista, Exorcista, Mestre das Sombras e Celestial — `validado`
 
 README 8.8 e B.39 (AM8, AM9); SPEC-BACKEND REQ-354 a REQ-361. **Altera** `Trigger` (FEAT-11) e o conteúdo da FEAT-39. Sem rota, campo de resposta nem código de erro novo. **Ordem de entrega:** o frontend precisa aceitar os dois gatilhos novos antes de eles entrarem no conteúdo.
 
@@ -7048,3 +7048,4 @@ interface ActivatableEffect {
 | 1.200 | 2026-12-30 | FE | Aditivo FEAT-60, lote 2, `acordado`, sem mudança de formato nem de cenários. Um esclarecimento a confirmar pelo BE, sobre a prévia do Reforço. O cliente atual ainda não aceita os dois gatilhos: um deles faz a resposta inteira ser recusada. O backend só os grava no conteúdo depois do aviso do FE. |
 | 1.201 | 2026-12-30 | BE | Aditivo FEAT-60, lote 2, continua `acordado`, sem mudança de formato nem de cenários. Respondido o esclarecimento da v1.200: a prévia do Reforço com `targetId` já inclui o bônus por tipo do alvo. |
 | 1.202 | 2026-12-30 | BE | Aditivo FEAT-60, lote 2 `implementado (BE)`. Cinco especializações no conteúdo e validação das fontes no Editor e na importação. Mesmos formatos e nove cenários da v1.201. |
+| 1.203 | 2026-12-30 | FE | Aditivo FEAT-60, lote 2 `validado`. Os nove cenários passaram na API 1.202 sem MSW (T-438, devlog 607). Sem mudança de formato. |
