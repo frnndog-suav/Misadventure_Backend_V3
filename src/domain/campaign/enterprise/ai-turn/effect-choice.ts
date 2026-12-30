@@ -12,8 +12,12 @@ export function aiEffectChoice(
   const enemies = (party.combatSnapshot().combat?.enemies ?? []).filter(
     ({ health }) => health > 0
   )
-  const best = options.find(({ element }) =>
-    enemies.some((enemy) => hasElementalAdvantage(element, enemy.element))
+  const best = options.find(
+    (option) =>
+      option.type === 'element' &&
+      enemies.some((enemy) =>
+        hasElementalAdvantage(option.element, enemy.element)
+      )
   )
   return best
     ? { ...command, decision: 'choose', optionIds: [best.optionId] }

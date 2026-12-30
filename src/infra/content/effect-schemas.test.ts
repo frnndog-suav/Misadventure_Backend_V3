@@ -177,6 +177,7 @@ const ACTIVATION_CASES: Record<string, Record<string, unknown>> = {
   craftMaterialDiscount: { amount: 1 },
   extraScavenge: { count: 1 },
   freeScavenge: {},
+  inspectEvent: {},
   sanityWildcard: {},
   marketPriceModifier: { buyPercent: -15, sellPercent: 0 },
   rollGold: { minimum: 15, amount: 10 },

@@ -1029,5 +1029,28 @@
         "mark": "buff"
       }
     ]
+  },
+  "spy": {
+    "description": "Uma vez por vez, na antecipação, veja a próxima carta de evento e decida se a manda para o fundo.",
+    "effects": [
+      {
+        "text": "Uma vez por vez, na antecipação, veja a próxima carta de evento e decida se a manda para o fundo.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "inspectEvent"
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff",
+        "limit": {
+          "uses": 1,
+          "per": "turn"
+        }
+      }
+    ]
   }
 }

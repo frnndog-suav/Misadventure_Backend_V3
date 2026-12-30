@@ -909,11 +909,18 @@ const effectChoice = z.strictObject({
   }),
   text: z.string(),
   options: z.array(
-    z.strictObject({
-      optionId: id,
-      type: z.literal('element'),
-      element: z.enum(ELEMENTS),
-    })
+    z.union([
+      z.strictObject({
+        optionId: id,
+        type: z.literal('element'),
+        element: z.enum(ELEMENTS),
+      }),
+      z.strictObject({
+        optionId: id,
+        type: z.literal('eventCard'),
+        cardId: id,
+      }),
+    ])
   ),
   min: count,
   max: count,

@@ -4,7 +4,10 @@ import type { TResolveEffectChoiceAction } from '../party-action'
 import type { TSpecializationSource } from '../specializations'
 
 export type TEffectChoiceOption = Readonly<{ optionId: string }> &
-  Readonly<{ type: 'element'; element: TElement }>
+  (
+    | Readonly<{ type: 'element'; element: TElement }>
+    | Readonly<{ type: 'eventCard'; cardId: string }>
+  )
 
 /** A janela de escolha única dos efeitos (REQ-377, D-262; CONTRATO `EffectChoice`). */
 export type TEffectChoice = Readonly<{

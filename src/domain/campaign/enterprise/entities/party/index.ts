@@ -2218,7 +2218,17 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     this.props.effectChoice = null
     this.props.savedAt = at
     const [option] = chosen
-    if (option) this.chooseAbilityElement(choice, option.element, cards)
+    if (option?.type === 'eventCard') {
+      const deck = this.eventDecks.find(
+        (entry) => entry.zoneType === this.eventEncounter?.zoneType
+      )!
+      this.updateEventDeck({
+        ...deck,
+        cards: [...deck.cards.slice(1), option.cardId],
+      })
+    }
+    if (option?.type === 'element')
+      this.chooseAbilityElement(choice, option.element, cards)
     return right(undefined)
   }
 
@@ -5779,6 +5789,40 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
           `event-${actor.id.toValue()}-${at.toISOString()}-${this.turn.round}-${this.turn.actionPoints}`,
         zone.zoneType
       )
+      const spy = this.turnChoiceSource('inspectEvent')
+      if (spy) {
+        const card = this.drawEventCard(
+          zone.zoneType,
+          cards,
+          rng,
+          combatEnabled
+        )
+        if (card) {
+          const current = this.eventDecks.find(
+            (entry) => entry.zoneType === zone.zoneType
+          )!
+          this.updateEventDeck({
+            ...current,
+            cards: [card.id, ...current.cards],
+          })
+          this.openEffectChoice(
+            {
+              ...spy,
+              options: [
+                { type: 'eventCard', optionId: 'bottom', cardId: card.id },
+              ],
+              min: 1,
+              max: 1,
+              ordered: false,
+              canDecline: true,
+            },
+            at
+          )
+          this.registerTurnUse(
+            specializationKey(spy.origin, spy.origin.effectIndex)
+          )
+        }
+      }
       this.spendActionPoint()
       return complete()
     }
@@ -6018,6 +6062,25 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       card: null,
       payments: [],
       decisionDeadlineAt: null,
+    }
+  }
+
+  private turnChoiceSource(kind: 'inspectEvent') {
+    const actor = this.props.members[this.actorIndex()]
+    if (actor.kind !== 'human') return
+    const specs = actor.player.specializations
+    const key = turnEffectKey(specs, this.props.turn.effectUsage, kind)
+    if (!key) return
+    for (const { source, effects } of activeSpecializations(specs)) {
+      const effectIndex = effects.findIndex(
+        (_, i) => specializationKey(source, i) === key
+      )
+      if (effectIndex >= 0)
+        return {
+          origin: { type: 'specialization' as const, ...source, effectIndex },
+          memberId: actor.id.toValue(),
+          text: effects[effectIndex].text,
+        }
     }
   }
 

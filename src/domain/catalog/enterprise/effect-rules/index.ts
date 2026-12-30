@@ -257,6 +257,7 @@ const ACTIVATIONS: Record<TActivationKind, Rule> = {
   craftMaterialDiscount: AMOUNT,
   extraScavenge: { ints: { count: [1, 1] } },
   freeScavenge: NONE,
+  inspectEvent: NONE,
   sanityWildcard: NONE,
   marketPriceModifier: {
     ints: { buyPercent: [-99], sellPercent: [-99] },
@@ -921,7 +922,11 @@ const SOURCED_PASSIVES = new Set([
   'refinedEquipmentBonus',
 ])
 /** Uma quantidade de usos por vez do jogador (REQ-393). */
-const TURN_ACTIVATIONS = new Set(['extraScavenge', 'freeScavenge'])
+const TURN_ACTIVATIONS = new Set([
+  'inspectEvent',
+  'extraScavenge',
+  'freeScavenge',
+])
 /** Lidos sem as cartas em mãos: só na especialização (D-268). */
 const SPECIALIZATION_PASSIVES = new Set([
   'craftMaterialDiscount',
