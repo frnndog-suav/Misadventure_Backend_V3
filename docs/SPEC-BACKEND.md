@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.173 · **Data:** 2026-12-30
+> **Versão da spec:** 1.174 · **Data:** 2026-12-30
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -835,7 +835,7 @@ README 6.5, 12.2 e 13.3, CONTRATO 1.191 (aditivo da FEAT-57), FEAT-11 e FEAT-57.
 
 ### FEAT-60 — Efeitos das especializações (README 8.2, 8.8, 13, B.39)
 
-Planejamento de 2026-12-30, aprovado pelo autor. Contrato: lotes 0 e 1 `validado` (v1.198); lote 2 `validado` (v1.203); lote 3 `implementado (BE)` (v1.206) e lote 4 `proposto (BE)` (v1.207), os dois sem validação do frontend. Decisões: D-249 a D-259, D-261 a D-263. Altera REQ-275 e REQ-330: cada especialização ganha `effects` e `description` quando o efeito dela funciona.
+Planejamento de 2026-12-30, aprovado pelo autor. Contrato: lotes 0 e 1 `validado` (v1.198); lote 2 `validado` (v1.203); lote 3 `implementado (BE)` (v1.206) e lote 4 `implementado (BE)` (v1.208), os dois sem validação do frontend. Decisões: D-249 a D-259, D-261 a D-263. Altera REQ-275 e REQ-330: cada especialização ganha `effects` e `description` quando o efeito dela funciona.
 
 **Lotes.** Só os lotes 0 a 4 têm requisitos. Os outros são detalhados antes de começar, com textos, números e variantes aprovados pelo autor.
 
@@ -1756,12 +1756,12 @@ Acordo na v1.205, sem mudanças. A gravação do conteúdo (T-288) fica para o f
 
 Proposta na v1.207, sem esperar a resposta do frontend (D-259).
 
-- [ ] **T-290 — Bônus, custo e cargas pela habilidade usada (REQ-371 a REQ-373, REQ-375, D-261).** TDD: forma e liberação, elemento trocado, etiqueta, montaria, limite de vida, Área, amplificada, custo dentro e fora de combate, soma com `elementVigorCostModifier`, cargas 1 e 3 e simulação da IA.
-- [ ] **T-291 — Vida base da especialização (REQ-374).** TDD: Pico 0 e 30, cura, recuperar, renascer, trava ganha e perdida e ficha.
-- [ ] **T-292 — Debuffs mais fortes (REQ-376).** TDD: habilidade, efeito ativado, Contínua, aumento e percentual sem mudança, aliado e simulação da IA.
-- [ ] **T-293 — Janela de escolha e Elemental (REQ-377, REQ-378, D-262, D-263).** TDD: abrir, escolher, recusar, escolha antiga e inválida, outra ação com a janela aberta, reabertura, limite, fim do combate, grupo e ajudante de IA.
-- [ ] **T-294 — Editor, conteúdo e textos (REQ-346, REQ-379).** Regras por fonte, importação, conteúdo pendente, EFEITOS-CATALOGO e PROMPT-GERACAO-DE-CARTAS.
-- [ ] **T-295 — Entrega do lote 4.** Testes do lote uma vez, campanhas de teste, `client.http`, `contract-version.ts` e situação `implementado (BE)`.
+- [x] **T-290 — Bônus, custo e cargas pela habilidade usada (REQ-371 a REQ-373, REQ-375, D-261).** TDD: forma e liberação, elemento trocado, etiqueta, montaria, limite de vida, Área, amplificada, custo dentro e fora de combate, soma com `elementVigorCostModifier`, cargas 1 e 3 e simulação da IA.
+- [x] **T-291 — Vida base da especialização (REQ-374).** TDD: Pico 0 e 30, cura, recuperar, renascer, trava ganha e perdida e ficha.
+- [x] **T-292 — Debuffs mais fortes (REQ-376).** TDD: habilidade, efeito ativado, Contínua, aumento e percentual sem mudança, aliado e simulação da IA.
+- [x] **T-293 — Janela de escolha e Elemental (REQ-377, REQ-378, D-262, D-263).** TDD: abrir, escolher, recusar, escolha antiga e inválida, outra ação com a janela aberta, reabertura, limite, fim do combate, grupo e ajudante de IA.
+- [x] **T-294 — Editor, conteúdo e textos (REQ-346, REQ-379).** Regras por fonte, importação, conteúdo pendente, EFEITOS-CATALOGO e PROMPT-GERACAO-DE-CARTAS.
+- [x] **T-295 — Entrega do lote 4.** Testes do lote uma vez, campanhas de teste, `client.http`, `contract-version.ts` e situação `implementado (BE)`.
 
 ## 8. Histórico
 
@@ -2044,3 +2044,4 @@ Proposta na v1.207, sem esperar a resposta do frontend (D-259).
 | 1.171 | 2026-12-30 | FEAT-60, lote 3 entregue (T-284 a T-289, CONTRATO v1.206, devlog 339), sem validação do frontend. A gravação em `content/base/class.json` segue pendente (D-259): os efeitos esperam em `test/fixtures/feat-60-pending.json`. |
 | 1.172 | 2026-12-30 | D-260: ambiente de teste compartilhado com o frontend e o que ele espera deste repositório (devlog 340). Sem código. |
 | 1.173 | 2026-12-30 | FEAT-60, lote 4 planejado: REQ-371 a REQ-379, D-261 a D-263, T-290 a T-295 (README B.39, CONTRATO v1.207, devlog 341). Textos e números aprovados pelo autor. Sem código. |
+| 1.174 | 2026-12-30 | FEAT-60, lote 4 entregue (T-290 a T-295, CONTRATO v1.208, devlog 341), sem validação do frontend. Os efeitos esperam em `test/fixtures/feat-60-pending.json` (D-259). |

@@ -1,7 +1,7 @@
-// T-278, T-283 e T-289. Campanhas da FEAT-60 (lotes 0 a 3): usadas no E2E e, pela linha de
+// T-278, T-283, T-289 e T-295. Campanhas da FEAT-60 (lotes 0 a 4): usadas no E2E e, pela linha de
 // comando, para criar os grupos de validação na API que o autor já subiu.
 // Uso: node test/prepare-feat-60.cjs [chaves]   (FEAT60_API_URL muda a API)
-// Para criar só um lote, use: node test/prepare-feat-60.cjs lote-2 (ou lote-3)
+// Para criar só um lote, use: node test/prepare-feat-60.cjs lote-2 (até lote-4)
 /* global require, module, process, console, fetch, structuredClone, AbortSignal, URL */
 /* eslint-disable @typescript-eslint/no-require-imports */
 const assert = require('node:assert/strict')
@@ -178,6 +178,47 @@ const LOT_THREE = [
   { key: 'locked-illusionist', ...illusionist, locked: true },
 ].map((s) => ({ expected: {}, combat: !s.event, ...s }))
 
+// Lote 4. `plain`: sem o status que barateia a habilidade da arma.
+const archer = { spec: 'archer', playerClass: 'ranger', weapon: 'bow' }
+const fist = { spec: 'elemental-fist', playerClass: 'monk', weapon: 'claws' }
+const draconic = {
+  spec: 'draconic',
+  playerClass: 'sorcerer',
+  weapon: 'dragon',
+  maxHealth: 31,
+}
+const fiendish = {
+  spec: 'fiendish',
+  playerClass: 'sorcerer',
+  weapon: 'shadow',
+  health: 13,
+}
+const summoner = { spec: 'summoner', playerClass: 'mage', weapon: 'channel' }
+const occultist = { spec: 'occultist', playerClass: 'warlock', weapon: 'curse' }
+const elementalSorcerer = {
+  spec: 'elemental',
+  playerClass: 'sorcerer',
+  weapon: 'dagger',
+  elements: ['frost'],
+}
+const LOT_FOUR = [
+  { key: 'archer', ...archer },
+  { key: 'elemental-fist', ...fist },
+  { key: 'draconic', ...draconic },
+  { key: 'fiendish', ...fiendish },
+  { key: 'fiendish-healthy', ...fiendish, health: 26 },
+  { key: 'summoner', ...summoner },
+  { key: 'occultist', ...occultist },
+  { key: 'elemental', ...elementalSorcerer },
+  { key: 'locked-archer', ...archer, locked: true },
+  { key: 'locked-elemental-fist', ...fist, locked: true },
+  { key: 'locked-draconic', ...draconic, locked: true, maxHealth: 26 },
+  { key: 'locked-fiendish', ...fiendish, locked: true },
+  { key: 'locked-summoner', ...summoner, locked: true },
+  { key: 'locked-occultist', ...occultist, locked: true },
+  { key: 'locked-elemental', ...elementalSorcerer, locked: true },
+].map((s) => ({ expected: {}, combat: true, plain: true, ...s }))
+
 // Equipamento de fábrica. A troca de elemento vale apenas para o próximo uso.
 // O Acorde do Necromante é gratuito para isolar a recuperação de Vigor.
 function setupLotTwo(player, scenario, ids) {
@@ -193,6 +234,10 @@ function setupLotTwo(player, scenario, ids) {
   player.equipment.weapon = ids[weapon]
   if (weapon === 'lute')
     player.playerClasses.push({ playerClass: 'bard', deckLockMet: true })
+  if (scenario.plain) {
+    player.modifiers.attack = 4
+    return
+  }
   const activation = element
     ? { kind: 'changeNextAbilityElement', element }
     : {
@@ -369,9 +414,10 @@ const SCENARIOS = [
   },
   ...LOT_TWO,
   ...LOT_THREE,
+  ...LOT_FOUR,
 ]
 
-const LOTS = { 'lote-2': LOT_TWO, 'lote-3': LOT_THREE }
+const LOTS = { 'lote-2': LOT_TWO, 'lote-3': LOT_THREE, 'lote-4': LOT_FOUR }
 
 function preparePlayer(
   player,
@@ -561,7 +607,7 @@ async function createCampaign({ api, change, ids = BASE }, scenario) {
     const player = party.members[0].player
     const peak = scenario.peak ?? 30
     assert.equal(player.peak, peak)
-    if (peak === 30) assert.equal(player.maxHealth, 26)
+    if (peak === 30) assert.equal(player.maxHealth, scenario.maxHealth ?? 26)
     if (!scenario.settle) assert.equal(player.health, scenario.health ?? 26)
     assert.equal(player.vigor, scenario.vigor ?? peak)
     assert.equal(player.specializations[0].deckLockMet, !scenario.locked)
@@ -571,7 +617,7 @@ async function createCampaign({ api, change, ids = BASE }, scenario) {
         (party.combat ?? party.randomEventEncounter).escape.threshold,
         scenario.locked ? 10 : 7
       )
-    if (scenario.weapon)
+    if (scenario.weapon && !scenario.plain)
       assert(
         party.combat.abilities.some(
           (a) =>

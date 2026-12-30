@@ -30,6 +30,42 @@ const IDS = {
   sword: 'fixture.short-sword',
   potion: 'fixture.healing-potion',
   enchantmentMaterial: 'fixture.ember-shard',
+  // Lote 4: a mesma arma de teste, com uma habilidade por especialização.
+  ...Object.fromEntries(
+    ['bow', 'claws', 'dragon', 'shadow', 'channel', 'curse'].map((key) => [
+      key,
+      'fixture.lot-4-claws',
+    ])
+  ),
+}
+
+const LOT_FOUR_ABILITIES = {
+  shot: { form: 'projectile' },
+  claw: { element: 'fire' },
+  breath: { element: 'draconic' },
+  gloom: { element: 'dark' },
+  ritual: {
+    form: 'channeled',
+    channel: { chargesRequired: 3, releaseForm: 'targeted' },
+  },
+  hex: {
+    power: null,
+    effects: [
+      {
+        text: 'O alvo perde 3 de Defesa por 2 ciclos.',
+        trigger: null,
+        cost: [],
+        activation: [
+          {
+            kind: 'enemyModifierFlat',
+            changes: [{ modifier: 'defense', amount: -3 }],
+          },
+        ],
+        duration: { kind: 'forCombatCycles', cycles: 2 },
+        mark: 'debuff',
+      },
+    ],
+  },
 }
 
 const DESCRIPTIONS = {
@@ -134,6 +170,50 @@ describe('FEAT-60: efeitos das especializações, com o conteúdo de fábrica', 
           })),
         ])
       )
+      const strike = source.find(
+        ({ ability }) => ability.id === 'golpe-rapido'
+      )!
+      const dagger = weapons.find(
+        (w) => w.id === IDS.dagger.replace('fixture.', '123-123-123.')
+      )!
+      await writeFile(
+        abilitiesPath,
+        JSON.stringify([
+          ...JSON.parse(await readFile(abilitiesPath, 'utf8')),
+          ...Object.entries(LOT_FOUR_ABILITIES).map(([id, change]) => ({
+            ...strike,
+            ability: {
+              ...strike.ability,
+              name: id,
+              id: 'lot-4-' + id,
+              cost: [{ kind: 'spendVigor', amount: 20 }],
+              power: 10,
+              amplify: null,
+              cooldown: 0,
+              ...change,
+            },
+          })),
+        ])
+      )
+      await writeFile(
+        equipmentPath,
+        JSON.stringify([
+          ...JSON.parse(await readFile(equipmentPath, 'utf8')),
+          {
+            ...dagger,
+            id: 'fixture.lot-4-claws',
+            tags: ['Garra'],
+            modifiers: [],
+            effects: [],
+            abilityIds: Object.keys(LOT_FOUR_ABILITIES).map(
+              (id) => 'lot-4-' + id
+            ),
+            refinement: null,
+            artAssetId: null,
+            enchantment: null,
+          },
+        ])
+      )
       const quiet = { text: '', steps: [] }
       await edit('combatEvent.json', IDS.combat, {
         goodOutcome: quiet,
@@ -223,13 +303,20 @@ describe('FEAT-60: efeitos das especializações, com o conteúdo de fábrica', 
       ['monk', 'martial-master'],
       ['warlock', 'demonologist'],
       ['mage', 'illusionist'],
+      ['ranger', 'archer'],
+      ['monk', 'elemental-fist'],
+      ['sorcerer', 'draconic'],
+      ['sorcerer', 'fiendish'],
+      ['mage', 'summoner'],
+      ['warlock', 'occultist'],
+      ['sorcerer', 'elemental'],
     ]) {
       const option = options(cls).find((s: { id: string }) => s.id === id)
       expect(option.description).toEqual(expect.any(String))
       expect(option.effects.length).toBeGreaterThan(0)
     }
     expect(
-      options('mage').find(({ id }: { id: string }) => id === 'summoner')
+      options('cleric').find(({ id }: { id: string }) => id === 'priest')
     ).toMatchObject({ effects: [], description: null })
   })
 
@@ -613,6 +700,145 @@ describe('FEAT-60: efeitos das especializações, com o conteúdo de fábrica', 
         path,
         message: 'Variação de efeito desconhecida.',
       })
+    }
+  })
+
+  const useLotFour = async (key: string, ability: string) => {
+    const party = await campaign(key)
+    const { combat } = party
+    const abilityId = 'lot-4-' + ability
+    const used = await api('/parties/' + party.id + '/actions', {
+      type: 'useAbility',
+      combatId: combat.id,
+      turnId: combat.turn.id,
+      equipmentSlot: 'weapon',
+      abilityId,
+      targetId: combat.enemies[0].id,
+    })
+    return {
+      used,
+      damage: dealt(used),
+      vigor: player(party).vigor - player(used).vigor,
+      charges: combat.abilityStates.find(
+        (state: { abilityId: string }) => state.abilityId === abilityId
+      )?.chargesRequired,
+    }
+  }
+  // (4 + 10) × 1,3 = 18; com +4, 23; com +5, 24; com +6, 26.
+  it.each([
+    ['archer', 'shot', 23, 17],
+    ['archer', 'claw', 18, 20],
+    ['elemental-fist', 'claw', 24, 16],
+    ['elemental-fist', 'shot', 18, 20],
+    ['draconic', 'breath', 24, 16],
+    ['fiendish', 'gloom', 26, 20],
+    ['fiendish-healthy', 'gloom', 18, 20],
+    ['locked-archer', 'shot', 18, 20],
+    ['locked-elemental-fist', 'claw', 18, 20],
+    ['locked-draconic', 'breath', 18, 20],
+    ['locked-fiendish', 'gloom', 18, 20],
+  ])(
+    'REQ-373 — lote 4, cenários 2 a 5 e 10: %s com %s causa %i por %i de Vigor',
+    async (key, ability, damage, vigor) => {
+      expect(await useLotFour(key, ability)).toMatchObject({
+        damage: [damage],
+        vigor,
+      })
+    }
+  )
+  it('REQ-375 — lote 4, cenário 6: Invocador pede uma carga a menos', async () => {
+    expect((await useLotFour('summoner', 'ritual')).charges).toBe(2)
+    expect((await useLotFour('locked-summoner', 'ritual')).charges).toBe(3)
+  })
+  it('REQ-376 — lote 4, cenário 7: Ocultista piora o debuff', async () => {
+    const debuff = async (key: string) => {
+      const { id } = (await useLotFour(key, 'hex')).used
+      const [row] = await db().select().from(parties).where(eq(parties.id, id))
+      const [status] = (row.state as unknown as TView).combat.enemies[0]
+        .statuses
+      return [status.activation[0].changes[0].amount, status.duration]
+    }
+    expect(await debuff('occultist')).toEqual([
+      -5,
+      { kind: 'forCombatCycles', cycles: 3 },
+    ])
+    expect(await debuff('locked-occultist')).toEqual([
+      -3,
+      { kind: 'forCombatCycles', cycles: 2 },
+    ])
+  })
+  it('REQ-377 e REQ-378 — lote 4, cenários 8 e 9: janela do Elemental', async () => {
+    const { id, combat } = await campaign('elemental')
+    const act = (body: object) => api(`/parties/${id}/actions`, body)
+    const activate = {
+      type: 'activateCombatEffect',
+      combatId: combat.id,
+      turnId: combat.turn.id,
+      effectId: combat.effects[0].effectId,
+    }
+    const opened = await act(activate)
+    expect(opened.effectChoice).toMatchObject({ min: 1, max: 1 })
+    expect(opened.effectChoice.options).toHaveLength(17)
+    expect(player(opened).availableActions).toEqual(['resolveEffectChoice'])
+
+    const blocked = await request(server())
+      .post(`/parties/${id}/actions`)
+      .send({
+        type: 'combatAttack',
+        combatId: combat.id,
+        turnId: combat.turn.id,
+        targetId: combat.enemies[0].id,
+      })
+      .expect(409)
+    expect(blocked.body.error.details.reason).toBe('choicePending')
+    const reopened = await api('/parties/' + id)
+    expect(reopened.effectChoice).toEqual(opened.effectChoice)
+
+    const { choiceId } = opened.effectChoice
+    const chosen = await act({
+      type: 'resolveEffectChoice',
+      choiceId,
+      decision: 'choose',
+      optionIds: ['fire'],
+    })
+    expect(chosen.effectChoice).toBeNull()
+    expect(player(chosen).statuses[0].activation).toEqual([
+      { kind: 'changeNextAbilityElement', element: 'fire' },
+    ])
+    expect(chosen.combat.effects).toEqual([])
+    expect((await campaign('locked-elemental')).combat.effects).toEqual([])
+  })
+  it('REQ-379 — lote 4, cenário 11: o Editor recusa os formatos em item', async () => {
+    const using = {
+      kind: 'whileUsingAbility',
+      forms: [],
+      elements: ['fire'],
+      sourceTags: [],
+      maxHealthPercent: null,
+    } as const
+    for (const effect of [
+      { trigger: using },
+      ...(
+        [
+          { kind: 'abilityVigorCostModifier', percent: -10 },
+          { kind: 'channelChargeModifier', amount: -1 },
+          { kind: 'enemyDebuffBoost', amount: 1, cycles: 0 },
+          { kind: 'chooseNextAbilityElement' },
+        ] as const
+      ).map((entry) => ({ activation: [entry] })),
+    ] as Partial<TEffect>[]) {
+      const response = await request(server())
+        .post('/lab/content/collections/fixture/cards')
+        .send(
+          toCardInput(
+            makeItemCard({
+              id: 'fixture.invalid-lot-4',
+              effects: [makeEffect(effect)],
+            })
+          )
+        )
+        .expect(400)
+      expect(response.body.error.code).toBe('CONTENT_INVALID')
     }
   })
 

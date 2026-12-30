@@ -827,3 +827,14 @@ Content-Type: application/json
 Idempotency-Key: {{$guid}}
 
 {"type":"combatAttack","combatId":"{{lot3Party.response.body.$.combat.id}}","turnId":"{{lot3Party.response.body.$.combat.turn.id}}","targetId":"{{lot3Party.response.body.$.combat.enemies[0].id}}"}
+
+### FEAT-60, lote 4 - campanha do lote (node test/prepare-feat-60.cjs lote-4; preencher party60)
+# @name lot4Party
+GET {{baseUrl}}/parties/{{party60}}
+
+### FEAT-60, lote 4 - responde à janela de escolha (campanha elemental, com a janela já aberta por activateCombatEffect)
+POST {{baseUrl}}/parties/{{party60}}/actions
+Content-Type: application/json
+Idempotency-Key: {{$guid}}
+
+{"type":"resolveEffectChoice","choiceId":"{{lot4Party.response.body.$.effectChoice.choiceId}}","decision":"choose","optionIds":["fire"]}

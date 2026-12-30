@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.207 · **Data:** 2026-12-30
+> **Versão do contrato:** 1.208 · **Data:** 2026-12-30
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -6723,7 +6723,7 @@ Pico 30, trava cumprida e nenhum outro modificador.
 9. Trava não cumprida em qualquer das sete → valores sem o efeito.
 10. Salvar no Editor um item com qualquer um dos cinco formatos novos → `400` `CONTENT_INVALID`.
 
-### Aditivo FEAT-60 — Lote 4: Arqueiro, Punho Elemental, Dracônico, Trevoso, Invocador, Ocultista e Elemental — `proposto (BE)`
+### Aditivo FEAT-60 — Lote 4: Arqueiro, Punho Elemental, Dracônico, Trevoso, Invocador, Ocultista e Elemental — `implementado (BE)`
 
 README 8.8 e B.39 (AM13 a AM15); SPEC-BACKEND REQ-371 a REQ-379. **Altera** `Trigger` e `Activation` (FEAT-11), `CombatState.abilityStates` e `CombatState.effects` (FEAT-13), `Party` (FEAT-05) e o conteúdo da FEAT-39. Traz a **janela de escolha única**, usada também pelos próximos lotes. Sem rota nem código de erro novo. **Sem validação do frontend.** **Ordem de entrega:** o frontend precisa aceitar os formatos novos antes de eles entrarem no conteúdo.
 
@@ -7229,3 +7229,4 @@ interface ActivatableEffect {
 | 1.205 | 2026-12-30 | FE | Aditivo FEAT-60, lote 3, `acordado`, sem mudança de formato nem de cenários. O cliente atual ainda não aceita os cinco formatos: um deles faz a resposta inteira ser recusada. O backend só os grava no conteúdo depois do aviso do FE. |
 | 1.206 | 2026-12-30 | BE | Aditivo FEAT-60, lote 3, `implementado (BE)`, sem mudança de formato nem de cenários e **sem validação do frontend**. O motor, o Editor e a importação já aceitam os formatos. Os efeitos e textos das sete ainda não estão no conteúdo: até a gravação, no fim dos lotes, `GET /catalog/classes` segue com `effects: []` e `description: null` nelas. |
 | 1.207 | 2026-12-30 | BE | Aditivo FEAT-60, lote 4, `proposto (BE)` (README B.39, AM13 a AM15): Arqueiro, Punho Elemental, Dracônico, Trevoso, Invocador, Ocultista e Elemental. Formatos novos `whileUsingAbility`, `abilityVigorCostModifier`, `channelChargeModifier`, `enemyDebuffBoost` e `chooseNextAbilityElement`; janela única `effectChoice` com a ação `resolveEffectChoice`; `abilityStates[].chargesRequired`. CONTEUDO-CLASSES v1.6. Motivos novos `staleEffectChoice` e `effectChoiceInvalid`. |
+| 1.208 | 2026-12-30 | BE | Aditivo FEAT-60, lote 4, `implementado (BE)`, sem mudança de formato nem de cenários e **sem validação do frontend**. Os efeitos e textos ainda não estão no conteúdo: até a gravação, no fim dos lotes, `GET /catalog/classes` segue com `effects: []` e `description: null` nessas especializações. |

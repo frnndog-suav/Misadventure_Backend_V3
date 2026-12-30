@@ -233,6 +233,7 @@ describe('POST /parties (e2e)', () => {
       randomEventEncounter: null,
       pendingRewards: [],
       triggeredEffectChoice: null,
+      effectChoice: null,
       pendingCombatDecision: null,
       tradeOptions: null,
       pendingTrade: null,
