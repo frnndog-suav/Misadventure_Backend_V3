@@ -22,6 +22,7 @@ import type {
 import { effectiveModifiers } from '../effective-modifiers'
 import type { TPaymentRefusal } from '../effect-payment'
 import type { TPlayerState } from '../entities/party-member'
+import { strongerDebuff } from './debuff-boost'
 import type { TAmplifyRefusal } from './payment'
 import { capacitiesOf } from '../markets'
 import type { TMountLimboSink } from '../mount'
@@ -564,6 +565,8 @@ export type CombatPlayer = {
   elementalAdvantages?: readonly number[]
   /** `extraAttack` passivos: ataques a mais no turno que começar agora (REQ-366). */
   extraAttacks?: number
+  /** O que ele soma aos debuffs que aplica em inimigos (REQ-376). */
+  debuffBoost?: Readonly<{ amount: number; cycles: number }>
   /** Redução dele nos inimigos; em grupo, quem junta as de todos é o agregado (REQ-368). */
   enemyAura?: TCombatState['enemyAura']
   equippedSlots?: readonly TEquipmentSlot[]
@@ -1487,7 +1490,10 @@ export function resolvePlayerAbility(
         !targetAdvantageHit
       )
         continue
-      const effect = abilityEffectDuration(ability, raw)
+      const effect = strongerDebuff(
+        abilityEffectDuration(ability, raw),
+        player.debuffBoost
+      )
       for (const activation of effect.activation) {
         const victim = current.enemies.find(({ id }) => id === enemy.id)
         if (!victim?.health) break

@@ -523,3 +523,105 @@ describe('REQ-374: vida base da especialização', () => {
     expect(game.view()).toMatchObject({ health: 26, maxHealth: 31 })
   })
 })
+
+const occultist = spec('occultist', 'Ocultista', [
+  passive([{ kind: 'enemyDebuffBoost', amount: 2, cycles: 1 }]),
+])
+const curse = (override: Partial<TEffect> = {}) =>
+  makeEffect({
+    text: 'Maldição.',
+    cost: [],
+    activation: [flat('defense', -3)],
+    duration: { kind: 'forCombatCycles', cycles: 2 },
+    mark: 'debuff',
+    ...override,
+  })
+
+describe('REQ-376: Ocultista', () => {
+  const cursed = async (
+    effect: TEffect,
+    options: Partial<Parameters<typeof setup>[0]> = {},
+    form: Partial<TExecutableAbility> = {}
+  ) => {
+    const game = setup({
+      specializations: [occultist],
+      enemy: { modifiers: { ...caster().modifiers, defense: 10 } },
+      weapon: {
+        abilities: [ability({ power: null, effects: [effect], ...form })],
+      },
+      ...options,
+    })
+    await game.start()
+    await game.useAbility('strike', 0)
+    return game.enemies()[0]
+  }
+
+  it('REQ-376: −3 por 2 ciclos vira −5 por 3', async () => {
+    const enemy = await cursed(curse())
+    expect(enemy.effectiveModifiers.defense).toBe(5)
+    expect(enemy.statuses).toEqual([
+      expect.objectContaining({
+        text: 'Maldição.',
+        duration: { kind: 'forCombatCycles', cycles: 3 },
+        remaining: 3,
+      }),
+    ])
+  })
+
+  it('REQ-376: sem a trava, vale o impresso', async () => {
+    const enemy = await cursed(curse(), { deckLockMet: false })
+    expect(enemy.effectiveModifiers.defense).toBe(7)
+    expect(enemy.statuses[0].remaining).toBe(2)
+  })
+
+  it('REQ-376: a Contínua dura mais e reduz mais', async () => {
+    const enemy = await cursed(
+      curse(),
+      {},
+      { form: 'continuous', duration: { kind: 'forOwnCombatTurns', turns: 1 } }
+    )
+    expect(enemy.effectiveModifiers.defense).toBe(5)
+    expect(enemy.statuses[0].remaining).toBe(2)
+  })
+
+  it('REQ-376: aumento, percentual e buff não mudam', async () => {
+    const enemy = await cursed(
+      curse({
+        activation: [
+          flat('attack', 1),
+          {
+            kind: 'modifierPercent',
+            changes: [{ modifier: 'defense', percent: -10 }],
+          },
+        ],
+        duration: { kind: 'infinite' },
+      })
+    )
+    expect(enemy.statuses[0]).toMatchObject({
+      activation: [
+        flat('attack', 1),
+        { changes: [{ modifier: 'defense', percent: -10 }] },
+      ],
+      duration: { kind: 'infinite' },
+    })
+    const blessed = await cursed(curse({ mark: 'buff' }))
+    expect(blessed.effectiveModifiers.defense).toBe(7)
+  })
+
+  it('REQ-376: o debuff que o dono aplica em si mesmo não muda', async () => {
+    const game = setup({
+      specializations: [occultist],
+      weapon: {
+        abilities: [
+          ability({ target: 'self', power: null, effects: [curse()] }),
+        ],
+      },
+    })
+    await game.start()
+    await game.useAbility('strike')
+    expect(game.player().statuses[0]).toMatchObject({
+      activation: [flat('defense', -3)],
+      remaining: 2,
+    })
+  })
+})

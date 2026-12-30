@@ -129,6 +129,7 @@ import {
   matchesAbilityUse,
   type TAbilitySlot,
 } from '../../combat/abilities'
+import { debuffBoostOf } from '../../combat/debuff-boost'
 import {
   cooldownReason,
   costBlockReason,
@@ -3386,6 +3387,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         entry.kind === 'elementalAdvantageOverride' ? [entry.percent] : []
       ),
       extraAttacks: extraAttacksOf(passives),
+      debuffBoost: debuffBoostOf(passives),
       enemyAura: this.enemyAuraOf([player], cards),
       equippedSlots: EQUIPMENT_SLOTS.filter(
         (slot) => player.equipment[slot] !== null

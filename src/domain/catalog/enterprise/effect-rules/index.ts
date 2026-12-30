@@ -287,6 +287,7 @@ const ACTIVATIONS: Record<TActivationKind, Rule> = {
   elementVigorCostModifier: { ints: { percent: ANY_INT } },
   abilityVigorCostModifier: { ints: { percent: ANY_INT } },
   channelChargeModifier: { ints: { amount: ANY_INT } },
+  enemyDebuffBoost: { ints: { amount: GE0, cycles: GE0 } },
   defeatEnemy: NONE,
   extraAttack: countOf(GE1),
   skipEnemyTurn: countOf(GE1),
@@ -976,7 +977,8 @@ function checkSourcedEffect(
         refuse(`${path}.activation[${index}]`)
       if (
         kind === 'abilityVigorCostModifier' ||
-        (kind === 'channelChargeModifier' && !passive)
+        ((kind === 'channelChargeModifier' || kind === 'enemyDebuffBoost') &&
+          !passive)
       )
         refuse(`${path}.activation[${index}]`)
       if (kind === 'enemyAuraFlat' && !passive && !moment)
@@ -1022,6 +1024,7 @@ export function checkAbilitySourcedEffects(
           kind === 'combatAuraFlat' ||
           kind === 'enemyAuraFlat' ||
           kind === 'extraEnchantment' ||
+          kind === 'enemyDebuffBoost' ||
           ABILITY_ACTIVATIONS.has(kind)
         )
           report(`${field}.activation[${entry}]`, 'unknownEffectKind')

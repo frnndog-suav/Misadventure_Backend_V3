@@ -427,6 +427,8 @@ export type TActivation =
   | Readonly<{ kind: 'abilityVigorCostModifier'; percent: number }>
   /** Cargas que as Canalizadas do dono pedem; mínimo 1 (REQ-375). */
   | Readonly<{ kind: 'channelChargeModifier'; amount: number }>
+  /** Nos debuffs que o dono aplica em inimigos (REQ-376). */
+  | Readonly<{ kind: 'enemyDebuffBoost'; amount: number; cycles: number }>
   | Readonly<{ kind: 'defeatEnemy' }>
   | Readonly<{ kind: 'extraAttack'; count: number }>
   | Readonly<{ kind: 'skipEnemyTurn'; count: number }>

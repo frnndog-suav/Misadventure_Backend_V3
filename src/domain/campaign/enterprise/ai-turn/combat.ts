@@ -15,9 +15,11 @@ import {
   abilityEffectDuration,
   applyAbilityEffect,
 } from '../combat/abilities'
+import { debuffBoostOf, strongerDebuff } from '../combat/debuff-boost'
 import { payAbility } from '../combat/payment'
 import type { Party } from '../entities/party'
 import { maxHealthOf, type TPlayerState } from '../entities/party-member'
+import { passiveActivationsOf } from '../passive-effects/sources'
 import type { TEventPayment, TPartyAction } from '../party-action'
 import { capacitiesOf } from '../markets'
 import type { Candidate } from '.'
@@ -149,7 +151,7 @@ export function combatCandidates(
     source: string,
     cost: TEffect['cost'],
     targets: readonly string[],
-    effects: readonly TEffect[],
+    printed: readonly TEffect[],
     ability?: TExecutableAbility,
     released = true,
     tags: readonly string[] = []
@@ -182,7 +184,8 @@ export function combatCandidates(
             ),
           }
         : undefined
-    const amounts = effects.flatMap((e) =>
+    const boost = debuffBoostOf(passiveActivationsOf(after, cards))
+    const amounts = printed.flatMap((e) =>
       e.activation.flatMap((a) => (a.kind === 'effectDamage' ? [a.amount] : []))
     )
     for (const targetId of area || !targets.length
@@ -197,6 +200,10 @@ export function combatCandidates(
           ? fighters.find((f) => f.memberId === targetId)
           : undefined
       const recipient = ally ? party.members[ally.index].player : after
+      const effects =
+        self || ally
+          ? printed
+          : printed.map((effect) => strongerDebuff(effect, boost))
       const perspective = ally ? { ...state, memberId: ally.memberId } : state
       function project(active: readonly TEffect[]) {
         let changed = recipient
