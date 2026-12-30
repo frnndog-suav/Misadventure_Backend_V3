@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.210 · **Data:** 2026-12-30
+> **Versão do contrato:** 1.211 · **Data:** 2026-12-30
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -432,6 +432,14 @@ Base dos nomes no código dos dois lados e dos termos com destaque e tooltip (RE
 | Até o fim do próximo combate ou da vez | `untilCombatOrTurnEnd` | FEAT-60, lote 5 |
 | Vigor para o dono e os aliados na zona | `restoreVigorInZone` | FEAT-60, lote 5 |
 | Ignora efeitos negativos de entrar em uma zona | `ignoreZoneEntryHarm` | FEAT-60, lote 5 |
+| Curas mais fortes | `healingBonus` | FEAT-60, lote 6 |
+| Consumíveis de uma etiqueta mais fortes | `consumableBonus` | FEAT-60, lote 6 |
+| Consumíveis de dano mais fortes, em todos os inimigos | `damageConsumableBonus` | FEAT-60, lote 6 |
+| Bônus por equipamento refinado | `refinedEquipmentBonus` | FEAT-60, lote 6 |
+| Menos materiais ao Criar | `craftMaterialDiscount` | FEAT-60, lote 6 |
+| Carta extra e uso grátis do Vasculhar | `extraScavenge`, `freeScavenge` | FEAT-60, lote 6 |
+| Preços do mercado | `marketPriceModifier` | FEAT-60, lote 6 |
+| Ao vencer um combate; rolagem por ouro | `onCombatWon`, `rollGold` | FEAT-60, lote 6 |
 | Trava da classe e da especialização | `lockMinimums` | aditivo FEAT-39 |
 
 ## 3. Features
@@ -6884,6 +6892,97 @@ Pico 30, trava cumprida e nenhum outro modificador.
 8. Trava não cumprida em qualquer das seis → valores sem o efeito.
 9. Salvar no Editor um item com um dos três formatos novos → `400 CONTENT_INVALID`.
 
+### Aditivo FEAT-60 — Lote 6: Sacerdote, Farmacêutico, Bombardeiro, Naturalista, Construtor, Inventor, Engenhoqueiro e Ladrão — `proposto (BE)`
+
+README 8.8 e B.39 (AM18 a AM20); SPEC-BACKEND REQ-387 a REQ-396. **Altera** `Activation`, `Trigger` e `EffectLimit` (FEAT-11), `PlayerState`, a ação `prepare`/`activate` e o conteúdo da FEAT-39. Sem rota nem código de erro novo. **Sem validação do frontend.** **Ordem de entrega:** o frontend precisa aceitar os formatos novos antes de eles entrarem no conteúdo.
+
+#### Formato
+
+```ts
+// Trigger ganha:
+  | { kind: 'onCombatWon' }
+
+// Activation ganha:
+  | { kind: 'healingBonus'; percent: number }                     // ≥ 1
+  | { kind: 'consumableBonus'; tags: string[]; percent: number; modifiers: boolean; allies: boolean }
+  | { kind: 'damageConsumableBonus'; percent: number; allEnemies: boolean }
+  | { kind: 'refinedEquipmentBonus'; modifier: Modifier; amount: number; slots: EquipmentSlot[]; max: number }
+  | { kind: 'craftMaterialDiscount'; amount: number }             // só especialização
+  | { kind: 'extraScavenge'; count: number }                      // só especialização, com limit
+  | { kind: 'freeScavenge' }                                      // só especialização, com limit
+  | { kind: 'marketPriceModifier'; buyPercent: number; sellPercent: number } // só especialização
+  | { kind: 'rollGold'; minimum: number; amount: number }         // só com onCombatWon
+
+// EffectLimit.per ganha 'turn' (a vez do jogador):
+interface EffectLimit { uses: number; per: 'combatTurn' | 'combat' | 'turn' }
+```
+
+```ts
+// prepare/activate: quem recebe o efeito. Ausente = quem usa.
+interface PrepareActivate { /* … */ targetMemberId?: string }
+
+interface ActivatableEffect { /* … */ allyTargetIds: string[] } // [] = só em si
+
+interface PlayerState {
+  /** O próximo Vasculhar desta vez não gasta ponto de ação. */
+  freeScavenge: boolean
+  lastScavenge: { /* … */ extra: { cardId: string; delivery: 'inventory' | 'mountInventory' | 'pending' | 'left' | 'none' | 'returned' } | null } | null
+}
+
+interface MarketView { /* … */ priceModifiers: { buyPercent: number; sellPercent: number } }
+
+// CombatUpdate ganha:
+  | { type: 'combatGoldRolled'; combatId: string; memberId: string; text: string; roll: number; minimum: number; gold: number }
+```
+
+- **`healingBonus`** soma ao `heal` de tudo que o dono causa (README B.39, AM19), em si ou em aliado.
+- **`consumableBonus`** vale nos consumíveis com alguma das `tags`, sem diferenciar maiúsculas. Aumenta `heal` e `restoreVigor`; com `modifiers: true`, também os valores positivos de `modifierFlat`. Compra de cartas, resistência e remoção de debuffs não mudam.
+- **Arredondamento:** `⌊valor × (100 + soma dos percentuais) / 100⌋`. O texto do efeito não muda; o que aconteceu vem na vida, no Vigor e nos avisos.
+- **`allies: true`, fora de combate:** `allyTargetIds` lista os outros membros de pé na mesma zona, e `activate` aceita `targetMemberId` (um deles ou o próprio). Quem usa paga; o alvo recebe o efeito e o status. Alvo fora da lista → `409 ACTION_NOT_ALLOWED` com `reason: 'targetUnavailable'`. Num evento, só em si.
+- **`allies: true`, em combate:** a opção em `combat.effects` traz em `targetIds` o próprio jogador e os aliados de pé do combate, e `activateCombatEffect` pede `targetId`. Sem aliado de pé, `targetIds: []`, como hoje.
+- **`damageConsumableBonus`** aumenta `effectDamage` dos consumíveis. Com `allEnemies: true`, o efeito inteiro atinge todos os inimigos vivos: `targetIds: []` e sem `targetId` na ação.
+- **`refinedEquipmentBonus`** soma `amount` por equipamento em uso que funciona, está num dos `slots` e tem refino 1 ou mais, até `max`. Parcela da especialização em `modifierBreakdown`.
+- **`craftMaterialDiscount`** reduz cada material de `recipes[].materials` na oferta e no custo, com mínimo 1. Refinar e encantar não mudam.
+- **`extraScavenge`**: README B.39, AM20. A carta segue as regras de espaço do Vasculhar. Sem espaço, abre a escolha de recompensa; se a carta procurada já abriu uma, volta ao fundo do deck (`delivery: 'returned'`).
+- **`freeScavenge`**: `scavenge` entra em `availableActions` mesmo com 0 pontos.
+- **`marketPriceModifier`** muda os preços prontos de `market`: compra `⌈preço × (100 + buyPercent) / 100⌉` (estoque, booster, vitrine, serviços e Estábulo) e venda `⌊preço × (100 + sellPercent) / 100⌋`.
+- **`onCombatWon` + `rollGold`**: cada dono de pé rola o próprio D20 na vitória. `gold` é o que entrou na bolsa.
+
+#### Conteúdo
+
+Textos em CONTEUDO-CLASSES v1.8. A gravação fica para o fim dos lotes.
+
+| Especialização | `description` |
+|---|---|
+| `priest` | Suas curas são 30% mais fortes. Recuperar não conta. |
+| `pharmacist` | Suas Poções, Elixires, Unguentos, Infusões e Antídotos são 50% mais fortes e podem ser usados em um aliado na mesma zona. |
+| `bomber` | Seus consumíveis de dano são 50% mais fortes e atingem todos os inimigos. |
+| `naturalist` | Uma vez por vez, Vasculhar dá mais 1 carta. Seus consumíveis de Erva ou Planta curam e restauram 50% mais. |
+| `builder` | Ganhe +1 de Defesa por armadura ou escudo refinado em uso, até +5. |
+| `inventor` | Criar gasta 1 a menos de cada material, com mínimo de 1. |
+| `gadgeteer` | Uma vez por vez, use Vasculhar sem gastar ponto de ação. |
+| `thief` | Pague 15% menos no mercado. Ao vencer um combate, role um D20: com 15 ou mais, ganhe 10 de ouro. |
+
+#### Telas a conferir no frontend
+
+Escolha do aliado ao usar um consumível, dentro e fora de combate; bomba sem escolha de alvo; Vasculhar sem custo e carta extra no resultado; preços do mercado; materiais do Criar; aviso da rolagem do Ladrão; ficha do Construtor; formulário de efeitos do Editor.
+
+#### Cenários de validação
+
+Pico 30, trava cumprida e nenhum outro modificador.
+
+1. `GET /catalog/classes` → as oito com `description` igual à tabela e `effects` não vazio.
+2. Sacerdote com 10 de vida usa um consumível que cura 5 → 16. Recuperar → a mesma cura de quem não é Sacerdote.
+3. Farmacêutico usa uma Poção que cura 5 num aliado da mesma zona com 10 de vida → 17. Aliado em outra zona → fora de `allyTargetIds` e `409` com `targetUnavailable`. Em combate, `targetIds` traz os dois.
+4. Bombardeiro usa um consumível de 10 de dano contra dois inimigos sem elemento → 15 em cada um.
+5. Naturalista vasculha → `lastScavenge.extra` com a carta do topo. De novo na mesma vez → `extra: null`. Erva que cura 3 → 4.
+6. Construtor com armadura e escudo refinados → +2 de Defesa, com parcela em `modifierBreakdown`.
+7. Inventor com uma receita de 3 e 2 materiais → pede e gasta 2 e 1. Material de quantidade 1 → continua 1.
+8. Engenhoqueiro → `freeScavenge: true`; o primeiro Vasculhar da vez não muda `actionPoints`, o segundo gasta 1.
+9. Ladrão no mercado → item de 10 custa 9; a venda não muda. Vitória → `combatGoldRolled`, com `gold: 10` se `roll` ≥ 15 e 0 se não.
+10. Trava não cumprida em qualquer das oito → valores sem o efeito.
+11. Salvar no Editor um item com um dos formatos novos → `400 CONTENT_INVALID`.
+
 ## 4. Códigos de erro
 
 | Código | Quando acontece | FEAT |
@@ -7292,3 +7391,4 @@ interface ActivatableEffect {
 | 1.208 | 2026-12-30 | BE | Aditivo FEAT-60, lote 4, `implementado (BE)`, sem mudança de formato nem de cenários e **sem validação do frontend**. Os efeitos e textos ainda não estão no conteúdo: até a gravação, no fim dos lotes, `GET /catalog/classes` segue com `effects: []` e `description: null` nessas especializações. |
 | 1.209 | 2026-12-30 | BE | Aditivo FEAT-60, lote 5, `proposto (BE)` (README B.39, AM16 a AM17): Rastreador, Metamorfo, Xamã, Guardião, Trovador e Explorador. Formatos novos `untilCombatOrTurnEnd`, `restoreVigorInZone` e `ignoreZoneEntryHarm`. `onEnterZoneFilter`, `onZoneActionUsed` e `onEnterThisZone` passam a executar. **Sem validação do frontend.** |
 | 1.210 | 2026-12-30 | BE | Aditivo FEAT-60, lote 5, `implementado (BE)`, sem mudança de formato nem de cenários e **sem validação do frontend**. Os efeitos e textos ainda não estão no conteúdo: até a gravação, no fim dos lotes, `GET /catalog/classes` segue com `effects: []` e `description: null` nessas especializações. |
+| 1.211 | 2026-12-30 | BE | Aditivo FEAT-60, lote 6, `proposto (BE)` (README B.39, AM18 a AM20): Sacerdote, Farmacêutico, Bombardeiro, Naturalista, Construtor, Inventor, Engenhoqueiro e Ladrão. Um gatilho, nove ativações e o limite `turn` novos; `activate` ganha `targetMemberId`; `activatableEffects`, `lastScavenge` e `market` ganham campos. **Sem validação do frontend.** |

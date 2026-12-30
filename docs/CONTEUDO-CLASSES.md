@@ -1,8 +1,8 @@
 # Misadventures — Textos padrão das classes e especializações
 
-> **Versão:** 1.7 · **Data:** 2026-12-30 · **Arquivo compartilhado** (frontend e backend), como o CONTRATO.
+> **Versão:** 1.8 · **Data:** 2026-12-30 · **Arquivo compartilhado** (frontend e backend), como o CONTRATO.
 >
-> Conteúdo de fábrica da coleção `base` (CONTRATO, Aditivo FEAT-39 "Conteúdo padrão das classes", v1.125). Atributos adicionais e reforçados vêm do README 8.6. Os textos partem dos conceitos do README 8.7 e 8.8. São **apresentação**: não criam regra. São curtos e diretos, sem exemplos. A `description` da classe não tem números, porque os modificadores são configuráveis. A da especialização com efeito em funcionamento traz os números dele, que ficam no próprio efeito (README B.39). Textos aprovados pelo autor em 2026-12-29 (D-191) e, os do Guerreiro e os dos lotes 2 a 5 da FEAT-60, com números, em 2026-12-30. O autor continua podendo editá-los no Editor.
+> Conteúdo de fábrica da coleção `base` (CONTRATO, Aditivo FEAT-39 "Conteúdo padrão das classes", v1.125). Atributos adicionais e reforçados vêm do README 8.6. Os textos partem dos conceitos do README 8.7 e 8.8. São **apresentação**: não criam regra. São curtos e diretos, sem exemplos. A `description` da classe não tem números, porque os modificadores são configuráveis. A da especialização com efeito em funcionamento traz os números dele, que ficam no próprio efeito (README B.39). Textos aprovados pelo autor em 2026-12-29 (D-191) e, os do Guerreiro e os dos lotes 2 a 6 da FEAT-60, com números, em 2026-12-30. O autor continua podendo editá-los no Editor.
 >
 > **Especializações:** o texto só entra no jogo quando o efeito dela funcionar. Até lá, a `description` publicada é `null` (CONTRATO, Aditivo FEAT-39 "Travas e textos diretos das classes", v1.183). Os textos sem números das demais são provisórios: cada lote da FEAT-60 traz os definitivos.
 >
@@ -51,7 +51,7 @@
 | `spy` | Espião | charisma | dexterity |
 | `trickster` | Trapaceiro | charisma, luck | dexterity |
 
-- **thief:** Paga menos no mercado e pode ganhar uma recompensa extra ao vencer combates.
+- **thief:** Pague 15% menos no mercado. Ao vencer um combate, role um D20: com 15 ou mais, ganhe 10 de ouro.
 - **assassin:** No seu primeiro ataque do combate, se o alvo ainda não agiu, ganhe +8 de Ataque.
 - **spy:** Vê a próxima carta de evento e pode mandá-la para o fundo do deck.
 - **trickster:** Algumas vezes, rola o D20 duas vezes e escolhe o resultado.
@@ -67,7 +67,7 @@
 | `inquisitor` | Inquisidor | intelligence | wisdom, spirit |
 | `oracle` | Oráculo | sanity | wisdom, spirit |
 
-- **priest:** Cura mais, tanto a si quanto os aliados na mesma zona.
+- **priest:** Suas curas são 30% mais fortes. Recuperar não conta.
 - **exorcist:** Contra Espíritos, Demônios e Mortos-vivos, ganhe +4 de Ataque.
 - **inquisitor:** Anula efeitos e buffs dos inimigos.
 - **oracle:** Vê e reordena as próximas cartas do próprio deck.
@@ -102,7 +102,7 @@
 - **shapeshifter:** Ganhe um bônus conforme a zona: Florestal, Campestre ou Rural, +10 de Esquiva; Montanhosa, Subterrânea ou Fortificada, +3 de Defesa; Vulcânica, Desértica ou Industrial, +3 de Ataque; Costeira, Lacustre, Fluvial ou Pantanosa, +5 de Celeridade; Urbana, Habitada ou Religiosa, +20 de Precisão.
 - **guardian:** Em combate fora de zona Urbana, Fortificada ou Industrial, você e seus aliados ganham +3 de Defesa.
 - **shaman:** Ao entrar em zona Religiosa, Florestal ou Pantanosa, recupere 5 de Vigor. Suas habilidades Espirituais custam 20% menos Vigor.
-- **naturalist:** Vasculha melhor e fortalece consumíveis de ervas.
+- **naturalist:** Uma vez por vez, Vasculhar dá mais 1 carta. Seus consumíveis de Erva ou Planta curam e restauram 50% mais.
 
 ## Monge (`monk`)
 
@@ -149,8 +149,8 @@
 
 - **transmuter:** Transforma materiais em outros materiais.
 - **toxicologist:** Envenena inimigos, que perdem vida ao longo do combate.
-- **bomber:** Bombas e outros consumíveis de dano em Área são mais fortes.
-- **pharmacist:** Poções curam mais e podem ser usadas em aliados.
+- **bomber:** Seus consumíveis de dano são 50% mais fortes e atingem todos os inimigos.
+- **pharmacist:** Suas Poções, Elixires, Unguentos, Infusões e Antídotos são 50% mais fortes e podem ser usados em um aliado na mesma zona.
 
 ## Artífice (`artificer`)
 
@@ -163,9 +163,9 @@
 | `builder` | Construtor | strength | intelligence |
 | `arcane-smith` | Ferreiro Arcano | spirit | intelligence |
 
-- **gadgeteer:** Ferramentas duram mais.
-- **inventor:** Gasta menos materiais ao criar.
-- **builder:** Armaduras e escudos refinados dão mais Defesa.
+- **gadgeteer:** Uma vez por vez, use Vasculhar sem gastar ponto de ação.
+- **inventor:** Criar gasta 1 a menos de cada material, com mínimo de 1.
+- **builder:** Ganhe +1 de Defesa por armadura ou escudo refinado em uso, até +5.
 - **arcane-smith:** Pode pôr um encantamento além do limite nos próprios equipamentos.
 
 ## Bruxo (`warlock`)

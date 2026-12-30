@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.176 · **Data:** 2026-12-30
+> **Versão da spec:** 1.177 · **Data:** 2026-12-30
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -835,9 +835,9 @@ README 6.5, 12.2 e 13.3, CONTRATO 1.191 (aditivo da FEAT-57), FEAT-11 e FEAT-57.
 
 ### FEAT-60 — Efeitos das especializações (README 8.2, 8.8, 13, B.39)
 
-Planejamento de 2026-12-30, aprovado pelo autor. Contrato: lotes 0 e 1 `validado` (v1.198); lote 2 `validado` (v1.203); lote 3 `implementado (BE)` (v1.206), lote 4 `implementado (BE)` (v1.208) e lote 5 `implementado (BE)` (v1.210), todos sem validação do frontend. Decisões: D-249 a D-259, D-261 a D-263, D-264 a D-265. Altera REQ-275 e REQ-330: cada especialização ganha `effects` e `description` quando o efeito dela funciona.
+Planejamento de 2026-12-30, aprovado pelo autor. Contrato: lotes 0 e 1 `validado` (v1.198); lote 2 `validado` (v1.203); lote 3 `implementado (BE)` (v1.206), lote 4 `implementado (BE)` (v1.208), lote 5 `implementado (BE)` (v1.210) e lote 6 `proposto (BE)` (v1.211), todos sem validação do frontend. Decisões: D-249 a D-259, D-261 a D-263, D-264 a D-265, D-266 a D-268. Altera REQ-275 e REQ-330: cada especialização ganha `effects` e `description` quando o efeito dela funciona.
 
-**Lotes.** Só os lotes 0 a 5 têm requisitos. Os outros são detalhados antes de começar, com textos, números e variantes aprovados pelo autor.
+**Lotes.** Só os lotes 0 a 6 têm requisitos. Os outros são detalhados antes de começar, com textos, números e variantes aprovados pelo autor.
 
 | Lote | Conteúdo |
 |---|---|
@@ -909,6 +909,19 @@ Exemplos abaixo: Guerreiro com Pico 30, vida máxima 26 e nenhum outro modificad
 - **REQ-384 — Xamã e Trovador.** O Xamã recupera 5 de Vigor ao entrar em zona Religiosa, Florestal ou Pantanosa, e as habilidades Espirituais seguem o REQ-372 com −20%. O Trovador, ao Recuperar, dá mais 4 de Vigor a si e a cada jogador de pé na mesma zona, até o Pico de cada um.
 - **REQ-385 — Efeitos ao entrar numa zona (Explorador).** Dada uma zona com efeito `onEnterThisZone` sem custo, quando um jogador termina um Movimentar nela, então o efeito resolve nele: `negative` como debuff, `positive` como buff. Quem tem `ignoreZoneEntryHarm` ignora os negativos. Vida em 0 segue o nocaute fora de combate. Passar pela zona no caminho, renascer e começar a dimensão não contam.
 - **REQ-386 — Variantes e ajudantes do lote 5.** Os três formatos novos valem em especialização, equipamento e montaria; em outra fonte ou combinação → `400 CONTENT_INVALID`. Conteúdo já gravado com os gatilhos antigos continua aceito, e os 16 equipamentos da `123-123-123` com condição de zona passam a valer. O ajudante de IA recebe os seis efeitos sem parar, e a simulação de combate usa os mesmos cálculos.
+
+**Lote 6.** Pico 30, trava cumprida e nenhum outro modificador.
+
+- **REQ-387 — Curas mais fortes (Sacerdote).** Dado `healingBonus`, então todo `heal` que o dono causa por item, habilidade, equipamento, montaria ou especialização aumenta, em si ou em aliado, dentro e fora de combate. Recuperar, renascer, ressurreição e curas de zona, evento ou missão não mudam. Percentuais do mesmo efeito se somam e o resultado arredonda para baixo.
+- **REQ-388 — Consumíveis por etiqueta (Farmacêutico e Naturalista).** Dado `consumableBonus`, então o consumível com alguma das etiquetas aumenta `heal`, `restoreVigor` e, com `modifiers`, os valores positivos de `modifierFlat`. A etiqueta não diferencia maiúsculas.
+- **REQ-389 — Consumível em aliado.** Dado `allies: true`, então fora de combate o efeito pode ir para outro membro de pé na mesma zona (`targetMemberId`), e em combate para um participante de pé. Quem usa paga o custo; o alvo recebe efeito e status. Alvo inválido → `targetUnavailable`, sem mudança. Num evento, só em si.
+- **REQ-390 — Bombardeiro.** Dado `damageConsumableBonus`, então o `effectDamage` do consumível aumenta e, com `allEnemies`, o efeito resolve em cada inimigo vivo, sem alvo na ação.
+- **REQ-391 — Construtor.** Dado `refinedEquipmentBonus`, então o bônus fixo é `amount` por equipamento em uso que funciona, nos `slots` e com refino ≥ 1, até `max`, dentro e fora de combate.
+- **REQ-392 — Inventor.** Dado `craftMaterialDiscount`, então Criar pede e gasta `amount` a menos de cada material, com mínimo 1, no Ferreiro e na Oficina. Refinar e encantar não mudam.
+- **REQ-393 — Naturalista e Engenhoqueiro no Vasculhar.** Dado um Vasculhar aceito, `freeScavenge` com uso livre na vez poupa o ponto de ação, inclusive com 0 pontos, e `extraScavenge` com uso livre entrega a carta do topo do deck da zona depois da procurada. Recusado, nenhum uso é gasto. O limite `turn` recomeça a cada vez e fica no save.
+- **REQ-394 — Ladrão no mercado.** Dado `marketPriceModifier`, então toda compra custa `⌈preço × (100 + buyPercent) / 100⌉` e toda venda rende `⌊preço × (100 + sellPercent) / 100⌋`, na oferta e na operação. Equipamento quebrado segue em 0.
+- **REQ-395 — Ladrão na vitória.** Dado `onCombatWon` com `rollGold`, quando o combate é vencido com o dono de pé, então ele rola um D20 do RNG do grupo e, com `minimum` ou mais, ganha `amount` de ouro até a capacidade da bolsa. Cada dono rola o seu.
+- **REQ-396 — Variantes e ajudantes do lote 6.** `onCombatWon`, `rollGold`, os bônus de cura e de consumível e `refinedEquipmentBonus` valem em especialização, equipamento e montaria; o desconto de materiais, os dois do Vasculhar, o do mercado e o limite `turn`, só em especialização. Em outra fonte ou combinação → `400 CONTENT_INVALID`. O ajudante de IA recebe os efeitos sem parar e usa os consumíveis só em si.
 
 ## Decisões
 
@@ -1244,6 +1257,12 @@ Exemplos abaixo: Guerreiro com Pico 30, vida máxima 26 e nenhum outro modificad
 - **D-264 — Condição de zona no formato que já existe.** `onEnterZoneFilter` com `whileInThisZone` já era como a coleção escrevia "em zona Costeira, +5 de Esquiva", sem execução. Vira a condição de zona, avaliada como as outras (D-251 a). Recusado: um gatilho novo só para as especializações, que deixaria os 16 equipamentos sem ação. Contra: o nome fala em "entrar", mas quem ganha a fonte já dentro da zona também recebe.
 
 - **D-265 — Entrar na zona é terminar um Movimentar.** Os efeitos de entrada resolvem na ação `move`, depois da saída da zona de origem. Primeiro os da zona, depois os do jogador. Recusado: resolver também ao renascer, porque somaria um castigo ao nocaute.
+
+- **D-266 — O efeito é aumentado antes de resolver.** Uma função pura devolve o efeito com os valores do bônus, e o resto do motor não muda: combate, preparação, gatilhos e previsão da IA usam o mesmo efeito. Recusado: somar o bônus em cada lugar que cura. Contra: o texto da carta continua com o número original.
+
+- **D-267 — Limite por vez guardado na vez.** O uso de `limit.per: turn` fica em `turn.effectUsage`. Uma vez nova nasce sem uso, sem limpeza própria. Recusado: guardar no jogador, que exigiria zerar em cada fim de vez.
+
+- **D-268 — Efeitos sem as cartas em mãos.** Vasculhar, mercado e Criar leem só as especializações, já carregadas no grupo. Por isso esses quatro formatos são só de especialização. Contra: um equipamento com desconto de mercado pediria outra tarefa.
 
 - **D-260 — Ambiente de teste compartilhado (autor, 2026-12-30).** Existe um único ambiente de teste descartável, no Docker, com o script no repositório do frontend (lá, decisão D-211 e tarefa T-441). Este repositório pode ligar, atualizar e desligar o mesmo ambiente. Não há cópia do script nem segundo ambiente.
   - **Uso:** só a pedido do autor, e o pedido já é a autorização. Nunca para validar uma tarefa. Só no PC do autor, sem publicar.
@@ -1787,6 +1806,17 @@ Proposta na v1.209, sem esperar a resposta do frontend (D-259).
 - [x] **T-299 — Editor, conteúdo e textos (REQ-346, REQ-386).** Regras por fonte, importação, conteúdo pendente, EFEITOS-CATALOGO e PROMPT-GERACAO-DE-CARTAS.
 - [x] **T-300 — Entrega do lote 5.** Testes do lote uma vez, campanhas de teste, `client.http`, `contract-version.ts` e situação `implementado (BE)`.
 
+**Lote 6 — Recursos e serviços**
+
+Proposta na v1.211, sem esperar a resposta do frontend (D-259).
+
+- [ ] **T-301 — Curas e consumíveis mais fortes (REQ-387, REQ-388, REQ-390, D-266).** TDD: item, habilidade, gatilho, combate, soma de percentuais, arredondamento, etiqueta, bomba em todos os inimigos e trava.
+- [ ] **T-302 — Consumível em aliado (REQ-389).** TDD: mesma zona, outra zona, caído, combate, custo de quem usa, status no alvo, evento e recusa.
+- [ ] **T-303 — Construtor, Inventor e Ladrão (REQ-391, REQ-392, REQ-394, REQ-395).** TDD: teto, equipamento sem refino, mínimo 1, oferta igual ao custo, compra, venda, bolsa cheia, grupo e semente.
+- [ ] **T-304 — Vasculhar (REQ-393, D-267).** TDD: 0 pontos, segundo uso, vez seguinte, reabertura, deck vazio, inventário cheio e ação recusada.
+- [ ] **T-305 — Editor, conteúdo e textos (REQ-346, REQ-396).** Regras por fonte, importação, conteúdo pendente, EFEITOS-CATALOGO e PROMPT-GERACAO-DE-CARTAS.
+- [ ] **T-306 — Entrega do lote 6.** Testes do lote uma vez, campanhas de teste, `client.http`, `contract-version.ts` e situação `implementado (BE)`.
+
 ## 8. Histórico
 
 | Versão | Data | Mudança |
@@ -2071,3 +2101,4 @@ Proposta na v1.209, sem esperar a resposta do frontend (D-259).
 | 1.174 | 2026-12-30 | FEAT-60, lote 4 entregue (T-290 a T-295, CONTRATO v1.208, devlog 341), sem validação do frontend. Os efeitos esperam em `test/fixtures/feat-60-pending.json` (D-259). |
 | 1.175 | 2026-12-30 | FEAT-60, lote 5 planejado: REQ-380 a REQ-386, D-264 a D-265, T-296 a T-300 (README B.39, CONTRATO v1.209, devlog 342). Textos e números aprovados pelo autor. Sem código. |
 | 1.176 | 2026-12-30 | FEAT-60, lote 5 entregue (T-296 a T-300, CONTRATO v1.210, devlog 342), sem validação do frontend. Os efeitos esperam em `test/fixtures/feat-60-pending.json` (D-259). |
+| 1.177 | 2026-12-30 | FEAT-60, lote 6 planejado: REQ-387 a REQ-396, D-266 a D-268, T-301 a T-306 (README B.39, CONTRATO v1.211, devlog 343). Textos e números aprovados pelo autor. Sem código. |
