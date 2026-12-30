@@ -9169,5 +9169,52 @@
     },
     "status": "draft",
     "updatedAt": "2026-12-28T17:18:15.986Z"
+  },
+  {
+    "ability": {
+      "name": "Presença Opressora",
+      "text": "Enquanto este inimigo estiver vivo, os ataques contra ele não podem receber Reforço.",
+      "id": "presenca-opressora",
+      "form": "passive",
+      "element": null,
+      "cost": [],
+      "power": null,
+      "effects": [
+        {
+          "text": "Enquanto este inimigo estiver vivo, os ataques contra ele não podem receber Reforço.",
+          "trigger": null,
+          "cost": [],
+          "activation": [
+            {
+              "kind": "forbidAttackBoost"
+            }
+          ],
+          "duration": {
+            "kind": "infinite"
+          },
+          "mark": "buff"
+        }
+      ],
+      "cooldown": 0,
+      "timing": "combat",
+      "classRestriction": [],
+      "usesPerTurn": 1,
+      "target": "self",
+      "duration": null,
+      "channel": null,
+      "amplify": null,
+      "specializationRestriction": [],
+      "telegraphed": false,
+      "holder": "enemy",
+      "equipmentRestriction": {
+        "slots": [],
+        "tags": [],
+        "classes": [],
+        "specializations": [],
+        "rarities": []
+      }
+    },
+    "status": "published",
+    "updatedAt": "2026-12-30T02:04:48.605Z"
   }
 ]

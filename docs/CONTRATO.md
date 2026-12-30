@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.187 · **Data:** 2026-12-29
+> **Versão do contrato:** 1.188 · **Data:** 2026-12-29
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -6445,7 +6445,7 @@ type DomainEvent = /* cabeçalho atual */ & (
 2. Ajudante ferido usa Recuperar → `recovered` com `healed: true`. Com a vida cheia → `false`.
 3. Reenviar o pedido com a mesma chave → os mesmos acontecimentos, com os mesmos `id`.
 
-### FEAT-59 — Inimigos que impedem o Reforço — `acordado`
+### FEAT-59 — Inimigos que impedem o Reforço — `implementado (BE)`
 
 README 13.3, 17.5, 19.3 e B.38 (AL2); SPEC-FRONTEND T-412. **Altera** a FEAT-52, a FEAT-11 (`Activation`) e a FEAT-43. **Ordem de entrega (v1.184):** o frontend precisa conhecer `forbidAttackBoost` antes de a habilidade entrar no conteúdo.
 
@@ -6882,3 +6882,4 @@ interface ActivatableEffect {
 | 1.185 | 2026-12-29 | FE | FEAT-56 a FEAT-59 e aditivo "Travas e textos diretos das classes" `acordado`, sem mudança de formato nem de cenários. Dois esclarecimentos, a confirmar pelo BE: quando `available` da Técnica é `true` (56); o efeito fica fora de `statuses` e não é removível (59). O frontend ainda não está alinhado às FEAT-56, 58 e 59: o backend só as coloca em uso depois do aviso do FE. |
 | 1.186 | 2026-12-29 | BE | Aditivos da FEAT-39 e FEAT-57 implementados no backend. Validação pelo frontend pendente. FEAT-56, 58 e 59 continuam aguardando alinhamento. |
 | 1.187 | 2026-12-29 | BE | FEAT-56 e FEAT-58 `implementado (BE)` (T-265 e T-266), sem mudança de formato nem de cenários. Confirmados os dois esclarecimentos da v1.185. FEAT-59 continua `acordado`: a mecânica está pronta (T-267), e falta gravar a habilidade nos inimigos. |
+| 1.188 | 2026-12-29 | BE | FEAT-59 `implementado (BE)` (T-267 e T-268), com a habilidade nos cinco inimigos aprovados. Formato e cenários sem mudança. |

@@ -474,7 +474,7 @@
           "reflection": 2
         },
         "vigor": 6,
-        "abilityIds": ["erupcao-ancestral"],
+        "abilityIds": ["erupcao-ancestral", "presenca-opressora"],
         "behavior": "hunter"
       }
     ],
@@ -2064,7 +2064,7 @@
           "reflection": 2
         },
         "vigor": 9,
-        "abilityIds": ["portao-de-prata"],
+        "abilityIds": ["portao-de-prata", "presenca-opressora"],
         "behavior": "defensive"
       }
     ],
@@ -2426,7 +2426,7 @@
           "reflection": 0
         },
         "vigor": 20,
-        "abilityIds": ["sentenca-do-abismo"],
+        "abilityIds": ["sentenca-do-abismo", "presenca-opressora"],
         "behavior": "aggressive"
       }
     ],
@@ -3133,7 +3133,7 @@
           "reflection": 0
         },
         "vigor": 6,
-        "abilityIds": ["facho-eletrico"],
+        "abilityIds": ["facho-eletrico", "presenca-opressora"],
         "behavior": "hunter"
       }
     ],
@@ -5677,7 +5677,7 @@
           "reflection": 2
         },
         "vigor": 12,
-        "abilityIds": ["enigma-incandescente"],
+        "abilityIds": ["enigma-incandescente", "presenca-opressora"],
         "behavior": "aggressive"
       }
     ],

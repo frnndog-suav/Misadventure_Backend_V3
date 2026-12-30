@@ -351,3 +351,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 321 | T-263 | [Consulta ao descarte](321-T-263.md) | aguardando revisão |
 | 322 | T-264 | [Entrega de grupos, catálogo e descarte](322-T-264.md) | aguardando revisão |
 | 323 | T-265 a T-267 | [Técnica no combate, avisos e bloqueio do Reforço](323-T-265-T-267.md) | aguardando revisão |
+| 324 | T-268 e T-269 | [Presença Opressora no conteúdo e entrega](324-T-268-T-269.md) | aguardando revisão |

@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.155 · **Data:** 2026-12-29
+> **Versão da spec:** 1.156 · **Data:** 2026-12-29
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -1594,8 +1594,8 @@ Contrato necessário: já `acordado` (CONTRATO v1.185). Sem migração do Drizzl
 - [x] **T-265 — Técnica no combate, um uso por classe (REQ-331 a REQ-334, D-244).** TDD: sete cenários do contrato; um caso por motivo do REQ-332; solo e grupo, com `combatId` e `turnId` antigos; save e laboratório com a chave antiga (0, 1 e 3) e com o contador antigo. Ajustar os testes da FEAT-53. **Verificação:** unitários, testes dos mappers e e2e da Técnica, do combate e do laboratório.
 - [x] **T-266 — Avisos da vez dos ajudantes (REQ-336, D-246).** TDD: três cenários do contrato, ferreiro, Oficina do Artífice, ação recusada e ordem com os acontecimentos de combate. **Verificação:** unitários e e2e do avanço da IA.
 - [x] **T-267 — `forbidAttackBoost` (REQ-337 a REQ-339, D-247).** Tipo, schema, regras por lugar, `boostTargetIds`, `targetId` na prévia, `boostForbidden` e as linhas em `docs/EFEITOS-CATALOGO.md` e `docs/PROMPT-GERACAO-DE-CARTAS.md`. TDD: seis cenários do contrato, uma recusa por forma errada, passiva bloqueada por fase, remoção de buffs, anulação e combate em grupo. **Verificação:** unitários e e2e de combate, do Editor e da importação.
-- [ ] **T-268 — Os cinco inimigos (REQ-340).** Depois da T-267 e do aviso do frontend. Antes de gravar, simular os cinco combates com e sem o efeito, com as 12 classes e o método e os equipamentos da D-241 (c), e mostrar o resultado ao autor. Gravar só com o "sim" dele. **Verificação:** `validate:content` e diff só na habilidade nova e nos cinco inimigos.
-- [ ] **T-269 — Entrega das FEAT-56, 58 e 59.** Depois da T-268. Preparador com os combates dos cenários, `curl`, `client.http`, `contract-version.ts`; `/contrato` marca `implementado (BE)`. `validado` com o retorno do frontend.
+- [x] **T-268 — Os cinco inimigos (REQ-340).** Depois da T-267 e do aviso do frontend. Antes de gravar, simular os cinco combates com e sem o efeito, com as 12 classes e o método e os equipamentos da D-241 (c), e mostrar o resultado ao autor. Gravar só com o "sim" dele. **Verificação:** `validate:content` e diff só na habilidade nova e nos cinco inimigos.
+- [x] **T-269 — Entrega das FEAT-56, 58 e 59.** Depois da T-268. Preparador com os combates dos cenários, `curl`, `client.http`, `contract-version.ts`; `/contrato` marca `implementado (BE)`. `validado` com o retorno do frontend.
 
 ## 8. Histórico
 
@@ -1860,3 +1860,4 @@ Contrato necessário: já `acordado` (CONTRATO v1.185). Sem migração do Drizzl
 | 1.153 | 2026-12-29 | T-263 concluída. Consulta ao descarte (devlog 321). |
 | 1.154 | 2026-12-29 | T-264 (devlog 322). Aditivos da FEAT-39 e FEAT-57 implementados no backend. Validação pelo frontend pendente. FEAT-56, 58 e 59 continuam aguardando alinhamento. |
 | 1.155 | 2026-12-29 | T-265 a T-267 concluídas depois do aviso de alinhamento do frontend (devlog 323). Falta o "sim" do autor à lista da T-268. |
+| 1.156 | 2026-12-29 | T-268 e T-269 concluídas (devlog 324). Lista dos cinco inimigos autorizada pelo autor depois da simulação. |
