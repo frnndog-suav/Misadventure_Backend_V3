@@ -629,6 +629,10 @@ export class TakePartyActionUseCase {
         party.completeKnockout(this.ids)
         break
       }
+      case 'rollTwice':
+        if (!party.rollTwice(this.clock.now()))
+          return left(new ActionNotAllowedError('zoneActionUnavailable'))
+        break
       case 'inspectDeck':
         if (!party.inspectDeck(this.clock.now()))
           return left(new ActionNotAllowedError('zoneActionUnavailable'))

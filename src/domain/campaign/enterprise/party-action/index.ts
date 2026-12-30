@@ -217,6 +217,7 @@ export type TPartyAction =
   | TCombatDecisionAction
   | TResolveRewardAction
   | { type: 'move'; zoneId: string; viaZoneId?: string }
+  | { type: 'rollTwice' }
   | { type: 'inspectDeck' }
   | { type: 'endTurn' }
   | { type: 'completeDimension' }
@@ -325,6 +326,10 @@ export function parsePartyAction(
       return parseMove(body)
     case 'endTurn':
       return parseEndTurn(body)
+    case 'rollTwice': {
+      const issues = extraKeys(body, ['type'])
+      return issues.length ? left(issues) : right({ type: 'rollTwice' })
+    }
     case 'inspectDeck': {
       const issues = extraKeys(body, ['type'])
       return issues.length ? left(issues) : right({ type: 'inspectDeck' })

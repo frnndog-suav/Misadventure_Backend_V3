@@ -8,6 +8,7 @@ export type TPartyTurn = Readonly<{
   round: number
   memberId: UniqueEntityID
   actionPoints: number
+  chosenRoll?: number
   /** Usos dos efeitos com `limit.per: 'turn'` nesta vez (D-267). */
   effectUsage?: readonly Readonly<{ key: string; uses: number }>[]
 }>

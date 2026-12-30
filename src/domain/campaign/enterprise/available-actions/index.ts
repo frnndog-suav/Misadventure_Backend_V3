@@ -84,7 +84,9 @@ export function availableActions(
   if (encounter) {
     if (encounter.phase === 'success' || encounter.phase === 'setback')
       return []
-    const actions: TPartyActionType[] = []
+    const actions: TPartyActionType[] = party.canRollTwice()
+      ? ['rollTwice']
+      : []
     if (encounter.phase === 'anticipation') actions.push('revealEvent')
     else {
       actions.push('giveUpEvent')
@@ -105,7 +107,7 @@ export function availableActions(
 
   const member = party.members.find((m) => m.id.equals(memberId))
   if (member?.player.down) return []
-  const actions: TPartyActionType[] = []
+  const actions: TPartyActionType[] = party.canRollTwice() ? ['rollTwice'] : []
   if (
     member &&
     canSpendPoint &&

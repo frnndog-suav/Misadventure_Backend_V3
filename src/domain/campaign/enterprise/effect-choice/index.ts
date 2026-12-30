@@ -7,6 +7,7 @@ export type TEffectChoiceOption = Readonly<{ optionId: string }> &
   (
     | Readonly<{ type: 'element'; element: TElement }>
     | Readonly<{ type: 'eventCard'; cardId: string }>
+    | Readonly<{ type: 'die'; roll: number }>
     | Readonly<{ type: 'attributeCard'; cardId: string }>
   )
 

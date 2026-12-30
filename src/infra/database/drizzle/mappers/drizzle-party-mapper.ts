@@ -912,6 +912,11 @@ const effectChoice = z.strictObject({
     z.union([
       z.strictObject({
         optionId: id,
+        type: z.literal('die'),
+        roll: z.number().int().min(1).max(20),
+      }),
+      z.strictObject({
+        optionId: id,
         type: z.literal('element'),
         element: z.enum(ELEMENTS),
       }),
@@ -1172,6 +1177,7 @@ const marketSchema = z.strictObject({
 })
 
 const turnSchema = z.strictObject({
+  chosenRoll: z.number().int().min(1).max(20).optional(),
   round: z.number().int().min(1),
   memberId: id,
   actionPoints: z.number().int().min(0),
@@ -1690,6 +1696,9 @@ export class DrizzlePartyMapper {
                 round: state.turn.round,
                 memberId: new UniqueEntityID(state.turn.memberId),
                 actionPoints: state.turn.actionPoints,
+                ...(state.turn.chosenRoll && {
+                  chosenRoll: state.turn.chosenRoll,
+                }),
                 ...(state.turn.effectUsage && {
                   effectUsage: state.turn.effectUsage,
                 }),
@@ -1962,6 +1971,7 @@ export class DrizzlePartyMapper {
           round: party.turn.round,
           memberId: party.turn.memberId.toString(),
           actionPoints: party.turn.actionPoints,
+          ...(party.turn.chosenRoll && { chosenRoll: party.turn.chosenRoll }),
           ...(party.turn.effectUsage && {
             effectUsage: party.turn.effectUsage.map((entry) => ({ ...entry })),
           }),

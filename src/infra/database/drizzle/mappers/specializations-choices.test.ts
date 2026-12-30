@@ -52,3 +52,26 @@ it('REQ-399: Oráculo ordena as três cópias e preserva a quarta', async () => 
   expect(game.player().deck).toEqual(['b', 'a', 'a', 'c'])
   expect(game.party().canInspectDeck()).toBe(false)
 })
+
+it('REQ-400: Trapaceiro conserva o dado escolhido ao reabrir e não repete', async () => {
+  const trickster = spec('trickster', 'Trapaceiro', [
+    passive([{ kind: 'chooseRoll' }], { limit: { uses: 1, per: 'turn' } }),
+  ])
+  const game = setup({ specializations: [trickster] })
+  await game.accept({ type: 'rollTwice' })
+  const choice = game.party().effectChoice!
+  expect(choice.options).toHaveLength(2)
+  const second = choice.options[1]
+  if (second.type !== 'die') throw Error('D20')
+  expect(second.roll).toBeGreaterThanOrEqual(1)
+  expect(second.roll).toBeLessThanOrEqual(20)
+  await game.accept({
+    type: 'resolveEffectChoice',
+    choiceId: choice.choiceId,
+    decision: 'choose',
+    optionIds: [second.optionId],
+  })
+  game.reopen()
+  expect(game.party().turn.chosenRoll).toBe(second.roll)
+  await expect(game.accept({ type: 'rollTwice' })).rejects.toThrow()
+})

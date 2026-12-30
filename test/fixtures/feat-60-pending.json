@@ -1075,5 +1075,28 @@
         }
       }
     ]
+  },
+  "trickster": {
+    "description": "Uma vez por vez, em fuga, evento ou ferreiro, role dois D20 e escolha um.",
+    "effects": [
+      {
+        "text": "Uma vez por vez, em fuga, evento ou ferreiro, role dois D20 e escolha um.",
+        "trigger": null,
+        "cost": [],
+        "activation": [
+          {
+            "kind": "chooseRoll"
+          }
+        ],
+        "duration": {
+          "kind": "whileSourceActive"
+        },
+        "mark": "buff",
+        "limit": {
+          "uses": 1,
+          "per": "turn"
+        }
+      }
+    ]
   }
 }

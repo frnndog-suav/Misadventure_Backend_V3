@@ -2229,6 +2229,8 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         deck: [...top, ...player.deck.slice(top.length)],
       })
     }
+    if (option?.type === 'die')
+      this.props.turn = { ...this.props.turn, chosenRoll: option.roll }
     if (option?.type === 'eventCard') {
       const deck = this.eventDecks.find(
         (entry) => entry.zoneType === this.eventEncounter?.zoneType
@@ -2305,7 +2307,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     if (action.type === 'resolveReward') return null
     if (this.pendingRewards.length) return 'choicePending'
     if (this.props.members[this.actorIndex()]?.player.down) return 'playerDown'
-    if ('encounterId' in action) return null
+    if (action.type === 'rollTwice' || 'encounterId' in action) return null
     const encounter = this.eventEncounter
     if (!encounter) return null
     switch (action.type) {
@@ -6101,7 +6103,59 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     )
     return true
   }
-  private turnChoiceSource(kind: 'inspectEvent' | 'orderDeck') {
+  canRollTwice() {
+    return (
+      !!this.turnChoiceSource('chooseRoll') && !this.eventEncounter?.outcome
+    )
+  }
+  rollTwice(at: Date) {
+    const source = this.turnChoiceSource('chooseRoll')
+    if (!source || !this.canRollTwice()) return false
+    const rng = SeededRng.fromState(this.props.rngState)
+    const options = ['first', 'second'].map((optionId) => ({
+      type: 'die' as const,
+      roll: rng.nextInt(1, 20),
+      optionId,
+    }))
+    this.props.rngState = rng.state()
+    this.openEffectChoice(
+      { ...source, options, min: 1, max: 1, ordered: false, canDecline: false },
+      at
+    )
+    this.registerTurnUse(
+      specializationKey(source.origin, source.origin.effectIndex)
+    )
+    return true
+  }
+  private challengeDice(rng: SeededRng) {
+    const actor = this.props.members[this.actorIndex()]
+    const key =
+      actor.kind === 'aiHelper'
+        ? turnEffectKey(
+            actor.player.specializations,
+            this.props.turn.effectUsage,
+            'chooseRoll'
+          )
+        : null
+    let used = false
+    return {
+      nextInt: (min: number, max: number) => {
+        if (used || (!key && !this.turn.chosenRoll))
+          return rng.nextInt(min, max)
+        used = true
+        return (
+          this.turn.chosenRoll ??
+          Math.max(rng.nextInt(min, max), rng.nextInt(min, max))
+        )
+      },
+      commit: () => {
+        if (!used) return
+        if (key) this.registerTurnUse(key)
+        this.props.turn = { ...this.props.turn, chosenRoll: undefined }
+      },
+    }
+  }
+  private turnChoiceSource(kind: 'inspectEvent' | 'orderDeck' | 'chooseRoll') {
     const actor = this.props.members[this.actorIndex()]
     if (actor.kind !== 'human') return
     const specs = actor.player.specializations
@@ -7579,7 +7633,9 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     escape: { automatic: boolean; threshold: number },
     rng: SeededRng
   ) {
-    const naturalRoll = escape.automatic ? null : rng.nextInt(1, 20)
+    const dice = this.challengeDice(rng)
+    const naturalRoll = escape.automatic ? null : dice.nextInt(1, 20)
+    dice.commit()
     const total =
       naturalRoll === null
         ? null
@@ -10025,6 +10081,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     const index = this.actorIndex()
     const actor = this.props.members[index]
     const rng = SeededRng.fromState(this.props.rngState)
+    const dice = this.challengeDice(rng)
     const applied = applyBlacksmithOperations({
       player: actor.player,
       config: this.props.config,
@@ -10033,7 +10090,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       zoneId: zone.id,
       enchantments: zone.blacksmith?.enchantments ?? [],
       actionPointsSpent: actionPoints,
-      rng,
+      rng: dice,
     })
     if (applied.isLeft()) return left(applied.value)
     const { player, result, debits } = applied.value
@@ -10045,6 +10102,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     )
     if (restricted) return left(restricted)
 
+    dice.commit()
     this.props.rngState = rng.state()
     this.props.turn = { ...this.props.turn, actionPoints: 0 }
     this.replaceActor(index, { ...player, lastBlacksmithVisit: result })
@@ -10080,6 +10138,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     if (!artificerActive(actor.player)) return left('artificerInactive')
 
     const rng = SeededRng.fromState(this.props.rngState)
+    const dice = this.challengeDice(rng)
     const applied = applyBlacksmithOperations({
       player: actor.player,
       config: this.props.config,
@@ -10089,7 +10148,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       zoneId: actor.player.zoneId,
       enchantments: [],
       actionPointsSpent: 1,
-      rng,
+      rng: dice,
     })
     if (applied.isLeft()) return left(applied.value)
     const { player, result, debits } = applied.value
@@ -10101,6 +10160,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     )
     if (restricted) return left(restricted)
 
+    dice.commit()
     this.props.rngState = rng.state()
     this.props.turn = {
       ...this.props.turn,
