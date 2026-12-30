@@ -11,6 +11,7 @@ import {
   EFFECT_MARKS,
   ENEMY_INFO,
   EVENT_PHASES,
+  type TActivation,
 } from '@/domain/catalog/enterprise/value-objects/effect'
 import { applyAbilityRenames, type TAbilityRename } from './ability-renames'
 import { toOneEnemyPerBlock } from './one-enemy-per-block'
@@ -327,6 +328,8 @@ const v6PlayerFields = {
     .optional(),
 }
 const v6PlayerSchema = z.strictObject(v6PlayerFields)
+// Anotado: por extenso, a união passa do limite do compilador nos saves (TS7056).
+const statusActivation: z.ZodType<TActivation> = activationSchema
 const statusSchema = z.strictObject({
   statusId: id,
   sourceCardId: id.nullable(),
@@ -339,7 +342,7 @@ const statusSchema = z.strictObject({
   effectIndex: z.number().int().nonnegative(),
   text: z.string().min(1),
   mark: z.enum(EFFECT_MARKS),
-  activation: z.array(activationSchema).min(1),
+  activation: z.array(statusActivation).min(1),
   duration: z.discriminatedUnion('kind', [
     z.strictObject({
       kind: z.enum([

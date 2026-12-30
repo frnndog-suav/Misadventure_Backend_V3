@@ -133,6 +133,7 @@ export function combatCandidates(
       effect,
       effectId,
       targetIds,
+      allEnemies,
       origin,
     } of party.combatEffectChoices(cards)) {
       if (origin.type === 'specialization') {
@@ -143,8 +144,12 @@ export function combatCandidates(
         { type: 'activateCombatEffect', ...ids, effectId },
         origin.cardId,
         effect.cost,
-        targetIds,
-        [effect]
+        allEnemies ? living.map(({ id }) => id) : targetIds,
+        [effect],
+        undefined,
+        true,
+        [],
+        allEnemies
       )
     }
   }
@@ -201,7 +206,8 @@ export function combatCandidates(
     printed: readonly TEffect[],
     ability?: TExecutableAbility,
     released = true,
-    tags: readonly string[] = []
+    tags: readonly string[] = [],
+    area = ability?.target === 'allOpponents'
   ) {
     const selection: TEventPayment = {}
     const paid = payAbility(
@@ -215,7 +221,6 @@ export function combatCandidates(
     )
     if (paid.isLeft()) return
     const after = paid.value.player
-    const area = ability?.target === 'allOpponents'
     const form = ability?.channel?.releaseForm ?? ability?.form
     const strike =
       ability?.power != null &&

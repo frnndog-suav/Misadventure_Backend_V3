@@ -182,6 +182,7 @@ const TRIGGERS: Record<TTriggerKind, Rule> = {
   whileFirstStrike: NONE,
   whileSlotEmpty: { lists: { slots: [1, EQUIPMENT_SLOTS.length] } },
   onLifeCostPaid: NONE,
+  onCombatWon: NONE,
   whileUsingAbility: {
     lists: {
       forms: [0, ABILITY_FORMS.length],
@@ -242,6 +243,24 @@ const ACTIVATIONS: Record<TActivationKind, Rule> = {
   restoreVigor: AMOUNT,
   restoreVigorInZone: AMOUNT,
   ignoreZoneEntryHarm: NONE,
+  healingBonus: { ints: { percent: GE1 } },
+  consumableBonus: {
+    lists: { tags: GE1 },
+    ints: { percent: GE1 },
+    tagLists: ['tags'],
+  },
+  damageConsumableBonus: { ints: { percent: GE1 } },
+  refinedEquipmentBonus: {
+    ints: { amount: GE1, max: GE1 },
+    lists: { slots: [1, EQUIPMENT_SLOTS.length] },
+  },
+  craftMaterialDiscount: AMOUNT,
+  extraScavenge: countOf(GE1),
+  freeScavenge: NONE,
+  marketPriceModifier: {
+    ints: { buyPercent: [-99], sellPercent: [-99] },
+  },
+  rollGold: { ints: { minimum: [1, 20], amount: GE1 } },
   modifierFlat: { changes: 'amount' },
   modifierPercent: { changes: 'percent' },
   zeroModifiers: { lists: { modifiers: MODS } },
@@ -892,6 +911,28 @@ const LIMITED_TRIGGERS = new Set([
   'onElementDamageTaken',
   'onAttackedByEnemyBehavior',
 ])
+/** Passivos das três fontes (REQ-396). */
+const SOURCED_PASSIVES = new Set([
+  'ignoreZoneEntryHarm',
+  'healingBonus',
+  'consumableBonus',
+  'damageConsumableBonus',
+  'refinedEquipmentBonus',
+])
+/** Uma quantidade de usos por vez do jogador (REQ-393). */
+const TURN_ACTIVATIONS = new Set(['extraScavenge', 'freeScavenge'])
+/** Lidos sem as cartas em mãos: só na especialização (D-268). */
+const SPECIALIZATION_PASSIVES = new Set([
+  'craftMaterialDiscount',
+  'marketPriceModifier',
+  ...TURN_ACTIVATIONS,
+])
+/** Formatos da FEAT-60 que uma habilidade não tem. */
+const SOURCED_ONLY = new Set([
+  ...SOURCED_PASSIVES,
+  ...SPECIALIZATION_PASSIVES,
+  'rollGold',
+])
 const TARGET_MODIFIERS = new Set(['attack', 'accuracy', 'piercing'])
 /** O que muda na própria habilidade usada (REQ-371). */
 const ABILITY_ACTIVATIONS = new Set([
@@ -955,13 +996,21 @@ function checkSourcedEffect(
     trigger === 'onEnterZoneFilter' &&
     duration === 'whileInThisZone'
   const refuse = (field: string) => report(field, 'unknownEffectKind')
+  const won = trigger === 'onCombatWon'
+  const perTurn =
+    specialization &&
+    draft.trigger === null &&
+    free &&
+    duration === 'whileSourceActive' &&
+    activation.length > 0 &&
+    activation.every((entry) => TURN_ACTIVATIONS.has(kindOf(entry) ?? ''))
   const refuseOutside = (allowed: ReadonlySet<string>) =>
     activation.forEach((entry, index) => {
       if (!allowed.has(kindOf(entry) ?? ''))
         refuse(`${path}.activation[${index}]`)
     })
 
-  if ((condition || moment) && !sourced) refuse(`${path}.trigger`)
+  if ((condition || moment || won) && !sourced) refuse(`${path}.trigger`)
   else if (condition) {
     if (!free) refuse(`${path}.cost`)
     if (duration !== 'whileSourceActive') refuse(`${path}.duration`)
@@ -985,6 +1034,10 @@ function checkSourcedEffect(
     if (duration === 'whileSourceActive' || !COMBAT_DURATIONS.has(duration))
       refuse(`${path}.duration`)
     refuseOutside(MOMENT_ACTIVATIONS)
+  } else if (won) {
+    if (!free) refuse(`${path}.cost`)
+    if (duration !== 'immediate') refuse(`${path}.duration`)
+    refuseOutside(new Set(['rollGold']))
   }
   if (!condition) {
     const lasting = sourced && free && duration === 'whileSourceActive'
@@ -1017,7 +1070,11 @@ function checkSourcedEffect(
         refuse(`${path}.activation[${index}]`)
       if (
         (kind === 'restoreVigorInZone' && !zoneMoment) ||
-        (kind === 'ignoreZoneEntryHarm' && !passive)
+        (kind === 'rollGold' && !won) ||
+        (SOURCED_PASSIVES.has(kind ?? '') && !passive) ||
+        (SPECIALIZATION_PASSIVES.has(kind ?? '') &&
+          !(specialization && passive)) ||
+        (TURN_ACTIVATIONS.has(kind ?? '') && draft.limit === undefined)
       )
         refuse(`${path}.activation[${index}]`)
       // REQ-374: como passivo, só na especialização.
@@ -1052,7 +1109,9 @@ function checkSourcedEffect(
   if (duration === 'untilCombatOrTurnEnd' && !zoneMoment)
     refuse(`${path}.duration`)
   if (draft.limit !== undefined) {
-    if (!activated && !(sourced && LIMITED_TRIGGERS.has(trigger)))
+    if (!activated && !perTurn && !(sourced && LIMITED_TRIGGERS.has(trigger)))
+      refuse(`${path}.limit`)
+    else if (isRec(draft.limit) && (draft.limit.per === 'turn') !== perTurn)
       refuse(`${path}.limit`)
     else if (!isRec(draft.limit) || !inRange(draft.limit.uses, GE1))
       report(`${path}.limit.uses`, 'outOfRange')
@@ -1072,7 +1131,11 @@ export function checkAbilitySourcedEffects(
     effects.forEach((effect, index) => {
       const field = `${path}.${name}[${index}]`
       const trigger = effect.trigger?.kind ?? ''
-      if (PASSIVE_CONDITIONS.has(trigger) || COMBAT_MOMENTS.has(trigger))
+      if (
+        PASSIVE_CONDITIONS.has(trigger) ||
+        COMBAT_MOMENTS.has(trigger) ||
+        trigger === 'onCombatWon'
+      )
         report(`${field}.trigger`, 'unknownEffectKind')
       effect.activation.forEach(({ kind }, entry) => {
         if (
@@ -1082,7 +1145,7 @@ export function checkAbilitySourcedEffects(
           kind === 'enemyDebuffBoost' ||
           kind === 'chooseNextAbilityElement' ||
           kind === 'restoreVigorInZone' ||
-          kind === 'ignoreZoneEntryHarm' ||
+          SOURCED_ONLY.has(kind) ||
           ABILITY_ACTIVATIONS.has(kind)
         )
           report(`${field}.activation[${entry}]`, 'unknownEffectKind')

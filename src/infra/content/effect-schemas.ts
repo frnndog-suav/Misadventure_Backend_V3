@@ -308,6 +308,7 @@ export const triggerSchema = z.discriminatedUnion('kind', [
     slots: z.array(equipmentSlot),
   }),
   z.strictObject({ kind: z.literal('onLifeCostPaid') }),
+  z.strictObject({ kind: z.literal('onCombatWon') }),
   z.strictObject({
     kind: z.literal('whileHealthPercent'),
     percent: z.number(),
@@ -416,6 +417,42 @@ export const activationSchema = z.discriminatedUnion('kind', [
     amount: z.number(),
   }),
   z.strictObject({ kind: z.literal('ignoreZoneEntryHarm') }),
+  z.strictObject({ kind: z.literal('healingBonus'), percent: z.number() }),
+  z.strictObject({
+    kind: z.literal('consumableBonus'),
+    tags: z.array(z.string()),
+    percent: z.number(),
+    modifiers: z.boolean(),
+    allies: z.boolean(),
+  }),
+  z.strictObject({
+    kind: z.literal('damageConsumableBonus'),
+    percent: z.number(),
+    allEnemies: z.boolean(),
+  }),
+  z.strictObject({
+    kind: z.literal('refinedEquipmentBonus'),
+    modifier: z.enum(MODIFIERS),
+    amount: z.number(),
+    slots: z.array(equipmentSlot),
+    max: z.number(),
+  }),
+  z.strictObject({
+    kind: z.literal('craftMaterialDiscount'),
+    amount: z.number(),
+  }),
+  z.strictObject({ kind: z.literal('extraScavenge'), count: z.number() }),
+  z.strictObject({ kind: z.literal('freeScavenge') }),
+  z.strictObject({
+    kind: z.literal('marketPriceModifier'),
+    buyPercent: z.number(),
+    sellPercent: z.number(),
+  }),
+  z.strictObject({
+    kind: z.literal('rollGold'),
+    minimum: z.number(),
+    amount: z.number(),
+  }),
   z.strictObject({ kind: z.literal('modifierFlat'), changes: changesAmount }),
   z.strictObject({
     kind: z.literal('modifierPercent'),

@@ -69,6 +69,10 @@ import {
   type TUsedAbility,
 } from '@/domain/campaign/enterprise/passive-effects'
 import {
+  boostedEffect,
+  hitsAllEnemies,
+} from '@/domain/campaign/enterprise/effect-bonus'
+import {
   passiveActivationsOf,
   passiveSourcesOf,
 } from '@/domain/campaign/enterprise/passive-effects/sources'
@@ -1974,10 +1978,13 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       // A montaria em uso, sem requisito de Pico (REQ-157).
       ...(mount ? [{ card: mount, equipmentSlot: 'mount' as const }] : []),
     ]
+    const passives = passiveActivationsOf(player, cards)
     const cardEffects = sources
       .flatMap(({ card, equipmentSlot }) =>
-        card.effects.map((effect, effectIndex) => {
-          if (effect.trigger !== null || !effect.cost.length) return null
+        card.effects.map((printed, effectIndex) => {
+          if (printed.trigger !== null || !printed.cost.length) return null
+          const effect = boostedEffect(printed, card, passives)
+          const allEnemies = hitsAllEnemies(card, effect, passives)
           const targetsEnemy = effect.activation.some((entry) => {
             const { kind } = entry
             return (
@@ -2018,7 +2025,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
                       effectIndex,
                     },
           }
-          const picksEnemy = targetsEnemy && !revives
+          const picksEnemy = targetsEnemy && !revives && !allEnemies
           const blocked = (reasonText: string) => ({
             ref,
             picksEnemy,
@@ -2083,7 +2090,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
             text: effect.text,
             targetIds: revives
               ? allies
-              : targetsEnemy
+              : picksEnemy
                 ? [
                     ...state.enemies
                       .filter(({ health }) => health > 0)
@@ -2093,6 +2100,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
                 : [],
             effectId: ref.effectId,
             origin: ref.origin,
+            allEnemies,
           }
           return { ref, picksEnemy, option }
         })
@@ -2157,7 +2165,15 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
             return {
               ref,
               picksEnemy,
-              option: { ...payment, effect, text, targetIds, effectId, origin },
+              option: {
+                ...payment,
+                effect,
+                text,
+                targetIds,
+                effectId,
+                origin,
+                allEnemies: false,
+              },
             }
           })
           .flatMap((entry) => (entry ? [entry] : []))
@@ -4564,9 +4580,11 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       ({ effectId }) => effectId === action.effectId
     )
     if (!option) return left('notActivatable')
-    const target = state.enemies.find(
-      ({ id, health }) => id === action.targetId && health > 0
+    const targets = state.enemies.filter(
+      ({ id, health }) =>
+        health > 0 && (option.allEnemies || id === action.targetId)
     )
+    const struck = targets.length ? targets.map(({ id }) => id) : undefined
     if (
       option.targetIds.length
         ? action.targetId === undefined ||
@@ -4617,13 +4635,13 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       effectId: option.effectId,
       text: effect.text,
       cardId: origin.cardId,
-      targetIds: [action.targetId ?? state.memberId],
+      targetIds: struck ?? [action.targetId ?? state.memberId],
     })
     const report = this.healthReport(state.id)
     const rng = SeededRng.fromState(paid.value.rngState)
     const changed = paid.value.player
     report(state.memberId, state.memberId, player.health, changed.health)
-    const resolved = target
+    const resolved = struck
       ? resolvePlayerAbility(
           state,
           this.combatPlayer(changed, cards, undefined, false, state),
@@ -4636,7 +4654,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
             effects: [effect],
             duration: null,
           },
-          [target],
+          targets,
           origin.cardId,
           this.config,
           rng
@@ -4662,14 +4680,10 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         resolved.player.health
       )
     const battle =
-      action.targetId && !target
+      action.targetId && !struck
         ? this.applyCombatAllyEffects(resolved.state, action.targetId, [effect])
         : resolved.state
-    const combat = this.applyCombatTurnEffects(
-      battle,
-      [effect],
-      target ? [target.id] : undefined
-    )
+    const combat = this.applyCombatTurnEffects(battle, [effect], struck)
     const reactions = this.resolveCombatReactions(
       'player' in resolved
         ? resolved.player
@@ -4684,7 +4698,7 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     )
     const finalCombat = this.recordGroupAttacker(
       reactions.battle ?? combat,
-      target ? [target.id] : []
+      struck ?? []
     )
     this.props.rngState = reactions.rngState
     this.settleCombat(index, finalCombat, reactions.player, cards)
@@ -5162,7 +5176,12 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     battle?: TCombatState,
     healthBeforeCost = player.health
   ) {
-    const { effect, origin, effectId, effectIndex, targetIds } = selected
+    const { origin, effectId, effectIndex, targetIds } = selected
+    const effect = boostedEffect(
+      selected.effect,
+      null,
+      passiveActivationsOf(player, cards)
+    )
     if (battle && effect.limit)
       battle = registerEffectUse(battle, limitKey(selected))
     const victims =
@@ -9420,7 +9439,10 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       const statusId = `${this.id.toString()}:zone-moment:${sequence}`
       const applied = this.applyTriggeredEffect(
         owner,
-        effect,
+        // A cura da zona não é de quem entra (REQ-387).
+        source === zone.id
+          ? effect
+          : boostedEffect(effect, null, passiveActivationsOf(owner, cards)),
         source,
         statusId,
         effectIndex
@@ -10202,7 +10224,13 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
         )
         if (prepared.isLeft()) return left(prepared.value)
 
-        const { effect, paid, consumed } = prepared.value
+        const { paid, consumed } = prepared.value
+        const byId = new Map(catalog.cards.map((card) => [card.id, card]))
+        const effect = boostedEffect(
+          prepared.value.effect,
+          byId.get(operation.cardId),
+          passiveActivationsOf(player, byId)
+        )
         const {
           player: changed,
           applied,

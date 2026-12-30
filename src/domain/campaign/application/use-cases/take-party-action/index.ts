@@ -1388,6 +1388,7 @@ export class TakePartyActionUseCase {
     if (operation.operation !== 'unequip') cardIds.add(operation.cardId)
     if (actor && operation.operation === 'activate') {
       cardIds.add(actor.player.zoneId)
+      if (actor.player.mount) cardIds.add(actor.player.mount.cardId)
       actor.player.inventory.forEach(({ cardId }) => cardIds.add(cardId))
       actor.player.hand.forEach((cardId) => cardIds.add(cardId))
       actor.player.discard.forEach((cardId) => cardIds.add(cardId))

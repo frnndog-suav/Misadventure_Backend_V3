@@ -1,6 +1,8 @@
 import type { TCard } from '@/domain/catalog/enterprise/value-objects/card'
 import { activatableEffects } from '../activatable-effects'
 import { applyAbilityEffect } from '../combat/abilities'
+import { boostedEffect } from '../effect-bonus'
+import { passiveActivationsOf } from '../passive-effects/sources'
 import { payAbility } from '../combat/payment'
 import type { Party } from '../entities/party'
 import { maxHealthOf, type TPlayerState } from '../entities/party-member'
@@ -21,13 +23,14 @@ export function consumables(
   const candidates: Candidate[] = []
   const order = paymentOrder(player, value)
   const copies = handCopiesOf(player)
+  const passives = passiveActivationsOf(player, cards)
   for (const { source, cardId, effectIndex } of activatableEffects(player, [
     ...cards.values(),
   ])) {
     if (source !== 'inventory') continue
     const card = cards.get(cardId)
     if (card?.type !== 'item' || card.itemCategory !== 'consumable') continue
-    const effect = card.effects[effectIndex]
+    const effect = boostedEffect(card.effects[effectIndex], card, passives)
     if (!effect.cost.some((c) => c.kind === 'consumeSelf')) continue
     const selection: TEventPayment = {}
     const paid = payAbility(

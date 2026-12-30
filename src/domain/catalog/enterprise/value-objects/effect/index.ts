@@ -236,6 +236,8 @@ export type TTrigger =
   | Readonly<{ kind: 'onCombatCycleEnd' }>
   /** Uma vez por uso em combate cujo custo tirou vida do dono (REQ-367). */
   | Readonly<{ kind: 'onLifeCostPaid' }>
+  /** Vitória com o dono de pé (REQ-395). */
+  | Readonly<{ kind: 'onCombatWon' }>
   /** Uma vez por uso, quando a habilidade tira vida de um inimigo (REQ-359). */
   | Readonly<{ kind: 'onElementAbilityDamage'; element: TElement }>
   /** Só nos ataques contra um alvo com algum desses tipos (REQ-354). */
@@ -344,6 +346,42 @@ export type TActivation =
   | Readonly<{ kind: 'restoreVigorInZone'; amount: number }>
   /** Passivo: os efeitos negativos de entrar numa zona não resolvem (REQ-385). */
   | Readonly<{ kind: 'ignoreZoneEntryHarm' }>
+  /** Nas curas que o dono causa (REQ-387). */
+  | Readonly<{ kind: 'healingBonus'; percent: number }>
+  /** Nos consumíveis com alguma etiqueta (REQ-388); `allies` = também em aliado (REQ-389). */
+  | Readonly<{
+      kind: 'consumableBonus'
+      tags: readonly string[]
+      percent: number
+      modifiers: boolean
+      allies: boolean
+    }>
+  /** Nos consumíveis com `effectDamage` (REQ-390). */
+  | Readonly<{
+      kind: 'damageConsumableBonus'
+      percent: number
+      allEnemies: boolean
+    }>
+  /** Por equipamento em uso com refino 1 ou mais, até `max` (REQ-391). */
+  | Readonly<{
+      kind: 'refinedEquipmentBonus'
+      modifier: TModifier
+      amount: number
+      slots: readonly TEquipmentSlot[]
+      max: number
+    }>
+  /** A menos de cada material ao Criar, mínimo 1 (REQ-392). */
+  | Readonly<{ kind: 'craftMaterialDiscount'; amount: number }>
+  /** Vasculhar: cartas a mais e uso sem ponto de ação, com `limit` (REQ-393). */
+  | Readonly<{ kind: 'extraScavenge'; count: number }>
+  | Readonly<{ kind: 'freeScavenge' }>
+  | Readonly<{
+      kind: 'marketPriceModifier'
+      buyPercent: number
+      sellPercent: number
+    }>
+  /** D20 na vitória: com `minimum` ou mais, ganha `amount` (REQ-395). */
+  | Readonly<{ kind: 'rollGold'; minimum: number; amount: number }>
   | Readonly<{
       kind: 'modifierFlat'
       changes: readonly TModifierChange<'amount'>[]
@@ -534,7 +572,7 @@ export type TDuration =
   | Readonly<{ kind: 'untilPartyEnd' }>
   | Readonly<{ kind: 'untilLeaveDimension' }>
 
-export const EFFECT_LIMIT_SCOPES = ['combatTurn', 'combat'] as const
+export const EFFECT_LIMIT_SCOPES = ['combatTurn', 'combat', 'turn'] as const
 
 /** Quantas vezes um efeito com gatilho resolve (REQ-347). */
 export type TEffectLimit = Readonly<{

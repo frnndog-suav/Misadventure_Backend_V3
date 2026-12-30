@@ -28,6 +28,7 @@ import type { TPlayerState } from '../entities/party-member'
 import { mountCardOf, type TMountLimboSink } from '../mount'
 import type { TAbilitySource } from '../party-action'
 import type { TUsedAbility } from '../passive-effects'
+import { boostedEffect } from '../effect-bonus'
 import { passiveActivationsOf } from '../passive-effects/sources'
 
 import {
@@ -280,7 +281,19 @@ export function abilityWithModifiers(
       )
     ),
   }
-  return { ...ability, cost, element, channel }
+  const boosted = (effects: TExecutableAbility['effects']) =>
+    effects.map((effect) => boostedEffect(effect, null, passives))
+  return {
+    ...ability,
+    cost,
+    element,
+    channel,
+    effects: boosted(ability.effects),
+    amplify: ability.amplify && {
+      ...ability.amplify,
+      effectsPerUnit: boosted(ability.amplify.effectsPerUnit),
+    },
+  }
 }
 
 /**
