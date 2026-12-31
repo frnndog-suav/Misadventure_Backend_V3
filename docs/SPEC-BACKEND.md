@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.184 · **Data:** 2026-12-30
+> **Versão da spec:** 1.185 · **Data:** 2026-12-30
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -2109,6 +2109,7 @@ Proposta na v1.211, sem esperar a resposta do frontend (D-259).
 | 1.182 | 2026-12-30 | FEAT-60, lote 8 entregue (T-314 a T-318, devlog 345), sem validação do frontend. |
 | 1.183 | 2026-12-30 | FEAT-60, lote 9 planejado (T-319 a T-321, devlog 346), sem validação do frontend. |
 | 1.184 | 2026-12-30 | FEAT-60, lote 9 entregue (T-319 a T-321, devlog 346). Classes publicadas, nove entradas revistas e quebra de ferramenta após um uso. Sem validação do frontend. |
+| 1.185 | 2026-12-30 | FEAT-60, T-322. Aviso de vida do veneno conforme REQ-314 e REQ-402. |
 
 ## FEAT-60 — Lote 7
 
@@ -2145,3 +2146,5 @@ D-271 — Usar quebra após um uso (README 12.6) e oferta de recurso pela etique
 - [x] T-321 · REQ-411 — Preparar campanhas dos lotes 3 a 9, conferir catálogo, versão e exemplos HTTP.
 
 Lote 9 implementado, sem validação do frontend. As 48 especializações estão no conteúdo e a fixture de pendências está vazia.
+
+- [x] T-322 · REQ-402 e REQ-314 — Dado um alvo envenenado com 487 de vida, quando começa seu turno, então recebe uma única transição combatHealthChanged de −3 para 484 após combatTurnStarted, inclusive em grupo. Com 2 de vida, informar −2 para 0 antes do fim. Sem mudança de vida, não emitir aviso.

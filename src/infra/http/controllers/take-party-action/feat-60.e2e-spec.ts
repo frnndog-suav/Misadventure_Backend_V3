@@ -331,6 +331,51 @@ describe('FEAT-60: efeitos das especializações, com o conteúdo de fábrica', 
       ...(type === 'combatAttack' && { targetId: combat.attackTargetIds[0] }),
     })
   }
+  it('REQ-402: veneno informa a perda real após o golpe, inclusive ao derrotar o alvo', async () => {
+    let damage = 0
+    for (const mode of ['solo', 'lethal', 'group']) {
+      const health = mode === 'lethal' ? damage + 2 : 500
+      const scenario = SCENARIOS.find((s) => s.key === 'toxicologist')!
+      const setup = {
+        ...scenario,
+        enemyHealth: health,
+        ...(mode === 'group' && { helper: {} }),
+      }
+      const { id, combat } = await createCampaign(
+        { api, change, ids: IDS },
+        setup
+      )
+      const targetId = combat.attackTargetIds[0]
+      if (mode === 'group')
+        await change(id, (raw) => {
+          const state = raw as TView
+          expect(state.combat.group.participants).toHaveLength(2)
+          const [actor, ally] = state.combat.order
+          state.combat.order = [actor, targetId, ally]
+          return state
+        })
+      const { combatUpdates } = await inTurn(id, 'combatAttack')
+      const hit = combatUpdates.find(
+        (u: { type: string }) => u.type === 'combatDamageResolved'
+      )
+      if (mode === 'solo') damage = health - hit.targetHealth
+      if (mode === 'lethal') expect(hit.targetHealth).toBe(2)
+      const changes = combatUpdates.filter(
+        (u: { type: string; targetId: string }) =>
+          u.type === 'combatHealthChanged' && u.targetId === targetId
+      )
+      expect(changes).toEqual([
+        expect.objectContaining({
+          combatId: combat.id,
+          amount: -Math.min(3, hit.targetHealth),
+          targetHealth: Math.max(0, hit.targetHealth - 3),
+        }),
+      ])
+      expect(combatUpdates[combatUpdates.indexOf(changes[0]) - 1].type).toBe(
+        'combatTurnStarted'
+      )
+    }
+  })
   const knightParcels = (party: TView, index = 0) =>
     player(party, index).modifierBreakdown.defense.filter(
       ({ label }: { label: string }) => label === 'Cavaleiro'

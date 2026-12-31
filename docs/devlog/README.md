@@ -374,3 +374,4 @@ Registro de cada etapa, escrito para que **outra IA consiga replicar o projeto**
 | 344 | FEAT-60 | [Lote 7](344-FEAT-60-lote-7.md) | aguardando revisão |
 | 345 | FEAT-60 | [Lote 8](345-FEAT-60-lote-8.md) | aguardando revisão |
 | 346 | FEAT-60 | [Lote 9](346-FEAT-60-lote-9.md) | aguardando revisão |
+| 347 | FEAT-60 | [Lote 7, aviso de veneno](347-FEAT-60-veneno.md) | aguardando revisão |

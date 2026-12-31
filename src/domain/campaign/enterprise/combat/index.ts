@@ -1305,13 +1305,23 @@ function attackDamage(
   }
   return damaged
 }
-export function tickPoison(state: TCombatState, config: TGameConfigValues) {
+export function tickPoison(
+  state: TCombatState,
+  config: TGameConfigValues,
+  report: HealthReport
+) {
   const target = state.enemies.find((e) => e.id === state.turn.actorId)
-  return target?.statuses.some((s) =>
-    s.activation.some((a) => a.kind === 'poisonOnAttack')
+  if (
+    !target?.health ||
+    !target.statuses.some((s) =>
+      s.activation.some((a) => a.kind === 'poisonOnAttack')
+    )
   )
-    ? damageEnemy(state, target.id, 3, config)
-    : state
+    return state
+  const next = damageEnemy(state, target.id, 3, config)
+  const after = next.enemies.find((e) => e.id === target.id)?.health ?? 0
+  report(null, target.id, target.health, after)
+  return next
 }
 
 export function damageEnemy(
@@ -2667,7 +2677,11 @@ export function resolveCombatTurn(
       current.cycle <= current.maxCycles
     ) {
       player.update?.(combatTurnStarted(current))
-      current = tickPoison(current, config)
+      current = tickPoison(
+        current,
+        config,
+        healthReporter(player.update, current.id)
+      )
     }
     current = withEnemyAura(current, player.enemyAura ?? [], config)
     const remaining = combatActiveStatuses(current, current.memberId, statuses)

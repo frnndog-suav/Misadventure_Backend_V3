@@ -112,10 +112,21 @@ it('REQ-402: ataque com dano renova o veneno, que tira 3 em cada um de três tur
   const plain = setup({ specializations: [] })
   await game.start()
   await plain.start()
-  for (const expected of [3, 6, 9, 12, 12]) {
+  for (const [i, expected] of [3, 6, 9, 12, 12].entries()) {
     for (const g of [game, plain]) {
-      if (expected <= 6) await g.attack()
-      else await g.endTurn()
+      const updates = expected <= 6 ? await g.attack() : await g.endTurn()
+      const target = g.enemies()[0]
+      const changes = updates.filter(
+        (u) => u.type === 'combatHealthChanged' && u.targetId === target.id
+      )
+      if (g === game && i < 4) {
+        expect(changes).toEqual([
+          expect.objectContaining({ amount: -3, targetHealth: target.health }),
+        ])
+        expect(updates[updates.indexOf(changes[0]) - 1].type).toBe(
+          'combatTurnStarted'
+        )
+      } else expect(changes).toEqual([])
     }
     expect(plain.enemies()[0].health - game.enemies()[0].health).toBe(expected)
   }

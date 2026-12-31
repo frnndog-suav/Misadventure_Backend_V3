@@ -7086,12 +7086,10 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
       this.props.combat = active
       if (this.finishGroupIfTerminal(active, cards)) return
       if (state.group!.cycleEnding) {
-        const next = tickPoison(
+        this.startGroupTurn(
           nextCombatTurn(active, this.groupInitiative(active, cards)),
-          this.config
+          cards
         )
-        this.props.combat = next
-        this.recordCombatUpdates(combatTurnStarted(next))
       }
       return
     }
@@ -7291,13 +7289,22 @@ export class Party extends AggregateRoot<TPartyProps, TPartyEvent> {
     if (this.finishGroupIfTerminal(state, cards)) return
     if (!turnCompleted) return
     const advanced = this.advanceGroupTurn(state, cards)
-    const next = advanced.group?.cycleEnding
-      ? advanced
-      : tickPoison(advanced, this.config)
-    this.props.combat = next
-    if (next.group?.cycleEnding) return
-    if (!this.finishGroupIfTerminal(next, cards))
-      this.recordCombatUpdates(combatTurnStarted(next))
+    if (advanced.group?.cycleEnding) this.props.combat = advanced
+    else this.startGroupTurn(advanced, cards)
+  }
+
+  private startGroupTurn(
+    state: TCombatState,
+    cards: ReadonlyMap<string, TCard>
+  ) {
+    this.props.combat = state
+    if (this.finishGroupIfTerminal(state, cards)) return
+    this.recordCombatUpdates(combatTurnStarted(state))
+    const next = tickPoison(state, this.config, this.healthReport(state.id))
+    if (next !== state) {
+      this.props.combat = next
+      this.finishGroupIfTerminal(next, cards)
+    }
   }
 
   private tickGroupCombat(state: TCombatState, cycle: boolean) {
