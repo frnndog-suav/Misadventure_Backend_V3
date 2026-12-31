@@ -1,6 +1,6 @@
 # 340 — AMBIENTE-TESTE — Ambiente de teste compartilhado
 
-2026-12-30 · aguardando revisão · SPEC-BACKEND 1.172 (D-260) · CONTRATO 1.206 · Decisão D-211 e tarefa T-441 na spec do frontend
+2026-12-30 · concluída por aceite do autor · SPEC-BACKEND 1.172 (D-260) · CONTRATO 1.206 · Decisão D-211 e tarefa T-441 na spec do frontend
 
 ## Objetivo
 
@@ -49,9 +49,8 @@ O `on` mostra a URL (http://localhost:8090), os commits e os avisos. O `off` con
 - Nenhum teste do produto: o código do backend não mudou.
 - O ambiente não foi ligado, atualizado nem desligado.
 
-## Pendências
+## Validação por aceite do autor
 
-- Conferir o `sweep` automático na próxima sessão aberta: a configuração foi validada só na forma, sem execução.
-- Ligar a partir daqui, desligar e reiniciar o PC ainda não foram testados.
+Em 2026-12-30, o autor aceitou a limpeza automática e encerrou a pendência. A configuração do `sweep` foi conferida apenas na forma. O disparo automático não foi verificado em execução. O aceite também encerrou a T-441 no frontend (devlog 609), sem executar o ciclo real de ligar, desligar e reiniciar o PC.
 
 Commit sugerido: `chore/register shared test environment`
