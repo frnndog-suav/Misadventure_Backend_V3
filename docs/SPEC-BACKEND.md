@@ -1,6 +1,6 @@
 # Misadventures — Especificação do backend
 
-> **Versão da spec:** 1.185 · **Data:** 2026-12-30
+> **Versão da spec:** 1.186 · **Data:** 2026-12-30
 >
 > Fonte da verdade do **comportamento do backend** (spec-anchored). Regras do jogo: [`README.md`](README.md) (citar por seção, nunca copiar). O que trafega com o frontend: [`CONTRATO.md`](CONTRATO.md). Fases: [`ROADMAP.md`](ROADMAP.md).
 
@@ -1264,14 +1264,12 @@ Exemplos abaixo: Guerreiro com Pico 30, vida máxima 26 e nenhum outro modificad
 
 - **D-268 — Efeitos sem as cartas em mãos.** Vasculhar, mercado e Criar leem só as especializações, já carregadas no grupo. Por isso esses quatro formatos são só de especialização. Contra: um equipamento com desconto de mercado pediria outra tarefa.
 
-- **D-260 — Ambiente de teste compartilhado (autor, 2026-12-30).** Existe um único ambiente de teste descartável, no Docker, com o script no repositório do frontend (lá, decisão D-211 e tarefa T-441). Este repositório pode ligar, atualizar e desligar o mesmo ambiente. Não há cópia do script nem segundo ambiente.
-  - **Uso:** só a pedido do autor, e o pedido já é a autorização. Nunca para validar uma tarefa. Só no PC do autor, sem publicar.
-  - **Conteúdo:** último commit dos dois repositórios. O que não está commitado não entra e é avisado, sem commit por causa disso. Ligar só gera as builds e sobe: nada é implementado nem corrigido no caminho. Inclui o laboratório e o Editor.
-  - **Isolamento:** começa com banco vazio e o conteúdo do commit, sem saves, cartas nem cenários criados para ele. O autor testa a coleção `123-123-123`. Nada criado lá volta para o projeto. Só mexe no que se chama `misadventures-teste`, nunca em `misadventures-postgres`, `misadventures-assets` nem nos servidores locais.
-  - **Fim:** desligar apaga tudo (contêineres, builds, banco, saves, edições, rede, volumes e cache). Reiniciar ou desligar o PC equivale a desligar, e ele não volta sozinho. A sobra de um ambiente que já parou é apagada ao abrir uma sessão de trabalho, sem tocar num ambiente ligado.
-  - **Porta:** só a 8090 (jogo em `/`, API em `/api`, imagens em `/imagens`). Se estiver ocupada, para e diz quem usa, sem encerrar programas nem trocar de porta.
-  - **O que ele espera daqui:** `Dockerfile` na raiz, com a aplicação em `/app`, o conteúdo em `/app/content` e as imagens em `/app/content/assets`; migrações `.sql` em `src/infra/database/drizzle/migrations`, aplicáveis em ordem de nome num banco vazio; Postgres 17; variáveis `PORT`, `DATABASE_URL`, `LAB_ENABLED`, `CORS_ORIGIN` e `PUBLIC_ASSETS_URL`, sem outra obrigatória; `GET /health` com `contractVersion`, `GET /lab/config`, `GET /catalog/collections` e `GET /catalog/collections/:id/cards`. Mudar qualquer item exige avisar o autor, porque o script precisa mudar junto.
-  - Pró: o autor testa sem parar o desenvolvimento, com uma fonte só. Contra: os dois lados mexem no mesmo ambiente, e o script não tem trava contra duas subidas ao mesmo tempo.
+- **D-260 — Ambiente de teste descartável (2026-12-30).** Só um pedido direto e explícito do autor, por voz ou chat, autoriza a operação solicitada no ambiente descartável. Conversa sobre configuração, documentos, scripts, testes e recados indiretos não autorizam operar. A única automação é a coleta de sobras de uma sessão já parada após reinício, sem tocar em sessão ativa.
+  - **Ligar ou iniciar** (`on`) apenas avisa se houver sessão ativa. Caso contrário, verifica a porta e refaz as duas builds do zero, mesmo logo após atualizar com os mesmos commits. Usa o HEAD local de cada projeto, inclusive sem push, sem alterações de código não commitadas. O laboratório e o Editor entram nessa build. A release permanece sem eles.
+  - **Atualizar** (`update`) descarta a sessão e gera apenas as distribuições novas em `test-env/dist/frontend` e `test-env/dist/backend` do frontend. Termina desligado, sem copiar o catálogo ou iniciar serviços. **Reiniciar** (`restart`) desliga e liga do zero.
+  - **Dados**. Cada nova sessão começa com PostgreSQL próprio em memória e zero saves. O Editor principal persiste o catálogo no disco. A leitura de `content/123-123-123` é atual, inclusive edições salvas após o commit. A cópia inclui as classes e atributos necessários, habilidades referenciadas, avatares e imagens. Só a cópia recebe edições. Não há conexão ao banco principal nem montagem das pastas locais.
+  - **Isolamento**. Apenas o nginx publica `127.0.0.1:8090`. Jogo, `/api` e `/imagens` compartilham essa origem. Porta ocupada interrompe a criação sem trocar de porta nem parar o ocupante. O endereço só é informado após conferir porta, página, JavaScript, Editor, API, catálogo único, imagens e zero saves.
+  - **Desligar** (`off`) remove os recursos exclusivos da sessão. O controle serializa pedidos, confere identificadores e recusa colisões. Ao reiniciar o PC os serviços não retomam. O banco em memória se perde e a coleta `sweep` remove as sobras da sessão parada quando o Docker estiver disponível. A coleta preserva distribuições concluídas por `update`.
 
 ## 4. Tarefas
 
@@ -2110,6 +2108,7 @@ Proposta na v1.211, sem esperar a resposta do frontend (D-259).
 | 1.183 | 2026-12-30 | FEAT-60, lote 9 planejado (T-319 a T-321, devlog 346), sem validação do frontend. |
 | 1.184 | 2026-12-30 | FEAT-60, lote 9 entregue (T-319 a T-321, devlog 346). Classes publicadas, nove entradas revistas e quebra de ferramenta após um uso. Sem validação do frontend. |
 | 1.185 | 2026-12-30 | FEAT-60, T-322. Aviso de vida do veneno conforme REQ-314 e REQ-402. |
+| 1.186 | 2026-12-30 | D-260 distingue ligar, atualizar e reiniciar. Isolamento da coleção e das builds (devlog 348). |
 
 ## FEAT-60 — Lote 7
 
