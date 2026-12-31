@@ -1,6 +1,6 @@
 # Misadventures — Contrato frontend ↔ backend
 
-> **Versão do contrato:** 1.219 · **Data:** 2026-12-30
+> **Versão do contrato:** 1.220 · **Data:** 2026-12-30
 >
 > **Arquivo compartilhado:** a mesma cópia vive no repositório do frontend e no do backend. Quem altera incrementa a versão, registra no histórico (§5) e o autor copia o arquivo inteiro para o outro lado. O protocolo completo está em [`ROADMAP.md`](ROADMAP.md) §2.
 >
@@ -7400,8 +7400,9 @@ interface ActivatableEffect {
 | 1.217 | 2026-12-30 | BE | FEAT-60, lote 9 planejado (T-319 a T-321, devlog 346), sem validação do frontend. |
 | 1.218 | 2026-12-30 | BE | FEAT-60, lote 9 entregue (T-319 a T-321, devlog 346). Classes publicadas, nove entradas revistas e quebra de ferramenta após um uso. Sem validação do frontend. |
 | 1.219 | 2026-12-30 | FE | FEAT-60, lotes 3 a 6, 8 e 9 `validado` na API 1.218 sem MSW (T-440 e T-444, devlog 611). Lote 7 continua `implementado (BE)`: o dano do veneno do Toxicologista muda a vida do inimigo sem a transição `combatHealthChanged`, que a FEAT-50 exige para toda mudança de vida fora de `combatDamageResolved`. Os outros efeitos do lote 7 passaram. Sem mudança de formato. |
+| 1.220 | 2026-12-30 | FE | FEAT-60, lote 7 `validado` na API 1.219 sem MSW. A tela mostra o dano do veneno após o início do turno do alvo (T-444, devlog 612). Sem mudança de formato. |
 
-### Aditivo FEAT-60 — Lote 7 — `implementado (BE)`
+### Aditivo FEAT-60 — Lote 7 — `validado`
 
 Na antecipação, exibir a carta de evento e as ações Manter e Mandar para o fundo. No deck pessoal, exibir as três cartas em ordem com controles para mover e confirmar. Para o Trapaceiro, mostrar os dois dados como opções distintas mesmo no empate. Usar effectChoice e enviar resolveEffectChoice com os optionIds na ordem escolhida. No combate, destacar o alvo do Inquisidor e o veneno com duração restante.
 
@@ -7417,4 +7418,4 @@ Ativações sem parâmetros adicionais: rollCombatBonus, combatPact, charismaWil
 
 Item de ferramenta admite breakOnScavenge opcional. Se true, exibir “Quebra após 1 uso”. O servidor remove uma unidade a cada Vasculhar válido e envia o inventário atualizado. Munição usa offerResources com tag:Munição. Formatos dos lotes 3 a 8 passam ao catálogo de classes.
 
-A partir da versão 1.218, as 48 especializações têm effects e description. Isso substitui os avisos anteriores de conteúdo pendente. Referências de tela do lote 7: use a janela do Elemental para escolhas, a antecipação para o Espião, o deck pessoal para o Oráculo, as opções de dado para o Trapaceiro e os status do inimigo para silêncio e veneno. Lotes 3 a 6, 8 e 9 validados pelo frontend na v1.219; o lote 7 aguarda uma correção do BE.
+A partir da versão 1.218, as 48 especializações têm effects e description. Isso substitui os avisos anteriores de conteúdo pendente. Referências de tela do lote 7: use a janela do Elemental para escolhas, a antecipação para o Espião, o deck pessoal para o Oráculo, as opções de dado para o Trapaceiro e os status do inimigo para silêncio e veneno. O frontend validou os lotes 3 a 6, 8 e 9 na v1.219 e o lote 7 na v1.220.
